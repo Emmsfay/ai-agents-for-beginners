@@ -1,141 +1,144 @@
-[![איך לעצב סוכני בינה מלאכותית טובים](../../../translated_images/he/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
+[![איך לתכנן סוכני בינה מלאכותית טובים](../../../translated_images/he/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
 
-> _(לחץ על התמונה למעלה לצפייה בסרטון של השיעור)_
+> _(לחצו על התמונה למעלה כדי לצפות בסרטון של השיעור הזה)_
 
-# דפוס העיצוב לשימוש בכלים
+# דפוס התכנון של שימוש בכלים
 
-כלים מעניינים מכיוון שהם מאפשרים לסוכני בינה מלאכותית טיפוס רחב יותר של יכולות. במקום שהסוכן יוגבל למערך פעולות מצומצם שהוא יכול לבצע, על ידי הוספת כלי, הסוכן יכול כעת לבצע מגוון רחב של פעולות. בפרק זה נבחן את דפוס העיצוב לשימוש בכלים, המתאר כיצד סוכני בינה מלאכותית יכולים להשתמש בכלים ספציפיים כדי להשיג את מטרותיהם.
+כלים מעניינים משום שהם מאפשרים לסוכני בינה מלאכותית מגוון רחב יותר של יכולות. במקום שהסוכן יוכל לבצע רק קבוצה מוגבלת של פעולות, הוספת כלי מאפשרת לו לבצע מגוון רחב של פעולות. בפרק הזה נבחן את דפוס התכנון של שימוש בכלים, שמתאר כיצד סוכני בינה מלאכותית יכולים להשתמש בכלים מסוימים כדי להשיג את מטרותיהם.
 
 ## מבוא
 
-בשיעור זה אנו מנסים לענות על השאלות הבאות:
+בשיעור הזה ננסה לענות על השאלות הבאות:
 
-- מהו דפוס העיצוב לשימוש בכלים?
-- באילו תרחישים ניתן ליישם אותו?
-- מהם האלמנטים/בלוקי הבנייה הדרושים ליישום דפוס העיצוב?
-- מהם השיקולים המיוחדים לשימוש בדפוס העיצוב לשימוש בכלים כדי לבנות סוכני בינה אמינים?
+- מהו דפוס התכנון של שימוש בכלים?
+- לאילו מקרי שימוש אפשר ליישם אותו?
+- מהם הרכיבים/אבני הבניין הדרושים ליישום דפוס התכנון?
+- אילו שיקולים מיוחדים יש להביא בחשבון כשמשתמשים בדפוס התכנון של שימוש בכלים כדי לבנות סוכני בינה מלאכותית אמינים?
 
-## מטרות למידה
+## מטרות הלמידה
 
-לאחר השלמת שיעור זה, תוכל/י:
+לאחר השלמת השיעור הזה תוכלו:
 
-- להגדיר את דפוס העיצוב לשימוש בכלים ואת מטרתו.
-- לזהות תרחישי שימוש שבהם דפוס העיצוב לשימוש בכלים רלוונטי.
-- להבין את האלמנטים המרכזיים הדרושים ליישום דפוס העיצוב.
-- להכיר שיקולים להבטחת אמינות בסוכנים המשתמשים בדפוס עיצוב זה.
+- להגדיר את דפוס התכנון של שימוש בכלים ואת מטרתו.
+- לזהות מקרי שימוש שבהם ניתן ליישם את דפוס התכנון של שימוש בכלים.
+- להבין את הרכיבים העיקריים הדרושים ליישום דפוס התכנון.
+- לזהות שיקולים להבטחת אמינותם של סוכני בינה מלאכותית המשתמשים בדפוס התכנון הזה.
 
-## מהו דפוס העיצוב לשימוש בכלים?
+## מהו דפוס התכנון של שימוש בכלים?
 
-הדפוס **דפוס העיצוב לשימוש בכלים** מתמקד במתן היכולת ל-LLMs לקיים אינטראקציה עם כלים חיצוניים על מנת להשיג מטרות ספציפיות. כלים הם קוד שניתן לבצע על-ידי סוכן כדי לבצע פעולות. כלי יכול להיות פונקציה פשוטה כמו מחשבון, או קריאת API לשירות צד שלישי כמו בדיקת מחיר מניה או תחזית מזג אוויר. בהקשר של סוכני בינה מלאכותית, כלים מעוצבים כך שיופעלו על-ידי סוכנים בתגובה ל**קריאות לפונקציות שנוצרות על ידי המודל**.
+דפוס התכנון של **שימוש בכלים** מתמקד בהקניית היכולת ל־LLM ליצור אינטראקציה עם כלים חיצוניים כדי להשיג מטרות מסוימות. כלים הם קוד שסוכן יכול להריץ כדי לבצע פעולות. כלי יכול להיות פונקציה פשוטה, כמו מחשבון, או קריאה ל־API של שירות צד שלישי, כמו שירות לבדיקת מחירי מניות או תחזית מזג האוויר. בהקשר של סוכני בינה מלאכותית, הכלים מיועדים להרצה בידי סוכנים בתגובה ל־ **קריאות לפונקציות שנוצרו על ידי המודל**.
 
-## באילו תרחישים ניתן ליישם אותו?
+## לאילו מקרי שימוש אפשר ליישם את הדפוס?
 
-סוכני בינה מלאכותית יכולים לנצל כלים כדי להשלים משימות מורכבות, לשלוף מידע או לקבל החלטות. דפוס העיצוב לשימוש בכלים משמש לעתים קרובות בתרחישים הדורשים אינטראקציה דינמית עם מערכות חיצוניות, כגון מסדי נתונים, שירותי רשת או מפרשי קוד. יכולת זו שימושית למספר מקרים שונים הכוללים:
+סוכני בינה מלאכותית יכולים להיעזר בכלים כדי לבצע משימות מורכבות, לאחזר מידע או לקבל החלטות. דפוס התכנון של שימוש בכלים נפוץ בתרחישים הדורשים אינטראקציה דינמית עם מערכות חיצוניות, כגון מסדי נתונים, שירותי אינטרנט או מפרשי קוד. יכולת זו שימושית למגוון מקרי שימוש, ובהם:
 
-- **שליפת מידע דינאמית:** סוכנים יכולים לשאול APIs חיצוניים או מסדי נתונים כדי לאחזר נתונים מעודכנים (למשל, שאילתה למסד נתונים SQLite לניתוח נתונים, שליפת מחירי מניות או מידע מזג אוויר).
-- **הרצת קוד ופירושו:** סוכנים יכולים להריץ קוד או סקריפטים כדי לפתור בעיות מתמטיות, ליצור דוחות או לבצע סימולציות.
-- **אוטומציה של זרימות עבודה:** אוטומציה של תהליכים חוזרים או מרובי שלבים על-ידי אינטגרציה של כלים כמו מתזמני משימות, שירותי דואר אלקטרוני או צינורות נתונים.
-- **תמיכת לקוחות:** סוכנים יכולים לקיים אינטראקציה עם מערכות CRM, פלטפורמות ניהול כרטיסים או מאגרי ידע כדי לפתור פניות משתמשים.
-- **יצירה ועריכה של תוכן:** סוכנים יכולים להשתמש בכלים כמו בודקי דקדוק, מסכמי טקסט או מעריכי בטיחות תכנים כדי לסייע במשימות יצירת תוכן.
+- **אחזור מידע דינמי:** סוכנים יכולים לבצע שאילתות מול APIs חיצוניים או מסדי נתונים כדי לקבל נתונים עדכניים (לדוגמה, ביצוע שאילתות מול מסד נתונים של SQLite לצורך ניתוח נתונים, אחזור מחירי מניות או מידע על מזג האוויר).
+- **הרצה ופירוש של קוד:** סוכנים יכולים להריץ קוד או סקריפטים כדי לפתור בעיות מתמטיות, ליצור דוחות או לבצע סימולציות.
+- **אוטומציה של תהליכי עבודה:** אוטומציה של תהליכי עבודה חוזרים או מרובי שלבים באמצעות שילוב כלים כמו מתזמני משימות, שירותי דואר אלקטרוני או צינורות נתונים.
+- **תמיכת לקוחות:** סוכנים יכולים ליצור אינטראקציה עם מערכות CRM, פלטפורמות לניהול פניות או מאגרי ידע כדי לפתור שאלות של משתמשים.
+- **יצירה ועריכה של תוכן:** סוכנים יכולים להיעזר בכלים כמו בודקי דקדוק, מסכמי טקסט או מעריכים של בטיחות תוכן כדי לסייע במשימות של יצירת תוכן.
 
-## מהם האלמנטים/בלוקי הבנייה הדרושים ליישום דפוס העיצוב לשימוש בכלים?
+## מהם הרכיבים/אבני הבניין הדרושים ליישום דפוס התכנון של שימוש בכלים?
 
-בלוקי הבנייה הללו מאפשרים לסוכן הבינה לבצע מגוון רחב של משימות. בואו נסתכל על המרכיבים המרכזיים הדרושים ליישום דפוס העיצוב לשימוש בכלים:
+אבני הבניין האלה מאפשרות לסוכן הבינה המלאכותית לבצע מגוון רחב של משימות. נבחן את הרכיבים העיקריים הדרושים ליישום דפוס התכנון של שימוש בכלים:
 
-- **סכמות של פונקציות/כלים**: הגדרות מפורטות של הכלים הזמינים, כולל שם הפונקציה, מטרתה, הפרמטרים הנדרשים והתפוקות הצפויות. סכמות אלה מאפשרות ל-LLM להבין אילו כלים זמינים ואיך ליצור בקשות תקפות.
-- **לוגיקת ביצוע פונקציות**: קובעת כיצד ומתי קוראים לכלים בהתבסס על כוונת המשתמש והקשר השיחה. זה יכול לכלול מודולי תכנון, מנגנוני ניתוב או זרימות מותנות שמקבלות החלטה על שימוש בכלים בדינמיקה.
-- **מערכת ניהול הודעות**: רכיבים שמנהלים את זרימת השיחה בין קלטי המשתמש, תגובות ה-LLM, קריאות לכלים ותוצאות הכלים.
-- **מסגרת לאינטגרציה של כלים**: תשתית שמחברת את הסוכן לכלים שונים, בין אם מדובר בפונקציות פשוטות או בשירותים חיצוניים מורכבים.
-- **טיפול בשגיאות ואימות**: מנגנונים לטיפול בכשלים בביצוע כלי, אימות פרמטרים וניהול תגובות בלתי צפויות.
-- **ניהול מצב**: מעקב אחרי הקשר השיחה, אינטראקציות קודמות עם כלים ונתונים מתמשכים כדי להבטיח עקביות לאורך אינטראקציות מרובות סבבים.
+- **סכמות/פונקציות וכלים**: הגדרות מפורטות של הכלים הזמינים, כולל שם הפונקציה, מטרתה, הפרמטרים הנדרשים והפלטים הצפויים. הסכמות האלה מאפשרות ל־LLM להבין אילו כלים זמינים וכיצד ליצור בקשות תקינות.
 
-בהמשך, נבחן את קריאת פונקציות/כלים בפירוט רב יותר.
+- **לוגיקת ביצוע של פונקציות**: קובעת כיצד ומתי מופעלים כלים בהתאם לכוונת המשתמש ולהקשר השיחה. הדבר עשוי לכלול מודולים לתכנון, מנגנוני ניתוב או זרימות מותנות שקובעות באופן דינמי את השימוש בכלים.
+
+- **מערכת לטיפול בהודעות**: רכיבים המנהלים את זרימת השיחה בין קלט המשתמש, תגובות ה־LLM, קריאות לכלים ופלטי הכלים.
+
+- **מסגרת לשילוב כלים**: תשתית שמחברת את הסוכן לכלים שונים, בין אם מדובר בפונקציות פשוטות ובין אם בשירותים חיצוניים מורכבים.
+
+- **טיפול בשגיאות ואימות**: מנגנונים לטיפול בכשלים בהרצת כלים, לאימות פרמטרים ולניהול תגובות בלתי צפויות.
+
+- **ניהול מצב**: עוקב אחר ההקשר של השיחה, אינטראקציות קודמות עם כלים ונתונים מתמשכים, כדי להבטיח עקביות לאורך אינטראקציות מרובות תורות.
+
+כעת נבחן את/קריאות לפונקציות ולכלים בפירוט.
  
-### קריאת פונקציות/כלים
+### קריאות/לפונקציות ולכלים
 
-קריאת פונקציות היא הדרך העיקרית שמאפשרת למודלים לשפה גדולים (LLMs) לקיים אינטראקציה עם כלים. תתקל לעתים קרובות בשימוש במונחים 'Function' ו-'Tool' לסירוגין כי 'functions' (בלוקים של קוד שניתן לשימוש חוזר) הם ה'כלים' שהסוכנים משתמשים בהם כדי לבצע משימות. כדי שניתן יהיה לקרוא לקוד של פונקציה, ה-LLM חייב להשוות את בקשת המשתמש לתיאור הפונקציות. לשם כך נשלחת ל-LLM סכמה המכילה את התיאורים של כל הפונקציות הזמינות. ה-LLM ואז בוחר את הפונקציה המתאימה ביותר למשימה ומחזיר את שמה ואת הטיעונים שלה. הפונקציה שנבחרה מופעלת, התגובה שלה נשלחת חזרה ל-LLM, שהופך את המידע לתשובה לבקשת המשתמש.
+קריאה לפונקציות היא הדרך העיקרית שמאפשרת למודלי שפה גדולים (LLM) לתקשר עם כלים. לעיתים קרובות תראו שמשתמשים במונחים 'פונקציה' ו'כלי' לסירוגין, משום ש'פונקציות' (בלוקים של קוד לשימוש חוזר) הם ה'כלים' שסוכנים משתמשים בהם לביצוע משימות. כדי להריץ את הקוד של פונקציה, ה־LLM צריך להשוות את בקשת המשתמש לתיאור הפונקציה. לשם כך נשלחת ל־LLM סכֵמה הכוללת את התיאורים של כל הפונקציות הזמינות. לאחר מכן ה־LLM בוחר את הפונקציה המתאימה ביותר למשימה ומחזיר את שמה ואת הארגומנטים שלה. הפונקציה שנבחרה מופעלת, התגובה שלה נשלחת בחזרה ל־LLM, והוא משתמש במידע כדי להשיב לבקשת המשתמש.
 
-כדי שמפתחים יוכלו ליישם קריאת פונקציות עבור סוכנים, תצטרכו:
+כדי שמפתחים יוכלו לממש קריאה לפונקציות עבור סוכנים, נדרשים:
 
-1. מודל LLM שתומך בקריאת פונקציות
-2. סכמה המכילה תיאורי פונקציות
-3. הקוד עבור כל פונקציה שמתוארת
+1. מודל LLM שתומך בקריאה לפונקציות
+2. סכמה הכוללת תיאורים של פונקציות
+3. הקוד של כל פונקציה שמתוארת
 
-בואו נשתמש בדוגמה של קבלת השעה הנוכחית בעיר להמחשה:
+נשתמש בדוגמה של קבלת השעה הנוכחית בעיר כדי להמחיש זאת:
 
-1. **אתחול מודל LLM שתומך בקריאת פונקציות:**
+1. **אתחלו LLM שתומך בקריאה לפונקציות:**
 
-    לא כל הדגמים תומכים בקריאת פונקציות, לכן חשוב לבדוק שה-LLM שבו אתם משתמשים תומך בכך.     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> תומך בקריאת פונקציות. נוכל להתחיל על-ידי איתחול הלקוח של Azure OpenAI. 
+    לא כל המודלים תומכים בקריאה לפונקציות, לכן חשוב לוודא שה־LLM שבו אתם משתמשים אכן תומך בכך.     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> תומך בקריאה לפונקציות. נוכל להתחיל באתחול לקוח OpenAI מול Azure OpenAI **Responses API** (נקודת הקצה היציבה `/openai/v1/` — ללא נקודת קצה `api_version` נדרשת). 
 
     ```python
-    # אתחל את לקוח Azure OpenAI
-    client = AzureOpenAI(
-        azure_endpoint = os.getenv("AZURE_AI_PROJECT_ENDPOINT"), 
-        api_key=os.getenv("AZURE_OPENAI_API_KEY"),  
-        api_version="2024-05-01-preview"
+    # Initialize the OpenAI client for Azure OpenAI (Responses API, v1 endpoint)
+    client = OpenAI(
+        base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/",
+        api_key=os.environ["AZURE_OPENAI_API_KEY"],
     )
+    deployment_name = os.environ["AZURE_OPENAI_DEPLOYMENT"]
     ```
 
-1. **יצירת סכמה של פונקציה**:
+1. **יצירת סכמת פונקציה**:
 
-    לאחר מכן נגדיר סכמה ב-JSON שמכילה את שם הפונקציה, תיאור מה הפונקציה עושה, ושמות ותיאורים של פרמטרי הפונקציה.
-    לאחר מכן נעביר סכמה זו ללקוח שנוצר קודם, יחד עם בקשת המשתמש למצוא את השעה בסן פרנסיסקו. מה שחשוב לציין הוא שקריאת כלי היא מה שמוחזר, ולא התשובה הסופית לשאלה. כפי שהוזכר קודם, ה-LLM מחזיר את שם הפונקציה שבחר למשימה ואת הטיעונים שיעברו אליה.
+    בשלב הבא נגדיר סכמת JSON שתכלול את שם הפונקציה, תיאור של פעולתה ואת השמות והתיאורים של פרמטרי הפונקציה.
+    לאחר מכן נעביר את הסכמה הזאת ללקוח שיצרנו קודם, יחד עם בקשת המשתמש לקבלת השעה בסן פרנסיסקו. חשוב לשים לב שמה שמוחזר הוא **קריאה לכלי** ולא **התשובה הסופית** לשאלה. כפי שצוין קודם, ה־LLM מחזיר את שם הפונקציה שבחר למשימה ואת הארגומנטים שיועברו אליה.
 
     ```python
-    # תיאור פונקציה לקריאה על ידי המודל
+    # Function description for the model to read (Responses API flat tool format)
     tools = [
         {
             "type": "function",
-            "function": {
-                "name": "get_current_time",
-                "description": "Get the current time in a given location",
-                "parameters": {
-                    "type": "object",
-                    "properties": {
-                        "location": {
-                            "type": "string",
-                            "description": "The city name, e.g. San Francisco",
-                        },
+            "name": "get_current_time",
+            "description": "Get the current time in a given location",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "location": {
+                        "type": "string",
+                        "description": "The city name, e.g. San Francisco",
                     },
-                    "required": ["location"],
                 },
-            }
+                "required": ["location"],
+            },
         }
     ]
     ```
    
     ```python
   
-    # הודעת המשתמש הראשונית
-    messages = [{"role": "user", "content": "What's the current time in San Francisco"}] 
-  
-    # קריאת API ראשונית: בקש מהמודל להשתמש בפונקציה
-      response = client.chat.completions.create(
-          model=deployment_name,
-          messages=messages,
-          tools=tools,
-          tool_choice="auto",
-      )
-  
-      # עבד את תגובת המודל
-      response_message = response.choices[0].message
-      messages.append(response_message)
-  
-      print("Model's response:")  
+    # Initial user message
+    messages = [{"role": "user", "content": "What's the current time in San Francisco"}]
 
-      print(response_message)
+    # First API call: Ask the model to use the function
+    response = client.responses.create(
+        model=deployment_name,
+        input=messages,
+        tools=tools,
+        tool_choice="auto",
+        store=False,
+    )
+
+    # The Responses API returns tool calls as function_call items in response.output.
+    # Append them to the conversation so the model has full context on the next turn.
+    messages += response.output
+
+    print("Model's response:")
+    print(response.output)
   
     ```
 
     ```bash
     Model's response:
-    ChatCompletionMessage(content=None, role='assistant', function_call=None, tool_calls=[ChatCompletionMessageToolCall(id='call_pOsKdUlqvdyttYB67MOj434b', function=Function(arguments='{"location":"San Francisco"}', name='get_current_time'), type='function')])
+    [ResponseFunctionToolCall(arguments='{"location":"San Francisco"}', call_id='call_pOsKdUlqvdyttYB67MOj434b', name='get_current_time', type='function_call')]
     ```
   
-1. **הקוד של הפונקציה הנדרש לביצוע המשימה:**
+1. **קוד הפונקציה הדרוש לביצוע המשימה:**
 
-    עכשיו כאשר ה-LLM בחר איזו פונקציה יש להריץ, יש ליישם ולהריץ את הקוד שמבצע את המשימה.
-    נוכל לממש את הקוד לקבלת השעה הנוכחית ב-Python. נצטרך גם לכתוב את הקוד לחלץ את השם והארגומנטים מתוך response_message כדי לקבל את התוצאה הסופית.
+    כעת, לאחר שה־LLM בחר איזו פונקציה יש להריץ, צריך לממש ולהריץ את הקוד שמבצע את המשימה.
+    נוכל לממש ב־Python את הקוד לקבלת השעה הנוכחית. נצטרך גם לכתוב קוד שיחלץ את השם ואת הארגומנטים מתוך response_message כדי לקבל את התוצאה הסופית.
 
     ```python
       def get_current_time(location):
@@ -157,33 +160,36 @@
     ```
 
      ```python
-     # טפל בקריאות לפונקציות
-      if response_message.tool_calls:
-          for tool_call in response_message.tool_calls:
-              if tool_call.function.name == "get_current_time":
-     
-                  function_args = json.loads(tool_call.function.arguments)
-     
-                  time_response = get_current_time(
-                      location=function_args.get("location")
-                  )
-     
-                  messages.append({
-                      "tool_call_id": tool_call.id,
-                      "role": "tool",
-                      "name": "get_current_time",
-                      "content": time_response,
-                  })
-      else:
-          print("No tool calls were made by the model.")  
-  
-      # קריאת API שנייה: קבל את התגובה הסופית מהמודל
-      final_response = client.chat.completions.create(
-          model=deployment_name,
-          messages=messages,
-      )
-  
-      return final_response.choices[0].message.content
+    # Handle function calls
+    tool_calls = [item for item in response.output if item.type == "function_call"]
+    if tool_calls:
+        for tool_call in tool_calls:
+            if tool_call.name == "get_current_time":
+
+                function_args = json.loads(tool_call.arguments)
+
+                time_response = get_current_time(
+                    location=function_args.get("location")
+                )
+
+                # Return the tool result as a function_call_output item
+                messages.append({
+                    "type": "function_call_output",
+                    "call_id": tool_call.call_id,
+                    "output": time_response,
+                })
+    else:
+        print("No tool calls were made by the model.")
+
+    # Second API call: Get the final response from the model
+    final_response = client.responses.create(
+        model=deployment_name,
+        input=messages,
+        tools=tools,
+        store=False,
+    )
+
+    return final_response.output_text
      ```
 
      ```bash
@@ -192,134 +198,140 @@
       The current time in San Francisco is 09:24 AM.
      ```
 
-קריאת פונקציות היא בלב רוב, אם לא כל, יישומי דפוס העיצוב לשימוש בכלים, אך יישום שלה מאפס יכול להיות מאתגר לעיתים.
-כפי שלמדנו ב-[שיעור 2](../../../02-explore-agentic-frameworks), מסגרות agentic מספקות לנו בלוקים שבנו מראש כדי ליישם שימוש בכלים.
+קריאה לפונקציות היא לב ליבו של רוב, אם לא כל, התכנון של שימוש בכלים בסוכנים, אך לעיתים המימוש שלה מאפס עשוי להיות מאתגר.
+כפי שלמדנו ב [שיעור 2](../../../02-explore-agentic-frameworks) מסגרות עבודה לסוכנים מספקות אבני בניין מוכנות מראש למימוש שימוש בכלים.
  
-## דוגמאות לשימוש בכלים עם מסגרות agentic
+## דוגמאות לשימוש בכלים עם מסגרות עבודה לסוכנים
 
-להלן כמה דוגמאות לאופן שבו ניתן ליישם את דפוס העיצוב לשימוש בכלים באמצעות מסגרות agentic שונות:
+הנה כמה דוגמאות למימוש דפוס התכנון של שימוש בכלים באמצעות מסגרות עבודה שונות לסוכנים:
 
 ### Microsoft Agent Framework
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agent Framework</a> היא מסגרת AI קוד-פתוח לבניית סוכני בינה מלאכותית. היא מפשטת את תהליך קריאת הפונקציות על-ידי כך שהיא מאפשרת להגדיר כלים כפונקציות Python עם הדקורטור `@tool`. המסגרת מטפלת בתקשורת הלוך-ושוב בין המודל לבין הקוד שלכם. היא גם מספקת גישה לכלים מובנים מראש כמו חיפוש קבצים (File Search) ומפרש קוד (Code Interpreter) דרך ה-`AzureAIProjectAgentProvider`.
+<a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a> היא מסגרת עבודה בקוד פתוח לבניית סוכני בינה מלאכותית. היא מפשטת את תהליך השימוש בקריאה לפונקציות בכך שהיא מאפשרת להגדיר כלים כפונקציות Python עם ה־ `@tool` דקורטור. המסגרת מטפלת בתקשורת הלוך ושוב בין המודל לקוד שלכם. היא גם מספקת גישה לכלים מוכנים מראש, כמו File Search ו־Code Interpreter, באמצעות `FoundryChatClient`.
 
-הדיאגרמה הבאה ממחישה את תהליך קריאת הפונקציות עם Microsoft Agent Framework:
+התרשים הבא ממחיש את תהליך הקריאה לפונקציות באמצעות Microsoft Agent Framework:
 
-![קריאת פונקציות](../../../translated_images/he/functioncalling-diagram.a84006fc287f6014.webp)
+![קריאה לפונקציות](../../../translated_images/he/functioncalling-diagram.a84006fc287f6014.webp)
 
-ב-Microsoft Agent Framework, כלים מוגדרים כפונקציות עם דקורטורים. אנו יכולים להמיר את הפונקציה `get_current_time` שראינו קודם לכלי על-ידי שימוש בדקורטור `@tool`. המסגרת תסדר באופן אוטומטי את הפונקציה ואת הפרמטרים שלה, ותייצר את הסכמה שתשלח ל-LLM.
+ב־Microsoft Agent Framework, הכלים מוגדרים כפונקציות עם דקורטור. נוכל להפוך את ה־ `get_current_time` פונקציה שראינו קודם לכלי באמצעות ה־ `@tool` דקורטור. המסגרת תבצע סריאליזציה אוטומטית של הפונקציה והפרמטרים שלה, ותיצור את הסכמה שתישלח ל־LLM.
 
 ```python
+import os
 from agent_framework import tool
-from agent_framework.azure import AzureAIProjectAgentProvider
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-@tool
+@tool(approval_mode="never_require")
 def get_current_time(location: str) -> str:
     """Get the current time for a given location"""
     ...
 
-# צור את הלקוח
-provider = AzureAIProjectAgentProvider(credential=AzureCliCredential())
+# Create the client
+provider = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
 
-# צור סוכן והרץ אותו באמצעות הכלי
-agent = await provider.create_agent(name="TimeAgent", instructions="Use available tools to answer questions.", tools=get_current_time)
+# Create an agent and run with the tool
+agent = provider.as_agent(name="TimeAgent", instructions="Use available tools to answer questions.", tools=get_current_time)
 response = await agent.run("What time is it?")
 ```
-  
-### Azure AI Agent Service
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Azure AI Agent Service</a> היא מסגרת סוכנים חדשה יותר שמטרתה להעצים מפתחים לבנות, לפרוס ולשכפל סוכני בינה איכותיים ומורחבים בצורה מאובטחת, ללא צורך בניהול המשאבים המחשוביים והאחסון הבסיסיים. היא שימושית במיוחד לאפליקציות ארגוניות שכן היא שירות מנוהל לחלוטין ברמת אבטחה ארגונית.
+#### כלים משרת MCP
 
-בהשוואה לפיתוח ישיר עם API של LLM, Azure AI Agent Service מספקת כמה יתרונות, כולל:
+הכלים אינם חייבים להיות פונקציות בקוד שלכם. שרת שתומך ב־Model Context Protocol (MCP, שנלמד עליו ב [שיעור 11](../11-agentic-protocols/README.md)) מפרסם את הכלים שלו יחד עם הסכמות שלהם, והמסגרת יכולה לטעון אותם באותה דרך שבה היא מבצעת סריאליזציה של פונקציה עם דקורטור. `MCPStreamableHTTPTool` מתחבר לשרת כזה באמצעות HTTP, קורא את סכמות הכלים ומציע אותם למודל לצד כלים מקומיים.
 
-- קריאה אוטומטית לכלים – אין צורך לנתח קריאת כלי, להפעיל את הכלי ולנהל את התגובה; כל זאת מתבצע כעת בצד השרת
-- ניהול נתונים מאובטח – במקום לנהל את מצב השיחה בעצמכם, ניתן להסתמך על threads לאחסון כל המידע הדרוש
-- כלים מוכנים לשימוש – כלים שניתן להשתמש בהם כדי לאינטראקט עם מקורות הנתונים שלכם, כגון Bing, Azure AI Search ו-Azure Functions.
+הדוגמה שלהלן משתמשת בשרת חיפוש האינטרנט שמתארח על ידי <a href="https://keenable.ai" target="_blank">Keenable</a>. אפשר להשתמש בו בחינם, ללא חשבון או מפתח API (הבקשות מוגבלות לפי כתובת IP), ולכן פרטי ההתחברות היחידים שתצטרכו הם אלה של המודל שלכם. כמו בכל כלי מרוחק, השאילתות שהמודל יוצר נשלחות לשרת הזה.
 
-הכלים הזמינים ב-Azure AI Agent Service ניתנים לחלוקה לשתי קטגוריות:
+```python
+from agent_framework import MCPStreamableHTTPTool
 
-1. כלים לידע:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/bing-grounding?tabs=python&pivots=overview" target="_blank">עיגון עם חיפוש Bing</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/file-search?tabs=python&pivots=overview" target="_blank">חיפוש קבצים</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-ai-search?tabs=azurecli%2Cpython&pivots=overview-azure-ai-search" target="_blank">Azure AI Search</a>
-
-2. כלים לפעולה:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/function-calling?tabs=python&pivots=overview" target="_blank">קריאת פונקציות</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/code-interpreter?tabs=python&pivots=overview" target="_blank">מפרש קוד</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/openapi-spec?tabs=python&pivots=overview" target="_blank">כלים המוגדרים ב-OpenAPI</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-functions?pivots=overview" target="_blank">Azure Functions</a>
-
-שירות הסוכנים מאפשר לנו להשתמש בכלים אלה יחד כ-`toolset`. הוא גם מנצל `threads` שמתעדים את היסטוריית ההודעות משיחה מסוימת.
-
-דמיינו שאתם נציגי מכירות בחברה בשם Contoso. אתם רוצים לפתח סוכן שיחה שיכול לענות על שאלות אודות נתוני המכירות שלכם.
-
-התמונה הבאה ממחישה כיצד ניתן להשתמש ב-Azure AI Agent Service כדי לנתח את נתוני המכירות שלכם:
-
-![שירות סוכני בפעולה](../../../translated_images/he/agent-service-in-action.34fb465c9a84659e.webp)
-
-כדי להשתמש בכלים אלה עם השירות ניתן ליצור לקוח ולהגדיר כלי או toolset. ליישום מעשי ניתן להשתמש בקוד Python הבא. ה-LLM יוכל להסתכל על ה-toolset ולהחליט האם להשתמש בפונקציה שיצר המשתמש, `fetch_sales_data_using_sqlite_query`, או במפרש הקוד המובנה בהתאם לבקשת המשתמש.
-
-```python 
-import os
-from azure.ai.projects import AIProjectClient
-from azure.identity import DefaultAzureCredential
-from fetch_sales_data_functions import fetch_sales_data_using_sqlite_query # הפונקציה fetch_sales_data_using_sqlite_query שנמצאת בקובץ fetch_sales_data_functions.py.
-from azure.ai.projects.models import ToolSet, FunctionTool, CodeInterpreterTool
-
-project_client = AIProjectClient.from_connection_string(
-    credential=DefaultAzureCredential(),
-    conn_str=os.environ["PROJECT_CONNECTION_STRING"],
+web_search = MCPStreamableHTTPTool(
+    name="Keenable web search",
+    url="https://api.keenable.ai/mcp",
 )
 
-# אתחול ערכת כלים
-toolset = ToolSet()
-
-# אתחול סוכן שמפעיל פונקציות עם הפונקציה fetch_sales_data_using_sqlite_query והוספתו לערכת הכלים
-fetch_data_function = FunctionTool(fetch_sales_data_using_sqlite_query)
-toolset.add(fetch_data_function)
-
-# אתחול כלי מפרש הקוד והוספתו לערכת הכלים.
-code_interpreter = code_interpreter = CodeInterpreterTool()
-toolset.add(code_interpreter)
-
-agent = project_client.agents.create_agent(
-    model="gpt-4o-mini", name="my-agent", instructions="You are helpful agent", 
-    toolset=toolset
-)
+# Connecting loads the server's tool schemas; the agent decides when to call them
+async with web_search:
+    agent = provider.as_agent(
+        name="ResearchAgent",
+        instructions="Use available tools to answer questions.",
+        tools=[web_search],
+    )
+    response = await agent.run("What is new in the latest Python release?")
+    print(response.text)
 ```
 
-## מהם השיקולים המיוחדים לשימוש בדפוס העיצוב לשימוש בכלים כדי לבנות סוכני בינה אמינים?
+השרת מפרסם שני כלים, `search_web_pages` וגם `fetch_page_content`. כששאלה דורשת מידע עדכני, המודל קורא ל־ `search_web_pages`, מקבל כותרות, כתובות URL וקטעי טקסט, וכותב מהם את התשובה — באותה לולאה כמו בדוגמה `get_current_time` שלמעלה.
+  
+### Microsoft Foundry Agent Service
 
-דאגה נפוצה לגבי SQL שנוצר באופן דינמי על-ידי LLMs היא אבטחה, במיוחד הסיכון של SQL injection או פעולות זדוניות, כגון מחיקה או מניפולציה של בסיס הנתונים. בעוד שדאגות אלה מוצדקות, ניתן להפחית אותן ביעילות על-ידי קביעת הרשאות גישה למסד הנתונים כראוי. עבור רוב מסדי הנתונים זה כולל קונפיגורציה של מסד הנתונים במצב קריאה בלבד. עבור שירותי מסדי נתונים כמו PostgreSQL או Azure SQL, יש להקצות לאפליקציה תפקיד קריאה בלבד (SELECT).
+[Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) הוא שירות מנוהל, לא מסגרת עבודה נוספת לסוכנים. חשוב היכן הכלי רץ: Foundry מריץ כלים מתארחים, כגון Code Interpreter, ואילו על היישום שלכם להריץ קריאה לפונקציה מותאמת אישית ולהחזיר את התוצאה שלה. שיחה יכולה לשמור את ההיסטוריה לאורך תורות; אין צורך ב־thread/וב־run API הקלאסי.
 
-הרצת האפליקציה בסביבה מאובטחת מחזקת עוד יותר את ההגנה. בתרחישים ארגוניים, הנתונים בדרך כלל מופקים ומעובדים ממערכות תפעוליות אל מסד נתונים לקריאה בלבד או לאחסון נתונים (data warehouse) עם סכימה ידידותית למשתמש. גישה זו מבטיחה שהנתונים מאובטחים, מותאמים לביצועים ונגישים, וכי לאפליקציה יש גישה מוגבלת לקריאה בלבד.
+דמיינו אנליסט מכירות ב־Contoso. פונקציה מקומית יכולה לאחזר נתוני מכירות מורשים. לאחר מכן, כלי מתארח יכול לנתח את הנתונים האלה בלי להריץ קוד שנוצר על ידי המודל בתחנת העבודה של האנליסט.
 
-## קודי דוגמה
+![השירות לסוכנים בפעולה](../../../translated_images/he/agent-service-in-action.34fb465c9a84659e.webp)
+
+הדוגמה הבאה מבודדת את שלב הניתוח באמצעות נתונים סינתטיים. היא קוראת ישירות ל־Responses API של הפרויקט, בלי ליצור סוכן מתמשך. [Code Interpreter](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/code-interpreter) דורש מודל ואזור נתמכים, ועשוי להיות כרוך בחיוב נפרד עבור קונטיינר. הוא **אינו** נדרש למחברת של השיעור.
+
+```python
+import os
+
+from azure.ai.projects import AIProjectClient
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
+
+load_dotenv()
+credential = AzureCliCredential(tenant_id=os.getenv("AZURE_TENANT_ID") or "")
+with AIProjectClient(endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"], credential=credential) as project:
+    with project.get_openai_client() as client:
+        response = client.responses.create(
+            model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+            tools=[{"type": "code_interpreter", "container": {"type": "auto"}}],
+            input="Use Python to calculate the mean of these quarterly sales figures: 120, 135, 128, 157.",
+        )
+        print(response.output_text)
+```
+
+## אילו שיקולים מיוחדים יש להביא בחשבון כשמשתמשים בדפוס התכנון של שימוש בכלים כדי לבנות סוכני בינה מלאכותית אמינים?
+
+חשש נפוץ בנוגע ל־SQL שנוצר באופן דינמי על ידי LLMs הוא אבטחה, ובפרט הסיכון להזרקת SQL או לפעולות זדוניות, כגון מחיקת מסד הנתונים או שינוי שלו. החששות האלה מוצדקים, אך אפשר לצמצם אותם ביעילות באמצעות הגדרה נכונה של הרשאות הגישה למסד הנתונים. ברוב מסדי הנתונים הדבר כולל הגדרת מסד הנתונים לקריאה בלבד. בשירותי מסדי נתונים כמו PostgreSQL או Azure SQL, יש להקצות ליישום תפקיד לקריאה בלבד מסוג (SELECT) .
+
+הרצת היישום בסביבה מאובטחת מגבירה עוד יותר את ההגנה. בתרחישים ארגוניים, נתונים נשלפים בדרך כלל ממערכות תפעוליות ומעובדים למסד נתונים לקריאה בלבד או למחסן נתונים עם סכֵמה ידידותית למשתמש. גישה זו מבטיחה שהנתונים מאובטחים, מותאמים לביצועים ולנגישות, ושגישת היישום מוגבלת לקריאה בלבד.
+
+## קודים לדוגמה
+
+השלימו את [הגדרת מחברת Foundry](../00-course-setup/README.md#verify-your-setup). מחברת Python משתמשת בפונקציות כלים מקומיות; אין צורך בשרת כלים מרוחק או במפתח API של מודל.
 
 - Python: [Agent Framework](./code_samples/04-python-agent-framework.ipynb)
 - .NET: [Agent Framework](./code_samples/04-dotnet-agent-framework.md)
 
-## יש לך שאלות נוספות לגבי דפוסי העיצוב לשימוש בכלים?
+## יש לכם שאלות נוספות על דפוסי התכנון של שימוש בכלים?
 
-הצטרפו ל-[Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) כדי להיפגש עם לומדים נוספים, להשתתף בשעות מענה ולקבל תשובות על שאלותיכם בנושא סוכני בינה מלאכותית.
+הצטרפו לשרת ה־ [Discord של Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) כדי לפגוש לומדים אחרים, להשתתף בשעות קבלה ולקבל תשובות לשאלות שלכם על סוכני בינה מלאכותית.
 
 ## משאבים נוספים
 
-- <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">סדנת Azure AI Agents Service</a>
-- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">סדנת Contoso Creative Writer עבור סוכני Multi-Agent</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">סקירת Microsoft Agent Framework</a>
+- <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">סדנה בנושא Azure AI Agents Service</a>
+- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">סדנה בנושא סוכני כתיבה יצירתית מרובים של Contoso</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">סקירה כללית של Microsoft Agent Framework</a>
 
-## שיעור קודם
+## בדיקת עשן של הסוכן הזה (רשות)
 
-[הבנת דפוסי עיצוב סוכניים](../03-agentic-design-patterns/README.md)
+אחרי שתלמדו לפרוס סוכנים ב [שיעור 16](../16-deploying-scalable-agents/README.md), תוכלו לבצע בדיקת עשן של הסוכן מהשיעור הזה: `TravelToolAgent` (האם הוא עדיין קורא לכלים שלו ומשיב?) באמצעות [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json). ראו [`tests/README.md`](../tests/README.md) כיצד להריץ אותו.
+
+## השיעור הקודם
+
+[היכרות עם דפוסי תכנון של סוכנים](../03-agentic-design-patterns/README.md)
 
 ## השיעור הבא
-[סוכני RAG](../05-agentic-rag/README.md)
+
+[RAG סוכני](../05-agentic-rag/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-הצהרת אי-אחריות:
-מסמך זה תורגם באמצעות שירות תרגום בינה מלאכותית [Co-op Translator](https://github.com/Azure/co-op-translator). אף שאנו שואפים לדיוק, יש לשים לב כי תרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש לראות במסמך המקורי בשפתו כמקור הסמכותי. לגבי מידע קריטי, מומלץ להסתייע בתרגום מקצועי שנערך על ידי מתרגם אנושי. איננו נושאים באחריות לכל אי-הבנה או פרשנות שגויה הנובעת משימוש בתרגום זה.
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

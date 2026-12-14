@@ -1,95 +1,97 @@
-[![Proiectare Multi-agent](../../../translated_images/ro/lesson-9-thumbnail.38059e8af1a5b71d.webp)](https://youtu.be/His9R6gw6Ec?si=3_RMb8VprNvdLRhX)
+[![Proiectare multi-agent](../../../translated_images/ro/lesson-9-thumbnail.38059e8af1a5b71d.webp)](https://youtu.be/His9R6gw6Ec?si=3_RMb8VprNvdLRhX)
 
-> _(Faceți clic pe imaginea de mai sus pentru a vizualiza videoclipul acestei lecții)_
-# Metacogniție în agenții AI
+> _(Faceți clic pe imaginea de mai sus pentru a viziona videoclipul acestei lecții)_
+# Metacogniția în agenții AI
 
 ## Introducere
 
-Bine ați venit la lecția despre metacogniție în agenții AI! Acest capitol este conceput pentru începători care sunt curioși despre cum agenții AI își pot reflecta propriile procese de gândire. La sfârșitul acestei lecții, veți înțelege conceptele cheie și veți fi echipați cu exemple practice pentru a aplica metacogniția în proiectarea agenților AI.
+[Notebookul Python](./code_samples/09-python-agent-framework.ipynb) rulează într-un proiect Foundry folosind autentificarea prin CLI. Urmați [instrucțiunile de configurare a cursului](../00-course-setup/README.md#verify-your-setup); cheia API afișată într-un exemplu separat mai jos nu este necesară pentru notebook.
+
+Bine ați venit la lecția despre metacogniția în agenții AI! Acest capitol este conceput pentru începătorii curioși să afle cum pot agenții AI să reflecteze asupra propriilor procese de gândire. La finalul acestei lecții, veți înțelege conceptele-cheie și veți avea la dispoziție exemple practice pentru a aplica metacogniția în proiectarea agenților AI.
 
 ## Obiective de învățare
 
-După finalizarea acestei lecții, veți putea:
+După ce finalizați această lecție, veți putea:
 
-1. Înțelege implicațiile buclelor de raționament în definițiile agenților.
-2. Folosi tehnici de planificare și evaluare pentru a ajuta agenții să se autocorecteze.
-3. Crea proprii agenți capabili să manipuleze cod pentru a îndeplini sarcini.
+1. Să înțelegeți implicațiile buclelor de raționament în definițiile agenților.
+2. Să folosiți tehnici de planificare și evaluare pentru a ajuta agenții care se autocorectează.
+3. Să vă creați propriii agenți capabili să manipuleze codul pentru a îndeplini sarcini.
 
 ## Introducere în metacogniție
 
-Metacogniția se referă la procesele cognitive de ordin superior care implică gândirea despre propria gândire. Pentru agenții AI, asta înseamnă a putea evalua și ajusta acțiunile pe baza autocunoașterii și a experiențelor trecute. Metacogniția, sau „gândirea despre gândire”, este un concept important în dezvoltarea sistemelor agentice AI. Implică ca sistemele AI să fie conștiente de propriile procese interne și să poată monitoriza, regla și adapta comportamentul în consecință. La fel cum facem și noi atunci când citim atmosfera sau privim o problemă. Această autocunoaștere poate ajuta sistemele AI să ia decizii mai bune, să identifice erori și să își îmbunătățească performanța în timp — reîntorcându-ne din nou la testul Turing și la dezbaterea dacă AI va prelua controlul.
+Metacogniția se referă la procese cognitive de ordin superior care presupun să reflectăm asupra propriului mod de a gândi. Pentru agenții AI, aceasta înseamnă capacitatea de a-și evalua și ajusta acțiunile pe baza conștiinței de sine și a experiențelor anterioare. Metacogniția, sau „gândirea despre gândire”, este un concept important în dezvoltarea sistemelor AI agentice. Ea presupune ca sistemele AI să fie conștiente de propriile procese interne și să-și poată monitoriza, regla și adapta comportamentul în consecință. La fel cum facem noi când citim atmosfera unei încăperi sau analizăm o problemă. Această conștiință de sine poate ajuta sistemele AI să ia decizii mai bune, să identifice erorile și să-și îmbunătățească performanța în timp — făcând din nou legătura cu testul Turing și cu dezbaterea despre dacă AI va ajunge să preia controlul.
 
-În contextul sistemelor agentice AI, metacogniția poate ajuta la abordarea mai multor provocări, cum ar fi:
-- Transparență: Asigurarea faptului că sistemele AI își pot explica raționamentul și deciziile.
-- Raționament: Îmbunătățirea capacității sistemelor AI de a sintetiza informații și de a lua decizii solide.
-- Adaptare: Permiterea sistemelor AI să se ajusteze la medii noi și la condiții în schimbare.
+În contextul sistemelor AI agentice, metacogniția poate contribui la abordarea mai multor provocări, precum:
+- Transparență: Asigurarea faptului că sistemele AI își pot explica raționamentele și deciziile.
+- Raționament: Îmbunătățirea capacității sistemelor AI de a sintetiza informații și de a lua decizii bine fundamentate.
+- Adaptare: Permite sistemelor AI să se adapteze la medii noi și la condiții în schimbare.
 - Percepție: Îmbunătățirea acurateței sistemelor AI în recunoașterea și interpretarea datelor din mediul lor.
 
 ### Ce este metacogniția?
 
-Metacogniția, sau „gândirea despre gândire”, este un proces cognitiv de ordin superior care implică conștientizarea de sine și autoreglarea proceselor cognitive proprii. În domeniul AI, metacogniția îi permite agenților să își evalueze și să își adapteze strategiile și acțiunile, conducând la îmbunătățirea capacităților de rezolvare a problemelor și de luare a deciziilor. Prin înțelegerea metacogniției, puteți proiecta agenți AI care nu sunt doar mai inteligenți, dar și mai adaptabili și eficienți. În metacogniția autentică, ați vedea AI-ul raționând în mod explicit despre propriul său raționament.
+Metacogniția, sau „gândirea despre gândire”, este un proces cognitiv de ordin superior care presupune conștiință de sine și autoreglarea propriilor procese cognitive. În domeniul AI, metacogniția le permite agenților să-și evalueze și să-și adapteze strategiile și acțiunile, ceea ce duce la îmbunătățirea capacităților de rezolvare a problemelor și de luare a deciziilor. Înțelegând metacogniția, puteți proiecta agenți AI care nu sunt doar mai inteligenți, ci și mai adaptabili și mai eficienți. În cazul metacogniției autentice, AI-ul ar raționa explicit asupra propriului raționament.
 
-Exemplu: „Am prioritizat zboruri mai ieftine pentru că… s-ar putea să ratez zboruri directe, așa că voi verifica din nou.”  
-Urmărirea modului sau motivului pentru care a ales o anumită rută.
-- Observarea faptului că a făcut greșeli pentru că s-a bazat excesiv pe preferințele utilizatorului din ultima dată, așa că își modifică strategia de luare a deciziilor, nu doar recomandarea finală.
-- Diagnosticarea unor tipare precum: „Ori de câte ori văd că utilizatorul menționează «prea aglomerat», nu ar trebui doar să elimin anumite atracții, ci să reflectez asupra faptului că metoda mea de a alege «atracțiile de top» este defectuoasă dacă le ordonez întotdeauna după popularitate.”
+Exemplu: „Am prioritizat zborurile mai ieftine pentru că… S-ar putea să ratez zborurile directe, așa că hai să verific din nou.”
+Urmărirea modului sau a motivului pentru care a ales o anumită rută.
+- Observarea faptului că a făcut greșeli bazându-se prea mult pe preferințele utilizatorului din data trecută, astfel că își modifică strategia de luare a deciziilor, nu doar recomandarea finală.
+- Diagnosticarea unor tipare precum: „Ori de câte ori văd că utilizatorul spune «prea aglomerat», nu ar trebui doar să elimin anumite atracții, ci și să reflectez asupra faptului că metoda mea de selectare a «atracțiilor de top» este greșită dacă le ordonez mereu după popularitate.”
 
 ### Importanța metacogniției în agenții AI
 
-Metacogniția joacă un rol crucial în proiectarea agenților AI din mai multe motive:
+Metacogniția joacă un rol esențial în proiectarea agenților AI din mai multe motive:
 
 ![Importanța metacogniției](../../../translated_images/ro/importance-of-metacognition.b381afe9aae352f7.webp)
 
-- Auto-reflecție: Agenții își pot evalua propria performanță și pot identifica zone pentru îmbunătățire.
-- Adaptabilitate: Agenții își pot modifica strategiile pe baza experiențelor trecute și a mediilor în schimbare.
-- Corectarea erorilor: Agenții pot detecta și corecta erorile în mod autonom, conducând la rezultate mai precise.
-- Managementul resurselor: Agenții pot optimiza utilizarea resurselor, cum ar fi timpul și puterea de calcul, prin planificarea și evaluarea acțiunilor lor.
+- Auto-reflecție: Agenții își pot evalua propria performanță și pot identifica domeniile care necesită îmbunătățiri.
+- Adaptabilitate: Agenții își pot modifica strategiile pe baza experiențelor anterioare și a mediilor în schimbare.
+- Corectarea erorilor: Agenții pot detecta și corecta erorile în mod autonom, obținând rezultate mai precise.
+- Gestionarea resurselor: Agenții pot optimiza utilizarea resurselor, precum timpul și puterea de calcul, planificându-și și evaluându-și acțiunile.
 
 ## Componentele unui agent AI
 
-Înainte de a aprofunda procesele metacognitive, este esențial să înțelegem componentele de bază ale unui agent AI. Un agent AI constă de obicei din:
+Înainte de a aprofunda procesele metacognitive, este esențial să înțelegem componentele de bază ale unui agent AI. Un agent AI constă, de obicei, din:
 
-- Personalitate: Personalitatea și caracteristicile agentului, care definesc modul în care interacționează cu utilizatorii.
-- Instrumente: Capabilitățile și funcțiile pe care agentul le poate îndeplini.
-- Competențe: Cunoștințele și expertiza pe care agentul le posedă.
+- Persona: Personalitatea și caracteristicile agentului, care definesc modul în care interacționează cu utilizatorii.
+- Instrumente: Capacitățile și funcțiile pe care le poate îndeplini agentul.
+- Competențe: Cunoștințele și expertiza pe care le deține agentul.
 
-Aceste componente lucrează împreună pentru a crea o „unitate de expertiză” care poate îndeplini sarcini specifice.
+Aceste componente lucrează împreună pentru a crea o „unitate de expertiză” capabilă să îndeplinească sarcini specifice.
 
 **Exemplu**:
-Luați în considerare un agent de călătorii, servicii de agenție care nu doar îți planifică vacanța, dar își ajustează și traseul pe baza datelor în timp real și a experiențelor anterioare ale clienților.
+Să luăm un agent de turism: un serviciu de agent care nu doar vă planifică vacanța, ci își ajustează și traseul pe baza datelor în timp real și a experiențelor anterioare ale clienților.
 
-### Exemplu: Metacogniție într-un serviciu de agenție de călătorii
+### Exemplu: Metacogniția într-un serviciu de agent de turism
 
-Imaginați-vă că proiectați un serviciu de agenție de călătorii bazat pe AI. Acest agent, „Agent de călătorii”, îi asistă pe utilizatori în planificarea vacanțelor. Pentru a încorpora metacogniția, Agentul de călătorii trebuie să evalueze și să își ajusteze acțiunile pe baza autocunoașterii și a experiențelor trecute. Iată cum ar putea juca un rol metacogniția:
+Imaginați-vă că proiectați un serviciu de agent de turism bazat pe AI. Acest agent, „Travel Agent”, îi ajută pe utilizatori să-și planifice vacanțele. Pentru a integra metacogniția, Travel Agent trebuie să-și evalueze și să-și ajusteze acțiunile pe baza conștiinței de sine și a experiențelor anterioare. Iată cum ar putea interveni metacogniția:
 
 #### Sarcina curentă
 
 Sarcina curentă este să ajute un utilizator să planifice o călătorie la Paris.
 
-#### Pași pentru finalizarea sarcinii
+#### Pașii pentru îndeplinirea sarcinii
 
-1. **Colectarea preferințelor utilizatorului**: Întrebați utilizatorul despre datele călătoriei, buget, interese (de ex., muzee, gastronomie, cumpărături) și orice cerințe specifice.
-2. **Recuperarea informațiilor**: Căutați opțiuni de zbor, cazări, atracții și restaurante care corespund preferințelor utilizatorului.
-3. **Generarea de recomandări**: Oferiți un itinerar personalizat cu detalii despre zboruri, rezervări la hotel și activități sugerate.
-4. **Ajustarea pe baza feedback-ului**: Cereți utilizatorului feedback privind recomandările și faceți ajustările necesare.
+1. **Colectarea preferințelor utilizatorului**: Întrebați utilizatorul despre datele călătoriei, buget, interese (de exemplu, muzee, gastronomie, cumpărături) și orice cerințe speciale.
+2. **Obținerea informațiilor**: Căutați opțiuni de zbor, unități de cazare, atracții și restaurante care corespund preferințelor utilizatorului.
+3. **Generarea recomandărilor**: Oferiți un itinerar personalizat, cu detalii despre zboruri, rezervări hoteliere și activități sugerate.
+4. **Ajustarea pe baza feedbackului**: Solicitați utilizatorului feedback despre recomandări și efectuați ajustările necesare.
 
 #### Resurse necesare
 
-- Acces la baze de date pentru rezervări zboruri și hoteluri.
-- Informații despre atracțiile și restaurantele pariziene.
-- Date de feedback ale utilizatorilor din interacțiunile anterioare.
+- Acces la baze de date pentru rezervarea zborurilor și hotelurilor.
+- Informații despre atracțiile și restaurantele din Paris.
+- Date despre feedbackul utilizatorilor din interacțiunile anterioare.
 
 #### Experiență și auto-reflecție
 
-Agentul de călătorii folosește metacogniția pentru a-și evalua performanța și a învăța din experiențele trecute. De exemplu:
+Travel Agent folosește metacogniția pentru a-și evalua performanța și a învăța din experiențele anterioare. De exemplu:
 
-1. **Analiza feedback-ului utilizatorilor**: Agentul de călătorii revizuiește feedback-ul utilizatorilor pentru a determina ce recomandări au fost bine primite și care nu. Își ajustează sugestiile viitoare în consecință.
-2. **Adaptabilitate**: Dacă un utilizator a menționat anterior că nu-i plac locurile aglomerate, Agentul de călătorii va evita recomandarea locurilor turistice populare în orele de vârf în viitor.
-3. **Corectarea erorilor**: Dacă Agentul de călătorii a făcut o greșeală într-o rezervare anterioară, cum ar fi sugerarea unui hotel complet rezervat, învață să verifice disponibilitatea mai riguros înainte de a face recomandări.
+1. **Analizarea feedbackului utilizatorilor**: Travel Agent analizează feedbackul utilizatorilor pentru a determina care recomandări au fost apreciate și care nu. Își ajustează în consecință sugestiile viitoare.
+2. **Adaptabilitate**: Dacă un utilizator a menționat anterior că nu-i plac locurile aglomerate, pe viitor Travel Agent va evita să recomande obiective turistice populare în orele de vârf.
+3. **Corectarea erorilor**: Dacă Travel Agent a făcut o greșeală la o rezervare anterioară, de exemplu, sugerând un hotel complet rezervat, învață să verifice disponibilitatea mai riguros înainte de a face recomandări.
 
 #### Exemplu practic pentru dezvoltatori
 
-Iată un exemplu simplificat despre cum ar putea arăta codul Agentului de călătorii atunci când încorporează metacogniția:
+Iată un exemplu simplificat al codului Travel Agent, care integrează metacogniția:
 
 ```python
 class Travel_Agent:
@@ -101,7 +103,7 @@ class Travel_Agent:
         self.user_preferences = preferences
 
     def retrieve_information(self):
-        # Caută zboruri, hoteluri și atracții în funcție de preferințe
+        # Search for flights, hotels, and attractions based on preferences
         flights = search_flights(self.user_preferences)
         hotels = search_hotels(self.user_preferences)
         attractions = search_attractions(self.user_preferences)
@@ -114,10 +116,10 @@ class Travel_Agent:
 
     def adjust_based_on_feedback(self, feedback):
         self.experience_data.append(feedback)
-        # Analizează feedback-ul și ajustează recomandările viitoare
+        # Analyze feedback and adjust future recommendations
         self.user_preferences = adjust_preferences(self.user_preferences, feedback)
 
-# Exemplu de utilizare
+# Example usage
 travel_agent = Travel_Agent()
 preferences = {
     "destination": "Paris",
@@ -134,68 +136,68 @@ travel_agent.adjust_based_on_feedback(feedback)
 
 #### De ce contează metacogniția
 
-- **Auto-reflecție**: Agenții își pot analiza performanța și pot identifica zone pentru îmbunătățire.
-- **Adaptabilitate**: Agenții își pot modifica strategiile pe baza feedback-ului și a condițiilor în schimbare.
+- **Auto-reflecție**: Agenții își pot analiza performanța și pot identifica domeniile care necesită îmbunătățiri.
+- **Adaptabilitate**: Agenții își pot modifica strategiile pe baza feedbackului și a condițiilor în schimbare.
 - **Corectarea erorilor**: Agenții pot detecta și corecta greșelile în mod autonom.
-- **Managementul resurselor**: Agenții pot optimiza utilizarea resurselor, cum ar fi timpul și puterea de calcul.
+- **Gestionarea resurselor**: Agenții pot optimiza utilizarea resurselor, precum timpul și puterea de calcul.
 
-Prin încorporarea metacogniției, Agentul de călătorii poate oferi recomandări de călătorie mai personalizate și mai precise, îmbunătățind experiența generală a utilizatorului.
+Integrând metacogniția, Travel Agent poate oferi recomandări de călătorie mai personalizate și mai precise, îmbunătățind experiența generală a utilizatorului.
 
 ---
 
-## 2. Planificarea agenților
+## 2. Planificarea în agenți
 
-Planificarea este o componentă critică a comportamentului unui agent AI. Aceasta implică conturarea pașilor necesari pentru a atinge un scop, luând în considerare starea curentă, resursele și posibilele obstacole.
+Planificarea este o componentă esențială a comportamentului agenților AI. Ea presupune stabilirea etapelor necesare pentru atingerea unui obiectiv, ținând cont de starea curentă, de resurse și de posibilele obstacole.
 
 ### Elemente ale planificării
 
 - **Sarcina curentă**: Definiți clar sarcina.
-- **Pași pentru finalizarea sarcinii**: Împărțiți sarcina în pași gestionabili.
+- **Pașii pentru îndeplinirea sarcinii**: Împărțiți sarcina în pași gestionabili.
 - **Resurse necesare**: Identificați resursele necesare.
-- **Experiență**: Utilizați experiențele anterioare pentru a informa planificarea.
+- **Experiență**: Folosiți experiențele anterioare pentru a fundamenta planificarea.
 
 **Exemplu**:
-Iată pașii pe care Agentul de călătorii trebuie să îi urmeze pentru a ajuta un utilizator să își planifice călătoria în mod eficient:
+Iată pașii pe care trebuie să-i urmeze Travel Agent pentru a ajuta eficient un utilizator să-și planifice călătoria:
 
-### Pași pentru Agentul de călătorii
+### Pașii pentru Travel Agent
 
 1. **Colectarea preferințelor utilizatorului**
-   - Întrebați utilizatorul detalii despre datele de călătorie, buget, interese și orice cerințe specifice.
-   - Exemple: "Când plănuiți să călătoriți?" "Care este intervalul dumneavoastră de buget?" "Ce activități vă plac în vacanță?"
+   - Întrebați utilizatorul despre datele călătoriei, buget, interese și orice cerințe speciale.
+   - Exemple: „Când plănuiți să călătoriți?” „Care este intervalul bugetului dumneavoastră?” „Ce activități vă plac în vacanță?”
 
-2. **Recuperarea informațiilor**
+2. **Obținerea informațiilor**
    - Căutați opțiuni de călătorie relevante pe baza preferințelor utilizatorului.
-   - **Zboruri**: Căutați zboruri disponibile în limita bugetului utilizatorului și în datele preferate.
+   - **Zboruri**: Căutați zboruri disponibile care se încadrează în bugetul utilizatorului și în datele preferate pentru călătorie.
    - **Cazări**: Găsiți hoteluri sau proprietăți de închiriat care corespund preferințelor utilizatorului privind locația, prețul și facilitățile.
-   - **Atracții și restaurante**: Identificați atracții, activități și opțiuni culinare populare care se aliniază intereselor utilizatorului.
+   - **Atracții și restaurante**: Identificați atracții populare, activități și opțiuni de restaurante care se potrivesc intereselor utilizatorului.
 
 3. **Generarea recomandărilor**
-   - Compilați informațiile recuperate într-un itinerar personalizat.
-   - Furnizați detalii precum opțiuni de zbor, rezervări la hotel și activități sugerate, asigurându-vă că adaptați recomandările la preferințele utilizatorului.
+   - Compilați informațiile obținute într-un itinerar personalizat.
+   - Oferiți detalii precum opțiuni de zbor, rezervări hoteliere și activități sugerate, asigurându-vă că recomandările sunt adaptate preferințelor utilizatorului.
 
 4. **Prezentarea itinerarului utilizatorului**
-   - Distribuiți itinerarul propus utilizatorului pentru revizuire.
-   - Exemplu: "Iată un itinerar sugerat pentru călătoria dvs. la Paris. Include detalii despre zboruri, rezervări la hotel și o listă de activități și restaurante recomandate. Spuneți-mi ce părere aveți!"
+   - Prezentați utilizatorului itinerarul propus pentru a-l analiza.
+   - Exemplu: „Iată un itinerar sugerat pentru călătoria dumneavoastră la Paris. Include detalii despre zboruri, rezervări la hotel și o listă de activități și restaurante recomandate. Spuneți-mi ce părere aveți!”
 
-5. **Colectarea feedback-ului**
-   - Cereți utilizatorului feedback privind itinerarul propus.
-   - Exemple: "Vă plac opțiunile de zbor?" "Hotelul este potrivit pentru nevoile dvs.?" "Există activități pe care doriți să le adăugați sau să le eliminați?"
+5. **Colectarea feedbackului**
+   - Solicitați utilizatorului feedback despre itinerarul propus.
+   - Exemple: „Vă plac opțiunile de zbor?” „Hotelul corespunde nevoilor dumneavoastră?” „Există activități pe care ați dori să le adăugați sau să le eliminați?”
 
-6. **Ajustarea pe baza feedback-ului**
-   - Modificați itinerarul pe baza feedback-ului utilizatorului.
-   - Faceți schimbările necesare la recomandările de zbor, cazare și activități pentru a se potrivi mai bine preferințelor utilizatorului.
+6. **Ajustarea pe baza feedbackului**
+   - Modificați itinerarul pe baza feedbackului utilizatorului.
+   - Efectuați modificările necesare la recomandările privind zborurile, cazarea și activitățile, astfel încât să se potrivească mai bine preferințelor utilizatorului.
 
 7. **Confirmarea finală**
-   - Prezentați itinerarul actualizat utilizatorului pentru confirmare finală.
-   - Exemplu: "Am făcut ajustările pe baza feedback-ului dvs. Iată itinerarul actualizat. Arată totul bine pentru dvs.?"
+   - Prezentați utilizatorului itinerarul actualizat pentru confirmarea finală.
+   - Exemplu: „Am făcut ajustările pe baza feedbackului dumneavoastră. Iată itinerarul actualizat. Totul arată bine?”
 
 8. **Rezervarea și confirmarea rezervărilor**
-   - Odată ce utilizatorul aprobă itinerarul, procedați la rezervarea zborurilor, cazărilor și a oricăror activități pre-planificate.
-   - Trimiteți detalii de confirmare utilizatorului.
+   - După ce utilizatorul aprobă itinerarul, continuați cu rezervarea zborurilor, a cazărilor și a activităților planificate în prealabil.
+   - Trimiteți utilizatorului detaliile confirmării.
 
-9. **Furnizarea suportului continuu**
-   - Rămâneți disponibil pentru a asista utilizatorul cu orice modificări sau solicitări adiționale înainte și în timpul călătoriei.
-   - Exemplu: "Dacă aveți nevoie de asistență suplimentară în timpul călătoriei, nu ezitați să mă contactați oricând!"
+9. **Oferirea de asistență continuă**
+   - Rămâneți la dispoziția utilizatorului pentru a-l ajuta cu orice modificări sau solicitări suplimentare înainte și în timpul călătoriei.
+   - Exemplu: „Dacă aveți nevoie de ajutor suplimentar în timpul călătoriei, nu ezitați să mă contactați oricând!”
 
 ### Exemplu de interacțiune
 
@@ -223,7 +225,7 @@ class Travel_Agent:
         self.experience_data.append(feedback)
         self.user_preferences = adjust_preferences(self.user_preferences, feedback)
 
-# Exemplu de utilizare într-o cerere de huiduire
+# Example usage within a booing request
 travel_agent = Travel_Agent()
 preferences = {
     "destination": "Paris",
@@ -238,48 +240,48 @@ feedback = {"liked": ["Louvre Museum"], "disliked": ["Eiffel Tower (too crowded)
 travel_agent.adjust_based_on_feedback(feedback)
 ```
 
-## 3. Sistem RAG corectiv
+## 3. Sistemul RAG corectiv
 
-În primul rând, să începem prin a înțelege diferența dintre RAG Tool și Încărcarea preemptivă a contextului
+Mai întâi, să începem prin a înțelege diferența dintre instrumentul RAG și încărcarea preventivă a contextului.
 
-![RAG vs Încărcarea contextului](../../../translated_images/ro/rag-vs-context.9eae588520c00921.webp)
+![RAG comparativ cu încărcarea contextului](../../../translated_images/ro/rag-vs-context.9eae588520c00921.webp)
 
-### Retrieval-Augmented Generation (RAG)
+### Generarea augmentată prin regăsire (RAG)
 
-RAG combină un sistem de recuperare cu un model generativ. Când se face o interogare, sistemul de recuperare aduce documente sau date relevante dintr-o sursă externă, iar aceste informații recuperate sunt folosite pentru a augmenta inputul către modelul generativ. Acest lucru ajută modelul să genereze răspunsuri mai precise și relevante din punct de vedere al contextului.
+RAG combină un sistem de regăsire cu un model generativ. Atunci când se primește o interogare, sistemul de regăsire preia documente sau date relevante dintr-o sursă externă, iar informațiile obținute sunt folosite pentru a completa intrarea modelului generativ. Acest lucru ajută modelul să genereze răspunsuri mai precise și mai relevante în context.
 
-Într-un sistem RAG, agentul recuperează informații relevante dintr-o bază de cunoștințe și le folosește pentru a genera răspunsuri sau acțiuni adecvate.
+Într-un sistem RAG, agentul preia informații relevante dintr-o bază de cunoștințe și le folosește pentru a genera răspunsuri sau acțiuni adecvate.
 
 ### Abordarea RAG corectivă
 
-Abordarea RAG corectivă se concentrează pe utilizarea tehnicilor RAG pentru a corecta erorile și a îmbunătăți acuratețea agenților AI. Aceasta implică:
+Abordarea RAG corectivă se concentrează pe folosirea tehnicilor RAG pentru a corecta erorile și a îmbunătăți precizia agenților AI. Aceasta presupune:
 
-1. **Tehnică de prompting**: Folosirea de prompturi specifice pentru a ghida agentul în recuperarea informațiilor relevante.
-2. **Instrument**: Implementarea de algoritmi și mecanisme care permit agentului să evalueze relevanța informațiilor recuperate și să genereze răspunsuri exacte.
-3. **Evaluare**: Evaluarea continuă a performanței agentului și ajustarea pentru a-i îmbunătăți acuratețea și eficiența.
+1. **Tehnica de promptare**: Folosirea unor prompturi specifice pentru a ghida agentul în regăsirea informațiilor relevante.
+2. **Instrument**: Implementarea unor algoritmi și mecanisme care permit agentului să evalueze relevanța informațiilor obținute și să genereze răspunsuri precise.
+3. **Evaluare**: Evaluarea continuă a performanței agentului și efectuarea de ajustări pentru a-i îmbunătăți precizia și eficiența.
 
 #### Exemplu: RAG corectiv într-un agent de căutare
 
-Luați în considerare un agent de căutare care recuperează informații de pe web pentru a răspunde la interogările utilizatorilor. Abordarea RAG corectivă ar putea implica:
+Să luăm în considerare un agent de căutare care preia informații de pe web pentru a răspunde la interogările utilizatorilor. Abordarea RAG corectivă ar putea presupune:
 
-1. **Tehnică de prompting**: Formularea interogărilor de căutare pe baza inputului utilizatorului.
+1. **Tehnica de promptare**: Formularea interogărilor de căutare pe baza mesajului utilizatorului.
 2. **Instrument**: Folosirea procesării limbajului natural și a algoritmilor de învățare automată pentru a ordona și filtra rezultatele căutării.
-3. **Evaluare**: Analizarea feedback-ului utilizatorilor pentru a identifica și corecta inexactitățile din informațiile recuperate.
+3. **Evaluare**: Analizarea feedbackului utilizatorilor pentru a identifica și corecta inexactitățile din informațiile obținute.
 
-### RAG corectiv în Agentul de călătorii
+### RAG corectiv în Travel Agent
 
-RAG corectiv (Retrieval-Augmented Generation) îmbunătățește capacitatea unui AI de a recupera și genera informații corecte, corectând orice inexactități. Haideți să vedem cum poate Agentul de călătorii să folosească abordarea RAG corectivă pentru a oferi recomandări de călătorie mai precise și mai relevante.
+RAG corectiv (generarea augmentată prin regăsire) îmbunătățește capacitatea unui sistem AI de a regăsi și genera informații, corectând totodată eventualele inexactități. Să vedem cum poate Travel Agent să folosească abordarea RAG corectivă pentru a oferi recomandări de călătorie mai precise și mai relevante.
 
-Aceasta implică:
+Aceasta presupune:
 
-- **Tehnică de prompting:** Utilizarea de prompturi specifice pentru a ghida agentul în recuperarea informațiilor relevante.
-- **Instrument:** Implementarea de algoritmi și mecanisme care permit agentului să evalueze relevanța informațiilor recuperate și să genereze răspunsuri precise.
-- **Evaluare:** Evaluarea continuă a performanței agentului și realizarea ajustărilor pentru a-i îmbunătăți acuratețea și eficiența.
+- **Tehnica de promptare:** Folosirea unor prompturi specifice pentru a ghida agentul în regăsirea informațiilor relevante.
+- **Instrument:** Implementarea unor algoritmi și mecanisme care permit agentului să evalueze relevanța informațiilor obținute și să genereze răspunsuri precise.
+- **Evaluare:** Evaluarea continuă a performanței agentului și efectuarea de ajustări pentru a-i îmbunătăți precizia și eficiența.
 
-#### Pași pentru implementarea RAG corectiv în Agentul de călătorii
+#### Pașii pentru implementarea RAG corectiv în Travel Agent
 
 1. **Interacțiunea inițială cu utilizatorul**
-   - Agentul de călătorii colectează preferințele inițiale ale utilizatorului, cum ar fi destinația, datele de călătorie, bugetul și interesele.
+   - Travel Agent colectează preferințele inițiale ale utilizatorului, precum destinația, datele călătoriei, bugetul și interesele.
    - Exemplu:
 
      ```python
@@ -291,8 +293,8 @@ Aceasta implică:
      }
      ```
 
-2. **Recuperarea informațiilor**
-   - Agentul de călătorii recuperează informații despre zboruri, cazări, atracții și restaurante pe baza preferințelor utilizatorului.
+2. **Regăsirea informațiilor**
+   - Travel Agent preia informații despre zboruri, cazări, atracții și restaurante pe baza preferințelor utilizatorului.
    - Exemplu:
 
      ```python
@@ -302,7 +304,7 @@ Aceasta implică:
      ```
 
 3. **Generarea recomandărilor inițiale**
-   - Agentul de călătorii folosește informațiile recuperate pentru a genera un itinerar personalizat.
+   - Travel Agent folosește informațiile obținute pentru a genera un itinerar personalizat.
    - Exemplu:
 
      ```python
@@ -310,8 +312,8 @@ Aceasta implică:
      print("Suggested Itinerary:", itinerary)
      ```
 
-4. **Colectarea feedback-ului utilizatorului**
-   - Agentul de călătorii cere utilizatorului feedback asupra recomandărilor inițiale.
+4. **Colectarea feedbackului utilizatorului**
+   - Travel Agent îi solicită utilizatorului feedback despre recomandările inițiale.
    - Exemplu:
 
      ```python
@@ -322,7 +324,7 @@ Aceasta implică:
      ```
 
 5. **Procesul RAG corectiv**
-   - **Tehnică de prompting**: Agentul de călătorii formulează noi interogări de căutare pe baza feedback-ului utilizatorului.
+   - **Tehnica de promptare**: Travel Agent formulează interogări de căutare noi pe baza feedbackului utilizatorului.
      - Exemplu:
 
        ```python
@@ -330,7 +332,7 @@ Aceasta implică:
            preferences["avoid"] = feedback["disliked"]
        ```
 
-   - **Instrument**: Agentul de călătorii folosește algoritmi pentru a ordona și filtra noile rezultate de căutare, punând accent pe relevanța bazată pe feedback-ul utilizatorului.
+   - **Instrument**: Travel Agent folosește algoritmi pentru a ordona și filtra noile rezultate ale căutării, punând accentul pe relevanța acestora în funcție de feedbackul utilizatorului.
      - Exemplu:
 
        ```python
@@ -339,7 +341,7 @@ Aceasta implică:
        print("Updated Itinerary:", new_itinerary)
        ```
 
-   - **Evaluare**: Agentul de călătorii evaluează continuu relevanța și acuratețea recomandărilor sale prin analizarea feedback-ului utilizatorilor și efectuarea ajustărilor necesare.
+   - **Evaluare**: Travel Agent evaluează continuu relevanța și precizia recomandărilor sale analizând feedbackul utilizatorilor și efectuând ajustările necesare.
      - Exemplu:
 
        ```python
@@ -355,7 +357,7 @@ Aceasta implică:
 
 #### Exemplu practic
 
-Iată un exemplu simplificat de cod Python care încorporează abordarea RAG corectivă în Agentul de călătorii:
+Iată un exemplu simplificat de cod Python care integrează abordarea RAG corectivă în Travel Agent:
 
 ```python
 class Travel_Agent:
@@ -383,7 +385,7 @@ class Travel_Agent:
         new_itinerary = self.generate_recommendations()
         return new_itinerary
 
-# Exemplu de utilizare
+# Example usage
 travel_agent = Travel_Agent()
 preferences = {
     "destination": "Paris",
@@ -399,15 +401,16 @@ new_itinerary = travel_agent.adjust_based_on_feedback(feedback)
 print("Updated Itinerary:", new_itinerary)
 ```
 
-### Încărcare preemptivă a contextului
-Pre-emptive Context Load presupune încărcarea contextului relevant sau a informațiilor de fundal în model înainte de procesarea unei interogări. Aceasta înseamnă că modelul are acces la aceste informații încă de la început, ceea ce îl poate ajuta să genereze răspunsuri mai bine informate fără a fi nevoie să recupereze date suplimentare în timpul procesului.
+### Încărcarea anticipată a contextului
 
-Here's a simplified example of how a pre-emptive context load might look for a travel agent application in Python:
+Încărcarea anticipată a contextului presupune încărcarea contextului relevant sau a informațiilor de fundal în model înainte de procesarea unei interogări. Astfel, modelul are acces la aceste informații încă de la început, ceea ce îl poate ajuta să genereze răspunsuri mai bine informate fără a fi nevoie să recupereze date suplimentare în timpul procesului.
+
+Iată un exemplu simplificat de cum ar putea arăta încărcarea anticipată a contextului într-o aplicație de agent de turism în Python:
 
 ```python
 class TravelAgent:
     def __init__(self):
-        # Preîncărcați destinațiile populare și informațiile lor
+        # Pre-load popular destinations and their information
         self.context = {
             "Paris": {"country": "France", "currency": "Euro", "language": "French", "attractions": ["Eiffel Tower", "Louvre Museum"]},
             "Tokyo": {"country": "Japan", "currency": "Yen", "language": "Japanese", "attractions": ["Tokyo Tower", "Shibuya Crossing"]},
@@ -416,14 +419,14 @@ class TravelAgent:
         }
 
     def get_destination_info(self, destination):
-        # Obține informațiile despre destinație din contextul preîncărcat
+        # Fetch destination information from pre-loaded context
         info = self.context.get(destination)
         if info:
             return f"{destination}:\nCountry: {info['country']}\nCurrency: {info['currency']}\nLanguage: {info['language']}\nAttractions: {', '.join(info['attractions'])}"
         else:
             return f"Sorry, we don't have information on {destination}."
 
-# Exemplu de utilizare
+# Example usage
 travel_agent = TravelAgent()
 print(travel_agent.get_destination_info("Paris"))
 print(travel_agent.get_destination_info("Tokyo"))
@@ -431,29 +434,29 @@ print(travel_agent.get_destination_info("Tokyo"))
 
 #### Explicație
 
-1. **Initialization (`__init__` method)**: Clasa `TravelAgent` preîncarcă un dicționar care conține informații despre destinații populare precum Paris, Tokyo, New York și Sydney. Acest dicționar include detalii precum țara, moneda, limba și atracțiile principale pentru fiecare destinație.
+1. **Inițializare (metoda `__init__`)**: Clasa `TravelAgent` preîncarcă un dicționar care conține informații despre destinații populare precum Paris, Tokyo, New York și Sydney. Acest dicționar include detalii precum țara, moneda, limba și principalele atracții pentru fiecare destinație.
 
-2. **Retrieving Information (`get_destination_info` method)**: Când un utilizator întreabă despre o anumită destinație, metoda `get_destination_info` preia informațiile relevante din dicționarul de context preîncărcat.
+2. **Recuperarea informațiilor (metoda `get_destination_info`)**: Când un utilizator întreabă despre o anumită destinație, metoda `get_destination_info` preia informațiile relevante din dicționarul de context preîncărcat.
 
-Prin preîncărcarea contextului, aplicația pentru agenți de turism poate răspunde rapid la întrebările utilizatorilor fără a trebui să recupereze aceste informații dintr-o sursă externă în timp real. Acest lucru face aplicația mai eficientă și mai receptivă.
+Prin preîncărcarea contextului, aplicația agentului de turism poate răspunde rapid la întrebările utilizatorilor fără a fi nevoie să recupereze aceste informații dintr-o sursă externă în timp real. Astfel, aplicația devine mai eficientă și mai receptivă.
 
 ### Inițializarea planului cu un obiectiv înainte de iterare
 
-Bootstrapping-ul unui plan cu un obiectiv presupune să începi cu un obiectiv clar sau un rezultat dorit în minte. Prin definirea acestui obiectiv de la început, modelul îl poate folosi ca principiu călăuzitor pe parcursul procesului iterativ. Acest lucru ajută la asigurarea că fiecare iterație se apropie de atingerea rezultatului dorit, făcând procesul mai eficient și mai concentrat.
+Inițializarea unui plan cu un obiectiv presupune începerea cu un scop clar sau un rezultat vizat. Definind acest obiectiv de la bun început, modelul îl poate folosi drept principiu călăuzitor pe parcursul procesului iterativ. Acest lucru ajută la asigurarea faptului că fiecare iterație apropie planul de rezultatul dorit, făcând procesul mai eficient și mai concentrat.
 
-Here's an example of how you might bootstrap a travel plan with a goal before iterating for a travel agent in Python:
+Iată un exemplu de cum ați putea inițializa un plan de călătorie cu un obiectiv, înainte de iterare, pentru un agent de turism în Python:
 
 ### Scenariu
 
-Un agent de turism dorește să planifice o vacanță personalizată pentru un client. Obiectivul este să creeze un itinerar de călătorie care maximizează satisfacția clientului pe baza preferințelor și bugetului acestuia.
+Un agent de turism dorește să planifice o vacanță personalizată pentru un client. Obiectivul este să creeze un itinerar de călătorie care să maximizeze satisfacția clientului, ținând cont de preferințele și bugetul acestuia.
 
 ### Pași
 
-1. Definește preferințele și bugetul clientului.
-2. Inițializează planul inițial pe baza acestor preferințe.
-3. Iterează pentru a rafina planul, optimizând pentru satisfacția clientului.
+1. Definiți preferințele și bugetul clientului.
+2. Inițializați planul inițial pe baza acestor preferințe.
+3. Iterați pentru a rafina planul, optimizându-l pentru satisfacția clientului.
 
-#### Python Code
+#### Cod Python
 
 ```python
 class TravelAgent:
@@ -488,7 +491,7 @@ class TravelAgent:
     def calculate_cost(self, plan, new_destination):
         return sum(destination['cost'] for destination in plan) + new_destination['cost']
 
-# Exemplu de utilizare
+# Example usage
 destinations = [
     {"name": "Paris", "cost": 1000, "activity": "sightseeing"},
     {"name": "Tokyo", "cost": 1200, "activity": "shopping"},
@@ -507,55 +510,55 @@ refined_plan = travel_agent.iterate_plan(initial_plan, preferences, budget)
 print("Refined Plan:", refined_plan)
 ```
 
-#### Explicație a codului
+#### Explicația codului
 
-1. **Initialization (`__init__` method)**: Clasa `TravelAgent` este inițializată cu o listă de destinații potențiale, fiecare având atribute precum nume, cost și tip de activitate.
+1. **Inițializare (metoda `__init__`)**: Clasa `TravelAgent` este inițializată cu o listă de destinații potențiale, fiecare având atribute precum numele, costul și tipul de activitate.
 
-2. **Bootstrapping the Plan (`bootstrap_plan` method)**: Această metodă creează un plan inițial de călătorie pe baza preferințelor și bugetului clientului. Iterează prin lista de destinații și le adaugă în plan dacă se potrivesc cu preferințele clientului și se încadrează în buget.
+2. **Inițializarea planului (metoda `bootstrap_plan`)**: Această metodă creează un plan de călătorie inițial pe baza preferințelor și bugetului clientului. Parcurge lista destinațiilor și le adaugă în plan dacă se potrivesc preferințelor clientului și se încadrează în buget.
 
-3. **Matching Preferences (`match_preferences` method)**: Această metodă verifică dacă o destinație se potrivește cu preferințele clientului.
+3. **Potrivirea preferințelor (metoda `match_preferences`)**: Această metodă verifică dacă o destinație corespunde preferințelor clientului.
 
-4. **Iterating the Plan (`iterate_plan` method)**: Această metodă rafinează planul inițial încercând să înlocuiască fiecare destinație din plan cu o opțiune mai bună, ținând cont de preferințele clientului și de constrângerile bugetare.
+4. **Iterarea planului (metoda `iterate_plan`)**: Această metodă rafinează planul inițial încercând să înlocuiască fiecare destinație din plan cu o potrivire mai bună, ținând cont de preferințele clientului și de constrângerile bugetare.
 
-5. **Calculating Cost (`calculate_cost` method)**: Această metodă calculează costul total al planului curent, inclusiv o posibilă destinație nouă.
+5. **Calcularea costului (metoda `calculate_cost`)**: Această metodă calculează costul total al planului curent, inclusiv al unei eventuale destinații noi.
 
 #### Exemplu de utilizare
 
-- **Initial Plan**: Agentul de turism creează un plan inițial bazat pe preferințele clientului pentru vizitarea obiectivelor turistice și un buget de $2000.
-- **Refined Plan**: Agentul de turism iterează planul, optimizând pentru preferințele clientului și pentru buget.
+- **Plan inițial**: Agentul de turism creează un plan inițial pe baza preferințelor clientului privind vizitarea obiectivelor turistice și a unui buget de $2000.
+- **Plan rafinat**: Agentul de turism iterează planul, optimizându-l în funcție de preferințele și bugetul clientului.
 
-Prin inițializarea planului cu un obiectiv clar (de ex., maximizarea satisfacției clientului) și iterând pentru a rafina planul, agentul de turism poate crea un itinerar personalizat și optimizat pentru client. Această abordare asigură că planul de călătorie se aliniază cu preferințele și bugetul clientului încă de la început și se îmbunătățește la fiecare iterație.
+Prin inițializarea planului cu un obiectiv clar (de exemplu, maximizarea satisfacției clientului) și iterarea pentru a-l rafina, agentul de turism poate crea un itinerar personalizat și optimizat pentru client. Această abordare asigură alinierea planului de călătorie la preferințele și bugetul clientului încă de la început și îmbunătățirea lui cu fiecare iterație.
 
-### Folosirea LLM-urilor pentru reordonare și scorare
+### Utilizarea LLM pentru reordonare și atribuire de scoruri
 
-Modelele Mari de Limbaj (LLMs) pot fi folosite pentru reordonare și scorare prin evaluarea relevanței și calității documentelor recuperate sau a răspunsurilor generate. Iată cum funcționează:
+Modelele lingvistice mari (LLM-urile) pot fi folosite pentru reordonare și atribuire de scoruri prin evaluarea relevanței și calității documentelor recuperate sau a răspunsurilor generate. Iată cum funcționează:
 
-**Retrieval:** Pasul inițial de recuperare extrage un set de documente candidate sau răspunsuri pe baza interogării.
+**Recuperare:** Etapa inițială de recuperare preia un set de documente sau răspunsuri candidate pe baza interogării.
 
-**Re-ranking:** LLM-ul evaluează aceste candidați și le reordonează pe baza relevanței și calității lor. Acest pas asigură că cele mai relevante și de calitate informații sunt prezentate primele.
+**Reordonare:** LLM-ul evaluează aceste elemente candidate și le reordonează pe baza relevanței și calității lor. Astfel, cele mai relevante și de înaltă calitate informații sunt prezentate primele.
 
-**Scoring:** LLM-ul atribuie scoruri fiecărui candidat, reflectând relevanța și calitatea acestuia. Acest lucru ajută la selectarea celui mai bun răspuns sau document pentru utilizator.
+**Atribuire de scoruri:** LLM-ul atribuie scoruri fiecărui element candidat, reflectând relevanța și calitatea acestuia. Acest lucru ajută la selectarea celui mai bun răspuns sau document pentru utilizator.
 
-Prin valorificarea LLM-urilor pentru reordonare și scorare, sistemul poate oferi informații mai precise și contextual relevante, îmbunătățind experiența generală a utilizatorului.
+Folosind LLM-uri pentru reordonare și atribuirea de scoruri, sistemul poate furniza informații mai precise și relevante contextual, îmbunătățind experiența generală a utilizatorului.
 
-Here's an example of how a travel agent might use a Large Language Model (LLM) for re-ranking and scoring travel destinations based on user preferences in Python:
+Iată un exemplu de cum ar putea folosi un agent de turism un model lingvistic mare (LLM) pentru a reordona și a atribui scoruri destinațiilor de călătorie pe baza preferințelor utilizatorului, în Python:
 
 #### Scenariu - Călătorii în funcție de preferințe
 
-Un agent de turism dorește să recomande cele mai bune destinații de călătorie unui client pe baza preferințelor acestuia. LLM-ul va ajuta la reordonarea și scorarea destinațiilor pentru a se asigura că cele mai relevante opțiuni sunt prezentate.
+Un agent de turism dorește să recomande unui client cele mai potrivite destinații de călătorie în funcție de preferințele acestuia. LLM-ul va ajuta la reordonarea destinațiilor și la atribuirea de scoruri, pentru a se asigura că sunt prezentate cele mai relevante opțiuni.
 
 #### Pași:
 
-1. Colectează preferințele utilizatorului.
-2. Recuperează o listă de destinații potențiale.
-3. Folosește LLM-ul pentru a reordona și a acorda scoruri destinațiilor pe baza preferințelor utilizatorului.
+1. Colectați preferințele utilizatorului.
+2. Preluați o listă de destinații de călătorie potențiale.
+3. Folosiți LLM-ul pentru a reordona destinațiile și a le atribui scoruri pe baza preferințelor utilizatorului.
 
-Here’s how you can update the previous example to use Azure OpenAI Services:
+Iată cum puteți actualiza exemplul anterior pentru a utiliza Azure OpenAI Services:
 
 #### Cerințe
 
-1. Trebuie să ai un abonament Azure.
-2. Creează o resursă Azure OpenAI și obține cheia API.
+1. Trebuie să aveți un abonament Azure.
+2. Creați o resursă Azure OpenAI și obțineți cheia API.
 
 #### Exemplu de cod Python
 
@@ -568,10 +571,10 @@ class TravelAgent:
         self.destinations = destinations
 
     def get_recommendations(self, preferences, api_key, endpoint):
-        # Generează un prompt pentru Azure OpenAI
+        # Generate a prompt for the Azure OpenAI
         prompt = self.generate_prompt(preferences)
         
-        # Definește anteturile și corpul cererii
+        # Define headers and payload for the request
         headers = {
             'Content-Type': 'application/json',
             'Authorization': f'Bearer {api_key}'
@@ -582,11 +585,11 @@ class TravelAgent:
             "temperature": 0.7
         }
         
-        # Apelează API-ul Azure OpenAI pentru a obține destinațiile reordonate și evaluate
+        # Call the Azure OpenAI API to get the re-ranked and scored destinations
         response = requests.post(endpoint, headers=headers, json=payload)
         response_data = response.json()
         
-        # Extrage și returnează recomandările
+        # Extract and return the recommendations
         recommendations = response_data['choices'][0]['text'].strip().split('\n')
         return recommendations
 
@@ -599,7 +602,7 @@ class TravelAgent:
             prompt += f"- {destination['name']}: {destination['description']}\n"
         return prompt
 
-# Exemplu de utilizare
+# Example usage
 destinations = [
     {"name": "Paris", "description": "City of lights, known for its art, fashion, and culture."},
     {"name": "Tokyo", "description": "Vibrant city, famous for its modernity and traditional temples."},
@@ -618,75 +621,75 @@ for rec in recommendations:
     print(rec)
 ```
 
-#### Explicație a codului - Preference Booker
+#### Explicația codului - Selectarea preferințelor
 
-1. **Initialization**: Clasa `TravelAgent` este inițializată cu o listă de destinații potențiale de călătorie, fiecare având atribute precum nume și descriere.
+1. **Inițializare**: Clasa `TravelAgent` este inițializată cu o listă de destinații de călătorie potențiale, fiecare având atribute precum numele și descrierea.
 
-2. **Getting Recommendations (`get_recommendations` method)**: Această metodă generează un prompt pentru serviciul Azure OpenAI pe baza preferințelor utilizatorului și face o cerere HTTP POST către API-ul Azure OpenAI pentru a obține destinațiile reordonate și evaluate cu scoruri.
+2. **Obținerea recomandărilor (metoda `get_recommendations`)**: Această metodă generează o solicitare pentru serviciul Azure OpenAI pe baza preferințelor utilizatorului și trimite o cerere HTTP POST către API-ul Azure OpenAI pentru a obține destinații reordonate și cărora li s-au atribuit scoruri.
 
-3. **Generating Prompt (`generate_prompt` method)**: Această metodă construiește un prompt pentru Azure OpenAI, incluzând preferințele utilizatorului și lista de destinații. Promptul ghidează modelul să reordoneze și să acorde scoruri destinațiilor pe baza preferințelor furnizate.
+3. **Generarea solicitării (metoda `generate_prompt`)**: Această metodă construiește o solicitare pentru Azure OpenAI, incluzând preferințele utilizatorului și lista destinațiilor. Solicitarea îndrumă modelul să reordoneze destinațiile și să le atribuie scoruri pe baza preferințelor furnizate.
 
-4. **API Call**: Biblioteca `requests` este folosită pentru a face o cerere HTTP POST către endpoint-ul API Azure OpenAI. Răspunsul conține destinațiile reordonate și cu scoruri.
+4. **Apel API**: Biblioteca `requests` este folosită pentru a trimite o cerere HTTP POST către punctul final al API-ului Azure OpenAI. Răspunsul conține destinațiile reordonate și cărora li s-au atribuit scoruri.
 
-5. **Example Usage**: Agentul de turism colectează preferințele utilizatorului (de ex., interes pentru vizitare obiective turistice și cultură diversă) și folosește serviciul Azure OpenAI pentru a obține recomandări reordonate și cu scoruri pentru destinațiile de călătorie.
+5. **Exemplu de utilizare**: Agentul de turism colectează preferințele utilizatorului (de exemplu, interesul pentru vizitarea obiectivelor turistice și pentru diversitatea culturală) și folosește serviciul Azure OpenAI pentru a obține recomandări de destinații de călătorie reordonate și cărora li s-au atribuit scoruri.
 
-Asigură-te să înlocuiești `your_azure_openai_api_key` cu cheia ta reală Azure OpenAI API și `https://your-endpoint.com/...` cu URL-ul real al endpoint-ului implementării tale Azure OpenAI.
+Asigurați-vă că înlocuiți `your_azure_openai_api_key` cu cheia API Azure OpenAI reală și `https://your-endpoint.com/...` cu URL-ul real al punctului final al implementării Azure OpenAI.
 
-Prin valorificarea LLM-ului pentru reordonare și scorare, agentul de turism poate oferi recomandări de călătorie mai personalizate și relevante pentru clienți, îmbunătățindu-le experiența generală.
+Folosind LLM-ul pentru reordonare și atribuirea de scoruri, agentul de turism poate oferi clienților recomandări de călătorie mai personalizate și mai relevante, îmbunătățindu-le experiența generală.
 
-### RAG: Tehnică de prompting vs Instrument
+### RAG: tehnică de solicitare versus instrument
 
-Retrieval-Augmented Generation (RAG) poate fi atât o tehnică de prompting, cât și un instrument în dezvoltarea agenților AI. Înțelegerea distincției dintre cele două te poate ajuta să valorifici RAG mai eficient în proiectele tale.
+Generarea augmentată prin recuperare (RAG) poate fi atât o tehnică de solicitare, cât și un instrument în dezvoltarea agenților AI. Înțelegerea diferenței dintre cele două vă poate ajuta să folosiți RAG mai eficient în proiectele voastre.
 
-#### RAG ca tehnică de prompting
+#### RAG ca tehnică de solicitare
 
 **Ce este?**
 
-- Ca tehnică de prompting, RAG implică formularea unor interogări sau prompturi specifice pentru a ghida recuperarea informațiilor relevante dintr-un corpus sau o bază de date mare. Aceste informații sunt apoi folosite pentru a genera răspunsuri sau acțiuni.
+- Ca tehnică de solicitare, RAG presupune formularea unor interogări sau solicitări specifice pentru a ghida recuperarea informațiilor relevante dintr-un corpus mare sau dintr-o bază de date. Aceste informații sunt apoi folosite pentru a genera răspunsuri sau acțiuni.
 
 **Cum funcționează:**
 
-1. **Formulează prompturi**: Creează prompturi sau interogări bine structurate pe baza sarcinii în cauză sau a inputului utilizatorului.
-2. **Recuperează informații**: Folosește prompturile pentru a căuta date relevante dintr-o bază de cunoștințe sau un set de date preexistent.
-3. **Generează răspuns**: Combină informațiile recuperate cu modele generative de AI pentru a produce un răspuns cuprinzător și coerent.
+1. **Formulați solicitări**: Creați solicitări sau interogări bine structurate, în funcție de sarcina de îndeplinit sau de contribuția utilizatorului.
+2. **Recuperați informații**: Folosiți solicitările pentru a căuta date relevante într-o bază de cunoștințe sau într-un set de date existent.
+3. **Generați un răspuns**: Combinați informațiile recuperate cu modele AI generative pentru a produce un răspuns cuprinzător și coerent.
 
-**Exemplu în Agentul de turism**:
+**Exemplu pentru un agent de turism**:
 
-- Input utilizator: "I want to visit museums in Paris."
-- Prompt: "Find top museums in Paris."
-- Informații recuperate: Detalii despre Louvre Museum, Musée d'Orsay, etc.
-- Răspuns generat: "Here are some top museums in Paris: Louvre Museum, Musée d'Orsay, and Centre Pompidou."
+- Contribuția utilizatorului: „Vreau să vizitez muzee în Paris.”
+- Solicitare: „Găsește cele mai bune muzee din Paris.”
+- Informații recuperate: Detalii despre Muzeul Luvru, Musée d'Orsay etc.
+- Răspuns generat: „Iată câteva dintre cele mai bune muzee din Paris: Muzeul Luvru, Musée d'Orsay și Centrul Pompidou.”
 
 #### RAG ca instrument
 
 **Ce este?**
 
-- Ca instrument, RAG este un sistem integrat care automatizează procesul de recuperare și generare, facilitând dezvoltatorilor implementarea funcționalităților AI complexe fără a formula manual prompturi pentru fiecare interogare.
+- Ca instrument, RAG este un sistem integrat care automatizează procesul de recuperare și generare, facilitând implementarea unor funcționalități AI complexe de către dezvoltatori, fără a fi nevoie să formuleze manual solicitări pentru fiecare interogare.
 
 **Cum funcționează:**
 
-1. **Integrare**: Încorporează RAG în arhitectura agentului AI, permițându-i să gestioneze automat sarcinile de recuperare și generare.
-2. **Automatizare**: Instrumentul gestionează întregul proces, de la primirea inputului utilizatorului până la generarea răspunsului final, fără a necesita prompturi explicite pentru fiecare pas.
-3. **Eficiență**: Îmbunătățește performanța agentului prin simplificarea procesului de recuperare și generare, oferind răspunsuri mai rapide și mai precise.
+1. **Integrare**: Încorporați RAG în arhitectura agentului AI, permițându-i să gestioneze automat sarcinile de recuperare și generare.
+2. **Automatizare**: Instrumentul gestionează întregul proces, de la primirea contribuției utilizatorului până la generarea răspunsului final, fără a necesita solicitări explicite pentru fiecare etapă.
+3. **Eficiență**: Îmbunătățește performanța agentului prin eficientizarea procesului de recuperare și generare, permițând răspunsuri mai rapide și mai precise.
 
-**Exemplu în Agentul de turism**:
+**Exemplu pentru un agent de turism**:
 
-- Input utilizator: "I want to visit museums in Paris."
-- Instrument RAG: Recuperează automat informații despre muzee și generează un răspuns.
-- Răspuns generat: "Here are some top museums in Paris: Louvre Museum, Musée d'Orsay, and Centre Pompidou."
+- Contribuția utilizatorului: „Vreau să vizitez muzee în Paris.”
+- Instrumentul RAG: Recuperează automat informații despre muzee și generează un răspuns.
+- Răspuns generat: „Iată câteva dintre cele mai bune muzee din Paris: Muzeul Luvru, Musée d'Orsay și Centrul Pompidou.”
 
 ### Comparație
 
-| Aspect                 | Prompting Technique                                        | Tool                                                  |
+| Aspect                 | Tehnică de solicitare                                        | Instrument                                                  |
 |------------------------|-------------------------------------------------------------|-------------------------------------------------------|
-| **Manual vs Automatic**| Formulare manuală a prompturilor pentru fiecare interogare. | Proces automatizat pentru recuperare și generare.     |
-| **Control**            | Oferă mai mult control asupra procesului de recuperare.     | Simplifică și automatizează recuperarea și generarea. |
-| **Flexibility**        | Permite prompturi personalizate în funcție de nevoi specifice.| Mai eficient pentru implementări la scară largă.      |
-| **Complexity**         | Necesită crearea și ajustarea prompturilor.                 | Mai ușor de integrat în arhitectura unui agent AI.    |
+| **Manual versus automat**| Formularea manuală a solicitărilor pentru fiecare interogare.               | Proces automatizat de recuperare și generare.       |
+| **Control**            | Oferă mai mult control asupra procesului de recuperare.             | Eficientizează și automatizează recuperarea și generarea.|
+| **Flexibilitate**        | Permite solicitări personalizate în funcție de nevoi specifice.      | Mai eficient pentru implementări la scară largă.       |
+| **Complexitate**         | Necesită formularea și ajustarea solicitărilor.                  | Mai ușor de integrat în arhitectura unui agent AI. |
 
 ### Exemple practice
 
-**Exemplu de tehnică de prompting:**
+**Exemplu de tehnică de solicitare:**
 
 ```python
 def search_museums_in_paris():
@@ -717,30 +720,30 @@ print("Top Museums in Paris:", museums)
 
 ### Evaluarea relevanței
 
-Evaluarea relevanței este un aspect crucial al performanței unui agent AI. Aceasta asigură că informațiile recuperate și generate de agent sunt adecvate, exacte și utile pentru utilizator. Să vedem cum se poate evalua relevanța în agenții AI, inclusiv exemple practice și tehnici.
+Evaluarea relevanței este un aspect crucial al performanței agenților AI. Aceasta asigură că informațiile recuperate și generate de agent sunt adecvate, precise și utile pentru utilizator. Să vedem cum se evaluează relevanța în agenții AI, inclusiv prin exemple și tehnici practice.
 
-#### Concepute cheie în evaluarea relevanței
+#### Concepte-cheie pentru evaluarea relevanței
 
-1. **Conștientizarea contextului**:
+1. **Înțelegerea contextului**:
    - Agentul trebuie să înțeleagă contextul interogării utilizatorului pentru a recupera și genera informații relevante.
-   - Exemplu: Dacă un utilizator întreabă pentru "cele mai bune restaurante din Paris", agentul ar trebui să ia în considerare preferințele utilizatorului, precum tipul de bucătărie și bugetul.
+   - Exemplu: Dacă un utilizator întreabă care sunt „cele mai bune restaurante din Paris”, agentul ar trebui să țină cont de preferințele utilizatorului, precum tipul de bucătărie și bugetul.
 
-2. **Acuratețe**:
-   - Informațiile furnizate de agent trebuie să fie corecte din punct de vedere factual și actualizate.
-   - Exemplu: Recomandarea restaurantelor care sunt în prezent deschise și au recenzii bune, în loc de opțiuni învechite sau închise.
+2. **Precizie**:
+   - Informațiile furnizate de agent ar trebui să fie corecte din punct de vedere factual și actualizate.
+   - Exemplu: Recomandarea restaurantelor deschise în prezent și cu recenzii bune, în locul unor opțiuni depășite sau închise.
 
 3. **Intenția utilizatorului**:
-   - Agentul ar trebui să deducă intenția utilizatorului din spatele interogării pentru a oferi cele mai relevante informații.
-   - Exemplu: Dacă un utilizator cere "hoteluri prietenoase cu buget redus", agentul ar trebui să prioritizeze opțiunile accesibile.
+   - Agentul ar trebui să deducă intenția utilizatorului din spatele interogării pentru a furniza cele mai relevante informații.
+   - Exemplu: Dacă un utilizator întreabă despre „hoteluri la prețuri accesibile”, agentul ar trebui să acorde prioritate opțiunilor mai ieftine.
 
-4. **Bucle de feedback**:
-   - Colectarea și analiza continuă a feedback-ului utilizatorilor ajută agentul să-și rafineze procesul de evaluare a relevanței.
-   - Exemplu: Încorporarea evaluărilor și comentariilor utilizatorilor asupra recomandărilor anterioare pentru a îmbunătăți răspunsurile viitoare.
+4. **Buclă de feedback**:
+   - Colectarea și analizarea continuă a feedbackului utilizatorilor ajută agentul să-și rafineze procesul de evaluare a relevanței.
+   - Exemplu: Integrarea evaluărilor și a feedbackului utilizatorilor despre recomandările anterioare pentru a îmbunătăți răspunsurile viitoare.
 
 #### Tehnici practice pentru evaluarea relevanței
 
-1. **Scorarea relevanței**:
-   - Atribuie un scor de relevanță fiecărui element recuperat pe baza cât de bine se potrivește cu interogarea și preferințele utilizatorului.
+1. **Atribuirea unui scor de relevanță**:
+   - Atribuiți un scor de relevanță fiecărui element recuperat, în funcție de cât de bine corespunde interogării și preferințelor utilizatorului.
    - Exemplu:
 
      ```python
@@ -756,28 +759,28 @@ Evaluarea relevanței este un aspect crucial al performanței unui agent AI. Ace
      ```
 
 2. **Filtrare și clasificare**:
-   - Filtrează elementele irelevante și clasifică pe cele rămase pe baza scorurilor lor de relevanță.
+   - Eliminați elementele irelevante și clasificați-le pe cele rămase în funcție de scorurile lor de relevanță.
    - Exemplu:
 
      ```python
      def filter_and_rank(items, query):
          ranked_items = sorted(items, key=lambda item: relevance_score(item, query), reverse=True)
-         return ranked_items[:10]  # Returnează primele 10 elemente relevante
+         return ranked_items[:10]  # Return top 10 relevant items
      ```
 
 3. **Procesarea limbajului natural (NLP)**:
-   - Folosește tehnici NLP pentru a înțelege interogarea utilizatorului și a recupera informații relevante.
+   - Folosiți tehnici NLP pentru a înțelege interogarea utilizatorului și a recupera informații relevante.
    - Exemplu:
 
      ```python
      def process_query(query):
-         # Folosește NLP pentru a extrage informații cheie din interogarea utilizatorului
+         # Use NLP to extract key information from the user's query
          processed_query = nlp(query)
          return processed_query
      ```
 
-4. **Integrarea feedback-ului utilizatorilor**:
-   - Colectează feedback de la utilizatori asupra recomandărilor oferite și folosește-l pentru a ajusta evaluările viitoare ale relevanței.
+4. **Integrarea feedbackului utilizatorilor**:
+   - Colectați feedbackul utilizatorilor despre recomandările furnizate și folosiți-l pentru a ajusta evaluările viitoare ale relevanței.
    - Exemplu:
 
      ```python
@@ -790,9 +793,9 @@ Evaluarea relevanței este un aspect crucial al performanței unui agent AI. Ace
          return items
      ```
 
-#### Exemplu: Evaluarea relevanței în Agentul de turism
+#### Exemplu: Evaluarea relevanței într-un agent de turism
 
-Iată un exemplu practic despre cum Travel Agent poate evalua relevanța recomandărilor de călătorie:
+Iată un exemplu practic de cum poate Agentul de turism evalua relevanța recomandărilor de călătorie:
 
 ```python
 class Travel_Agent:
@@ -817,7 +820,7 @@ class Travel_Agent:
 
     def filter_and_rank(self, items, query):
         ranked_items = sorted(items, key=lambda item: self.relevance_score(item, query), reverse=True)
-        return ranked_items[:10]  # Returnează primele 10 elemente relevante
+        return ranked_items[:10]  # Return top 10 relevant items
 
     def relevance_score(self, item, query):
         score = 0
@@ -837,7 +840,7 @@ class Travel_Agent:
                 item['relevance'] -= 1
         return items
 
-# Exemplu de utilizare
+# Example usage
 travel_agent = Travel_Agent()
 preferences = {
     "destination": "Paris",
@@ -853,30 +856,30 @@ updated_items = travel_agent.adjust_based_on_feedback(feedback, itinerary['hotel
 print("Updated Itinerary with Feedback:", updated_items)
 ```
 
-### Căutare cu intenție
+### Căutarea în funcție de intenție
 
-Căutarea cu intenție implică înțelegerea și interpretarea scopului sau obiectivului din spatele interogării unui utilizator pentru a recupera și genera cele mai relevante și utile informații. Această abordare depășește simplele potriviri de cuvinte cheie și se concentrează pe înțelegerea nevoilor reale și a contextului utilizatorului.
+Căutarea în funcție de intenție presupune înțelegerea și interpretarea scopului sau obiectivului subiacent interogării unui utilizator, pentru a recupera și genera cele mai relevante și utile informații. Această abordare depășește simpla potrivire a cuvintelor-cheie și se concentrează pe înțelegerea nevoilor și contextului real al utilizatorului.
 
-#### Concepute cheie în căutarea cu intenție
+#### Concepte-cheie pentru căutarea în funcție de intenție
 
 1. **Înțelegerea intenției utilizatorului**:
-   - Intenția utilizatorului poate fi clasificată în trei tipuri principale: informațională, de navigare și tranzacțională.
-     - **Intenție informațională**: utilizatorul caută informații despre un subiect (de ex., "Care sunt cele mai bune muzee din Paris?").
-     - **Intenție de navigare**: utilizatorul dorește să navigheze către un site sau o pagină specifică (de ex., "site-ul oficial al Muzeului Luvru").
-     - **Intenție tranzacțională**: utilizatorul urmărește să efectueze o tranzacție, cum ar fi rezervarea unui zbor sau efectuarea unei achiziții (de ex., "Rezervă un zbor spre Paris").
+   - Intenția utilizatorului poate fi încadrată în trei categorii principale: informațională, de navigare și tranzacțională.
+     - **Intenție informațională**: Utilizatorul caută informații despre un subiect (de exemplu, „Care sunt cele mai bune muzee din Paris?”).
+     - **Intenție de navigare**: Utilizatorul dorește să acceseze un anumit site web sau o anumită pagină (de exemplu, „Site-ul oficial al Muzeului Luvru”).
+     - **Intenție tranzacțională**: Utilizatorul dorește să efectueze o tranzacție, cum ar fi rezervarea unui zbor sau efectuarea unei achiziții (de exemplu, „Rezervă un zbor spre Paris”).
 
-2. **Conștientizarea contextului**:
-   - Analiza contextului interogării utilizatorului ajută la identificarea corectă a intenției acestuia. Aceasta include luarea în considerare a interacțiunilor anterioare, a preferințelor utilizatorului și a detaliilor specifice ale interogării curente.
+2. **Înțelegerea contextului**:
+   - Analizarea contextului interogării utilizatorului ajută la identificarea corectă a intenției acestuia. Aceasta presupune luarea în considerare a interacțiunilor anterioare, a preferințelor utilizatorului și a detaliilor specifice ale interogării curente.
 
 3. **Procesarea limbajului natural (NLP)**:
-   - Tehnicile NLP sunt folosite pentru a înțelege și interpreta interogările în limbaj natural furnizate de utilizatori. Acestea includ sarcini precum recunoașterea entităților, analiza sentimentelor și parsarea interogărilor.
+   - Tehnicile NLP sunt folosite pentru a înțelege și interpreta interogările formulate în limbaj natural de către utilizatori. Acestea includ sarcini precum recunoașterea entităților, analiza sentimentelor și analizarea interogărilor.
 
 4. **Personalizare**:
-   - Personalizarea rezultatelor căutării pe baza istoricului, preferințelor și feedback-ului utilizatorului îmbunătățește relevanța informațiilor recuperate.
+   - Personalizarea rezultatelor căutării pe baza istoricului, preferințelor și feedbackului utilizatorului sporește relevanța informațiilor recuperate.
 
-#### Exemplu practic: Căutarea cu intenție în Agentul de turism
+#### Exemplu practic: Căutarea în funcție de intenție într-un agent de turism
 
-Să luăm Agent de turism ca exemplu pentru a vedea cum poate fi implementată căutarea cu intenție.
+Să luăm Agentul de turism ca exemplu pentru a vedea cum poate fi implementată căutarea în funcție de intenție.
 
 1. **Colectarea preferințelor utilizatorului**
 
@@ -902,9 +905,10 @@ Să luăm Agent de turism ca exemplu pentru a vedea cum poate fi implementată c
    ```
 
 3. **Conștientizarea contextului**
+
    ```python
    def analyze_context(query, user_history):
-       # Combină interogarea curentă cu istoricul utilizatorului pentru a înțelege contextul
+       # Combine current query with user history to understand context
        context = {
            "current_query": query,
            "user_history": user_history
@@ -912,7 +916,7 @@ Să luăm Agent de turism ca exemplu pentru a vedea cum poate fi implementată c
        return context
    ```
 
-4. **Căutare și personalizare a rezultatelor**
+4. **Căutarea și personalizarea rezultatelor**
 
    ```python
    def search_with_intent(query, preferences, user_history):
@@ -928,24 +932,24 @@ Să luăm Agent de turism ca exemplu pentru a vedea cum poate fi implementată c
        return personalized_results
 
    def search_information(query, preferences):
-       # Exemplu de logică de căutare pentru intenție informațională
+       # Example search logic for informational intent
        results = search_web(f"best {preferences['interests']} in {preferences['destination']}")
        return results
 
    def search_navigation(query):
-       # Exemplu de logică de căutare pentru intenția de navigare
+       # Example search logic for navigational intent
        results = search_web(query)
        return results
 
    def search_transaction(query, preferences):
-       # Exemplu de logică de căutare pentru intenția tranzacțională
+       # Example search logic for transactional intent
        results = search_web(f"book {query} to {preferences['destination']}")
        return results
 
    def personalize_results(results, user_history):
-       # Exemplu de logică de personalizare
+       # Example personalization logic
        personalized = [result for result in results if result not in user_history]
-       return personalized[:10]  # Returnează primele 10 rezultate personalizate
+       return personalized[:10]  # Return top 10 personalized results
    ```
 
 5. **Exemplu de utilizare**
@@ -965,44 +969,44 @@ Să luăm Agent de turism ca exemplu pentru a vedea cum poate fi implementată c
 
 ---
 
-## 4. Generarea codului ca instrument
+## 4. Generarea de cod ca instrument
 
 Agenții care generează cod folosesc modele AI pentru a scrie și executa cod, rezolvând probleme complexe și automatizând sarcini.
 
 ### Agenți care generează cod
 
-Agenții care generează cod folosesc modele generative AI pentru a scrie și executa cod. Acești agenți pot rezolva probleme complexe, automatiza sarcini și oferi perspective valoroase prin generarea și rularea de cod în diverse limbaje de programare.
+Agenții care generează cod folosesc modele de AI generativă pentru a scrie și executa cod. Acești agenți pot rezolva probleme complexe, automatiza sarcini și oferi informații valoroase prin generarea și rularea codului în diverse limbaje de programare.
 
 #### Aplicații practice
 
-1. **Generare automată de cod**: Generați fragmente de cod pentru sarcini specifice, cum ar fi analiza datelor, extragerea de pe web sau machine learning.
-2. **SQL ca RAG**: Folosiți interogări SQL pentru a prelua și manipula date din baze de date.
-3. **Rezolvare de probleme**: Creați și executați cod pentru a rezolva probleme specifice, cum ar fi optimizarea algoritmilor sau analiza datelor.
+1. **Generarea automată de cod**: Generează fragmente de cod pentru sarcini specifice, precum analiza datelor, extragerea datelor de pe web sau învățarea automată.
+2. **SQL ca RAG**: Folosește interogări SQL pentru a prelua și manipula date din baze de date.
+3. **Rezolvarea problemelor**: Creează și execută cod pentru a rezolva probleme specifice, precum optimizarea algoritmilor sau analizarea datelor.
 
 #### Exemplu: Agent care generează cod pentru analiza datelor
 
-Imaginați-vă că proiectați un agent care generează cod. Iată cum ar putea funcționa:
+Imaginează-ți că proiectezi un agent care generează cod. Iată cum ar putea funcționa:
 
-1. **Sarcină**: Analizați un set de date pentru a identifica tendințe și modele.
+1. **Sarcină**: Analizează un set de date pentru a identifica tendințe și tipare.
 2. **Pași**:
-   - Încarcați setul de date într-un instrument de analiză a datelor.
-   - Generați interogări SQL pentru a filtra și agrega datele.
-   - Executați interogările și preluați rezultatele.
-   - Folosiți rezultatele pentru a genera vizualizări și informații.
+   - Încarcă setul de date într-un instrument de analiză a datelor.
+   - Generează interogări SQL pentru a filtra și agrega datele.
+   - Execută interogările și preia rezultatele.
+   - Folosește rezultatele pentru a genera vizualizări și informații utile.
 3. **Resurse necesare**: Acces la setul de date, instrumente de analiză a datelor și capabilități SQL.
-4. **Experiență**: Folosiți rezultatele analizelor anterioare pentru a îmbunătăți acuratețea și relevanța analizelor viitoare.
+4. **Experiență**: Folosește rezultatele analizelor anterioare pentru a îmbunătăți acuratețea și relevanța analizelor viitoare.
 
-### Exemplu: Agent care generează cod pentru un agent de turism
+### Exemplu: Agent care generează cod pentru o agenție de turism
 
-În acest exemplu, vom proiecta un agent care generează cod, Travel Agent, pentru a ajuta utilizatorii în planificarea călătoriilor, generând și executând cod. Acest agent poate gestiona sarcini precum preluarea opțiunilor de călătorie, filtrarea rezultatelor și compilarea unui itinerariu folosind AI generativ.
+În acest exemplu, vom proiecta un agent care generează cod, Travel Agent, pentru a-i ajuta pe utilizatori să-și planifice călătoriile prin generarea și executarea de cod. Acest agent poate gestiona sarcini precum obținerea opțiunilor de călătorie, filtrarea rezultatelor și alcătuirea unui itinerar folosind AI generativă.
 
-#### Prezentare generală a agentului care generează cod
+#### Prezentarea generală a agentului care generează cod
 
-1. **Colectarea preferințelor utilizatorului**: Colectează inputul utilizatorului, cum ar fi destinația, datele de călătorie, bugetul și interesele.
-2. **Generarea codului pentru preluarea datelor**: Generează fragmente de cod pentru a obține date despre zboruri, hoteluri și atracții.
+1. **Colectarea preferințelor utilizatorului**: Colectează informații de la utilizator, precum destinația, datele călătoriei, bugetul și interesele.
+2. **Generarea codului pentru preluarea datelor**: Generează fragmente de cod pentru a prelua date despre zboruri, hoteluri și atracții.
 3. **Executarea codului generat**: Rulează codul generat pentru a prelua informații în timp real.
-4. **Generarea itinerariului**: Compilează datele preluate într-un plan de călătorie personalizat.
-5. **Ajustarea pe baza feedback-ului**: Primește feedback de la utilizator și regenerează codul dacă este necesar pentru a rafina rezultatele.
+4. **Generarea itinerarului**: Asamblează datele preluate într-un plan de călătorie personalizat.
+5. **Ajustarea pe baza feedbackului**: Primește feedback de la utilizator și regenerează codul dacă este necesar pentru a rafina rezultatele.
 
 #### Implementare pas cu pas
 
@@ -1021,7 +1025,7 @@ Imaginați-vă că proiectați un agent care generează cod. Iată cum ar putea 
 
    ```python
    def generate_code_to_fetch_data(preferences):
-       # Exemplu: Generează cod pentru a căuta zboruri în funcție de preferințele utilizatorului
+       # Example: Generate code to search for flights based on user preferences
        code = f"""
        def search_flights():
            import requests
@@ -1031,7 +1035,7 @@ Imaginați-vă că proiectați un agent care generează cod. Iată cum ar putea 
        return code
 
    def generate_code_to_fetch_hotels(preferences):
-       # Exemplu: Generează cod pentru a căuta hoteluri
+       # Example: Generate code to search for hotels
        code = f"""
        def search_hotels():
            import requests
@@ -1045,7 +1049,7 @@ Imaginați-vă că proiectați un agent care generează cod. Iată cum ar putea 
 
    ```python
    def execute_code(code):
-       # Execută codul generat folosind exec
+       # Execute the generated code using exec
        exec(code)
        result = locals()
        return result
@@ -1069,7 +1073,7 @@ Imaginați-vă că proiectați un agent care generează cod. Iată cum ar putea 
    print("Hotel Options:", hotels)
    ```
 
-4. **Generarea itinerariului**
+4. **Generarea itinerarului**
 
    ```python
    def generate_itinerary(flights, hotels, attractions):
@@ -1085,11 +1089,11 @@ Imaginați-vă că proiectați un agent care generează cod. Iată cum ar putea 
    print("Suggested Itinerary:", itinerary)
    ```
 
-5. **Ajustarea pe baza feedback-ului**
+5. **Ajustarea pe baza feedbackului**
 
    ```python
    def adjust_based_on_feedback(feedback, preferences):
-       # Ajustează preferințele în funcție de feedback-ul utilizatorului
+       # Adjust preferences based on user feedback
        if "liked" in feedback:
            preferences["favorites"] = feedback["liked"]
        if "disliked" in feedback:
@@ -1099,7 +1103,7 @@ Imaginați-vă că proiectați un agent care generează cod. Iată cum ar putea 
    feedback = {"liked": ["Louvre Museum"], "disliked": ["Eiffel Tower (too crowded)"]}
    updated_preferences = adjust_based_on_feedback(feedback, preferences)
    
-   # Regenerază și execută codul cu preferințele actualizate
+   # Regenerate and execute code with updated preferences
    updated_flight_code = generate_code_to_fetch_data(updated_preferences)
    updated_hotel_code = generate_code_to_fetch_hotels(updated_preferences)
    
@@ -1110,33 +1114,33 @@ Imaginați-vă că proiectați un agent care generează cod. Iată cum ar putea 
    print("Updated Itinerary:", updated_itinerary)
    ```
 
-### Folosirea conștientizării mediului și a raționamentului
+### Valorificarea conștientizării mediului și a raționamentului
 
-Bazarea pe schema tabelului poate într-adevăr îmbunătăți procesul de generare a interogărilor prin valorificarea conștientizării mediului și a raționamentului.
+Bazarea pe schema tabelului poate îmbunătăți într-adevăr procesul de generare a interogărilor prin valorificarea conștientizării mediului și a raționamentului.
 
-Iată un exemplu despre cum se poate realiza acest lucru:
+Iată un exemplu despre cum se poate face acest lucru:
 
 1. **Înțelegerea schemei**: Sistemul va înțelege schema tabelului și va folosi aceste informații pentru a fundamenta generarea interogărilor.
-2. **Ajustarea pe baza feedback-ului**: Sistemul va ajusta preferințele utilizatorului pe baza feedback-ului și va raționa asupra câmpurilor din schemă care trebuie actualizate.
-3. **Generarea și executarea interogărilor**: Sistemul va genera și executa interogări pentru a prelua date actualizate despre zboruri și hoteluri pe baza noilor preferințe.
+2. **Ajustarea pe baza feedbackului**: Sistemul va ajusta preferințele utilizatorului pe baza feedbackului și va raționa cu privire la câmpurile din schemă care trebuie actualizate.
+3. **Generarea și executarea interogărilor**: Sistemul va genera și executa interogări pentru a prelua date actualizate despre zboruri și hoteluri, pe baza noilor preferințe.
 
 Iată un exemplu actualizat de cod Python care încorporează aceste concepte:
 
 ```python
 def adjust_based_on_feedback(feedback, preferences, schema):
-    # Ajustează preferințele pe baza feedback-ului utilizatorului
+    # Adjust preferences based on user feedback
     if "liked" in feedback:
         preferences["favorites"] = feedback["liked"]
     if "disliked" in feedback:
         preferences["avoid"] = feedback["disliked"]
-    # Raționament bazat pe schemă pentru a ajusta alte preferințe asociate
+    # Reasoning based on schema to adjust other related preferences
     for field in schema:
         if field in preferences:
             preferences[field] = adjust_based_on_environment(feedback, field, schema)
     return preferences
 
 def adjust_based_on_environment(feedback, field, schema):
-    # Logică personalizată pentru a ajusta preferințele pe baza schemei și a feedback-ului
+    # Custom logic to adjust preferences based on schema and feedback
     if field in feedback["liked"]:
         return schema[field]["positive_adjustment"]
     elif field in feedback["disliked"]:
@@ -1144,33 +1148,33 @@ def adjust_based_on_environment(feedback, field, schema):
     return schema[field]["default"]
 
 def generate_code_to_fetch_data(preferences):
-    # Generează cod pentru a prelua date despre zboruri în funcție de preferințele actualizate
+    # Generate code to fetch flight data based on updated preferences
     return f"fetch_flights(preferences={preferences})"
 
 def generate_code_to_fetch_hotels(preferences):
-    # Generează cod pentru a prelua date despre hoteluri în funcție de preferințele actualizate
+    # Generate code to fetch hotel data based on updated preferences
     return f"fetch_hotels(preferences={preferences})"
 
 def execute_code(code):
-    # Simulează execuția codului și returnează date simulate
+    # Simulate execution of code and return mock data
     return {"data": f"Executed: {code}"}
 
 def generate_itinerary(flights, hotels, attractions):
-    # Generează itinerariul pe baza zborurilor, hotelurilor și atracțiilor
+    # Generate itinerary based on flights, hotels, and attractions
     return {"flights": flights, "hotels": hotels, "attractions": attractions}
 
-# Exemplu de schemă
+# Example schema
 schema = {
     "favorites": {"positive_adjustment": "increase", "negative_adjustment": "decrease", "default": "neutral"},
     "avoid": {"positive_adjustment": "decrease", "negative_adjustment": "increase", "default": "neutral"}
 }
 
-# Exemplu de utilizare
+# Example usage
 preferences = {"favorites": "sightseeing", "avoid": "crowded places"}
 feedback = {"liked": ["Louvre Museum"], "disliked": ["Eiffel Tower (too crowded)"]}
 updated_preferences = adjust_based_on_feedback(feedback, preferences, schema)
 
-# Regenerază și execută codul cu preferințele actualizate
+# Regenerate and execute code with updated preferences
 updated_flight_code = generate_code_to_fetch_data(updated_preferences)
 updated_hotel_code = generate_code_to_fetch_hotels(updated_preferences)
 
@@ -1181,53 +1185,53 @@ updated_itinerary = generate_itinerary(updated_flights, updated_hotels, feedback
 print("Updated Itinerary:", updated_itinerary)
 ```
 
-#### Explicație - Rezervare pe baza feedback-ului
+#### Explicație - Rezervarea pe baza feedbackului
 
-1. **Conștientizarea schemei**: Dicționarul `schema` definește cum ar trebui ajustate preferințele pe baza feedback-ului. Include câmpuri precum `favorites` și `avoid`, cu ajustările corespunzătoare.
-2. **Ajustarea preferințelor (metoda `adjust_based_on_feedback`)**: Această metodă ajustează preferințele pe baza feedback-ului utilizatorului și a schemei.
-3. **Ajustări bazate pe mediu (metoda `adjust_based_on_environment`)**: Această metodă personalizează ajustările pe baza schemei și a feedback-ului.
-4. **Generarea și executarea interogărilor**: Sistemul generează cod pentru a prelua date actualizate despre zboruri și hoteluri pe baza preferințelor ajustate și simulează executarea acestor interogări.
-5. **Generarea itinerariului**: Sistemul creează un itinerariu actualizat pe baza noilor date despre zboruri, hoteluri și atracții.
+1. **Conștientizarea schemei**: Dicționarul `schema` definește modul în care trebuie ajustate preferințele pe baza feedbackului. Include câmpuri precum `favorites` și `avoid`, cu ajustările corespunzătoare.
+2. **Ajustarea preferințelor (metoda `adjust_based_on_feedback`)**: Această metodă ajustează preferințele pe baza feedbackului utilizatorului și a schemei.
+3. **Ajustări bazate pe mediu (metoda `adjust_based_on_environment`)**: Această metodă personalizează ajustările pe baza schemei și a feedbackului.
+4. **Generarea și executarea interogărilor**: Sistemul generează cod pentru a prelua date actualizate despre zboruri și hoteluri, pe baza preferințelor ajustate, și simulează executarea acestor interogări.
+5. **Generarea itinerarului**: Sistemul creează un itinerar actualizat pe baza noilor date despre zboruri, hoteluri și atracții.
 
-Făcând sistemul conștient de mediul său și raționând pe baza schemei, acesta poate genera interogări mai exacte și relevante, conducând la recomandări de călătorie mai bune și o experiență de utilizator mai personalizată.
+Făcând sistemul conștient de mediu și bazând raționamentul pe schemă, acesta poate genera interogări mai precise și mai relevante, ceea ce duce la recomandări de călătorie mai bune și la o experiență mai personalizată pentru utilizator.
 
-### Utilizarea SQL ca tehnică Retrieval-Augmented Generation (RAG)
+### Folosirea SQL ca tehnică de generare augmentată prin regăsire (RAG)
 
-SQL (Structured Query Language) este un instrument puternic pentru interacțiunea cu bazele de date. Atunci când este folosit ca parte a unei abordări Retrieval-Augmented Generation (RAG), SQL poate prelua date relevante din baze de date pentru a informa și genera răspunsuri sau acțiuni în agenții AI. Să explorăm cum poate fi folosit SQL ca tehnică RAG în contextul unui agent de turism.
+SQL (Structured Query Language) este un instrument puternic pentru interacțiunea cu bazele de date. Atunci când este folosit ca parte a unei abordări de generare augmentată prin regăsire (RAG), SQL poate prelua date relevante din bazele de date pentru a informa și genera răspunsuri sau acțiuni în agenții AI. Să explorăm cum poate fi folosit SQL ca tehnică RAG în contextul Travel Agent.
 
-#### Concepte cheie
+#### Concepte-cheie
 
 1. **Interacțiunea cu baza de date**:
-   - SQL este folosit pentru a interoga baze de date, a prelua informații relevante și a manipula date.
-   - Exemplu: preluarea detaliilor despre zboruri, informațiilor despre hoteluri și atracții dintr-o bază de date de călătorii.
+   - SQL este folosit pentru a interoga bazele de date, a prelua informații relevante și a manipula datele.
+   - Exemplu: Preluarea detaliilor despre zboruri, a informațiilor despre hoteluri și a atracțiilor dintr-o bază de date de călătorii.
 
 2. **Integrarea cu RAG**:
-   - Interogările SQL sunt generate pe baza inputului și a preferințelor utilizatorului.
+   - Interogările SQL sunt generate pe baza datelor introduse și a preferințelor utilizatorului.
    - Datele preluate sunt apoi folosite pentru a genera recomandări sau acțiuni personalizate.
 
 3. **Generarea dinamică a interogărilor**:
    - Agentul AI generează interogări SQL dinamice pe baza contextului și a nevoilor utilizatorului.
-   - Exemplu: personalizarea interogărilor SQL pentru a filtra rezultatele în funcție de buget, date și interese.
+   - Exemplu: Personalizarea interogărilor SQL pentru a filtra rezultatele pe baza bugetului, a datelor și a intereselor.
 
 #### Aplicații
 
-- **Generare automată de cod**: Generați fragmente de cod pentru sarcini specifice.
-- **SQL ca RAG**: Folosiți interogări SQL pentru a manipula date.
-- **Rezolvare de probleme**: Creați și executați cod pentru a rezolva probleme.
+- **Generarea automată de cod**: Generează fragmente de cod pentru sarcini specifice.
+- **SQL ca RAG**: Folosește interogări SQL pentru a manipula datele.
+- **Rezolvarea problemelor**: Creează și execută cod pentru a rezolva probleme.
 
 **Exemplu**:
 Un agent de analiză a datelor:
 
-1. **Sarcină**: Analizați un set de date pentru a găsi tendințe.
+1. **Sarcină**: Analizează un set de date pentru a găsi tendințe.
 2. **Pași**:
-   - Încărcați setul de date.
-   - Generați interogări SQL pentru a filtra datele.
-   - Executați interogările și preluați rezultatele.
-   - Generați vizualizări și informații.
+   - Încarcă setul de date.
+   - Generează interogări SQL pentru a filtra datele.
+   - Execută interogările și preia rezultatele.
+   - Generează vizualizări și informații utile.
 3. **Resurse**: Acces la setul de date, capabilități SQL.
-4. **Experiență**: Folosiți rezultatele anterioare pentru a îmbunătăți analizele viitoare.
+4. **Experiență**: Folosește rezultatele anterioare pentru a îmbunătăți analizele viitoare.
 
-#### Exemplu practic: Utilizarea SQL în agentul de turism
+#### Exemplu practic: Folosirea SQL în Travel Agent
 
 1. **Colectarea preferințelor utilizatorului**
 
@@ -1299,40 +1303,46 @@ Un agent de analiză a datelor:
 
 #### Exemple de interogări SQL
 
-1. **Interogare zboruri**
+1. **Interogarea zborurilor**
 
    ```sql
    SELECT * FROM flights WHERE destination='Paris' AND dates='2025-04-01 to 2025-04-10' AND budget='moderate';
    ```
 
-2. **Interogare hoteluri**
+2. **Interogarea hotelurilor**
 
    ```sql
    SELECT * FROM hotels WHERE destination='Paris' AND budget='moderate';
    ```
 
-3. **Interogare atracții**
+3. **Interogarea atracțiilor**
 
    ```sql
    SELECT * FROM attractions WHERE destination='Paris' AND interests='museums, cuisine';
    ```
 
-Prin valorificarea SQL ca parte a tehnicii Retrieval-Augmented Generation (RAG), agenți AI precum agentul de turism pot prelua și utiliza dinamic date relevante pentru a oferi recomandări exacte și personalizate.
+Folosind SQL ca parte a tehnicii de generare augmentată prin regăsire (RAG), agenții AI precum Travel Agent pot prelua și utiliza dinamic date relevante pentru a oferi recomandări precise și personalizate.
 
 ### Exemplu de metacogniție
 
-Pentru a demonstra o implementare a metacogniției, să creăm un agent simplu care *reflectă asupra procesului său de luare a deciziilor* în timp ce rezolvă o problemă. Pentru acest exemplu, vom construi un sistem în care un agent încearcă să optimizeze alegerea unui hotel, dar apoi își evaluează propriul raționament și își ajustează strategia când face erori sau alegeri suboptimale.
+Așadar, pentru a demonstra o implementare a metacogniției, să creăm un agent simplu care *reflectează asupra procesului său de luare a deciziilor* în timp ce rezolvă o problemă. Pentru acest exemplu, vom construi un sistem în care un agent încearcă să optimizeze alegerea unui hotel, apoi își evaluează propriul raționament și își ajustează strategia atunci când face greșeli sau alegeri suboptime.
 
-Vom simula acest lucru folosind un exemplu de bază în care agentul selectează hoteluri pe baza unei combinații între preț și calitate, dar va "reflecta" asupra deciziilor sale și se va ajusta în consecință.
+Vom simula acest lucru folosind un exemplu de bază în care agentul selectează hoteluri pe baza unei combinații între preț și calitate, dar „reflectează” asupra deciziilor sale și se ajustează în consecință.
+
+#### Cum ilustrează acest lucru metacogniția:
+
+1. **Decizia inițială**: Agentul va alege cel mai ieftin hotel, fără să înțeleagă impactul asupra calității.
+2. **Reflecție și evaluare**: După alegerea inițială, agentul va verifica, folosind feedbackul utilizatorului, dacă hotelul este o alegere „proastă”. Dacă descoperă că hotelul avea o calitate prea scăzută, își va analiza raționamentul.
+3. **Ajustarea strategiei**: Agentul își ajustează strategia pe baza reflecției și trece de la „cel mai ieftin” la „cea mai bună calitate”, îmbunătățindu-și astfel procesul de luare a deciziilor în iterațiile viitoare.
 
 Iată un exemplu:
 
 ```python
 class HotelRecommendationAgent:
     def __init__(self):
-        self.previous_choices = []  # Stochează hotelurile alese anterior
-        self.corrected_choices = []  # Stochează alegerile corectate
-        self.recommendation_strategies = ['cheapest', 'highest_quality']  # Strategii disponibile
+        self.previous_choices = []  # Stores the hotels chosen previously
+        self.corrected_choices = []  # Stores the corrected choices
+        self.recommendation_strategies = ['cheapest', 'highest_quality']  # Available strategies
 
     def recommend_hotel(self, hotels, strategy):
         """
@@ -1357,11 +1367,11 @@ class HotelRecommendationAgent:
             return "No choices made yet."
 
         last_choice_strategy, last_choice = self.previous_choices[-1]
-        # Să presupunem că avem feedback de la utilizator care ne spune dacă ultima alegere a fost bună sau nu
+        # Let's assume we have some user feedback that tells us whether the last choice was good or not
         user_feedback = self.get_user_feedback(last_choice)
 
         if user_feedback == "bad":
-            # Ajustează strategia dacă alegerea precedentă a fost nesatisfăcătoare
+            # Adjust strategy if the previous choice was unsatisfactory
             new_strategy = 'highest_quality' if last_choice_strategy == 'cheapest' else 'cheapest'
             self.corrected_choices.append((new_strategy, last_choice))
             return f"Reflecting on choice. Adjusting strategy to {new_strategy}."
@@ -1378,56 +1388,56 @@ class HotelRecommendationAgent:
             return "bad"
         return "good"
 
-# Simulează o listă de hoteluri (preț și calitate)
+# Simulate a list of hotels (price and quality)
 hotels = [
     {'name': 'Budget Inn', 'price': 80, 'quality': 6},
     {'name': 'Comfort Suites', 'price': 120, 'quality': 8},
     {'name': 'Luxury Stay', 'price': 200, 'quality': 9}
 ]
 
-# Creează un agent
+# Create an agent
 agent = HotelRecommendationAgent()
 
-# Pasul 1: Agentul recomandă un hotel folosind strategia "cel mai ieftin"
+# Step 1: The agent recommends a hotel using the "cheapest" strategy
 recommended_hotel = agent.recommend_hotel(hotels, 'cheapest')
 print(f"Recommended hotel (cheapest): {recommended_hotel['name']}")
 
-# Pasul 2: Agentul analizează alegerea și ajustează strategia dacă este necesar
+# Step 2: The agent reflects on the choice and adjusts strategy if necessary
 reflection_result = agent.reflect_on_choice()
 print(reflection_result)
 
-# Pasul 3: Agentul recomandă din nou, de data aceasta folosind strategia ajustată
+# Step 3: The agent recommends again, this time using the adjusted strategy
 adjusted_recommendation = agent.recommend_hotel(hotels, 'highest_quality')
 print(f"Adjusted hotel recommendation (highest_quality): {adjusted_recommendation['name']}")
 ```
 
-#### Abilitățile de metacogniție ale agenților
+#### Capacitățile de metacogniție ale agenților
 
-Elementul cheie aici este capacitatea agentului de a:
-- Evalua alegerile anterioare și procesul său de luare a deciziilor.
-- Ajusta strategia pe baza acelei reflecții, adică metacogniție în acțiune.
+Elementul-cheie este capacitatea agentului de a:
+- Evalua alegerile și procesul de luare a deciziilor din trecut.
+- Ajusta strategia pe baza acestei reflecții, adică să pună metacogniția în practică.
 
-Aceasta este o formă simplă de metacogniție în care sistemul este capabil să își ajusteze procesul de raționament pe baza feedback-ului intern.
+Aceasta este o formă simplă de metacogniție, în care sistemul este capabil să-și ajusteze procesul de raționament pe baza feedbackului intern.
 
 ### Concluzie
 
-Metacogniția este un instrument puternic care poate îmbunătăți semnificativ capabilitățile agenților AI. Prin încorporarea proceselor metacognitive, puteți proiecta agenți mai inteligenți, adaptabili și eficienți. Folosiți resursele suplimentare pentru a explora mai departe fascinanta lume a metacogniției în agenții AI.
+Metacogniția este un instrument puternic, care poate îmbunătăți semnificativ capabilitățile agenților AI. Prin încorporarea proceselor metacognitive, puteți proiecta agenți mai inteligenți, adaptabili și eficienți. Folosiți resursele suplimentare pentru a explora mai departe fascinanta lume a metacogniției în agenții AI.
 
-### Aveți mai multe întrebări despre modelul de proiectare pentru metacogniție?
+### Mai aveți întrebări despre tiparul de proiectare al metacogniției?
 
-Alăturați-vă [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) pentru a întâlni alți cursanți, a participa la ore de consultanță și a primi răspunsuri la întrebările dvs. despre agenții AI.
+Alăturați-vă [serverului Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) pentru a întâlni alți cursanți, a participa la sesiuni de întrebări și răspunsuri și a primi răspunsuri la întrebările despre agenții AI.
 
 ## Lecția anterioară
 
-[Modelul de proiectare multi-agent](../08-multi-agent/README.md)
+[Tipar de proiectare multi-agent](../08-multi-agent/README.md)
 
-## Următoarea lecție
+## Lecția următoare
 
-[Agenți AI în producție](../10-ai-agents-production/README.md)
+[Agenții AI în producție](../10-ai-agents-production/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Declinare de responsabilitate:
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși depunem eforturi pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă o traducere profesională realizată de un traducător uman. Nu ne asumăm răspunderea pentru eventuale neînțelegeri sau interpretări eronate care rezultă din utilizarea acestei traduceri.
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

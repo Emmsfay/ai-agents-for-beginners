@@ -1,72 +1,72 @@
-# Ejen AI dalam Pengeluaran: Kebolehamatan & Penilaian
+# Ejen AI dalam Pengeluaran: Kebolehcerapan & Penilaian
 
 [![Ejen AI dalam Pengeluaran](../../../translated_images/ms/lesson-10-thumbnail.2b79a30773db093e.webp)](https://youtu.be/l4TP6IyJxmQ?si=reGOyeqjxFevyDq9)
 
-Apabila ejen AI beralih dari prototaip eksperimen ke aplikasi dunia sebenar, keupayaan untuk memahami tingkah laku mereka, memantau prestasi mereka, dan menilai keluaran mereka secara sistematik menjadi penting.
+Apabila ejen AI beralih daripada prototaip eksperimen kepada aplikasi dunia sebenar, keupayaan untuk memahami tingkah laku mereka, memantau prestasi mereka dan menilai output mereka secara sistematik menjadi penting.
 
 ## Matlamat Pembelajaran
 
-Selepas menyelesaikan pelajaran ini, anda akan mengetahui cara/faham:
-- Konsep teras kebolehamatan dan penilaian ejen
-- Teknik untuk meningkatkan prestasi, kos, dan keberkesanan ejen
-- Apa dan bagaimana untuk menilai ejen AI anda secara sistematik
-- Bagaimana untuk mengawal kos ketika menggunakan ejen AI dalam pengeluaran
-- Cara menginstrumentasi ejen yang dibina dengan Microsoft Agent Framework
+Selepas melengkapkan pelajaran ini, anda akan tahu cara/memahami:
+- Konsep teras kebolehcerapan dan penilaian ejen
+- Teknik untuk meningkatkan prestasi, kos dan keberkesanan ejen
+- Perkara yang perlu dinilai dan cara menilai ejen AI anda secara sistematik
+- Cara mengawal kos apabila menggunakan ejen AI dalam pengeluaran
+- Cara menginstrumentasikan ejen yang dibina dengan Microsoft Agent Framework
 
-Matlamatnya adalah untuk melengkapkan anda dengan pengetahuan untuk mengubah "kotak hitam" ejen anda menjadi sistem yang telus, boleh diurus, dan boleh dipercayai.
+Matlamatnya adalah untuk memberikan pengetahuan yang membolehkan anda mengubah ejen “kotak hitam” menjadi sistem yang telus, boleh diurus dan boleh diharap.
 
-_**Nota:** Penting untuk menggunakan Ejen AI yang selamat dan boleh dipercayai. Lihat juga pelajaran [Membina Ejen AI yang Boleh Dipercayai](./06-building-trustworthy-agents/README.md)._
+_**Nota:** Penting untuk menggunakan Ejen AI yang selamat dan boleh dipercayai. Lihat juga pelajaran [Membina Ejen AI yang Boleh Dipercayai](../06-building-trustworthy-agents/README.md) ini._
 
 ## Jejak dan Rentang
 
-Alat kebolehamatan seperti [Langfuse](https://langfuse.com/) atau [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-azure-ai-foundry) biasanya mewakili larian ejen sebagai jejak dan rentang.
+Alat kebolehcerapan seperti [Langfuse](https://langfuse.com/) atau [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/what-is-foundry) biasanya mewakili pelaksanaan ejen sebagai jejak dan rentang.
 
-- **Jejak** mewakili tugasan lengkap ejen dari mula hingga selesai (seperti mengendalikan pertanyaan pengguna).
-- **Rentang** adalah langkah individu dalam jejak (seperti memanggil model bahasa atau mendapatkan data).
+- **Jejak** mewakili tugas ejen yang lengkap dari mula hingga selesai (seperti mengendalikan pertanyaan pengguna).
+- **Rentang** ialah langkah individu dalam jejak (seperti memanggil model bahasa atau mendapatkan data).
 
-![Pokok jejak dalam Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/trace-tree.png)
+![Pepohon jejak dalam Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/trace-tree.png)
 <!-- Image URL retained for illustration purposes -->
 
-Tanpa kebolehamatan, ejen AI boleh terasa seperti "kotak hitam" - keadaan dalaman dan alasanannya tidak jelas, menjadikannya sukar untuk mendiagnosis masalah atau mengoptimumkan prestasi. Dengan kebolehamatan, ejen menjadi "kotak kaca," menawarkan ketelusan yang penting untuk membina kepercayaan dan memastikan mereka beroperasi seperti yang diingini.
+Tanpa kebolehcerapan, ejen AI boleh terasa seperti “kotak hitam” — keadaan dalaman dan penaakulannya tidak jelas, lalu menyukarkan diagnosis masalah atau pengoptimuman prestasi. Dengan kebolehcerapan, ejen menjadi “kotak kaca” yang telus, sesuatu yang penting untuk membina kepercayaan dan memastikan ejen beroperasi seperti yang dimaksudkan. 
 
-## Mengapa Kebolehamatan Penting dalam Persekitaran Pengeluaran
+## Sebab Kebolehcerapan Penting dalam Persekitaran Pengeluaran
 
-Peralihan ejen AI ke persekitaran pengeluaran membawa cabaran dan keperluan baru. Kebolehamatan bukan lagi "baik untuk dimiliki" tetapi satu keupayaan penting:
+Peralihan ejen AI ke persekitaran pengeluaran memperkenalkan serangkaian cabaran dan keperluan baharu. Kebolehcerapan bukan lagi sekadar “tambahan yang baik”, sebaliknya keupayaan yang kritikal:
 
-*   **Penyahpepijatan dan Analisis Punca Akar:** Apabila ejen gagal atau menghasilkan output yang tidak dijangka, alat kebolehamatan menyediakan jejak yang diperlukan untuk mengenal pasti sumber ralat. Ini sangat penting dalam ejen yang kompleks yang mungkin melibatkan pelbagai panggilan LLM, interaksi alat, dan logik bersyarat.
-*   **Pengurusan Latensi dan Kos:** Ejen AI sering bergantung kepada LLM dan API luaran lain yang dicaj per token atau per panggilan. Kebolehamatan membolehkan penjejakan tepat panggilan ini, membantu mengenal pasti operasi yang terlalu perlahan atau mahal. Ini membolehkan pasukan mengoptimumkan prompt, memilih model yang lebih cekap, atau mereka semula aliran kerja untuk mengurus kos operasi dan memastikan pengalaman pengguna yang baik.
-*   **Kepercayaan, Keselamatan, dan Pematuhan:** Dalam banyak aplikasi, penting untuk memastikan ejen berkelakuan dengan selamat dan beretika. Kebolehamatan menyediakan jejak audit tindakan dan keputusan ejen. Ini boleh digunakan untuk mengesan dan mengurangkan isu seperti suntikan prompt, penghasilan kandungan berbahaya, atau pengendalian maklumat peribadi yang salah (PII). Contohnya, anda boleh menyemak jejak untuk memahami mengapa ejen memberikan respons tertentu atau menggunakan alat spesifik.
-*   **Gelung Penambahbaikan Berterusan:** Data kebolehamatan adalah asas kepada proses pembangunan iteratif. Dengan memantau bagaimana ejen berprestasi dalam dunia sebenar, pasukan boleh mengenal pasti bidang untuk penambahbaikan, mengumpul data untuk melaras model, dan mengesahkan impak perubahan. Ini mencipta gelung maklum balas di mana pandangan pengeluaran dari penilaian dalam talian memaklumkan eksperimen luar talian dan penambahbaikan, membawa kepada prestasi ejen yang semakin baik.
+*   **Penyahpepijatan dan Analisis Punca**: Apabila ejen gagal atau menghasilkan output yang tidak dijangka, alat kebolehcerapan menyediakan jejak yang diperlukan untuk mengenal pasti punca ralat. Hal ini amat penting bagi ejen kompleks yang mungkin melibatkan berbilang panggilan LLM, interaksi alat dan logik bersyarat.
+*   **Pengurusan Kependaman dan Kos**: Ejen AI sering bergantung pada LLM dan API luaran lain yang dicaj berdasarkan token atau setiap panggilan. Kebolehcerapan membolehkan panggilan ini dijejak dengan tepat, sekali gus membantu mengenal pasti operasi yang terlalu lambat atau mahal. Ini membolehkan pasukan mengoptimumkan gesaan, memilih model yang lebih cekap atau mereka bentuk semula aliran kerja untuk mengurus kos operasi dan memastikan pengalaman pengguna yang baik.
+*   **Kepercayaan, Keselamatan dan Pematuhan**: Dalam banyak aplikasi, penting untuk memastikan ejen berkelakuan dengan selamat dan beretika. Kebolehcerapan menyediakan jejak audit bagi tindakan dan keputusan ejen. Jejak ini boleh digunakan untuk mengesan dan mengurangkan masalah seperti suntikan gesaan, penjanaan kandungan berbahaya atau pengendalian maklumat pengenalan peribadi yang salah (PII). Contohnya, anda boleh menyemak jejak untuk memahami sebab ejen memberikan respons tertentu atau menggunakan alat tertentu.
+*   **Gelung Penambahbaikan Berterusan**: Data kebolehcerapan ialah asas proses pembangunan berulang. Dengan memantau prestasi ejen dalam dunia sebenar, pasukan dapat mengenal pasti ruang untuk penambahbaikan, mengumpulkan data untuk penalaan halus model dan mengesahkan kesan perubahan. Ini mewujudkan gelung maklum balas yang menggunakan dapatan pengeluaran daripada penilaian dalam talian untuk memaklumkan eksperimen dan penambahbaikan luar talian, lalu meningkatkan prestasi ejen secara beransur-ansur.
 
-## Metik Utama untuk Dipantau
+## Metrik Utama untuk Dijejak
 
-Untuk memantau dan memahami tingkah laku ejen, pelbagai metik dan isyarat harus dipantau. Walaupun metik khusus mungkin berbeza bergantung pada tujuan ejen, beberapa adalah penting secara universal.
+Untuk memantau dan memahami tingkah laku ejen, pelbagai metrik dan isyarat perlu dijejak. Metrik khusus mungkin berbeza bergantung pada tujuan ejen, tetapi sesetengahnya penting secara universal.
 
-Berikut adalah beberapa metik yang paling biasa dipantau oleh alat kebolehamatan:
+Berikut ialah antara metrik paling lazim yang dipantau oleh alat kebolehcerapan:
 
-**Latensi:** Seberapa cepat ejen memberi respons? Masa menunggu yang panjang memberi kesan negatif pada pengalaman pengguna. Anda harus mengukur latensi untuk tugasan dan langkah individu dengan menjejak larian ejen. Contohnya, ejen yang mengambil masa 20 saat untuk semua panggilan model boleh dipercepatkan dengan menggunakan model yang lebih laju atau dengan menjalankan panggilan model secara selari.
+**Kependaman:** Seberapa pantaskah ejen memberikan respons? Masa menunggu yang lama menjejaskan pengalaman pengguna. Anda patut mengukur kependaman bagi tugas dan langkah individu dengan menjejak pelaksanaan ejen. Contohnya, ejen yang mengambil masa 20 saat untuk semua panggilan model boleh dipercepat dengan menggunakan model yang lebih pantas atau menjalankan panggilan model secara selari.
 
-**Kos:** Berapakah kos per larian ejen? Ejen AI bergantung pada panggilan LLM yang dicaj per token atau API luaran. Penggunaan alat yang kerap atau pelbagai prompt boleh meningkatkan kos dengan cepat. Sebagai contoh, jika ejen memanggil LLM lima kali untuk peningkatan kualiti marginal, anda mesti menilai sama ada kos itu wajar atau boleh mengurangkan jumlah panggilan atau menggunakan model yang lebih murah. Pemantauan masa nyata juga boleh membantu mengenal pasti lonjakan tidak dijangka (contohnya, pepijat yang menyebabkan gelung API berlebihan).
+**Kos:** Berapakah kos bagi setiap pelaksanaan ejen? Ejen AI bergantung pada panggilan LLM yang dicaj berdasarkan token atau API luaran. Penggunaan alat yang kerap atau berbilang gesaan boleh meningkatkan kos dengan cepat. Contohnya, jika ejen memanggil LLM lima kali untuk peningkatan kualiti yang sedikit, anda perlu menilai sama ada kos itu berbaloi atau sama ada bilangan panggilan boleh dikurangkan atau model yang lebih murah boleh digunakan. Pemantauan masa nyata juga boleh membantu mengenal pasti lonjakan yang tidak dijangka (contohnya, pepijat yang menyebabkan gelung API berlebihan).
 
-**Ralat Permintaan:** Berapa banyak permintaan yang gagal oleh ejen? Ini boleh termasuk ralat API atau panggilan alat yang gagal. Untuk menjadikan ejen anda lebih tahan terhadap ini dalam pengeluaran, anda boleh menyediakan mekanisme gantian atau cubaan semula. Contohnya jika penyedia LLM A tidak berfungsi, anda beralih ke penyedia LLM B sebagai sandaran.
+**Ralat Permintaan:** Berapa banyakkah permintaan yang gagal diproses oleh ejen? Ini boleh merangkumi ralat API atau panggilan alat yang gagal. Untuk menjadikan ejen anda lebih teguh terhadap masalah ini dalam pengeluaran, anda boleh menyediakan pilihan sandaran atau percubaan semula. Contohnya, jika penyedia LLM A tergendala, anda beralih kepada penyedia LLM B sebagai sandaran.
 
-**Maklum Balas Pengguna:** Melaksanakan penilaian pengguna secara langsung memberikan pandangan bernilai. Ini boleh termasuk penarafan eksplisit (👍setuju/👎tidak setuju, ⭐1-5 bintang) atau komen teks. Maklum balas negatif yang konsisten harus memberi amaran kerana ini tanda ejen tidak berfungsi seperti dijangkakan.
+**Maklum Balas Pengguna:** Penilaian langsung daripada pengguna memberikan cerapan yang bernilai. Ini boleh merangkumi penarafan eksplisit (👍 suka/👎 tidak suka, ⭐ 1–5 bintang) atau komen bertulis. Maklum balas negatif yang konsisten patut diberi perhatian kerana ini menandakan ejen tidak berfungsi seperti yang dijangkakan. 
 
-**Maklum Balas Pengguna Secara Tidak Langsung:** Tingkah laku pengguna memberikan maklum balas tidak langsung walaupun tanpa penarafan eksplisit. Ini boleh termasuk segera memformulasikan semula soalan, pertanyaan berulang atau menekan butang cuba semula. Contohnya jika anda melihat pengguna berulang kali bertanya soalan yang sama, ini tanda ejen tidak berfungsi seperti dijangkakan.
+**Maklum Balas Pengguna Tidak Langsung:** Tingkah laku pengguna memberikan maklum balas tidak langsung walaupun tanpa penarafan eksplisit. Ini boleh merangkumi penggubalan semula soalan dengan segera, pertanyaan berulang atau klik pada butang cuba semula. Contohnya, jika anda melihat pengguna berulang kali bertanya soalan yang sama, ini menandakan ejen tidak berfungsi seperti yang dijangkakan.
 
-**Ketepatan:** Seberapa kerap ejen menghasilkan output yang betul atau diingini? Definisi ketepatan berbeza (contohnya, ketepatan penyelesaian masalah, ketepatan pencarian maklumat, kepuasan pengguna). Langkah pertama adalah untuk mentakrifkan apa yang dianggap kejayaan untuk ejen anda. Anda boleh mengesan ketepatan melalui pemeriksaan automatik, skor penilaian, atau label penyelesaian tugasan. Contohnya, menandakan jejak sebagai "berjaya" atau "gagal".
+**Ketepatan:** Berapa kerapkah ejen menghasilkan output yang betul atau diingini? Takrif ketepatan berbeza-beza (contohnya, ketepatan penyelesaian masalah, ketepatan mendapatkan maklumat, kepuasan pengguna). Langkah pertama ialah menentukan rupa kejayaan bagi ejen anda. Anda boleh menjejak ketepatan melalui semakan automatik, skor penilaian atau label penyelesaian tugas. Contohnya, menandakan jejak sebagai “berjaya” atau “gagal”. 
 
-**Metik Penilaian Automatik:** Anda juga boleh menyediakan penilaian automatik. Contohnya, anda boleh menggunakan LLM untuk menilai output ejen sama ada ia membantu, tepat, atau tidak. Terdapat juga beberapa perpustakaan sumber terbuka yang membantu anda menilai aspek berbeza ejen. Contohnya [RAGAS](https://docs.ragas.io/) untuk ejen RAG atau [LLM Guard](https://llm-guard.com/) untuk mengesan bahasa berbahaya atau suntikan prompt.
+**Metrik Penilaian Automatik:** Anda juga boleh menyediakan penilaian automatik. Contohnya, anda boleh menggunakan LLM untuk memberikan skor kepada output ejen, misalnya sama ada output itu berguna, tepat atau sebaliknya. Terdapat juga beberapa pustaka sumber terbuka yang membantu memberikan skor bagi pelbagai aspek ejen. Contohnya, [RAGAS](https://docs.ragas.io/) untuk ejen RAG atau [LLM Guard](https://github.com/protectai/llm-guard) untuk mengesan bahasa berbahaya atau suntikan gesaan. 
 
-Dalam praktik, gabungan metik ini memberikan liputan terbaik tentang kesihatan ejen AI. Dalam [notebook contoh](./code_samples/10-expense_claim-demo.ipynb) bab ini, kami akan tunjukkan bagaimana metik ini kelihatan dalam contoh nyata tetapi pertama, kita akan pelajari bagaimana aliran kerja penilaian biasa.
+Dalam amalan, gabungan metrik ini memberikan liputan terbaik tentang keadaan ejen AI. Dalam bab ini [buku nota contoh](./code_samples/10-expense_claim-demo.ipynb), kami akan menunjukkan rupa metrik ini dalam contoh sebenar, tetapi terlebih dahulu, kita akan mempelajari rupa aliran kerja penilaian yang lazim.
 
-## Instrumentasi Ejen Anda
+## Instrumentasikan Ejen Anda
 
-Untuk mengumpul data jejak, anda perlu menginstrumentasi kod anda. Matlamatnya adalah untuk menginstrumentasi kod ejen supaya menghasilkan jejak dan metik yang boleh ditangkap, diproses, dan divisualisasi oleh platform kebolehamatan.
+Untuk mengumpulkan data penjejakan, anda perlu menginstrumentasikan kod anda. Matlamatnya adalah untuk menginstrumentasikan kod ejen supaya mengeluarkan jejak dan metrik yang boleh ditangkap, diproses dan dipaparkan secara visual oleh platform kebolehcerapan.
 
-**OpenTelemetry (OTel):** [OpenTelemetry](https://opentelemetry.io/) telah muncul sebagai standard industri untuk kebolehamatan LLM. Ia menyediakan set API, SDK, dan alat untuk menjana, mengumpul, dan mengeksport data telemetri.
+**OpenTelemetry (OTel):** [OpenTelemetry](https://opentelemetry.io/) telah muncul sebagai piawaian industri untuk kebolehcerapan LLM. Ia menyediakan set API, SDK dan alat untuk menjana, mengumpulkan dan mengeksport data telemetri. 
 
-Terdapat banyak perpustakaan instrumentasi yang membungkus rangka kerja ejen sedia ada dan memudahkan eksport rentang OpenTelemetry ke alat kebolehamatan. Microsoft Agent Framework berintegrasi secara asli dengan OpenTelemetry. Berikut adalah contoh instrumen ejen MAF:
+Terdapat banyak pustaka instrumentasi yang membalut rangka kerja ejen sedia ada dan memudahkan pengeksportan rentang OpenTelemetry ke alat kebolehcerapan. Microsoft Agent Framework disepadukan secara natif dengan OpenTelemetry. Berikut ialah contoh instrumentasi ejen MAF:
 
 ```python
 from agent_framework.observability import get_tracer, get_meter
@@ -75,15 +75,15 @@ tracer = get_tracer()
 meter = get_meter()
 
 with tracer.start_as_current_span("agent_run"):
-    # Pelaksanaan ejen dijejak secara automatik
+    # Agent execution is traced automatically
     pass
 ```
 
-[notebook contoh](./code_samples/10-expense_claim-demo.ipynb) dalam bab ini akan menunjukkan bagaimana untuk menginstrumentasi ejen MAF anda.
+Buku [nota contoh](./code_samples/10-expense_claim-demo.ipynb) dalam bab ini akan menunjukkan cara menginstrumentasikan ejen MAF anda.
 
-**Penciptaan Rentang Manual:** Walaupun perpustakaan instrumentasi menyediakan asas yang baik, seringkali terdapat kes di mana maklumat lebih terperinci atau khusus diperlukan. Anda boleh mencipta rentang secara manual untuk menambah logik aplikasi tersendiri. Lebih penting, mereka boleh memperkayakan rentang yang diwujudkan secara automatik atau manual dengan atribut tersuai (juga dikenali sebagai tag atau metadata). Atribut ini boleh termasuk data khusus perniagaan, pengiraan perantaraan, atau konteks yang berguna untuk penyahpepijatan atau analisis, seperti `user_id`, `session_id`, atau `model_version`.
+**Penciptaan Rentang Manual:** Walaupun pustaka instrumentasi menyediakan asas yang baik, kadangkala maklumat yang lebih terperinci atau tersuai diperlukan. Anda boleh mencipta rentang secara manual untuk menambah logik aplikasi tersuai. Lebih penting lagi, rentang ini boleh memperkaya rentang yang dicipta secara automatik atau manual dengan atribut tersuai (juga dikenali sebagai tag atau metadata). Atribut ini boleh merangkumi data khusus perniagaan, pengiraan perantaraan atau sebarang konteks yang mungkin berguna untuk penyahpepijatan atau analisis, seperti `user_id`, `session_id`, atau `model_version`.
 
-Contoh mencipta jejak dan rentang secara manual dengan [Langfuse Python SDK](https://langfuse.com/docs/sdk/python/sdk-v3):
+Contoh penciptaan jejak dan rentang secara manual dengan [Langfuse Python SDK](https://langfuse.com/docs/sdk/python/sdk-v3): 
 
 ```python
 from langfuse import get_client
@@ -97,70 +97,85 @@ span.end()
 
 ## Penilaian Ejen
 
-Kebolehamatan memberikan kita metik, tetapi penilaian adalah proses menganalisis data tersebut (dan melaksanakan ujian) untuk menentukan sejauh mana prestasi ejen AI dan bagaimana ia boleh diperbaiki. Dengan kata lain, setelah anda mempunyai jejak dan metik itu, bagaimana anda menggunakannya untuk menilai ejen dan membuat keputusan?
+Kebolehcerapan memberikan kita metrik, tetapi penilaian ialah proses menganalisis data tersebut (dan menjalankan ujian) untuk menentukan sejauh mana prestasi ejen AI dan cara menambah baiknya. Dalam erti kata lain, setelah anda mempunyai jejak dan metrik tersebut, bagaimana anda menggunakannya untuk menilai ejen dan membuat keputusan? 
 
-Penilaian berkala penting kerana ejen AI kerap tidak deterministik dan boleh berkembang (melalui kemas kini atau perubahan tingkah laku model) - tanpa penilaian, anda tidak akan tahu jika “ejen pintar” anda benar-benar menjalankan tugas dengan baik atau telah mengalami kemerosotan.
+Penilaian berkala penting kerana ejen AI sering bersifat tidak deterministik dan boleh berubah (melalui kemas kini atau perubahan tingkah laku model) – tanpa penilaian, anda tidak akan tahu sama ada “ejen pintar” anda benar-benar menjalankan tugas dengan baik atau prestasinya telah merosot.
 
-Terdapat dua kategori penilaian untuk ejen AI: **penilaian dalam talian** dan **penilaian luar talian**. Kedua-duanya berharga dan saling melengkapi. Biasanya kita mulakan dengan penilaian luar talian, kerana ini adalah langkah minimum yang diperlukan sebelum menggunakan mana-mana ejen.
+Terdapat dua kategori penilaian untuk ejen AI: **penilaian dalam talian** dan **penilaian luar talian**. Kedua-duanya bernilai dan saling melengkapi. Biasanya kita bermula dengan penilaian luar talian, kerana ini ialah langkah minimum yang diperlukan sebelum menggunakan mana-mana ejen.
 
 ### Penilaian Luar Talian
 
 ![Item set data dalam Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/example-dataset.png)
 
-Ini melibatkan penilaian ejen dalam persekitaran terkawal, biasanya menggunakan dataset ujian, bukan pertanyaan pengguna secara langsung. Anda menggunakan dataset terpilih di mana anda tahu output yang dijangkakan atau tingkah laku yang betul, kemudian jalankan ejen anda pada dataset tersebut.
+Ini melibatkan penilaian ejen dalam persekitaran terkawal, biasanya menggunakan set data ujian dan bukannya pertanyaan pengguna langsung. Anda menggunakan set data terpilih yang output jangkaan atau tingkah laku betulnya diketahui, kemudian menjalankan ejen anda menggunakan set data tersebut. 
 
-Contohnya, jika anda membina ejen masalah kata matematik, anda mungkin mempunyai [dataset ujian](https://huggingface.co/datasets/gsm8k) dengan 100 masalah dan jawapan yang diketahui. Penilaian luar talian sering dilakukan semasa pembangunan (dan boleh menjadi sebahagian dari aliran CI/CD) untuk memeriksa penambahbaikan atau mengelakkan regresi. Kelebihannya adalah ia **boleh diulang dan anda boleh memperoleh metik ketepatan yang jelas kerana anda ada fakta sebenar**. Anda juga boleh mensimulasikan pertanyaan pengguna dan mengukur respons ejen dengan jawapan ideal atau menggunakan metik automatik seperti yang diterangkan tadi.
+Contohnya, jika anda membina ejen untuk menyelesaikan soalan matematik berbentuk cerita, anda mungkin mempunyai [set data ujian](https://huggingface.co/datasets/openai/gsm8k) yang mengandungi 100 soalan dengan jawapan yang diketahui. Penilaian luar talian sering dilakukan semasa pembangunan (dan boleh menjadi sebahagian daripada/saluran paip CI/CD) untuk menyemak penambahbaikan atau mencegah kemerosotan prestasi. Manfaatnya ialah penilaian ini **boleh diulang dan memberikan metrik ketepatan yang jelas kerana anda mempunyai data asas yang benar**. Anda juga boleh mensimulasikan pertanyaan pengguna dan mengukur respons ejen berbanding jawapan ideal atau menggunakan metrik automatik seperti yang diterangkan di atas. 
 
-Cabaran utama dengan penilaian luar talian ialah memastikan dataset ujian anda komprehensif dan kekal relevan – ejen mungkin berprestasi baik pada set ujian tetap tetapi menghadapi pertanyaan yang sangat berbeza dalam pengeluaran. Oleh itu, anda harus menjaga set ujian agar sentiasa dikemas kini dengan kes edge baru dan contoh yang mencerminkan senario dunia sebenar. Campuran kes ujian kecil "uji asap" dan set penilaian besar berguna: set kecil untuk pemeriksaan cepat dan set lebih besar untuk metrik prestasi yang lebih luas.
+Cabaran utama penilaian luar talian ialah memastikan set data ujian anda menyeluruh dan kekal relevan – ejen mungkin menunjukkan prestasi baik pada set ujian tetap tetapi menemui pertanyaan yang sangat berbeza dalam pengeluaran. Oleh itu, anda patut mengemas kini set ujian dengan kes pinggiran dan contoh baharu yang mencerminkan senario dunia sebenar. Gabungan kes “ujian pantas” yang kecil dan set penilaian yang lebih besar berguna: set kecil untuk semakan pantas dan set lebih besar untuk metrik prestasi yang lebih menyeluruh.
 
-### Penilaian Dalam Talian
+### Penilaian Dalam Talian 
 
-![Gambaran metrik kebolehamatan](https://langfuse.com/images/cookbook/example-autogen-evaluation/dashboard.png)
+![Gambaran keseluruhan metrik kebolehcerapan](https://langfuse.com/images/cookbook/example-autogen-evaluation/dashboard.png)
 
-Ini merujuk kepada penilaian ejen dalam persekitaran langsung dan sebenar, iaitu semasa penggunaan sebenar dalam pengeluaran. Penilaian dalam talian melibatkan pemantauan prestasi ejen pada interaksi pengguna sebenar dan menganalisis hasil secara berterusan.
+Ini merujuk kepada penilaian ejen dalam persekitaran langsung dunia sebenar, iaitu semasa penggunaan sebenar dalam pengeluaran. Penilaian dalam talian melibatkan pemantauan prestasi ejen dalam interaksi pengguna sebenar dan analisis hasil secara berterusan. 
 
-Sebagai contoh, anda mungkin menjejaki kadar kejayaan, skor kepuasan pengguna, atau metik lain pada trafik langsung. Kelebihan penilaian dalam talian adalah ia **menangkap perkara yang mungkin anda tidak jangka dalam suasana makmal** – anda boleh memerhati perubahan model dari masa ke masa (jika keberkesanan ejen merosot apabila corak input berubah) dan menangkap pertanyaan atau situasi tidak dijangka yang tidak terdapat dalam data ujian anda. Ia memberikan gambaran sebenar bagaimana ejen berkelakuan dalam persekitaran sebenar.
+Contohnya, anda mungkin menjejak kadar kejayaan, skor kepuasan pengguna atau metrik lain pada trafik langsung. Kelebihan penilaian dalam talian ialah penilaian ini **menangkap perkara yang mungkin tidak anda jangkakan dalam persekitaran makmal** – anda boleh memerhatikan hanyutan model dari semasa ke semasa (jika keberkesanan ejen merosot apabila corak input berubah) serta mengesan pertanyaan atau situasi tidak dijangka yang tiada dalam data ujian anda. Penilaian ini memberikan gambaran sebenar tentang tingkah laku ejen di dunia nyata. 
 
-Penilaian dalam talian sering melibatkan pengumpulan maklum balas pengguna secara langsung dan tidak langsung, seperti dibincangkan, dan kemungkinan menjalankan ujian bayangan atau ujian A/B (di mana versi baru ejen berjalan secara selari untuk dibandingkan dengan versi lama). Cabarannya ialah sukar untuk mendapatkan label atau skor yang boleh dipercayai untuk interaksi langsung – anda mungkin bergantung pada maklum balas pengguna atau metrik hiliran (contohnya, adakah pengguna klik hasil).
+Penilaian dalam talian selalunya melibatkan pengumpulan maklum balas pengguna secara tersirat dan eksplisit, seperti yang dibincangkan, dan mungkin menjalankan ujian bayangan atau ujian/A/B (yang menjalankan versi baharu ejen secara selari untuk membandingkannya dengan versi lama). Cabarannya ialah mendapatkan label atau skor yang boleh dipercayai bagi interaksi langsung mungkin sukar – anda mungkin bergantung pada maklum balas pengguna atau metrik hiliran (seperti sama ada pengguna mengklik hasil). 
 
 ### Menggabungkan Kedua-duanya
 
-Penilaian dalam talian dan luar talian tidak saling eksklusif; mereka sangat saling melengkapi. Pandangan dari pemantauan dalam talian (contohnya, jenis pertanyaan pengguna baru di mana ejen berprestasi buruk) boleh digunakan untuk menambah dan memperbaiki dataset ujian luar talian. Sebaliknya, ejen yang berprestasi baik dalam ujian luar talian boleh digunakan dengan lebih yakin dan dipantau dalam talian.
+Penilaian dalam talian dan luar talian tidak saling mengecualikan; kedua-duanya sangat saling melengkapi. Cerapan daripada pemantauan dalam talian (contohnya, jenis pertanyaan pengguna baharu yang sukar dikendalikan oleh ejen) boleh digunakan untuk menambah baik dan memperluas set data ujian luar talian. Sebaliknya, ejen yang berprestasi baik dalam ujian luar talian boleh digunakan dengan lebih yakin dan dipantau dalam talian. 
 
-Malahan, banyak pasukan menggunakan gelung:
+Malah, banyak pasukan mengamalkan satu kitaran: 
 
-_penilaian luar talian -> guna -> pantau dalam talian -> kumpul kes kegagalan baru -> tambah ke dataset luar talian -> perbaiki ejen -> ulang._
+_nilai di luar talian -> gunakan -> pantau dalam talian -> kumpulkan kes kegagalan baharu -> tambahkan pada set data luar talian -> perhalus ejen -> ulang_.
 
-## Isu Biasa
+## Isu Lazim
 
-Apabila anda menggunakan ejen AI dalam pengeluaran, anda mungkin menghadapi pelbagai cabaran. Berikut adalah beberapa isu biasa dan penyelesaian berpotensi:
+Semasa menggunakan ejen AI dalam pengeluaran, anda mungkin menghadapi pelbagai cabaran. Berikut ialah beberapa isu lazim dan penyelesaian yang berpotensi:
 
-| **Isu**    | **Penyelesaian Potensi**   |
+| **Isu**    | **Penyelesaian Berpotensi**   |
 | ------------- | ------------------ |
-| Ejen AI tidak melaksanakan tugasan secara konsisten | - Perhalusi prompt yang diberikan kepada Ejen AI; jelas pada objektif.<br>- Kenal pasti bila membahagi tugasan kepada subtugas dan mengendalikannya oleh pelbagai ejen boleh membantu. |
-| Ejen AI terjebak dalam gelung berterusan  | - Pastikan anda mempunyai terma dan syarat penamatan yang jelas supaya Ejen tahu bila untuk menghentikan proses.<br>- Untuk tugasan kompleks yang memerlukan penaakulan dan perancangan, gunakan model lebih besar yang khusus untuk tugasan penaakulan. |
-| Panggilan alat ejen AI tidak berprestasi baik   | - Uji dan sahkan output alat di luar sistem ejen.<br>- Perhalusi parameter, prompt, dan penamaan alat yang ditentukan.  |
-| Sistem Berbilang Ejen tidak berprestasi secara konsisten | - Perhalusi prompt yang diberikan kepada setiap ejen untuk memastikan ia spesifik dan berbeza antara satu sama lain.<br>- Bina sistem hierarki menggunakan ejen "penghalaan" atau pengawal untuk menentukan ejen yang betul. |
+| Ejen AI tidak melaksanakan tugas secara konsisten | - Perhalus gesaan yang diberikan kepada Ejen AI; jelaskan objektif dengan terang.<br>- Kenal pasti cara membahagikan tugas kepada subtugas dan mengendalikannya menggunakan berbilang ejen dapat membantu. |
+| Ejen AI terperangkap dalam gelung berterusan  | - Pastikan syarat dan ketentuan penamatan dinyatakan dengan jelas supaya Ejen tahu bila proses perlu dihentikan.<br>- Untuk tugas kompleks yang memerlukan penaakulan dan perancangan, gunakan model lebih besar yang dikhususkan untuk tugas penaakulan. |
+| Panggilan alat Ejen AI tidak berfungsi dengan baik   | - Uji dan sahkan output alat di luar sistem ejen.<br>- Perhalus parameter, gesaan dan penamaan alat yang ditakrifkan.  |
+| Sistem berbilang ejen tidak berfungsi secara konsisten | - Perhalus gesaan yang diberikan kepada setiap ejen untuk memastikan gesaan tersebut khusus dan berbeza antara satu sama lain.<br>- Bina sistem hierarki menggunakan ejen “penghalaan” atau pengawal untuk menentukan ejen yang sesuai. |
 
-Banyak isu ini boleh dikenalpasti dengan lebih berkesan dengan kebolehamatan disediakan. Jejak dan metik yang kita bincangkan sebelum ini membantu mengenal pasti dengan tepat di mana dalam aliran kerja ejen masalah berlaku, menjadikan penyahpepijatan dan pengoptimuman lebih cekap.
+Kebanyakan isu ini dapat dikenal pasti dengan lebih berkesan apabila kebolehcerapan tersedia. Jejak dan metrik yang dibincangkan sebelum ini membantu menentukan dengan tepat lokasi masalah dalam aliran kerja ejen, sekali gus menjadikan penyahpepijatan dan pengoptimuman jauh lebih cekap.
 
-## Menguruskan Kos
-Berikut adalah beberapa strategi untuk menguruskan kos penyebaran agen AI ke produksi:
+## Pengurusan Kos
 
-**Menggunakan Model Lebih Kecil:** Model Bahasa Kecil (SLMs) boleh berfungsi dengan baik pada beberapa kes penggunaan agentik tertentu dan akan mengurangkan kos dengan ketara. Seperti yang disebutkan tadi, membina sistem penilaian untuk menentukan dan membandingkan prestasi berbanding model yang lebih besar adalah cara terbaik untuk memahami sejauh mana SLM akan berfungsi pada kes penggunaan anda. Pertimbangkan menggunakan SLM untuk tugas yang lebih mudah seperti klasifikasi niat atau ekstraksi parameter, sambil mengekalkan model yang lebih besar untuk penalaran kompleks.
+Berikut ialah beberapa strategi untuk mengurus kos penggunaan ejen AI dalam pengeluaran:
 
-**Menggunakan Model Router:** Strategi yang serupa adalah menggunakan kepelbagaian model dan saiz. Anda boleh menggunakan LLM/SLM atau fungsi tanpa pelayan untuk mengarahkan permintaan berdasarkan kerumitan kepada model yang paling sesuai. Ini juga akan membantu mengurangkan kos sambil memastikan prestasi pada tugas yang betul. Contohnya, arahkan pertanyaan mudah kepada model yang lebih kecil dan lebih pantas, dan hanya gunakan model besar yang mahal untuk tugas penalaran kompleks.
+**Menggunakan Model yang Lebih Kecil:** Model Bahasa Kecil (SLM) boleh berprestasi baik dalam kes penggunaan agenik tertentu dan mengurangkan kos dengan ketara. Seperti yang dinyatakan sebelum ini, membina sistem penilaian untuk menentukan dan membandingkan prestasi dengan model yang lebih besar ialah cara terbaik untuk memahami sejauh mana prestasi SLM bagi kes penggunaan anda. Pertimbangkan untuk menggunakan SLM bagi tugas yang lebih mudah seperti pengelasan niat atau pengekstrakan parameter, sambil menggunakan model yang lebih besar untuk penaakulan yang kompleks.
 
-**Caching Respons:** Mengenal pasti permintaan dan tugas biasa serta menyediakan responsnya sebelum ia melalui sistem agentik anda adalah cara yang baik untuk mengurangkan jumlah permintaan yang serupa. Anda juga boleh melaksanakan satu aliran untuk mengenal pasti betapa serupanya sesuatu permintaan dengan permintaan yang telah dicache menggunakan model AI yang lebih asas. Strategi ini boleh mengurangkan kos dengan ketara untuk soalan yang sering ditanya atau aliran kerja biasa.
+**Menggunakan Model Penghala:** Strategi yang serupa ialah menggunakan pelbagai model dengan saiz yang berbeza. Anda boleh menggunakan LLM/SLM atau fungsi tanpa pelayan untuk menghalakan permintaan berdasarkan kerumitan kepada model yang paling sesuai. Ini juga akan membantu mengurangkan kos sambil memastikan prestasi bagi tugas yang betul. Contohnya, halakan pertanyaan mudah kepada model yang lebih kecil dan pantas, dan gunakan model besar yang mahal hanya untuk tugas penaakulan yang kompleks.
 
-## Mari lihat bagaimana ini berfungsi dalam praktik
+**Respons Caching:** Mengenal pasti permintaan dan tugas yang lazim serta memberikan respons sebelum permintaan tersebut melalui sistem agenik anda ialah cara yang baik untuk mengurangkan jumlah permintaan serupa. Anda juga boleh melaksanakan aliran untuk mengenal pasti keserupaan sesuatu permintaan dengan permintaan yang dicache menggunakan model AI yang lebih asas. Strategi ini boleh mengurangkan kos dengan ketara bagi soalan lazim atau aliran kerja umum.
 
-Dalam [contoh notebook bahagian ini](./code_samples/10-expense_claim-demo.ipynb), kita akan melihat contoh bagaimana kita boleh menggunakan alat kebolehlihatan untuk memantau dan menilai agen kita.
+## Mari lihat cara ini berfungsi dalam amalan
+
+Untuk menjalankan [buku nota penilaian Foundry](./code_samples/10-python-agent-framework.ipynb), lengkapkan [persediaan kursus](../00-course-setup/README.md#verify-your-setup). Penilainya menggunakan penggunaan model yang sama dan tidak memerlukan perkhidmatan telemetri luaran.
+
+Dalam [buku nota contoh untuk bahagian ini](./code_samples/10-expense_claim-demo.ipynb), kita akan melihat contoh cara menggunakan alat kebolehcerapan untuk memantau dan menilai ejen kita.
 
 
-### Ada Lagi Soalan tentang Agen AI di Produksi?
+### Ada Lagi Soalan tentang Ejen AI dalam Pengeluaran?
 
-Sertai [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) untuk bertemu dengan pelajar lain, menghadiri waktu pejabat dan mendapatkan jawapan untuk soalan anda tentang Agen AI.
+Sertai [Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) untuk bertemu pelajar lain, menghadiri waktu konsultasi dan mendapatkan jawapan bagi soalan anda tentang Ejen AI.
+
+## Bersedia untuk melancarkan?
+
+Kini anda tahu cara memerhatikan ejen menggunakan jejak, rentang dan metrik, serta cara menilainya secara luar talian dan dalam talian. Idea ini saling melengkapi dalam pelajaran seterusnya, termasuk Pelajaran 16 tentang penggunaan pada skala besar. Untuk kursus berasingan yang menyeluruh dari hujung ke hujung dan menghimpunkan amalan pengeluaran pada satu ejen, terokai:
+
+**[Membina Ejen AI dari Sifar hingga Pengeluaran](https://github.com/microsoft/Building-AI-Agents-From-Zero-To-Production)** direka untuk diikuti mengikut turutan dengan menggunakan satu contoh: ejen **Onboarding Pembangun**. Kursus ini membimbing ejen tersebut melalui seluruh kitar hayatnya:
+
+- **Reka bentuk**, kemudian **bina** dengan Microsoft Agent Framework.
+- **Nilai** dalam Microsoft Foundry, dengan menerapkan idea penilaian luar talian dan dalam talian daripada pelajaran ini.
+- **Gunakan** sebagai ejen terhos dan sediakannya untuk pengeluaran: tadbir urus, memori, set alat melalui MCP dan A2A.
+
+Walaupun kursus ini memperkenalkan konsep pengeluaran dalam beberapa pelajaran, Zero To Production menghimpunkan semuanya dalam perjalanan hujung ke hujung dengan satu ejen.
 
 ## Pelajaran Sebelumnya
 
@@ -168,11 +183,11 @@ Sertai [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) untuk berte
 
 ## Pelajaran Seterusnya
 
-[Protokol Agentik](../11-agentic-protocols/README.md)
+[Protokol Agenik](../11-agentic-protocols/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Penafian**:
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat kritikal, terjemahan profesional oleh manusia adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

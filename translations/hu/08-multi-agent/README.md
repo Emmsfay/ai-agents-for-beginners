@@ -1,193 +1,209 @@
 [![Többügynökös tervezés](../../../translated_images/hu/lesson-8-thumbnail.278a3e4a59137d62.webp)](https://youtu.be/V6HpE9hZEx0?si=A7K44uMCqgvLQVCa)
 
-> _(Kattints a fenti képre, hogy megtekinthesd a lecke videóját)_
+> _(A lecke videójának megtekintéséhez kattintson a fenti képre)_
 
 # Többügynökös tervezési minták
 
-Amint elkezdesz dolgozni egy többrésztvevős (több ügynököt érintő) projekten, meg kell fontolnod a többügynökös tervezési mintát. Azonban nem mindig egyértelmű, mikor érdemes áttérni több ügynökre, és mik az előnyei.
+Amint elkezd dolgozni egy több ügynököt használó projekten, figyelembe kell vennie a többügynökös tervezési mintát. Az azonban nem feltétlenül egyértelmű, hogy mikor érdemes több ügynökre váltani, és milyen előnyökkel jár ez.
 
 ## Bevezetés
 
+A [többügynökös jegyzetfüzet](./code_samples/08-python-agent-framework.ipynb) egyetlen Foundry-telepítést használ az összes ügynökhöz. Végezze el a [kurzus beállítását](../00-course-setup/README.md#verify-your-setup); ehhez a jegyzetfüzethez nincs szükség Bing-kapcsolatra.
+
 Ebben a leckében a következő kérdésekre keressük a választ:
 
-- Milyen helyzetekben alkalmazható a többügynökös megközelítés?
-- Milyen előnyei vannak annak, ha több ügynök dolgozik együtt egyetlen ügynökhöz képest, amely több feladatot végez?
-- Mik a többügynökös tervezési minta megvalósításának építőkövei?
-- Hogyan nyerhetünk betekintést abba, hogy a több ügynök hogyan lép kölcsönhatásba egymással?
+- Milyen esetekben alkalmazhatók a többügynökös megoldások?
+- Milyen előnyei vannak annak, ha több ügynököt használunk egyetlen, több feladatot végző ügynök helyett?
+- Melyek a többügynökös tervezési minta megvalósításának építőelemei?
+- Hogyan követhetjük nyomon, hogy a több ügynök miként lép kapcsolatba egymással?
 
 ## Tanulási célok
 
-A lecke elvégzése után képes leszel:
+A lecke elvégzése után képes lesz:
 
-- Felismerni azokat a helyzeteket, ahol a többügynökös megoldás alkalmazható
-- Felismerni a többügynökös megközelítés előnyeit az egyetlen ügynökhöz képest
-- Megérteni a többügynökös tervezési minta megvalósításának építőköveit
+- Azonosítani azokat az eseteket, amikor a többügynökös megoldások alkalmazhatók
+- Felismerni a több ügynök használatának előnyeit egyetlen ügynökkel szemben.
+- Megérteni a többügynökös tervezési minta megvalósításának építőelemeit.
 
-Mi a nagyobb kép?
+Mi a tágabb kép?
 
-*A többügynökös megoldás egy tervezési minta, amely lehetővé teszi, hogy több ügynök együttműködjön egy közös cél eléréséért*.
+*A többügynökös megoldások olyan tervezési mintát alkotnak, amely lehetővé teszi, hogy több ügynök együtt dolgozzon egy közös cél elérésén*.
 
-Ezt a mintát sok területen alkalmazzák, többek között robotikában, autonóm rendszerekben és elosztott számítástechnikában.
+Ezt a mintát számos területen alkalmazzák, többek között a robotikában, az autonóm rendszerekben és az elosztott számítástechnikában.
 
-## Olyan helyzetek, ahol a többügynökös megoldás alkalmazható
+## Esetek, amelyekben a többügynökös megoldások alkalmazhatók
 
-Milyen helyzetekben érdemes több ügynököt alkalmazni? A válasz az, hogy számos olyan helyzet van, ahol több ügynök használata előnyös, különösen az alábbi esetekben:
+Milyen esetekben érdemes több ügynököt használni? Számos olyan helyzet van, amikor előnyös több ügynök alkalmazása, különösen a következő esetekben:
 
-- **Nagy munkaterhelés**: A nagy munkaterheléseket kisebb feladatokra bonthatjuk, és különböző ügynököknek oszthatjuk ki, lehetővé téve a párhuzamos feldolgozást és a gyorsabb befejezést. Erre példa egy nagyméretű adatfeldolgozási feladat.
-- **Komplex feladatok**: A komplex feladatokat, hasonlóan a nagy munkaterhelésekhez, kisebb alfeladatokra lehet bontani, és különböző ügynököknek lehet kiosztani, amelyek mindegyike a feladat egy adott aspektusára szakosodott. Erre jó példa az autonóm járművek esete, ahol külön ügynökök kezelik a navigációt, az akadályfelismerést és a kommunikációt más járművekkel.
-- **Sokféle szakértelem**: Különböző ügynökök különböző szakértelemmel rendelkezhetnek, így hatékonyabban kezelhetik a feladat különböző aspektusait, mint egyetlen ügynök. Erre jó példa az egészségügy, ahol az ügynökök kezelhetik a diagnosztikát, a kezelési terveket és a betegmegfigyelést.
+- **Nagy munkaterhelés**: A nagy munkaterhelés kisebb feladatokra bontható, amelyeket különböző ügynökökhöz rendelhetünk, így párhuzamos feldolgozás és gyorsabb befejezés válik lehetővé. Erre példa egy nagy adatfeldolgozási feladat.
+- **Összetett feladatok**: Az összetett feladatok – a nagy munkaterheléshez hasonlóan – kisebb részfeladatokra bonthatók, és különböző ügynökökhöz rendelhetők, amelyek mindegyike a feladat egy meghatározott aspektusára szakosodik. Jó példa erre az autonóm járművek esete, ahol különböző ügynökök kezelik a navigációt, az akadályok észlelését és a más járművekkel folytatott kommunikációt.
+- **Sokrétű szaktudás**: A különböző ügynökök eltérő szaktudással rendelkezhetnek, így hatékonyabban kezelhetik a feladat különböző aspektusait, mint egyetlen ügynök. Jó példa erre az egészségügy, ahol az ügynökök a diagnosztikát, a kezelési terveket és a betegek megfigyelését kezelhetik.
 
-## Előnyök egyetlen ügynökhöz képest
+## A többügynökös megoldások előnyei egyetlen ügynökkel szemben
 
-Egyetlen ügynökös rendszer jól működhet egyszerű feladatoknál, de összetettebb feladatok esetén a több ügynök használata több előnnyel járhat:
+Egyetlen ügynökből álló rendszer jól működhet egyszerű feladatoknál, összetettebb feladatok esetén azonban a több ügynök használata számos előnnyel járhat:
 
-- **Specializáció**: Minden ügynök egy adott feladatra specializálódhat. Egyetlen ügynök specializáció hiányában mindent megpróbálhat elvégezni, de összetett feladatok esetén bizonytalan lehet, mit tegyen. Előfordulhat, hogy végül olyan feladatot végez el, amelyhez nem a legalkalmasabb.
-- **Skálázhatóság**: Könnyebb a rendszert skálázni több ügynök hozzáadásával, mint egyetlen ügynök túlterhelésével.
-- **Hibatűrés**: Ha egy ügynök meghibásodik, a többiek tovább működhetnek, biztosítva a rendszer megbízhatóságát.
+- **Specializáció**: Minden ügynök egy adott feladatra szakosítható. Ha egyetlen ügynök nem specializálódik, akkor mindent el tud végezni, de összetett feladat esetén összezavarodhat, hogy mit kell tennie. Előfordulhat például, hogy olyan feladatot végez el, amelyre nem ő a legalkalmasabb.
+- **Skálázhatóság**: A rendszerek bővítése egyszerűbb további ügynökök hozzáadásával, mint egyetlen ügynök túlterhelésével.
+- **Hibatűrés**: Ha az egyik ügynök meghibásodik, a többi tovább működhet, biztosítva a rendszer megbízhatóságát.
 
-Vegyünk egy példát: foglaljunk egy utazást egy felhasználónak. Egyetlen ügynöknek kellene kezelnie az utazásfoglalás minden aspektusát, a járatok megtalálásától a szállodák és bérautók lefoglalásáig. Ha ezt egyetlen ügynökkel szeretnénk megoldani, az ügynöknek eszközökkel kellene rendelkeznie az összes ilyen feladat kezelésére. Ez egy összetett és monolitikus rendszert eredményezhet, amelyet nehéz karbantartani és skálázni. Ezzel szemben egy többügynökös rendszerben különböző ügynökök specializálódhatnak a járatok keresésére, a szállodafoglalásra és a bérautók kezelésére. Ez a rendszer modulárisabbá, könnyebben karbantarthatóvá és skálázhatóbbá teszi a megoldást.
+Vegyünk például egy utazásfoglalást egy felhasználó számára. Egyetlen ügynökből álló rendszernek az utazásfoglalás minden aspektusát kezelnie kellene, a repülőjegyek keresésétől a szállodák és bérautók foglalásáig. Ahhoz, hogy mindezt egyetlen ügynökkel meg lehessen valósítani, az ügynöknek minden feladat kezeléséhez szükséges eszközökkel kellene rendelkeznie. Ez egy összetett, monolitikus rendszert eredményezhet, amelyet nehéz karbantartani és bővíteni. Ezzel szemben egy többügynökös rendszerben külön ügynökök szakosodhatnának a repülőjegyek keresésére, valamint a szállodák és bérautók foglalására. Így a rendszer modulárisabb, könnyebben karbantartható és skálázható lenne.
 
-Hasonlítsuk össze ezt egy családi utazási irodával és egy franchise-szal működő utazási irodával. A családi iroda egyetlen ügynököt alkalmazna az utazásfoglalás minden aspektusának kezelésére, míg a franchise esetén különböző ügynökök különböző feladatokat látnának el.
+Hasonlítsuk ezt össze egy családi tulajdonban lévő utazási irodával és egy franchise-ként működő utazási irodával. A családi vállalkozásban egyetlen ügynök kezelné az utazásfoglalás minden aspektusát, míg a franchise-ban különböző ügynökök foglalkoznának a folyamat különböző részeivel.
 
-## A többügynökös tervezési minta megvalósításának építőkövei
+## A többügynökös tervezési minta megvalósításának építőelemei
 
-Mielőtt megvalósíthatnád a többügynökös tervezési mintát, meg kell értened azokat az építőköveket, amelyek a mintát alkotják.
+A többügynökös tervezési minta megvalósítása előtt meg kell értenie az azt alkotó építőelemeket.
 
-Tegyük ezt konkrétabbá azzal, hogy ismét megnézzük az utazásfoglalás példáját. Ebben az esetben az építőkövek a következők lennének:
+Tegyük kézzelfoghatóbbá a dolgot azzal, hogy ismét egy felhasználó számára történő utazásfoglalás példáját vesszük alapul. Ebben az esetben az építőelemek a következők:
 
-- **Ügynökök közötti kommunikáció**: A járatokat kereső, a szállodát foglaló és a bérautót kezelő ügynököknek kommunikálniuk és megosztaniuk kell az információkat a felhasználó preferenciáiról és korlátairól. El kell döntened a kommunikáció protokolljait és módszereit. Konkrétan ez azt jelenti, hogy a járatkereső ügynöknek kommunikálnia kell a szállodafoglaló ügynökkel, hogy a szálloda ugyanazokra a dátumokra legyen lefoglalva, mint a járat. Ez azt jelenti, hogy az ügynököknek meg kell osztaniuk az utazási dátumokra vonatkozó információkat, tehát el kell döntened, *mely ügynökök osztanak meg információt és hogyan osztják meg azt*.
-- **Koordinációs mechanizmusok**: Az ügynököknek koordinálniuk kell tevékenységüket, hogy a felhasználó preferenciái és korlátai teljesüljenek. Egy felhasználói preferencia lehet például, hogy a szálloda legyen közel a repülőtérhez, míg egy korlát lehet, hogy a bérautók csak a repülőtéren érhetők el. Ez azt jelenti, hogy a szállodafoglaló ügynöknek össze kell hangolnia a működését a bérautó-foglaló ügynökkel, hogy a felhasználó igényei teljesüljenek. Tehát el kell döntened, *hogyan koordinálják egymást az ügynökök*.
-- **Ügynök-architektúra**: Az ügynököknek olyan belső felépítéssel kell rendelkezniük, amely lehetővé teszi a döntéshozatalt és a felhasználóval való interakciókból való tanulást. Ez azt jelenti, hogy a járatkereső ügynök belső felépítése alkalmas legyen annak eldöntésére, mely járatokat ajánlja a felhasználónak. Tehát el kell döntened, *hogyan hoznak döntéseket az ügynökök és hogyan tanulnak a felhasználóval való interakciókból*. Egy példa arra, hogyan tanulhat és javulhat egy ügynök: a járatkereső ügynök használhat egy gépi tanulási modellt, hogy a felhasználó korábbi preferenciái alapján járatokat ajánljon.
-- **Átláthatóság a többügynökös interakciókban**: Láthatósággal kell rendelkezned arra vonatkozóan, hogyan lépnek kölcsönhatásba egymással az ügynökök. Ez azt jelenti, hogy eszközökre és technikákra van szükséged az ügynöktevékenységek és -interakciók nyomon követéséhez. Ez megvalósulhat naplózó és megfigyelő eszközök, vizualizációs eszközök és teljesítménymutatók formájában.
-- **Többügynökös minták**: Különböző minták léteznek a többügynökös rendszerek megvalósítására, például központosított, decentralizált és hibrid architektúrák. El kell döntened, melyik minta illeszkedik legjobban az esethez.
-- **Ember a folyamatban**: Többnyire ember is részt vesz a folyamatban, és meg kell határoznod, mikor kérjenek az ügynökök emberi beavatkozást. Ez lehet például, ha a felhasználó kíván egy konkrét szállodát vagy járatot, amelyet az ügynökök nem ajánlottak, vagy ha megerősítést kérnek a foglalás előtt.
+- **Ügynökök közötti kommunikáció**: A repülőjegyek keresésére, valamint a szállodák és bérautók foglalására szolgáló ügynököknek kommunikálniuk kell egymással, és meg kell osztaniuk a felhasználó preferenciáira és korlátaira vonatkozó információkat. El kell döntenie, hogy milyen protokollokat és módszereket használjanak ehhez a kommunikációhoz. Konkrétan ez azt jelenti, hogy a repülőjegyeket kereső ügynöknek kommunikálnia kell a szállodafoglaló ügynökkel, hogy a szállodát a repülőjárattal azonos napokra foglalják le. Ez azt jelenti, hogy az ügynököknek meg kell osztaniuk egymással a felhasználó utazási dátumaira vonatkozó információkat, tehát el kell döntenie, *mely ügynökök milyen információt és hogyan osztanak meg egymással*.
+- **Koordinációs mechanizmusok**: Az ügynököknek össze kell hangolniuk a tevékenységüket, hogy teljesüljenek a felhasználó preferenciái és korlátai. A felhasználó preferenciája lehet például, hogy a szállodát a repülőtér közelében szeretné, míg korlátozásként merülhet fel, hogy bérautók csak a repülőtéren érhetők el. Ez azt jelenti, hogy a szállodafoglaló ügynöknek össze kell hangolnia a tevékenységét a bérautót foglaló ügynökkel, hogy teljesüljenek a felhasználó preferenciái és korlátai. Tehát el kell döntenie, *hogyan hangolják össze az ügynökök a tevékenységüket*.
+- **Ügynökarchitektúra**: Az ügynököknek rendelkezniük kell olyan belső struktúrával, amely lehetővé teszi számukra a döntéshozatalt és a felhasználóval folytatott interakciókból való tanulást. Ez azt jelenti, hogy a repülőjegyeket kereső ügynöknek rendelkeznie kell a felhasználónak ajánlandó járatok kiválasztásához szükséges belső struktúrával. Tehát el kell döntenie, *hogyan hoznak döntéseket az ügynökök, és hogyan tanulnak a felhasználóval folytatott interakcióikból*. Például az ügynök úgy tanulhat és fejlődhet, hogy gépi tanulási modellt használ, amely a felhasználó korábbi preferenciái alapján ajánl neki repülőjáratokat.
+- **Betekintés a több ügynök közötti interakciókba**: Be kell látnia, hogyan lépnek kapcsolatba egymással a különböző ügynökök. Ehhez eszközökre és technikákra van szüksége az ügynöktevékenységek és interakciók nyomon követésére. Ezek lehetnek naplózási és felügyeleti eszközök, vizualizációs eszközök és teljesítménymutatók.
+- **Többügynökös minták**: A többügynökös rendszerek megvalósításának különböző mintái léteznek, például a központosított, decentralizált és hibrid architektúrák. El kell döntenie, hogy melyik minta felel meg leginkább az adott felhasználási esetnek.
+- **Emberi közreműködés**: A legtöbb esetben ember is részt vesz a folyamatban, és utasítania kell az ügynököket, hogy mikor kérjenek emberi beavatkozást. Erre akkor lehet szükség, ha a felhasználó olyan konkrét szállodát vagy repülőjáratot kér, amelyet az ügynökök nem ajánlottak, vagy foglalás előtt megerősítést kér.
 
-## Átláthatóság a többügynökös interakciókban
+## Betekintés a több ügynök közötti interakciókba
 
-Fontos, hogy lásd, hogyan lépnek kölcsönhatásba egymással a különböző ügynökök. Ez az átláthatóság elengedhetetlen a hibakereséshez, optimalizáláshoz és a teljes rendszer hatékonyságának biztosításához. Ennek eléréséhez eszközökre és technikákra van szükség az ügynöktevékenységek és -interakciók nyomon követéséhez. Ez megvalósulhat naplózó és megfigyelő eszközök, vizualizációs eszközök és teljesítménymutatók formájában.
+Fontos, hogy lássa, hogyan lépnek kapcsolatba egymással a különböző ügynökök. Ez a betekintés elengedhetetlen a hibakereséshez, az optimalizáláshoz és a rendszer általános hatékonyságának biztosításához. Ehhez eszközökre és technikákra van szüksége az ügynöktevékenységek és interakciók nyomon követésére. Ezek lehetnek naplózási és felügyeleti eszközök, vizualizációs eszközök és teljesítménymutatók.
 
-Például egy utazásfoglalás esetén lehet egy irányítópultod, amely megmutatja az egyes ügynökök státuszát, a felhasználó preferenciáit és korlátait, valamint az ügynökök közötti interakciókat. Ez az irányítópult megjelenítheti a felhasználó utazási dátumait, a járatügynök által ajánlott járatokat, a szállodaugynök által ajánlott szállodákat és a bérautó-ügynök által ajánlott autókat. Ez tiszta képet ad arról, hogyan lépnek kapcsolatba az ügynökök, és hogy a felhasználó igényei teljesülnek-e.
+Például egy felhasználó utazásfoglalása esetén lehetne egy irányítópultja, amely az egyes ügynökök állapotát, a felhasználó preferenciáit és korlátait, valamint az ügynökök közötti interakciókat mutatja. Az irányítópult megjeleníthetné a felhasználó utazási dátumait, a repülőjegyeket kereső ügynök által ajánlott járatokat, a szállodafoglaló ügynök által ajánlott szállodákat, valamint a bérautókat foglaló ügynök által ajánlott autókat. Így világosan láthatná, hogyan lépnek kapcsolatba egymással az ügynökök, és hogy teljesülnek-e a felhasználó preferenciái és korlátai.
 
-Nézzük részletesebben ezeket a szempontokat.
+Nézzük meg részletesebben mindegyik szempontot.
 
-- **Naplózó és megfigyelő eszközök**: Szeretnéd, ha minden egyes ügynök által végrehajtott művelet naplózásra kerülne. Egy naplóbejegyzés tartalmazhat információt az ügynökről, aki a műveletet végrehajtotta, a végrehajtott műveletről, annak időpontjáról és a művelet eredményéről. Ezek az információk hibakeresésre, optimalizálásra és más célokra használhatók.
-- **Vizualizációs eszközök**: A vizualizációs eszközök segíthetnek az ügynökök közötti interakciók intuitív megjelenítésében. Például lehet egy gráf, amely megmutatja az információ áramlását az ügynökök között. Ez segíthet azonosítani a szűk keresztmetszeteket, hatékonysági problémákat és egyéb rendszerbeli gondokat.
-- **Teljesítménymutatók**: A teljesítménymutatók segítenek nyomon követni a többügynökös rendszer hatékonyságát. Például mérheted egy feladat elvégzéséhez szükséges időt, az egységnyi idő alatt elvégzett feladatok számát és az ügynökök által adott ajánlások pontosságát. Ezek az adatok segíthetnek a fejlesztési lehetőségek azonosításában és a rendszer optimalizálásában.
+- **Naplózási és felügyeleti eszközök**: Minden, az ügynök által végrehajtott műveletről érdemes naplót készíteni. A naplóbejegyzés tartalmazhatja a műveletet végrehajtó ügynök nevét, a végrehajtott műveletet, annak időpontját és eredményét. Ezek az információk felhasználhatók hibakeresésre, optimalizálásra és egyebekre.
+
+- **Vizualizációs eszközök**: A vizualizációs eszközök segíthetnek abban, hogy intuitívabb módon lássa az ügynökök közötti interakciókat. Például használhat olyan gráfot, amely megmutatja az információáramlást az ügynökök között. Ez segíthet a szűk keresztmetszetek, a hatékonysági problémák és a rendszer egyéb hibáinak azonosításában.
+
+- **Teljesítménymutatók**: A teljesítménymutatók segíthetnek nyomon követni a többügynökös rendszer hatékonyságát. Például mérheti egy feladat elvégzésének idejét, az időegységenként elvégzett feladatok számát, valamint az ügynökök ajánlásainak pontosságát. Ezek az információk segíthetnek a fejlesztendő területek azonosításában és a rendszer optimalizálásában.
 
 ## Többügynökös minták
 
-Merüljünk el néhány konkrét mintában, amelyeket használhatunk többügynökös alkalmazások létrehozásához. Íme néhány érdekes minta, amelyet érdemes megfontolni:
+Nézzünk meg néhány konkrét mintát, amelyekkel többügynökös alkalmazásokat hozhatunk létre. Íme néhány érdekes minta, amelyet érdemes megfontolni:
 
 ### Csoportos csevegés
 
-Ez a minta hasznos, ha csoportos csevegőalkalmazást szeretnél létrehozni, ahol több ügynök is kommunikálhat egymással. Tipikus felhasználási esetek: csapatmunka, ügyfélszolgálat és közösségi hálózatok.
+Ez a minta akkor hasznos, ha olyan csoportos csevegőalkalmazást szeretne létrehozni, amelyben több ügynök kommunikálhat egymással. Jellemző felhasználási esetei közé tartozik a csapatmunka, az ügyfélszolgálat és a közösségi hálózatépítés.
 
-Ebben a mintában minden ügynök egy felhasználót képvisel a csoportos csevegésben, és az üzeneteket üzenetküldési protokollon keresztül cserélik. Az ügynökök üzeneteket küldhetnek a csoportnak, fogadhatnak üzeneteket, és válaszolhatnak más ügynökök üzeneteire.
+Ebben a mintában minden ügynök a csoportos csevegés egy felhasználóját képviseli, az üzenetek pedig üzenetküldési protokoll használatával cserélődnek az ügynökök között. Az ügynökök üzeneteket küldhetnek a csoportos csevegésbe, fogadhatják az ott érkező üzeneteket, és válaszolhatnak más ügynökök üzeneteire.
 
-Ezt a mintát megvalósíthatod egy központosított architektúrával, ahol az összes üzenetet egy központi szerver irányítja, vagy egy decentralizált architektúrával, ahol az üzenetek közvetlenül cserélődnek.
+Ez a minta megvalósítható központosított architektúrával, ahol minden üzenet egy központi kiszolgálón keresztül halad, vagy decentralizált architektúrával, ahol az üzenetek közvetlenül cserélődnek.
 
 ![Csoportos csevegés](../../../translated_images/hu/multi-agent-group-chat.ec10f4cde556babd.webp)
 
-### Feladatátadás
+### Átadás
 
-Ez a minta akkor hasznos, ha olyan alkalmazást szeretnél létrehozni, ahol több ügynök adhat át feladatokat egymásnak.
+Ez a minta akkor hasznos, ha olyan alkalmazást szeretne létrehozni, amelyben több ügynök adhat át egymásnak feladatokat.
 
-Tipikus felhasználási esetek: ügyfélszolgálat, feladatkezelés és munkafolyamat-automatizálás.
+Jellemző felhasználási esetei közé tartozik az ügyfélszolgálat, a feladatkezelés és a munkafolyamatok automatizálása.
 
-Ebben a mintában minden ügynök egy feladatot vagy egy lépést képvisel egy munkafolyamatban, és az ügynökök előre definiált szabályok alapján adhatják át a feladatokat más ügynököknek.
+Ebben a mintában minden ügynök egy feladatot vagy egy munkafolyamat lépését képviseli, és az ügynökök előre meghatározott szabályok alapján adhatnak át feladatokat más ügynököknek.
 
-![Feladatátadás](../../../translated_images/hu/multi-agent-hand-off.4c5fb00ba6f8750a.webp)
+![Átadás](../../../translated_images/hu/multi-agent-hand-off.4c5fb00ba6f8750a.webp)
 
-### Kollaboratív szűrés
+### Együttműködésen alapuló szűrés
 
-Ez a minta akkor hasznos, ha olyan alkalmazást szeretnél létrehozni, ahol több ügynök együttműködve ad ajánlásokat a felhasználóknak.
+Ez a minta akkor hasznos, ha olyan alkalmazást szeretne létrehozni, amelyben több ügynök működik együtt a felhasználóknak szóló ajánlások összeállításában.
 
-Azért érdemes több ügynököt bevonni, mert mindegyik ügynök más-más szakértelemmel rendelkezhet, és különböző módon járulhat hozzá az ajánlási folyamathoz.
+Azért lehet érdemes több ügynököt együttműködésre bírni, mert mindegyikük eltérő szaktudással rendelkezhet, és különböző módokon járulhat hozzá az ajánlási folyamathoz.
 
-Vegyünk egy példát: egy felhasználó ajánlást szeretne kapni arról, melyik részvényt érdemes megvásárolni a tőzsdén.
+Vegyük például azt az esetet, amikor egy felhasználó ajánlást kér arról, hogy melyik részvényt érdemes megvásárolnia a tőzsdén.
 
-- **Iparági szakértő**: Egy ügynök lehet iparági szakértő.
-- **Technikai elemző**: Egy másik ügynök technikai elemzésekben lehet jártas.
-- **Fundamentális elemző**: Egy harmadik ügynök a fundamentális elemzésben lehet szakértő. Az együttműködés révén ezek az ügynökök átfogóbb ajánlást adhatnak a felhasználónak.
+- **Iparági szakértő**:. Az egyik ügynök egy adott iparág szakértője lehet.
+- **Technikai elemzés**: Egy másik ügynök a technikai elemzés szakértője lehet.
+- **Fundamentális elemzés**: egy további ügynök pedig a fundamentális elemzés szakértője lehet. Együttműködésükkel ezek az ügynökök átfogóbb ajánlást nyújthatnak a felhasználónak.
 
 ![Ajánlás](../../../translated_images/hu/multi-agent-filtering.d959cb129dc9f608.webp)
 
 ## Forgatókönyv: Visszatérítési folyamat
 
-Gondoljunk egy olyan esetre, amikor egy vásárló visszatérítést szeretne kapni egy termékért; ebben a folyamatban több ügynök is részt vehet, de osszuk fel őket a visszatérítési folyamathoz specifikus ügynökökre és az olyan általános ügynökökre, amelyeket más folyamatokban is lehet használni.
+Vegyünk egy olyan esetet, amikor egy vásárló visszatérítést szeretne kapni egy termékért. Ebben a folyamatban jó néhány ügynök vehet részt, de osszuk fel őket a folyamathoz tartozó, illetve a más folyamatokban is használható általános ügynökökre.
 
-**A visszatérítési folyamathoz kapcsolódó ügynökök**:
+**A visszatérítési folyamathoz tartozó ügynökök**:
 
-Az alábbiakban néhány, a visszatérítési folyamatban érintett ügynököt sorolunk fel:
+Az alábbi ügynökök vehetnek részt a visszatérítési folyamatban:
 
-- **Vásárlói ügynök**: Ez az ügynök a vásárlót képviseli, és felelős a visszatérítési folyamat elindításáért.
-- **Eladói ügynök**: Ez az ügynök az eladót képviseli, és felelős a visszatérítés feldolgozásáért.
-- **Fizetési ügynök**: Ez az ügynök a fizetési folyamatot képviseli, és felelős a vásárló pénzének visszatérítéséért.
-- **Megoldási ügynök**: Ez az ügynök a problémamegoldást képviseli, és felelős bármilyen, a visszatérítési folyamat során felmerülő probléma rendezéséért.
-- **Megfelelőségi ügynök**: Ez az ügynök a megfelelőséget képviseli, és biztosítja, hogy a visszatérítési folyamat megfeleljen a szabályozásoknak és belső irányelveknek.
+- **Vásárlói ügynök**: Ez az ügynök a vásárlót képviseli, és a visszatérítési folyamat elindításáért felel.
+- **Eladói ügynök**: Ez az ügynök az eladót képviseli, és a visszatérítés feldolgozásáért felel.
+- **Fizetési ügynök**: Ez az ügynök a fizetési folyamatot képviseli, és a vásárló fizetésének visszatérítéséért felel.
+- **Ügykezelő ügynök**: Ez az ügynök az ügykezelési folyamatot képviseli, és a visszatérítési folyamat során felmerülő problémák megoldásáért felel.
+- **Megfelelőségi ügynök**: Ez az ügynök a megfelelőségi folyamatot képviseli, és annak biztosításáért felel, hogy a visszatérítési folyamat megfeleljen az előírásoknak és szabályzatoknak.
 
 **Általános ügynökök**:
 
-Ezeket az ügynököket más üzleti folyamatokban is felhasználhatod.
+Ezeket az ügynököket vállalkozása más területein is felhasználhatja.
 
-- **Szállítmányozási ügynök**: Ez az ügynök a szállítási folyamatot képviseli, és felelős a termék eladóhoz történő visszajuttatásáért. Ezt az ügynököt használhatod mind a visszatérítési folyamatban, mind általános termékszállításnál, például vásárlás esetén.
-- **Visszajelzési ügynök**: Ez az ügynök a visszajelzések gyűjtéséért felelős, és a vásárlótól gyűjthetsz visszajelzést bármikor, nem csak a visszatérítési folyamat során.
-- **Eszkalációs ügynök**: Ez az ügynök a probléma eszkalálásáért felelős, és magasabb szintű támogatás felé továbbítja az ügyeket. Ezt az ügynököt bármely olyan folyamatban használhatod, ahol szükség van probléma továbbítására.
-- **Értesítési ügynök**: Ez az ügynök az értesítési folyamatot képviseli, és felelős az értesítések küldéséért a vásárlónak a visszatérítési folyamat különböző szakaszaiban.
-- **Analitikai ügynök**: Ez az ügynök az analitika folyamatát képviseli, és felelős a visszatérítési folyamathoz kapcsolódó adatok elemzéséért.
-- **Audit ügynök**: Ez az ügynök az audit folyamatáért felel, és felügyeli a visszatérítési folyamatot, hogy biztosítsa annak helyes végrehajtását.
-- **Jelentéskészítő ügynök**: Ez az ügynök a jelentések készítéséért felelős, és jelentéseket generál a visszatérítési folyamatról.
-- **Tudásügynök**: Ez az ügynök a tudáskezelést képviseli, és felelős a visszatérítési folyamathoz kapcsolódó tudásbázis karbantartásáért. Ez az ügynök ismeretekkel rendelkezhet a visszatérítésekről és vállalkozásod más területeiről is.
-- **Biztonsági ügynök**: Ez az ügynök a biztonsági folyamatokat képviseli, és biztosítja a visszatérítési folyamat biztonságosságát.
-- **Minőségügyi ügynök**: Ez az ügynök a minőségbiztosítást képviseli, és felelős a visszatérítési folyamat minőségének biztosításáért.
+- **Szállítási ügynök**: Ez az ügynök a szállítási folyamatot képviseli, és a termék eladóhoz történő visszaszállításáért felel. Ez az ügynök a visszatérítési folyamatban, valamint például egy vásárlás során történő általános termékszállításnál is használható.
+- **Visszajelzési ügynök**: Ez az ügynök a visszajelzési folyamatot képviseli, és a vásárlói visszajelzések összegyűjtéséért felel. Visszajelzés bármikor kérhető, nem csak a visszatérítési folyamat során.
+- **Eszkalációs ügynök**: Ez az ügynök az eszkalációs folyamatot képviseli, és a problémák magasabb szintű ügyfélszolgálathoz történő továbbításáért felel. Ilyen típusú ügynök minden olyan folyamathoz használható, amelyben egy probléma eszkalálására van szükség.
+- **Értesítési ügynök**: Ez az ügynök az értesítési folyamatot képviseli, és a visszatérítési folyamat különböző szakaszaiban az ügyfél értesítéséért felel.
+- **Elemzési ügynök**: Ez az ügynök az elemzési folyamatot képviseli, és a visszatérítési folyamathoz kapcsolódó adatok elemzéséért felel.
+- **Auditügynök**: Ez az ügynök az auditálási folyamatot képviseli, és annak ellenőrzéséért felel, hogy a visszatérítési folyamat megfelelően zajlik-e.
+- **Jelentéskészítő ügynök**: Ez az ügynök a jelentéskészítési folyamatot képviseli, és a visszatérítési folyamatról szóló jelentések elkészítéséért felel.
+- **Tudásügynök**: Ez az ügynök a tudáskezelési folyamatot képviseli, és a visszatérítési folyamathoz kapcsolódó információkat tartalmazó tudásbázis karbantartásáért felel. Ez az ügynök a visszatérítésekkel és vállalkozása más területeivel kapcsolatban is rendelkezhet ismeretekkel.
+- **Biztonsági ügynök**: Ez az ügynök a biztonsági folyamatot képviseli, és a visszatérítési folyamat biztonságának biztosításáért felel.
+- **Minőségbiztosítási ügynök**: Ez az ügynök a minőségbiztosítási folyamatot képviseli, és a visszatérítési folyamat minőségének biztosításáért felel.
 
-Előzőleg elég sok ügynököt felsoroltunk, mind a visszatérítési folyamathoz specifikusakat, mind azokat az általános ügynököket, amelyeket vállalkozásod más területein is használhatsz. Remélhetőleg ez ötletet ad arra, hogyan dönthetsz arról, mely ügynököket érdemes alkalmazni a többügynökös rendszeredben.
+Korábban jó néhány ügynököt felsoroltunk, amelyek közül vannak a visszatérítési folyamathoz tartozók, valamint olyan általános ügynökök is, amelyek a vállalkozás más területein használhatók. Remélhetőleg ez ötletet adott ahhoz, hogyan döntheti el, hogy mely ügynököket használja a többügynökös rendszerében.
 
 ## Feladat
 
-Tervezd meg egy többügynökös rendszert egy ügyfélszolgálati folyamathoz. Azonosítsd a folyamatban részt vevő ügynököket, azok szerepét és felelősségi köreit, valamint azt, hogyan lépnek kölcsönhatásba egymással. Vedd figyelembe mind az ügyfélszolgálati folyamathoz specifikus ügynököket, mind azokat az általános ügynököket, amelyeket vállalkozásod más részein is felhasználhatsz.
-> Gondolkodj el rajta, mielőtt elolvasod a következő megoldást, lehet, hogy több ügynökre lesz szükséged, mint gondolod.
-> TIPP: Gondolj a vevőszolgálati folyamat különböző szakaszaira, és vedd figyelembe az adott rendszerhez szükséges ügynököket is.
+Tervezzen többügynökös rendszert egy ügyfélszolgálati folyamathoz. Azonosítsa a folyamatban részt vevő ügynököket, szerepköreiket és felelősségi köreiket, valamint azt, hogyan működnek együtt. Vegye figyelembe az ügyfélszolgálati folyamatra jellemző ügynököket, valamint azokat az általános ügynököket is, amelyek vállalkozása más területein is használhatók.
+
+> Gondolja át a következő megoldást, mielőtt elolvassa; lehet, hogy több ügynökre lesz szüksége, mint gondolná.
+
+> TIPP: Gondoljon az ügyfélszolgálati folyamat különböző szakaszaira, és vegye figyelembe azokat az ügynököket is, amelyekre bármely rendszernek szüksége lehet.
 
 ## Megoldás
 
 [Megoldás](./solution/solution.md)
 
-## Tudásellenőrzések
+## Tudásellenőrző kérdések
 
-Question: Mikor érdemes többügynökös megoldást alkalmazni?
+### 1. kérdés
 
-- [ ] A1: Amikor kis munkaterhelésed és egyszerű feladatod van.
-- [ ] A2: Amikor nagy munkaterhelésed van.
-- [ ] A3: Amikor egyszerű feladatod van.
+Melyik forgatókönyv illik leginkább egy többügynökös rendszerhez?
 
-[Megoldás kvíz](./solution/solution-quiz.md)
+- [ ] A1: Egy ügyfélszolgálati bot egyetlen tudásbázis és néhány eszköz segítségével válaszol a gyakori kérdésekre.
+- [ ] A2: Egy visszatérítési munkafolyamathoz külön csalásmegelőzési, fizetési és megfelelőségi szerepkörökre van szükség, mindegyik a saját eszközeivel, és az eredményeket össze kell hangolni.
+- [ ] A3: Ugyanaz az egyszerű osztályozási kérés óránként több ezer alkalommal érkezik.
+
+### 2. kérdés
+
+Mikor jobb általában egyetlen ügynököt választani?
+
+- [ ] A1: A feladat egyetlen utasítás- és eszközkészlettel is elvégezhető, szakértők közötti átadások nélkül.
+- [ ] A2: Az ügynök több eszközhöz is hozzáfér.
+- [ ] A3: A munkafolyamathoz különböző jogosultságokkal és egymástól független naplózási nyomvonalakkal rendelkező külön szerepkörökre van szükség.
+
+[Megoldáskvíz](./solution/solution-quiz.md)
 
 ## Összefoglalás
 
-Ebben a leckében megvizsgáltuk a többügynökös tervezési mintát, beleértve azokat a helyzeteket, amikor többügynökös megközelítést érdemes alkalmazni, a többügynökös rendszer egyetlen ügynökhöz képesti előnyeit, a többügynökös tervezési minta megvalósításának építőköveit, valamint azt, hogyan nyerhetünk betekintést abba, hogy a több ügynök hogyan lép kölcsönhatásba egymással.
+Ebben a leckében áttekintettük a többügynökös tervezési mintát, többek között azt, hogy milyen helyzetekben alkalmazhatók a többügynökös rendszerek, milyen előnyökkel járnak az egyetlen ügynökhöz képest, melyek a többügynökös tervezési minta megvalósításának építőelemei, valamint hogyan követhető nyomon a több ügynök közötti interakció.
 
-### További kérdéseid vannak a többügynökös tervezési mintával kapcsolatban?
+### További kérdései vannak a többügynökös tervezési mintával kapcsolatban?
 
-Csatlakozz a [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) közösséghez, hogy találkozz más tanulókkal, részt vehess konzultációs órákon és választ kapj AI-ügynökökkel kapcsolatos kérdéseidre.
+Csatlakozzon a [Microsoft Foundry Discordhoz](https://discord.com/invite/ATgtXmAS5D), ismerkedjen meg más tanulókkal, vegyen részt fogadóórákon, és kapjon választ az AI-ügynökökkel kapcsolatos kérdéseire.
 
-## További erőforrások
+## További források
 
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agent Framework dokumentáció</a>
-- <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">Agentikus tervezési minták</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">A Microsoft Agent Framework dokumentációja</a>
+- <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">Ügynökalapú tervezési minták</a>
 
 
-## Previous Lesson
+## Előző lecke
 
-[Planning Design](../07-planning-design/README.md)
+[Tervezési tervezés](../07-planning-design/README.md)
 
-## Next Lesson
+## Következő lecke
 
-[Metacognition in AI Agents](../09-metacognition/README.md)
+[Metakogníció az AI-ügynökökben](../09-metacognition/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Felelősségkizárás:
-Ezt a dokumentumot a mesterséges intelligencia alapú fordítószolgáltatás, a Co-op Translator (https://github.com/Azure/co-op-translator) segítségével fordítottuk le. Bár a pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum anyanyelven írt változata tekintendő hiteles forrásnak. Kritikus információk esetén emberi, szakmai fordítást javaslunk. Nem vállalunk felelősséget az ezen fordítás használatából eredő bármilyen félreértésért vagy téves értelmezésért.
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

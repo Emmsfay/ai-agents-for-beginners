@@ -1,46 +1,48 @@
-# Agent-naar-Agent Communicatiesystemen Bouwen met MCP
+# Agent-naar-agentcommunicatiesystemen bouwen met MCP
 
-> TL;DR - Kun je Agent2Agent-communicatie bouwen op MCP? Ja!
+> Dit voorbeeld gebruikt de MCP Python SDK 2.3.0 om Streamable HTTP, voortgangsupdates, menselijke navraag en een in-memory-gebeurtenisopslag te demonstreren. Het slaat geen clientsessies op tussen procesherstarts. Sampling geïnitieerd door de server wordt niet gebruikt; verbind rechtstreeks een modelprovider wanneer de server modelgegenereerde inhoud nodig heeft.
 
-MCP is aanzienlijk geëvolueerd voorbij zijn oorspronkelijke doel van "context bieden aan LLM's". Met recente verbeteringen zoals [hervatbare streams](https://modelcontextprotocol.io/docs/concepts/transports#resumability-and-redelivery), [elicitation](https://modelcontextprotocol.io/specification/2025-06-18/client/elicitation), [sampling](https://modelcontextprotocol.io/specification/2025-06-18/client/sampling), en notificaties ([voortgang](https://modelcontextprotocol.io/specification/2025-06-18/basic/utilities/progress) en [resources](https://modelcontextprotocol.io/specification/2025-06-18/schema#resourceupdatednotification)), biedt MCP nu een robuuste basis voor het bouwen van complexe agent-naar-agent communicatiesystemen.
+MCP biedt een gestandaardiseerde manier voor hosts om verbinding te maken met tools en gegevens. Dit voorbeeld richt zich op actuele SDK-patronen voor Streamable HTTP, voortgangsmeldingen en navraag. Zie voor actuele richtlijnen voor integratie met Agent Framework de [migratiehandleiding voor MCP SDK 2.x](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x).
 
-## Het Misverstand over Agent/Tool
+De zelfstandige client gebruikt `ClientSession` om callbacks voor voortgang en navraag rechtstreeks op protocolniveau te demonstreren. Dit staat los van het injecteren van een low-level sessie in een MCP-tool van Agent Framework; gebruik voor door het framework beheerde MCP-tools de high-level levenscyclus van `mcp.Client` die in de migratiehandleiding wordt beschreven.
 
-Naarmate meer ontwikkelaars tools met agentgedrag verkennen (langdurige uitvoering, aanvullende input nodig tijdens uitvoering, etc.), ontstaat vaak het misverstand dat MCP ongeschikt is, voornamelijk omdat vroege voorbeelden van de tools-primitief zich richtten op eenvoudige vraag-en-antwoordpatronen.
+## De misvatting over agents en tools
 
-Deze perceptie is achterhaald. De MCP-specificatie is de afgelopen maanden aanzienlijk verbeterd met mogelijkheden die de kloof dichten voor het bouwen van langdurig agentgedrag:
+Naarmate meer ontwikkelaars tools met agentisch gedrag verkennen (die lang draaien, mogelijk halverwege de uitvoering aanvullende invoer vereisen, enzovoort), ontstaat vaak de misvatting dat MCP niet geschikt is, vooral omdat vroege voorbeelden van de tools-primitieve eenvoudige aanvraag-antwoordpatronen benadrukten.
 
-- **Streaming & Tussentijdse Resultaten**: Realtime voortgangsupdates tijdens uitvoering
-- **Hervatbaarheid**: Clients kunnen opnieuw verbinden en doorgaan na een onderbreking
-- **Duurzaamheid**: Resultaten blijven behouden na serverherstarts (bijv. via resource-links)
-- **Multi-turn**: Interactieve input tijdens uitvoering via elicitation en sampling
+MCP-tools kunnen langlopende agentische processen ondersteunen wanneer de host en de server de relevante protocolfuncties implementeren:
 
-Deze functies kunnen worden gecombineerd om complexe agentgedreven en multi-agent toepassingen mogelijk te maken, allemaal geïmplementeerd op het MCP-protocol.
+- **Streaming en gedeeltelijke resultaten**: Realtime voortgangsupdates tijdens de uitvoering
+- **Gebeurtenissen opnieuw afspelen**: Een server kan een gebeurtenisopslag bieden voor ondersteunde herverbindingen; de opslag in dit voorbeeld is in-memory en niet persistent.
+- **Duurzaamheid**: Persistente resources kunnen taakstatus behouden na serverherstarts wanneer ze gebruikmaken van duurzame opslag.
+- **Meerdere beurten**: Met navraag kan een server om menselijke invoer vragen. Roep voor modelgegenereerde inhoud rechtstreeks een provider aan in plaats van nieuwe integraties voor sampling geïnitieerd door de server te starten.
 
-Voor referentie zullen we een agent aanduiden als een "tool" die beschikbaar is op een MCP-server. Dit impliceert het bestaan van een hostapplicatie die een MCP-client implementeert, een sessie met de MCP-server opzet en de agent kan aanroepen.
+Deze functies kunnen worden gecombineerd om complexe agentische toepassingen en toepassingen met meerdere agents mogelijk te maken, allemaal geïmplementeerd op het MCP-protocol.
 
-## Wat Maakt een MCP Tool "Agentgedreven"?
+Ter referentie noemen we een agent een "tool" die beschikbaar is op een MCP-server. Dit impliceert het bestaan van een hosttoepassing die een MCP-client implementeert, een sessie met de MCP-server opzet en de agent kan aanroepen.
 
-Voordat we ingaan op de implementatie, laten we vaststellen welke infrastructuurcapaciteiten nodig zijn om langdurige agents te ondersteunen.
+## Wat maakt een MCP-tool "agentisch"?
 
-> We definiëren een agent als een entiteit die autonoom kan opereren over langere perioden, in staat om complexe taken uit te voeren die meerdere interacties of aanpassingen vereisen op basis van realtime feedback.
+Voordat we de implementatie induiken, stellen we eerst vast welke infrastructuurmogelijkheden nodig zijn om langlopende agents te ondersteunen.
 
-### 1. Streaming & Tussentijdse Resultaten
+> We definiëren een agent als een entiteit die gedurende langere tijd autonoom kan werken en complexe taken kan uitvoeren waarvoor mogelijk meerdere interacties of aanpassingen op basis van realtimefeedback nodig zijn.
 
-Traditionele vraag-en-antwoordpatronen werken niet voor langdurige taken. Agents moeten kunnen:
+### 1. Streaming en gedeeltelijke resultaten
 
-- Realtime voortgangsupdates geven
-- Tussentijdse resultaten leveren
+Traditionele aanvraag-antwoordpatronen werken niet voor langlopende taken. Agents moeten het volgende kunnen bieden:
 
-**MCP Ondersteuning**: Resource-update notificaties maken streaming van tussentijdse resultaten mogelijk, hoewel dit zorgvuldig ontwerp vereist om conflicten met het 1:1 vraag/antwoordmodel van JSON-RPC te vermijden.
+- Realtime voortgangsupdates
+- Tussentijdse resultaten
 
-| Functie                   | Gebruikssituatie                                                                                                                                                                | MCP Ondersteuning                                                                         |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
-| Realtime Voortgangsupdates | Gebruiker vraagt een codebase-migratietaak aan. De agent streamt voortgang: "10% - Afhankelijkheden analyseren... 25% - TypeScript-bestanden converteren... 50% - Imports bijwerken..." | ✅ Voortgangsnotificaties                                                                 |
-| Tussentijdse Resultaten   | "Boek genereren"-taak streamt tussentijdse resultaten, bijv. 1) Verhaallijnschema, 2) Hoofdstuklijst, 3) Elk voltooid hoofdstuk. Host kan inspecteren, annuleren of omleiden. | ✅ Notificaties kunnen worden "uitgebreid" om tussentijdse resultaten op te nemen, zie voorstellen in PR 383, 776 |
+**MCP-ondersteuning**: Meldingen over resource-updates maken het streamen van gedeeltelijke resultaten mogelijk, al vereist dit zorgvuldig ontwerp om conflicten met het 1:1-aanvraag-antwoordmodel van JSON-RPC te voorkomen.
+
+| Functie                    | Toepassing                                                                                                                                                                       | MCP-ondersteuning                                                                        |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| Realtime voortgangsupdates | Gebruiker vraagt om een migratie van een codebase. De agent streamt de voortgang: "10% - Afhankelijkheden analyseren... 25% - TypeScript-bestanden converteren... 50% - Imports bijwerken..."          | ✅ Voortgangsmeldingen                                                                  |
+| Gedeeltelijke resultaten            | Voor de taak "Een boek genereren" worden gedeeltelijke resultaten gestreamd, bijvoorbeeld 1) Verhaallijn, 2) Hoofdstukkenlijst, 3) Elk hoofdstuk zodra het is voltooid. De host kan elke fase inspecteren, annuleren of bijsturen. | ✅ Meldingen kunnen worden "uitgebreid" met gedeeltelijke resultaten; zie voorstellen in PR 383, 776 |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Figuur 1:</strong> Dit diagram illustreert hoe een MCP-agent realtime voortgangsupdates en tussentijdse resultaten naar de hostapplicatie streamt tijdens een langdurige taak, zodat de gebruiker de uitvoering in realtime kan volgen.
+<strong>Figuur 1:</strong> Dit diagram laat zien hoe een MCP-agent tijdens een langlopende taak realtime voortgangsupdates en gedeeltelijke resultaten naar de hosttoepassing streamt, zodat de gebruiker de uitvoering in realtime kan volgen.
 </div>
 
 ```mermaid
@@ -63,20 +65,19 @@ sequenceDiagram
 
 ### 2. Hervatbaarheid
 
-Agents moeten netwerkonderbrekingen soepel kunnen afhandelen:
+Agents moeten netwerkonderbrekingen op een soepele manier kunnen afhandelen:
 
-- Opnieuw verbinden na (client) onderbreking
-- Doorgaan waar ze gebleven waren (berichtherlevering)
+- Opnieuw verbinden na een verbreking van de verbinding (door de client)
+- Verdergaan waar ze waren gebleven (berichten opnieuw afleveren)
 
-**MCP Ondersteuning**: MCP StreamableHTTP-transport ondersteunt vandaag sessiehervatting en berichtherlevering met sessie-ID's en laatste gebeurtenis-ID's. Belangrijk hierbij is dat de server een EventStore moet implementeren die gebeurtenisherhalingen mogelijk maakt bij client-herverbinding.  
-Let op dat er een communityvoorstel is (PR #975) dat transportonafhankelijke hervatbare streams verkent.
+**MCP-ondersteuning**: Streamable HTTP kan opgeslagen gebeurtenissen opnieuw afspelen wanneer de server een gebeurtenisopslag levert. De `SimpleEventStore` van deze repository is in-memory, dus de inhoud gaat verloren wanneer de server stopt. De SDK 2.x-clientvoorbeelden hier behandelen actieve verbindingen; ze slaan geen clientsessie-ID's op en hervatten geen clientproces na een herstart.
 
-| Functie       | Gebruikssituatie                                                                                                                                         | MCP Ondersteuning                                                        |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| Hervatbaarheid | Client verbreekt verbinding tijdens langdurige taak. Bij herverbinding wordt de sessie hervat met gemiste gebeurtenissen die worden herhaald, naadloos doorgaan. | ✅ StreamableHTTP-transport met sessie-ID's, gebeurtenisherhaling en EventStore |
+| Functie      | Toepassing                                                                                                                                                   | MCP-ondersteuning                                                                |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Gebeurtenissen opnieuw afspelen | Een client maakt opnieuw verbinding terwijl de server nog actief is en vraagt gebeurtenissen op na een opgeslagen gebeurtenis-ID. | ✅ Streamable HTTP kan gebeurtenissen opnieuw afspelen wanneer een gebeurtenisopslag is geconfigureerd; dit voorbeeld gebruikt in-memory-opslag. |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Figuur 2:</strong> Dit diagram toont hoe MCP's StreamableHTTP-transport en event store naadloze sessiehervatting mogelijk maken: als de client de verbinding verbreekt, kan deze opnieuw verbinden en gemiste gebeurtenissen herhalen, waardoor de taak zonder voortgangsverlies doorgaat.
+<strong>Figuur 2:</strong> Dit diagram toont het patroon voor het opnieuw afspelen van gebeurtenissen aan de serverzijde. De in-memory-opslag van het voorbeeld blijft niet behouden na een serverherstart en de client slaat geen sessiestatus op.
 </div>
 
 ```mermaid
@@ -100,24 +101,24 @@ sequenceDiagram
 
 ### 3. Duurzaamheid
 
-Langdurige agents hebben een persistente staat nodig:
+Langlopende agents hebben persistente status nodig:
 
 - Resultaten blijven behouden na serverherstarts
-- Status kan buiten de sessie worden opgevraagd
-- Voortgangsregistratie over sessies heen
+- De status kan buiten de bandbreedte om worden opgehaald
+- Voortgang bijhouden tussen sessies
 
-**MCP Ondersteuning**: MCP ondersteunt nu een Resource-link als retourtype voor toolaanroepen. Een mogelijk patroon is om een tool te ontwerpen die een resource creëert en onmiddellijk een resource-link retourneert. De tool kan doorgaan met de taak op de achtergrond en de resource bijwerken. De client kan ervoor kiezen om de status van deze resource te polleren om gedeeltelijke of volledige resultaten te krijgen (afhankelijk van welke resource-updates de server biedt) of zich abonneren op de resource voor update-notificaties.
+**MCP-ondersteuning**: MCP ondersteunt nu een type retourwaarde met een resourcelink voor toolaanroepen. Momenteel is het mogelijk om een tool zo te ontwerpen dat deze een resource aanmaakt en onmiddellijk een resourcelink retourneert. De tool kan de taak op de achtergrond blijven uitvoeren en de resource bijwerken. De client kan er vervolgens voor kiezen de status van deze resource op te vragen om gedeeltelijke of volledige resultaten te verkrijgen (afhankelijk van welke resource-updates de server aanbiedt), of zich abonneren op de resource om updatemeldingen te ontvangen.
 
-Een beperking hier is dat het polleren van resources of abonneren op updates middelen kan verbruiken met implicaties op schaal. Er is een open communityvoorstel (inclusief #992) dat de mogelijkheid verkent om webhooks of triggers op te nemen waarmee de server de client/hostapplicatie kan informeren over updates.
+Een beperking hiervan is dat het opvragen van resources of het abonneren op updates veel resources kan verbruiken, vooral op grote schaal. Er is een open voorstel vanuit de community (waaronder #992) dat de mogelijkheid onderzoekt om webhooks of triggers toe te voegen waarmee de server de client/hosttoepassing kan informeren over updates.
 
-| Functie     | Gebruikssituatie                                                                                                                                       | MCP Ondersteuning                                                   |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
-| Duurzaamheid | Server crasht tijdens datamigratietaak. Resultaten en voortgang blijven behouden na herstart, client kan status controleren en doorgaan vanuit persistente resource. | ✅ Resource-links met persistente opslag en statusnotificaties      |
+| Functie    | Toepassing                                                                                                                                        | MCP-ondersteuning                                                        |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Duurzaamheid | Server crasht tijdens een datamigratietaak. Resultaten en voortgang blijven behouden na een herstart; de client kan de status controleren en verdergaan met behulp van een persistente resource. | ✅ Resourcelinks met persistente opslag en statusmeldingen |
 
-Vandaag is een gangbaar patroon om een tool te ontwerpen die een resource creëert en onmiddellijk een resource-link retourneert. De tool kan op de achtergrond de taak uitvoeren, resource-notificaties uitgeven die dienen als voortgangsupdates of tussentijdse resultaten bevatten, en de inhoud in de resource bijwerken indien nodig.
+Een gebruikelijk patroon is tegenwoordig om een tool zo te ontwerpen dat deze een resource aanmaakt en onmiddellijk een resourcelink retourneert. De tool kan de taak op de achtergrond uitvoeren, resourcemeldingen versturen als voortgangsupdates of gedeeltelijke resultaten bevatten, en de inhoud van de resource indien nodig bijwerken.
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Figuur 3:</strong> Dit diagram toont hoe MCP-agents persistente resources en statusnotificaties gebruiken om ervoor te zorgen dat langdurige taken serverherstarts overleven, zodat clients voortgang kunnen controleren en resultaten kunnen ophalen, zelfs na storingen.
+<strong>Figuur 3:</strong> Dit diagram laat zien hoe MCP-agents persistente resources en statusmeldingen gebruiken om ervoor te zorgen dat langlopende taken serverherstarts overleven, zodat clients zelfs na storingen de voortgang kunnen controleren en resultaten kunnen ophalen.
 </div>
 
 ```mermaid
@@ -142,22 +143,22 @@ sequenceDiagram
     Host-->>User: ✅ Complete
 ```
 
-### 4. Multi-Turn Interacties
+### 4. Interacties met meerdere beurten
 
-Agents hebben vaak aanvullende input nodig tijdens de uitvoering:
+Agents hebben tijdens de uitvoering vaak aanvullende invoer nodig:
 
-- Menselijke verduidelijking of goedkeuring
-- AI-assistentie voor complexe beslissingen
-- Dynamische parameteraanpassing
+- Verduidelijking of goedkeuring door een mens
+- AI-ondersteuning bij complexe beslissingen
+- Dynamische aanpassing van parameters
 
-**MCP Ondersteuning**: Volledig ondersteund via sampling (voor AI-input) en elicitation (voor menselijke input).
+**MCP-ondersteuning**: Met navraag kan menselijke invoer worden opgevraagd. De migratiehandleiding van Agent Framework raadt nieuwe integraties voor sampling geïnitieerd door de server af; roep de modelprovider rechtstreeks aan vanuit de server wanneer AI-gegenereerde inhoud nodig is.
 
-| Functie                  | Gebruikssituatie                                                                                                                              | MCP Ondersteuning                                    |
-| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| Multi-Turn Interacties   | Reisboekingsagent vraagt prijsbevestiging van gebruiker, vraagt vervolgens AI om reisgegevens samen te vatten voordat de boeking wordt voltooid. | ✅ Elicitation voor menselijke input, sampling voor AI-input |
+| Functie                 | Toepassing                                                                                                                                     | MCP-ondersteuning                                           |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| Interacties met meerdere beurten | Een reisboekingsagent vraagt de gebruiker om prijsbevestiging voordat de boekingstransactie wordt voltooid. | ✅ Navraag voor menselijke invoer |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Figuur 4:</strong> Dit diagram toont hoe MCP-agents interactief menselijke input kunnen opvragen of AI-assistentie kunnen aanvragen tijdens de uitvoering, wat complexe, multi-turn workflows zoals bevestigingen en dynamische besluitvorming ondersteunt.
+<strong>Figuur 4:</strong> Dit diagram laat zien hoe een MCP-server tijdens de uitvoering om menselijke invoer kan vragen; modelaanroepen blijven de verantwoordelijkheid van de toepassing/provider.
 </div>
 
 ```mermaid
@@ -175,97 +176,71 @@ sequenceDiagram
     User->>Host: "Yes"
     Host->>Server: Confirmed
 
-    Server->>Host: Sampling: "Summarize data"
-    Note over Host: AI callback (if available)
-    Host->>Server: Report summary
-
     Server->>Host: ✅ Flight booked
 ```
 
-## Implementatie van Langdurige Agents op MCP - Codeoverzicht
+## Langlopende agents op MCP implementeren - codeoverzicht
 
-Als onderdeel van dit artikel bieden we een [coderepository](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents) met een volledige implementatie van langdurige agents met behulp van de MCP Python SDK met StreamableHTTP-transport voor sessiehervatting en berichtherlevering. De implementatie laat zien hoe MCP-mogelijkheden kunnen worden gecombineerd om geavanceerd agentgedrag mogelijk te maken.
+Dit voorbeeld gebruikt de MCP Python SDK 2.3.0 met Streamable HTTP. Het demonstreert voortgangsmeldingen en navraag; de server bevat ook een in-memory-gebeurtenisopslag om het opnieuw afspelen van gebeurtenissen te illustreren. De interactieve client slaat geen sessie-ID's op en wordt niet hervat na een procesherstart.
 
-Specifiek implementeren we een server met twee primaire agenttools:
+We implementeren met name een server met twee primaire agenttools:
 
-- **Reisagent** - Simuleert een reisboekingsservice met prijsbevestiging via elicitation
-- **Onderzoeksagent** - Voert onderzoekstaken uit met AI-ondersteunde samenvattingen via sampling
+- **Reisagent** - Simuleert een reisboekingsservice met prijsbevestiging via navraag
+- **Onderzoeksagent** - Simuleert een onderzoeksworkflow en meldt dat er geen bronnen of model worden geraadpleegd
 
-Beide agents demonstreren realtime voortgangsupdates, interactieve bevestigingen en volledige sessiehervattingsmogelijkheden.
+Beide tools demonstreren voortgangsupdates. De reistool vraagt ook om bevestiging van een mens via navraag. De onderzoekstool vermijdt bewust sampling geïnitieerd door de server; productieservers moeten hun modelprovider rechtstreeks aanroepen.
 
-### Belangrijke Implementatieconcepten
+### Belangrijke implementatieconcepten
 
-De volgende secties tonen server-side agentimplementatie en client-side hostafhandeling voor elke mogelijkheid:
+In de volgende secties worden de agentimplementatie aan de serverzijde en de afhandeling door de host aan de clientzijde voor elke mogelijkheid getoond:
 
-#### Streaming & Voortgangsupdates - Realtime Taakstatus
+#### Streaming en voortgangsupdates - realtime taakstatus
 
-Streaming stelt agents in staat om realtime voortgangsupdates te geven tijdens langdurige taken, zodat gebruikers op de hoogte blijven van de taakstatus en tussentijdse resultaten.
+Met streaming kunnen agents realtime voortgangsupdates geven tijdens langlopende taken, zodat gebruikers op de hoogte blijven van de taakstatus en tussentijdse resultaten.
 
-**Serverimplementatie (agent stuurt voortgangsnotificaties):**
+**Serverimplementatie (agent verstuurt voortgangsmeldingen):**
 
 ```python
 # From server/server.py - Travel agent sending progress updates
 for i, step in enumerate(steps):
-    await ctx.session.send_progress_notification(
-        progress_token=ctx.request_id,
-        progress=i * 25,
-        total=100,
-        message=step,
-        related_request_id=str(ctx.request_id)
-    )
+    await ctx.report_progress(i * 25, 100, step)
     await anyio.sleep(2)  # Simulate work
-
-# Alternative: Log messages for detailed step-by-step updates
-await ctx.session.send_log_message(
-    level="info",
-    data=f"Processing step {current_step}/{steps} ({progress_percent}%)",
-    logger="long_running_agent",
-    related_request_id=ctx.request_id,
-)
 ```
 
 **Clientimplementatie (host ontvangt voortgangsupdates):**
 
 ```python
-# From client/client.py - Client handling real-time notifications
-async def message_handler(message) -> None:
-    if isinstance(message, types.ServerNotification):
-        if isinstance(message.root, types.LoggingMessageNotification):
-            console.print(f"📡 [dim]{message.root.params.data}[/dim]")
-        elif isinstance(message.root, types.ProgressNotification):
-            progress = message.root.params
-            console.print(f"🔄 [yellow]{progress.message} ({progress.progress}/{progress.total})[/yellow]")
+async def progress_callback(progress, total, message):
+    print(f"{progress}/{total}: {message}")
 
-# Register message handler when creating session
-async with ClientSession(
-    read_stream, write_stream,
-    message_handler=message_handler
-) as session:
+result = await session.call_tool(
+    "long_running_agent",
+    progress_callback=progress_callback,
+)
 ```
 
-#### Elicitation - Gebruikersinput Opvragen
+#### Navraag - gebruikersinvoer opvragen
 
-Elicitation stelt agents in staat om gebruikersinput op te vragen tijdens de uitvoering. Dit is essentieel voor bevestigingen, verduidelijkingen of goedkeuringen tijdens langdurige taken.
+Met navraag kunnen agents tijdens de uitvoering om gebruikersinvoer vragen. Dit is essentieel voor bevestigingen, verduidelijkingen of goedkeuringen tijdens langlopende taken.
 
-**Serverimplementatie (agent vraagt bevestiging):**
+**Serverimplementatie (agent vraagt om bevestiging):**
 
 ```python
 # From server/server.py - Travel agent requesting price confirmation
-elicit_result = await ctx.session.elicit(
+elicit_result = await ctx.elicit(
     message=f"Please confirm the estimated price of $1200 for your trip to {destination}",
-    requestedSchema=PriceConfirmationSchema.model_json_schema(),
-    related_request_id=ctx.request_id,
+    schema=PriceConfirmationSchema,
 )
 
-if elicit_result and elicit_result.action == "accept":
+if elicit_result.action == "accept":
     # Continue with booking
-    logger.info(f"User confirmed price: {elicit_result.content}")
-elif elicit_result and elicit_result.action == "decline":
+    logger.info("User confirmed price: %s", elicit_result.data)
+elif elicit_result.action == "decline":
     # Cancel the booking
     booking_cancelled = True
 ```
 
-**Clientimplementatie (host biedt elicitation-callback):**
+**Clientimplementatie (host levert een callback voor navraag):**
 
 ```python
 # From client/client.py - Client handling elicitation requests
@@ -281,10 +256,7 @@ async def elicitation_callback(context, params):
             content={"confirm": True, "notes": "Confirmed by user"}
         )
     else:
-        return types.ElicitResult(
-            action="decline",
-            content={"confirm": False, "notes": "Declined by user"}
-        )
+        return types.ElicitResult(action="decline")
 
 # Register the callback when creating the session
 async with ClientSession(
@@ -293,63 +265,15 @@ async with ClientSession(
 ) as session:
 ```
 
-#### Sampling - AI-Assistentie Aanvragen
+#### Modelaanroepen
 
-Sampling stelt agents in staat om LLM-assistentie aan te vragen voor complexe beslissingen of contentgeneratie tijdens de uitvoering. Dit maakt hybride mens-AI-workflows mogelijk.
+De onderzoekstool in dit voorbeeld is een protocoldemo, geen AI-onderzoeker: de tool simuleert de voortgang en meldt uitdrukkelijk dat er geen bronnen of model zijn geraadpleegd. Roep de geconfigureerde provider rechtstreeks aan wanneer een server modelgegenereerde inhoud nodig heeft. De actuele migratiehandleiding van Agent Framework raadt nieuwe MCP-integraties voor sampling geïnitieerd door de server af.
 
-**Serverimplementatie (agent vraagt AI-assistentie):**
+#### Gebeurtenissen opnieuw afspelen met een gebeurtenisopslag
 
-```python
-# From server/server.py - Research agent requesting AI summary
-sampling_result = await ctx.session.create_message(
-    messages=[
-        SamplingMessage(
-            role="user",
-            content=TextContent(type="text", text=f"Please summarize the key findings for research on: {topic}")
-        )
-    ],
-    max_tokens=100,
-    related_request_id=ctx.request_id,
-)
+De server geeft een `EventStore` door aan `MCPServer.streamable_http_app` zodat het transport opgeslagen gebeurtenissen opnieuw kan afspelen. `SimpleEventStore` is in-memory en blijft alleen bestaan zolang het serverproces actief is. De SDK 2.x-clients in dit voorbeeld slaan geen sessie-ID's op en worden niet hervat na een herstart van het clientproces.
 
-if sampling_result and sampling_result.content:
-    if sampling_result.content.type == "text":
-        sampling_summary = sampling_result.content.text
-        logger.info(f"Received sampling summary: {sampling_summary}")
-```
-
-**Clientimplementatie (host biedt sampling-callback):**
-
-```python
-# From client/client.py - Client handling sampling requests
-async def sampling_callback(context, params):
-    message_text = params.messages[0].content.text if params.messages else 'No message'
-    console.print(f"🧠 Server requested sampling: {message_text}")
-
-    # In a real application, this could call an LLM API
-    # For demo purposes, we provide a mock response
-    mock_response = "Based on current research, MCP has evolved significantly..."
-
-    return types.CreateMessageResult(
-        role="assistant",
-        content=types.TextContent(type="text", text=mock_response),
-        model="interactive-client",
-        stopReason="endTurn"
-    )
-
-# Register the callback when creating the session
-async with ClientSession(
-    read_stream, write_stream,
-    sampling_callback=sampling_callback,
-    elicitation_callback=elicitation_callback
-) as session:
-```
-
-#### Hervatbaarheid - Sessiedoorlopendheid bij Onderbrekingen
-
-Hervatbaarheid zorgt ervoor dat langdurige agenttaken clientonderbrekingen kunnen overleven en naadloos kunnen doorgaan bij herverbinding. Dit wordt geïmplementeerd via event stores en hervattingstokens.
-
-**Event Store Implementatie (server bewaart sessiestatus):**
+**Implementatie van gebeurtenisopslag (server bewaart sessiestatus):**
 
 ```python
 # From server/event_store.py - Simple in-memory event store
@@ -367,67 +291,45 @@ class SimpleEventStore(EventStore):
 
     async def replay_events_after(self, last_event_id: EventId, send_callback: EventCallback) -> StreamId | None:
         """Replay events after the specified ID for resumption."""
-        # Find events after the last known event and replay them
-        for _, event_id, message in self._events[start_index:]:
+        start_index = None
+        stream_id = None
+        for index, (event_stream_id, event_id, _) in enumerate(self._events):
+            if event_id == last_event_id:
+                start_index = index + 1
+                stream_id = event_stream_id
+                break
+
+        if start_index is None:
+            return None
+
+        # Replay only later events from the session's original stream.
+        for event_stream_id, event_id, message in self._events[start_index:]:
+            if event_stream_id != stream_id:
+                continue
             await send_callback(EventMessage(message, event_id))
 
-# From server/server.py - Passing event store to session manager
-def create_server_app(event_store: Optional[EventStore] = None) -> Starlette:
+        return stream_id
+
+# From server/server.py - Passing the event store to MCPServer
+def create_server_app(event_store: EventStore | None = None) -> Starlette:
     server = ResumableServer()
-
-    # Create session manager with event store for resumption
-    session_manager = StreamableHTTPSessionManager(
-        app=server,
-        event_store=event_store,  # Event store enables session resumption
+    return server.streamable_http_app(
+        event_store=event_store,
         json_response=False,
-        security_settings=security_settings,
+        transport_security=security_settings,
     )
-
-    return Starlette(routes=[Mount("/mcp", app=session_manager.handle_request)])
 
 # Usage: Initialize with event store
 event_store = SimpleEventStore()
 app = create_server_app(event_store)
 ```
 
-**Client Metadata met Hervattingstoken (client herverbindt met opgeslagen status):**
-
-```python
-# From client/client.py - Client resumption with metadata
-if existing_tokens and existing_tokens.get("resumption_token"):
-    # Use existing resumption token to continue where we left off
-    metadata = ClientMessageMetadata(
-        resumption_token=existing_tokens["resumption_token"],
-    )
-else:
-    # Create callback to save resumption token when received
-    def enhanced_callback(token: str):
-        protocol_version = getattr(session, 'protocol_version', None)
-        token_manager.save_tokens(session_id, token, protocol_version, command, args)
-
-    metadata = ClientMessageMetadata(
-        on_resumption_token_update=enhanced_callback,
-    )
-
-# Send request with resumption metadata
-result = await session.send_request(
-    types.ClientRequest(
-        types.CallToolRequest(
-            method="tools/call",
-            params=types.CallToolRequestParams(name=command, arguments=args)
-        )
-    ),
-    types.CallToolResult,
-    metadata=metadata,
-)
-```
-
-De hostapplicatie bewaart lokaal sessie-ID's en hervattingstokens, zodat deze opnieuw verbinding kan maken met bestaande sessies zonder voortgang of status te verliezen.
+De hosttoepassing kan opnieuw verbinding maken en om opnieuw afspelen vragen wanneer ze de vereiste transportstatus behoudt. Dit voorbeeld implementeert bewust geen opslag van clientstatus; productietoepassingen moeten de actuele SDK-levenscyclus en een duurzame taakopslag gebruiken in plaats van een verouderd patroon met tokenbestanden over te nemen.
 
 ### Codeorganisatie
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Figuur 5:</strong> MCP-gebaseerde agentsysteemarchitectuur
+<strong>Figuur 5:</strong> Architectuur van een op MCP gebaseerd agentsysteem
 </div>
 
 ```mermaid
@@ -446,68 +348,72 @@ graph LR
     class Host,Server,StateUpdates core;
 ```
 
-**Belangrijke Bestanden:**
+**Belangrijke bestanden:**
 
-- **`server/server.py`** - Hervatbare MCP-server met reis- en onderzoeksagents die elicitation, sampling en voortgangsupdates demonstreren
-- **`client/client.py`** - Interactieve hostapplicatie met hervattingsondersteuning, callbackhandlers en tokenbeheer
-- **`server/event_store.py`** - Event store-implementatie die sessiehervatting en berichtherlevering mogelijk maakt
+- **`server/server.py`** - MCP-server met reisbevestiging, gesimuleerd onderzoek, voortgangsupdates en optionele gebeurtenisopslag
+- **`client/client.py`** - Interactieve MCP SDK 2.x-client met actuele API's voor Streamable HTTP, voortgang en navraag
+- **`client/long_running_client.py`** - Niet-interactieve demo van voortgangsmeldingen
+- **`server/event_store.py`** - In-memory- en SQLite-implementaties van gebeurtenisopslag
 
-## Uitbreiden naar Multi-Agent Communicatie op MCP
+## Uitbreiding naar communicatie tussen meerdere agents op MCP
 
-De bovenstaande implementatie kan worden uitgebreid naar multi-agent systemen door de intelligentie en reikwijdte van de hostapplicatie te vergroten:
+De bovenstaande implementatie kan worden uitgebreid naar systemen met meerdere agents door de intelligentie en reikwijdte van de hosttoepassing te vergroten:
 
-- **Intelligente Taakontleding**: Host analyseert complexe gebruikersverzoeken en splitst deze op in subtaken voor verschillende gespecialiseerde agents
-- **Multi-Server Coördinatie**: Host onderhoudt verbindingen met meerdere MCP-servers, elk met verschillende agentmogelijkheden
-- **Taakstatusbeheer**: Host volgt voortgang van meerdere gelijktijdige agenttaken, behandelt afhankelijkheden en sequenties
-- **Veerkracht & Herhalingen**: Host beheert storingen, implementeert herhalingslogica en leidt taken om wanneer agents niet beschikbaar zijn
-- **Resultaatsynthese**: Host combineert outputs van meerdere agents tot coherente eindresultaten
+- **Intelligente taakdecompositie**: De host analyseert complexe gebruikersverzoeken en verdeelt ze in subtaken voor verschillende gespecialiseerde agents
+- **Coördinatie van meerdere servers**: De host onderhoudt verbindingen met meerdere MCP-servers, die elk verschillende agentmogelijkheden beschikbaar stellen
+- **Taakstatusbeheer**: De host houdt de voortgang van meerdere gelijktijdige agenttaken bij en verwerkt afhankelijkheden en volgordebepaling
+- **Veerkracht en nieuwe pogingen**: De host beheert storingen, implementeert logica voor nieuwe pogingen en routeert taken opnieuw wanneer agents niet beschikbaar zijn
+- **Resultaatsynthese**: De host combineert uitvoer van meerdere agents tot samenhangende eindresultaten
 
-De host evolueert van een eenvoudige client naar een intelligente orkestrator, die gedistribueerde agentmogelijkheden coördineert terwijl dezelfde MCP-protocolbasis behouden blijft.
+De host ontwikkelt zich van een eenvoudige client tot een intelligente orkestrator die gedistribueerde agentmogelijkheden coördineert en tegelijkertijd dezelfde MCP-protocolbasis behoudt.
 
 ## Conclusie
 
-De verbeterde mogelijkheden van MCP - resource-notificaties, elicitation/sampling, hervatbare streams en persistente resources - maken complexe agent-naar-agent interacties mogelijk, terwijl de eenvoud van het protocol behouden blijft.
+MCP-tools kunnen voortgang zichtbaar maken en om gebruikersinvoer vragen zonder de verantwoordelijkheden van de host voor modelproviders over te nemen. Houd de client-/serverstatus expliciet en gebruik duurzame opslag wanneer een taak procesherstarts moet overleven.
 
-## Aan de Slag
+## Aan de slag
 
 Klaar om je eigen agent2agent-systeem te bouwen? Volg deze stappen:
 
-### 1. Voer de Demo uit
+### 1. Voer de demo uit
 
 ```bash
-# Start the server with event store for resumption
+# Start the server with an in-memory event store
 python -m server.server --port 8006
 
 # In another terminal, run the interactive client
 python -m client.client --url http://127.0.0.1:8006/mcp
 ```
 
-**Beschikbare commando's in interactieve modus:**
+**Beschikbare opdrachten in de interactieve modus:**
 
-- `travel_agent` - Boek reizen met prijsbevestiging via elicitation
-- `research_agent` - Onderzoek onderwerpen met AI-ondersteunde samenvattingen via sampling
+- `travel_agent` - Boek een reis met prijsbevestiging via navraag
+- `research_agent` - Simuleer een onderzoeksworkflow (er worden geen bronnen of modellen geraadpleegd)
 - `list` - Toon alle beschikbare tools
-- `clean-tokens` - Wis hervattingstokens
-- `help` - Toon gedetailleerde commando-hulp
-- `quit` - Sluit de client
+- `help` - Toon gedetailleerde hulp bij opdrachten
+- `quit` - Sluit de client af
 
-### 2. Test Hervattingsmogelijkheden
+Voer de korte voortgangsdemo uit in een andere terminal met:
 
-- Start een langdurige agent (bijv. `travel_agent`)
-- Onderbreek de client tijdens de uitvoering (Ctrl+C)
-- Herstart de client - deze hervat automatisch waar deze gebleven was
+```bash
+python -m client.long_running_client --url http://127.0.0.1:8006/mcp
+```
 
-### 3. Verken en Breid Uit
+De in-memory-gebeurtenisopslag gaat verloren wanneer de server stopt. Het voorbeeld hervat geen client na een procesherstart.
+
+### 2. Verken en breid uit
 
 - **Verken de voorbeelden**: Bekijk deze [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents)
-- **Doe mee met de community**: Neem deel aan MCP-discussies op GitHub
-- **Experimenteer**: Begin met een eenvoudige langdurige taak en voeg geleidelijk streaming, hervatbaarheid en multi-agent coördinatie toe
+- **Word lid van de community**: Neem deel aan MCP-discussies op GitHub
+- **Experimenteer**: Begin met een eenvoudige tool en voeg voortgangsmeldingen, navraag en coördinatie van meerdere agents toe
 
-Dit laat zien hoe MCP intelligente agentgedragingen mogelijk maakt, terwijl de eenvoud van tools behouden blijft.
+Dit laat zien hoe MCP intelligent agentgedrag mogelijk maakt, terwijl de eenvoud van tools behouden blijft.
 
-Over het algemeen evolueert de MCP-protocolspecificatie snel; de lezer wordt aangemoedigd om de officiële documentatiewebsite te bekijken voor de meest recente updates - https://modelcontextprotocol.io/introduction
+Over het algemeen evolueert de MCP-protocolspecificatie snel; de lezer wordt aangemoedigd de officiële documentatiewebsite te raadplegen voor de meest recente updates - https://modelcontextprotocol.io/introduction
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

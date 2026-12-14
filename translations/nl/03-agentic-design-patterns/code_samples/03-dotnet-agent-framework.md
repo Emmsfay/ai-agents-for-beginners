@@ -1,40 +1,40 @@
-# 🎨 Agentische Ontwerppatronen met GitHub-modellen (.NET)
+# 🎨 Agentic ontwerppatronen met Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Leerdoelen
 
-Dit voorbeeld demonstreert ontwerpprincipes van ondernemingsniveau voor het bouwen van intelligente agenten met behulp van het Microsoft Agent Framework in .NET, geïntegreerd met GitHub-modellen. Je leert professionele patronen en architecturale benaderingen die agenten productie-klaar, onderhoudbaar en schaalbaar maken.
+Dit voorbeeld demonstreert ontwerppatronen van enterprise-niveau voor het bouwen van intelligente agents met behulp van het Microsoft Agent Framework in .NET, geïntegreerd met Microsoft Foundry (Responses API). Je leert professionele patronen en architecturale benaderingen die agents productieklaar, onderhoudbaar en schaalbaar maken.
 
 ### Ontwerppatronen voor ondernemingen
 
-- 🏭 **Factory Pattern**: Gestandaardiseerde agentcreatie met dependency injection
-- 🔧 **Builder Pattern**: Vloeiende configuratie en opzet van agenten
-- 🧵 **Thread-Safe Patterns**: Beheer van gelijktijdige gesprekken
-- 📋 **Repository Pattern**: Georganiseerd beheer van tools en mogelijkheden
+- 🏭 **Factory-patroon**: Gestandaardiseerde agentcreatie met dependency injection
+- 🔧 **Builder-patroon**: Vloeiende agentconfiguratie en -instelling
+- 🧵 **Thread-safe patronen**: Beheer van gelijktijdige gesprekken
+- 📋 **Repository-patroon**: Georganiseerd beheer van tools en mogelijkheden
 
-## 🎯 .NET-specifieke architecturale voordelen
+## 🎯 Architecturale voordelen specifiek voor .NET
 
-### Kenmerken voor ondernemingen
+### Enterprisefuncties
 
-- **Sterke Typing**: Validatie tijdens compilatie en ondersteuning voor IntelliSense
-- **Dependency Injection**: Ingebouwde DI-containerintegratie
-- **Configuratiebeheer**: IConfiguration en Options-patronen
-- **Async/Await**: Ondersteuning voor asynchrone programmering van topniveau
+- **Sterke typering**: Validatie tijdens het compileren en ondersteuning voor IntelliSense
+- **Dependency injection**: Integratie met de ingebouwde DI-container
+- **Configuratiebeheer**: IConfiguration- en Options-patronen
+- **Async/Await**: Eersteklas ondersteuning voor asynchroon programmeren
 
-### Productieklare patronen
+### Productieklaar gemaakte patronen
 
-- **Logintegratie**: ILogger en ondersteuning voor gestructureerd loggen
-- **Gezondheidscontroles**: Ingebouwde monitoring en diagnostiek
-- **Configuratievalidatie**: Sterke typing met data-annotaties
-- **Foutafhandeling**: Gestructureerd beheer van uitzonderingen
+- **Integratie van logging**: Ondersteuning voor ILogger en gestructureerde logging
+- **Healthchecks**: Ingebouwde bewaking en diagnostiek
+- **Configuratievalidatie**: Sterke typering met data-annotaties
+- **Foutafhandeling**: Gestructureerd uitzonderingsbeheer
 
 ## 🔧 Technische architectuur
 
 ### Kerncomponenten van .NET
 
-- **Microsoft.Extensions.AI**: Geünificeerde AI-service-abstracties
-- **Microsoft.Agents.AI**: Framework voor ondernemingsagenten
-- **GitHub Models Integration**: API-clientpatronen met hoge prestaties
-- **Configuratiesysteem**: Integratie van appsettings.json en omgevingen
+- **Microsoft.Extensions.AI**: Uniforme abstracties voor AI-services
+- **Microsoft.Agents.AI**: Enterpriseframework voor agentorkestratie
+- **Microsoft Foundry (Responses API)**: Patronen voor hoogwaardige API-clients
+- **Configuratiesysteem**: Integratie van appsettings.json en omgevingsinstellingen
 
 ### Implementatie van ontwerppatronen
 
@@ -46,105 +46,110 @@ graph LR
     D --> E[AI Agent]
 ```
 
-## 🏗️ Gedemonstreerde ondernemingspatronen
+## 🏗️ Gedemonstreerde enterprisepatronen
 
-### 1. **Creational Patterns**
+### 1. **Creational-patronen**
 
 - **Agent Factory**: Gecentraliseerde agentcreatie met consistente configuratie
-- **Builder Pattern**: Vloeiende API voor complexe agentconfiguratie
-- **Singleton Pattern**: Beheer van gedeelde bronnen en configuratie
-- **Dependency Injection**: Losse koppeling en testbaarheid
+- **Builder-patroon**: Vloeiende API voor complexe agentconfiguratie
+- **Singleton-patroon**: Gedeelde resources en configuratiebeheer
+- **Dependency injection**: Losse koppeling en testbaarheid
 
-### 2. **Behavioral Patterns**
+### 2. **Behavioral-patronen**
 
-- **Strategy Pattern**: Verwisselbare uitvoeringsstrategieën voor tools
-- **Command Pattern**: Geïntegreerde agentoperaties met undo/redo
-- **Observer Pattern**: Eventgestuurd beheer van de levenscyclus van agenten
+- **Strategy-patroon**: Onderling verwisselbare strategieën voor tooluitvoering
+- **Command-patroon**: Ingekapselde agentbewerkingen met ongedaan maken/opnieuw uitvoeren
+- **Observer-patroon**: Gebeurtenisgestuurd beheer van de levenscyclus van agents
 - **Template Method**: Gestandaardiseerde workflows voor agentuitvoering
 
-### 3. **Structural Patterns**
+### 3. **Structural-patronen**
 
-- **Adapter Pattern**: Integratielaag voor GitHub Models API
-- **Decorator Pattern**: Verbetering van agentmogelijkheden
-- **Facade Pattern**: Vereenvoudigde interfaces voor agentinteractie
-- **Proxy Pattern**: Lazy loading en caching voor prestaties
+- **Adapter-patroon**: Integratielaag voor Microsoft Foundry (Responses API)
+- **Decorator-patroon**: Uitbreiding van agentmogelijkheden
+- **Facade-patroon**: Vereenvoudigde interfaces voor agentinteractie
+- **Proxy-patroon**: Lazy loading en caching voor betere prestaties
 
-## 📚 Ontwerpprincipes in .NET
+## 📚 .NET-ontwerpprincipes
 
 ### SOLID-principes
 
-- **Single Responsibility**: Elk component heeft één duidelijke functie
-- **Open/Closed**: Uitbreidbaar zonder aanpassing
-- **Liskov Substitution**: Implementaties van tools op basis van interfaces
+- **Single Responsibility**: Elke component heeft één duidelijk doel
+- **Open/Closed**: Uitbreidbaar zonder aanpassingen
+- **Liskov Substitution**: Op interfaces gebaseerde toolimplementaties
 - **Interface Segregation**: Gerichte, samenhangende interfaces
-- **Dependency Inversion**: Afhankelijkheid van abstracties, niet van concreties
+- **Dependency Inversion**: Afhankelijk zijn van abstracties, niet van concrete implementaties
 
 ### Clean Architecture
 
-- **Domeinlaag**: Kernabstracties voor agenten en tools
-- **Applicatielaag**: Orchestratie en workflows van agenten
-- **Infrastructuurlaag**: Integratie van GitHub-modellen en externe services
-- **Presentatielaag**: Gebruikersinteractie en responsformattering
+- **Domeinlaag**: Kernabstracties voor agents en tools
+- **Applicatielaag**: Agentorkestratie en workflows
+- **Infrastructuurlaag**: Integratie met Microsoft Foundry (Responses API) en externe services
+- **Presentatielaag**: Gebruikersinteractie en opmaak van antwoorden
 
 ## 🔒 Overwegingen voor ondernemingen
 
 ### Beveiliging
 
-- **Beheer van referenties**: Veilige API-sleutelverwerking met IConfiguration
-- **Validatie van invoer**: Sterke typing en validatie met data-annotaties
-- **Sanitatie van uitvoer**: Veilige verwerking en filtering van reacties
-- **Audit Logging**: Uitgebreide tracking van operaties
+- **Referentiegegevensbeheer**: Veilige verwerking van API-sleutels met IConfiguration
+- **Invoervalidatie**: Sterke typering en validatie van data-annotaties
+- **Opschoning van uitvoer**: Veilige verwerking en filtering van antwoorden
+- **Auditlogging**: Uitgebreide registratie van bewerkingen
 
 ### Prestaties
 
-- **Async Patterns**: Niet-blokkerende I/O-operaties
-- **Connection Pooling**: Efficiënt beheer van HTTP-clients
-- **Caching**: Responscaching voor verbeterde prestaties
-- **Beheer van bronnen**: Correcte verwijdering en opruimingspatronen
+- **Async-patronen**: Niet-blokkerende I/O-bewerkingen
+- **Verbindingspooling**: Efficiënt beheer van HTTP-clients
+- **Caching**: Antwoordcaching voor betere prestaties
+- **Resourcebeheer**: Correcte patronen voor vrijgave en opschoning
 
 ### Schaalbaarheid
 
-- **Thread Safety**: Ondersteuning voor gelijktijdige uitvoering van agenten
-- **Resource Pooling**: Efficiënt gebruik van bronnen
-- **Load Management**: Rate limiting en backpressure handling
-- **Monitoring**: Prestatiestatistieken en gezondheidscontroles
+- **Threadveiligheid**: Ondersteuning voor gelijktijdige agentuitvoering
+- **Resourcepooling**: Efficiënt gebruik van resources
+- **Belastingsbeheer**: Afhandeling van snelheidsbeperking en backpressure
+- **Bewaking**: Prestatiestatistieken en healthchecks
 
 ## 🚀 Productie-implementatie
 
 - **Configuratiebeheer**: Omgevingsspecifieke instellingen
-- **Logstrategie**: Gestructureerd loggen met correlatie-ID's
-- **Foutafhandeling**: Globale foutafhandeling met correcte herstelmethoden
-- **Monitoring**: Application Insights en prestatiecounters
-- **Testen**: Unit tests, integratietests en load testing patronen
+- **Loggingstrategie**: Gestructureerde logging met correlatie-ID's
+- **Foutafhandeling**: Globale uitzonderingsafhandeling met correct herstel
+- **Bewaking**: Application Insights en prestatietellers
+- **Testen**: Patronen voor unittests, integratietests en belastingtests
 
-Klaar om intelligente agenten van ondernemingsniveau te bouwen met .NET? Laten we iets robuusts ontwerpen! 🏢✨
+Klaar om intelligente agents van enterprise-niveau te bouwen met .NET? Laten we een robuuste architectuur ontwerpen! 🏢✨
 
 ## 🚀 Aan de slag
+
+De agents in dit voorbeeld worden binnen het proces uitgevoerd. Ze roepen de Responses API van het project aan voor modelinferentie; het zijn geen geregistreerde agentversies in Foundry. De vastgezette SDK-pakketten markeren sommige Responses- en tooltypen als experimenteel; de voorbeelden schakelen expliciet in voor deze diagnostische meldingen.
 
 ### Vereisten
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) of hoger
-- [GitHub Models API-toegangstoken](https://docs.github.com/github-models/github-models-at-scale/using-your-own-api-keys-in-github-models)
+- Een [Azure-abonnement](https://azure.microsoft.com/free/) met een Microsoft Foundry-project en een modelimplementatie die Responses ondersteunt
+- De [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — meld je aan met `az login`
 
 ### Vereiste omgevingsvariabelen
 
 ```bash
 # zsh/bash
-export GH_TOKEN=<your_github_token>
-export GH_ENDPOINT=https://models.github.ai/inference
-export GH_MODEL_ID=openai/gpt-5-mini
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ```powershell
 # PowerShell
-$env:GH_TOKEN = "<your_github_token>"
-$env:GH_ENDPOINT = "https://models.github.ai/inference"
-$env:GH_MODEL_ID = "openai/gpt-5-mini"
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ### Voorbeeldcode
 
-Om het codevoorbeeld uit te voeren,
+Voer het codevoorbeeld als volgt uit:
 
 ```bash
 # zsh/bash
@@ -152,7 +157,7 @@ chmod +x ./03-dotnet-agent-framework.cs
 ./03-dotnet-agent-framework.cs
 ```
 
-Of gebruik de dotnet CLI:
+Of met de dotnet CLI:
 
 ```bash
 dotnet run ./03-dotnet-agent-framework.cs
@@ -160,138 +165,9 @@ dotnet run ./03-dotnet-agent-framework.cs
 
 Zie [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) voor de volledige code.
 
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-
-using System.ClientModel;
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using OpenAI;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Extract configuration from environment variables
-// Retrieve the GitHub Models API endpoint, defaults to https://models.github.ai/inference if not specified
-// Retrieve the model ID, defaults to openai/gpt-5-mini if not specified
-// Retrieve the GitHub token for authentication, throws exception if not specified
-var github_endpoint = Environment.GetEnvironmentVariable("GH_ENDPOINT") ?? "https://models.github.ai/inference";
-var github_model_id = Environment.GetEnvironmentVariable("GH_MODEL_ID") ?? "openai/gpt-5-mini";
-var github_token = Environment.GetEnvironmentVariable("GH_TOKEN") ?? throw new InvalidOperationException("GH_TOKEN is not set.");
-
-// Configure OpenAI Client Options
-// Create configuration options to point to GitHub Models endpoint
-// This redirects OpenAI client calls to GitHub's model inference service
-var openAIOptions = new OpenAIClientOptions()
-{
-    Endpoint = new Uri(github_endpoint)
-};
-
-// Initialize OpenAI Client with GitHub Models Configuration
-// Create OpenAI client using GitHub token for authentication
-// Configure it to use GitHub Models endpoint instead of OpenAI directly
-var openAIClient = new OpenAIClient(new ApiKeyCredential(github_token), openAIOptions);
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Initialize complete agent pipeline: OpenAI client → Chat client → AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = openAIClient
-    .GetChatClient(github_model_id)
-    .CreateAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Thread for Context Management
-// Initialize a new conversation thread to maintain context across multiple interactions
-// Threads enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-AgentThread thread = agent.GetNewThread();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the thread parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation threads and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
-
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

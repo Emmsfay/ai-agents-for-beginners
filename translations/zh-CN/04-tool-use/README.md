@@ -1,146 +1,144 @@
 [![如何设计优秀的 AI 代理](../../../translated_images/zh-CN/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
 
-> _(点击上方图片观看本课的视频)_
+> _(点击上方图片观看本课视频)_
 
 # 工具使用设计模式
 
-工具很有趣，因为它们允许 AI 代理具备更广泛的能力。代理不是只有一组有限的行动，而是通过添加工具，代理现在可以执行更广泛的动作。本章将介绍工具使用设计模式，描述 AI 代理如何使用特定工具来实现它们的目标。
+工具很有意思，因为它们能让 AI 代理具备更广泛的能力。代理原本只能执行有限的一组操作，而添加工具后，它就可以执行各种各样的操作。本章将介绍工具使用设计模式，说明 AI 代理如何使用特定工具来实现目标。
 
-## 介绍
+## 简介
 
-在本课中，我们将解答以下问题：
+本课将解答以下问题：
 
 - 什么是工具使用设计模式？
-- 它可以应用于哪些用例？
-- 实现该设计模式需要哪些元素/构建模块？
-- 使用工具使用设计模式构建可信任的 AI 代理有哪些特别的注意事项？
+- 它适用于哪些使用场景？
+- 实现这一设计模式需要哪些/要素和构建模块？
+- 使用工具使用设计模式构建可信 AI 代理时，需要特别注意什么？
 
 ## 学习目标
 
-完成本课后，您将能够：
+完成本课后，你将能够：
 
-- 定义工具使用设计模式及其目的。
-- 识别适用工具使用设计模式的用例。
-- 了解实现该设计模式所需的关键元素。
-- 认识使用该设计模式构建 AI 代理时确保可信性的考虑事项。
+- 定义工具使用设计模式及其用途。
+- 识别适用工具使用设计模式的使用场景。
+- 了解实现这一设计模式所需的关键要素。
+- 了解如何确保使用这一设计模式的 AI 代理值得信赖。
 
 ## 什么是工具使用设计模式？
 
-**工具使用设计模式**聚焦于赋予大型语言模型（LLM）与外部工具交互以实现特定目标的能力。工具是代理可执行的代码以完成动作。工具可以是简单的函数，例如计算器，或者是调用第三方服务的 API，如股票价格查询或天气预报。在 AI 代理的上下文中，工具被设计为响应**模型生成的函数调用**由代理执行。
+“ <strong>工具使用设计模式</strong> ”旨在赋予大语言模型与外部工具交互的能力，以实现特定目标。工具是代理可以执行、用于完成操作的代码。工具可以是计算器这样的简单函数，也可以是调用第三方服务的 API，例如查询股票价格或天气预报。在 AI 代理的语境中，工具旨在由代理响应 <strong>模型生成的函数调用</strong>.
 
-## 它可以应用于哪些用例？
+## 它适用于哪些使用场景？
 
-AI 代理可以利用工具完成复杂任务、检索信息或做出决策。工具使用设计模式常用于需要动态与外部系统交互的场景，如数据库、网页服务或代码解释器。它适用于多种不同的用例，包括：
+AI 代理可以借助工具完成复杂任务、检索信息或做出决策。工具使用设计模式常用于需要与数据库、Web 服务或代码解释器等外部系统动态交互的场景。这种能力适用于多种不同场景，包括：
 
-- **动态信息检索：** 代理可以查询外部 API 或数据库以获取最新数据（例如，查询 SQLite 数据库进行数据分析，获取股票价格或天气信息）。
-- **代码执行和解释：** 代理可以执行代码或脚本解决数学问题、生成报告或进行模拟。
-- **工作流程自动化：** 通过集成任务调度器、电子邮件服务或数据管道等工具自动化重复或多步骤的工作流程。
-- **客户支持：** 代理可以与 CRM 系统、工单平台或知识库交互以解决用户查询。
-- **内容生成与编辑：** 代理可利用语法检查器、文本摘要器或内容安全评估工具协助内容创作任务。
+- **动态信息检索:** 代理可以查询外部 API 或数据库，以获取最新数据 (例如，查询 SQLite 数据库进行数据分析、获取股票价格或天气信息).
+- **代码执行与解释:** 代理可以执行代码或脚本来解决数学问题、生成报告或进行模拟。
+- **工作流自动化:** 通过集成任务计划程序、电子邮件服务或数据管道等工具，实现重复性或多步骤工作流的自动化。
+- **客户支持:** 代理可以与 CRM 系统、票务平台或知识库交互，以解决用户问题。
+- **内容生成与编辑:** 代理可以借助语法检查器、文本摘要工具或内容安全评估器等工具，协助完成内容创作任务。
 
-## 实现工具使用设计模式需要哪些元素/构建模块？
+## 实现工具使用设计模式需要哪些/要素和构建模块？
 
-这些构建模块允许 AI 代理执行广泛的任务。以下是实现工具使用设计模式所需的关键元素：
+这些构建模块能让 AI 代理执行各种各样的任务。下面来看看实现工具使用设计模式所需的关键要素：
 
-- **函数/工具 schema**：详细定义可用工具，包括函数名称、用途、所需参数和预期输出。这些 schema 使 LLM 理解可用工具及如何构造有效请求。
+- **函数/工具架构**: 对可用工具的详细定义，包括函数名称、用途、必需参数和预期输出。这些架构能让大语言模型了解有哪些工具可用，以及如何构造有效请求。
 
-- **函数执行逻辑**：根据用户意图和对话上下文控制何时及如何调用工具。这可能包括规划模块、路由机制或决定工具动态使用的条件流程。
+- <strong>函数执行逻辑</strong>: 根据用户意图和对话上下文，决定如何以及何时调用工具。这可能包括规划器模块、路由机制或条件流程，以动态决定工具的使用方式。
 
-- **消息处理系统**：管理用户输入、LLM 响应、工具调用以及工具输出之间的对话流程的组件。
+- <strong>消息处理系统</strong>: 用于管理用户输入、大语言模型响应、工具调用和工具输出之间对话流程的组件。
 
-- **工具集成框架**：连接代理与各种工具的基础设施，无论是简单函数还是复杂的外部服务。
+- <strong>工具集成框架</strong>: 将代理连接到各种工具的基础设施，无论这些工具是简单函数还是复杂的外部服务。
 
-- **错误处理与验证**：处理工具执行失败、参数验证和应对意外响应的机制。
+- <strong>错误处理与验证</strong>: 用于处理工具执行失败、验证参数以及管理意外响应的机制。
 
-- **状态管理**：跟踪对话上下文、先前的工具交互和持久数据，确保多轮交互的一致性。
+- <strong>状态管理</strong>: 跟踪对话上下文、先前的工具交互和持久化数据，以确保多轮交互的一致性。
 
-接下来，我们将详细介绍函数/工具调用。
-
+接下来，我们来详细了解/函数/工具调用。
+ 
 ### 函数/工具调用
 
-函数调用是使大型语言模型（LLM）与工具交互的主要方式。通常会看到“函数”和“工具”这两个词可以互换使用，因为“函数”（可重用代码块）是代理用来完成任务的“工具”。为了调用函数的代码，LLM 必须根据用户请求与函数描述进行比对。为此，会将包含所有可用函数描述的 schema 发送给 LLM。然后，LLM 选择最适合任务的函数，返回其名称和参数。被选函数则被调用，其响应发送回 LLM，LLM 使用这些信息来回复用户请求。
+函数调用是让大语言模型 (LLM) 与工具交互的主要方式。你经常会看到“函数”和“工具”这两个词交替使用，因为“函数”（ (可复用代码块) ）就是代理用来完成任务的“工具”。要调用函数代码，大语言模型必须将用户请求与函数描述进行比较。为此，需要将包含所有可用函数描述的架构发送给大语言模型。随后，大语言模型会为任务选择最合适的函数，并返回其名称和参数。然后调用所选函数，并将其响应发送回大语言模型，由大语言模型利用这些信息来响应用户请求。
 
-开发者实现代理函数调用时，需要：
+开发者要为代理实现函数调用，需要具备：
 
-1. 支持函数调用的 LLM 模型
-2. 包含函数描述的 schema
-3. 每个函数对应的代码
+1. 支持函数调用的大语言模型
+2. 包含函数描述的架构
+3. 每个已描述函数的代码
 
-使用获取某个城市当前时间的例子来说明：
+下面以获取某个城市当前时间为例进行说明：
 
-1. **初始化支持函数调用的 LLM：**
+1. **初始化一个支持函数调用的大语言模型:**
 
-    并非所有模型均支持函数调用，因此需要确认你使用的 LLM 支持。<a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> 支持函数调用。我们可以先初始化 Azure OpenAI 客户端。
+    并非所有模型都支持函数调用，因此务必确认你使用的大语言模型是否支持。     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> 支持函数调用。我们可以先针对 Azure OpenAI 启动 OpenAI 客户端，使用 **Responses API** (稳定版 `/openai/v1/` 端点——无需 `api_version` 版本). 
 
     ```python
-    # 初始化 Azure OpenAI 客户端
-    client = AzureOpenAI(
-        azure_endpoint = os.getenv("AZURE_AI_PROJECT_ENDPOINT"), 
-        api_key=os.getenv("AZURE_OPENAI_API_KEY"),  
-        api_version="2024-05-01-preview"
+    # Initialize the OpenAI client for Azure OpenAI (Responses API, v1 endpoint)
+    client = OpenAI(
+        base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/",
+        api_key=os.environ["AZURE_OPENAI_API_KEY"],
     )
+    deployment_name = os.environ["AZURE_OPENAI_DEPLOYMENT"]
     ```
 
-1. **创建函数 schema**：
+1. <strong>创建函数架构</strong>:
 
-    接下来定义一个 JSON schema，包含函数名称、函数作用描述、函数参数的名称和描述。
-    然后，将该 schema 与用户关于查询旧金山时间的请求一起传递给之前创建的客户端。需要注意的是，返回的是**工具调用**，不是问题的最终答案。如前所述，LLM 返回选中的函数名称及将传递给它的参数。
+    接下来，我们将定义一个 JSON 架构，其中包含函数名称、函数功能描述，以及函数参数的名称和描述。
+    然后，我们会将此架构与用户查找旧金山当前时间的请求一起传递给之前创建的客户端。需要注意的是，返回的是 <strong>工具调用</strong> 而 <strong>不是</strong> 问题的最终答案。如前所述，大语言模型会返回它为任务选择的函数名称，以及将传递给该函数的参数。
 
     ```python
-    # 供模型读取的函数描述
+    # Function description for the model to read (Responses API flat tool format)
     tools = [
         {
             "type": "function",
-            "function": {
-                "name": "get_current_time",
-                "description": "Get the current time in a given location",
-                "parameters": {
-                    "type": "object",
-                    "properties": {
-                        "location": {
-                            "type": "string",
-                            "description": "The city name, e.g. San Francisco",
-                        },
+            "name": "get_current_time",
+            "description": "Get the current time in a given location",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "location": {
+                        "type": "string",
+                        "description": "The city name, e.g. San Francisco",
                     },
-                    "required": ["location"],
                 },
-            }
+                "required": ["location"],
+            },
         }
     ]
     ```
    
     ```python
   
-    # 初始用户消息
-    messages = [{"role": "user", "content": "What's the current time in San Francisco"}] 
-  
-    # 第一次API调用：请求模型使用该功能
-      response = client.chat.completions.create(
-          model=deployment_name,
-          messages=messages,
-          tools=tools,
-          tool_choice="auto",
-      )
-  
-      # 处理模型的响应
-      response_message = response.choices[0].message
-      messages.append(response_message)
-  
-      print("Model's response:")  
+    # Initial user message
+    messages = [{"role": "user", "content": "What's the current time in San Francisco"}]
 
-      print(response_message)
+    # First API call: Ask the model to use the function
+    response = client.responses.create(
+        model=deployment_name,
+        input=messages,
+        tools=tools,
+        tool_choice="auto",
+        store=False,
+    )
+
+    # The Responses API returns tool calls as function_call items in response.output.
+    # Append them to the conversation so the model has full context on the next turn.
+    messages += response.output
+
+    print("Model's response:")
+    print(response.output)
   
     ```
 
     ```bash
     Model's response:
-    ChatCompletionMessage(content=None, role='assistant', function_call=None, tool_calls=[ChatCompletionMessageToolCall(id='call_pOsKdUlqvdyttYB67MOj434b', function=Function(arguments='{"location":"San Francisco"}', name='get_current_time'), type='function')])
+    [ResponseFunctionToolCall(arguments='{"location":"San Francisco"}', call_id='call_pOsKdUlqvdyttYB67MOj434b', name='get_current_time', type='function_call')]
     ```
   
-1. **执行任务所需的函数代码**：
+1. **执行任务所需的函数代码:**
 
-    既然 LLM 已选出需要运行的函数，就必须实现并执行该函数的代码。
-    我们可以用 Python 实现获取当前时间的代码。还需编写从 response_message 中提取名称和参数代码以获得最终结果。
+    现在，大语言模型已经选定要运行的函数，接下来需要实现并执行完成任务的代码。
+    我们可以用 Python 编写获取当前时间的代码。还需要编写代码，从 response_message 中提取名称和参数，以获取最终结果。
 
     ```python
       def get_current_time(location):
@@ -162,33 +160,36 @@ AI 代理可以利用工具完成复杂任务、检索信息或做出决策。�
     ```
 
      ```python
-     # 处理函数调用
-      if response_message.tool_calls:
-          for tool_call in response_message.tool_calls:
-              if tool_call.function.name == "get_current_time":
-     
-                  function_args = json.loads(tool_call.function.arguments)
-     
-                  time_response = get_current_time(
-                      location=function_args.get("location")
-                  )
-     
-                  messages.append({
-                      "tool_call_id": tool_call.id,
-                      "role": "tool",
-                      "name": "get_current_time",
-                      "content": time_response,
-                  })
-      else:
-          print("No tool calls were made by the model.")  
-  
-      # 第二次API调用：从模型获取最终响应
-      final_response = client.chat.completions.create(
-          model=deployment_name,
-          messages=messages,
-      )
-  
-      return final_response.choices[0].message.content
+    # Handle function calls
+    tool_calls = [item for item in response.output if item.type == "function_call"]
+    if tool_calls:
+        for tool_call in tool_calls:
+            if tool_call.name == "get_current_time":
+
+                function_args = json.loads(tool_call.arguments)
+
+                time_response = get_current_time(
+                    location=function_args.get("location")
+                )
+
+                # Return the tool result as a function_call_output item
+                messages.append({
+                    "type": "function_call_output",
+                    "call_id": tool_call.call_id,
+                    "output": time_response,
+                })
+    else:
+        print("No tool calls were made by the model.")
+
+    # Second API call: Get the final response from the model
+    final_response = client.responses.create(
+        model=deployment_name,
+        input=messages,
+        tools=tools,
+        store=False,
+    )
+
+    return final_response.output_text
      ```
 
      ```bash
@@ -197,134 +198,140 @@ AI 代理可以利用工具完成复杂任务、检索信息或做出决策。�
       The current time in San Francisco is 09:24 AM.
      ```
 
-函数调用是几乎所有代理工具使用设计的核心，但从零开始实现有时会比较困难。
-正如在[第2课](../../../02-explore-agentic-frameworks)中所学，代理框架为我们提供了预构建的构件来实现工具使用。
+函数调用是大多数（如果不是全部）代理工具使用设计的核心，但有时从头开始实现会很有挑战性。
+正如我们在 [第 2 课](../../../02-explore-agentic-frameworks) 中所学，智能体框架提供了预构建的构建模块，帮助我们实现工具使用。
+ 
+## 使用智能体框架的工具示例
 
-## 使用代理框架的工具使用示例
-
-以下是使用不同代理框架实现工具使用设计模式的一些示例：
+以下是使用不同智能体框架实现工具使用设计模式的一些示例：
 
 ### Microsoft Agent Framework
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agent Framework</a> 是一个开源的 AI 代理构建框架。它简化了函数调用的使用过程，允许你通过 `@tool` 装饰器定义 Python 函数作为工具。框架会处理模型与代码之间的来回通讯。它还通过 `AzureAIProjectAgentProvider` 提供了预构建工具，如文件搜索和代码解释器。
+<a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a> 是一个用于构建 AI 代理的开源 AI 框架。它允许你将工具定义为带有 `@tool` 装饰器的 Python 函数，从而简化函数调用流程。该框架会处理模型与代码之间的来回通信。它还可以通过 `FoundryChatClient`.
 
-下图说明了在 Microsoft Agent Framework 中函数调用的流程：
+访问 File Search 和 Code Interpreter 等预构建工具。下图展示了使用 Microsoft Agent Framework 进行函数调用的流程：
 
 ![函数调用](../../../translated_images/zh-CN/functioncalling-diagram.a84006fc287f6014.webp)
 
-在 Microsoft Agent Framework 中，工具定义为被装饰的函数。我们可以用 `@tool` 装饰器将之前看到的 `get_current_time` 函数转换成工具。框架会自动序列化函数及其参数，创建发送给 LLM 的 schema。
+在 Microsoft Agent Framework 中，工具定义为带装饰器的函数。我们可以使用 `get_current_time` 装饰器，将前面介绍的函数 `@tool` 转换为工具。该框架会自动序列化函数及其参数，并创建要发送给大语言模型的架构。
 
 ```python
+import os
 from agent_framework import tool
-from agent_framework.azure import AzureAIProjectAgentProvider
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-@tool
+@tool(approval_mode="never_require")
 def get_current_time(location: str) -> str:
     """Get the current time for a given location"""
     ...
 
-# 创建客户端
-provider = AzureAIProjectAgentProvider(credential=AzureCliCredential())
+# Create the client
+provider = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
 
-# 创建代理并使用该工具运行
-agent = await provider.create_agent(name="TimeAgent", instructions="Use available tools to answer questions.", tools=get_current_time)
+# Create an agent and run with the tool
+agent = provider.as_agent(name="TimeAgent", instructions="Use available tools to answer questions.", tools=get_current_time)
 response = await agent.run("What time is it?")
 ```
-  
-### Azure AI Agent Service
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Azure AI Agent Service</a> 是较新的代理框架，旨在帮助开发者安全构建、部署和扩展高质量且可扩展的 AI 代理，无需管理底层计算和存储资源。它对企业应用尤为有用，因为它是完全托管的服务，提供企业级安全性。
+#### 来自 MCP 服务器的工具
 
-与直接使用 LLM API 开发相比，Azure AI Agent Service 提供若干优势，包括：
+工具不一定非得是你自己代码中的函数。支持模型上下文协议的服务器 (MCP，我们在 [第 11 课](../11-agentic-protocols/README.md)) 中介绍过，会连同架构一起发布其工具；框架可以像序列化带装饰器的函数一样加载这些工具。 `MCPStreamableHTTPTool` 通过 HTTP 连接到此类服务器，读取工具架构，并将其与任何本地工具一起提供给模型。
 
-- 自动工具调用 —— 无需自己解析工具调用、调用工具和处理响应；这些在服务器端自动完成
-- 安全管理数据 —— 不需自行管理对话状态，可依赖线程存储所需所有信息
-- 开箱即用工具 —— 可用以交互数据源的工具，如 Bing、Azure AI 搜索和 Azure Functions。
+下面的示例使用由 <a href="https://keenable.ai" target="_blank">Keenable</a>托管的 Web 搜索服务器。无需账户或 API 密钥即可免费使用 (请求按 IP 地址进行速率限制)，因此你唯一需要的凭据是模型的凭据。与任何远程工具一样，模型生成的查询会发送到该服务器。
 
-Azure AI Agent Service 中可用工具分为两类：
+```python
+from agent_framework import MCPStreamableHTTPTool
 
-1. 知识类工具：
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/bing-grounding?tabs=python&pivots=overview" target="_blank">基于 Bing 搜索的事实依据</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/file-search?tabs=python&pivots=overview" target="_blank">文件搜索</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-ai-search?tabs=azurecli%2Cpython&pivots=overview-azure-ai-search" target="_blank">Azure AI 搜索</a>
-
-2. 操作类工具：
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/function-calling?tabs=python&pivots=overview" target="_blank">函数调用</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/code-interpreter?tabs=python&pivots=overview" target="_blank">代码解释器</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/openapi-spec?tabs=python&pivots=overview" target="_blank">OpenAPI 定义工具</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-functions?pivots=overview" target="_blank">Azure Functions</a>
-
-Agent Service 使我们可以将这些工具作为一个 `toolset` 一起使用。它还利用 `threads` 跟踪特定会话的消息历史。
-
-假设你是 Contoso 公司的一名销售代理，想开发一个对销售数据提问的对话型代理。
-
-下图展示了如何使用 Azure AI Agent Service 来分析销售数据：
-
-![代理服务实况](../../../translated_images/zh-CN/agent-service-in-action.34fb465c9a84659e.webp)
-
-要使用服务中的任何这些工具，可以创建客户端并定义工具或工具集。以下 Python 代码展示了具体实现。LLM 能根据用户请求查看工具集，决定调用用户自定义函数 `fetch_sales_data_using_sqlite_query`，还是预构建的代码解释器。
-
-```python 
-import os
-from azure.ai.projects import AIProjectClient
-from azure.identity import DefaultAzureCredential
-from fetch_sales_data_functions import fetch_sales_data_using_sqlite_query # fetch_sales_data_using_sqlite_query 函数，可以在 fetch_sales_data_functions.py 文件中找到。
-from azure.ai.projects.models import ToolSet, FunctionTool, CodeInterpreterTool
-
-project_client = AIProjectClient.from_connection_string(
-    credential=DefaultAzureCredential(),
-    conn_str=os.environ["PROJECT_CONNECTION_STRING"],
+web_search = MCPStreamableHTTPTool(
+    name="Keenable web search",
+    url="https://api.keenable.ai/mcp",
 )
 
-# 初始化工具集
-toolset = ToolSet()
-
-# 使用 fetch_sales_data_using_sqlite_query 函数初始化函数调用代理，并将其添加到工具集中
-fetch_data_function = FunctionTool(fetch_sales_data_using_sqlite_query)
-toolset.add(fetch_data_function)
-
-# 初始化代码解释器工具并将其添加到工具集中。
-code_interpreter = code_interpreter = CodeInterpreterTool()
-toolset.add(code_interpreter)
-
-agent = project_client.agents.create_agent(
-    model="gpt-4o-mini", name="my-agent", instructions="You are helpful agent", 
-    toolset=toolset
-)
+# Connecting loads the server's tool schemas; the agent decides when to call them
+async with web_search:
+    agent = provider.as_agent(
+        name="ResearchAgent",
+        instructions="Use available tools to answer questions.",
+        tools=[web_search],
+    )
+    response = await agent.run("What is new in the latest Python release?")
+    print(response.text)
 ```
 
-## 使用工具使用设计模式构建可信 AI 代理的特别注意事项？
+该服务器发布了两个工具， `search_web_pages` 和 `fetch_page_content`。当问题需要最新信息时，模型会调用 `search_web_pages`，获取标题、URL 和文本摘要，并根据这些内容生成答案；这与上文 `get_current_time` 示例中的循环相同。
+  
+### Microsoft Foundry Agent Service
 
-LLM 动态生成的 SQL 常见的担忧是安全性，特别是 SQL 注入或恶意操作风险，如删除或篡改数据库。尽管这些问题存在，但通过合理配置数据库访问权限可以有效缓解。对大多数数据库而言，可配置为只读。对 PostgreSQL 或 Azure SQL 等数据库服务，应用应分配只读（SELECT）角色。
+[Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) 是一项托管服务，而不是另一个代理框架。工具在哪里运行很重要：Foundry 会执行 Code Interpreter 这类托管工具，而自定义函数调用则必须由你的应用执行并返回结果。对话可以在多轮交互中保存历史记录；不需要使用经典的 thread/run API。
 
-将应用运行在安全环境中进一步加强保护。在企业场景下，数据通常从业务系统抽取并转换到具有用户友好 schema 的只读数据库或数据仓库。这样做确保数据安全，性能和可访问性优化，同时应用拥有受限只读权限。
+设想 Contoso 的一位销售分析师。本地函数可以检索经过授权的销售数据。随后，托管工具可以分析这些数据，而无需在分析师的工作站上运行模型生成的代码。
 
-## 代码示例
+![代理服务实战](../../../translated_images/zh-CN/agent-service-in-action.34fb465c9a84659e.webp)
 
-- Python: [Agent Framework](./code_samples/04-python-agent-framework.ipynb)
-- .NET: [Agent Framework](./code_samples/04-dotnet-agent-framework.md)
+以下示例使用合成数据单独演示分析步骤。它直接调用项目的 Responses API，不会创建持久化代理。 [Code Interpreter](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/code-interpreter) 需要使用受支持的模型和区域，并且可能产生单独的容器费用。它 <strong>并非</strong> 本课笔记本的必需项。
 
-## 关于工具使用设计模式有更多问题？
+```python
+import os
 
-加入 [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord)，与其他学习者交流，参加答疑时段，获取 AI 代理相关问题的解答。
+from azure.ai.projects import AIProjectClient
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
+
+load_dotenv()
+credential = AzureCliCredential(tenant_id=os.getenv("AZURE_TENANT_ID") or "")
+with AIProjectClient(endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"], credential=credential) as project:
+    with project.get_openai_client() as client:
+        response = client.responses.create(
+            model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+            tools=[{"type": "code_interpreter", "container": {"type": "auto"}}],
+            input="Use Python to calculate the mean of these quarterly sales figures: 120, 135, 128, 157.",
+        )
+        print(response.output_text)
+```
+
+## 使用工具使用设计模式构建可信 AI 代理时，需要特别注意什么？
+
+一个常见的担忧是大语言模型动态生成的 SQL 的安全性，尤其是 SQL 注入或删除、篡改数据库等恶意操作的风险。这些担忧确实合理，但可以通过正确配置数据库访问权限来有效缓解。对于大多数数据库，这意味着将数据库配置为只读。对于 PostgreSQL 或 Azure SQL 等数据库服务，应为应用分配只读的 (SELECT) 角色。
+
+在安全环境中运行应用可以进一步增强防护。在企业场景中，通常会从业务系统中提取并转换数据，再存入具有易用架构的只读数据库或数据仓库。这样可以确保数据安全、性能和可访问性得到优化，同时限制应用仅能以只读方式访问数据。
+
+## 示例代码
+
+完成 [Foundry 笔记本设置](../00-course-setup/README.md#verify-your-setup)。Python 笔记本使用本地工具函数；无需远程工具服务器或模型 API 密钥。
+
+- Python： [Agent Framework](./code_samples/04-python-agent-framework.ipynb)
+- .NET： [Agent Framework](./code_samples/04-dotnet-agent-framework.md)
+
+## 对工具使用设计模式还有更多疑问？
+
+加入 [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) 与其他学习者交流、参加答疑时间，并获得 AI 代理相关问题的解答。
 
 ## 其他资源
 
-- <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Azure AI Agents 服务工作坊</a>
-- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Contoso 创意写作多代理工作坊</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agent Framework 概述</a>
+- <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Azure AI Agents Service Workshop</a>
+- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Contoso Creative Writer Multi-Agent Workshop</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework 概述</a>
 
-## 之前的课
+## 对该代理进行冒烟测试 (可选)
 
-[理解代理设计模式](../03-agentic-design-patterns/README.md)
+在你学习如何部署代理后，参见 [第 16 课](../16-deploying-scalable-agents/README.md)，可以对本课的 `TravelToolAgent` (它是否仍会调用工具并作出回答？) 使用 [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json)。请参阅 [`tests/README.md`](../tests/README.md) 了解如何运行。
+
+## 上一课
+
+[了解智能体设计模式](../03-agentic-design-patterns/README.md)
 
 ## 下一课
-[智能代理检索增强生成（Agentic RAG）](../05-agentic-rag/README.md)
+
+[智能体 RAG](../05-agentic-rag/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免责声明**：  
-本文件由人工智能翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译。虽然我们力求准确，但请注意自动翻译可能存在错误或不准确之处。请以原始语言版本的文件作为权威来源。对于重要信息，建议采用专业人工翻译。我们不对因使用本翻译而引起的任何误解或错误解释承担责任。
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

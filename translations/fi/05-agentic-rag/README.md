@@ -1,144 +1,151 @@
 [![Agentic RAG](../../../translated_images/fi/lesson-5-thumbnail.20ba9d0c0ae64fae.webp)](https://youtu.be/WcjAARvdL7I?si=BCgwjwFb2yCkEhR9)
 
-> _(Napsauta yllä olevaa kuvaa nähdäksesi videon tästä oppitunnista)_
+> _(Näet tämän oppitunnin videon napsauttamalla yllä olevaa kuvaa)_
 
 # Agentic RAG
 
-Tämä oppitunti tarjoaa kokonaisvaltaisen yleiskatsauksen Agentic Retrieval-Augmented Generationista (Agentic RAG), uudesta tekoälyparadigmasta, jossa suuret kielimallit (LLM) suunnittelevat itsenäisesti seuraavia askeleitaan samalla kun ne hakevat tietoa ulkoisista lähteistä. Toisin kuin staattiset hakemista ja sitten lukemista seuraavat mallit, Agentic RAG sisältää iteratiivisia kutsuja LLM:lle työkalu- tai funktiokutsujen välissä ja rakenteellisia tulosteita. Järjestelmä arvioi tulokset, tarkentaa kyselyjä, kutsuu tarvittaessa lisätyökaluja ja jatkaa tätä sykliä, kunnes tyydyttävä ratkaisu on saavutettu.
+Tämä oppitunti tarjoaa kattavan yleiskatsauksen Agentic Retrieval-Augmented Generation -menetelmään (Agentic RAG), kehittyvään tekoälyn paradigmaan, jossa suuret kielimallit (LLM) suunnittelevat itsenäisesti seuraavat vaiheensa hakiessaan tietoa ulkoisista lähteistä. Toisin kuin staattisissa haku-ja-lue-malleissa, Agentic RAG sisältää toistuvia kutsuja LLM:lle, joiden lomassa tehdään työkalu- tai funktiokutsuja ja tuotetaan jäsenneltyjä tuloksia. Järjestelmä arvioi tuloksia, tarkentaa kyselyitä, ottaa tarvittaessa käyttöön lisätyökaluja ja jatkaa tätä sykliä, kunnes saavutetaan tyydyttävä ratkaisu.
 
 ## Johdanto
 
-Tämä oppitunti kattaa
+Tee [Python-muistikirjaa](./code_samples/05-python-agent-framework.ipynb) varten [Foundry-muistikirjan määritys](../00-course-setup/README.md#verify-your-setup). Sen tietämyskanta on muistissa: Azure AI Search -palvelua, indeksiä tai avainta ei tarvita.
 
-- **Agentic RAG:n ymmärtäminen:** Opit tuntemaan tekoälyn uuden paradigman, jossa suuret kielimallit suunnittelevat itsenäisesti seuraavat askeleensa samalla kun ne hakevat tietoa ulkoisista tietolähteistä.
-- **Iteratiivisen Maker-Checker-tyylin hallinta:** Ymmärrät iteratiivisten LLM-kutsujen silmukan, johon on kytketty työkalu- tai funktiokutsuja ja rakenteellisia tulosteita, joiden tarkoituksena on parantaa oikeellisuutta ja käsitellä virheellisiä kyselyjä.
-- **Käytännön sovellusten tutkiminen:** Tunnistat tilanteet, joissa Agentic RAG loistaa, kuten oikeellisuuteen painottuvissa ympäristöissä, monimutkaisissa tietokantaintegraatioissa ja laajemmissa työnkuluissa.
+Tässä oppitunnissa käsitellään seuraavia aiheita:
+
+- **Agentic RAG -menetelmän ymmärtäminen:** Tutustu tekoälyn kehittyvään paradigmaan, jossa suuret kielimallit (LLM) suunnittelevat itsenäisesti seuraavat vaiheensa hakiessaan tietoa ulkoisista tietolähteistä.
+- **Toistuvan tekijä-tarkistaja-työskentelytavan ymmärtäminen:** Perehdy LLM:lle tehtävien toistuvien kutsujen muodostamaan silmukkaan, jonka lomassa tehdään työkalu- tai funktiokutsuja ja tuotetaan jäsenneltyjä tuloksia. Sen tarkoituksena on parantaa oikeellisuutta ja käsitellä virheellisiä kyselyitä.
+- **Käytännön sovellusten tutkiminen:** Tunnista tilanteet, joissa Agentic RAG pääsee oikeuksiinsa, kuten oikeellisuutta ensisijaisesti vaativat ympäristöt, monimutkaiset tietokantatoiminnot ja pitkät työnkulut.
 
 ## Oppimistavoitteet
 
-Oppitunnin suoritettuasi osaat/ymmärrät:
+Tämän oppitunnin suoritettuasi osaat tai ymmärrät seuraavaa:
 
-- **Agentic RAG:n ymmärtäminen:** Opit tekoälyn uuden paradigman, jossa suuret kielimallit suunnittelevat itsenäisesti seuraavat askeleensa samalla kun ne hakevat tietoa ulkoisista tietolähteistä.
-- **Iteratiivinen Maker-Checker-tyyli:** Hallitset idean, jossa on iteratiivisten LLM-kutsujen silmukka, johon sisältyy työkalu- tai funktiokutsuja ja rakenteellisia tulosteita, jotka on suunniteltu parantamaan oikeellisuutta ja käsittelemään virheellisiä kyselyjä.
-- **Päättelyprosessin hallinta:** Ymmärrät järjestelmän kyvyn omistaa päättelyprosessinsa, tehdä päätöksiä ongelmien lähestymistavasta ilman ennalta määriteltyjä polkuja.
-- **Työnkulku:** Ymmärrät, miten agenttimalli itsenäisesti päättää hakea markkinatrendiraportteja, tunnistaa kilpailijatiedot, korreloida sisäisiä myyntimittareita, yhdistää löydökset ja arvioida strategiaa.
-- **Iteratiiviset silmukat, työkalujen integrointi ja muisti:** Opit järjestelmän nojaavan silmukkamalliseen vuorovaikutukseen, joka ylläpitää tilaa ja muistia vaiheiden välillä välttääkseen toistuvat silmukat ja tehdäkseen harkittuja päätöksiä.
-- **Virhetilanteiden käsittely ja itsekorjaus:** Tutkit järjestelmän vahvoja itsekorjausmekanismeja, mukaan lukien iterointi ja uudelleenkyselyt, diagnostiikkatyökalujen käyttö ja ihmisen valvontaan tukeutuminen.
-- **Agenttisuuden rajat:** Ymmärrät Agentic RAG:n rajoitteet, keskittyen toimialakohtaiseen autonomiaan, infrastruktuuririippuvuuteen ja valvontasääntöjen kunnioittamiseen.
-- **Käytännön käyttötapaukset ja arvon tuotto:** Tunnistat tilanteet, joissa Agentic RAG on erityisen hyödyllinen, kuten oikeellisuuteen painottuvissa ympäristöissä, monimutkaisissa tietokantaintegraatioissa ja laajemmissa työnkuluissa.
-- **Hallinnointi, läpinäkyvyys ja luottamus:** Opit hallinnon ja läpinäkyvyyden tärkeydestä, mukaan lukien selitettävä päättely, puolueettomuuden hallinta ja ihmisen valvonta.
+- **Agentic RAG -menetelmän ymmärtäminen:** Tutustu tekoälyn kehittyvään paradigmaan, jossa suuret kielimallit (LLM) suunnittelevat itsenäisesti seuraavat vaiheensa hakiessaan tietoa ulkoisista tietolähteistä.
+- **Toistuva tekijä-tarkistaja-työskentelytapa:** Ymmärrä LLM:lle tehtävien toistuvien kutsujen muodostama silmukka, jonka lomassa tehdään työkalu- tai funktiokutsuja ja tuotetaan jäsenneltyjä tuloksia. Sen tarkoituksena on parantaa oikeellisuutta ja käsitellä virheellisiä kyselyitä.
+- **Päättelyprosessin hallinta:** Ymmärrä järjestelmän kyky hallita omaa päättelyprosessiaan ja tehdä päätöksiä ongelmien ratkaisemisesta turvautumatta ennalta määritettyihin polkuihin.
+- **Työnkulku:** Ymmärrä, miten agenttimainen malli päättää itsenäisesti hakea markkinatrendiraportteja, tunnistaa kilpailijoita koskevia tietoja, yhdistää sisäisiä myyntimittareita, koostaa havainnot ja arvioi strategian.
+- **Iteratiiviset silmukat, työkalujen integrointi ja muisti:** Tutustu siihen, miten järjestelmä hyödyntää silmukassa tapahtuvaa vuorovaikutusta ja säilyttää tilan ja muistin vaiheiden välillä välttääkseen toistuvat silmukat ja tehdäkseen tietoon perustuvia päätöksiä.
+- **Virhetilanteiden käsittely ja itsekorjaus:** Tutki järjestelmän tehokkaita itsekorjausmekanismeja, kuten iterointia ja uudelleenhakua, diagnostiikkatyökalujen käyttöä ja turvautumista ihmisen valvontaan.
+- **Toimijuuden rajat:** Ymmärrä Agentic RAG:n rajoitukset keskittyen toimialakohtaiseen autonomiaan, infrastruktuuririippuvuuteen ja suojakaiteiden noudattamiseen.
+- **Käytännön käyttötapaukset ja arvo:** Tunnista tilanteet, joissa Agentic RAG pääsee oikeuksiinsa, kuten oikeellisuutta ensisijaisesti vaativat ympäristöt, monimutkaiset tietokantatoiminnot ja pitkät työnkulut.
+- **Hallinto, läpinäkyvyys ja luottamus:** Tutustu hallinnon ja läpinäkyvyyden merkitykseen, mukaan lukien selitettävä päättely, vinoumien hallinta ja ihmisen valvonta.
 
 ## Mikä on Agentic RAG?
 
-Agentic Retrieval-Augmented Generation (Agentic RAG) on uusi tekoälyparadigma, jossa suuret kielimallit (LLM) suunnittelevat itsenäisesti seuraavat askeleensa samalla kun ne hakevat tietoa ulkoisista lähteistä. Toisin kuin staattiset hakemista ja sitten lukemista seuraavat mallit, Agentic RAG sisältää iteratiivisia LLM-kutsuja, jotka vuorottelevat työkalu- tai funktiokutsujen ja rakenteellisten tulosteiden kanssa. Järjestelmä arvioi saadut tulokset, tarkentaa kyselyjä, kutsuu tarvittaessa lisätyökaluja ja jatkaa tätä sykliä, kunnes saadaan tyydyttävä ratkaisu. Tämä iteratiivinen ”maker-checker” -tyyli parantaa oikeellisuutta, käsittelee virheellisiä kyselyjä ja varmistaa korkealaatuiset tulokset.
+Agentic Retrieval-Augmented Generation (Agentic RAG) on kehittyvä tekoälyn paradigma, jossa suuret kielimallit (LLM) suunnittelevat itsenäisesti seuraavat vaiheensa hakiessaan tietoa ulkoisista lähteistä. Toisin kuin staattisissa haku-ja-lue-malleissa, Agentic RAG sisältää toistuvia kutsuja LLM:lle, joiden lomassa tehdään työkalu- tai funktiokutsuja ja tuotetaan jäsenneltyjä tuloksia. Järjestelmä arvioi tuloksia, tarkentaa kyselyitä, ottaa tarvittaessa käyttöön lisätyökaluja ja jatkaa tätä sykliä, kunnes saavutetaan tyydyttävä ratkaisu. Tämä iteratiivinen ”tekijä-tarkistaja”-työskentelytapa parantaa oikeellisuutta, käsittelee virheellisiä kyselyitä ja varmistaa laadukkaat tulokset.
 
-Järjestelmä omistaa aktiivisesti päättelyprosessinsa, kirjoittaa uudelleen epäonnistuneet kyselyt, valitsee erilaisia hakumenetelmiä ja integroi useita työkaluja — kuten vektorihakua Azure AI Searchissa, SQL-tietokantoja tai räätälöityjä API-rajapintoja — ennen vastauksen lopullista muotoilua. Agenttijärjestelmän erottaava ominaisuus on kyky omistaa päättelyprosessinsa. Perinteiset RAG-ratkaisut luottavat ennalta määriteltyihin polkuihin, mutta agenttijärjestelmä määrittelee itsenäisesti vaiheiden järjestyksen löydetyn tiedon laadun perusteella.
+Järjestelmä hallitsee aktiivisesti omaa päättelyprosessiaan, kirjoittaa epäonnistuneet kyselyt uudelleen, valitsee eri hakumenetelmiä ja yhdistää useita työkaluja — kuten vektorihakua Azure AI Searchissa, SQL-tietokantoja tai mukautettuja rajapintoja — ennen vastauksen viimeistelyä. Agenttimaisen järjestelmän tunnusomainen ominaisuus on sen kyky hallita omaa päättelyprosessiaan. Perinteiset RAG-toteutukset perustuvat ennalta määritettyihin polkuihin, mutta agenttimainen järjestelmä määrittää vaiheiden järjestyksen itsenäisesti löytämänsä tiedon laadun perusteella.
 
-## Agentic Retrieval-Augmented Generationin (Agentic RAG) määrittely
+## Agentic Retrieval-Augmented Generation -menetelmän (Agentic RAG) määrittely
 
-Agentic Retrieval-Augmented Generation (Agentic RAG) on uusi tekoälyn kehitysparadigma, jossa suurikokoiset kielimallit eivät vain hae tietoa ulkoisista tietolähteistä, vaan myös suunnittelevat itsenäisesti seuraavat askeleensa. Toisin kuin staattiset hakemista ja sitten lukemista seuraavat kuviot tai huolellisesti skriptatut kehotteet, Agentic RAG sisältää iteratiivisten LLM-kutsujen silmukan, johon sisältyy työkalu- tai funktiokutsuja ja rakenteellisia tulosteita. Joka kierroksella järjestelmä arvioi saatuja tuloksia, päättää, pitääkö kyselyjä tarkentaa, kutsuu lisätyökaluja tarvittaessa ja jatkaa tätä sykliä, kunnes tyydyttävä ratkaisu saavutetaan.
+Agentic Retrieval-Augmented Generation (Agentic RAG) on tekoälyn kehittämisen kehittyvä paradigma, jossa LLM:t eivät ainoastaan hae tietoa ulkoisista tietolähteistä vaan myös suunnittelevat itsenäisesti seuraavat vaiheensa. Toisin kuin staattisissa haku-ja-lue-malleissa tai huolellisesti käsikirjoitetuissa kehoterakenteissa, Agentic RAG sisältää toistuvien LLM-kutsujen silmukan, jonka lomassa tehdään työkalu- tai funktiokutsuja ja tuotetaan jäsenneltyjä tuloksia. Jokaisessa vaiheessa järjestelmä arvioi saamiaan tuloksia, päättää, pitäisikö kyselyitä tarkentaa, ottaa tarvittaessa käyttöön lisätyökaluja ja jatkaa tätä sykliä, kunnes se saavuttaa tyydyttävän ratkaisun.
 
-Tämä iteratiivinen ”maker-checker” -tyylinen toiminta on suunniteltu parantamaan oikeellisuutta, käsittelemään virheellisiä kyselyjä rakenteellisiin tietokantoihin (kuten NL2SQL) ja varmistamaan tasapainoiset, korkealaatuiset tulokset. Sen sijaan, että luotettaisiin pelkästään huolellisesti laadittuihin kehotteisiin, järjestelmä omistaa aktiivisesti päättelyprosessinsa. Se voi kirjoittaa uudelleen epäonnistuneet kyselyt, valita erilaisia hakutapoja ja yhdistää useita työkaluja — kuten vektorihaku Azure AI Searchissa, SQL-tietokantoja tai räätälöityjä API-rajapintoja — ennen vastauksen lopullista tuottoa. Tämä poistaa tarpeen monimutkaisille orkestrointikehyksille. Sen sijaan suhteellisen yksinkertainen silmukka ”LLM-kutsu → työkalun käyttö → LLM-kutsu → …” voi tuottaa edistyneitä ja hyvin perusteltuja tuloksia.
+Tämän iteratiivisen ”tekijä-tarkistaja”-toimintatavan tarkoituksena on parantaa oikeellisuutta, käsitellä jäsenneltyihin tietokantoihin kohdistuvia virheellisiä kyselyitä (esim. NL2SQL) ja varmistaa tasapainoiset, laadukkaat tulokset. Sen sijaan, että järjestelmä turvautuisi pelkästään huolellisesti suunniteltuihin kehotejärjestelmiin, se hallitsee aktiivisesti omaa päättelyprosessiaan. Se voi kirjoittaa epäonnistuneet kyselyt uudelleen, valita eri hakumenetelmiä ja yhdistää useita työkaluja — kuten vektorihakua Azure AI Searchissa, SQL-tietokantoja tai mukautettuja rajapintoja — ennen vastauksen viimeistelyä. Näin ei tarvita tarpeettoman monimutkaisia orkestrointikehyksiä. Sen sijaan suhteellisen yksinkertainen silmukka ”LLM-kutsu → työkalun käyttö → LLM-kutsu → …” voi tuottaa hienostuneita ja hyvin perusteltuja tuloksia.
 
-![Agentic RAG Core Loop](../../../translated_images/fi/agentic-rag-core-loop.c8f4b85c26920f71.webp)
+![Agentic RAG:n perussilmukka](../../../translated_images/fi/agentic-rag-core-loop.c8f4b85c26920f71.webp)
 
-## Päättelyprosessin omistaminen
+## Päättelyprosessin hallinta
 
-Erottava ominaisuus, joka tekee järjestelmästä ”agenttisen”, on sen kyky omistaa päättelyprosessinsa. Perinteiset RAG-toteutukset usein riippuvat ihmisistä, jotka määrittelevät mallille ennalta polun: ajatteluketjun, joka kuvaa, mitä haetaan ja milloin.
-Mutta kun järjestelmä on todella agenttinen, se päättää sisäisesti, miten ongelmaan lähestytään. Se ei vain suorita skriptiä; se määrittää itsenäisesti askelien järjestyksen löydetyn tiedon laadun perusteella.
-Esimerkiksi jos siltä pyydetään luomaan tuotteen lanseerausstrategia, se ei nojaa pelkästään kehotteeseen, joka kuvaa koko tutkimus- ja päätöksentekoprosessin. Sen sijaan agenttinen malli päättää itsenäisesti:
+Järjestelmän agenttimaiseksi tekevä tunnusomainen ominaisuus on sen kyky hallita omaa päättelyprosessiaan. Perinteiset RAG-toteutukset riippuvat usein siitä, että ihmiset määrittävät mallille ennakkoon toimintapolun: ajatusketjun, joka määrittää, mitä haetaan ja milloin.
+Mutta kun järjestelmä on aidosti agenttimainen, se päättää sisäisesti, miten ongelmaa lähestytään. Se ei vain suorita käsikirjoitusta, vaan määrittää itsenäisesti vaiheiden järjestyksen löytämänsä tiedon laadun perusteella.
+Jos sitä esimerkiksi pyydetään luomaan tuotelanseerausstrategia, se ei turvaudu pelkästään kehotteeseen, jossa määritellään koko tutkimus- ja päätöksentekotyönkulku. Sen sijaan agenttimainen malli päättää itsenäisesti:
 
-1. Hakea ajantasaiset markkinatrendiraportit käyttäen Bing Web Groundingia
-2. Tunnistaa relevantit kilpailijatiedot käyttäen Azure AI Searchia
-3. Korreloida historiallisia sisäisiä myyntimittareita käyttäen Azure SQL Databasea
-4. Yhdistää löydökset yhtenäiseksi strategiaksi Azure OpenAI Servicea hyödyntäen
-5. Arvioida strategia aukkojen tai ristiriitojen varalta ja tarvittaessa käynnistää toinen hakukierros.
-Kaikki nämä vaiheet — kyselyjen tarkentaminen, lähteiden valinta, iterointi kunnes vastaus on ”tyydyttävä” — päätetään mallin toimesta, ei ihmisen ennalta skriptaamina.
+1. Hakemaan ajankohtaisia markkinatrendiraportteja Bing Web Groundingin avulla
+2. Tunnistamaan olennaiset kilpailijatiedot Azure AI Searchin avulla.
+3.	Yhdistämään aiempia sisäisiä myyntimittareita Azure SQL Database -palvelun avulla.
+4. Koostamaan havainnot yhtenäiseksi strategiaksi Azure OpenAI Servicen avulla.
+5.	Arvioimaan strategian puutteiden tai ristiriitaisuuksien varalta ja käynnistämään tarvittaessa uuden hakukierroksen.
+Kaikki nämä vaiheet — kyselyiden tarkentaminen, lähteiden valinta ja iterointi, kunnes malli on ”tyytyväinen” vastaukseen — ovat mallin itsensä päättämiä, eivät ihmisen ennalta käsikirjoittamia.
 
 ## Iteratiiviset silmukat, työkalujen integrointi ja muisti
 
-![Tool Integration Architecture](../../../translated_images/fi/tool-integration.0f569710b5c17c10.webp)
+![Työkalujen integroinnin arkkitehtuuri](../../../translated_images/fi/tool-integration.0f569710b5c17c10.webp)
 
-Agenttinen järjestelmä perustuu silmukkamalliseen vuorovaikutukseen:
+Agenttimainen järjestelmä perustuu vuorovaikutuksen silmukkaan:
 
-- **Alkukutsu:** Käyttäjän tavoite (eli käyttäjän kehotus) esitetään LLM:lle.
-- **Työkalujen kutsuminen:** Jos malli tunnistaa puuttuvaa tietoa tai epäselviä ohjeita, se valitsee työkalun tai hakumenetelmän — kuten vektoritietokantakyselyn (esim. Azure AI Search Hybrid -haku yksityisille datoille) tai rakenteellisen SQL-kutsun — kerätäkseen lisäkontekstia.
-- **Arviointi ja tarkentaminen:** Saatuaan tietoja malli arvioi, onko tieto riittävä. Jos ei, se tarkentaa kyselyä, kokeilee eri työkalua tai muuttaa lähestymistapaansa.
-- **Toistaminen, kunnes tyydyttävä:** Tätä sykliä jatketaan, kunnes malli katsoo, että sillä on tarpeeksi selkeyttä ja näyttöä antaakseen lopullisen, hyvin perustellun vastauksen.
-- **Muisti ja tila:** Koska järjestelmä ylläpitää tilaa ja muistia vaiheiden välillä, se voi muistaa aiemmat yritykset ja niiden tulokset, välttäen toistuvia silmukoita ja tehdessään harkitumpia päätöksiä eteenpäin mentäessä.
+- **Alkukutsu:** Käyttäjän tavoite (eli käyttäjän kehote) annetaan LLM:lle.
+- **Työkalun kutsuminen:** Jos malli tunnistaa puuttuvia tietoja tai monitulkintaisia ohjeita, se valitsee työkalun tai hakumenetelmän — esimerkiksi vektoritietokantakyselyn (kuten Azure AI Searchin Hybrid-haun yksityisistä tiedoista) tai jäsennellyn SQL-kutsun — kerätäkseen lisää kontekstia.
+- **Arviointi ja tarkentaminen:** Tarkasteltuaan palautettuja tietoja malli päättää, riittävätkö ne. Jos eivät, se tarkentaa kyselyä, kokeilee toista työkalua tai muuttaa toimintatapaansa.
+- **Toistetaan, kunnes tulos on tyydyttävä:** Sykli jatkuu, kunnes malli katsoo, että sillä on riittävästi selkeyttä ja näyttöä hyvin perustellun lopullisen vastauksen antamiseen.
+- **Muisti ja tila:** Koska järjestelmä säilyttää tilan ja muistin vaiheiden välillä, se voi palauttaa mieleensä aiemmat yritykset ja niiden tulokset, välttää toistuvia silmukoita ja tehdä edetessään tietoon perustuvampia päätöksiä.
 
-Ajan myötä tämä luo kehittyvän ymmärryksen, jonka avulla malli voi navigoida monimutkaisissa, monivaiheisissa tehtävissä ilman, että ihmisen tarvitsee jatkuvasti puuttua peliin tai muokata kehotetta.
+Ajan myötä tämä luo vaikutelman kehittyvästä ymmärryksestä ja mahdollistaa mallille monimutkaisten, monivaiheisten tehtävien suorittamisen ilman, että ihmisen tarvitsee jatkuvasti puuttua toimintaan tai muokata kehotetta.
 
 ## Virhetilanteiden käsittely ja itsekorjaus
 
-Agentic RAG:n autonomiaan kuuluvat myös vahvat itsekorjausmekanismit. Kun järjestelmä kohtaa umpikujaan, kuten epäolennaisten dokumenttien haun tai virheelliset kyselyt, se voi:
+Agentic RAG:n autonomiaan kuuluu myös tehokkaat itsekorjausmekanismit. Kun järjestelmä joutuu umpikujaan — esimerkiksi hakee epäolennaisia asiakirjoja tai kohtaa virheellisiä kyselyitä — se voi:
 
-- **Iteroida ja uudelleenhakea:** Palauttamisen sijaan vähäarvoisia vastauksia malli kokeilee uusia hakustrategioita, kirjoittaa uudelleen tietokantakyselyt tai etsii vaihtoehtoisia aineistoja.
-- **Käyttää diagnostiikkatyökaluja:** Järjestelmä voi kutsua lisätoimintoja, jotka auttavat virheiden jäljityksessä tai haettujen tietojen oikeellisuuden varmistamisessa. Työkaluja, kuten Azure AI Tracing, on tärkeää käyttää, jotta vahva valvonta ja havainnointi onnistuvat.
-- **Tukeutua ihmisen valvontaan:** Korkean panoksen tai toistuvasti epäonnistuvissa tilanteissa malli saattaa ilmoittaa epävarmuudesta ja pyytää ihmisen ohjausta. Kun ihminen antaa korjaavaa palautetta, malli voi sisäistää oppimansa jatkokäyttöä varten.
+- **Iteroida ja tehdä uuden haun:** Sen sijaan, että malli antaisi vähän hyötyä sisältäviä vastauksia, se kokeilee uusia hakustrategioita, kirjoittaa tietokantakyselyt uudelleen tai tarkastelee vaihtoehtoisia tietojoukkoja.
+- **Käyttää diagnostiikkatyökaluja:** Järjestelmä voi kutsua lisätoimintoja, joiden tarkoituksena on auttaa sitä selvittämään päättelynsä vaiheita tai vahvistamaan haettujen tietojen oikeellisuus. Azure AI Tracingin kaltaiset työkalut ovat tärkeitä tehokkaan havainnoitavuuden ja valvonnan mahdollistamiseksi.
+- **Turvautua ihmisen valvontaan:** Suuririskisissä tai toistuvasti epäonnistuvissa tilanteissa malli voi tuoda esiin epävarmuutensa ja pyytää ihmiseltä ohjeita. Kun ihminen antaa korjaavaa palautetta, malli voi hyödyntää oppimaansa jatkossa.
 
-Tämä iteratiivinen ja dynaaminen lähestymistapa mahdollistaa mallille jatkuvan parantumisen, varmistaen, että se ei ole vain kertakäyttöinen järjestelmä, vaan oppiva järjestelmä, joka oppii virheistään kulloisenkin istunnon aikana.
+Tämä iteratiivinen ja dynaaminen lähestymistapa auttaa mallia kehittymään jatkuvasti ja varmistaa, ettei se ole vain kertakäyttöinen järjestelmä vaan oppii myös virheistään istunnon aikana.
 
-![Self Correction Mechanism](../../../translated_images/fi/self-correction.da87f3783b7f174b.webp)
+![Itsekorjausmekanismi](../../../translated_images/fi/self-correction.da87f3783b7f174b.webp)
 
-## Agenttisuuden rajat
+## Toimijuuden rajat
 
-Vaikka Agentic RAG toimii tehtävän sisällä itsenäisesti, se ei vastaa yleisälykkyyttä (Artificial General Intelligence). Sen ”agenttiset” kyvyt rajoittuvat ihmisten kehittämiin työkaluihin, tietolähteisiin ja toimintaperiaatteisiin. Se ei voi keksiä omia työkalujaan tai toimia rajojen ulkopuolella. Sen sijaan se loistaa hallinnoimalla dynaamisesti käytettävissä olevia resursseja.
-Keskeisiä eroavaisuuksia kehittyneempiin tekoälymuotoihin ovat:
+Vaikka Agentic RAG on tehtävän sisällä autonominen, se ei ole rinnastettavissa yleiseen tekoälyyn (AGI). Sen ”agenttimaiset” kyvyt rajoittuvat ihmisten kehittäjien tarjoamiin työkaluihin, tietolähteisiin ja käytäntöihin. Se ei voi keksiä omia työkalujaan tai ylittää asetettuja toimialarajoja. Sen sijaan se osaa orkestroida käytettävissä olevia resursseja dynaamisesti.
+Keskeisiä eroja kehittyneempiin tekoälymuotoihin ovat:
 
-1. **Toimialakohtainen autonomia:** Agentic RAG -järjestelmät keskittyvät saavuttamaan käyttäjän määrittelemiä tavoitteita tunnetussa toimialassa, käyttämällä strategioita kuten kyselyjen uudelleenkirjoitus tai työkalujen valinta tulosten parantamiseksi.
-2. **Infrastruktuuririippuvuus:** Järjestelmän kyvyt perustuvat kehittäjien integroimiin työkaluihin ja tietoihin. Se ei voi ylittää näitä rajoja ilman ihmisen puuttumista.
-3. **Valvontasääntöjen kunnioitus:** Eettiset ohjeet, sääntelyvaatimukset ja liiketoimintapolitiikat ovat erittäin tärkeitä. Agentin vapaus on aina sidottu turvallisuustoimiin ja valvontamekanismeihin (toivottavasti).
+1. **Toimialakohtainen autonomia:** Agentic RAG -järjestelmät keskittyvät saavuttamaan käyttäjän määrittämiä tavoitteita tunnetulla toimialalla ja käyttävät tulosten parantamiseen esimerkiksi kyselyiden uudelleenkirjoittamista tai työkalujen valintaa.
+2. **Riippuvuus infrastruktuurista:** Järjestelmän kyvyt riippuvat kehittäjien integroimista työkaluista ja tiedoista. Se ei voi ylittää näitä rajoja ilman ihmisen puuttumista asiaan.
+3. **Suojakaiteiden noudattaminen:** Eettiset ohjeet, vaatimustenmukaisuussäännöt ja liiketoimintakäytännöt ovat edelleen erittäin tärkeitä. Agentin toimintavapautta rajoittavat aina turvatoimet ja valvontamekanismit (toivottavasti).
 
 ## Käytännön käyttötapaukset ja arvo
 
-Agentic RAG loistaa tilanteissa, joissa tarvitaan iteratiivista tarkennusta ja tarkkuutta:
+Agentic RAG pääsee oikeuksiinsa tilanteissa, joissa tarvitaan iteratiivista tarkentamista ja täsmällisyyttä:
 
-1. **Oikeellisuuteen painottuvat ympäristöt:** Vaatimustenmukaisuustarkastuksissa, sääntelyanalyysissä tai oikeudellisessa tutkimuksessa agenttimalli voi toistuvasti varmistaa faktat, konsultoida useita lähteitä ja kirjoittaa kyselyjä uudelleen, kunnes vastaukset on perusteellisesti validoitu.
-2. **Monimutkaiset tietokantaintegraatiot:** Kun käsitellään rakenteellista dataa, jossa kyselyt voivat usein epäonnistua tai vaatia säätöä, järjestelmä voi itsenäisesti hioa kyselyitään Azure SQL:n tai Microsoft Fabric OneLaken avulla varmistaen, että lopullinen haku vastaa käyttäjän tarkoitusta.
-3. **Laajennetut työnkulut:** Pidemmät istunnot voivat kehittyä uusien tietojen ilmaantuessa. Agentic RAG voi jatkuvasti sisällyttää uutta dataa, muuttaen strategioita oppiessaan lisää ongelmasta.
+1. **Oikeellisuutta ensisijaisesti vaativat ympäristöt:** Vaatimustenmukaisuuden tarkastuksissa, sääntelyanalyysissä tai juridisessa tutkimuksessa agenttimainen malli voi tarkistaa tosiasiat toistuvasti, perehtyä useisiin lähteisiin ja kirjoittaa kyselyt uudelleen, kunnes se tuottaa perusteellisesti tarkistetun vastauksen.
+2. **Monimutkaiset tietokantatoiminnot:** Kun käsitellään jäsenneltyä tietoa, jonka kyselyt epäonnistuvat usein tai vaativat muokkausta, järjestelmä voi tarkentaa kyselyitään itsenäisesti Azure SQLin tai Microsoft Fabric OneLaken avulla ja varmistaa, että lopullinen haku vastaa käyttäjän tarkoitusta.
+3. **Pitkät työnkulut:** Pitkään jatkuvat istunnot voivat kehittyä uuden tiedon tullessa esiin. Agentic RAG voi sisällyttää jatkuvasti uusia tietoja ja muuttaa strategiaansa, kun se oppii lisää ongelmakentästä.
 
-## Hallinnointi, läpinäkyvyys ja luottamus
+## Hallinto, läpinäkyvyys ja luottamus
 
-Näiden järjestelmien itsenäistymisen myötä hallinnointi ja läpinäkyvyys ovat ratkaisevia:
+Kun näiden järjestelmien päättely muuttuu autonomisemmaksi, hallinto ja läpinäkyvyys ovat ratkaisevan tärkeitä:
 
-- **Selitettävä päättely:** Malli voi tarjota auditointijäljen tekemiensä kyselyjen, konsultoitujen lähteiden ja päättelyaskelten osalta, jotka se käytti johtopäätökseen pääsemiseksi. Työkalut, kuten Azure AI Content Safety ja Azure AI Tracing / GenAIOps, voivat auttaa ylläpitämään läpinäkyvyyttä ja vähentämään riskejä.
-- **Harhaisuuden hallinta ja tasapainoinen haku:** Kehittäjät voivat säätää hakustrategioita varmistaakseen, että tiedonlähteet ovat tasapainoisia ja edustavia, sekä suorittaa säännöllisiä auditointeja puolueellisuuden ja vinoutuneiden kuvioiden havaitsemiseksi käyttäen räätälöityjä malleja edistyneille data science -organisaatioille Azure Machine Learningin avulla.
-- **Ihmisen valvonta ja vaatimustenmukaisuus:** Herkissä tehtävissä ihmisen arviointi on edelleen välttämätöntä. Agentic RAG ei korvaa ihmisen arvostelukykyä suuren panoksen päätöksissä — se täydentää sitä tarjoamalla perusteellisesti validoituja vaihtoehtoja.
+- **Selitettävä päättely:** Malli voi tarjota tarkastusketjun tekemistään kyselyistä, käyttämistään lähteistä ja johtopäätökseensä johtaneista päättelyvaiheista. Azure AI Content Safetyn ja Azure AI Tracingin / GenAIOpsin kaltaiset työkalut voivat auttaa säilyttämään läpinäkyvyyden ja vähentämään riskejä.
+- **Vinoumien hallinta ja tasapainoinen haku:** Kehittäjät voivat säätää hakustrategioita varmistaakseen, että huomioon otetaan tasapainoisia ja edustavia tietolähteitä, sekä tarkastaa tulosteita säännöllisesti vinoumien tai vääristyneiden mallien havaitsemiseksi. Tähän voidaan käyttää Azure Machine Learningia hyödyntävien edistyneen data-analytiikan organisaatioiden mukautettuja malleja.
+- **Ihmisen valvonta ja vaatimustenmukaisuus:** Herkissä tehtävissä ihmisen tekemä tarkistus on edelleen välttämätöntä. Agentic RAG ei korvaa ihmisen harkintakykyä suuririskisissä päätöksissä, vaan täydentää sitä tarjoamalla perusteellisemmin tarkistettuja vaihtoehtoja.
 
-On välttämätöntä, että käytössä on työkalut, jotka tarjoavat selkeän toimintalokin. Ilman niitä monivaiheisen prosessin virheenkorjaus voi olla erittäin vaikeaa. Katso seuraava esimerkki Literal AI:ltä (Chainlitin takana oleva yritys) agentin suorituksesta:
+Toimista selkeän tallenteen tarjoavien työkalujen käyttö on välttämätöntä. Ilman niitä monivaiheisen prosessin virheiden selvittäminen voi olla hyvin vaikeaa. Katso seuraava esimerkki Literal AI:lta (Chainlitin taustalla olevalta yritykseltä) agentin suorittamasta ajosta:
 
-![AgentRunExample](../../../translated_images/fi/AgentRunExample.471a94bc40cbdc0c.webp)
+![Agentin ajon esimerkki](../../../translated_images/fi/AgentRunExample.471a94bc40cbdc0c.webp)
 
 ## Yhteenveto
 
-Agentic RAG edustaa luonnollista kehitystä siinä, miten tekoälyjärjestelmät käsittelevät monimutkaisia, datarikkaita tehtäviä. Ottamalla käyttöön silmukkamallisen vuorovaikutuksen, itsenäisesti valiten työkaluja ja tarkentamalla kyselyjä, kunnes saavutetaan korkealaatuinen tulos, järjestelmä siirtyy staattisesta kehotteiden seuraamisesta kohti adaptiivisempaa, kontekstia ymmärtävää päätöksentekijää. Ihmisten määrittämien infrastruktuurien ja eettisten ohjeiden rajoissa nämä agenttikyvyt mahdollistavat rikkaampia, dynaamisempia ja lopulta hyödyllisempiä tekoälyvuorovaikutuksia sekä yrityksille että loppukäyttäjille.
+Agentic RAG on luonteva kehitysaskel siinä, miten tekoälyjärjestelmät käsittelevät monimutkaisia ja dataintensiivisiä tehtäviä. Ottamalla käyttöön silmukassa tapahtuvan vuorovaikutuksen, valitsemalla työkaluja itsenäisesti ja tarkentamalla kyselyitä, kunnes tulos on laadukas, järjestelmä siirtyy staattisten kehotteiden seuraamisesta mukautuvampaan ja kontekstitietoisempaan päätöksentekoon. Vaikka nämä agenttimaiset kyvyt ovat edelleen ihmisten määrittämien infrastruktuurien ja eettisten ohjeiden rajoittamia, ne mahdollistavat monipuolisemmat, dynaamisemmat ja lopulta hyödyllisemmät tekoälyvuorovaikutukset sekä yrityksille että loppukäyttäjille.
 
-### Haluatko lisäkysymyksiä Agentic RAG:sta?
+### Lisää kysyttävää Agentic RAG:stä?
 
-Liity [Microsoft Foundry Discordiin](https://aka.ms/ai-agents/discord) tapaamaan muita oppijoita, osallistumaan toimistoaikoihin ja saamaan vastauksia AI Agents -kysymyksiisi.
+Liity [Microsoft Foundry Discordiin](https://discord.com/invite/ATgtXmAS5D), tapaa muita oppijoita, osallistu neuvontatunneille ja saat vastauksia tekoälyagentteja koskeviin kysymyksiisi.
 
 ## Lisäresurssit
-- <a href="https://learn.microsoft.com/training/modules/use-own-data-azure-openai" target="_blank">Hanki RAG-ratkaisu käyttöön Azure OpenAI -palvelun avulla: Opi käyttämään omia tietojasi Azure OpenAI -palvelussa. Tämä Microsoft Learn -moduuli tarjoaa kattavan oppaan RAG:n toteuttamiseen</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/concepts/evaluation-approach-gen-ai" target="_blank">Generatiivisten tekoälysovellusten arviointi Microsoft Foundrylla: Tässä artikkelissa käsitellään mallien arviointia ja vertailua julkisilla tietojoukoilla, mukaan lukien agenttipohjaiset tekoälysovellukset ja RAG-arkkitehtuurit</a>
+
+- <a href="https://learn.microsoft.com/training/modules/use-own-data-azure-openai" target="_blank">Toteuta haulla täydennettyä generointia (RAG) Azure OpenAI Servicen avulla: Opi käyttämään omia tietojasi Azure OpenAI Servicen kanssa. Tämä Microsoft Learn -moduuli tarjoaa kattavan oppaan RAG:n toteuttamiseen</a>
+- <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Arviointi ja havainnoitavuus Microsoft Foundryssa</a>
 - <a href="https://weaviate.io/blog/what-is-agentic-rag" target="_blank">Mikä on Agentic RAG | Weaviate</a>
-- <a href="https://ragaboutit.com/agentic-rag-a-complete-guide-to-agent-based-retrieval-augmented-generation/" target="_blank">Agentic RAG: Täydellinen opas agenttipohjaiseen Retrieval Augmented Generationiin – Uutisia generatiivisesta RAG:sta</a>
-- <a href="https://huggingface.co/learn/cookbook/agent_rag" target="_blank">Agentic RAG: tehosta RAG:tasi kyselymuokkauksella ja itsehakemisella! Hugging Face Open-Source AI Cookbook</a>
-- <a href="https://youtu.be/aQ4yQXeB1Ss?si=2HUqBzHoeB5tR04U" target="_blank">Agenttipohjaisten kerrosten lisääminen RAG:iin</a>
-- <a href="https://www.youtube.com/watch?v=zeAyuLc_f3Q&t=244s" target="_blank">Tulevaisuuden tietoavustajat: Jerry Liu</a>
-- <a href="https://www.youtube.com/watch?v=AOSjiXP1jmQ" target="_blank">Kuinka rakentaa agenttipohjaiset RAG-järjestelmät</a>
-- <a href="https://ignite.microsoft.com/sessions/BRK102?source=sessions" target="_blank">Microsoft Foundry Agent -palvelun käyttö tekoälyagenttien skaalaamiseen</a>
+- <a href="https://ragaboutit.com/agentic-rag-a-complete-guide-to-agent-based-retrieval-augmented-generation/" target="_blank">Agentic RAG: Kattava opas agenttipohjaiseen haulla täydennettyyn generointiin – Uutisia RAG:n sukupolvelta</a>
+- <a href="https://huggingface.co/learn/cookbook/agent_rag" target="_blank">Agenttinen RAG: tehosta RAG-järjestelmääsi kyselyn uudelleenmuotoilulla ja itse kyselyllä! Hugging Face - avoimen lähdekoodin tekoälykeittokirja</a>
+- <a href="https://youtu.be/aQ4yQXeB1Ss?si=2HUqBzHoeB5tR04U" target="_blank">Agenttisten kerrosten lisääminen RAG-järjestelmään</a>
+- <a href="https://www.youtube.com/watch?v=zeAyuLc_f3Q&t=244s" target="_blank">Tietoavustajien tulevaisuus: Jerry Liu</a>
+- <a href="https://www.youtube.com/watch?v=AOSjiXP1jmQ" target="_blank">Agenttisten RAG-järjestelmien rakentaminen</a>
+- <a href="https://ignite.microsoft.com/sessions/BRK102?source=sessions" target="_blank">Tekoälyagenttien skaalaaminen Microsoft Foundry Agent Servicen avulla</a>
 
-### Akateemiset artikkelit
+### Tieteelliset artikkelit
 
-- <a href="https://arxiv.org/abs/2303.17651" target="_blank">2303.17651 Self-Refine: Iteratiivinen hienosäätö itsepalautteen avulla</a>
-- <a href="https://arxiv.org/abs/2303.11366" target="_blank">2303.11366 Reflexion: Kielelliset agentit verbaalisella vahvistusoppimisella</a>
-- <a href="https://arxiv.org/abs/2305.11738" target="_blank">2305.11738 CRITIC: Suuret kielimallit voivat itsekorjata työkalu-interaktiivisella kritiikillä</a>
-- <a href="https://arxiv.org/abs/2501.09136" target="_blank">2501.09136 Agenttipohjainen Retrieval-Augmented Generation: Katsaus Agentic RAG:iin</a>
+- <a href="https://arxiv.org/abs/2303.17651" target="_blank">2303.17651 Self-Refine: iteratiivinen jalostaminen itsepalautteen avulla</a>
+- <a href="https://arxiv.org/abs/2303.11366" target="_blank">2303.11366 Reflexion: kieliagentit sanallisen vahvistusoppimisen avulla</a>
+- <a href="https://arxiv.org/abs/2305.11738" target="_blank">2305.11738 CRITIC: suuret kielimallit voivat korjata itseään työkalujen avulla tapahtuvan kritiikin avulla</a>
+- <a href="https://arxiv.org/abs/2501.09136" target="_blank">2501.09136 Agenttinen haulla täydennetty generointi: katsaus agenttiseen RAG-järjestelmään</a>
+
+## Tämän agentin smoke-testaus (valinnainen)
+
+Kun olet oppinut ottamaan agentteja käyttöön [oppitunnilla 16](../16-deploying-scalable-agents/README.md), voit smoke-testata tämän oppitunnin `TravelRAGAgent`-ominaisuutta — tarkistamalla, että sen vastaukset pysyvät tietopohjan mukaisina — [`tests/lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json)-työkalulla. Katso [`tests/README.md`](../tests/README.md), niin saat ohjeet sen suorittamiseen.
 
 ## Edellinen oppitunti
 
-[Työkalujen käyttötapa](../04-tool-use/README.md)
+[Työkalujen käyttö -suunnittelumalli](../04-tool-use/README.md)
 
 ## Seuraava oppitunti
 
@@ -148,5 +155,5 @@ Liity [Microsoft Foundry Discordiin](https://aka.ms/ai-agents/discord) tapaamaan
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Vastuuvapauslauseke**:
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Pyrimme tarkkuuteen, mutta ota huomioon, että automaattikäännöksissä saattaa esiintyä virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen omalla kielellä on virallinen lähde. Tärkeiden tietojen osalta suositellaan ammattilaisen tekemää ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käyttämisestä aiheutuvista väärinkäsityksistä tai virhetulkinnoista.
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

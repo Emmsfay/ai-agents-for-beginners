@@ -1,146 +1,144 @@
-[![നല്ല AI ഏജന്റുകള്‍ എങ്ങനെ രൂപകല്‍പ്പന ചെയ്യാം](../../../translated_images/ml/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
+[![നല്ല AI ഏജന്റുകൾ എങ്ങനെ രൂപകൽപ്പന ചെയ്യാം](../../../translated_images/ml/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
 
-> _(ഈ പാഠത്തിന്റെ വീഡിയൊ കാണാൻ മുകളിൽ ചിത്രത്തിൽ ക്ലിക്ക് ചെയ്യുക)_
+> _(ഈ പാഠത്തിന്റെ വീഡിയോ കാണാൻ മുകളിലെ ചിത്രത്തിൽ ക്ലിക്കുചെയ്യുക)_
 
-# Tool Use Design Pattern
+# ടൂൾ ഉപയോഗ ഡിസൈൻ പാറ്റേൺ
 
-ടൂളുകൾ രസകരമാണ് കാരണം അവ AI ഏജന്റുകൾക്ക് വിപുലമായ കഴിവുകൾ അനുവദിക്കുന്നു. ഏജന്റിന് ചെയ്യാവുന്ന പ്രവർത്തനങ്ങളിലൊരു സീമിത സെറ്റ് ഉണ്ടായിരുന്നതിനുപകരം, ഒരു ടൂൾ ചേർക്കുമ്പോൾ ഏജന്റ് ഏറ്റവും വ്യത്യസ്തമായ പ്രവർത്തനങ്ങൾ ചെയ്യാനാകും. ഈ അധ്യാപനത്തിൽ നാം Tool Use Design Pattern നോക്കാം, ഇത് എങ്ങനെ AI ഏജന്റുകൾക്ക് അവരുടെ ലക്ഷ്യങ്ങൾ പ്രാപ്തമാക്കാൻ പ്രത്യേക ടൂളുകൾ ഉപയോഗിക്കാമെന്ന് വിവരണം ചെയ്യുന്നു.
+AI ഏജന്റുകൾക്ക് കൂടുതൽ വിപുലമായ കഴിവുകൾ നൽകുന്നതിനാൽ ഉപകരണങ്ങൾ രസകരമാണ്. ഏജന്റിന് ചെയ്യാനാകുന്ന പ്രവർത്തനങ്ങളുടെ എണ്ണം പരിമിതമായിരിക്കുന്നതിനുപകരം, ഒരു ഉപകരണം ചേർക്കുന്നതിലൂടെ ഏജന്റിന് ഇപ്പോൾ വിപുലമായ പ്രവർത്തനങ്ങൾ ചെയ്യാനാകും. ഈ അധ്യായത്തിൽ, AI ഏജന്റുകൾക്ക് തങ്ങളുടെ ലക്ഷ്യങ്ങൾ കൈവരിക്കാൻ പ്രത്യേക ഉപകരണങ്ങൾ എങ്ങനെ ഉപയോഗിക്കാമെന്ന് വിവരിക്കുന്ന ടൂൾ ഉപയോഗ ഡിസൈൻ പാറ്റേൺ നാം പരിശോധിക്കും.
 
-## Introduction
+## ആമുഖം
 
-ഈ പാഠത്തിൽ നാം താഴെപ്പറയുന്ന ചോദ്യങ്ങൾക്ക് ഉത്തരം അന്വേഷിക്കുന്നു:
+ഈ പാഠത്തിൽ, താഴെ പറയുന്ന ചോദ്യങ്ങൾക്ക് ഉത്തരം കണ്ടെത്തുകയാണ്:
 
-- ടൂൾ ഉപയോഗ ഡിസൈൻ പാറ്റേൺ എന്നത് എന്താണ്?
-- ഇത് ഏതു ഉപയോഗപ്രവൃത്തികളിൽ പ്രയോഗിക്കാവുന്നതാണ്?
-- ഡിസൈൻ പാറ്റേൺ നടപ്പാക്കാൻ ആവശ്യമായ ഘടകങ്ങൾ/ബിൽഡിംഗ് ബ്ലോകുകൾ എന്തൊക്കെയാണ്?
-- വിശ്വാസയോഗ്യമായ AI ഏജന്റുകൾ നിർമ്മിക്കാൻ Tool Use Design Pattern ഉപയോഗിക്കുമ്പോൾ പ്രത്യേക പരിഗണനകൾ എന്തൊക്കെയാണ്?
+- ടൂൾ ഉപയോഗ ഡിസൈൻ പാറ്റേൺ എന്താണ്?
+- ഇത് ഏതെല്ലാം ഉപയോഗ സാഹചര്യങ്ങളിൽ പ്രയോഗിക്കാം?
+- ഡിസൈൻ പാറ്റേൺ നടപ്പാക്കാൻ ആവശ്യമായ ഘടകങ്ങൾ/നിർമാണ ബ്ലോക്കുകൾ ഏതൊക്കെയാണ്?
+- വിശ്വസനീയമായ AI ഏജന്റുകൾ നിർമ്മിക്കാൻ ടൂൾ ഉപയോഗ ഡിസൈൻ പാറ്റേൺ ഉപയോഗിക്കുമ്പോൾ എന്തെല്ലാം പ്രത്യേക പരിഗണനകൾ വേണം?
 
-## Learning Goals
+## പഠനലക്ഷ്യങ്ങൾ
 
-ഈ പാഠം പൂർത്തീകരിച്ചതിനുശേഷം, നിങ്ങൾക്ക് സാധിക്കും:
+ഈ പാഠം പൂർത്തിയാക്കിയ ശേഷം, നിങ്ങൾക്ക് ഇവ ചെയ്യാനാകും:
 
-- Tool Use Design Pattern നും അതിന്റെ ഉദ്ദേശത്തിന് 五月天യെ നിർവചിക്കുക.
-- Tool Use Design Pattern പ്രയോഗിക്കാവുന്ന ഉപയോഗങ്ങള തിരിച്ചറിയുക.
-- ഡിസൈൻ പാറ്റേൺ നടപ്പാക്കാനാവശ്യമായ പ്രധാന ഘടകങ്ങൾ മനസ്സിലാക്കുക.
-- ഈ ഡിസൈൻ പാറ്റേൺ ഉപയോഗിക്കുന്ന AI ഏജന്റുകളിൽ വിശ്വാസയോഗ്യത ഉറപ്പാക്കാൻ қажет പരിഗണനകൾ തിരിച്ചറിഞ്ഞുക.
+- ടൂൾ ഉപയോഗ ഡിസൈൻ പാറ്റേണും അതിന്റെ ഉദ്ദേശ്യവും നിർവചിക്കുക.
+- ടൂൾ ഉപയോഗ ഡിസൈൻ പാറ്റേൺ പ്രയോഗിക്കാവുന്ന ഉപയോഗ സാഹചര്യങ്ങൾ തിരിച്ചറിയുക.
+- ഡിസൈൻ പാറ്റേൺ നടപ്പാക്കാൻ ആവശ്യമായ പ്രധാന ഘടകങ്ങൾ മനസ്സിലാക്കുക.
+- ഈ ഡിസൈൻ പാറ്റേൺ ഉപയോഗിക്കുന്ന AI ഏജന്റുകളുടെ വിശ്വാസ്യത ഉറപ്പാക്കുന്നതിനുള്ള പരിഗണനകൾ തിരിച്ചറിയുക.
 
-## What is the Tool Use Design Pattern?
+## ടൂൾ ഉപയോഗ ഡിസൈൻ പാറ്റേൺ എന്താണ്?
 
-The **Tool Use Design Pattern** വലുതായ ഭാഷ മോഡലുകൾക്ക് (LLMs) പ്രത്യേക ലക്ഷ്യങ്ങൾ നേടാൻ ബാഹ്യ ടൂളുകളുമായി ഇടപഴകാനുള്ള ശേഷി നൽകുന്നതിൽ കേന്ദ്രീകരിക്കുന്നു. ടൂളുകൾ ഏജന്റ് ഒരു പ്രവർത്തനം നടത്തുന്നതിനായി നിർവഹിക്കാൻ കഴിയുന്ന കോഡാണ്. ഒരു ടൂൾ കാൽക്കുലേറ്ററിന്റെ പോലുള്ള ലളിതമായ ഫംഗ്ഷൻ ആകാമോ, സ്റ്റോക്ക് വില പരിശോധിക്കൽ അല്ലെങ്കിൽ കാലാവസ്ഥ പ്രവചനമായി ഒരു മൂന്നാംപക്ഷ സർവീസിലേക്കുള്ള API കോളായിരിക്കാമോ. AI ഏജന്റുകളുടെ സന്ദർഭത്തിൽ, ടൂളുകൾ ഭാവി **model-generated function calls** നുസരിച്ച് ഏജന്റുകൾ പ്രവർത്തിപ്പിക്കാൻ രൂപകൽപ്പന ചെയ്യപ്പെടുന്നു.
+ഈ **ടൂൾ ഉപയോഗ ഡിസൈൻ പാറ്റേൺ** നിർദ്ദിഷ്ട ലക്ഷ്യങ്ങൾ കൈവരിക്കുന്നതിനായി LLM-കൾക്ക് ബാഹ്യ ഉപകരണങ്ങളുമായി ഇടപഴകാനുള്ള കഴിവ് നൽകുന്നതിലാണ് ശ്രദ്ധ കേന്ദ്രീകരിക്കുന്നത്. ഉപകരണങ്ങൾ എന്നത് പ്രവർത്തനങ്ങൾ നടത്താൻ ഏജന്റിന് നിർവഹിക്കാവുന്ന കോഡാണ്. ഒരു ഉപകരണം കാൽക്കുലേറ്റർ പോലുള്ള ലളിതമായ ഫംഗ്ഷനോ, ഓഹരി വില അന്വേഷിക്കൽ അല്ലെങ്കിൽ കാലാവസ്ഥാ പ്രവചനം പോലുള്ള മൂന്നാംകക്ഷി സേവനത്തിലേക്കുള്ള API കോൾ ആകാം. AI ഏജന്റുകളുടെ പശ്ചാത്തലത്തിൽ, ഏജന്റുകൾക്ക് ഇവയ്ക്ക് മറുപടിയായി ഉപകരണങ്ങൾ നിർവഹിക്കാനാകുന്ന വിധത്തിലാണ് രൂപകൽപ്പന ചെയ്തിരിക്കുന്നത്: **മോഡൽ സൃഷ്ടിച്ച ഫംഗ്ഷൻ കോളുകൾ**.
 
-## What are the use cases it can be applied to?
+## ഇത് ഏതെല്ലാം ഉപയോഗ സാഹചര്യങ്ങളിൽ പ്രയോഗിക്കാം?
 
-AI ഏജന്റുകൾ സങ്കീർണ്ണമായ ടാസ്കുകൾ പൂർത്തിയാക്കാൻ, വിവരങ്ങൾ നേടാൻ, അല്ലെങ്കിൽ തീരുമാനങ്ങൾ എടുക്കാൻ ടൂളുകൾ ഉപയോഗിക്കാം. ടൂൾ ഉപയോഗ ഡിസൈൻ പാറ്റേൺ സാധാരണയായി ഡാറ്റാബേസുകൾ, വെബ് സർവീസുകൾ, അല്ലെങ്കിൽ കോഡ് інтэрപ്രിറ്ററുകൾ പോലുള്ള ബാഹ്യ സിസ്റ്റങ്ങളുമായി ഡൈനാമിക് ഇന്ററാക്ഷൻ ആവശ്യമായ സാഹചര്യങ്ങളിൽ ഉപയോഗിക്കുന്നു. ഈ കഴിവ് പലവിധ ഉപയോഗങ്ങളിലേക്കും ഉപകാരപ്രദമാണ്, ഉദാഹരണത്തിന്:
+സങ്കീർണ്ണമായ ജോലികൾ പൂർത്തിയാക്കാനും വിവരങ്ങൾ വീണ്ടെടുക്കാനും തീരുമാനങ്ങളെടുക്കാനും AI ഏജന്റുകൾക്ക് ഉപകരണങ്ങൾ ഉപയോഗിക്കാം. ഡാറ്റാബേസുകൾ, വെബ് സേവനങ്ങൾ, കോഡ് ഇന്റർപ്രട്ടറുകൾ തുടങ്ങിയ ബാഹ്യ സിസ്റ്റങ്ങളുമായി ചലനാത്മകമായി ഇടപെടേണ്ട സാഹചര്യങ്ങളിൽ ടൂൾ ഉപയോഗ ഡിസൈൻ പാറ്റേൺ പലപ്പോഴും ഉപയോഗിക്കുന്നു. താഴെപ്പറയുന്നവ ഉൾപ്പെടെ വിവിധ ഉപയോഗ സാഹചര്യങ്ങൾക്ക് ഈ കഴിവ് പ്രയോജനപ്പെടും:
 
-- **ഡൈനാമിക് വിവര ശോധനം:** ഏജന്റുകൾ അപ്-ടു-ഡേറ്റ് ഡാറ്റ നേടാൻ ബാഹ്യ APIകൾക്ക് അല്ലെങ്കിൽ ഡാറ്റാബേസുകൾക്ക് ചോദ്യം ചെയ്യാം (ഉദാഹരണം: ഡാറ്റാ അനാലിസിസിന് SQLite ഡാറ്റാബേസില്‍ ചോദ്യമിടൽ, സ്റ്റോക്ക് വിലകൾ അല്ലെങ്കിൽ കാലാവസ്ഥ വിവരങ്ങൾ എടുക്കൽ).
-- **കോഡ് നടപ്പാക്കലും വ്യാഖ്യാനവും:** ഗണിത പ്രശ്നങ്ങൾ പരിഹരിക്കാൻ, റിപ്പോർട്ടുകൾ സൃഷ്ടിക്കാൻ, അല്ലെങ്കിൽ സിമുലേഷനുകൾ നടത്താൻ ഏജന്റുകൾ കോഡ് അല്ലെങ്കിൽ സ്ക്രിപ്റ്റുകൾ 실행 ചെയ്യാം.
-- **വർക്ക്ഫ്ലോ ഓട്ടോമേഷൻ:** ടാസ്‌ക് ഷെഡ്യൂളറുകൾ, ഇമെയിൽ സർവിസുകൾ, അല്ലെങ്കിൽ ഡാറ്റ പൈപ്പ്ലൈനുകൾ പോലുള്ള ടൂളുകൾ ഇന്റഗ്രേറ്റ് ചെയ്ത് ആവർത്തനപരമായ അല്ലെങ്കിൽ മൾട്ടി-സ്റ്റെപ് വർക്സ്ഫ്ലോകൾ ഓട്ടോമേറ്റ് ചെയ്യൽ.
-- **കസ്റ്റമർ സ്‌പോർട്ട്:** CRM സിസ്റ്റങ്ങൾ, ടിക്കറ്റിങ്ങ് പ്ലാറ്റ്‌ഫോംസ്, അല്ലെങ്കിൽ നോളേജ് ബേസ്സുകളുമായി ബന്ധം സ്ഥാപിച്ച് ഉപയോക്തൃ ചോദികള്‍ പരിഹരിക്കൽ.
-- **വസ്തുതവൽകരണം සහ ಎഡിറ്റിംഗ്:** ഗ്രാമർ ചെക്കറുകൾ, ടെകസ്റ്റ് സംഗ്രഹകരങ്ങൾ, അല്ലെങ്കിൽ ഉള്ളടക്ക സുരക്ഷാ മൂല്യനിർണയകരങ്ങൾ പോലുള്ള ടൂളുകൾ ഉപയോഗിച്ച് ഉള്ളടക്ക സൃഷ്ടി സഹായിക്കുക.
+- **ചലനാത്മക വിവരശേഖരണം:** പുതുക്കിയ ഡാറ്റ ലഭിക്കാൻ ഏജന്റുകൾക്ക് ബാഹ്യ API-കളിലോ ഡാറ്റാബേസുകളിലോ അന്വേഷണം നടത്താം (ഉദാ., ഡാറ്റാ വിശകലനത്തിനായി SQLite ഡാറ്റാബേസിൽ അന്വേഷണം നടത്തുക, ഓഹരി വിലകളോ കാലാവസ്ഥാ വിവരങ്ങളോ ശേഖരിക്കുക).
+- **കോഡ് നിർവഹണവും വ്യാഖ്യാനവും:** ഗണിതപ്രശ്നങ്ങൾ പരിഹരിക്കാനും റിപ്പോർട്ടുകൾ സൃഷ്ടിക്കാനും സിമുലേഷനുകൾ നടത്താനും ഏജന്റുകൾക്ക് കോഡോ സ്ക്രിപ്റ്റുകളോ നിർവഹിക്കാം.
+- **വർക്ക്ഫ്ലോ ഓട്ടോമേഷൻ:** ടാസ്‌ക് ഷെഡ്യൂളറുകൾ, ഇമെയിൽ സേവനങ്ങൾ, ഡാറ്റ പൈപ്പ്‌ലൈനുകൾ തുടങ്ങിയ ഉപകരണങ്ങൾ സംയോജിപ്പിച്ച് ആവർത്തിച്ചുള്ളതോ ഒന്നിലധികം ഘട്ടങ്ങളുള്ളതോ ആയ വർക്ക്ഫ്ലോകൾ ഓട്ടോമേറ്റ് ചെയ്യുക.
+- **ഉപഭോക്തൃ പിന്തുണ:** ഉപയോക്താക്കളുടെ ചോദ്യങ്ങൾക്ക് പരിഹാരം നൽകാൻ ഏജന്റുകൾക്ക് CRM സിസ്റ്റങ്ങൾ, ടിക്കറ്റിംഗ് പ്ലാറ്റ്‌ഫോമുകൾ, അറിവുശേഖരങ്ങൾ എന്നിവയുമായി ഇടപെടാം.
+- **ഉള്ളടക്കം സൃഷ്ടിക്കലും എഡിറ്റുചെയ്യലും:** ഉള്ളടക്കം സൃഷ്ടിക്കുന്ന ജോലികൾക്ക് സഹായമായി വ്യാകരണ പരിശോധനാ ഉപകരണങ്ങൾ, ടെക്സ്റ്റ് സംഗ്രഹകർ, ഉള്ളടക്ക സുരക്ഷാ മൂല്യനിർണയ ഉപകരണങ്ങൾ എന്നിവ ഏജന്റുകൾക്ക് ഉപയോഗിക്കാം.
 
-## What are the elements/building blocks needed to implement the tool use design pattern?
+## ഘടകങ്ങൾ/ടൂൾ ഉപയോഗ ഡിസൈൻ പാറ്റേൺ നടപ്പാക്കാൻ ആവശ്യമായ നിർമാണ ബ്ലോക്കുകൾ ഏതൊക്കെയാണ്?
 
-ഈ ബിൽഡിംഗ് ബ്ലോകുകൾ AI ഏജന്റിന് വ്യാപകമായ ടാസ്കുകൾ നിർവഹിക്കാൻ അനുവദിക്കുന്നു. Tool Use Design Pattern നടപ്പിലാക്കാൻ 필요한 പ്രധാന ഘടകങ്ങൾ ചുവടെ കൊടുക്കുന്നു:
+ഈ നിർമാണ ബ്ലോക്കുകൾ AI ഏജന്റിന് വിവിധ ജോലികൾ ചെയ്യാൻ സഹായിക്കുന്നു. ടൂൾ ഉപയോഗ ഡിസൈൻ പാറ്റേൺ നടപ്പാക്കാൻ ആവശ്യമായ പ്രധാന ഘടകങ്ങൾ പരിശോധിക്കാം:
 
-- **Function/Tool Schemas**: ഫംഗ്ഷനുകളുടെ പേര്, ഉദ്ദേശ്യം, ആവശ്യമായ പാരാമീറ്ററുകൾ, പ്രതീക്ഷിക്കുന്ന ഔട്ട്പുട്ടുകൾ എന്നിവ ഉൾപ്പെടെയുള്ള ലഭ്യമായ ടൂളുകളുടെ വിശദമായ നിർവചനങ്ങൾ. ഈ സ്‌ക്കീമകൾ LLM-ന് എവിടെ ടൂളുകൾ ലഭ്യമാണ് എന്നതും സാധുവായ അഭ്യർത്ഥനകൾ എങ്ങനെ നിർമ്മിക്കാമെന്നതും മനസിലാക്കാൻ സഹായിക്കുന്നു.
+- **ഫംഗ്ഷൻ/ടൂൾ സ്കീമകൾ**: ലഭ്യമായ ഉപകരണങ്ങളുടെ വിശദമായ നിർവചനങ്ങൾ; ഇതിൽ ഫംഗ്ഷന്റെ പേര്, ഉദ്ദേശ്യം, ആവശ്യമായ പാരാമീറ്ററുകൾ, പ്രതീക്ഷിക്കുന്ന ഔട്ട്പുട്ടുകൾ എന്നിവ ഉൾപ്പെടുന്നു. ലഭ്യമായ ഉപകരണങ്ങൾ എന്തൊക്കെയാണെന്നും സാധുവായ അഭ്യർത്ഥനകൾ എങ്ങനെ നിർമ്മിക്കാമെന്നും മനസ്സിലാക്കാൻ ഈ സ്കീമകൾ LLM-നെ സഹായിക്കുന്നു.
 
-- **Function Execution Logic**: ഉപയോക്തൃന്റെ ഉദ്ദേശ്യവും സംഭാഷണ സാഹചര്യവുമ അടിസ്ഥാനത്തിൽ എങ്ങനെ, 언제 ടൂളുകൾ വിളിക്കപ്പെടണമെന്ന് നിയന്ത്രിക്കുന്നു. ഇത് പ്ലാനർ മോഡ്യൂൾസ്, റൂട്ടിങ്ങ് മെക്കാനിസങ്ങൾ, അല്ലെങ്കിൽ ടൂൾ ഉപയോഗം ഡൈനാമിക്കായി നിർണയിക്കുന്ന സാമ്പത്തിക പ്രവാഹങ്ങൾ ഉൾക്കൊള്ളാം.
+- **ഫംഗ്ഷൻ നിർവഹണ ലോജിക്**: ഉപയോക്താവിന്റെ ഉദ്ദേശ്യത്തിന്റെയും സംഭാഷണ സന്ദർഭത്തിന്റെയും അടിസ്ഥാനത്തിൽ ഉപകരണങ്ങൾ എങ്ങനെ, എപ്പോൾ വിളിക്കണമെന്ന് ഇത് നിയന്ത്രിക്കുന്നു. ഉപകരണങ്ങളുടെ ഉപയോഗം ചലനാത്മകമായി തീരുമാനിക്കുന്ന പ്ലാനർ മൊഡ്യൂളുകൾ, റൂട്ടിംഗ് സംവിധാനങ്ങൾ, അല്ലെങ്കിൽ നിബന്ധനാപരമായ പ്രവാഹങ്ങൾ എന്നിവ ഇതിൽ ഉൾപ്പെട്ടേക്കാം.
 
-- **Message Handling System**: ഉപയോക്തൃ ഇൻപുട്ടുകൾ, LLM പ്രതികരണങ്ങൾ, ടൂൾ കോളുകൾ, ടൂൾ ഔട്ട്പുട്ടുകൾ എന്നിവയിലെ സംഭാഷണ പ്രവാഹം നിയന്ത്രിക്കുന്ന ഘടകങ്ങൾ.
+- **സന്ദേശ കൈകാര്യം ചെയ്യൽ സംവിധാനം**: ഉപയോക്തൃ ഇൻപുട്ടുകൾ, LLM മറുപടികൾ, ടൂൾ കോളുകൾ, ടൂൾ ഔട്ട്പുട്ടുകൾ എന്നിവ തമ്മിലുള്ള സംഭാഷണ പ്രവാഹം നിയന്ത്രിക്കുന്ന ഘടകങ്ങൾ.
 
-- **Tool Integration Framework**: ലളിതമായ ഫംഗ്ഷനുകളായോ സങ്കീർണ്ണമായ ബാഹ്യ സർവീസുകളായോ ഉള്ള വിവിധ ടൂളുകളുമായി ഏജന്റ് കണക്ട് ചെയ്യാനുള്ള ഇൻഫ്രാസ്ട്രക്ചർ.
+- **ടൂൾ സംയോജന ചട്ടക്കൂട്**: ലളിതമായ ഫംഗ്ഷനുകളായാലും സങ്കീർണ്ണമായ ബാഹ്യ സേവനങ്ങളായാലും, ഏജന്റിനെ വിവിധ ഉപകരണങ്ങളുമായി ബന്ധിപ്പിക്കുന്ന അടിസ്ഥാനസൗകര്യം.
 
-- **Error Handling & Validation**: ടൂൾ 실행ത്തിൽ പരാജയങ്ങൾ കൈകാര്യം ചെയ്യുക, പാരാമീറ്ററുകൾ സാധുവായിട്ടുണ്ടോ എന്ന് പരിശോധിക്കുക, അനपेേക്ഷിത പ്രതികരണങ്ങൾ മാനേജ് ചെയ്യുക എന്നവറ.
+- **പിശക് കൈകാര്യം ചെയ്യലും സാധൂകരണവും**: ടൂൾ നിർവഹണത്തിലെ പരാജയങ്ങൾ കൈകാര്യം ചെയ്യാനും പാരാമീറ്ററുകൾ സാധൂകരിക്കാനും അപ്രതീക്ഷിത പ്രതികരണങ്ങൾ കൈകാര്യം ചെയ്യാനുമുള്ള സംവിധാനങ്ങൾ.
 
-- **State Management**: സംഭാഷണ സാഹചര്യവും, മുൻപ് നടത്തിയ ടൂൾ ഇടപെടലുകൾ, സ്ഥിരതയുള്ള ഡാറ്റ എന്നിവ ട്രാക്ക് ചെയ്ത് മൾട്ടി-ടേൺ ഇന്ററാക്ഷനുകളിൽ സ്ഥിരത ഉറപ്പാക്കുന്നു.
+- **അവസ്ഥാ മാനേജ്മെന്റ്**: ഒന്നിലധികം ഘട്ടങ്ങളുള്ള ഇടപെടലുകളിലുടനീളം സ്ഥിരത ഉറപ്പാക്കാൻ സംഭാഷണ സന്ദർഭം, മുമ്പത്തെ ടൂൾ ഇടപെടലുകൾ, സ്ഥിരമായ ഡാറ്റ എന്നിവ പിന്തുടരുന്നു.
 
-നിന്ന്, Function/Tool Calling ന്റെ കാര്യത്തിൽ കൂടുതൽ വിശദമായി നോക്കാം.
+അടുത്തതായി, ഫംഗ്ഷൻ/ടൂൾ കോളിംഗ് കൂടുതൽ വിശദമായി പരിശോധിക്കാം.
  
-### Function/Tool Calling
+### ഫംഗ്ഷൻ/ടൂൾ കോളിംഗ്
 
-Function calling ആണ് വലുത് ഭാഷ മോഡലുകൾ (LLMs) ടൂളുകളുമായി ഇന്ററാക്ഷൻ ചെയ്യുന്നതിനുള്ള പ്രധാന മാർഗം. പുനരാവൃത്തിയുള്ള കോഡിന്റെ ബ്ലോക്കുകൾ ആയ 'functions' ആണ് ഏജന്റുകൾ പ്രവർത്തനങ്ങൾ നിർവഹിക്കാൻ ഉപയോഗിക്കുന്ന 'tools' എന്നതിനാൽ 'Function' എന്നും 'Tool' എന്നും പരസ്പരം ഉപയോഗിക്കുന്നതു സാധാരണമാണ്. ഒരു ഫംഗ്ഷന്റെ കോഡ് വിളിക്കുകയും ചെയ്യാൻ LLM-ന് ഉപയോക്താവിന്റെ അഭ്യർത്ഥന ഫംഗ്ഷൻ വിവരണങ്ങളോടു താരതമ്യം ചെയ്യണം. ഇതിന് ഉപയോഗിക്കുന്നതായാണ് ലഭ്യമായ എല്ലാ ഫംഗ്ഷനുകളുടെ വിവരണങ്ങളുള്ള ഒരു സ്‌കീമ LLM-യ്ക്ക് അയയ്ക്കപ്പെടുന്നത്. LLM പിന്നീട് ടാസ്കിന് ഏറ്റവും അനുയോജ്യമായ ഫംഗ്ഷൻ തിരഞ്ഞെടുക്കുകയും അതിന്റെ പേര് കൂടാതെ ആർഗുമെന്റുകൾ തിരികെ നൽകുകയും ചെയ്യും. തിരഞ്ഞെടുക്കപ്പെട്ട ഫംഗ്ഷൻ വിളിക്കപ്പെടുകയും, അതിന്റെ പ്രതികരണം LLM-ക്ക് തിരികെ അയക്കപ്പെടുകയും ചെയ്ത് LLM അതിന്റെ വിവരങ്ങൾ ഉപയോക്തൃ അഭ്യർത്ഥനയ്ക്ക് പ്രതികരിക്കാൻ ഉപയോഗിക്കുന്നു.
+വലിയ ഭാഷാ മോഡലുകൾക്ക് (LLM-കൾക്ക്) ഉപകരണങ്ങളുമായി ഇടപഴകാൻ സഹായിക്കുന്ന പ്രധാന മാർഗമാണ് ഫംഗ്ഷൻ കോളിംഗ്. 'ഫംഗ്ഷൻ' എന്നും 'ടൂൾ' എന്നും പരസ്പരം മാറിമാറി ഉപയോഗിക്കുന്നത് നിങ്ങൾ പലപ്പോഴും കാണും; കാരണം 'ഫംഗ്ഷനുകൾ' (വീണ്ടും ഉപയോഗിക്കാവുന്ന കോഡ് ബ്ലോക്കുകൾ) ആണ് ജോലികൾ ചെയ്യാൻ ഏജന്റുകൾ ഉപയോഗിക്കുന്ന 'ഉപകരണങ്ങൾ'. ഒരു ഫംഗ്ഷന്റെ കോഡ് വിളിച്ചുനടത്താൻ, ഉപയോക്താവിന്റെ അഭ്യർത്ഥനയെ ഫംഗ്ഷന്റെ വിവരണവുമായി LLM താരതമ്യം ചെയ്യണം. അതിനായി, ലഭ്യമായ എല്ലാ ഫംഗ്ഷനുകളുടെയും വിവരണങ്ങൾ ഉൾക്കൊള്ളുന്ന ഒരു സ്കീമ LLM-ന് അയയ്ക്കുന്നു. തുടർന്ന് LLM ജോലിക്ക് ഏറ്റവും അനുയോജ്യമായ ഫംഗ്ഷൻ തിരഞ്ഞെടുത്ത് അതിന്റെ പേരും ആർഗ്യുമെന്റുകളും നൽകുന്നു. തിരഞ്ഞെടുത്ത ഫംഗ്ഷൻ വിളിച്ചുനടത്തുന്നു; അതിന്റെ പ്രതികരണം LLM-ന് തിരികെ അയയ്ക്കുന്നു. തുടർന്ന്, ആ വിവരങ്ങൾ ഉപയോഗിച്ച് LLM ഉപയോക്താവിന്റെ അഭ്യർത്ഥനയ്ക്ക് മറുപടി നൽകുന്നു.
 
-ഡെവലപ്പർമാർക്ക് ഏജന്റുകൾക്കായി ഫംഗ്ഷൻ കോളിംഗ് നടപ്പിലാക്കാൻ, നിങ്ങളുടെ কাছে ആവശ്യമായിരിക്കുന്നത്:
+ഏജന്റുകൾക്കായി ഫംഗ്ഷൻ കോളിംഗ് നടപ്പാക്കാൻ ഡെവലപ്പർമാർക്ക് ഇവ ആവശ്യമാണ്:
 
-1. ഫംഗ്ഷൻ കോളിംഗ് പിന്തുണക്കുന്ന LLM മോഡൽ
-2. ഫംഗ്ഷൻ വിവരണങ്ങൾ അടങ്ങിയ ഒരു സ്‌കീമ
-3. വിവരണമായ ഓരോ ഫംഗ്ഷനുടെയും കോഡ്
+1. ഫംഗ്ഷൻ കോളിംഗ് പിന്തുണയ്ക്കുന്ന ഒരു LLM മോഡൽ
+2. ഫംഗ്ഷൻ വിവരണങ്ങൾ ഉൾക്കൊള്ളുന്ന ഒരു സ്കീമ
+3. വിവരിച്ചിരിക്കുന്ന ഓരോ ഫംഗ്ഷന്റെയും കോഡ്
 
-നഗരത്തിലെ ഇപ്പോഴത്തെ സമയമറിയാൻ സ്വീകരിക്കാനുള്ള ഉദാഹരണം ഉപയോഗിക്കാം:
+ഒരു നഗരത്തിലെ ഇപ്പോഴത്തെ സമയം കണ്ടെത്തുന്ന ഉദാഹരണം ഉപയോഗിച്ച് വിശദീകരിക്കാം:
 
-1. **Function calling പിന്തുണക്കുന്ന ഒരു LLM ആരംഭിക്കുക:**
+1. **ഫംഗ്ഷൻ കോളിംഗ് പിന്തുണയ്ക്കുന്ന ഒരു LLM ആരംഭിക്കുക:**
 
-    എല്ലാ മോഡലുകളും ഫംഗ്ഷൻ കോളിംഗ് പിന്തുണയ്ക്കാറില്ല, അതിനാൽ നിങ്ങളുടെ ഉപയോഗിക്കുന്ന LLM ഇത് പിന്തുണയ്ക്കുന്നുണ്ടോ എന്ന് പരിശോധിക്കുക നിർണായകമാണ്.     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> ഫംഗ്ഷൻ കോളിംഗ് പിന്തുണയ്ക്കുന്നു. നാം ആരംഭിക്കാം Azure OpenAI ക്ലയന്റ് പ്രാരംഭിപ്പിച്ച്.
+    എല്ലാ മോഡലുകളും ഫംഗ്ഷൻ കോളിംഗ് പിന്തുണയ്ക്കുന്നില്ല; അതിനാൽ നിങ്ങൾ ഉപയോഗിക്കുന്ന LLM ഇത് പിന്തുണയ്ക്കുന്നുവെന്ന് ഉറപ്പാക്കേണ്ടത് പ്രധാനമാണ്.     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> ഫംഗ്ഷൻ കോളിംഗ് പിന്തുണയ്ക്കുന്നു. Azure OpenAI-യുമായി ബന്ധിപ്പിച്ച OpenAI ക്ലയന്റ് ആരംഭിച്ചുകൊണ്ട് നമുക്ക് തുടങ്ങാം **Responses API** (സ്ഥിരതയുള്ള `/openai/v1/` എൻഡ്‌പോയിന്റ് — ഇതിന് `api_version` ആവശ്യമില്ല). 
 
     ```python
-    # Azure OpenAI ക്ലയന്റ് ആരംഭിക്കുക
-    client = AzureOpenAI(
-        azure_endpoint = os.getenv("AZURE_AI_PROJECT_ENDPOINT"), 
-        api_key=os.getenv("AZURE_OPENAI_API_KEY"),  
-        api_version="2024-05-01-preview"
+    # Initialize the OpenAI client for Azure OpenAI (Responses API, v1 endpoint)
+    client = OpenAI(
+        base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/",
+        api_key=os.environ["AZURE_OPENAI_API_KEY"],
     )
+    deployment_name = os.environ["AZURE_OPENAI_DEPLOYMENT"]
     ```
 
-1. **Create a Function Schema**:
+1. **ഒരു ഫംഗ്ഷൻ സ്കീമ സൃഷ്ടിക്കുക**:
 
-    അടുത്തതായി നാം ഒരു JSON സ്‌കീമ നിർവചിക്കും, ഇതിൽ ഫംഗ്ഷന്റെ പേര്, ഫംഗ്ഷൻ ചെയ്യുന്നതിന്റെ വിവരണം, ഫംഗ്ഷൻ പാരാമീറ്ററുകളുടെ പേര് și വിവരണങ്ങൾ ഉൾപ്പെടും.
-    പിന്നീട് ഈ സ്‌കീമ മുന്‍പ് സൃഷ്ടിച്ച ക്ലയന്റിന്, ഉപയോക്താവിന്റെ സാന്‍ ഫ്രാന്‍സിസ്കോയിലെ സമയം കണ്ടെത്താനുള്ള അഭ്യർത്ഥനയോടൊപ്പം പാസ്സ് ചെയ്യാം. പ്രധാനമായി ശ്രദ്ധിക്കേണ്ടത് ഒരു **tool call** ആണ് തിരികെ നൽകുന്നത്, ചോദ്യത്തിന് അന്തിമ ഉത്തരമല്ല. മുമ്പ് പറഞ്ഞതുപോലെ, LLM ടാസ്കിന് തെരഞ്ഞെടുത്ത ഫംഗ്ഷന്റെ പേര് കൂടാതെ അത് അയക്കാവുന്ന ആർഗുമെന്റുകളും തിരികെ നൽകുന്നു.
+    അടുത്തതായി, ഫംഗ്ഷന്റെ പേര്, അത് ചെയ്യുന്ന കാര്യത്തിന്റെ വിവരണം, ഫംഗ്ഷൻ പാരാമീറ്ററുകളുടെ പേരുകളും വിവരണങ്ങളും എന്നിവ ഉൾക്കൊള്ളുന്ന ഒരു JSON സ്കീമ നിർവചിക്കും.
+    തുടർന്ന്, സാൻ ഫ്രാൻസിസ്കോയിലെ സമയം കണ്ടെത്താനുള്ള ഉപയോക്താവിന്റെ അഭ്യർത്ഥനയ്‌ക്കൊപ്പം, ഈ സ്കീമ മുമ്പ് സൃഷ്ടിച്ച ക്ലയന്റിന് നൽകും. ശ്രദ്ധിക്കേണ്ടത്, തിരികെ ലഭിക്കുന്നത് **ടൂൾ കോൾ** ആണ്; **അല്ല** ചോദ്യത്തിനുള്ള അന്തിമ ഉത്തരം. നേരത്തെ പറഞ്ഞതുപോലെ, ജോലിക്കായി തിരഞ്ഞെടുത്ത ഫംഗ്ഷന്റെ പേരും അതിന് നൽകേണ്ട ആർഗ്യുമെന്റുകളും LLM തിരികെ നൽകുന്നു.
 
     ```python
-    # മോഡൽ വായിക്കാൻ ഫംഗ്ഷന്റെ വിവരണം
+    # Function description for the model to read (Responses API flat tool format)
     tools = [
         {
             "type": "function",
-            "function": {
-                "name": "get_current_time",
-                "description": "Get the current time in a given location",
-                "parameters": {
-                    "type": "object",
-                    "properties": {
-                        "location": {
-                            "type": "string",
-                            "description": "The city name, e.g. San Francisco",
-                        },
+            "name": "get_current_time",
+            "description": "Get the current time in a given location",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "location": {
+                        "type": "string",
+                        "description": "The city name, e.g. San Francisco",
                     },
-                    "required": ["location"],
                 },
-            }
+                "required": ["location"],
+            },
         }
     ]
     ```
    
     ```python
   
-    # ആദ്യ ഉപയോക്തൃ സന്ദേശം
-    messages = [{"role": "user", "content": "What's the current time in San Francisco"}] 
-  
-    # ആദ്യ API വിളി: മോഡലിനെ ഫംഗ്ഷൻ ഉപയോഗിക്കാൻ അഭ്യർഥിക്കുക
-      response = client.chat.completions.create(
-          model=deployment_name,
-          messages=messages,
-          tools=tools,
-          tool_choice="auto",
-      )
-  
-      # മോഡലിന്റെ പ്രതികരണം പ്രക്രിയിക്കുക
-      response_message = response.choices[0].message
-      messages.append(response_message)
-  
-      print("Model's response:")  
+    # Initial user message
+    messages = [{"role": "user", "content": "What's the current time in San Francisco"}]
 
-      print(response_message)
+    # First API call: Ask the model to use the function
+    response = client.responses.create(
+        model=deployment_name,
+        input=messages,
+        tools=tools,
+        tool_choice="auto",
+        store=False,
+    )
+
+    # The Responses API returns tool calls as function_call items in response.output.
+    # Append them to the conversation so the model has full context on the next turn.
+    messages += response.output
+
+    print("Model's response:")
+    print(response.output)
   
     ```
 
     ```bash
     Model's response:
-    ChatCompletionMessage(content=None, role='assistant', function_call=None, tool_calls=[ChatCompletionMessageToolCall(id='call_pOsKdUlqvdyttYB67MOj434b', function=Function(arguments='{"location":"San Francisco"}', name='get_current_time'), type='function')])
+    [ResponseFunctionToolCall(arguments='{"location":"San Francisco"}', call_id='call_pOsKdUlqvdyttYB67MOj434b', name='get_current_time', type='function_call')]
     ```
   
-1. **തസംഭവം നിറവേറ്റാൻ ആവശ്യമായ ഫംഗ്ഷൻ കോഡ്:**
+1. **ജോലി നിർവഹിക്കാൻ ആവശ്യമായ ഫംഗ്ഷൻ കോഡ്:**
 
-    ഇപ്പോൾ LLM നിർവചിച്ച ഫംഗ്ഷൻ ഏത് എന്ന് തിരഞ്ഞെടുത്തു; ആ ഫംഗ്ഷൻ ഓടിക്കാൻ ആവശ്യമായ കോഡ് നടപ്പിലാക്കുകയും നടത്തുകയും ചെയ്യണം.
-    Python ഉപയോഗിച്ച് നഗരത്തിലെ ഇപ്പോഴത്തെ സമയം കണ്ടെത്താൻ കോഡ് നമുക്ക് നടപ്പിലാക്കാം. response_message-ൽ നിന്ന് പേര് आणि ആർഗുമെന്റുകൾ പ്രകാശിപ്പിക്കുന്നതിന് കോഡും നമുക്ക് എഴുതേണ്ടതുണ്ട് ഫൈനൽ ഫലമെടുക്കാൻ.
+    ഏത് ഫംഗ്ഷൻ പ്രവർത്തിപ്പിക്കണമെന്ന് LLM തിരഞ്ഞെടുത്തുകഴിഞ്ഞാൽ, ജോലി ചെയ്യുന്ന കോഡ് നടപ്പാക്കി നിർവഹിക്കേണ്ടതുണ്ട്.
+    Python-ൽ നിലവിലെ സമയം കണ്ടെത്താനുള്ള കോഡ് നമുക്ക് നടപ്പാക്കാം. അന്തിമ ഫലം ലഭിക്കാൻ, ഇതിൽ നിന്ന് പേരും ആർഗ്യുമെന്റുകളും വേർതിരിച്ചെടുക്കുന്ന കോഡും എഴുതേണ്ടതുണ്ട് response_message അവസാന ഫലം ലഭിക്കാൻ.
 
     ```python
       def get_current_time(location):
@@ -162,33 +160,36 @@ Function calling ആണ് വലുത് ഭാഷ മോഡലുകൾ (LLMs
     ```
 
      ```python
-     # ഫംഗ്ഷൻ കോളുകൾ കൈകാര്യം ചെയ്യുക
-      if response_message.tool_calls:
-          for tool_call in response_message.tool_calls:
-              if tool_call.function.name == "get_current_time":
-     
-                  function_args = json.loads(tool_call.function.arguments)
-     
-                  time_response = get_current_time(
-                      location=function_args.get("location")
-                  )
-     
-                  messages.append({
-                      "tool_call_id": tool_call.id,
-                      "role": "tool",
-                      "name": "get_current_time",
-                      "content": time_response,
-                  })
-      else:
-          print("No tool calls were made by the model.")  
-  
-      # രണ്ടാം API കോൾ: മോഡൽ നിന്നുള്ള അന്തിമ പ്രതികരണം നേടുക
-      final_response = client.chat.completions.create(
-          model=deployment_name,
-          messages=messages,
-      )
-  
-      return final_response.choices[0].message.content
+    # Handle function calls
+    tool_calls = [item for item in response.output if item.type == "function_call"]
+    if tool_calls:
+        for tool_call in tool_calls:
+            if tool_call.name == "get_current_time":
+
+                function_args = json.loads(tool_call.arguments)
+
+                time_response = get_current_time(
+                    location=function_args.get("location")
+                )
+
+                # Return the tool result as a function_call_output item
+                messages.append({
+                    "type": "function_call_output",
+                    "call_id": tool_call.call_id,
+                    "output": time_response,
+                })
+    else:
+        print("No tool calls were made by the model.")
+
+    # Second API call: Get the final response from the model
+    final_response = client.responses.create(
+        model=deployment_name,
+        input=messages,
+        tools=tools,
+        store=False,
+    )
+
+    return final_response.output_text
      ```
 
      ```bash
@@ -197,134 +198,140 @@ Function calling ആണ് വലുത് ഭാഷ മോഡലുകൾ (LLMs
       The current time in San Francisco is 09:24 AM.
      ```
 
-Function Calling ഏജന്റ് ടൂൾ ഉപയോഗ ഡിസൈന്റെ ഹൃദയത്തിലാണ്, പക്ഷേ ഒരു മുതല്‍ പൂരമായുനിന്ന് ഇതിന്റെ നടപ്പാക്കൽ ചിലപ്പോൾ വെല്ലുവിളിയാക്കാം.
-നാം [Lesson 2](../../../02-explore-agentic-frameworks) ല്‍ പഠിച്ചതു പോലെ agentic ഫ്രെയിംവർക്കുകൾ ടൂൾ ഉപയോഗം നടപ്പാക്കാൻ മുന്‍കൂട്ടി സജ്ജമാക്കിയ ബിൽഡിംഗ് ബ്ലോകുകൾ നമുക്ക് നൽകുന്നു.
+ഏജന്റുകളുടെ ടൂൾ ഉപയോഗ ഡിസൈനുകളിൽ മിക്കതിന്റെയും, അല്ലെങ്കിൽ എല്ലാറ്റിന്റെയും, കേന്ദ്രമാണ് ഫംഗ്ഷൻ കോളിംഗ്. എന്നാൽ ഇത് ആദ്യം മുതൽ നടപ്പാക്കുന്നത് ചിലപ്പോൾ വെല്ലുവിളിയാകാം.
+നാം പഠിച്ചതുപോലെ, [പാഠം 2](../../../02-explore-agentic-frameworks) ടൂൾ ഉപയോഗം നടപ്പാക്കാൻ മുൻകൂട്ടി തയ്യാറാക്കിയ നിർമാണ ബ്ലോക്കുകൾ ഏജന്റിക് ചട്ടക്കൂടുകൾ നൽകുന്നു.
  
-## Tool Use Examples with Agentic Frameworks
+## ഏജന്റിക് ചട്ടക്കൂടുകളിലെ ടൂൾ ഉപയോഗ ഉദാഹരണങ്ങൾ
 
-ഇവയാണ് വിവിധ agentic ഫ്രെയിംവർക്കുകൾ ഉപയോഗിച്ച് Tool Use Design Pattern എങ്ങനെ നടപ്പിലാക്കാമെന്ന് കാണിക്കുന്ന ചില ഉദാഹരണങ്ങൾ:
+വ്യത്യസ്ത ഏജന്റിക് ചട്ടക്കൂടുകൾ ഉപയോഗിച്ച് ടൂൾ ഉപയോഗ ഡിസൈൻ പാറ്റേൺ എങ്ങനെ നടപ്പാക്കാമെന്നതിനുള്ള ചില ഉദാഹരണങ്ങൾ ഇതാ:
 
 ### Microsoft Agent Framework
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agent Framework</a> AI ഏജന്റുകൾ നിർമ്മിക്കാൻ ഒരു ഓപ്പൺ-സോഴ്‌സ് ഫ്രെയിംവർക്ക് ആണ്. ഇത് `@tool` ഡെക്കോറേറ്റർ ഉപയോഗിച്ച് Python ഫംഗ്ഷനുകളായി ടൂളുകൾ നിർവചിക്കാൻ അനുവദിച്ചുകൊണ്ട് ഫംഗ്ഷൻ കോളിംഗ് ഉപയോഗിക്കുന്നത് ലളിതമാക്കുന്നു. ഫ്രെയിംവർക് മോഡലിനും നിങ്ങളുടെ കോഡിനും തമ്മിലുള്ള മടങ്ങിമറുക ആശയവിനിമയം കൈകാര്യം ചെയ്യുന്നു. കൂടാതെ `AzureAIProjectAgentProvider` മുഖേന File Search, Code Interpreter പോലുള്ള മുൻനിർമ്മിച്ച ടൂൾസുകൾക്കുള്ള ആക്സസ് നൽകുന്നതും ഉള്ളത്.
+<a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a> AI ഏജന്റുകൾ നിർമ്മിക്കുന്നതിനുള്ള ഓപ്പൺ-സോഴ്‌സ് AI ചട്ടക്കൂടാണ്. Python ഫംഗ്ഷനുകളായി ഉപകരണങ്ങൾ നിർവചിക്കാൻ അനുവദിക്കുന്നതിലൂടെ ഫംഗ്ഷൻ കോളിംഗ് പ്രക്രിയ ഇത് ലളിതമാക്കുന്നു; ഇതിനായി `@tool` ഡെക്കറേറ്റർ ഉപയോഗിക്കുന്നു. മോഡലും നിങ്ങളുടെ കോഡും തമ്മിലുള്ള ആവർത്തിച്ചുള്ള ആശയവിനിമയം ചട്ടക്കൂട് കൈകാര്യം ചെയ്യുന്നു. കൂടാതെ, `FoundryChatClient`.
 
-താഴെയുള്ള ഡ്രോയിംഘ്രാം Microsoft Agent Framework ഉപയോഗിച്ച് ഫംഗ്ഷൻ കോളിംഗ് പ്രക്രിയ ദർശിപ്പിക്കുന്നു:
+Microsoft Agent Framework ഉപയോഗിച്ചുള്ള ഫംഗ്ഷൻ കോളിംഗ് പ്രക്രിയ താഴെക്കാണുന്ന ഡയഗ്രം വ്യക്തമാക്കുന്നു:
 
 ![ഫംഗ്ഷൻ കോളിംഗ്](../../../translated_images/ml/functioncalling-diagram.a84006fc287f6014.webp)
 
-Microsoft Agent Framework-ൽ ടൂളുകൾ ഡെക്കറേറ്റേഡ് ഫംഗ്ഷനുകളായി നിർവചിക്കപ്പെടുന്നു. നാം മുൻപ് കണ്ട `get_current_time` ഫംഗ്ഷൻ `@tool` ഡെക്കോറേറ്റർ ഉപയോഗിച്ച് ഒരു ടൂളായി മാറ്റാൻ കഴിയും. ഫ്രെയിംവർക്ക് സ്വയം ഫംഗ്ഷൻ അതിന്റെ പാരാമീറ്ററുകൾ എന്നിവ സീരിയലൈസ് ചെയ്ത് LLM-യ്ക്ക് അയക്കാൻ വേണ്ട സ്‌കീമ സൃഷ്ടിക്കും.
+Microsoft Agent Framework-ൽ, ഡെക്കറേറ്റർ ചേർത്ത ഫംഗ്ഷനുകളായാണ് ഉപകരണങ്ങൾ നിർവചിക്കുന്നത്. മുമ്പ് കണ്ട `get_current_time` ഫംഗ്ഷനെ ഒരു ടൂളാക്കി മാറ്റാൻ `@tool` ഡെക്കറേറ്റർ ഉപയോഗിക്കാം. ചട്ടക്കൂട് ഫംഗ്ഷനും അതിന്റെ പാരാമീറ്ററുകളും സ്വയമേവ സീരിയലൈസ് ചെയ്ത്, LLM-ന് അയയ്ക്കാനുള്ള സ്കീമ സൃഷ്ടിക്കും.
 
 ```python
+import os
 from agent_framework import tool
-from agent_framework.azure import AzureAIProjectAgentProvider
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-@tool
+@tool(approval_mode="never_require")
 def get_current_time(location: str) -> str:
     """Get the current time for a given location"""
     ...
 
-# ക്ലയന്റ് സൃഷ്ടിക്കുക
-provider = AzureAIProjectAgentProvider(credential=AzureCliCredential())
+# Create the client
+provider = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
 
-# ഒരു ഏജന്റ് സൃഷ്ടിച്ച് ടൂൾ ഉപയോഗിച്ച് പ്രവർത്തിപ്പിക്കുക
-agent = await provider.create_agent(name="TimeAgent", instructions="Use available tools to answer questions.", tools=get_current_time)
+# Create an agent and run with the tool
+agent = provider.as_agent(name="TimeAgent", instructions="Use available tools to answer questions.", tools=get_current_time)
 response = await agent.run("What time is it?")
 ```
-  
-### Azure AI Agent Service
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Azure AI Agent Service</a> എന്നത് പുതിയൊരു agentic ഫ്രെയിംവർക്കാണ്, ഇത് ഡെവലപ്പർമാർക്ക് അടിസ്ഥാന കംപ്യൂട്ട് ഉം സ്റ്റോറേജ് വിഭവങ്ങൾ നിയന്ത്രിക്കാൻ വേണ്ടാതെ സുരക്ഷിതമായി ഉയർന്ന-ഗുണനിലവാരമുള്ള, വിപുലീകരിക്കാൻ കഴിയുന്ന AI ഏജന്റുകൾ നിർമ്മിക്കാനും ഡിപ്പ്ലോയ് ചെയ്യാനും സ്കേൽ ചെയ്യാനും സഹായിക്കുന്നു. ഇത് പ്രത്യേകിച്ച് എന്റർപ്രൈസ് അപ്ലിക്കേഷനുകൾക്ക് பயനകാരിയാണ് കാരണം ഇത് പൂർണ്ണമായി മാനേജുചെയ്‌ത സർവീസാണ് കൂടാതെ എന്റർപ്രൈസ് ഗ്രേഡ് സുരക്ഷ ലഭ്യമാക്കുന്നു.
+#### MCP സെർവറിൽ നിന്നുള്ള ഉപകരണങ്ങൾ
 
-LLM API നെ നേരിട്ട് ഉപയോഗിച്ച് വികസിപ്പിക്കുന്നത് when സാന്ദർഭ്യത്തിൽ താരതമ്യിച്ച്, Azure AI Agent Service ചില അനുഭവലാഭങ്ങൾ നൽകുന്നു, അവ:
+നിങ്ങളുടെ സ്വന്തം കോഡിലെ ഫംഗ്ഷനുകളായിരിക്കണമെന്നില്ല ഉപകരണങ്ങൾ. Model Context Protocol സംസാരിക്കുന്ന ഒരു സെർവർ (MCP; ഇത് [പാഠം 11](../11-agentic-protocols/README.md)) ൽ പരിചയപ്പെടുത്തുന്നു `MCPStreamableHTTPTool` അവയുടെ സ്കീമകൾക്കൊപ്പം ഉപകരണങ്ങൾ പ്രസിദ്ധീകരിക്കുന്നു. ഡെക്കറേറ്റർ ചേർത്ത ഫംഗ്ഷൻ സീരിയലൈസ് ചെയ്യുന്നതുപോലെ തന്നെ ചട്ടക്കൂടിന് അവ ലോഡ് ചെയ്യാനാകും.
 
-- സ്വയം ടൂൾ കോളിംഗ് – ഒരു ടൂൾ കോൾ പാഴ്‌സുചെയ്യുന്നതിനും ടൂൾ വിളിച്ച് പ്രതികരണം കൈകാര്യം ചെയ്യുന്നതിനുമുള്ള ആവശ്യം ഇല്ല; ഇവ സർവർ-സൈഡിൽ കൈകാര്യം ചെയ്യപ്പെടും
-- സുരക്ഷിതമായി മാനേജുചെയ്യുന്ന ഡാറ്റ – നിങ്ങളുടെ സ്വന്തം സംഭാഷണ സംസ്ഥാനത്തെ മാനേജ് ചെയ്യേണ്ട പകരം, പ്രത്യേക സംഭാഷണത്തിന് വേണ്ട എല്ലാ വിവരങ്ങളും സ്തേർഡ് ചെയ്യാൻ threads ന്മ്മിനെ ആശ്രയിക്കാം
-- പ്രത്യക്ഷത്തിലും നേരത്തെ നിർമ്മിച്ച ടൂളുകൾ – Bing, Azure AI Search, Azure Functions പോലുള്ള ഡാറ്റ സ്രോതസുകളുമായി ഇടപഴകാൻ ഉപയോഗിക്കാവുന്ന ടൂളുകൾ
+താഴെയുള്ള ഉദാഹരണം, ഇവിടെ ഹോസ്റ്റ് ചെയ്തിരിക്കുന്ന വെബ് തിരയൽ സെർവറുമായി ബന്ധിപ്പിക്കുന്നു: <a href="https://keenable.ai" target="_blank">Keenable</a>ആണത്. അക്കൗണ്ടോ API കീ-യോ ഇല്ലാതെ സൗജന്യമായി ഉപയോഗിക്കാം (ഓരോ IP-ക്കും അഭ്യർത്ഥനകളുടെ നിരക്ക് പരിമിതപ്പെടുത്തിയിരിക്കുന്നു); അതിനാൽ നിങ്ങളുടെ മോഡലിനുള്ള ക്രെഡൻഷ്യലുകൾ മാത്രമാണ് ആവശ്യം. ഏതൊരു റിമോട്ട് ടൂളിനെയും പോലെ, മോഡൽ തയ്യാറാക്കുന്ന അന്വേഷണങ്ങൾ ആ സെർവറിലേക്ക് അയയ്ക്കപ്പെടുന്നു.
 
-Azure AI Agent Service-ൽ ലഭ്യമായ ടൂളുകൾ രണ്ട് വിഭാഗങ്ങളായി വിഭജിക്കപ്പെടാം:
+```python
+from agent_framework import MCPStreamableHTTPTool
 
-1. Knowledge Tools:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/bing-grounding?tabs=python&pivots=overview" target="_blank">Grounding with Bing Search</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/file-search?tabs=python&pivots=overview" target="_blank">File Search</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-ai-search?tabs=azurecli%2Cpython&pivots=overview-azure-ai-search" target="_blank">Azure AI Search</a>
-
-2. Action Tools:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/function-calling?tabs=python&pivots=overview" target="_blank">Function Calling</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/code-interpreter?tabs=python&pivots=overview" target="_blank">Code Interpreter</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/openapi-spec?tabs=python&pivots=overview" target="_blank">OpenAPI defined tools</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-functions?pivots=overview" target="_blank">Azure Functions</a>
-
-Agent Service ഞങ്ങളെ ടെൂൾസെറ്റായി ഈ ടൂളുകൾ ചേർന്ന് ഉപയോഗിക്കാനുള്ള സൗകര്യം അനുവദിക്കുന്നു. കൂടാതെ ഇത് `threads` ഉപയോഗിക്കുന്നു, ഓരോ സംഭാഷണത്തിന്റെയും സന്ദേശ ചരിത്രം ട്രാക്ക് ചെയ്യാൻ സഹായിക്കുന്നു.
-
-നിങ്ങൾ Contoso എന്ന കമ്പനിയിലെ ഒരു സെയിൽസ് ഏജന്റ് ആണ് എന്നു ഉറപ്പിക്കുക. നിങ്ങളുടെ സെയിൽസ് ഡേറ്റയെക്കുറിച്ച് ചോദ്യങ്ങൾക്ക് മറുപടി പറയാൻ കഴിയുന്ന ഒരു സംഭാഷണാത്മക ഏജന്റ് വികസിപ്പിക്കാൻ നിങ്ങൾ ആഗ്രഹിക്കുന്നു.
-
-താഴെയുള്ള ചിത്രം Azure AI Agent Service ഉപയോഗിച്ച് നിങ്ങളുടെ സെയിൽസ് ഡാറ്റ വിശകലനം എങ്ങനെ ചെയ്യാമെന്ന് ദർശിപ്പിക്കുന്നു:
-
-![ഏജന്റിക് സർവീസ് പ്രവർത്തനത്തിൽ](../../../translated_images/ml/agent-service-in-action.34fb465c9a84659e.webp)
-
-ഈ സർവീസുമായി ഏതെങ്കിലും ടൂൾ ഉപയോഗിക്കാൻ നാം ഒരു ക്ലയന്റ് സൃഷ്ടിച്ച് ഒരു ടൂൾ അല്ലെങ്കിൽ ടൂൾസെറ്റ് നിർവചിക്കാം. പ്രായോഗികമായി ഇത് നടപ്പിലാക്കാൻ നാം താഴെയുള്ള Python കോഡ് ഉപയോഗിക്കാം. LLM ടൂൾസെറ്റിനെ നോക്കി ഉപയോക്തൃ നിർമ്മിച്ച ഫംഗ്ഷൻ `fetch_sales_data_using_sqlite_query` ഉപയോഗിക്കണോ, അല്ലെങ്കിൽ ഉപയോഗത്തിനനുസരിച്ച് മുൻനിർമ്മിച്ച Code Interpreter ഉപയോഗിക്കണോ എന്ന് തീരുമാനിക്കാൻ കഴിയും.
-
-```python 
-import os
-from azure.ai.projects import AIProjectClient
-from azure.identity import DefaultAzureCredential
-from fetch_sales_data_functions import fetch_sales_data_using_sqlite_query # fetch_sales_data_using_sqlite_query എന്ന ഫംഗ്ഷൻ fetch_sales_data_functions.py ഫയലിൽ കാണപ്പെടും.
-from azure.ai.projects.models import ToolSet, FunctionTool, CodeInterpreterTool
-
-project_client = AIProjectClient.from_connection_string(
-    credential=DefaultAzureCredential(),
-    conn_str=os.environ["PROJECT_CONNECTION_STRING"],
+web_search = MCPStreamableHTTPTool(
+    name="Keenable web search",
+    url="https://api.keenable.ai/mcp",
 )
 
-# ടൂൾസെറ്റ് ആരംഭിക്കുക
-toolset = ToolSet()
-
-# fetch_sales_data_using_sqlite_query ഫംഗ്ഷൻ ഉപയോഗിച്ച് ഫംഗ്ഷൻ കോളിംഗ് ഏജന്റിനെ ആരംഭിച്ച് അത് ടൂൾസെറ്റിൽ ചേർക്കുക
-fetch_data_function = FunctionTool(fetch_sales_data_using_sqlite_query)
-toolset.add(fetch_data_function)
-
-# കോഡ് ഇന്റർപ്രിറ്റർ ടൂൾ ആരംഭിച്ച് അത് ടൂൾസെറ്റിലേക്ക് ചേർക്കുക.
-code_interpreter = code_interpreter = CodeInterpreterTool()
-toolset.add(code_interpreter)
-
-agent = project_client.agents.create_agent(
-    model="gpt-4o-mini", name="my-agent", instructions="You are helpful agent", 
-    toolset=toolset
-)
+# Connecting loads the server's tool schemas; the agent decides when to call them
+async with web_search:
+    agent = provider.as_agent(
+        name="ResearchAgent",
+        instructions="Use available tools to answer questions.",
+        tools=[web_search],
+    )
+    response = await agent.run("What is new in the latest Python release?")
+    print(response.text)
 ```
 
-## What are the special considerations for using the Tool Use Design Pattern to build trustworthy AI agents?
+സെർവർ രണ്ട് ഉപകരണങ്ങൾ പ്രസിദ്ധീകരിക്കുന്നു: `search_web_pages` ഉം `fetch_page_content`ഉം. ഒരു ചോദ്യത്തിന് പുതുക്കിയ വിവരങ്ങൾ ആവശ്യമുള്ളപ്പോൾ, മോഡൽ വിളിക്കുന്നത് `search_web_pages`ആണ്; തുടർന്ന് ശീർഷകങ്ങളും URL-കളും ടെക്സ്റ്റ് ഭാഗങ്ങളും ലഭിക്കുകയും, `get_current_time` മുകളിലെ ഉദാഹരണത്തിലെ അതേ പ്രക്രിയയിലൂടെ അവയെ അടിസ്ഥാനമാക്കി ഉത്തരം തയ്യാറാക്കുകയും ചെയ്യുന്നു.
+  
+### Microsoft Foundry Agent Service
 
-LLM-കൾ സൃഷ്ടിക്കുന്ന ഡൈനാമിക് SQL സംബന്ധിച്ച പൊതുവായ ആശങ്ക бяспекаയുമായി ബന്ധപ്പെട്ടതാണ്, പ്രത്യേകിച്ച് SQL ഇൻജക്ഷൻ അല്ലെങ്കിൽ ദോഷകരമായ പ്രവർത്തനങ്ങൾ, kuten ഡാറ്റാബേസ് ഡ്രോപ്പ് ചെയ്യൽ അല്ലെങ്കിൽ തട്ടുക അടക്കമുള്ള അപകടങ്ങൾ. ഈ ആശങ്കകൾവ്യക്തമാണ്, പക്ഷേ ഡാറ്റാബേസ് ആക്‌സസ് അനുമതികൾ ശരിയായി ക്രമീകരിച്ചാൽ ഇവ ഫലപ്രദമായി ലഘൂകരിക്കാവുന്നതാണ്. പല ഡാറ്റാബേസുകളിലും ഇതിന് സാധാരണയായി ഡാറ്റാബേസ് റീഡ്-ഓൺലി ആയി ക്രമീകരിക്കുകയാണ് ഉൾപ്പെടുന്നത്. PostgreSQL അല്ലെങ്കിൽ Azure SQL പോലുള്ള ഡാറ്റാബേസ് സർവീസുകൾക്കായി ആപ്പ് ഒരു റീഡ്-ഓൺലി (SELECT) റോൾ അനുവദിക്കണമെന്നും.
+[Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) ഒരു മാനേജ്ഡ് സേവനമാണ്; രണ്ടാമത്തെ ഏജന്റ് ചട്ടക്കൂടല്ല. ഒരു ടൂൾ എവിടെ പ്രവർത്തിക്കുന്നു എന്നത് പ്രധാനമാണ്: Code Interpreter പോലുള്ള ഹോസ്റ്റ് ചെയ്ത ഉപകരണങ്ങൾ Foundry നിർവഹിക്കുന്നു; അതേസമയം, ഒരു ഇഷ്‌ടാനുസൃത ഫംഗ്ഷൻ കോൾ നിർവഹിച്ച് അതിന്റെ ഫലം തിരികെ നൽകേണ്ടത് നിങ്ങളുടെ ആപ്ലിക്കേഷനാണ്. സംഭാഷണത്തിന് വിവിധ ഘട്ടങ്ങളിലുടനീളമുള്ള ചരിത്രം സൂക്ഷിക്കാനാകും; പരമ്പരാഗത thread/run API ആവശ്യമില്ല.
 
-ആപ്പ് ഒരു സുരക്ഷിത പരിസരത്തിൽ ഓടിച്ചാൽ സുരക്ഷയും വർദ്ധിപ്പിക്കും. എന്റർപ്രൈസ് സാഹചര്യങ്ങളിൽ, സാധാരണയായി പ്രവർത്തന സംവിധാനങ്ങളിൽ നിന്നുള്ള ഡാറ്റ എടുക്കുകയും ട്രാൻസ്ഫോം ചെയ്യുകയും ചെയ്ത് യുസർ-ഫ്രണ്ട്‌ളി സ്‌കീമയുള്ള ഒരു റീഡ്-ഓൺലീ ഡാറ്റാബേസിലേക്കോ ഡാറ്റാത്തോരാഹയില്‍ എത്തിക്കുന്നു. ഈ സമീപനം ഡാറ്റയെ സുരക്ഷിതമാക്കുകയും പ്രകടനക്ഷമതക്കും ആക്സസിബിലിറ്റിക്കും ഒപ്റ്റിമൈസുചെയ്യുകയും ആപ്പിന് പരിമിതമായ, റീഡ്-ഓൺലി ആക്‌സസ് നൽകുകയും ചെയ്യുന്നു.
+Contoso-യിലെ ഒരു സെയിൽസ് അനലിസ്റ്റിനെ സങ്കൽപ്പിക്കുക. പ്രാദേശിക ഫംഗ്ഷന് അംഗീകൃത വിൽപ്പന കണക്കുകൾ വീണ്ടെടുക്കാനാകും. തുടർന്ന്, അനലിസ്റ്റിന്റെ വർക്ക്‌സ്റ്റേഷനിൽ മോഡൽ സൃഷ്ടിച്ച കോഡ് പ്രവർത്തിപ്പിക്കാതെ, ഒരു ഹോസ്റ്റ് ചെയ്ത ടൂളിന് ആ കണക്കുകൾ വിശകലനം ചെയ്യാനാകും.
 
-## Sample Codes
+![പ്രവർത്തനത്തിലുള്ള ഏജന്റിക് സേവനം](../../../translated_images/ml/agent-service-in-action.34fb465c9a84659e.webp)
+
+താഴെയുള്ള ഉദാഹരണം സിന്തറ്റിക് കണക്കുകൾ ഉപയോഗിച്ച് വിശകലന ഘട്ടം മാത്രം കാണിക്കുന്നു. സ്ഥിരമായ ഏജന്റ് സൃഷ്ടിക്കാതെ, പ്രോജക്റ്റിന്റെ Responses API-യെ നേരിട്ട് വിളിക്കുന്നു. [Code Interpreter](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/code-interpreter) പിന്തുണയ്ക്കുന്ന മോഡലും മേഖലയും ആവശ്യമാണ്; കൂടാതെ പ്രത്യേക കണ്ടെയ്‌നർ ചാർജും ഈടാക്കിയേക്കാം. ഇത് **ആവശ്യമില്ല** ഈ പാഠത്തിലെ നോട്ട്ബുക്കിന്.
+
+```python
+import os
+
+from azure.ai.projects import AIProjectClient
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
+
+load_dotenv()
+credential = AzureCliCredential(tenant_id=os.getenv("AZURE_TENANT_ID") or "")
+with AIProjectClient(endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"], credential=credential) as project:
+    with project.get_openai_client() as client:
+        response = client.responses.create(
+            model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+            tools=[{"type": "code_interpreter", "container": {"type": "auto"}}],
+            input="Use Python to calculate the mean of these quarterly sales figures: 120, 135, 128, 157.",
+        )
+        print(response.output_text)
+```
+
+## വിശ്വസനീയമായ AI ഏജന്റുകൾ നിർമ്മിക്കാൻ ടൂൾ ഉപയോഗ ഡിസൈൻ പാറ്റേൺ ഉപയോഗിക്കുമ്പോൾ എന്തെല്ലാം പ്രത്യേക പരിഗണനകൾ വേണം?
+
+LLM-കൾ സൃഷ്ടിക്കുന്ന SQL-നെക്കുറിച്ചുള്ള ഒരു പൊതുവായ ആശങ്ക സുരക്ഷയാണ്; പ്രത്യേകിച്ച് SQL ഇൻജക്ഷൻ അല്ലെങ്കിൽ ഡാറ്റാബേസ് നീക്കംചെയ്യൽ, കൃത്രിമം കാണിക്കൽ തുടങ്ങിയ ക്ഷുദ്രപ്രവർത്തനങ്ങളുടെ അപകടസാധ്യത. ഈ ആശങ്കകൾ ന്യായമാണെങ്കിലും, ഡാറ്റാബേസ് ആക്‌സസ് അനുമതികൾ ശരിയായി ക്രമീകരിക്കുന്നതിലൂടെ ഫലപ്രദമായി കുറയ്ക്കാനാകും. മിക്ക ഡാറ്റാബേസുകളിലും ഇതിനായി ഡാറ്റാബേസ് റീഡ്-ഓൺലി ആയി ക്രമീകരിക്കണം. PostgreSQL അല്ലെങ്കിൽ Azure SQL പോലുള്ള ഡാറ്റാബേസ് സേവനങ്ങൾക്ക്, ആപ്പിന് റീഡ്-ഓൺലി (SELECT) റോൾ നൽകണം.
+
+ആപ്പ് സുരക്ഷിതമായ പരിതസ്ഥിതിയിൽ പ്രവർത്തിപ്പിക്കുന്നത് സംരക്ഷണം കൂടുതൽ മെച്ചപ്പെടുത്തും. എന്റർപ്രൈസ് സാഹചര്യങ്ങളിൽ, പ്രവർത്തന സിസ്റ്റങ്ങളിൽ നിന്നുള്ള ഡാറ്റ സാധാരണയായി വേർതിരിച്ചെടുത്ത്, ഉപയോക്തൃസൗഹൃദമായ സ്കീമയുള്ള റീഡ്-ഓൺലി ഡാറ്റാബേസിലേക്കോ ഡാറ്റാ വെയർഹൗസിലേക്കോ മാറ്റുന്നു. ഇതിലൂടെ ഡാറ്റ സുരക്ഷിതവും പ്രകടനത്തിനും ലഭ്യതയ്ക്കും അനുയോജ്യവുമാണെന്ന് ഉറപ്പാക്കുന്നു; കൂടാതെ ആപ്പിന് നിയന്ത്രിതമായ റീഡ്-ഓൺലി ആക്‌സസ് മാത്രമേ ലഭിക്കൂ.
+
+## മാതൃകാ കോഡുകൾ
+
+പൂർത്തിയാക്കുക [Foundry നോട്ട്ബുക്ക് സജ്ജീകരണം](../00-course-setup/README.md#verify-your-setup). Python നോട്ട്ബുക്ക് പ്രാദേശിക ടൂൾ ഫംഗ്ഷനുകൾ ഉപയോഗിക്കുന്നു; ഇതിന് റിമോട്ട് ടൂൾ സെർവറോ മോഡൽ API കീ-യോ ആവശ്യമില്ല.
 
 - Python: [Agent Framework](./code_samples/04-python-agent-framework.ipynb)
 - .NET: [Agent Framework](./code_samples/04-dotnet-agent-framework.md)
 
-## Got More Questions about the Tool Use Design Patterns?
+## ടൂൾ ഉപയോഗ ഡിസൈൻ പാറ്റേണുകളെക്കുറിച്ച് കൂടുതൽ ചോദ്യങ്ങളുണ്ടോ?
 
-Join the [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) to meet with other learners, attend office hours and get your AI Agents questions answered.
+ചേരുക [Microsoft Foundry Discord-ിൽ](https://discord.com/invite/ATgtXmAS5D) മറ്റ് പഠിതാക്കളുമായി ബന്ധപ്പെടാനും, ഓഫീസ് അവേഴ്‌സിൽ പങ്കെടുക്കാനും, AI ഏജന്റുകളെക്കുറിച്ചുള്ള നിങ്ങളുടെ ചോദ്യങ്ങൾക്ക് ഉത്തരം നേടാനും.
 
-## Additional Resources
+## കൂടുതൽ വിഭവങ്ങൾ
 
-- <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Azure AI Agents Service Workshop</a>
-- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Contoso Creative Writer Multi-Agent Workshop</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agent Framework Overview</a>
+- <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Azure AI Agents Service വർക്ക്‌ഷോപ്പ്</a>
+- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Contoso Creative Writer മൾട്ടി-ഏജന്റ് വർക്ക്‌ഷോപ്പ്</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework അവലോകനം</a>
 
-## Previous Lesson
+## ഈ ഏജന്റിനെ സ്മോക്ക്-ടെസ്റ്റ് ചെയ്യൽ (ഐച്ഛികം)
 
-[Understanding Agentic Design Patterns](../03-agentic-design-patterns/README.md)
+ഏജന്റുകളെ വിന്യസിക്കാൻ പഠിച്ച ശേഷം [പാഠം 16](../16-deploying-scalable-agents/README.md)ൽ, ഈ പാഠത്തിലെ ഏജന്റിന്റെ `TravelToolAgent` (അത് ഇപ്പോഴും ഉപകരണങ്ങൾ വിളിച്ച് ഉത്തരം നൽകുന്നുണ്ടോ?) ഉപയോഗിച്ച് സ്മോക്ക്-ടെസ്റ്റ് ചെയ്യാം [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json)എന്നതിനെക്കുറിച്ച് കാണുക [`tests/README.md`](../tests/README.md) ഇത് എങ്ങനെ പ്രവർത്തിപ്പിക്കാമെന്ന്.
 
-## Next Lesson
+## മുമ്പത്തെ പാഠം
+
+[ഏജന്റിക് ഡിസൈൻ പാറ്റേണുകൾ മനസ്സിലാക്കൽ](../03-agentic-design-patterns/README.md)
+
+## അടുത്ത പാഠം
+
 [ഏജന്റിക് RAG](../05-agentic-rag/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-ഡിസ്‌ക്ലെയിമർ:
-ഈ ഡോക്യുമെന്റ് AI പരിഭാഷാ സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് യന്ത്രപരിഭാഷ ചെയ്തതാണ്. ഞങ്ങൾ കൃത്യതയ്ക്ക് ശ്രമിച്ചിട്ടുണ്ടെങ്കിലും, യന്ത്രപരിഭാഷകളിൽ പിശകുകൾ അല്ലെങ്കിൽ തെറ്റായ വിവർത്തനങ്ങൾ ഉണ്ടായേക്കാമെന്ന് ദയവായി ശ്രദ്ധിക്കുക. മാതൃഭാഷയിലുള്ള മൂല ദസ്താവേയം ആധാരമുള്ളതായാണ് പരിഗണിക്കപ്പെടേണ്ടത്. നിർണ്ണായകമായ വിവരങ്ങൾക്ക് പ്രൊഫഷണൽ മനുഷ്യ പരിഭാഷ ശുപാർശ ചെയ്യുന്നു. ഈ പരിഭാഷ ഉപയോഗിച്ചതിൽ നിന്നുണ്ടാകുന്ന ഏതൊരു തെറ്റിദ്ധാരണത്തിനും അല്ലെങ്കിൽ തെറ്റായ വ്യാഖ്യാനത്തിനും ഞങ്ങൾ ഉത്തരവാദിത്വം വഹിക്കുന്നില്ല.
+**അറിയിപ്പ്**:
+ഈ രേഖ AI പരിഭാഷാ സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് പരിഭാഷപ്പെടുത്തിയതാണ്. ഞങ്ങൾ കൃത്യതയ്ക്കായി ശ്രമിക്കുന്നുവെങ്കിലും, ഓട്ടോമേറ്റഡ് പരിഭാഷകളിൽ പിഴവുകൾ അല്ലെങ്കിൽ തെറ്റായ വിവരങ്ങൾ ഉണ്ടാകാൻ സാധ്യതയുണ്ട്. അതിന്റെ സ്വാഭാവിക ഭാഷയിലുള്ള അസൽ രേഖയാണ് പ്രാമാണികമായ ഉറവിടമായി പരിഗണിക്കേണ്ടത്. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ പരിഭാഷ ശുപാർശ ചെയ്യുന്നു. ഈ പരിഭാഷ ഉപയോഗിച്ച് ഉണ്ടാകുന്ന തെറ്റിദ്ധാരണകൾ അല്ലെങ്കിൽ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കായി ഞങ്ങൾ ഉത്തരവാദികളല്ല.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

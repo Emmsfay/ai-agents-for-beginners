@@ -1,33 +1,37 @@
-# 🎯 التخطيط وأنماط التصميم باستخدام نماذج GitHub (.NET)
+# 🎯 أنماط التخطيط والتصميم باستخدام Microsoft Foundry (Responses API) (.NET)
 
-## 📋 أهداف التعلم
+## 📋 أهداف التعلّم
 
-يستعرض هذا الدفتر أنماط التخطيط والتصميم على مستوى المؤسسات لبناء وكلاء ذكيين باستخدام إطار عمل Microsoft Agent في .NET مع نماذج GitHub. ستتعلم كيفية إنشاء وكلاء يمكنهم تفكيك المشكلات المعقدة، تخطيط حلول متعددة الخطوات، وتنفيذ سير عمل متقدم باستخدام ميزات .NET على مستوى المؤسسات.
+يوضّح هذا الدفتر أنماط التخطيط والتصميم بمستوى المؤسسات لبناء وكلاء أذكياء باستخدام Microsoft Agent Framework في .NET مع Microsoft Foundry (Responses API). ستتعلّم إنشاء وكلاء قادرين على تقسيم المشكلات المعقدة، والتخطيط لحلول متعددة الخطوات، وتنفيذ مهام سير عمل متطورة باستخدام ميزات .NET المخصصة للمؤسسات.
 
-## ⚙️ المتطلبات والإعداد
+## ⚙️ المتطلبات الأساسية والإعداد
+
+تعمل الوكلاء في هذا النموذج ضمن العملية. وهي تستدعي Responses API الخاصة بالمشروع للاستدلال بالنموذج؛ وليست إصدارات وكلاء مسجّلة في Foundry. تشير حزم SDK المثبّتة إلى أن بعض أنواع Responses والأدوات تجريبية؛ وتتيح الأمثلة هذه التشخيصات صراحةً.
 
 **بيئة التطوير:**
-- .NET 9.0 SDK أو أعلى
-- Visual Studio 2022 أو VS Code مع إضافة C#
-- الوصول إلى واجهة برمجة تطبيقات نماذج GitHub
+- .NET 10 SDK أو إصدار أحدث
+- Visual Studio مع دعم .NET 10 أو VS Code مع ملحق C#
+- اشتراك Azure يتضمن مشروع Microsoft Foundry ونشرًا لنموذج يدعم Responses
+- Azure CLI — سجّل الدخول باستخدام `az login`
 
 **التبعيات المطلوبة:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="9.9.0" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="9.9.0-preview.1.25458.4" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**تكوين البيئة (ملف .env):**
+**إعدادات البيئة (ملف .env):**
 ```env
-GITHUB_TOKEN=your_github_personal_access_token
-GITHUB_ENDPOINT=https://models.inference.ai.azure.com
-GITHUB_MODEL_ID=gpt-4o-mini
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-## تشغيل الكود
+## تشغيل التعليمات البرمجية
 
-يتضمن هذا الدرس تنفيذ تطبيق ملف واحد في .NET. لتشغيله:
+يتضمن هذا الدرس تطبيق .NET أحادي الملف. لتشغيله:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -37,27 +41,27 @@ chmod +x 07-dotnet-agent-framework.cs
 ./07-dotnet-agent-framework.cs
 ```
 
-أو استخدم أمر dotnet run:
+أو استخدم الأمر dotnet run:
 
 ```bash
 dotnet run 07-dotnet-agent-framework.cs
 ```
 
-## تنفيذ الكود
+## تنفيذ التعليمات البرمجية
 
-التنفيذ الكامل متوفر في `07-dotnet-agent-framework.cs`، والذي يوضح:
+يتوفر التنفيذ الكامل في `07-dotnet-agent-framework.cs`، وهو يوضّح ما يلي:
 
-- تحميل تكوين البيئة باستخدام DotNetEnv
-- إعداد عميل OpenAI لنماذج GitHub
-- تعريف نماذج بيانات منظمة (Plan وTravelPlan) مع تسلسل JSON
-- إنشاء وكيل ذكاء اصطناعي مع مخرجات منظمة باستخدام مخطط JSON
-- تنفيذ طلبات التخطيط مع استجابات آمنة من النوع
+- تحميل إعدادات البيئة باستخدام DotNetEnv
+- إعداد عميل Microsoft Foundry وإنشاء وكيل ذكاء اصطناعي باستخدام `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
+- تعريف نماذج بيانات منظّمة (Plan وTravelPlan) مع تسلسل JSON
+- إنشاء وكيل ذكاء اصطناعي بمخرجات منظّمة باستخدام مخطط JSON
+- تنفيذ طلبات التخطيط باستجابات آمنة الأنواع
 
-## المفاهيم الرئيسية
+## المفاهيم الأساسية
 
-### التخطيط المنظم باستخدام نماذج آمنة النوع
+### التخطيط المنظّم باستخدام نماذج آمنة الأنواع
 
-يستخدم الوكيل فئات C# لتعريف هيكل مخرجات التخطيط:
+يستخدم الوكيل فئات C# لتحديد بنية مخرجات التخطيط:
 
 ```csharp
 public class Plan
@@ -79,17 +83,22 @@ public class TravelPlan
 }
 ```
 
-### مخطط JSON للمخرجات المنظمة
+### مخطط JSON للمخرجات المنظّمة
 
-تم إعداد الوكيل لإرجاع استجابات تتطابق مع مخطط TravelPlan:
+تم إعداد الوكيل لإرجاع استجابات تطابق مخطط TravelPlan:
 
 ```csharp
-ChatClientAgentOptions agentOptions = new(name: AGENT_NAME, instructions: AGENT_INSTRUCTIONS)
+ChatClientAgentOptions agentOptions = new()
 {
+    Name = AGENT_NAME,
     ChatOptions = new()
     {
+        Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
-            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
+            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan), inferenceOptions: new()
+            {
+                TransformOptions = new() { DisallowAdditionalProperties = true, RequireAllProperties = true }
+            }),
             schemaName: "TravelPlan",
             schemaDescription: "Travel Plan with main_task and subtasks")
     }
@@ -98,20 +107,22 @@ ChatClientAgentOptions agentOptions = new(name: AGENT_NAME, instructions: AGENT_
 
 ### تعليمات وكيل التخطيط
 
-يعمل الوكيل كمنسق، حيث يوزع المهام على وكلاء فرعيين متخصصين:
+يتلقى المخطِّط تعليمات التوجيه عبر `ChatOptions.Instructions` ويستخدمها لإسناد المهام الفرعية إلى الوكلاء المدرجين أدناه.
 
-- FlightBooking: لحجز الرحلات الجوية وتقديم معلومات الرحلات
-- HotelBooking: لحجز الفنادق وتقديم معلومات الفنادق
-- CarRental: لحجز السيارات وتقديم معلومات تأجير السيارات
-- ActivitiesBooking: لحجز الأنشطة وتقديم معلومات الأنشطة
+- FlightBooking: لحجز الرحلات وتقديم معلومات عنها
+- HotelBooking: لحجز الفنادق وتقديم معلومات عنها
+- CarRental: لحجز السيارات وتقديم معلومات عن استئجارها
+- ActivitiesBooking: لحجز الأنشطة وتقديم معلومات عنها
 - DestinationInfo: لتقديم معلومات عن الوجهات
-- DefaultAgent: لمعالجة الطلبات العامة
+- DefaultAgent: للتعامل مع الطلبات العامة
 
 ## المخرجات المتوقعة
 
-عند تشغيل الوكيل مع طلب تخطيط للسفر، سيقوم بتحليل الطلب وإنشاء خطة منظمة مع تعيين المهام المناسبة للوكلاء المتخصصين، بتنسيق JSON يتوافق مع مخطط TravelPlan.
+عند تشغيل الوكيل مع طلب تخطيط رحلة، سيحلّل الطلب وينشئ خطة منظّمة تتضمن إسناد المهام المناسبة إلى وكلاء متخصصين، بتنسيق JSON متوافق مع مخطط TravelPlan.
 
 ---
 
-**إخلاء المسؤولية**:  
-تم ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى لتحقيق الدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي. للحصول على معلومات حاسمة، يُوصى بالترجمة البشرية الاحترافية. نحن غير مسؤولين عن أي سوء فهم أو تفسيرات خاطئة تنشأ عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**تنويه**:
+تمت ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى للدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي والمعتمد. للمعلومات الهامة، يُنصح بالاستعانة بترجمة بشرية محترفة. نحن غير مسؤولين عن أي سوء فهم أو تفسير ناتج عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

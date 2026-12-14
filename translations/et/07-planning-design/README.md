@@ -1,55 +1,55 @@
 [![Planeerimise disainimuster](../../../translated_images/et/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
 
-> _(Klõpsa ülaloleval pildil, et vaadata selle õppetundi videot)_
+> _(Selle õppetunni video vaatamiseks klõpsake ülaloleval pildil)_
 
-# Planeerimise disainimuster
+# Planeerimise disain
 
 ## Sissejuhatus
 
-Selles õppetükis käsitletakse
+Selles õppetunnis käsitletakse järgmist:
 
-* Selge üldeesmärgi määratlemist ja keeruka ülesande jagamist hallatavateks osadeks.
-* Struktureeritud väljundi kasutamist usaldusväärsemate ja masinloetavamate vastuste saamiseks.
-* Sündmuspõhise lähenemise rakendamist dünaamiliste ülesannete ja ootamatute sisendite käsitlemiseks.
+* Selge üldise eesmärgi määratlemine ja keeruka ülesande jagamine hallatavateks ülesanneteks.
+* Struktureeritud väljundi kasutamine töökindlamate ja masinloetavate vastuste saamiseks.
+* Sündmustepõhise lähenemise rakendamine dünaamiliste ülesannete ja ootamatu sisendi käsitlemiseks.
 
 ## Õpieesmärgid
 
-Pärast selle õppetüki lõpetamist mõistate järgmisi punkte:
+Pärast selle õppetunni läbimist oskate:
 
-* Määratleda ja seada AI-agendi üldeesmärk, tagades, et see teab selgelt, mida tuleb saavutada.
-* Jaotada keerukas ülesanne hallatavateks alatöödeks ja organiseerida need loogiliseks jada.
-* Varustada agendid õigete tööriistadega (nt otsingutööriistad või andmeanalüüsi tööriistad), otsustada, millal ja kuidas neid kasutada, ning käsitleda tekkivaid ootamatuid olukordi.
-* Hinnata alatööde tulemusi, mõõta jõudlust ja iteratiivselt tegutseda lõpptulemuse parandamiseks.
+* Määratleda tehisintellekti agendi üldise eesmärgi ja selle seada, tagades, et agent teab selgelt, mida tuleb saavutada.
+* Jaotada keeruka ülesande hallatavateks alamülesanneteks ja korraldada need loogilisse järjekorda.
+* Varustada agendid sobivate tööriistadega (nt otsingutööriistad või andmeanalüütika tööriistad), otsustada, millal ja kuidas neid kasutatakse, ning lahendada tekkivaid ootamatuid olukordi.
+* Hinnata alamülesannete tulemusi, mõõta jõudlust ja korrata tegevusi lõpliku väljundi täiustamiseks.
 
-## Üldeesmärgi määratlemine ja ülesande jagamine
+## Üldise eesmärgi määratlemine ja ülesande osadeks jaotamine
 
 ![Eesmärkide ja ülesannete määratlemine](../../../translated_images/et/defining-goals-tasks.d70439e19e37c47a.webp)
 
-Enamik reaalmaailma ülesandeid on liiga keerulised, et neid ühe sammuna lahendada. AI-agendil peab olema lühike eesmärk, mis juhib selle planeerimist ja tegevusi. Näiteks vaadake eesmärki:
+Enamik päriselulisi ülesandeid on liiga keerukad, et neid ühe sammuga lahendada. Tehisintellekti agent vajab planeerimise ja tegevuse suunamiseks lühidat eesmärki. Vaatleme näiteks järgmist eesmärki:
 
-    "Genereeri 3-päevane reisiplaan."
+    "Generate a 3-day travel itinerary."
 
-Kuigi seda on lihtne sõnastada, vajab see siiski täpsustamist. Mida selgem on eesmärk, seda paremini saab agent (ja kõik inimkaasautorid) keskenduda õige tulemuse saavutamisele, näiteks põhjaliku reisiplaani loomisele lennuvalikute, hotelli soovituste ja tegevuste ettepanekutega.
+Ehkki seda on lihtne sõnastada, vajab see siiski täpsustamist. Mida selgem on eesmärk, seda paremini saavad agent (ja võimalikud inimkaastöötajad) keskenduda õige tulemuse saavutamisele, näiteks põhjaliku reisikava koostamisele, mis sisaldab lennuvariante, hotellisoovitusi ja tegevusettepanekuid.
 
-### Ülesande dekompositsioon
+### Ülesande osadeks jaotamine
 
-Suured või keerukad ülesanded muutuvad hallatavamaks, kui need jagada väiksemateks, eesmärgipõhiseks alatöödeks.
-Reisiplaani näite puhul võiks eesmärgi jagada järgmistesse alatöödesse:
+Suured või keerukad ülesanded muutuvad hallatavamaks, kui need jagada väiksemateks, eesmärgipõhisteks alamülesanneteks.
+Reisikava näite puhul võiks eesmärgi jaotada järgmiselt:
 
-* Lennukate broneerimine
+* Lennupiletite broneerimine
 * Hotelli broneerimine
-* Autorenti
-* Personaliseerimine
+* Autorent
+* Isikupärastamine
 
-Iga alatööga saab tegeleda pühendatud agendid või protsessid. Üks agent võib spetsialiseeruda parimate lennipakkumiste otsimisele, teine keskenduda hotellibroneeringutele jne. Koordineeriv või „järgmine“ agent saab seejärel need tulemused kokku panna üheks sidusaks reisiplaaniks lõppkasutajale.
+Seejärel saab iga alamülesande lahendada selleks määratud agent või protsess. Üks agent võib spetsialiseeruda parimate lennupakkumiste otsimisele, teine keskenduda hotellide broneerimisele jne. Koordineeriv ehk „järgmise etapi” agent saab seejärel tulemused kokku panna ühtseks reisikavaks, mis esitatakse lõppkasutajale.
 
-See modulaarne lähenemine võimaldab ka järkjärgulisi täiustusi. Näiteks võite lisada spetsialiseerunud agente toidusoovituste või kohalike tegevuste ettepanekute jaoks ja täiustada reisiplaani aja jooksul.
+See modulaarne lähenemine võimaldab ka järk-järgult täiustada. Näiteks võite lisada toidusoovitustele või kohalike tegevuste soovitustele spetsialiseerunud agente ning reisikava aja jooksul täiustada.
 
 ### Struktureeritud väljund
 
-Suurkeelemudelid (LLM-id) saavad genereerida struktureeritud väljundeid (nt JSON), mida on lihtsam edasiste agentide või teenuste jaoks töödelda. See on eriti kasulik mitmeagendilises kontekstis, kus pärast planeerimise väljundi saamist saab neid ülesandeid ellu viia.
+Suured keelemudelid (LLM-id) saavad genereerida struktureeritud väljundit (nt JSON), mida järgmise etapi agendid või teenused saavad hõlpsamini parsida ja töödelda. See on eriti kasulik mitme agendiga keskkonnas, kus saame pärast planeerimisväljundi saamist nende ülesannetega edasi tegeleda.
 
-Järgmine Python'i näide demonstreerib lihtsat planeerimisagenti, mis jagab eesmärgi alatöödeks ja genereerib struktureeritud plaani:
+Järgmine Pythoni koodinäide demonstreerib lihtsat planeerimisagenti, mis jaotab eesmärgi alamülesanneteks ja genereerib struktureeritud plaani:
 
 ```python
 from pydantic import BaseModel
@@ -59,7 +59,7 @@ import json
 import os
 from typing import Optional
 from pprint import pprint
-from agent_framework.azure import AzureAIProjectAgentProvider
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
 class AgentEnum(str, Enum):
@@ -71,19 +71,23 @@ class AgentEnum(str, Enum):
     DefaultAgent = "default_agent"
     GroupChatManager = "group_chat_manager"
 
-# Reisi alamülesande mudel
+# Travel SubTask Model
 class TravelSubTask(BaseModel):
     task_details: str
-    assigned_agent: AgentEnum  # Soovime ülesande agendile määrata
+    assigned_agent: AgentEnum  # we want to assign the task to the agent
 
 class TravelPlan(BaseModel):
     main_task: str
     subtasks: List[TravelSubTask]
     is_greeting: bool
 
-provider = AzureAIProjectAgentProvider(credential=AzureCliCredential())
+provider = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
 
-# Määratle kasutaja sõnum
+# Define the user message
 system_prompt = """You are a planner agent.
     Your job is to decide which agents to run based on the user's request.
     Provide your response in JSON format with the following structure:
@@ -107,17 +111,17 @@ response_content = response.output_text
 pprint(json.loads(response_content))
 ```
 
-### Planeerimisagent mitmeagendilise orkestreerimisega
+### Planeerimisagent mitme agendi orkestreerimisega
 
-Selles näites võtab semantiline marsruudiagent kasutaja päringu (nt "Vajan oma reisile hotelliplaani.").
+Selles näites saab semantilise ruuteri agent kasutajalt päringu (nt „Vajan oma reisiks hotelli plaani.”).
 
-Planeerija teeb seejärel:
+Seejärel planeerija:
 
-* Saab Hotelliplaani: Planeerija võtab kasutaja sõnumi ja, tuginedes süsteemi promptile (sh saadaval olevate agentide detailidele), genereerib struktureeritud reisiplaani.
-* Loetleb agentid ja nende tööriistad: Agendiregister sisaldab agentide loendit (nt lennu, hotelli, autorendi ja tegevuste jaoks) koos funktsioonide või tööriistadega, mida nad pakuvad.
-* Suunab plaani vastavatele agentidele: Olenevalt alatööde arvust saadab planeerija sõnumi kas otse pühendatud agendile (ühe ülesandega stsenaariumide puhul) või koordineerib mitmeagendilist koostööd grupivestluse halduri kaudu.
-* Kokkuvõtab tulemuse: Lõpuks võtab planeerija genereeritud plaani kokku selguse jaoks.
-Järgmine Python'i koodinäide illustreerib neid samme:
+* Võtab vastu hotelliplaani: planeerija kasutab kasutaja sõnumit ja loob süsteemiviiba (mis sisaldab teavet saadaolevate agentide kohta) alusel struktureeritud reisiplaani.
+* Loetleb agendid ja nende tööriistad: agentide register sisaldab agentide loendit (nt lendude, hotellide, autorendi ja tegevuste jaoks) koos nende pakutavate funktsioonide või tööriistadega.
+* Suunab plaani vastavatele agentidele: olenevalt alamülesannete arvust saadab planeerija sõnumi kas otse spetsiaalsele agendile (ühe ülesandega stsenaariumide puhul) või koordineerib mitme agendi koostööd grupivestluse halduri kaudu.
+* Võtab tulemuse kokku: lõpuks võtab planeerija loodud plaani selguse huvides kokku.
+Järgmine Pythoni koodinäide illustreerib neid samme:
 
 ```python
 
@@ -135,11 +139,11 @@ class AgentEnum(str, Enum):
     DefaultAgent = "default_agent"
     GroupChatManager = "group_chat_manager"
 
-# Reisi alamülesande mudel
+# Travel SubTask Model
 
 class TravelSubTask(BaseModel):
     task_details: str
-    assigned_agent: AgentEnum # me tahame ülesande agendile määrata
+    assigned_agent: AgentEnum # we want to assign the task to the agent
 
 class TravelPlan(BaseModel):
     main_task: str
@@ -149,16 +153,20 @@ import json
 import os
 from typing import Optional
 
-from agent_framework.azure import AzureAIProjectAgentProvider
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-# Loo klient
+# Create the client
 
-provider = AzureAIProjectAgentProvider(credential=AzureCliCredential())
+provider = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
 
 from pprint import pprint
 
-# Määra kasutaja sõnum
+# Define the user message
 
 system_prompt = """You are a planner agent.
     Your job is to decide which agents to run based on the user's request.
@@ -176,12 +184,12 @@ response = client.create_response(input=user_message, instructions=system_prompt
 
 response_content = response.output_text
 
-# Trüki vastuse sisu pärast selle laadimist JSON-ina
+# Print the response content after loading it as JSON
 
 pprint(json.loads(response_content))
 ```
 
-Mis järgneb, on väljund eelmisest koodist ja seda struktureeritud väljundit saate seejärel kasutada suunamaks `assigned_agent`-ile ja reisiplaani kokkuvõtmiseks lõppkasutajale.
+Järgnevalt on esitatud eelmise koodi väljund; seejärel saate kasutada seda struktureeritud väljundit, et suunata see `assigned_agent` juurde ja teha reisiplaan lõppkasutajale kokkuvõtlikult teatavaks.
 
 ```json
 {
@@ -212,20 +220,21 @@ Mis järgneb, on väljund eelmisest koodist ja seda struktureeritud väljundit s
 }
 ```
 
-Näide märkmikust eelneva koodinäitega on saadaval [siin](07-python-agent-framework.ipynb).
+Viige lõpule [Foundry märkmiku seadistamine](../00-course-setup/README.md#verify-your-setup) ja käivitage seejärel [planeerimise märkmik](./code_samples/07-python-agent-framework.ipynb). Selle broneerimistööriistad on simuleeritud; reisiteenuse mandaatandmeid pole vaja.
 
 ### Iteratiivne planeerimine
 
-Mõned ülesanded nõuavad edasi-tagasi või ümberplaneerimist, kus ühe alatöö tulemus mõjutab järgmist. Näiteks kui agent avastab lennu broneerimisel ootamatu andmevormingut, võib ta enne hotellibroneeringute juurde liikumist oma strateegiat kohandada.
+Mõned ülesanded nõuavad edasi-tagasi suhtlust või ümberplaneerimist, mille puhul ühe alamülesande tulemus mõjutab järgmist. Näiteks kui agent avastab lennupiletite broneerimisel ootamatu andmevormingu, võib tal olla vaja strateegiat kohandada enne hotellide broneerimisega jätkamist.
 
-Lisaks võib kasutaja tagasiside (nt inimene otsustab, et eelistab varasemat lendu) käivitada osalise ümberplaneerimise. See dünaamiline, iteratiivne lähenemine tagab, et lõplik lahendus vastab reaalse maailma piirangutele ja muutuvale kasutaja eelistustele.
+Lisaks võib kasutaja tagasiside (nt inimese otsus, et ta eelistab varasemat lendu) käivitada osalise ümberplaneerimise. Selline dünaamiline ja iteratiivne lähenemine tagab, et lõplik lahendus vastab päriselu piirangutele ja kasutaja muutuvatele eelistustele.
 
-Näiteks kood
+nt koodinäide
 
 ```python
-from agent_framework.azure import AzureAIProjectAgentProvider
+import os
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
-#.. sama mis eelmine kood ja edasta kasutaja ajalugu ning praegune plaan
+#.. same as previous code and pass on the user history, current plan
 
 system_prompt = """You are a planner agent to optimize the
     Your job is to decide which agents to run based on the user's request.
@@ -244,34 +253,34 @@ response = client.create_response(
     instructions=system_prompt,
     context=f"Previous travel plan - {TravelPlan}",
 )
-# .. planeeri uuesti ja saada ülesanded vastavatele agentidele
+# .. re-plan and send the tasks to respective agents
 ```
 
-Põhjalikuma planeerimise jaoks vaata Magnetic One <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Blogipostitus</a>, mis käsitleb keerukate ülesannete lahendamist.
+Põhjalikumaks planeerimiseks vaadake Magnetic One’i <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">blogipostitust</a> keerukate ülesannete lahendamise kohta.
 
 ## Kokkuvõte
 
-Selles artiklis vaatasime näidet, kuidas luua planeerija, mis suudab dünaamiliselt valida määratletud saadavalolevad agendid. Planeerija väljund dekomponeerib ülesanded ja määrab agentidele, nii et neid saab täita. Eeldatakse, et agentidel on juurdepääs funktsioonidele/tööriistadele, mis on vajalikud ülesande täitmiseks. Lisaks agentidele võite lisada ka teisi mustreid, nagu refleksioon, kokkuvõtja ja ringikäik-vestlus (round robin), et veelgi kohandada.
+Selles artiklis käsitlesime näidet sellest, kuidas luua planeerija, mis saab dünaamiliselt valida määratletud saadaolevaid agente. Planeerija väljund jaotab ülesanded osadeks ja määrab neile agendid, et neid saaks täita. Eeldatakse, et agentidel on juurdepääs ülesande täitmiseks vajalikele funktsioonidele/tööriistadele. Lisaks agentidele saate edasiseks kohandamiseks kaasata ka muid mustreid, nagu refleksioon, kokkuvõtte koostamine ja ringvestlus.
 
-## Lisamaterjalid
+## Täiendavad ressursid
 
-Magentic One - üldine mitmeagendiline süsteem keerukate ülesannete lahendamiseks, mis on saavutanud muljetavaldavaid tulemusi mitmetel keerukatel agendiväljakutsetel. Viide: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. Selles rakenduses loob orkestreerija ülesandespetsiifilised plaanid ja delegeerib need olemasolevatele agentidele. Lisaks planeerimisele kasutab orkestreerija ka jälgimismehhanismi, et monitorida ülesande edenemist ja vajadusel ümberplaneerida.
+Magentic One – üldotstarbeline mitme agendiga süsteem keerukate ülesannete lahendamiseks, mis on saavutanud muljetavaldavaid tulemusi mitmel keerukal agentide võimekuse etalonil. Viide: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. Selles teostuses loob orkestreerija ülesandepõhised plaanid ja delegeerib ülesanded saadaolevatele agentidele. Lisaks planeerimisele kasutab orkestreerija ka jälgimismehhanismi, et jälgida ülesande edenemist ja vajaduse korral plaane ümber teha.
 
-### On veel küsimusi planeerimise disainimustri kohta?
+### Kas teil on planeerimise disainimustri kohta veel küsimusi?
 
-Liitu [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord), et kohtuda teiste õppuritega, osaleda arstiabides (office hours) ja saada vastused oma AI-agentidega seotud küsimustele.
+Liituge [Microsoft Foundry Discordi serveriga](https://discord.com/invite/ATgtXmAS5D), et kohtuda teiste õppijatega, osaleda konsultatsioonitundides ja saada vastused oma tehisintellekti agentide küsimustele.
 
 ## Eelmine õppetund
 
-[Usaldusväärsete AI-agentide loomine](../06-building-trustworthy-agents/README.md)
+[Usaldusväärsete tehisintellekti agentide loomine](../06-building-trustworthy-agents/README.md)
 
 ## Järgmine õppetund
 
-[Mitmeagendi disainimuster](../08-multi-agent/README.md)
+[Mitme agendi disainimuster](../08-multi-agent/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Lahtiütlus:
-See dokument on tõlgitud tehisintellekti tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsuse, palun pange tähele, et automatiseeritud tõlked võivad sisaldada vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Kriitilise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta mis tahes arusaamatuste või valesti tõlgenduste eest, mis võivad tuleneda selle tõlke kasutamisest.
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

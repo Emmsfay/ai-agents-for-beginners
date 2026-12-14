@@ -1,181 +1,183 @@
-## Event Name: Bygg din kod-först-app med Azure AI Agent Service (EMEA/US-erbjudande)
+## Evenemangsnamn: Bygg din kod-först-app med Microsoft Foundry Agent Service (erbjudande för EMEA/USA)
 
-## Description
+## Beskrivning
 
-Azure AI Agent Service är en sömlös kombination av tjänst och SDK som förenklar utvecklingen av robusta AI-drivna lösningar. I den här sessionen får du lära dig hur du bygger din egen kod-först AI-agent med Azure som kan besvara frågor, utföra dataanalyser och integrera externa datakällor. Du kommer också att utforska mer komplexa arkitekturer, inklusive flera agenter som arbetar tillsammans.
+Microsoft Foundry Agent Service är en sömlös kombination av tjänst och SDK som förenklar utvecklingen av robusta AI-drivna lösningar. I den här sessionen får du lära dig hur du bygger din egen kod-först-AI-agent med Azure, som kan besvara frågor, utföra dataanalys och integrera externa datakällor. Du får också utforska mer komplexa arkitekturer, däribland flera agenter som arbetar tillsammans.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25325/>
 
 ---
 
-## Event Name: Förvandla affärsprocesser med multi-agent-AI med Semantic Kernel
+## Evenemangsnamn: Omvandla affärsprocesser med AI med flera agenter och Semantic Kernel
 
-## Description
+## Beskrivning
 
-Upptäck kraften i multi-agent-AI-system genom live-demonstrationer och praktiskt lärande med mönster som group-chat, reflection, selector och swarm. Utnyttja Semantic Kernel Process Framework för att automatisera och skala kritiska affärsprocesser, från kundsupport till projektledning med Python
+Upptäck kraften i AI-system med flera agenter genom livedemonstrationer och praktiskt lärande med mönster som gruppchatt, reflektion, väljare och svärm. Utnyttja Semantic Kernel Process Framework för att automatisera och skala upp viktiga affärsprocesser, från kundsupport till projektledning med Python
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25313/>
 
 ---
 
-## Event Name: Bygga agentiska applikationer med AutoGen v0.4
+## Evenemangsnamn: Bygg agentbaserade program med AutoGen v0.4
 
-## Description
+## Beskrivning
 
-Kom igång med att bygga agenter och multi-agentteam med AutoGen v0.4. Vi kommer att gå igenom en översikt av den nya AutoGen v0.4-arkitekturen och guida dig genom hur du bygger ett multi-agentteam med ett webbaserat användargränssnitt.
+Kom igång med att bygga agenter och team med flera agenter med AutoGen v0.4. Vi går igenom en översikt av den nya AutoGen v0.4-arkitekturen och visar hur du bygger ett team med flera agenter och ett webbaserat användargränssnitt.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25327/>
 
 ---
 
-## Event Name: Prototypa AI-agenter med GitHub Models
+## Evenemangsnamn: Prototypa AI-agenter med GitHub Models
 
-## Description
+## Beskrivning
 
-Tack vare GitHub Models behöver du bara ett GitHub-konto för att bygga din första AI-agent! GitHub Models innehåller kraftfulla modeller som OpenAI gpt-4o, DeepSeek-R1, Llama-3.1 och många fler, redo att testas i playground eller i din kod.
+Tack vare GitHub Models behöver du bara ett GitHub-konto för att bygga din första AI-agent! GitHub Models innehåller kraftfulla modeller som OpenAI gpt-4.1, DeepSeek-R1, Llama-3.1 och många fler, redo att testas i lekplatsen eller i din kod.
 I den här sessionen visar vi hur du ansluter till GitHub Models från Python och sedan bygger agenter med populära Python-paket som PydanticAI, AutoGen och Semantic Kernel.
-Du kan följa med live i GitHub Codespaces eller prova exemplen själv när som helst efter sessionen.
+Du kan följa med i realtid i GitHub Codespaces eller prova exemplen själv när som helst efter sessionen.
+
+> **Meddelande om arkiverad inspelning:** GitHub Models avvecklades i juli 2026. Det här evenemanget beskriver en historisk integration; använd modeller från **Microsoft Foundry** för aktuella projekt.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25481/>
 
 ---
 
-## Event Name: Bygga agenter med en armé av modeller från Azure AI-modellkatalogen
+## Evenemangsnamn: Bygg agenter med en hel uppsättning modeller från Azure AI-modellkatalogen
 
-## Description
+## Beskrivning
 
-Azure AI-modellkatalogen erbjuder ett stort utbud av modeller med olika färdigheter och kapaciteter. Medan du kan använda en färdig modell för att komma igång, kan utvecklare som använder mer sofistikerade arbetsflöden dra nytta av specialiserade modeller för att få jobbet gjort i deras föredragna ramverk. I denna presentation går vi igenom erbjudandet i modellkatalogen och hur du kan bygga agenter som ligger ovanpå en armé av modeller - utan att det kostar dig en förmögenhet.
+Azure AI-modellkatalogen erbjuder ett stort utbud av modeller med olika färdigheter och funktioner. Medan en färdig modell kan hjälpa dig att komma igång, kan utvecklare använda specialiserade modeller i sina valda ramverk när de börjar använda mer avancerade arbetsflöden. I den här presentationen går vi igenom utbudet i modellkatalogen och hur du kan bygga agenter som använder en hel uppsättning modeller – utan att det kostar skjortan.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25328/>
 
 ---
 
-## Event Name: Multi-agent-API med LangGraph och Azure Cosmos DB
+## Evenemangsnamn: API med flera agenter med LangGraph och Azure Cosmos DB
 
-## Description
+## Beskrivning
 
-Uppkomsten av multi-agent-AI-applikationer förändrar hur vi bygger intelligenta system - men hur designar du dem för verklig skalbarhet och prestanda? I denna session tar vi en djupdykning i en produktionsklass multi-agent-applikation byggd med LangGraph för agentorkestrering, FastAPI för ett API-lager och Azure Cosmos DB som ryggrad för state management, vektorlager och transaktionsdata.
+Framväxten av AI-program med flera agenter förändrar hur vi bygger intelligenta system – men hur utformar man dem för skalbarhet och prestanda i verkliga tillämpningar? I den här sessionen går vi på djupet med ett produktionsklart program med flera agenter, byggt med LangGraph för agentorkestrering, FastAPI för ett API-lager och Azure Cosmos DB som grund för tillståndshantering, vektorlagring och transaktionsdata.
 
-Genom en detaljerad kodgenomgång kommer du att se hur man designar och implementerar ett agentdrivet arbetsflöde som sömlöst integrerar retrieval-augmented generation (RAG), minnespersistens och dynamiska statliga övergångar. Vi kommer att täcka:
+Med en detaljerad genomgång av koden får du se hur man utformar och implementerar ett agentdrivet arbetsflöde som sömlöst integrerar retrieval-augmented generation (RAG), beständig minneslagring och dynamiska tillståndsövergångar. Vi går igenom:
 
-Agent collaboration with LangGraph for structured reasoning
-Real-time chat history storage using Azure Cosmos DB - the same database that powers the chat history in ChatGPT, the fastest-growing AI agent application in history
-Vector search for knowledge retrieval with Cosmos DB's native embeddings support
-FastAPI’s async capabilities to keep interactions responsive and scalable
-I slutet av denna session kommer du att ha en tydlig mall för att bygga och distribuera dina egna skalbara, molnbaserade multi-agent-applikationer som utnyttjar kraften i modern AI och molninfrastruktur. Oavsett om du är AI-ingenjör, molnarkitekt eller Python-utvecklare, kommer detta föredrag att förse dig med praktiska insikter och stridsprovade mönster för att bygga nästa generations AI-drivna applikationer
+Agentsamarbete med LangGraph för strukturerat resonemang
+Lagring av chatthistorik i realtid med Azure Cosmos DB – samma databas som driver chatthistoriken i ChatGPT, den snabbast växande AI-agentapplikationen i historien
+Vektorsökning för kunskapshämtning med Cosmos DB:s inbyggda stöd för inbäddningar
+FastAPI:s asynkrona funktioner för att hålla interaktionerna responsiva och skalbara
+När sessionen är slut har du en tydlig plan för att bygga och distribuera egna skalbara, molnbaserade program med flera agenter som drar nytta av modern AI och molninfrastruktur. Oavsett om du är AI-ingenjör, molnarkitekt eller Python-utvecklare får du praktiska insikter och beprövade mönster som hjälper dig att bygga nästa generations AI-drivna program
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25314/>
 
 ---
 
-## Event Name: Din första AI-agent i JS med Azure AI Agent Service
+## Evenemangsnamn: Din första AI-agent i JS med Microsoft Foundry Agent Service
 
-## Description
+## Beskrivning
 
-Lär dig hur du bygger din första AI-agent med JavaScript SDK för Azure AI Agent Service, en fullständigt hanterad plattform som gör utvecklingen enkel. Du får se hur du ställer in den, ansluter verktyg som Azure AI Search och distribuerar en enkel fråge-och-svar-agent. Med en live-demo får du upptäcka hur automatisk verktygsanrop och hanterat state förenklar processen. Perfekt för nybörjare, denna session ger dig praktiska steg och tips för att börja din AI-agentresa med självförtroende.
+Lär dig hur du bygger din första AI-agent med JavaScript-SDK:n för Microsoft Foundry Agent Service, en helt hanterad plattform som gör utvecklingen enkel. Du får se hur du konfigurerar den, ansluter verktyg som Azure AI Search och distribuerar en enkel agent för frågehantering. Med en livedemonstration får du upptäcka hur automatisk verktygsanropning och hanterat tillstånd förenklar processen. Den här sessionen passar perfekt för nybörjare och ger dig praktiska steg och tips för att tryggt komma igång med din AI-agentresa.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25381/>
 
 ---
 
-## Event Name: Prompting är det nya skriptandet: Möt GenAIScript
+## Evenemangsnamn: Promptning är det nya skriptandet: Möt GenAIScript
 
-## Description
+## Beskrivning
 
-jQuery gjorde en gång webbutveckling enklare genom att dölja komplexiteter, vilket gjorde det möjligt för utvecklare att fokusera på att bygga istället för att kämpa med webbläsarens egenheter. Idag står AI-utveckling inför en liknande utmaning. Nya mönster dyker ständigt upp och att hänga med kan vara överväldigande, särskilt när AI-verktyg—särskilt agentiska sådana—blir kraftfullare och mer komplexa. Tänk om du kunde utnyttja banbrytande AI-kapaciteter för att automatisera uppgifter med enkla, välkända JavaScript-abstraktioner? Här kommer GenAIScript—ett sätt att integrera AI i ditt arbetsflöde utan ansträngning, och behandla prompts som återanvändbara kodsnuttar. I detta föredrag kommer vi att utforska hur GenAIScript gör AI-automationsagenter lika intuitiva som att skriva JavaScript, vilket hjälper dig att effektivisera repetitivt arbete utan behov av djup AI-expertis.
+jQuery gjorde en gång webbutveckling enklare genom att abstrahera bort komplexiteten, så att utvecklare kunde fokusera på att bygga i stället för att brottas med webbläsarnas egenheter. I dag står AI-utvecklingen inför en liknande utmaning. Nya mönster dyker ständigt upp och det kan vara överväldigande att hänga med, särskilt eftersom AI-verktyg – i synnerhet agentbaserade sådana – blir allt kraftfullare och mer komplexa. Tänk om du kunde utnyttja banbrytande AI-funktioner för att automatisera uppgifter med enkla och välbekanta JavaScript-abstraktioner? Då kommer GenAIScript – ett sätt att enkelt integrera AI i ditt arbetsflöde genom att behandla promptar som återanvändbara kodsnuttar. I det här föredraget utforskar vi hur GenAIScript gör AI-automatiseringsagenter lika intuitiva som att skriva JavaScript och hjälper dig att effektivisera repetitivt arbete utan att behöva djupgående AI-kunskaper.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25441/>
 
 ---
 
-## Event Name: Kunskapsförstärkta agenter med LlamaIndex.TS
+## Evenemangsnamn: Kunskapsförstärkta agenter med LlamaIndex.TS
 
-## Description
+## Beskrivning
 
-LlamaIndex är känt för att göra det enkelt att bygga Retrieval-Augmented Generation (RAG), men våra ramverk gör det också enkelt att bygga agenter och multi-agent-system! I denna session introducerar vi Workflows, vår grundläggande byggsten för att bygga agentiska system, och bygger en agent som använder RAG och andra verktyg.
+LlamaIndex är känt för att göra det enkelt att bygga Retrieval-Augmented Generation (RAG), men våra ramverk gör det också enkelt att bygga agenter och system med flera agenter! I den här sessionen introducerar vi Workflows, vår grundläggande byggsten för att skapa agentbaserade system, och bygger en agent som använder RAG och andra verktyg.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25440/>
 
 ---
 
-## Event Name: AI-agenter för Java med Microsoft Foundry och GitHub Copilot
+## Evenemangsnamn: AI-agenter för Java med Microsoft Foundry och GitHub Copilot
 
-## Description
+## Beskrivning
 
-I denna session visar vi hur du kan bädda in avancerade AI-agentfunktioner i dina Java-applikationer med Microsoft Foundry, inklusive att sätta projektmål, experimentera med modeller och säkert distribuera produktionsklara lösningar i skala. Under vägen får du lära dig hur GitHub Copilot (i IntelliJ, VS Code och Eclipse) kan effektivisera kodning och promptskapande, medan bästa praxis för modellval, finjustering och agentiska arbetsflöden säkerställer ansvarsfull och effektiv utveckling. Oavsett om du är ny på AI-agenter eller letar efter avancerade tekniker för agentbyggande, kommer denna session att ge dig verktygen för att leverera nästa generations upplevelser med de verktyg du redan känner till.
+I den här sessionen visar vi hur du bäddar in avancerade AI-agentfunktioner i dina Java-program med Microsoft Foundry. Du får bland annat lära dig att sätta projektmål, experimentera med modeller och på ett säkert sätt distribuera produktionsklara lösningar i stor skala. Under tiden får du se hur GitHub Copilot (i IntelliJ, VS Code och Eclipse) kan effektivisera kodning och skapande av promptar, medan bästa praxis för modellval, finjustering och agentbaserade arbetsflöden säkerställer en ansvarsfull och effektiv utveckling. Oavsett om du är nybörjare på AI-agenter eller söker avancerade tekniker för att bygga agenter får du i den här sessionen kunskaperna som krävs för att skapa nästa generations upplevelser med de verktyg du redan känner till.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25336/>
 
 ---
 
-## Event Name: Bygga Java AI-agenter med LangChain4j och dynamiska sessioner
+## Evenemangsnamn: Bygg Java-AI-agenter med LangChain4j och dynamiska sessioner
 
-## Description
+## Beskrivning
 
-Lås upp potentialen i AI-agenter i dina Java-applikationer genom att kombinera LangChain4j med Azure Container Apps (ACA) dynamiska sessioner anslutna till Azure AI-tjänster. Denna session visar ett praktiskt exempel på att bygga en agent som kan interagera med en fjärrmiljö, inklusive filhantering. Lär dig hur du definierar anpassade verktyg, integrerar dem i agentarbetsflöden och utnyttjar Azures skalbara infrastruktur för att distribuera intelligenta, dynamiska lösningar.
+Ta vara på potentialen hos AI-agenter i dina Java-program genom att kombinera LangChain4j med dynamiska Azure Container Apps-sessioner (ACA) anslutna till Azure AI-tjänster. Den här sessionen visar ett praktiskt exempel på hur man bygger en agent som kan interagera med en fjärrmiljö, inklusive filhantering. Lär dig att definiera anpassade verktyg, integrera dem i agentarbetsflöden och utnyttja Azures skalbara infrastruktur för att distribuera intelligenta, dynamiska lösningar.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25337/>
 
 ---
 
-## Event Name: Oansvariga AI-agenter
+## Evenemangsnamn: Oansvariga AI-agenter
 
-## Description
+## Beskrivning
 
-Följ med när vi utforskar de potentiella riskerna med AI-agenter och tar oss an utmaningen att inbädda pålitliga AI-praxis i konversationella AI-plattformar! Denna session dyker djupt i exempel på oansvariga AI-agenter—visar häpnadsväckande exempel på modellfel, adversarial jailbreaks och andra risker som undergräver förtroende och efterlevnad.
+Följ med när vi utforskar de potentiella riskerna med AI-agenter och tar oss an utmaningen att integrera tillförlitliga AI-metoder i konversationsbaserade AI-plattformar! Den här sessionen går på djupet med exempel på oansvariga AI-agenter – med häpnadsväckande exempel på modellfel, antagonistiska jailbreaks och andra risker som urholkar tillit och efterlevnad.
 
-Vi kommer att utforska Microsofts banbrytande verktyg för pålitlig AI, inklusive innehållsfilter, red teaming-strategier och utvärderingar—med live-demoer som visar AI-agenter som beter sig både ansvarsfullt och oansvarsfullt på sätt du inte kommer att tro.
+Vi utforskar Microsofts banbrytande verktyg för tillförlitlig AI, däribland innehållsfilter, red teaming-strategier och utvärderingar – med livedemonstrationer av AI-agenter som beter sig både ansvarsfullt och oansvarigt på sätt du inte kan tro.
 
-🔥 What you’ll walk away with:
-✅ Hur man upptäcker och mildrar AI-risker innan de kan utnyttjas
-✅ Hur man distribuerar Azure AI Content Safety för att upptäcka och mildra riskfyllt beteende
-✅ Den hemliga ingrediensen för att göra AI-agenter trovärdiga
+🔥 Det här får du med dig:
+✅ Så upptäcker och minskar du AI-risker innan de kan utnyttjas
+✅ Så distribuerar du Azure AI Content Safety för att upptäcka och minska riskbeteenden
+✅ Hemligheten bakom att göra AI-agenter tillförlitliga
 
-Förbered dig på en session fylld med hype, höginsats AI-drama och nödvändiga strategier för att hålla din AI på rätt sida av historien. Bygg inte bara AI—bygg AI som betyder något!
+Gör dig redo för en session fylld av hype, AI-drama med höga insatser och viktiga strategier för att hålla din AI på rätt sida av historien. Bygg inte bara AI – bygg AI som gör skillnad!
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25388/>
 
 ---
 
-## Event Name: Bygg din kod-först-app med Azure AI Agent Service (.NET)
+## Evenemangsnamn: Bygg din kod-först-app med Microsoft Foundry Agent Service (.NET)
 
-## Description
+## Beskrivning
 
-Azure AI Agent Service är en sömlös kombination av tjänst och SDK som förenklar utvecklingen av robusta AI-drivna lösningar. I den här sessionen får du lära dig hur du bygger din egen kod-först AI-agent med Azure och C# som kan besvara frågor, utföra dataanalys och integrera externa datakällor. Du kommer också att utforska mer komplexa arkitekturer, inklusive flera agenter som arbetar tillsammans.
+Microsoft Foundry Agent Service är en sömlös kombination av tjänst och SDK som förenklar utvecklingen av robusta AI-drivna lösningar. I den här sessionen får du lära dig hur du bygger din egen kod-först-AI-agent med Azure och C#, som kan besvara frågor, utföra dataanalys och integrera externa datakällor. Du får också utforska mer komplexa arkitekturer, däribland flera agenter som arbetar tillsammans.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25370/>
 
 ---
 
-## Event Name: AI-agenter + .NET Aspire
+## Evenemangsnamn: AI-agenter + Aspire
 
-## Description
+## Beskrivning
 
-I denna session kommer vi att dela några av de mest spännande nyheterna på .NET-plattformen kring agenter. Upptäck nuvarande status för .NET, inklusive dess nya funktioner och förbättringar. Utforska de kraftfulla AI-agentfunktionerna. Och vi kommer att göra lite livekodning med agenter och.NET Aspire.
+I den här sessionen delar vi några av de mest spännande utvecklingarna kring agenter på .NET-plattformen. Upptäck .NET:s aktuella status, däribland nya funktioner och förbättringar. Utforska de kraftfulla AI-agentfunktionerna. Och vi kommer att koda live med agenter och Aspire.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25332/>
 
 ---
 
-## Event Name: Semantic Kernel med C# för att bygga multi-agent-AI-applikationer drivna av Azure Cosmos
+## Evenemangsnamn: Skapa AI-program med flera agenter med C# och Semantic Kernel, med Azure Cosmos som grund
 
-## Description
+## Beskrivning
 
-Vi går igenom en multi-agent-applikation i C# som är byggd ovanpå Semantic Kernel-ramverket. Du kommer att förstå koncepten bakom agentiska applikationer, förstå implementationsdetaljer och nyanser, och lära dig hur du integrerar Azure Cosmos DB som databasen för olika användningsfall.
+Vi går igenom ett C#-program med flera agenter som bygger på Semantic Kernel-ramverket. Du får förstå begreppen bakom agentbaserade program, förstå implementeringsdetaljer och nyanser samt lära dig hur du integrerar Azure Cosmos DB som databas för olika användningsområden.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25455/>
@@ -183,6 +185,6 @@ Vi går igenom en multi-agent-applikation i C# som är byggd ovanpå Semantic Ke
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Ansvarsfriskrivning:
-Detta dokument har översatts med hjälp av AI-översättningstjänsten Co-op Translator (https://github.com/Azure/co-op-translator). Vi strävar efter noggrannhet, men var medveten om att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på sitt ursprungliga språk bör betraktas som den auktoritativa källan. För viktig information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

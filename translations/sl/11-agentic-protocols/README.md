@@ -2,181 +2,194 @@
 
 [![Agentni protokoli](../../../translated_images/sl/lesson-11-thumbnail.b6c742949cf1ce2a.webp)](https://youtu.be/X-Dh9R3Opn8)
 
-> _(Kliknite na sliko zgoraj za ogled videoposnetka te lekcije)_
+> _(Kliknite zgornjo sliko za ogled videoposnetka te lekcije)_
 
-V rasti uporabe AI agentov raste tudi potreba po protokolih, ki zagotavljajo standardizacijo, varnost in podpirajo odprte inovacije. V tej lekciji bomo obravnavali 3 protokole, ki želijo zadostiti tej potrebi - Model Context Protocol (MCP), Agent to Agent (A2A) in Natural Language Web (NLWeb).
+Z vse pogostejšo uporabo agentov umetne inteligence narašča tudi potreba po protokolih, ki zagotavljajo standardizacijo, varnost in podporo odprtim inovacijam. V tej lekciji bomo obravnavali 3 protokole, ki želijo zadovoljiti to potrebo – Model Context Protocol (MCP), Agent to Agent (A2A) in Natural Language Web (NLWeb).
 
 ## Uvod
 
 V tej lekciji bomo obravnavali:
 
-• Kako **MCP** omogoča AI agentom dostop do zunanjih orodij in podatkov za dokončanje uporabnikovih nalog.
+• Kako **MCP** agentom umetne inteligence omogoča dostop do zunanjih orodij in podatkov za izvajanje uporabniških opravil.
 
-•  Kako **A2A** omogoča komunikacijo in sodelovanje med različnimi AI agenti.
+•  Kako **A2A** omogoča komunikacijo in sodelovanje med različnimi agenti umetne inteligence.
 
-• Kako **NLWeb** prinaša vmesnike v naravnem jeziku na katero koli spletno mesto ter omogoča AI agentom odkrivanje in interakcijo z vsebino.
+• Kako **NLWeb** na katero koli spletno mesto prinaša vmesnike za naravni jezik, ki agentom umetne inteligence omogočajo odkrivanje vsebine in interakcijo z njo.
 
 ## Cilji učenja
 
-• **Prepoznati** glavni namen in prednosti MCP, A2A in NLWeb v kontekstu AI agentov.
+• **Prepoznati** osrednji namen in prednosti MCP, A2A in NLWeb v kontekstu agentov umetne inteligence.
 
-• **Razložiti** kako vsak protokol olajša komunikacijo in interakcijo med LLM-ji, orodji in drugimi agenti.
+• **Pojasniti**, kako vsak protokol omogoča komunikacijo in interakcijo med LLM-ji, orodji in drugimi agenti.
 
-• **Prepoznati** različne vloge, ki jih vsak protokol igra pri gradnji kompleksnih agentnih sistemov.
+• **Prepoznati** različne vloge, ki jih ima vsak protokol pri gradnji kompleksnih agentnih sistemov.
 
 ## Model Context Protocol
 
-The **Model Context Protocol (MCP)** je odprt standard, ki zagotavlja standardiziran način, da aplikacije zagotovijo kontekst in orodja LLM-jem. To omogoča "universal adaptor" do različnih virov podatkov in orodij, na katere se lahko AI agenti dosledno povežejo.
+**Model Context Protocol (MCP)** je odprt standard, ki aplikacijam zagotavlja standardiziran način zagotavljanja konteksta in orodij za LLM-je. To omogoča »univerzalni vmesnik« za različne vire podatkov in orodja, s katerimi se agenti umetne inteligence lahko povežejo na dosleden način.
 
-Poglejmo sestavine MCP, prednosti v primerjavi z neposredno uporabo API-jev in primer, kako bi AI agenti morda uporabili MCP strežnik.
+Oglejmo si komponente MCP, prednosti v primerjavi z neposredno uporabo API-jev in primer, kako bi lahko agenti umetne inteligence uporabljali strežnik MCP.
 
-### Osnovne sestavine MCP
+### Osrednje komponente MCP
 
-MCP deluje na **arhitekturi odjemalec-strežnik** in osnovne sestavine so:
+MCP deluje po **arhitekturi odjemalec-strežnik**, njegove osrednje komponente pa so:
 
-• **Hosts** so LLM aplikacije (na primer urejevalnik kode, kot je VSCode), ki vzpostavijo povezave do MCP strežnika.
+• **Gostitelji** so aplikacije LLM (na primer urejevalnik kode, kot je VSCode), ki vzpostavijo povezave s strežnikom MCP.
 
-• **Clients** so komponente znotraj gostiteljske aplikacije, ki vzdržujejo ena-na-ena povezave s strežniki.
+• **Odjemalci** so komponente v gostiteljski aplikaciji, ki vzdržujejo povezave ena na ena s strežniki.
 
-• **Servers** so lahki programi, ki ponujajo določene zmogljivosti.
+• **Strežniki** so lahki programi, ki izpostavljajo določene zmogljivosti.
 
-V protokolu so trije osnovni elementi, ki so zmožnosti MCP strežnika:
+Protokol vključuje tri osrednje primitive, ki predstavljajo zmogljivosti strežnika MCP:
 
-• **Tools**: To so ločena dejanja ali funkcije, ki jih lahko AI agent pokliče za izvedbo dejanja. Na primer, vremenska storitev bi lahko ponudila orodje "get weather", ali pa e-trgovina orodje "purchase product". MCP strežniki oglašujejo ime vsakega orodja, opis in vhodno/izhodno shemo v seznamu zmožnosti.
+• **Orodja**: To so posamezna dejanja ali funkcije, ki jih lahko pokliče agent umetne inteligence za izvedbo dejanja. Na primer, vremenska storitev lahko izpostavi orodje »pridobi vreme«, strežnik za e-trgovino pa orodje »kupi izdelek«. Strežniki MCP v seznamu zmogljivosti objavijo ime, opis in shemo vhodnih/izhodnih podatkov vsakega orodja.
 
-• **Resources**: To so podatkovni elementi ali dokumenti samo za branje, ki jih lahko MCP strežnik zagotovi, odjemalci pa jih lahko pridobijo na zahtevo. Primeri vključujejo vsebino datotek, zapise v podatkovni bazi ali dnevniške datoteke. Resources so lahko besedilo (na primer koda ali JSON) ali binarni podatki (na primer slike ali PDF-ji).
+• **Viri**: To so elementi podatkov ali dokumenti, namenjeni samo branju, ki jih lahko zagotovi strežnik MCP, odjemalci pa jih lahko pridobijo na zahtevo. Primeri so vsebine datotek, zapisi v zbirkah podatkov ali dnevniške datoteke. Viri so lahko besedilni (na primer koda ali JSON) ali binarni (na primer slike ali PDF-ji).
 
-• **Prompts**: To so vnaprej določeni predlogi, ki zagotavljajo predlagane pozive, kar omogoča bolj kompleksne delovne tokove.
+• **Pozivi**: To so vnaprej določene predloge, ki ponujajo predlagane pozive in omogočajo kompleksnejše poteke dela.
 
 ### Prednosti MCP
 
-MCP ponuja pomembne prednosti za AI agente:
+MCP agentom umetne inteligence ponuja pomembne prednosti:
 
-• **Dynamic Tool Discovery**: Agenti lahko dinamično prejmejo seznam razpoložljivih orodij s strežnika skupaj z opisi, kaj ta orodja počnejo. To je v nasprotju s tradicionalnimi API-ji, ki pogosto zahtevajo statično kodiranje integracij, kar pomeni, da vsaka sprememba API-ja zahteva posodobitve kode. MCP ponuja pristop "integrate once", ki vodi do večje prilagodljivosti.
+• **Dinamično odkrivanje orodij**: Agenti lahko dinamično prejmejo seznam razpoložljivih orodij strežnika skupaj z opisi njihovega delovanja. To se razlikuje od tradicionalnih API-jev, pri katerih so za integracije pogosto potrebne statične programske prilagoditve, zato je treba kodo posodobiti ob vsaki spremembi API-ja. MCP omogoča pristop »integriraj enkrat«, kar zagotavlja večjo prilagodljivost.
 
-• **Interoperability Across LLMs**: MCP deluje z različnimi LLM-ji, kar omogoča prilagodljivost pri zamenjavi osnovnih modelov za boljšo zmogljivost.
+• **Interoperabilnost med LLM-ji**: MCP deluje z različnimi LLM-ji, kar omogoča prilagodljivost pri zamenjavi temeljnih modelov za oceno njihove zmogljivosti.
 
-• **Standardized Security**: MCP vključuje standardno metodo preverjanja pristnosti, kar izboljšuje skalabilnost pri dodajanju dostopa do dodatnih MCP strežnikov. To je preprostejše kot upravljanje različnih ključev in vrst preverjanja pristnosti za različne tradicionalne API-je.
+• **Standardizirana varnost**: MCP vključuje standardno metodo preverjanja pristnosti, ki izboljšuje razširljivost pri dodajanju dostopa do dodatnih strežnikov MCP. To je preprosteje kot upravljanje različnih ključev in načinov preverjanja pristnosti za različne tradicionalne API-je.
 
 ### Primer MCP
 
 ![Diagram MCP](../../../translated_images/sl/mcp-diagram.e4ca1cbd551444a1.webp)
 
-Imagine a user wants to book a flight using an AI assistant powered by MCP.
+Predstavljajte si, da želi uporabnik z uporabo pomočnika umetne inteligence, ki ga poganja MCP, rezervirati let.
 
-1. **Connection**: Pomočnik AI (the MCP client) se poveže z MCP strežnikom, ki ga nudi letalska družba.
+1. **Povezava**: Pomočnik umetne inteligence (odjemalec MCP) se poveže s strežnikom MCP, ki ga zagotavlja letalska družba.
 
-2. **Tool Discovery**: Odjemalec vpraša MCP strežnik letalske družbe: "Katere orodja imate na voljo?" Strežnik odgovori z orodji, kot so "search flights" in "book flights".
+2. **Odkrivanje orodij**: Odjemalec vpraša strežnik MCP letalske družbe: »Katera orodja so na voljo?« Strežnik odgovori z orodji, kot sta »poišči lete« in »rezerviraj lete«.
 
-3. **Tool Invocation**: Nato prosite AI asistenta: "Prosimo poišči let iz Portlanda v Honolulu." AI asistent, z uporabo svojega LLM, ugotovi, da mora poklicati orodje "search flights" in posredovati ustrezne parametre (origin, destination) MCP strežniku.
+3. **Klic orodja**: Nato pomočnika umetne inteligence prosite: »Poišči let iz Portlanda v Honolulu.« Pomočnik umetne inteligence z uporabo svojega LLM-ja prepozna, da mora poklicati orodje »poišči lete«, in strežniku MCP posreduje ustrezne parametre (kraj odhoda, cilj).
 
-4. **Execution and Response**: MCP strežnik, delujoč kot vmesnik, izvede dejanski klic na notranji rezervacijski API letalske družbe. Nato prejme informacije o letih (npr. JSON podatki) in jih pošlje nazaj AI asistentu.
+4. **Izvedba in odgovor**: Strežnik MCP, ki deluje kot ovoj, izvede dejanski klic notranjega API-ja letalske družbe za rezervacije. Nato prejme podatke o letih (npr. podatke JSON) in jih pošlje nazaj pomočniku umetne inteligence.
 
-5. **Further Interaction**: AI asistent predstavi možnosti letov. Ko izberete let, asistent lahko pokliče orodje "book flight" na istem MCP strežniku in dokonča rezervacijo.
+5. **Nadaljnja interakcija**: Pomočnik umetne inteligence prikaže možnosti letov. Ko izberete let, lahko pomočnik na istem strežniku MCP pokliče orodje »rezerviraj let« in dokonča rezervacijo.
 
 ## Agent-to-Agent Protocol (A2A)
 
-Medtem ko se MCP osredotoča na povezovanje LLM-jev z orodji, **Agent-to-Agent (A2A) protokol** naredi korak dlje tako, da omogoča komunikacijo in sodelovanje med različnimi AI agenti. A2A povezuje AI agente med različnimi organizacijami, okolji in tehnološkimi skladovnicami, da bi dokončali skupno nalogo.
+Medtem ko se MCP osredotoča na povezovanje LLM-jev z orodji, **protokol Agent-to-Agent (A2A)** gre korak dlje, saj omogoča komunikacijo in sodelovanje med različnimi agenti umetne inteligence. A2A povezuje agente umetne inteligence v različnih organizacijah, okoljih in tehnoloških sklopih, da lahko opravijo skupno nalogo.
 
-Pregledali bomo sestavine in prednosti A2A ter primer, kako bi ga lahko uporabili v naši potovalni aplikaciji.
+Ogledali si bomo komponente in prednosti A2A ter primer njegove uporabe v naši potovalni aplikaciji.
 
-### Osnovne sestavine A2A
+[Beležnica travel-agent](./code_samples/11-a2a-agent-framework.ipynb) posreduje sporočila med agenti v enem procesu Python. Uporablja [standardno nastavitev tečaja](../00-course-setup/README.md), ne pa odjemalca ali strežnika A2A.
 
-A2A se osredotoča na omogočanje komunikacije med agenti in na to, da skupaj delajo za dokončanje podnaloge uporabnika. Vsaka sestavina protokola prispeva k temu:
+Če se želite namesto tega povezati z oddaljenim agentom A2A, v istem okolju namestite [izbirne zahteve A2A](../../../11-agentic-protocols/code_samples/requirements-a2a.txt). V korenski mapi repozitorija zaženite `python -m pip install -r 11-agentic-protocols/code_samples/requirements-a2a.txt`. S tem namestite Microsoftov predogledni adapter `agent-framework-a2a` in združljivo knjižnico protokola `a2a-sdk`. Primer odjemalca najdete v razdelku [Povezava z agentom A2A](https://learn.microsoft.com/agent-framework/integrations/by-component/agent-services/a2a?pivots=programming-language-python).
 
-#### Agentova kartica
+### Osrednje komponente A2A
 
-Podobno kot MCP strežnik deli seznam orodij, Agentova kartica vsebuje:
-- Ime agenta .
-- A **opis splošnih nalog** ki jih opravlja.
-- A **seznam specifičnih veščin** z opisi, ki pomagajo drugim agentom (ali celo človeškim uporabnikom) razumeti, kdaj in zakaj bi želeli poklicati tega agenta.
-- Trenutni **Endpoint URL** agenta
-- **verzija** in **zmožnosti** agenta, kot so pretočni odgovori in potisna obvestila.
+A2A je osredotočen na omogočanje komunikacije med agenti in njihovega sodelovanja pri dokončanju podnaloge uporabnika. K temu prispeva vsaka komponenta protokola:
 
-#### Izvajalec agenta
+#### Kartica agenta
 
-Izvajalec agenta je odgovoren za **posredovanje konteksta pogovora z uporabnikom do oddaljenega agenta**, saj oddaljeni agent potrebuje to, da razume nalogo, ki jo je treba izpolniti. Na A2A strežniku agent uporablja svoj Large Language Model (LLM) za razčlenjevanje dohodnih zahtev in izvajanje nalog z uporabo svojih notranjih orodij.
+Podobno kot strežnik MCP deli seznam orodij, kartica agenta vsebuje:
+- Ime agenta.
+- **Opis splošnih nalog**, ki jih opravlja.
+- **Seznam specifičnih veščin** z opisi, ki drugim agentom (ali celo uporabnikom) pomagajo razumeti, kdaj in zakaj bi želeli poklicati tega agenta.
+- **Trenutni URL končne točke** agenta
+- **Različico** in **zmogljivosti** agenta, na primer pretočne odgovore in potisna obvestila.
+
+#### Izvajalnik agenta
+
+Izvajalnik agenta je odgovoren za **posredovanje konteksta uporabnikovega klepeta oddaljenemu agentu**; oddaljeni agent ga potrebuje za razumevanje naloge, ki jo mora opraviti. V strežniku A2A agent uporablja svoj veliki jezikovni model (LLM) za razčlenjevanje dohodnih zahtev in izvajanje nalog z lastnimi notranjimi orodji.
 
 #### Artefakt
 
-Ko oddaljeni agent zaključi zahtevano nalogo, se njegov izdelek zabeleži kot artefakt. Artefakt **vsebuje rezultat agentovega dela**, **opis opravljenega** in **besedilni kontekst**, ki se pošlje skozi protokol. Po pošiljanju artefakta se povezava z oddaljenim agentom zapre, dokler ni spet potrebna.
+Ko oddaljeni agent opravi zahtevano nalogo, se njegov rezultat ustvari kot artefakt. Artefakt **vsebuje rezultat agentovega dela**, **opis opravljenega dela** in **besedilni kontekst**, ki se pošlje prek protokola. Ko je artefakt poslan, se povezava z oddaljenim agentom prekine, dokler je znova ne potrebujemo.
 
 #### Čakalna vrsta dogodkov
 
-Ta komponenta se uporablja za **ravnanje z posodobitvami in prenašanje sporočil**. V produkcijskem okolju je še posebej pomembna za agentne sisteme, da se prepreči zaprtje povezave med agenti preden je naloga zaključena, zlasti kadar dokončanje naloge lahko traja dlje časa.
+Ta komponenta se uporablja za **obravnavo posodobitev in posredovanje sporočil**. V produkcijskih agentnih sistemih je še posebej pomembna, saj preprečuje prekinitev povezave med agenti, preden je naloga dokončana, zlasti kadar dokončanje naloge traja dlje.
 
 ### Prednosti A2A
 
-• **Enhanced Collaboration**: Omogoča agentom iz različnih ponudnikov in platform, da medsebojno sodelujejo, delijo kontekst in delajo skupaj, kar olajša brezhibno avtomatizacijo prek tradicionalno nepovezanih sistemov.
+• **Izboljšano sodelovanje**: Agentom različnih ponudnikov in platform omogoča interakcijo, izmenjavo konteksta in sodelovanje ter tako olajša nemoteno avtomatizacijo med sistemi, ki so bili tradicionalno ločeni.
 
-• **Model Selection Flexibility**: Vsak A2A agent se lahko odloči, kateri LLM bo uporabljal za obdelavo svojih zahtev, kar omogoča optimizirane ali prilagojene modele za posameznega agenta, v nasprotju z eno samo LLM povezavo v nekaterih MCP scenarijih.
+• **Prilagodljivost pri izbiri modela**: Vsak agent A2A se lahko odloči, kateri LLM bo uporabljal za obravnavo zahtev, kar omogoča uporabo optimiziranih ali dodatno prilagojenih modelov za posamezne agente, v nasprotju z eno samo povezavo z LLM-jem v nekaterih scenarijih MCP.
 
-• **Built-in Authentication**: Avtorizacija je integrirana neposredno v A2A protokol, kar zagotavlja robusten varnostni okvir za interakcije med agenti.
+• **Vgrajeno preverjanje pristnosti**: Preverjanje pristnosti je neposredno vključeno v protokol A2A, kar zagotavlja robusten varnostni okvir za interakcije med agenti.
 
 ### Primer A2A
 
-![A2A diagram](../../../translated_images/sl/A2A-Diagram.8666928d648acc26.webp)
+![Diagram A2A](../../../translated_images/sl/A2A-Diagram.8666928d648acc26.webp)
 
-Razširimo naš scenarij rezervacije potovanja, tokrat z uporabo A2A.
+Razširimo primer rezervacije potovanja, tokrat z uporabo A2A.
 
-1. **User Request to Multi-Agent**: Uporabnik komunicira z A2A odjemalcem/agenta "Travel Agent", morda s prošnjo: "Prosimo rezervirajte celoten izlet v Honolulu za naslednji teden, vključno z leti, hotelom in najemom avtomobila".
+1. **Uporabniška zahteva večagentnemu sistemu**: Uporabnik komunicira z odjemalcem/agentom A2A »Potovalni agent«, na primer tako, da reče: »Prosim, rezerviraj celotno potovanje v Honolulu za naslednji teden, vključno z leti, hotelom in najetim avtomobilom.«
 
-2. **Orchestration by Travel Agent**: Travel Agent prejme to kompleksno zahtevo. Uporabi svoj LLM za razmislek o nalogi in ugotovi, da mora sodelovati z drugimi specializiranimi agenti.
+2. **Orkestracija s potovalnim agentom**: Potovalni agent prejme to kompleksno zahtevo. S svojim LLM-jem razmisli o nalogi in ugotovi, da mora sodelovati z drugimi specializiranimi agenti.
 
-3. **Inter-Agent Communication**: Travel Agent nato uporabi A2A protokol za povezavo z downstream agenti, kot so "Airline Agent", "Hotel Agent" in "Car Rental Agent", ki jih ustvarijo različna podjetja.
+3. **Komunikacija med agenti**: Potovalni agent nato uporabi protokol A2A za povezavo z nadaljnjimi agenti, kot so »Letalski agent«, »Hotelski agent« in »Agent za najem avtomobilov«, ki so jih ustvarila različna podjetja.
 
-4. **Delegated Task Execution**: Travel Agent pošlje specifične naloge tem specializiranim agentom (npr. "Find flights to Honolulu", "Book a hotel", "Rent a car"). Vsak od teh specializiranih agentov, ki poganja svoj LLM in uporablja svoja orodja (ki so lahko sami MCP strežniki), opravi svoj del rezervacije.
+4. **Izvajanje delegiranih nalog**: Potovalni agent pošlje tem specializiranim agentom določene naloge (npr. »Poišči lete v Honolulu«, »Rezerviraj hotel«, »Najemi avtomobil«). Vsak od teh specializiranih agentov, ki uporablja svoj LLM in svoja orodja (ki so lahko tudi strežniki MCP), opravi svoj del rezervacije.
 
-5. **Consolidated Response**: Ko vsi downstream agenti zaključijo svoje naloge, Travel Agent združi rezultate (podrobnosti o letu, potrdilo o hotelu, rezervacijo najema avtomobila) in pošlje celovit, v slogu klepeta oblikovan odgovor nazaj uporabniku.
+5. **Združen odgovor**: Ko vsi nadaljnji agenti opravijo svoje naloge, potovalni agent zbere rezultate (podatke o letu, potrditev hotela, rezervacijo najetega avtomobila) in uporabniku pošlje celovit odgovor v obliki klepeta.
 
-## Naravni jezikovni splet (NLWeb)
+## Natural Language Web (NLWeb)
 
-Spletna mesta so že dolgo glavni način, kako uporabniki dostopajo do informacij in podatkov po internetu.
+Spletna mesta so že dolgo glavni način, kako uporabniki dostopajo do informacij in podatkov na internetu.
 
-Poglejmo različne sestavine NLWeb, prednosti NLWeb in primer, kako NLWeb deluje na naši potovalni aplikaciji.
+Oglejmo si različne komponente NLWeb, njegove prednosti in primer delovanja NLWeb v naši potovalni aplikaciji.
 
 ### Komponente NLWeb
 
-- **NLWeb Application (Core Service Code)**: Sistem, ki obdeluje vprašanja v naravnem jeziku. Povezuje različne dele platforme za ustvarjanje odgovorov. Lahko ga razumete kot **stroj, ki poganja funkcije v naravnem jeziku** spletnega mesta.
+- **Aplikacija NLWeb (osnovna koda storitve)**: Sistem, ki obdeluje vprašanja v naravnem jeziku. Povezuje različne dele platforme za oblikovanje odgovorov. Lahko si jo predstavljate kot **mehanizem, ki poganja funkcije naravnega jezika** na spletnem mestu.
 
-- **NLWeb Protocol**: To je **osnovni nabor pravil za interakcijo v naravnem jeziku** s spletnim mestom. Vrača odgovore v formatu JSON (pogosto z uporabo Schema.org). Njegov namen je ustvariti preprosto osnovo za "AI Web", na enak način kot je HTML omogočil deljenje dokumentov na spletu.
+- **Protokol NLWeb**: To je **osnovni nabor pravil za interakcijo s spletnim mestom v naravnem jeziku**. Odgovore pošilja v obliki JSON (pogosto z uporabo Schema.org). Njegov namen je ustvariti preprosto osnovo za »splet umetne inteligence«, podobno kot je HTML omogočil spletno izmenjavo dokumentov.
 
-- **MCP Server (Model Context Protocol Endpoint)**: Vsaka NLWeb namestitev deluje tudi kot **MCP strežnik**. To pomeni, da lahko **deli orodja (kot je metoda "ask") in podatke** z drugimi AI sistemi. V praksi to naredi vsebino in zmogljivosti spletnega mesta uporabne za AI agente, kar omogoča, da splet postane del širšega "ekosistema agentov".
+- **Strežnik MCP (končna točka Model Context Protocol)**: Vsaka namestitev NLWeb deluje tudi kot **strežnik MCP**. To pomeni, da lahko **z drugimi sistemi umetne inteligence deli orodja (na primer metodo »vprašaj«) in podatke**. V praksi je tako vsebina in zmožnosti spletnega mesta na voljo agentom umetne inteligence, kar spletnemu mestu omogoča, da postane del širšega »ekosistema agentov«.
 
-- **Embedding Models**: Ti modeli se uporabljajo za **pretvorbo vsebine spletnega mesta v številčne predstavitve, imenovane vektorji** (embeddings). Ti vektorji zajamejo pomen na način, ki ga računalniki lahko primerjajo in iščejo. Shranjeni so v posebni podatkovni bazi, uporabniki pa lahko izberejo, kateri embedding model želijo uporabljati.
+- **Vdelavni modeli**: Ti modeli se uporabljajo za **pretvorbo vsebine spletnega mesta v številske predstavitve, imenovane vektorji** (vdelave). Ti vektorji zajamejo pomen tako, da ga lahko računalniki primerjajo in iščejo. Shranjeni so v posebni zbirki podatkov, uporabniki pa lahko izberejo, kateri vdelavni model želijo uporabiti.
 
-- **Vector Database (Retrieval Mechanism)**: Ta baza podatkov **shranjuje vektorje vsebine spletnega mesta**. Ko nekdo postavi vprašanje, NLWeb preveri vektorsko bazo, da hitro najde najbolj relevantne informacije. Dobi hiter seznam možnih odgovorov, razvrščenih po podobnosti. NLWeb deluje z različnimi sistemi za shranjevanje vektorjev, kot so Qdrant, Snowflake, Milvus, Azure AI Search in Elasticsearch.
+- **Vektorska zbirka podatkov (mehanizem za pridobivanje)**: Ta zbirka podatkov **shranjuje vdelave vsebine spletnega mesta**. Ko nekdo zastavi vprašanje, NLWeb preveri vektorsko zbirko podatkov, da hitro poišče najpomembnejše informacije. Prikaže hiter seznam možnih odgovorov, razvrščenih po podobnosti. NLWeb deluje z različnimi sistemi za shranjevanje vektorjev, kot so Qdrant, Snowflake, Milvus, Azure AI Search in Elasticsearch.
 
 ### Primer NLWeb
 
 ![NLWeb](../../../translated_images/sl/nlweb-diagram.c1e2390b310e5fe4.webp)
 
-Razmislimo znova o našem spletnem mestu za rezervacijo potovanj, tokrat, ko ga poganja NLWeb.
+Znova si oglejmo naše spletno mesto za rezervacije potovanj, tokrat podprto z NLWeb.
 
-1. **Data Ingestion**: Obstoječi katalogi izdelkov na spletnem mestu za potovanja (npr. seznam letov, opisi hotelov, turistični paketi) so formatirani z uporabo Schema.org ali naloženi prek RSS virov. Orodja NLWeb uvozijo te strukturirane podatke, ustvarijo embeddings in jih shranijo v lokalno ali oddaljeno vektorsko bazo podatkov.
+1. **Zajem podatkov**: Obstoječi katalogi izdelkov na potovalnem spletnem mestu (npr. seznami letov, opisi hotelov, turistični paketi) so oblikovani s Schema.org ali naloženi prek virov RSS. Orodja NLWeb zajamejo te strukturirane podatke, ustvarijo vdelave in jih shranijo v lokalno ali oddaljeno vektorsko zbirko podatkov.
 
-2. **Natural Language Query (Human)**: Uporabnik obišče spletno mesto in namesto brskanja po menijih vpiše v klepetalni vmesnik: "Najdi mi družinam prijazen hotel v Honolulu z bazenom za naslednji teden".
+2. **Poizvedba v naravnem jeziku (človek)**: Uporabnik obišče spletno mesto in namesto krmarjenja po menijih v vmesnik za klepet vnese: »Poišči družinam prijazen hotel v Honoluluju z bazenom za naslednji teden.«
 
-3. **NLWeb Processing**: NLWeb aplikacija prejme to poizvedbo. Pošlje poizvedbo LLM-ju za razumevanje in hkrati išče v svoji vektorski bazi podatkov ustrezne sezname hotelov.
+3. **Obdelava NLWeb**: Aplikacija NLWeb prejme to poizvedbo. Pošlje jo LLM-ju v razumevanje in hkrati v svoji vektorski zbirki podatkov poišče ustrezne hotelske ponudbe.
 
-4. **Accurate Results**: LLM pomaga interpretirati rezultate iskanja iz baze, prepoznati najboljše ujemanje na podlagi meril "prijazen družinam", "bazen" in "Honolulu" ter nato oblikuje odgovor v naravnem jeziku. Ključno je, da se odgovor nanaša na dejanske hotele iz kataloga spletnega mesta in se izogne izmišljenim informacijam.
+4. **Natančni rezultati**: LLM pomaga razložiti rezultate iskanja iz zbirke podatkov, prepoznati najboljše zadetke na podlagi meril »družinam prijazno«, »bazen« in »Honolulu« ter nato oblikuje odgovor v naravnem jeziku. Ključno je, da se odgovor nanaša na dejanske hotele iz kataloga spletnega mesta, s čimer se izogne izmišljenim informacijam.
 
-5. **AI Agent Interaction**: Ker NLWeb deluje kot MCP strežnik, se lahko zunanji AI potovalni agent poveže z NLWeb instanco tega spletnega mesta. AI agent bi lahko nato uporabil MCP metodo `ask` za neposredno poizvedovanje spletnega mesta: `ask("Are there any vegan-friendly restaurants in the Honolulu area recommended by the hotel?")`. NLWeb instanca bi to obdelala, izkoriščajoč svojo bazo podatkov z informacijami o restavracijah (če je naložena), in vrnila strukturiran JSON odgovor.
+5. **Interakcija z agentom umetne inteligence**: Ker NLWeb deluje kot strežnik MCP, bi se lahko z njegovo instanco na tem spletnem mestu povezal tudi zunanji potovalni agent umetne inteligence. Agent umetne inteligence bi nato lahko uporabil metodo MCP `ask` za neposredno poizvedbo po spletnem mestu: `ask("Are there any vegan-friendly restaurants in the Honolulu area recommended by the hotel?")`. Instanca NLWeb bi to obdelala z uporabo svoje zbirke podatkov o restavracijah (če so podatki naloženi) in vrnila strukturiran odgovor JSON.
 
-### Imate več vprašanj o MCP/A2A/NLWeb?
+### Imate še kakšno vprašanje o MCP/A2A/NLWeb?
 
-Pridružite se [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) za srečanje z drugimi učenci, udeležbo v urah za vprašanja in odgovore ter da dobite odgovore na vprašanja o AI agentih.
+Pridružite se strežniku [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), kjer boste spoznali druge udeležence, se udeležili uradnih ur in dobili odgovore na vprašanja o agentih umetne inteligence.
 
 ## Viri
 
 - [MCP za začetnike](https://aka.ms/mcp-for-beginners)  
-- [MCP Documentation](https://learn.microsoft.com/python/api/overview/azure/ai-projects-readme)
+- [Orodja MCP za Agent Framework](https://learn.microsoft.com/agent-framework/agents/tools/local-mcp-tools?pivots=programming-language-python)
+- [Prehod na MCP SDK 2.x](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x)
 - [Repozitorij NLWeb](https://github.com/nlweb-ai/NLWeb)
-- [Microsoft Agent Framework](https://aka.ms/ai-agents-beginners/agent-framewrok)
+- [Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python)
+
+## Prejšnja lekcija
+
+[Agenti umetne inteligence v produkciji](../10-ai-agents-production/README.md)
+
+## Naslednja lekcija
+
+[Inženiring konteksta za agente umetne inteligence](../12-context-engineering/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Izjava o omejitvi odgovornosti:
-Ta dokument je bil preveden z uporabo storitve za strojno prevajanje [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, upoštevajte, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku velja za avtoritativni vir. Za pomembne informacije priporočamo strokovni človeški prevod. Ne prevzemamo odgovornosti za morebitne nesporazume ali napačne razlage, ki izhajajo iz uporabe tega prevoda.
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

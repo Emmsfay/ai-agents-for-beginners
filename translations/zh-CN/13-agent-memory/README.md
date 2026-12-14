@@ -1,170 +1,179 @@
-# AI 代理的记忆 
-[![代理记忆](../../../translated_images/zh-CN/lesson-13-thumbnail.959e3bc52d210c64.webp)](https://youtu.be/QrYbHesIxpw?si=qNYW6PL3fb3lTPMk)
+# AI Agent 的记忆
+[![Agent Memory](../../../translated_images/zh-CN/lesson-13-thumbnail.959e3bc52d210c64.webp)](https://youtu.be/QrYbHesIxpw?si=qNYW6PL3fb3lTPMk)
 
-When discussing the unique benefits of creating AI Agents, two things are mainly discussed: the ability to call tools to complete tasks and the ability to improve over time. Memory is at the foundation of creating self-improving agent that can create better experiences for our users.
+在讨论创建 AI Agent 的独特优势时，主要讨论两点：调用工具完成任务的能力和随着时间推移的改进能力。记忆是创建能够自我改进、为用户创造更好体验的 Agent 的基础。
 
-In this lesson, we will look at what memory is for AI Agents and how we can manage it and use it for the benefit of our applications.
+在本课中，我们将探讨 AI Agent 的记忆是什么，以及如何管理和使用它来提升应用的效果。
 
-## Introduction
+## 简介
 
-This lesson will cover:
+本课内容包括：
 
-• **Understanding AI Agent Memory**: What memory is and why it's essential for agents.
+• **理解 AI Agent 记忆**：记忆是什么以及为什么对 Agent 来说至关重要。
 
-• **Implementing and Storing Memory**: Practical methods for adding memory capabilities to your AI agents, focusing on short-term and long-term memory.
+• <strong>记忆的实现与存储</strong>：为 AI Agent 增加记忆功能的实用方法，重点关注短期和长期记忆。
 
-• **Making AI Agents Self-Improving**: How memory enables agents to learn from past interactions and improve over time.
+• **使 AI Agent 实现自我改进**：记忆如何使 Agent 从过去的交互中学习并随着时间提升。
 
-## Available Implementations
+## 可用的实现方案
 
-This lesson includes two comprehensive notebook tutorials:
+本课包含两个全面的笔记本教程：
 
-• **[13-agent-memory.ipynb](./13-agent-memory.ipynb)**: Implements memory using Mem0 and Azure AI Search with Microsoft Agent Framework
+• **[13-agent-memory.ipynb](./13-agent-memory.ipynb)**：使用 Mem0 和 Azure AI Search 结合 Microsoft Agent Framework 实现记忆
 
-• **[13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)**: Implements structured memory using Cognee, automatically building knowledge graph backed by embeddings, visualizing graph, and intelligent retrieval
+• **[13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)**：使用 Cognee 实现结构化记忆，自动构建由嵌入支持的知识图谱，进行图谱可视化和智能检索
 
-## Learning Goals
+## 学习目标
 
-After completing this lesson, you will know how to:
+完成本课后，您将掌握如何：
 
-• **Differentiate between various types of AI agent memory**, including working, short-term, and long-term memory, as well as specialized forms like persona and episodic memory.
+• **区分各种 AI Agent 记忆类型**，包括工作记忆、短期记忆、长期记忆，以及角色记忆和情节记忆等特殊形式。
 
-• **Implement and manage short-term and long-term memory for AI agents** using Microsoft Agent Framework, leveraging tools like Mem0, Cognee, Whiteboard memory, and integrating with Azure AI Search.
+• **使用 Microsoft Agent Framework 实现和管理短期及长期记忆**，利用 Mem0、Cognee、白板记忆等工具，并结合 Azure AI Search。
 
-• **Understand the principles behind self-improving AI agents** and how robust memory management systems contribute to continuous learning and adaptation.
+• **理解自我改进 AI Agent 的原理**，以及健全的记忆管理系统如何促进持续学习和适应。
 
-## Understanding AI Agent Memory
+## 理解 AI Agent 记忆
 
-At its core, **memory for AI agents refers to the mechanisms that allow them to retain and recall information**. This information can be specific details about a conversation, user preferences, past actions, or even learned patterns.
+本质上，**AI Agent 的记忆指的是允许其保留和回忆信息的机制**。这些信息可以是对话的具体细节、用户偏好、过往行为，甚至是学习到的模式。
 
-Without memory, AI applications are often stateless, meaning each interaction starts from scratch. This leads to a repetitive and frustrating user experience where the agent "forgets" previous context or preferences.
+没有记忆，AI 应用通常是无状态的，这意味着每次交互都从头开始。这样会导致重复且令人沮丧的用户体验，Agent 会“忘记”之前的上下文或偏好。
 
-### Why is Memory Important?
+### 为什么记忆很重要？
 
-an agent's intelligence is deeply tied to its ability to recall and utilize past information. Memory allows agents to be:
+Agent 的智能与其回忆和利用过去信息的能力密切相关。记忆使得 Agent 能够：
 
-• **Reflective**: Learning from past actions and outcomes.
+• <strong>反思</strong>：从过去的行为和结果中学习。
 
-• **Interactive**: Maintaining context over an ongoing conversation.
+• <strong>互动</strong>：维持持续对话的上下文。
 
-• **Proactive and Reactive**: Anticipating needs or responding appropriately based on historical data.
+• <strong>主动和反应</strong>：基于历史数据预判需求或做出适当回应。
 
-• **Autonomous**: Operating more independently by drawing on stored knowledge.
+• <strong>自主</strong>：通过调用存储的知识更独立地操作。
 
-The goal of implementing memory is to make agents more **reliable and capable**.
+实现记忆的目标是让 Agent 更加<strong>可靠且有能力</strong>。
 
-### Types of Memory
+### 记忆类型
 
-#### Working Memory
+#### 工作记忆
 
-Think of this as a piece of scratch paper an agent uses during a single, ongoing task or thought process. It holds immediate information needed to compute the next step.
+可以把它看作代理在单次进行的任务或思考过程中使用的一张草稿纸。它保存执行下一步所需的即时信息。
 
-For AI agents, working memory often captures the most relevant information from a conversation, even if the full chat history is long or truncated. It focuses on extracting key elements like requirements, proposals, decisions, and actions.
+对 AI Agent 而言，工作记忆通常捕获对话中最相关的信息，即使完整的聊天记录很长或被截断。它专注于提取关键要素，如需求、提议、决策和行动。
 
-**Working Memory Example**
+<strong>工作记忆示例</strong>
 
-In a travel booking agent, working memory might capture the user's current request, such as "I want to book a trip to Paris". This specific requirement is held in the agent's immediate context to guide the current interaction.
+在旅游预订代理中，工作记忆可能保存用户当前的请求，比如“我想预订去巴黎的行程”。这个具体需求保存在代理的即时上下文中，以指导当前交互。
 
-#### Short Term Memory
+#### 短期记忆
 
-This type of memory retains information for the duration of a single conversation or session. It's the context of the current chat, allowing the agent to refer back to previous turns in the dialogue.
+这种记忆保存会话或会话期间的信息。它是当前聊天的上下文，允许代理引用对话中的先前轮次。
 
-**Short Term Memory Example**
+在[Microsoft Agent Framework](https://github.com/microsoft/agent-framework) Python SDK 示例中，这对应于使用 `agent.create_session()` 创建的 `AgentSession`。会话是框架内建的短期记忆：当会话被重复使用时，它保持对话上下文，但当会话结束或应用重启时，该上下文不会被保存。需要永久保留的事实和偏好应存储于长期记忆，通常通过数据库、向量索引或其他持久存储。
 
-If a user asks, "How much would a flight to Paris cost?" and then follows up with "What about accommodation there?", short-term memory ensures the agent knows "there" refers to "Paris" within the same conversation.
+<strong>短期记忆示例</strong>
 
-#### Long Term Memory
+如果用户问“去巴黎的航班多少钱？”，接着又问“那住宿怎么办？”，短期记忆确保代理知道“那里”指的是同一对话中的“巴黎”。
 
-This is information that persists across multiple conversations or sessions. It allows agents to remember user preferences, historical interactions, or general knowledge over extended periods. This is important for personalization.
+#### 长期记忆
 
-**Long Term Memory Example**
+这是跨多个会话或会话持续保存的信息。它允许 Agent 记住用户偏好、历史互动或一般知识，时间跨度很长。这对于个性化非常重要。
 
-A long-term memory might store that "Ben enjoys skiing and outdoor activities, likes coffee with a mountain view, and wants to avoid advanced ski slopes due to a past injury". This information, learned from previous interactions, influences recommendations in future travel planning sessions, making them highly personalized.
+<strong>长期记忆示例</strong>
 
-#### Persona Memory
+长期记忆可能保存“Ben 喜欢滑雪和户外活动，喜欢山景咖啡，并因过去受伤想避免高级滑雪道”等信息。这些从之前交互中学到的信息会影响未来的旅游规划建议，使其高度个性化。
 
-This specialized memory type helps an agent develop a consistent "personality" or "persona". It allows the agent to remember details about itself or its intended role, making interactions more fluid and focused.
+#### 角色记忆
 
-**Persona Memory Example**
-If the travel agent is designed to be an "expert ski planner," persona memory might reinforce this role, influencing its responses to align with an expert's tone and knowledge.
+这种专门的记忆帮助 Agent 发展一致的“个性”或“角色”。它允许 Agent 记住关于自己或其角色的细节，使交互更加流畅和有针对性。
 
-#### Workflow/Episodic Memory
+<strong>角色记忆示例</strong>
+如果旅游代理被设计为“滑雪专家”，角色记忆可能强化这个身份，影响其回答采用专家的语气和知识。
 
-This memory stores the sequence of steps an agent takes during a complex task, including successes and failures. It's like remembering specific "episodes" or past experiences to learn from them.
+#### 工作流程/情节记忆
 
-**Episodic Memory Example**
+该记忆保存代理在复杂任务中采取的步骤序列，包括成功和失败。它类似于记住特定的“情节”或过往经验以便学习。
 
-If the agent attempted to book a specific flight but it failed due to unavailability, episodic memory could record this failure, allowing the agent to try alternative flights or inform the user about the issue in a more informed way during a subsequent attempt.
+<strong>情节记忆示例</strong>
 
-#### Entity Memory
+如果代理尝试预订某航班但因无票失败，情节记忆可以记录此失败，使代理在下次尝试时能够尝试替代航班或更明智地告知用户问题。
 
-This involves extracting and remembering specific entities (like people, places, or things) and events from conversations. It allows the agent to build a structured understanding of key elements discussed.
+#### 实体记忆
 
-**Entity Memory Example**
+这涉及从对话中提取并记忆具体实体（如人物、地点或事物）和事件。它允许代理构建讨论重点元素的结构化理解。
 
-From a conversation about a past trip, the agent might extract "Paris," "Eiffel Tower," and "dinner at Le Chat Noir restaurant" as entities. In a future interaction, the agent could recall "Le Chat Noir" and offer to make a new reservation there.
+<strong>实体记忆示例</strong>
 
-#### Structured RAG (Retrieval Augmented Generation)
+在谈论过去旅行的对话中，代理可能提取“巴黎”、“埃菲尔铁塔”和“在 Le Chat Noir 餐厅用餐”作为实体。未来交互时，代理能够回忆起“Le Chat Noir”并主动提出预订。
 
-While RAG is a broader technique, "Structured RAG" is highlighted as a powerful memory technology. It extracts dense, structured information from various sources (conversations, emails, images) and uses it to enhance precision, recall, and speed in responses. Unlike classic RAG that relies solely on semantic similarity, Structured RAG works with the inherent structure of information.
+#### 结构化 RAG（检索增强生成）
 
-**Structured RAG Example**
+虽然 RAG 是一个更广泛的技术，但“结构化 RAG”被突出为强大的记忆技术。它从各种来源（对话、电子邮件、图像）中提取密集的结构化信息，并用其提升回答的精准度、召回率和速度。与仅依赖语义相似性的传统 RAG 不同，结构化 RAG 依赖信息的固有结构。
 
-Instead of just matching keywords, Structured RAG could parse flight details (destination, date, time, airline) from an email and store them in a structured way. This allows precise queries like "What flight did I book to Paris on Tuesday?"
+**结构化 RAG 示例**
 
-## Implementing and Storing Memory
+结构化 RAG 不仅是简单匹配关键词，还能从邮件解析出航班详情（目的地、日期、时间、航空公司）并结构化存储。这样可以精准查询“我星期二预订了哪趟去巴黎的航班？”。
 
-Implementing memory for AI agents involves a systematic process of **memory management**, which includes generating, storing, retrieving, integrating, updating, and even "forgetting" (or deleting) information. Retrieval is a particularly crucial aspect.
+## 记忆的实现与存储
 
-### Specialized Memory Tools
+为 AI Agent 实现记忆涉及系统化的<strong>记忆管理</strong>过程，包括生成、存储、检索、整合、更新甚至“遗忘”（或删除）信息。检索尤为关键。
+
+### 专用记忆工具
 
 #### Mem0
 
-One way to store and manage agent memory is using specialized tools like Mem0. Mem0 works as a persistent memory layer, allowing agents to recall relevant interactions, store user preferences and factual context, and learn from successes and failures over time. The idea here is that stateless agents turn into stateful ones.
+管理代理记忆的一种方法是使用专用工具如 Mem0。Mem0 作为持久记忆层，使代理能够回忆相关交互、保存用户偏好和事实上下文，并通过反复学习成功和失败逐步提升。其核心思想是让无状态代理变为有状态代理。
 
-It works through a **two-phase memory pipeline: extraction and update**. First, messages added to an agent's thread are sent to the Mem0 service, which uses a Large Language Model (LLM) to summarize conversation history and extract new memories. Subsequently, an LLM-driven update phase determines whether to add, modify, or delete these memories, storing them in a hybrid data store that can include vector, graph, and key-value databases. This system also supports various memory types and can incorporate graph memory for managing relationships between entities.
+它通过<strong>两阶段记忆流水线：提取和更新</strong>工作。首先，将添加到代理线程的消息发送到 Mem0 服务，该服务利用大型语言模型（LLM）总结对话历史并提取新记忆。然后，基于 LLM 的更新阶段决定是否添加、修改或删除记忆，将它们存储于包含向量、图形和键值数据库的混合数据存储系统。该系统还支持多种记忆类型，并能融合图记忆管理实体间的关系。
 
 #### Cognee
 
-Another powerful approach is using **Cognee**, an open-source semantic memory for AI agents that transforms structured and unstructured data into queryable knowledge graphs backed by embeddings. Cognee provides a **dual-store architecture** combining vector similarity search with graph relationships, enabling agents to understand not just what information is similar, but how concepts relate to each other.
+另一种强大方案是使用 **Cognee**，这是一个开源的 AI Agent 语义记忆，将结构化和非结构化数据转换为带嵌入支持的可查询知识图谱。Cognee 提供<strong>双存储架构</strong>，结合向量相似性搜索和图关系，使代理不仅理解信息的相似性，还理解概念间的关联。
 
-It excels at **hybrid retrieval** that blends vector similarity, graph structure, and LLM reasoning - from raw chunk lookup to graph-aware question answering. The system maintains **living memory** that evolves and grows while remaining queryable as one connected graph, supporting both short-term session context and long-term persistent memory.
+它擅长基于向量相似性、图结构和 LLM 推理的<strong>混合检索</strong>——从原始片段查找到图谱感知的问答。系统维护一步步演化的<strong>活跃记忆</strong>，作为一个连接的图谱保持可查询状态，支持短期会话上下文和长期持久记忆。
 
-The Cognee notebook tutorial ([13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)) demonstrates building this unified memory layer, with practical examples of ingesting diverse data sources, visualizing the knowledge graph, and querying with different search strategies tailored to specific agent needs.
+Cognee 笔记本教程（[13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)）展示了构建此统一记忆层的过程，包含吸收多样数据源、知识图谱可视化以及为特定 Agent 需求定制的多种查询策略实用示例。
 
-### Storing Memory with RAG
+### 用 RAG 存储记忆
 
-Beyond specialized memory tools like mem0 , you can leverage robust search services like **Azure AI Search as a backend for storing and retrieving memories**, especially for structured RAG.
+除了专用记忆工具如 Mem0 外，您可以利用强大的搜索服务如 **Azure AI Search 作为存储和检索记忆的后端**，特别适用于结构化 RAG。
 
-This allows you to ground your agent's responses with your own data, ensuring more relevant and accurate answers. Azure AI Search can be used to store user-specific travel memories, product catalogs, or any other domain-specific knowledge.
+这允许您用自己的数据为 Agent 回答提供基础，确保答案更相关且准确。Azure AI Search 可用于存储用户特定的旅行记忆、产品目录或其他领域知识。
 
-Azure AI Search supports capabilities like **Structured RAG**, which excels at extracting and retrieving dense, structured information from large datasets like conversation histories, emails, or even images. This provides "superhuman precision and recall" compared to traditional text chunking and embedding approaches.
+Azure AI Search 支持包括<strong>结构化 RAG</strong>在内的功能，擅长从大量数据集（如对话历史、电子邮件甚至图像）中提取和检索密集的结构化信息。与传统的文本分块和嵌入方法相比，它提供“超越人类的精确度和召回率”。
 
-## Making AI Agents Self-Improve
+## 使 AI Agent 自我改进
 
-A common pattern for self-improving agents involves introducing a **"knowledge agent"**. This separate agent observes the main conversation between the user and the primary agent. Its role is to:
+自我改进 Agent 的常见模式是引入一个<strong>“知识代理”</strong>。这个独立代理观察用户与主代理的主要对话，它的作用是：
 
-1. **Identify valuable information**: Determine if any part of the conversation is worth saving as general knowledge or a specific user preference.
+1. <strong>识别有价值信息</strong>：确定对话中是否存在可作为通用知识或具体用户偏好的值得保存内容。
 
-2. **Extract and summarize**: Distill the essential learning or preference from the conversation.
+2. <strong>提取和总结</strong>：萃取对话中的关键学习或偏好。
 
-3. **Store in a knowledge base**: Persist this extracted information, often in a vector database, so it can be retrieved later.
+3. <strong>存入知识库</strong>：将提取信息持久化，通常存于向量数据库，以便后续检索。
 
-4. **Augment future queries**: When the user initiates a new query, the knowledge agent retrieves relevant stored information and appends it to the user's prompt, providing crucial context to the primary agent (similar to RAG).
+4. <strong>增强未来查询</strong>：当用户发起新查询时，知识代理检索相关存储信息并附加到用户提示中，为主代理提供关键上下文（类似 RAG）。
 
-### Optimizations for Memory
+### 记忆的优化
 
-• **Latency Management**: To avoid slowing down user interactions, a cheaper, faster model can be used initially to quickly check if information is valuable to store or retrieve, only invoking the more complex extraction/retrieval process when necessary.
+• <strong>延迟管理</strong>：为避免拖慢用户交互，先使用更便宜快速的模型快速判断信息是否有存储或检索价值，仅在必要时调用更复杂的提取/检索流程。
 
-• **Knowledge Base Maintenance**: For a growing knowledge base, less frequently used information can be moved to "cold storage" to manage costs.
+• <strong>知识库维护</strong>：对于不断增长的知识库，较少使用的信息可迁移至“冷存储”以控制成本。
 
-## Got More Questions About Agent Memory?
+## 对 Agent 记忆还有疑问？
 
-Join the [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) to meet with other learners, attend office hours and get your AI Agents questions answered.
+加入 [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) 与其他学习者交流，参加答疑时段，获取您的 AI Agent 问题答案。
+## 上一课
+
+[AI Agent 的上下文工程](../12-context-engineering/README.md)
+
+## 下一课
+
+[探索 Microsoft Agent Framework](../14-microsoft-agent-framework/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-免责声明：
-本文件由 AI 翻译服务 Co-op Translator（https://github.com/Azure/co-op-translator）翻译。虽然我们力求准确，但请注意自动翻译可能包含错误或不准确之处。原始文档的原文应被视为权威版本。对于关键信息，建议由专业人工译者进行翻译。对于因使用本翻译而产生的任何误解或曲解，我们不承担任何责任。
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

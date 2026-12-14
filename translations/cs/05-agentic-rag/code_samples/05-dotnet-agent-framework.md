@@ -1,131 +1,120 @@
-# 🔍 Enterprise RAG s Azure AI Foundry (.NET)
+# 🔍 Podnikové RAG s Microsoft Foundry (.NET)
 
-## 📋 Cíle učení
+## 📋 Cíle vzdělávání
 
-Tento notebook ukazuje, jak vytvořit systémy Retrieval-Augmented Generation (RAG) na podnikové úrovni pomocí Microsoft Agent Framework v .NET s Azure AI Foundry. Naučíte se vytvářet produkčně připravené agenty, kteří dokážou prohledávat dokumenty a poskytovat přesné, kontextově relevantní odpovědi s podnikovou bezpečností a škálovatelností.
+Pomocí Microsoft Agent Framework a verzovaného agenta Microsoft Foundry zodpovězte otázku týkající se cestovního pojištění z dodaného `document.md`.
 
-**Funkce Enterprise RAG, které vytvoříte:**
-- 📚 **Inteligence dokumentů**: Pokročilé zpracování dokumentů pomocí služeb Azure AI
-- 🔍 **Semantické vyhledávání**: Vysoce výkonné vektorové vyhledávání s podnikovými funkcemi
-- 🛡️ **Integrace bezpečnosti**: Role-based přístup a vzory ochrany dat
-- 🏢 **Škálovatelná architektura**: Produkčně připravené RAG systémy s monitoringem
+- Nahrajte dokument a počkejte, až se dokončí jeho indexování ve vektorovém úložišti.
+- Poskytněte agentovi nástroj File Search s přístupem omezeným na toto úložiště.
+- Požádejte o odpověď s citacemi. Zkuste nesouvisející otázku a ověřte, zda agent dodržuje pokyn odmítnout odpověď.
+- Po dokončení cvičení odstraňte nahraný soubor, úložiště i verzi agenta.
 
-## 🎯 Architektura Enterprise RAG
+## 🎯 Architektura podnikového RAG
 
-### Klíčové podnikové komponenty
-- **Azure AI Foundry**: Spravovaná podniková AI platforma s bezpečností a shodou
-- **Persistentní agenti**: Stavoví agenti s historií konverzací a správou kontextu
-- **Správa vektorového úložiště**: Podnikové indexování a vyhledávání dokumentů
-- **Integrace identity**: Autentizace Azure AD a role-based řízení přístupu
+### Základní podnikové komponenty
+- **Microsoft Foundry**: Spravovaná podniková platforma AI se zabezpečením a dodržováním předpisů
+- **Verzovaní agenti**: Deklarativní definice agenta Foundry propojuje File Search s vektorovým úložištěm vytvořeným pro toto spuštění
+- **Správa vektorových úložišť**: Podnikové indexování a načítání dokumentů
+- **Integrace identit**: Ověřování Microsoft Entra ID a řízení přístupu na základě rolí
 
 ### Výhody .NET pro podniky
-- **Typová bezpečnost**: Validace operací RAG a datových struktur při kompilaci
-- **Asynchronní výkon**: Nezablokované zpracování dokumentů a vyhledávací operace
-- **Správa paměti**: Efektivní využití zdrojů pro velké kolekce dokumentů
-- **Vzorové integrace**: Nativní integrace služeb Azure s dependency injection
+- **Typová bezpečnost**: Ověřování operací RAG a datových struktur při kompilaci
+- **Asynchronní výkon**: Neblokující zpracování dokumentů a operace vyhledávání
+- **Správa paměti**: Efektivní využití prostředků pro rozsáhlé kolekce dokumentů
+- **Vzory integrace**: Nativní integrace služeb Azure s vkládáním závislostí
 
 ## 🏗️ Technická architektura
 
-### Pipeline Enterprise RAG
+### Podnikový kanál RAG
 ```
-Document Upload → Security Validation → Vector Processing → Index Creation
-                      ↓                    ↓                  ↓
-User Query → Authentication → Semantic Search → Context Ranking → AI Response
+Upload document → Index in vector store → Bind store to agent version
+User question → Project Responses API → File Search → Grounded answer
 ```
 
-### Klíčové komponenty .NET
-- **Azure.AI.Agents.Persistent**: Správa podnikových agentů s uchováním stavu
-- **Azure.Identity**: Integrovaná autentizace pro bezpečný přístup ke službám Azure
-- **Microsoft.Agents.AI.AzureAI**: Implementace optimalizovaného agentového frameworku pro Azure
-- **System.Linq.Async**: Vysoce výkonné asynchronní operace LINQ
+### Základní komponenty .NET
+- **Azure.AI.Projects**: Vytvoření verzovaného agenta a získání klientů souborů, vektorových úložišť a Responses vázaných na projekt.
+- **Azure.Identity**: Použijte `AzureCliCredential` po `az login`.
+- **Microsoft Agent Framework**: Přizpůsobte klienta Responses vázaného na verzi typu `AIAgent` a položte otázku v rámci `AgentSession`.
 
-## 🔧 Funkce a výhody pro podniky
+## 🔧 Podnikové funkce a výhody
 
-### Bezpečnost a shoda
-- **Integrace Azure AD**: Správa podnikové identity a autentizace
-- **Role-Based Access**: Jemně granulované oprávnění pro přístup k dokumentům a operacím
-- **Ochrana dat**: Šifrování v klidu i při přenosu pro citlivé dokumenty
-- **Auditní logování**: Komplexní sledování aktivit pro požadavky na shodu
+Části věnované zabezpečení, škálování a nasazení popisují aspekty rozšíření tohoto příkladu, nikoli opatření implementovaná ukázkovou aplikací.
+
+### Zabezpečení a dodržování předpisů
+- **Integrace Microsoft Entra ID**: Podniková správa identit a ověřování
+- **Přístup na základě rolí**: Podrobná oprávnění pro přístup k dokumentům a operacím
+- **Ochrana dat**: Šifrování citlivých dokumentů v klidu i při přenosu
+- **Protokolování auditu**: Komplexní sledování aktivit pro splnění požadavků na dodržování předpisů
 
 ### Výkon a škálovatelnost
-- **Pooling připojení**: Efektivní správa připojení ke službám Azure
-- **Asynchronní zpracování**: Nezablokované operace pro scénáře s vysokou propustností
-- **Strategie ukládání do mezipaměti**: Inteligentní ukládání často přistupovaných dokumentů
-- **Vyvažování zátěže**: Distribuované zpracování pro rozsáhlé nasazení
+- **Sdružování připojení**: Efektivní správa připojení ke službám Azure
+- **Asynchronní zpracování**: Neblokující operace pro scénáře s vysokou propustností
+- **Strategie ukládání do mezipaměti**: Inteligentní ukládání často používaných dokumentů do mezipaměti
+- **Vyrovnávání zátěže**: Distribuované zpracování pro rozsáhlá nasazení
 
-### Správa a monitoring
-- **Kontroly stavu**: Vestavěný monitoring komponent systému RAG
-- **Výkonové metriky**: Podrobné analýzy kvality vyhledávání a doby odezvy
-- **Zpracování chyb**: Komplexní správa výjimek s politikami opakování
-- **Správa konfigurace**: Nastavení specifická pro prostředí s validací
+### Správa a monitorování
+- **Kontroly stavu**: Vestavěné monitorování komponent systému RAG
+- **Metriky výkonu**: Podrobné analýzy kvality vyhledávání a dob odezvy
+- **Zpracování chyb**: Komplexní správa výjimek se zásadami opakování
+- **Správa konfigurace**: Nastavení specifická pro prostředí s ověřováním
 
 ## ⚙️ Požadavky a nastavení
 
+Spusťte z `05-agentic-rag/code_samples`, aby se správně vyřešilo `document.md`. Pro notebook použijte jádro C# (.NET Interactive). Připnuté balíčky SDK označují některé typy Responses a nástrojů jako experimentální; příklady tato diagnostická hlášení výslovně potlačují.
+
 **Vývojové prostředí:**
-- .NET 9.0 SDK nebo novější
-- Visual Studio 2022 nebo VS Code s rozšířením pro C#
-- Předplatné Azure s přístupem k AI Foundry
+- .NET 10 SDK nebo novější
+- Visual Studio s podporou .NET 10 nebo VS Code s rozšířením C#
+- Předplatné Azure s přístupem k Microsoft Foundry
 
 **Požadované balíčky NuGet:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="9.9.0" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.5" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Nastavení autentizace Azure:**
-```bash
-# Install Azure CLI and authenticate
-az login
-az account set --subscription "your-subscription-id"
+**Prostředí a oprávnění:** Přihlaste se pomocí `az login`. Vaše identita potřebuje v projektu roli **Foundry User**, aby mohla vytvářet verzi agenta a používat File Search. Podle pokynů v části [Nastavení kurzu](../../00-course-setup/README.md) ověřte přístup k projektu. Nastavte tyto proměnné prostředí shellu nebo je uložte do nesledovaného souboru `.env`:
+
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-**Konfigurace prostředí:**
-* Konfigurace Azure AI Foundry (automaticky zajištěna přes Azure CLI)
-* Ujistěte se, že jste autentizováni k správnému předplatnému Azure
+Nasazení musí podporovat Responses a File Search. Aplikace nahraje pouze dodaný soubor `document.md`, počká na dokončení indexování a poté odešle dotaz verzi, kterou vytvořila. V `finally` se pokusí odstranit tuto verzi, vektorové úložiště i nahraný soubor. Pokud dojde k přerušení běhu, zkontrolujte, zda v projektu nezůstaly nepotřebné prostředky.
 
-## 📊 Vzory Enterprise RAG
+## 📊 Vzory podnikového RAG
 
 ### Vzory správy dokumentů
-- **Hromadné nahrávání**: Efektivní zpracování velkých kolekcí dokumentů
-- **Inkrementální aktualizace**: Přidávání a úpravy dokumentů v reálném čase
+- **Hromadné nahrávání**: Efektivní zpracování rozsáhlých kolekcí dokumentů
+- **Přírůstkové aktualizace**: Přidávání a úpravy dokumentů v reálném čase
 - **Správa verzí**: Verzování dokumentů a sledování změn
-- **Správa metadat**: Bohaté atributy dokumentů a taxonomie
+- **Správa metadat**: Rozsáhlé atributy a taxonomie dokumentů
 
-### Vzory vyhledávání a získávání
-- **Hybridní vyhledávání**: Kombinace semantického a klíčového vyhledávání pro optimální výsledky
-- **Fasetové vyhledávání**: Vícedimenzionální filtrování a kategorizace
-- **Ladění relevance**: Vlastní algoritmy skórování pro specifické potřeby oboru
-- **Hodnocení výsledků**: Pokročilé hodnocení s integrací obchodní logiky
+### Vzory vyhledávání a načítání
+- **Hybridní vyhledávání**: Kombinace sémantického vyhledávání a vyhledávání podle klíčových slov pro optimální výsledky
+- **Fasetové vyhledávání**: Vícerozměrné filtrování a kategorizace
+- **Ladění relevance**: Vlastní algoritmy bodování pro potřeby konkrétní oblasti
+- **Řazení výsledků**: Pokročilé řazení s integrací obchodní logiky
 
-### Vzory bezpečnosti
-- **Bezpečnost na úrovni dokumentů**: Jemně granulované řízení přístupu na úrovni dokumentů
-- **Klasifikace dat**: Automatické označování citlivosti a ochrana
-- **Auditní stopy**: Komplexní logování všech operací RAG
-- **Ochrana soukromí**: Detekce a redakce PII
+### Vzory zabezpečení
+- **Zabezpečení na úrovni dokumentů**: Podrobné řízení přístupu pro každý dokument
+- **Klasifikace dat**: Automatické označování a ochrana citlivých údajů
+- **Auditní záznamy**: Komplexní protokolování všech operací RAG
+- **Ochrana soukromí**: Možnosti detekce a redakce osobních údajů
 
-## 🔒 Funkce bezpečnosti pro podniky
+## 🔒 Funkce podnikového zabezpečení
 
-### Autentizace a autorizace
-```csharp
-// Azure AD integrated authentication
-var credential = new AzureCliCredential();
-var agentsClient = new PersistentAgentsClient(endpoint, credential);
-
-// Role-based access validation
-if (!await ValidateUserPermissions(user, documentId))
-{
-    throw new UnauthorizedAccessException("Insufficient permissions");
-}
-```
+### Ověřování a autorizace
+`AIProjectClient` používá vaši identitu Azure CLI. O tom, kdo může vytvářet agenty nebo číst nahrané soubory, rozhodují přiřazení rolí v projektu, nikoli pokyny v promptu.
 
 ### Ochrana dat
-- **Šifrování**: End-to-end šifrování dokumentů a vyhledávacích indexů
-- **Řízení přístupu**: Integrace s Azure AD pro oprávnění uživatelů a skupin
-- **Rezidence dat**: Geografická kontrola umístění dat pro shodu
-- **Zálohování a obnova**: Automatizované zálohování a postupy obnovy po havárii
+- **Šifrování**: Šifrování dokumentů a indexů vyhledávání od začátku do konce
+- **Řízení přístupu**: Integrace s Microsoft Entra ID pro oprávnění uživatelů a skupin
+- **Umístění dat**: Řízení geografického umístění dat pro účely dodržování předpisů
+- **Zálohování a obnova**: Možnosti automatického zálohování a obnovy po havárii
 
 ## 📈 Optimalizace výkonu
 
@@ -139,58 +128,58 @@ await foreach (var document in documentStream.AsAsyncEnumerable())
 ```
 
 ### Správa paměti
-- **Streamové zpracování**: Zpracování velkých dokumentů bez problémů s pamětí
-- **Pooling zdrojů**: Efektivní opětovné využití nákladných zdrojů
-- **Garbage Collection**: Optimalizované vzory alokace paměti
+- **Streamové zpracování**: Zpracování rozsáhlých dokumentů bez problémů s pamětí
+- **Sdružování prostředků**: Efektivní opakované využívání nákladných prostředků
+- **Uvolňování paměti**: Optimalizované vzory přidělování paměti
 - **Správa připojení**: Správný životní cyklus připojení ke službám Azure
 
 ### Strategie ukládání do mezipaměti
-- **Ukládání dotazů**: Ukládání často prováděných vyhledávání
-- **Ukládání dokumentů**: Ukládání do paměti pro často používané dokumenty
-- **Ukládání indexů**: Optimalizované ukládání vektorových indexů
-- **Ukládání výsledků**: Inteligentní ukládání generovaných odpovědí
+- **Ukládání dotazů do mezipaměti**: Ukládání často prováděných vyhledávání do mezipaměti
+- **Ukládání dokumentů do mezipaměti**: Ukládání často používaných dokumentů do paměťové mezipaměti
+- **Ukládání indexů do mezipaměti**: Optimalizované ukládání vektorových indexů do mezipaměti
+- **Ukládání výsledků do mezipaměti**: Inteligentní ukládání vygenerovaných odpovědí do mezipaměti
 
 ## 📊 Podnikové případy použití
 
 ### Správa znalostí
-- **Firemní wiki**: Inteligentní vyhledávání v interních znalostních bázích
-- **Politiky a postupy**: Automatizované vedení v oblasti shody a postupů
-- **Výukové materiály**: Inteligentní asistence při vzdělávání a rozvoji
-- **Výzkumné databáze**: Systémy analýzy akademických a výzkumných prací
+- **Firemní wiki**: Inteligentní vyhledávání ve znalostních databázích společnosti
+- **Zásady a postupy**: Automatizované pokyny k dodržování předpisů a pracovním postupům
+- **Školicí materiály**: Inteligentní podpora vzdělávání a rozvoje
+- **Výzkumné databáze**: Systémy pro analýzu akademických a výzkumných prací
 
 ### Zákaznická podpora
-- **Znalostní báze podpory**: Automatizované odpovědi zákaznické podpory
-- **Dokumentace produktů**: Inteligentní vyhledávání informací o produktech
-- **Průvodce řešením problémů**: Kontextová asistence při řešení problémů
-- **Systémy FAQ**: Dynamické generování FAQ z kolekcí dokumentů
+- **Databáze znalostí podpory**: Automatizované odpovědi zákaznického servisu
+- **Dokumentace produktů**: Inteligentní načítání informací o produktech
+- **Průvodci řešením problémů**: Kontextová pomoc při řešení problémů
+- **Systémy FAQ**: Dynamické vytváření častých dotazů z kolekcí dokumentů
 
-### Regulační shoda
-- **Analýza právních dokumentů**: Inteligence smluv a právních dokumentů
-- **Monitoring shody**: Automatizované ověřování regulační shody
-- **Hodnocení rizik**: Analýza rizik na základě dokumentů a reportování
-- **Podpora auditu**: Inteligentní vyhledávání dokumentů pro audity
+### Dodržování předpisů
+- **Analýza právních dokumentů**: Inteligentní analýza smluv a právních dokumentů
+- **Monitorování souladu**: Automatizovaná kontrola dodržování předpisů
+- **Hodnocení rizik**: Analýza rizik a tvorba zpráv na základě dokumentů
+- **Podpora auditů**: Inteligentní vyhledávání dokumentů pro audity
 
 ## 🚀 Produkční nasazení
 
-### Monitoring a pozorovatelnost
-- **Application Insights**: Podrobná telemetrie a monitoring výkonu
-- **Vlastní metriky**: Sledování a upozorňování na obchodně specifické KPI
-- **Distribuované sledování**: Sledování požadavků od začátku do konce mezi službami
-- **Dashboardy stavu**: Vizualizace stavu systému a výkonu v reálném čase
+### Monitorování a observabilita
+- **Application Insights**: Podrobná telemetrie a monitorování výkonu
+- **Vlastní metriky**: Sledování a upozorňování na klíčové ukazatele výkonnosti specifické pro podnikání
+- **Distribuované trasování**: Sledování požadavků napříč službami od začátku do konce
+- **Řídicí panely stavu**: Vizualizace stavu a výkonu systému v reálném čase
 
 ### Škálovatelnost a spolehlivost
-- **Automatické škálování**: Automatické škálování na základě zátěže a metrik výkonu
-- **Vysoká dostupnost**: Nasazení v několika regionech s možností přepnutí při selhání
-- **Zátěžové testování**: Validace výkonu při podnikové zátěži
-- **Obnova po havárii**: Automatizované zálohování a postupy obnovy
+- **Automatické škálování**: Automatické škálování na základě zátěže a výkonnostních metrik
+- **Vysoká dostupnost**: Nasazení ve více oblastech s možností převzetí služeb při selhání
+- **Testování zátěže**: Ověřování výkonu při podnikové zátěži
+- **Obnova po havárii**: Automatizované postupy zálohování a obnovy
 
-Připraveni vytvořit systémy RAG na podnikové úrovni, které zvládnou citlivé dokumenty ve velkém měřítku? Pojďme navrhnout inteligentní systémy znalostí pro podniky! 🏢📖✨
+Jste připraveni vytvářet podnikové systémy RAG, které zvládnou citlivé dokumenty ve velkém měřítku? Navrhněme inteligentní znalostní systémy pro podniky! 🏢📖✨
 
 ## Implementace kódu
 
-Kompletní funkční ukázka kódu pro tuto lekci je dostupná v `05-dotnet-agent-framework.cs`. 
+[Verze pro notebook](./05-dotnet-agent-framework.ipynb) · [Aplikace založená na souborech](../../../../05-agentic-rag/code_samples/05-dotnet-agent-framework.cs)
 
-Pro spuštění příkladu:
+Příklad spustíte takto:
 
 ```bash
 # Make the script executable (Linux/macOS)
@@ -208,14 +197,16 @@ dotnet run 05-dotnet-agent-framework.cs
 
 Kód ukazuje:
 
-1. **Instalace balíčků**: Instalace požadovaných balíčků NuGet pro Azure AI Agents
-2. **Konfigurace prostředí**: Načítání endpointu Azure AI Foundry a nastavení modelu
-3. **Nahrávání dokumentů**: Nahrávání dokumentu pro zpracování RAG
-4. **Vytvoření vektorového úložiště**: Vytvoření vektorového úložiště pro semantické vyhledávání
-5. **Konfigurace agenta**: Nastavení AI agenta s funkcemi vyhledávání souborů
-6. **Provádění dotazů**: Spouštění dotazů na nahraný dokument
+1. **Instalace balíčků**: Instalaci požadovaných balíčků NuGet pro Azure AI Agents
+2. **Konfigurace prostředí**: Načtení nastavení koncového bodu Microsoft Foundry a modelu
+3. **Nahrání dokumentu**: Nahrání dokumentu ke zpracování RAG
+4. **Vytvoření vektorového úložiště**: Vytvoření vektorového úložiště pro sémantické vyhledávání
+5. **Konfigurace agenta**: Nastavení agenta AI s možnostmi vyhledávání v souborech
+6. **Provedení dotazu**: Spouštění dotazů nad nahraným dokumentem
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby AI pro překlady [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho rodném jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

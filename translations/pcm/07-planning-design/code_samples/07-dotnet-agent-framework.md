@@ -1,31 +1,35 @@
-# 🎯 Planning & Design Patterns wit GitHub Models (.NET)
+# 🎯 Planing & Design Patterns wit Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Wetin You Go Learn
 
-Dis notebook dey show enterprise-level planning and design patterns wey you fit use build smart agents wit Microsoft Agent Framework for .NET wit GitHub Models. You go learn how to create agents wey fit break down big problems, plan step-by-step solutions, and run advanced workflows wit .NET enterprise features.
+Dis notebook dey show enterprise-level planing and design patterns wey you fit use build intelligent agents wit Microsoft Agent Framework for .NET and Microsoft Foundry (Responses API). You go learn how to create agents wey fit break complex problems into smaller parts, plan solutions wey get plenty steps, and carry out sophisticated workflows wit .NET enterprise features.
 
 ## ⚙️ Wetin You Need & Setup
 
-**Development Environment:**
-- .NET 9.0 SDK or higher
-- Visual Studio 2022 or VS Code wit C# extension
-- GitHub Models API access
+The agents for dis sample dey run inside di process. Dem dey call di project Responses API to infer model results; dem no be agent versions wey register for Foundry. Some Responses and tool types for di SDK packages wey get fixed versions dey marked as experimental; di examples explicitly opt in to those diagnostics.
 
-**Required Dependencies:**
+**Development Environment:**
+- .NET 10 SDK or higher
+- Visual Studio wey support .NET 10 or VS Code wit C# extension
+- Azure subscription wey get Microsoft Foundry project and model deployment wey support Responses
+- Azure CLI — sign in wit `az login`
+
+**Dependencies Wey You Need:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="9.9.0" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="9.9.0-preview.1.25458.4" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
 **Environment Configuration (.env file):**
 ```env
-GITHUB_TOKEN=your_github_personal_access_token
-GITHUB_ENDPOINT=https://models.inference.ai.azure.com
-GITHUB_MODEL_ID=gpt-4o-mini
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-## How to Run Di Code
+## How to Run the Code
 
 Dis lesson get .NET Single File App implementation. To run am:
 
@@ -45,15 +49,15 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## Code Implementation
 
-Di full implementation dey inside `07-dotnet-agent-framework.cs`, e dey show:
+You fit see di complete implementation for `07-dotnet-agent-framework.cs`, wey dey show:
 
 - How to load environment configuration wit DotNetEnv
-- How to configure OpenAI client for GitHub Models
+- How to configure Microsoft Foundry client and create AI agent wit `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
 - How to define structured data models (Plan and TravelPlan) wit JSON serialization
-- How to create AI agent wey dey give structured output wit JSON schema
-- How to run planning requests wit type-safe responses
+- How to create AI agent wey dey use JSON schema for structured output
+- How to carry out planning requests wit type-safe responses
 
-## Key Concepts
+## Important Ideas
 
 ### Structured Planning wit Type-Safe Models
 
@@ -81,39 +85,44 @@ public class TravelPlan
 
 ### JSON Schema for Structured Outputs
 
-Di agent dey configured to return responses wey match di TravelPlan schema:
+Dem configure di agent to return responses wey match di TravelPlan schema:
 
 ```csharp
-ChatClientAgentOptions agentOptions = new(name: AGENT_NAME, instructions: AGENT_INSTRUCTIONS)
+ChatClientAgentOptions agentOptions = new()
 {
+    Name = AGENT_NAME,
     ChatOptions = new()
     {
+        Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
-            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
+            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan), inferenceOptions: new()
+            {
+                TransformOptions = new() { DisallowAdditionalProperties = true, RequireAllProperties = true }
+            }),
             schemaName: "TravelPlan",
             schemaDescription: "Travel Plan with main_task and subtasks")
     }
 };
 ```
 
-### Planning Agent Instructions
+### Instructions for Planning Agent
 
-Di agent dey act like coordinator, e dey share tasks give specialized sub-agents:
+Di planner dey get instructions on how to route requests through `ChatOptions.Instructions`, and e dey use dem assign subtasks to di agents wey dey list below.
 
-- FlightBooking: To book flights and provide flight info
-- HotelBooking: To book hotels and provide hotel info
-- CarRental: To book cars and provide car rental info
-- ActivitiesBooking: To book activities and provide activity info
-- DestinationInfo: To provide info about destinations
-- DefaultAgent: To handle general requests
+- FlightBooking: For booking flights and giving flight information
+- HotelBooking: For booking hotels and giving hotel information
+- CarRental: For booking cars and giving car rental information
+- ActivitiesBooking: For booking activities and giving activity information
+- DestinationInfo: For giving information about destinations
+- DefaultAgent: For handling general requests
 
 ## Wetin You Go See
 
-When you run di agent wit travel planning request, e go analyze di request and generate structured plan wit correct task assignments to di specialized agents, e go format am as JSON wey match di TravelPlan schema.
+When you run di agent wit travel planning request, e go analyze di request and create structured plan wey assign tasks to di correct specialized agents, formatted as JSON wey follow di TravelPlan schema.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am accurate, abeg sabi say automated translations fit get mistake or no dey correct well. Di original dokyument for im native language na di one wey you go take as di correct source. For important information, e good make professional human translation dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

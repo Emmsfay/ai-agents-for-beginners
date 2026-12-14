@@ -1,42 +1,42 @@
-# 🎨 Agentic Design Patterns wit GitHub Models (.NET)
+# 🎨 Design Pattern wey Agent dey Use wit Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Wetin You Go Learn
 
-Dis example dey show enterprise-level design patterns wey you fit use build smart agents wit Microsoft Agent Framework for .NET wey dey work wit GitHub Models. You go sabi professional patterns and architectural ways wey go make agents ready for production, easy to maintain, and fit grow well.
+Dis example dey show professional design pattern dem for build smart agent dem wit Microsoft Agent Framework for .NET, wey connect wit Microsoft Foundry (Responses API). You go learn professional pattern dem and architecture approach dem wey go make agent dem ready for production, easy to maintain, and able to grow.
 
-### Enterprise Design Patterns
+### Enterprise Design Pattern Dem
 
-- 🏭 **Factory Pattern**: Way to create agents wey dey standard wit dependency injection
-- 🔧 **Builder Pattern**: Smooth way to configure and set up agents
-- 🧵 **Thread-Safe Patterns**: Manage conversations wey dey happen at the same time
-- 📋 **Repository Pattern**: Arrange tools and manage wetin agents fit do
+- 🏭 **Factory Pattern**: Standard way to create agent dem wit dependency injection
+- 🔧 **Builder Pattern**: Easy way to configure and set up agent dem
+- 🧵 **Thread-Safe Pattern Dem**: Manage conversation dem wey dey happen at the same time
+- 📋 **Repository Pattern**: Arrange tool dem and wetin dem fit do
 
-## 🎯 Benefits of .NET Architecture
+## 🎯 Special Architecture Benefit for .NET
 
-### Enterprise Features
+### Enterprise Feature Dem
 
-- **Strong Typing**: Validation wey dey happen when you dey compile and IntelliSense support
-- **Dependency Injection**: Built-in DI container wey dey work well
-- **Configuration Management**: IConfiguration and Options patterns
-- **Async/Await**: First-class support for asynchronous programming
+- **Strong Typing**: Check code as you dey compile am and support IntelliSense
+- **Dependency Injection**: E dey work wit built-in DI container
+- **Configuration Management**: IConfiguration and Options pattern dem
+- **Async/Await**: Full support for asynchronous programming
 
-### Patterns wey fit Production
+### Pattern Dem Wey Ready for Production
 
 - **Logging Integration**: ILogger and structured logging support
-- **Health Checks**: Built-in monitoring and diagnostics
-- **Configuration Validation**: Strong typing wit data annotations
-- **Error Handling**: Structured way to manage exceptions
+- **Health Checks**: Monitoring and diagnostics wey dey inside already
+- **Configuration Validation**: Strong typing wit data annotation dem
+- **Error Handling**: Manage exception dem in organized way
 
 ## 🔧 Technical Architecture
 
-### Core .NET Components
+### Main .NET Component Dem
 
-- **Microsoft.Extensions.AI**: Unified AI service abstractions
-- **Microsoft.Agents.AI**: Framework wey dey manage enterprise agents
-- **GitHub Models Integration**: High-performance API client patterns
-- **Configuration System**: appsettings.json and environment integration
+- **Microsoft.Extensions.AI**: One set of AI service abstraction dem
+- **Microsoft.Agents.AI**: Enterprise framework to arrange how agent dem work
+- **Microsoft Foundry (Responses API)**: Pattern dem for API client wey dey perform well
+- **Configuration System**: appsettings.json and environment connection
 
-### How Design Patterns dey Work
+### How Dem Use Design Pattern
 
 ```mermaid
 graph LR
@@ -46,100 +46,105 @@ graph LR
     D --> E[AI Agent]
 ```
 
-## 🏗️ Enterprise Patterns wey Dem Show
+## 🏗️ Enterprise Pattern Dem Wey Dis Show
 
-### 1. **Creational Patterns**
+### 1. **Creational Pattern Dem**
 
-- **Agent Factory**: Central place to create agents wit consistent configuration
-- **Builder Pattern**: Smooth API for complex agent configuration
-- **Singleton Pattern**: Manage shared resources and configuration
-- **Dependency Injection**: Make am easy to test and reduce tight coupling
+- **Agent Factory**: One place to create agent dem wit consistent configuration
+- **Builder Pattern**: Fluent API to configure agent dem wey get plenty detail
+- **Singleton Pattern**: Manage shared resource dem and configuration
+- **Dependency Injection**: Loose coupling and easy testing
 
-### 2. **Behavioral Patterns**
+### 2. **Behavioral Pattern Dem**
 
-- **Strategy Pattern**: Changeable ways to execute tools
-- **Command Pattern**: Encapsulate agent operations wit undo/redo
-- **Observer Pattern**: Manage agent lifecycle wit events
-- **Template Method**: Standard way to execute agent workflows
+- **Strategy Pattern**: Different strategy dem wey you fit swap to run tool dem
+- **Command Pattern**: Agent work wey dey packaged and fit undo or redo
+- **Observer Pattern**: Manage agent life cycle wit event dem
+- **Template Method**: Standard way to run agent workflow dem
 
-### 3. **Structural Patterns**
+### 3. **Structural Pattern Dem**
 
-- **Adapter Pattern**: Layer wey dey integrate GitHub Models API
-- **Decorator Pattern**: Add more capabilities to agents
-- **Facade Pattern**: Make agent interaction simple
-- **Proxy Pattern**: Lazy loading and caching for better performance
+- **Adapter Pattern**: Microsoft Foundry (Responses API) connection layer
+- **Decorator Pattern**: Make agent fit do more thing
+- **Facade Pattern**: Make agent interaction interface dem simple
+- **Proxy Pattern**: Load and cache things only when dem need am, to improve performance
 
-## 📚 .NET Design Principles
+## 📚 .NET Design Principle Dem
 
-### SOLID Principles
+### SOLID Principle Dem
 
-- **Single Responsibility**: Make sure each component get one clear job
-- **Open/Closed**: Fit extend am without changing original code
-- **Liskov Substitution**: Use interface-based tool implementations
-- **Interface Segregation**: Make interfaces focused and cohesive
-- **Dependency Inversion**: Depend on abstractions, no be concrete implementations
+- **Single Responsibility**: Each component get one clear work
+- **Open/Closed**: You fit add new thing without changing wetin don dey
+- **Liskov Substitution**: Tool implementation dem wey dey use interface
+- **Interface Segregation**: Interface dem wey focus on related thing
+- **Dependency Inversion**: Depend on abstraction, no be concrete thing
 
 ### Clean Architecture
 
-- **Domain Layer**: Core agent and tool abstractions
-- **Application Layer**: Manage agent workflows
-- **Infrastructure Layer**: Integrate GitHub Models and external services
-- **Presentation Layer**: User interaction and response formatting
+- **Domain Layer**: Main agent and tool abstraction dem
+- **Application Layer**: How agent dem dey arranged and workflow dem
+- **Infrastructure Layer**: Microsoft Foundry (Responses API) connection and outside service dem
+- **Presentation Layer**: How user dey interact and how response dem dey arranged
 
-## 🔒 Enterprise Considerations
+## 🔒 Enterprise Matter Dem
 
 ### Security
 
-- **Credential Management**: Handle API keys securely wit IConfiguration
-- **Input Validation**: Use strong typing and data annotation validation
-- **Output Sanitization**: Process and filter responses securely
-- **Audit Logging**: Track operations well
+- **Credential Management**: Handle API key dem securely wit IConfiguration
+- **Input Validation**: Strong typing and data annotation validation
+- **Output Sanitization**: Process and filter response dem securely
+- **Audit Logging**: Track operation dem well-well
 
 ### Performance
 
-- **Async Patterns**: Non-blocking I/O operations
-- **Connection Pooling**: Manage HTTP clients efficiently
-- **Caching**: Cache responses to improve performance
-- **Resource Management**: Dispose and clean up resources properly
+- **Async Pattern Dem**: I/O operation dem wey no dey block
+- **Connection Pooling**: Manage HTTP client dem well
+- **Caching**: Cache response dem to improve performance
+- **Resource Management**: Dispose and clean up things the right way
 
 ### Scalability
 
-- **Thread Safety**: Support agents wey dey run at the same time
-- **Resource Pooling**: Use resources well
-- **Load Management**: Handle rate limiting and backpressure
-- **Monitoring**: Check performance metrics and health
+- **Thread Safety**: Support agent dem wey dey run at the same time
+- **Resource Pooling**: Use resource dem well
+- **Load Management**: Control request rate and handle backpressure
+- **Monitoring**: Performance measurement and health check dem
 
-## 🚀 Production Deployment
+## 🚀 Put Am for Production
 
-- **Configuration Management**: Settings wey dey specific to environment
-- **Logging Strategy**: Structured logging wit correlation IDs
-- **Error Handling**: Manage exceptions globally wit recovery
-- **Monitoring**: Use Application Insights and performance counters
-- **Testing**: Unit tests, integration tests, and load testing patterns
+- **Configuration Management**: Settings for different environment dem
+- **Logging Strategy**: Structured logging wit correlation ID dem
+- **Error Handling**: Handle exception dem everywhere and recover well
+- **Monitoring**: Application insights and performance counter dem
+- **Testing**: Unit test dem, integration test dem, and load testing pattern dem
 
-Ready to build enterprise-level smart agents wit .NET? Make we architect something wey strong! 🏢✨
+You ready to build smart agent dem wey fit work for enterprise wit .NET? Make we design something wey strong! 🏢✨
 
 ## 🚀 How to Start
 
-### Wetin You Need
+The agent dem for dis sample dey run inside the process. Dem dey call the project Responses API to make the model inference; dem no be agent version dem wey register for Foundry. The SDK package versions wey dem pin mark some Responses and tool type dem as experimental; the examples dey opt in to those diagnostics directly.
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) or higher
-- [GitHub Models API access token](https://docs.github.com/github-models/github-models-at-scale/using-your-own-api-keys-in-github-models)
+### Wetin You Need First
 
-### Environment Variables wey You Need
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) or newer
+- One [Azure subscription](https://azure.microsoft.com/free/) wey get Microsoft Foundry project and model deployment wey fit use Responses
+- The [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — sign in wit `az login`
+
+### Environment Variable Dem Wey You Need
 
 ```bash
 # zsh/bash
-export GH_TOKEN=<your_github_token>
-export GH_ENDPOINT=https://models.github.ai/inference
-export GH_MODEL_ID=openai/gpt-5-mini
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ```powershell
 # PowerShell
-$env:GH_TOKEN = "<your_github_token>"
-$env:GH_ENDPOINT = "https://models.github.ai/inference"
-$env:GH_MODEL_ID = "openai/gpt-5-mini"
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ### Sample Code
@@ -152,146 +157,17 @@ chmod +x ./03-dotnet-agent-framework.cs
 ./03-dotnet-agent-framework.cs
 ```
 
-Or use dotnet CLI:
+Or use the dotnet CLI:
 
 ```bash
 dotnet run ./03-dotnet-agent-framework.cs
 ```
 
-Check [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) for the full code.
-
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-
-using System.ClientModel;
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using OpenAI;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Extract configuration from environment variables
-// Retrieve the GitHub Models API endpoint, defaults to https://models.github.ai/inference if not specified
-// Retrieve the model ID, defaults to openai/gpt-5-mini if not specified
-// Retrieve the GitHub token for authentication, throws exception if not specified
-var github_endpoint = Environment.GetEnvironmentVariable("GH_ENDPOINT") ?? "https://models.github.ai/inference";
-var github_model_id = Environment.GetEnvironmentVariable("GH_MODEL_ID") ?? "openai/gpt-5-mini";
-var github_token = Environment.GetEnvironmentVariable("GH_TOKEN") ?? throw new InvalidOperationException("GH_TOKEN is not set.");
-
-// Configure OpenAI Client Options
-// Create configuration options to point to GitHub Models endpoint
-// This redirects OpenAI client calls to GitHub's model inference service
-var openAIOptions = new OpenAIClientOptions()
-{
-    Endpoint = new Uri(github_endpoint)
-};
-
-// Initialize OpenAI Client with GitHub Models Configuration
-// Create OpenAI client using GitHub token for authentication
-// Configure it to use GitHub Models endpoint instead of OpenAI directly
-var openAIClient = new OpenAIClient(new ApiKeyCredential(github_token), openAIOptions);
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Initialize complete agent pipeline: OpenAI client → Chat client → AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = openAIClient
-    .GetChatClient(github_model_id)
-    .CreateAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Thread for Context Management
-// Initialize a new conversation thread to maintain context across multiple interactions
-// Threads enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-AgentThread thread = agent.GetNewThread();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the thread parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation threads and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
+Check [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) to see the complete code.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even as we dey try make sure say e correct, abeg make you sabi say machine translation fit get mistake or no dey accurate well. Di original dokyument for im native language na di main correct source. For important information, e good make you use professional human translation. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,38 +1,45 @@
-# 🤝 Sistem Aliran Kerja Multi-Ejen Enterprise (.NET)
+# 🤝 Sistem Aliran Kerja Berbilang Ejen Perusahaan (.NET)
 
 ## 📋 Objektif Pembelajaran
 
-Notebook ini menunjukkan cara membina sistem multi-ejen yang canggih untuk peringkat enterprise menggunakan Microsoft Agent Framework dalam .NET dengan Model GitHub. Anda akan belajar mengatur pelbagai ejen khusus yang bekerjasama melalui aliran kerja yang terstruktur, memanfaatkan ciri-ciri enterprise .NET untuk penyelesaian yang sedia untuk pengeluaran.
+Buku nota ini menunjukkan cara membina sistem berbilang ejen bertaraf perusahaan yang canggih menggunakan Microsoft Agent Framework dalam .NET dengan Microsoft Foundry (Responses API). Anda akan belajar menyelaraskan berbilang ejen khusus yang bekerjasama melalui aliran kerja berstruktur, dengan memanfaatkan ciri perusahaan .NET untuk penyelesaian sedia produksi.
 
-**Keupayaan Multi-Ejen Enterprise yang Akan Anda Bangunkan:**
-- 👥 **Kerjasama Ejen**: Penyelarasan ejen yang selamat jenis dengan pengesahan semasa kompilasi
-- 🔄 **Orkestrasi Aliran Kerja**: Definisi aliran kerja secara deklaratif dengan corak async .NET
-- 🎭 **Pengkhususan Peranan**: Personaliti ejen yang kuat jenis dan domain kepakaran
-- 🏢 **Integrasi Enterprise**: Corak sedia pengeluaran dengan pemantauan dan pengendalian ralat
+**Keupayaan Berbilang Ejen Perusahaan yang Akan Anda Bina:**
+- 👥 **Kerjasama Ejen**: Penyelarasan ejen yang selamat dari segi jenis dengan pengesahan pada masa kompilasi
+- 🔄 **Orkestrasi Aliran Kerja**: Takrifan aliran kerja deklaratif dengan corak tak segerak .NET
+- 🎭 **Pengkhususan Peranan**: Personaliti ejen dan domain kepakaran yang ditaip dengan kukuh
+- 🏢 **Integrasi Perusahaan**: Corak sedia produksi dengan pemantauan dan pengendalian ralat
 
 ## ⚙️ Prasyarat & Persediaan
 
-**Persekitaran Pembangunan:**
-- .NET 9.0 SDK atau lebih tinggi
-- Visual Studio 2022 atau VS Code dengan sambungan C#
-- Langganan Azure (untuk ejen yang berterusan)
+Ejen dalam sampel ini berjalan dalam proses. Ejen tersebut memanggil Responses API projek untuk inferens model; ejen tersebut bukan versi ejen berdaftar dalam Foundry. Pakej SDK yang ditetapkan menandakan sesetengah jenis Responses dan alat sebagai eksperimental; contoh-contoh ini memilih untuk menggunakan diagnostik tersebut secara eksplisit.
 
-**Pakej NuGet Diperlukan:**
+**Persekitaran Pembangunan:**
+- .NET 10 SDK atau lebih tinggi
+- Visual Studio dengan sokongan .NET 10 atau VS Code dengan sambungan C#
+- Projek Microsoft Foundry dengan penggunaan model yang menyokong Responses; log masuk dengan `az login`
+
+**Pakej NuGet yang Diperlukan:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="9.9.0" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.4" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="Microsoft.Extensions.AI" Version="9.8.0" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="9.9.0-preview.1.25458.4" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
+```
+
+**Konfigurasi persekitaran** (pemboleh ubah shell atau `.env` yang tidak dijejaki):
+
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
 ## Contoh Kod
 
 Kod lengkap yang berfungsi untuk pelajaran ini tersedia dalam fail C# yang disertakan: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
 
-Untuk menjalankan contoh:
+Untuk menjalankan sampel:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -42,43 +49,45 @@ chmod +x 08-dotnet-agent-framework.cs
 ./08-dotnet-agent-framework.cs
 ```
 
-Atau menggunakan CLI .NET:
+Atau menggunakan .NET CLI:
 
 ```bash
 dotnet run 08-dotnet-agent-framework.cs
 ```
 
-## Apa yang Ditunjukkan oleh Contoh Ini
+## Perkara yang Ditunjukkan oleh Sampel Ini
 
-Sistem aliran kerja multi-ejen ini mencipta perkhidmatan cadangan perjalanan hotel dengan dua ejen khusus:
+Sistem aliran kerja berbilang ejen ini mewujudkan perkhidmatan cadangan perjalanan hotel dengan dua ejen khusus:
 
-1. **Ejen FrontDesk**: Ejen perjalanan yang menyediakan cadangan aktiviti dan lokasi
-2. **Ejen Concierge**: Menyemak cadangan untuk memastikan pengalaman yang autentik dan bukan bersifat pelancongan
+1. **Ejen FrontDesk**: Ejen perjalanan yang memberikan cadangan aktiviti dan lokasi
+2. **Ejen Concierge**: Menyemak cadangan untuk memastikan pengalaman yang autentik dan bukan untuk pelancong semata-mata
 
-Ejen-ejen ini bekerjasama dalam aliran kerja di mana:
+Ejen-ejen ini bekerjasama dalam aliran kerja yang:
 - Ejen FrontDesk menerima permintaan perjalanan awal
-- Ejen Concierge menyemak dan memperhalusi cadangan
-- Aliran kerja menstrim respons secara masa nyata
+- Ejen Concierge menyemak dan memperhalus cadangan
+- Aliran kerja menstrim respons dalam masa nyata
 
 ## Konsep Utama
 
 ### Penyelarasan Ejen
-Contoh ini menunjukkan penyelarasan ejen yang selamat jenis menggunakan Microsoft Agent Framework dengan pengesahan semasa kompilasi.
+Sampel ini menunjukkan penyelarasan ejen yang selamat dari segi jenis menggunakan Microsoft Agent Framework dengan pengesahan pada masa kompilasi.
 
 ### Orkestrasi Aliran Kerja
-Menggunakan definisi aliran kerja secara deklaratif dengan corak async .NET untuk menghubungkan pelbagai ejen dalam satu saluran.
+Menggunakan takrifan aliran kerja deklaratif dengan corak tak segerak .NET untuk menghubungkan berbilang ejen dalam satu saluran paip.
 
-### Penstriman Respons
-Melaksanakan penstriman respons ejen secara masa nyata menggunakan enumerasi async dan seni bina berasaskan acara.
+### Respons Penstriman
+Melaksanakan penstriman respons ejen masa nyata menggunakan enumerasi tak segerak dan seni bina dipacu peristiwa.
 
-### Integrasi Enterprise
-Menunjukkan corak sedia pengeluaran termasuk:
+### Integrasi Perusahaan
+Menunjukkan corak sedia produksi termasuk:
 - Konfigurasi pemboleh ubah persekitaran
 - Pengurusan kelayakan yang selamat
 - Pengendalian ralat
-- Pemprosesan acara secara asinkron
+- Pemprosesan peristiwa tak segerak
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat penting, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

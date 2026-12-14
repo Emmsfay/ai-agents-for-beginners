@@ -1,83 +1,88 @@
-# 🔍 Εξερεύνηση του Microsoft Agent Framework - Βασικός Πράκτορας (.NET)
+# 🔍 Εξερευνώντας το Microsoft Agent Framework - Βασικός agent (.NET)
 
-## 📋 Στόχοι Μάθησης
+## 📋 Μαθησιακοί στόχοι
 
-Αυτό το παράδειγμα εξερευνά τις θεμελιώδεις έννοιες του Microsoft Agent Framework μέσω μιας βασικής υλοποίησης πράκτορα στο .NET. Θα μάθετε βασικά μοτίβα πρακτόρων και θα κατανοήσετε πώς λειτουργούν οι έξυπνοι πράκτορες στο παρασκήνιο χρησιμοποιώντας C# και το οικοσύστημα .NET.
+Αυτό το παράδειγμα εξερευνά τις θεμελιώδεις έννοιες του Microsoft Agent Framework μέσω μιας βασικής υλοποίησης agent σε .NET. Θα μάθετε βασικά μοτίβα agentic και θα κατανοήσετε πώς λειτουργούν οι ευφυείς agents στο παρασκήνιο, χρησιμοποιώντας C# και το οικοσύστημα .NET.
 
-### Τι θα Ανακαλύψετε
+### Τι θα ανακαλύψετε
 
-- 🏗️ **Αρχιτεκτονική Πράκτορα**: Κατανόηση της βασικής δομής των AI πρακτόρων στο .NET
-- 🛠️ **Ενσωμάτωση Εργαλείων**: Πώς οι πράκτορες χρησιμοποιούν εξωτερικές λειτουργίες για να επεκτείνουν τις δυνατότητες  
-- 💬 **Ροή Συνομιλίας**: Διαχείριση συνομιλιών πολλαπλών γύρων και πλαισίου με διαχείριση νημάτων
-- 🔧 **Μοτίβα Ρύθμισης**: Βέλτιστες πρακτικές για τη ρύθμιση και διαχείριση πρακτόρων στο .NET
+- 🏗️ **Αρχιτεκτονική agent**: Κατανόηση της βασικής δομής των AI agents σε .NET
+- 🛠️ **Ενσωμάτωση εργαλείων**: Πώς οι agents χρησιμοποιούν εξωτερικές συναρτήσεις για να επεκτείνουν τις δυνατότητές τους  
+- 💬 **Ροή συνομιλίας**: Διαχείριση συνομιλιών πολλαπλών γύρων και περιβάλλοντος με διαχείριση συνεδριών
+- 🔧 **Μοτίβα ρύθμισης παραμέτρων**: Βέλτιστες πρακτικές για τη ρύθμιση και διαχείριση agent σε .NET
 
-## 🎯 Βασικές Έννοιες
+## 🎯 Βασικές έννοιες που καλύπτονται
 
-### Αρχές του Agentic Framework
+### Αρχές agentic framework
 
-- **Αυτονομία**: Πώς οι πράκτορες λαμβάνουν ανεξάρτητες αποφάσεις χρησιμοποιώντας τις αφαιρέσεις AI του .NET
-- **Αντιδραστικότητα**: Ανταπόκριση σε αλλαγές περιβάλλοντος και εισόδους χρηστών
-- **Προδραστικότητα**: Ανάληψη πρωτοβουλιών βάσει στόχων και πλαισίου
-- **Κοινωνική Ικανότητα**: Αλληλεπίδραση μέσω φυσικής γλώσσας με νήματα συνομιλίας
+- **Αυτονομία**: Πώς οι agents λαμβάνουν ανεξάρτητες αποφάσεις χρησιμοποιώντας αφαιρέσεις AI του .NET
+- **Αντιδραστικότητα**: Ανταπόκριση σε αλλαγές του περιβάλλοντος και εισόδους χρηστών
+- **Προδραστικότητα**: Ανάληψη πρωτοβουλίας με βάση στόχους και περιβάλλον
+- **Κοινωνική ικανότητα**: Αλληλεπίδραση μέσω φυσικής γλώσσας με συνεδρίες agent
 
-### Τεχνικά Στοιχεία
+### Τεχνικά στοιχεία
 
-- **AIAgent**: Κεντρική ορχήστρα πράκτορα και διαχείριση συνομιλιών (.NET)
-- **Λειτουργίες Εργαλείων**: Επέκταση δυνατοτήτων πράκτορα με μεθόδους και χαρακτηριστικά C#
-- **Ενσωμάτωση OpenAI**: Αξιοποίηση μοντέλων γλώσσας μέσω τυποποιημένων APIs του .NET
-- **Ασφαλής Ρύθμιση**: Διαχείριση κλειδιών API βάσει περιβάλλοντος
+- **AIAgent**: Βασική ενορχήστρωση agent και διαχείριση συνομιλιών (.NET)
+- **Συναρτήσεις εργαλείων**: Επέκταση των δυνατοτήτων του agent με μεθόδους και χαρακτηριστικά C#
+- **Ενσωμάτωση Microsoft Foundry**: Αξιοποίηση γλωσσικών μοντέλων μέσω του Responses API του Microsoft Foundry
+- **Ασφαλής ρύθμιση παραμέτρων**: Διαχείριση τελικών σημείων βάσει περιβάλλοντος
 
-## 🔧 Τεχνική Υποδομή
+## 🔧 Τεχνολογική στοίβα
 
-### Βασικές Τεχνολογίες
+### Βασικές τεχνολογίες
 
 - Microsoft Agent Framework (.NET)
-- Ενσωμάτωση API μοντέλων GitHub
-- Πρότυπα πελάτη συμβατά με OpenAI
-- Ρύθμιση βάσει περιβάλλοντος με DotNetEnv
+- Ενσωμάτωση Microsoft Foundry (Responses API)
+- Μοτίβα προγράμματος-πελάτη Azure.AI.Projects
+- Ρύθμιση παραμέτρων βάσει του περιβάλλοντος διεργασίας
 
-### Δυνατότητες Πράκτορα
+### Δυνατότητες agent
 
 - Κατανόηση και παραγωγή φυσικής γλώσσας
-- Κλήση λειτουργιών και χρήση εργαλείων με χαρακτηριστικά C#
-- Απαντήσεις με επίγνωση πλαισίου μέσω νημάτων συνομιλίας
+- Κλήση συναρτήσεων και χρήση εργαλείων με χαρακτηριστικά C#
+- Απαντήσεις με επίγνωση του περιβάλλοντος μέσω συνεδριών συνομιλίας
 - Επεκτάσιμη αρχιτεκτονική με μοτίβα έγχυσης εξαρτήσεων
 
-## 📚 Σύγκριση Πλαισίων
+## 📚 Σύγκριση framework
 
-Αυτό το παράδειγμα δείχνει την προσέγγιση του Microsoft Agent Framework σε σύγκριση με άλλα πλαίσια πρακτόρων:
+Αυτό το παράδειγμα παρουσιάζει την προσέγγιση του Microsoft Agent Framework σε σύγκριση με άλλα agentic frameworks:
 
-| Χαρακτηριστικό | Microsoft Agent Framework | Άλλα Πλαίσια |
-|----------------|---------------------------|--------------|
-| **Ενσωμάτωση** | Εγγενές οικοσύστημα Microsoft | Ποικίλη συμβατότητα |
-| **Απλότητα** | Καθαρό, διαισθητικό API | Συχνά περίπλοκη ρύθμιση |
-| **Επεκτασιμότητα** | Εύκολη ενσωμάτωση εργαλείων | Εξαρτάται από το πλαίσιο |
-| **Έτοιμο για Επιχειρήσεις** | Σχεδιασμένο για παραγωγή | Διαφέρει ανά πλαίσιο |
+| Δυνατότητα | Microsoft Agent Framework | Άλλα frameworks |
+|---------|-------------------------|------------------|
+| **Ενσωμάτωση** | Εγγενές οικοσύστημα Microsoft | Διαφορετική συμβατότητα |
+| **Απλότητα** | Καθαρό, διαισθητικό API | Συχνά σύνθετη ρύθμιση |
+| **Επεκτασιμότητα** | Εύκολη ενσωμάτωση εργαλείων | Εξαρτάται από το framework |
+| **Έτοιμο για επιχειρησιακή χρήση** | Δημιουργήθηκε για παραγωγική χρήση | Διαφέρει ανά framework |
 
 ## 🚀 Ξεκινώντας
 
+Οι agents σε αυτό το δείγμα εκτελούνται εντός της διεργασίας. Καλούν το Responses API του έργου για εξαγωγή συμπερασμάτων από το μοντέλο· δεν είναι καταχωρισμένες εκδόσεις agent στο Foundry. Τα καρφιτσωμένα πακέτα SDK χαρακτηρίζουν ορισμένους τύπους Responses και εργαλείων ως πειραματικούς· τα παραδείγματα επιλέγουν ρητά να ενεργοποιούν αυτούς τους διαγνωστικούς ελέγχους.
+
 ### Προαπαιτούμενα
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) ή νεότερο
-- [Κλειδί πρόσβασης API μοντέλων GitHub](https://docs.github.com/github-models/github-models-at-scale/using-your-own-api-keys-in-github-models)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) ή νεότερη έκδοση
+- Μια [συνδρομή Azure](https://azure.microsoft.com/free/) με έργο Microsoft Foundry και ανάπτυξη μοντέλου που υποστηρίζει το Responses API
+- Το [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — συνδεθείτε με `az login`
 
-### Απαιτούμενες Μεταβλητές Περιβάλλοντος
+### Απαιτούμενες μεταβλητές περιβάλλοντος
 
 ```bash
 # zsh/bash
-export GH_TOKEN=<your_github_token>
-export GH_ENDPOINT=https://models.github.ai/inference
-export GH_MODEL_ID=openai/gpt-5-mini
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ```powershell
 # PowerShell
-$env:GH_TOKEN = "<your_github_token>"
-$env:GH_ENDPOINT = "https://models.github.ai/inference"
-$env:GH_MODEL_ID = "openai/gpt-5-mini"
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
-### Παράδειγμα Κώδικα
+### Κώδικας δείγματος
 
 Για να εκτελέσετε το παράδειγμα κώδικα,
 
@@ -95,153 +100,24 @@ dotnet run ./02-dotnet-agent-framework.cs
 
 Δείτε το [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs) για τον πλήρη κώδικα.
 
-```csharp
-#!/usr/bin/dotnet run
+## 🎓 Βασικά συμπεράσματα
 
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
+1. **Αρχιτεκτονική agent**: Το Microsoft Agent Framework παρέχει μια καθαρή προσέγγιση με ασφάλεια τύπων για τη δημιουργία AI agents σε .NET
+2. **Ενσωμάτωση εργαλείων**: Οι συναρτήσεις με χαρακτηριστικά `[Description]` γίνονται διαθέσιμα εργαλεία για τον agent
+3. **Περιβάλλον συνομιλίας**: Η διαχείριση συνεδριών επιτρέπει συνομιλίες πολλαπλών γύρων με πλήρη επίγνωση του περιβάλλοντος
+4. **Διαχείριση ρύθμισης παραμέτρων**: Οι μεταβλητές περιβάλλοντος και ο ασφαλής χειρισμός διαπιστευτηρίων ακολουθούν τις βέλτιστες πρακτικές του .NET
+5. **Responses API του Microsoft Foundry**: Ο agent χρησιμοποιεί το Responses API του Microsoft Foundry μέσω του SDK Azure.AI.Projects
 
-using System.ClientModel;
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using OpenAI;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Extract configuration from environment variables
-// Retrieve the GitHub Models API endpoint, defaults to https://models.github.ai/inference if not specified
-// Retrieve the model ID, defaults to openai/gpt-5-mini if not specified
-// Retrieve the GitHub token for authentication, throws exception if not specified
-var github_endpoint = Environment.GetEnvironmentVariable("GH_ENDPOINT") ?? "https://models.github.ai/inference";
-var github_model_id = Environment.GetEnvironmentVariable("GH_MODEL_ID") ?? "openai/gpt-5-mini";
-var github_token = Environment.GetEnvironmentVariable("GH_TOKEN") ?? throw new InvalidOperationException("GH_TOKEN is not set.");
-
-// Configure OpenAI Client Options
-// Create configuration options to point to GitHub Models endpoint
-// This redirects OpenAI client calls to GitHub's model inference service
-var openAIOptions = new OpenAIClientOptions()
-{
-    Endpoint = new Uri(github_endpoint)
-};
-
-// Initialize OpenAI Client with GitHub Models Configuration
-// Create OpenAI client using GitHub token for authentication
-// Configure it to use GitHub Models endpoint instead of OpenAI directly
-var openAIClient = new OpenAIClient(new ApiKeyCredential(github_token), openAIOptions);
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Initialize complete agent pipeline: OpenAI client → Chat client → AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = openAIClient
-    .GetChatClient(github_model_id)
-    .CreateAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Thread for Context Management
-// Initialize a new conversation thread to maintain context across multiple interactions
-// Threads enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-AgentThread thread = agent.GetNewThread();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the thread parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation threads and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
-
-## 🎓 Βασικά Συμπεράσματα
-
-1. **Αρχιτεκτονική Πράκτορα**: Το Microsoft Agent Framework παρέχει μια καθαρή, τύπου ασφαλή προσέγγιση για τη δημιουργία AI πρακτόρων στο .NET
-2. **Ενσωμάτωση Εργαλείων**: Λειτουργίες που διακοσμούνται με χαρακτηριστικά `[Description]` γίνονται διαθέσιμα εργαλεία για τον πράκτορα
-3. **Πλαίσιο Συνομιλίας**: Η διαχείριση νημάτων επιτρέπει συνομιλίες πολλαπλών γύρων με πλήρη επίγνωση πλαισίου
-4. **Διαχείριση Ρύθμισης**: Οι μεταβλητές περιβάλλοντος και η ασφαλής διαχείριση διαπιστευτηρίων ακολουθούν τις βέλτιστες πρακτικές του .NET
-5. **Συμβατότητα OpenAI**: Η ενσωμάτωση μοντέλων GitHub λειτουργεί απρόσκοπτα μέσω συμβατών APIs του OpenAI
-
-## 🔗 Πρόσθετοι Πόροι
+## 🔗 Πρόσθετοι πόροι
 
 - [Τεκμηρίωση Microsoft Agent Framework](https://learn.microsoft.com/agent-framework)
-- [Αγορά Μοντέλων GitHub](https://github.com/marketplace?type=models)
+- [SDK του Microsoft Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [.NET Single File Apps](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [Εφαρμογές ενός αρχείου .NET](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Αποποίηση ευθυνών**:  
-Αυτό το έγγραφο έχει μεταφραστεί χρησιμοποιώντας την υπηρεσία αυτόματης μετάφρασης [Co-op Translator](https://github.com/Azure/co-op-translator). Παρόλο που καταβάλλουμε προσπάθειες για ακρίβεια, παρακαλούμε να έχετε υπόψη ότι οι αυτόματες μεταφράσεις ενδέχεται να περιέχουν λάθη ή ανακρίβειες. Το πρωτότυπο έγγραφο στη μητρική του γλώσσα θα πρέπει να θεωρείται η αυθεντική πηγή. Για κρίσιμες πληροφορίες, συνιστάται επαγγελματική ανθρώπινη μετάφραση. Δεν φέρουμε ευθύνη για τυχόν παρεξηγήσεις ή εσφαλμένες ερμηνείες που προκύπτουν από τη χρήση αυτής της μετάφρασης.
+**Αποποίηση ευθυνών**:
+Αυτό το έγγραφο έχει μεταφραστεί χρησιμοποιώντας την υπηρεσία μετάφρασης με τεχνητή νοημοσύνη [Co-op Translator](https://github.com/Azure/co-op-translator). Ενώ επιδιώκουμε την ακρίβεια, παρακαλούμε να έχετε υπόψη ότι οι αυτοματοποιημένες μεταφράσεις ενδέχεται να περιέχουν λάθη ή ανακρίβειες. Το πρωτότυπο έγγραφο στη μητρική του γλώσσα πρέπει να θεωρείται η αυθεντική πηγή. Για κρίσιμες πληροφορίες, συνιστάται επαγγελματική ανθρώπινη μετάφραση. Δεν φέρουμε ευθύνη για τυχόν παρεξηγήσεις ή λανθασμένες ερμηνείες που προκύπτουν από τη χρήση αυτής της μετάφρασης.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

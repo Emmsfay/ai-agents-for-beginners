@@ -1,40 +1,40 @@
-# 🎨 الگوهای طراحی عامل با مدل‌های GitHub (.NET)
+# 🎨 الگوهای طراحی عامل‌محور با Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 اهداف یادگیری
 
-این مثال الگوهای طراحی در سطح سازمانی برای ساخت عوامل هوشمند با استفاده از Microsoft Agent Framework در .NET و ادغام مدل‌های GitHub را نشان می‌دهد. شما الگوهای حرفه‌ای و رویکردهای معماری را یاد خواهید گرفت که عوامل را آماده تولید، قابل نگهداری و مقیاس‌پذیر می‌کنند.
+این مثال، الگوهای طراحی در سطح سازمانی را برای ساخت عامل‌های هوشمند با استفاده از Microsoft Agent Framework در .NET و یکپارچه‌سازی Microsoft Foundry (Responses API) نشان می‌دهد. با الگوهای حرفه‌ای و رویکردهای معماری آشنا می‌شوید که عامل‌ها را آمادهٔ استفاده در محیط عملیاتی، نگهداشت‌پذیر و مقیاس‌پذیر می‌کنند.
 
 ### الگوهای طراحی سازمانی
 
-- 🏭 **الگوی کارخانه**: ایجاد استاندارد عوامل با تزریق وابستگی
-- 🔧 **الگوی سازنده**: پیکربندی و تنظیم عوامل به صورت روان
-- 🧵 **الگوهای ایمن در برابر رشته‌ها**: مدیریت مکالمات همزمان
-- 📋 **الگوی مخزن**: مدیریت ابزارها و قابلیت‌ها به صورت سازمان‌یافته
+- 🏭 **الگوی کارخانه**: ایجاد عامل به‌شکل استاندارد با تزریق وابستگی
+- 🔧 **الگوی سازنده**: پیکربندی و راه‌اندازی روان عامل
+- 🧵 **الگوهای ایمن در برابر نخ**: مدیریت هم‌زمان مکالمه‌ها
+- 📋 **الگوی مخزن**: مدیریت سامان‌یافتهٔ ابزارها و قابلیت‌ها
 
-## 🎯 مزایای معماری خاص .NET
+## 🎯 مزایای معماری ویژهٔ .NET
 
 ### ویژگی‌های سازمانی
 
-- **تایپ قوی**: اعتبارسنجی در زمان کامپایل و پشتیبانی IntelliSense
-- **تزریق وابستگی**: ادغام کانتینر DI داخلی
+- **تایپ‌دهی قوی**: اعتبارسنجی هنگام کامپایل و پشتیبانی IntelliSense
+- **تزریق وابستگی**: یکپارچه‌سازی با محفظهٔ داخلی DI
 - **مدیریت پیکربندی**: الگوهای IConfiguration و Options
-- **Async/Await**: پشتیبانی درجه یک از برنامه‌نویسی غیرهمزمان
+- **Async/Await**: پشتیبانی درجه‌یک از برنامه‌نویسی ناهمگام
 
-### الگوهای آماده تولید
+### الگوهای آمادهٔ محیط عملیاتی
 
-- **ادغام لاگ‌گیری**: پشتیبانی از ILogger و لاگ‌گیری ساختاریافته
-- **بررسی سلامت**: نظارت و تشخیص داخلی
-- **اعتبارسنجی پیکربندی**: تایپ قوی با حاشیه‌نویسی داده‌ها
-- **مدیریت خطا**: مدیریت استثناهای ساختاریافته
+- **یکپارچه‌سازی گزارش‌گیری**: پشتیبانی از ILogger و گزارش‌گیری ساختاریافته
+- **بررسی سلامت**: پایش و عیب‌یابی داخلی
+- **اعتبارسنجی پیکربندی**: تایپ‌دهی قوی با حاشیه‌نویسی‌های داده
+- **مدیریت خطا**: مدیریت ساختاریافتهٔ استثناها
 
 ## 🔧 معماری فنی
 
-### اجزای اصلی .NET
+### مؤلفه‌های اصلی .NET
 
-- **Microsoft.Extensions.AI**: انتزاعات خدمات AI یکپارچه
-- **Microsoft.Agents.AI**: چارچوب هماهنگی عوامل سازمانی
-- **ادغام مدل‌های GitHub**: الگوهای مشتری API با عملکرد بالا
-- **سیستم پیکربندی**: ادغام appsettings.json و محیط
+- **Microsoft.Extensions.AI**: انتزاع‌های یکپارچهٔ سرویس‌های هوش مصنوعی
+- **Microsoft.Agents.AI**: چارچوب سازمانی هماهنگ‌سازی عامل‌ها
+- **Microsoft Foundry (Responses API)**: الگوهای کلاینت API با کارایی بالا
+- **سیستم پیکربندی**: یکپارچه‌سازی appsettings.json و محیط اجرا
 
 ### پیاده‌سازی الگوهای طراحی
 
@@ -46,100 +46,105 @@ graph LR
     D --> E[AI Agent]
 ```
 
-## 🏗️ الگوهای سازمانی نشان داده شده
+## 🏗️ الگوهای سازمانی نمایش‌داده‌شده
 
-### 1. **الگوهای ساختاری**
+### 1. **الگوهای آفرینشی**
 
-- **کارخانه عامل**: ایجاد متمرکز عوامل با پیکربندی ثابت
-- **الگوی سازنده**: API روان برای پیکربندی پیچیده عوامل
-- **الگوی Singleton**: مدیریت منابع و پیکربندی مشترک
-- **تزریق وابستگی**: اتصال آزاد و قابلیت تست
+- **کارخانهٔ عامل**: ایجاد متمرکز عامل با پیکربندی یکپارچه
+- **الگوی سازنده**: API روان برای پیکربندی پیچیدهٔ عامل
+- **الگوی تک‌نمونه**: منابع مشترک و مدیریت پیکربندی
+- **تزریق وابستگی**: پیوند سست و آزمون‌پذیری
 
 ### 2. **الگوهای رفتاری**
 
-- **الگوی استراتژی**: استراتژی‌های اجرای ابزار قابل تعویض
-- **الگوی فرمان**: عملیات عامل کپسوله شده با قابلیت بازگشت
-- **الگوی ناظر**: مدیریت چرخه عمر عامل مبتنی بر رویداد
-- **الگوی روش قالب**: جریان‌های کاری اجرای عامل استاندارد
+- **الگوی راهبرد**: راهبردهای قابل‌جایگزینی برای اجرای ابزار
+- **الگوی فرمان**: عملیات عامل کپسوله‌شده با قابلیت واگرد/ازنو
+- **الگوی ناظر**: مدیریت چرخهٔ عمر عامل بر پایهٔ رویداد
+- **الگوی متد قالب**: گردش‌کارهای استانداردشده برای اجرای عامل
 
 ### 3. **الگوهای ساختاری**
 
-- **الگوی آداپتور**: لایه ادغام API مدل‌های GitHub
-- **الگوی تزئین‌کننده**: افزایش قابلیت‌های عامل
-- **الگوی Facade**: رابط‌های تعامل ساده‌شده عامل
-- **الگوی Proxy**: بارگذاری تنبل و کش برای عملکرد بهتر
+- **الگوی آداپتور**: لایهٔ یکپارچه‌سازی Microsoft Foundry (Responses API)
+- **الگوی دکوراتور**: ارتقای قابلیت‌های عامل
+- **الگوی نما**: رابط‌های ساده‌شده برای تعامل با عامل
+- **الگوی پروکسی**: بارگذاری تنبل و ذخیره‌سازی نهان برای کارایی
 
 ## 📚 اصول طراحی .NET
 
 ### اصول SOLID
 
-- **مسئولیت واحد**: هر جزء یک هدف واضح دارد
-- **باز/بسته**: قابل توسعه بدون تغییر
-- **جایگزینی لیسکوف**: پیاده‌سازی ابزار مبتنی بر رابط
-- **جداسازی رابط**: رابط‌های متمرکز و منسجم
-- **وارونگی وابستگی**: وابستگی به انتزاعات، نه موارد خاص
+- **مسئولیت واحد**: هر مؤلفه یک هدف روشن دارد
+- **باز/بسته**: قابل‌گسترش بدون نیاز به تغییر
+- **جایگزینی لیسکوف**: پیاده‌سازی ابزارها بر پایهٔ رابط
+- **تفکیک رابط‌ها**: رابط‌های متمرکز و منسجم
+- **وارونگی وابستگی**: وابستگی به انتزاع‌ها، نه پیاده‌سازی‌های مشخص
 
 ### معماری پاک
 
-- **لایه دامنه**: انتزاعات اصلی عامل و ابزار
-- **لایه برنامه**: هماهنگی عوامل و جریان‌های کاری
-- **لایه زیرساخت**: ادغام مدل‌های GitHub و خدمات خارجی
-- **لایه ارائه**: تعامل کاربر و قالب‌بندی پاسخ
+- **لایهٔ دامنه**: انتزاع‌های اصلی عامل و ابزار
+- **لایهٔ کاربرد**: هماهنگ‌سازی عامل و گردش‌کارها
+- **لایهٔ زیرساخت**: یکپارچه‌سازی Microsoft Foundry (Responses API) و سرویس‌های خارجی
+- **لایهٔ ارائه**: تعامل با کاربر و قالب‌بندی پاسخ
 
 ## 🔒 ملاحظات سازمانی
 
 ### امنیت
 
-- **مدیریت اعتبارنامه**: مدیریت امن کلیدهای API با IConfiguration
-- **اعتبارسنجی ورودی**: تایپ قوی و اعتبارسنجی حاشیه‌نویسی داده‌ها
-- **پاکسازی خروجی**: پردازش و فیلتر کردن پاسخ‌های امن
-- **لاگ‌گیری حسابرسی**: ردیابی جامع عملیات
+- **مدیریت اعتبارنامه**: مدیریت امن کلید API با IConfiguration
+- **اعتبارسنجی ورودی**: تایپ‌دهی قوی و اعتبارسنجی حاشیه‌نویسی‌های داده
+- **پاک‌سازی خروجی**: پردازش و پالایش امن پاسخ
+- **ثبت گزارش حسابرسی**: ردیابی جامع عملیات
 
-### عملکرد
+### کارایی
 
-- **الگوهای غیرهمزمان**: عملیات I/O غیرمسدودکننده
-- **مدیریت اتصال**: مدیریت کارآمد مشتری HTTP
-- **کش**: کش پاسخ برای بهبود عملکرد
-- **مدیریت منابع**: الگوهای پاکسازی و تخلیه مناسب
+- **الگوهای ناهمگام**: عملیات ورودی/خروجی غیرمسدودکننده
+- **تجمیع اتصال‌ها**: مدیریت کارآمد کلاینت HTTP
+- **ذخیره‌سازی نهان**: ذخیره‌سازی نهان پاسخ برای بهبود کارایی
+- **مدیریت منابع**: الگوهای صحیح آزادسازی و پاک‌سازی
 
 ### مقیاس‌پذیری
 
-- **ایمنی رشته‌ها**: پشتیبانی از اجرای همزمان عوامل
-- **تجمع منابع**: استفاده کارآمد از منابع
-- **مدیریت بار**: محدودیت نرخ و مدیریت فشار برگشتی
-- **نظارت**: معیارهای عملکرد و بررسی سلامت
+- **ایمنی نخ**: پشتیبانی از اجرای هم‌زمان عامل‌ها
+- **تجمیع منابع**: استفادهٔ کارآمد از منابع
+- **مدیریت بار**: محدودسازی نرخ و مدیریت فشار برگشتی
+- **پایش**: سنجه‌های کارایی و بررسی سلامت
 
-## 🚀 استقرار تولید
+## 🚀 استقرار در محیط عملیاتی
 
-- **مدیریت پیکربندی**: تنظیمات خاص محیط
-- **استراتژی لاگ‌گیری**: لاگ‌گیری ساختاریافته با شناسه‌های همبستگی
-- **مدیریت خطا**: مدیریت استثناهای جهانی با بازیابی مناسب
-- **نظارت**: بینش‌های برنامه و شمارنده‌های عملکرد
-- **تست**: الگوهای تست واحد، تست یکپارچه و تست بار
+- **مدیریت پیکربندی**: تنظیمات ویژهٔ هر محیط
+- **راهبرد گزارش‌گیری**: گزارش‌گیری ساختاریافته با شناسه‌های هم‌بستگی
+- **مدیریت خطا**: مدیریت سراسری استثناها همراه با بازیابی مناسب
+- **پایش**: Application Insights و شمارنده‌های کارایی
+- **آزمون**: الگوهای آزمون واحد، آزمون یکپارچه‌سازی و آزمون بار
 
-آماده ساخت عوامل هوشمند در سطح سازمانی با .NET هستید؟ بیایید چیزی قدرتمند طراحی کنیم! 🏢✨
+آماده‌اید با .NET عامل‌های هوشمند در سطح سازمانی بسازید؟ بیایید معماری چیزی قدرتمند را طراحی کنیم! 🏢✨
 
 ## 🚀 شروع به کار
+
+عامل‌های این نمونه درون فرایند اجرا می‌شوند. آن‌ها برای استنتاج مدل، API پروژهٔ Responses را فراخوانی می‌کنند؛ این عامل‌ها نسخه‌های عامل ثبت‌شده در Foundry نیستند. بسته‌های SDK تثبیت‌شده برخی از انواع Responses و ابزار را آزمایشی علامت‌گذاری می‌کنند؛ در مثال‌ها این هشدارها به‌طور صریح پذیرفته شده‌اند.
 
 ### پیش‌نیازها
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) یا بالاتر
-- [توکن دسترسی API مدل‌های GitHub](https://docs.github.com/github-models/github-models-at-scale/using-your-own-api-keys-in-github-models)
+- یک [اشتراک Azure](https://azure.microsoft.com/free/) با پروژهٔ Microsoft Foundry و استقرار مدلی که از Responses پشتیبانی می‌کند
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — با `az login` وارد شوید
 
-### متغیرهای محیطی مورد نیاز
+### متغیرهای محیطی موردنیاز
 
 ```bash
 # zsh/bash
-export GH_TOKEN=<your_github_token>
-export GH_ENDPOINT=https://models.github.ai/inference
-export GH_MODEL_ID=openai/gpt-5-mini
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ```powershell
 # PowerShell
-$env:GH_TOKEN = "<your_github_token>"
-$env:GH_ENDPOINT = "https://models.github.ai/inference"
-$env:GH_MODEL_ID = "openai/gpt-5-mini"
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ### کد نمونه
@@ -152,146 +157,17 @@ chmod +x ./03-dotnet-agent-framework.cs
 ./03-dotnet-agent-framework.cs
 ```
 
-یا با استفاده از CLI دات‌نت:
+یا با استفاده از dotnet CLI:
 
 ```bash
 dotnet run ./03-dotnet-agent-framework.cs
 ```
 
-کد کامل را در [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) مشاهده کنید.
-
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-
-using System.ClientModel;
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using OpenAI;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Extract configuration from environment variables
-// Retrieve the GitHub Models API endpoint, defaults to https://models.github.ai/inference if not specified
-// Retrieve the model ID, defaults to openai/gpt-5-mini if not specified
-// Retrieve the GitHub token for authentication, throws exception if not specified
-var github_endpoint = Environment.GetEnvironmentVariable("GH_ENDPOINT") ?? "https://models.github.ai/inference";
-var github_model_id = Environment.GetEnvironmentVariable("GH_MODEL_ID") ?? "openai/gpt-5-mini";
-var github_token = Environment.GetEnvironmentVariable("GH_TOKEN") ?? throw new InvalidOperationException("GH_TOKEN is not set.");
-
-// Configure OpenAI Client Options
-// Create configuration options to point to GitHub Models endpoint
-// This redirects OpenAI client calls to GitHub's model inference service
-var openAIOptions = new OpenAIClientOptions()
-{
-    Endpoint = new Uri(github_endpoint)
-};
-
-// Initialize OpenAI Client with GitHub Models Configuration
-// Create OpenAI client using GitHub token for authentication
-// Configure it to use GitHub Models endpoint instead of OpenAI directly
-var openAIClient = new OpenAIClient(new ApiKeyCredential(github_token), openAIOptions);
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Initialize complete agent pipeline: OpenAI client → Chat client → AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = openAIClient
-    .GetChatClient(github_model_id)
-    .CreateAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Thread for Context Management
-// Initialize a new conversation thread to maintain context across multiple interactions
-// Threads enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-AgentThread thread = agent.GetNewThread();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the thread parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation threads and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
+برای مشاهدهٔ کد کامل، به [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) مراجعه کنید.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**سلب مسئولیت**:  
-این سند با استفاده از سرویس ترجمه هوش مصنوعی [Co-op Translator](https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما برای دقت تلاش می‌کنیم، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است حاوی خطاها یا نادرستی‌هایی باشند. سند اصلی به زبان اصلی آن باید به عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حیاتی، ترجمه حرفه‌ای انسانی توصیه می‌شود. ما مسئولیتی در قبال هرگونه سوءتفاهم یا تفسیر نادرست ناشی از استفاده از این ترجمه نداریم.
+**سلب مسئولیت**:
+این سند با استفاده از سرویس ترجمه هوش مصنوعی [Co-op Translator](https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما در تلاش برای دقت هستیم، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است شامل خطاها یا نادرستی‌هایی باشند. سند اصلی به زبان مادری خود باید به عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حیاتی، ترجمه حرفه‌ای انسانی توصیه می‌شود. ما در قبال هرگونه سوء تفاهم یا برداشت نادرست ناشی از استفاده از این ترجمه مسئولیتی نداریم.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

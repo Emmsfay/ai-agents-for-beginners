@@ -1,41 +1,41 @@
-# 🛠️ Napredno korištenje alata s GitHub modelima (.NET)
+# 🛠️ Napredna upotreba alata uz Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Ciljevi učenja
 
-Ovaj priručnik prikazuje obrasce integracije alata na razini poduzeća koristeći Microsoft Agent Framework u .NET-u s GitHub modelima. Naučit ćete kako izgraditi sofisticirane agente s više specijaliziranih alata, koristeći snažno tipiziranje C# jezika i značajke .NET-a za poduzeća.
+Ova bilježnica prikazuje obrasce integracije alata na razini poduzeća pomoću okvira Microsoft Agent Framework u .NET-u s uslugom Microsoft Foundry (Responses API). Naučit ćete izgraditi sofisticirane agente s više specijaliziranih alata, koristeći snažnu tipizaciju jezika C# i značajke .NET-a za poduzeća.
 
-### Napredne sposobnosti alata koje ćete savladati
+### Napredne mogućnosti alata koje ćete usvojiti
 
 - 🔧 **Arhitektura s više alata**: Izgradnja agenata s više specijaliziranih mogućnosti
-- 🎯 **Izvršavanje alata uz sigurnost tipova**: Iskorištavanje C#-ove provjere u vrijeme kompilacije
-- 📊 **Obrasci alata za poduzeća**: Dizajn alata spreman za produkciju i rukovanje greškama
-- 🔗 **Kompozicija alata**: Kombiniranje alata za složene poslovne procese
+- 🎯 **Sigurno izvođenje alata uz provjeru tipova**: Korištenje provjere valjanosti tijekom prevođenja u jeziku C#
+- 📊 **Obrasci alata za poduzeća**: Dizajn alata spreman za produkciju i obrada pogrešaka
+- 🔗 **Sastavljanje alata**: Kombiniranje alata za složene poslovne tijekove rada
 
 ## 🎯 Prednosti arhitekture alata u .NET-u
 
 ### Značajke alata za poduzeća
 
-- **Provjera u vrijeme kompilacije**: Snažno tipiziranje osigurava ispravnost parametara alata
-- **Ubrizgavanje ovisnosti**: Integracija IoC spremnika za upravljanje alatima
-- **Async/Await obrasci**: Neblokirajuće izvršavanje alata uz pravilno upravljanje resursima
-- **Strukturirano logiranje**: Ugrađena integracija za praćenje izvršavanja alata
+- **Provjera valjanosti tijekom prevođenja**: Snažna tipizacija osigurava ispravnost parametara alata
+- **Ubrizgavanje ovisnosti**: Integracija s IoC spremnikom za upravljanje alatima
+- **Obrasci Async/Await**: Ne blokirajuće izvođenje alata uz pravilno upravljanje resursima
+- **Strukturirano zapisivanje**: Ugrađena integracija zapisivanja za nadzor izvođenja alata
 
 ### Obrasci spremni za produkciju
 
-- **Rukovanje iznimkama**: Sveobuhvatno upravljanje greškama uz tipizirane iznimke
-- **Upravljanje resursima**: Pravilni obrasci za odlaganje i upravljanje memorijom
-- **Praćenje performansi**: Ugrađene metrike i brojači performansi
-- **Upravljanje konfiguracijom**: Tipizirana konfiguracija s provjerom valjanosti
+- **Rukovanje iznimkama**: Sveobuhvatno upravljanje pogreškama pomoću tipiziranih iznimki
+- **Upravljanje resursima**: Pravilni obrasci oslobađanja resursa i upravljanje memorijom
+- **Nadzor performansi**: Ugrađene metrike i brojači performansi
+- **Upravljanje konfiguracijom**: Sigurna tipizacija konfiguracije uz provjeru valjanosti
 
 ## 🔧 Tehnička arhitektura
 
-### Osnovne komponente alata u .NET-u
+### Osnovne komponente alata za .NET
 
-- **Microsoft.Extensions.AI**: Jedinstveni sloj apstrakcije alata
+- **Microsoft.Extensions.AI**: Objedinjeni sloj apstrakcije alata
 - **Microsoft.Agents.AI**: Orkestracija alata na razini poduzeća
-- **Integracija GitHub modela**: Klijent visokih performansi za API s grupiranjem veza
+- **Microsoft Foundry (Responses API)**: Visokoučinkoviti API klijent s udruživanjem veza
 
-### Cjevovod za izvršavanje alata
+### Cjevovod izvođenja alata
 
 ```mermaid
 graph LR
@@ -50,57 +50,62 @@ graph LR
     G --> H[Response]
 ```
 
-## 🛠️ Kategorije alata i obrasci
+## 🛠️ Kategorije i obrasci alata
 
 ### 1. **Alati za obradu podataka**
 
-- **Provjera unosa**: Snažno tipiziranje s anotacijama podataka
-- **Operacije transformacije**: Tipizirana konverzija i formatiranje podataka
-- **Poslovna logika**: Alati za izračune i analizu specifične za domenu
-- **Formatiranje izlaza**: Generiranje strukturiranih odgovora
+- **Provjera valjanosti ulaza**: Snažna tipizacija s anotacijama podataka
+- **Operacije transformacije**: Sigurna tipizacija pretvorbe i oblikovanja podataka
+- **Poslovna logika**: Alati za izračun i analizu specifični za domenu
+- **Oblikovanje izlaza**: Generiranje strukturiranih odgovora
 
-### 2. **Integracijski alati**
+### 2. **Alati za integraciju** 
 
-- **API konektori**: Integracija RESTful servisa s HttpClient-om
-- **Alati za baze podataka**: Integracija Entity Framework-a za pristup podacima
-- **Operacije datoteka**: Sigurne operacije datotečnog sustava s provjerom valjanosti
+- **API poveznici**: Integracija s RESTful uslugama pomoću HttpClienta
+- **Alati za baze podataka**: Integracija s Entity Frameworkom za pristup podacima
+- **Operacije s datotekama**: Sigurne operacije datotečnog sustava uz provjeru valjanosti
 - **Vanjske usluge**: Obrasci integracije usluga trećih strana
 
-### 3. **Alati za pomoćne funkcije**
+### 3. **Pomoćni alati**
 
-- **Obrada teksta**: Manipulacija i formatiranje stringova
-- **Operacije s datumima/vremenom**: Izračuni datuma/vremena uzimajući u obzir kulturu
+- **Obrada teksta**: Pomoćni alati za manipulaciju nizovima znakova i oblikovanje
+- **Operacije s datumom i vremenom**: Izračuni datuma i vremena prilagođeni kulturi
 - **Matematički alati**: Precizni izračuni i statističke operacije
-- **Alati za provjeru**: Provjera poslovnih pravila i valjanosti podataka
+- **Alati za provjeru valjanosti**: Provjera valjanosti poslovnih pravila i verifikacija podataka
 
-Spremni za izgradnju agenata na razini poduzeća s moćnim, tipiziranim mogućnostima alata u .NET-u? Idemo arhitektirati profesionalna rješenja! 🏢⚡
+Jeste li spremni izgraditi agente na razini poduzeća sa snažnim mogućnostima alata sigurne tipizacije u .NET-u? Osmislimo neka profesionalna rješenja! 🏢⚡
 
 ## 🚀 Početak rada
+
+Agenti u ovom primjeru izvode se unutar procesa. Za zaključivanje modela pozivaju Responses API projekta; nisu registrirane verzije agenata u Foundryju. Neki tipovi za Responses i alate u prikvačenim paketima SDK-a označeni su kao eksperimentalni; primjeri izričito pristaju na te dijagnostičke poruke.
 
 ### Preduvjeti
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) ili noviji
-- [GitHub Models API pristupni token](https://docs.github.com/github-models/github-models-at-scale/using-your-own-api-keys-in-github-models)
+- [Pretplata na Azure](https://azure.microsoft.com/free/) s projektom Microsoft Foundry i implementacijom modela kompatibilnom s Responses API-jem
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — prijavite se pomoću `az login`
 
-### Potrebne varijable okruženja
+### Obavezne varijable okruženja
 
 ```bash
 # zsh/bash
-export GH_TOKEN=<your_github_token>
-export GH_ENDPOINT=https://models.github.ai/inference
-export GH_MODEL_ID=openai/gpt-5-mini
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ```powershell
 # PowerShell
-$env:GH_TOKEN = "<your_github_token>"
-$env:GH_ENDPOINT = "https://models.github.ai/inference"
-$env:GH_MODEL_ID = "openai/gpt-5-mini"
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ### Primjer koda
 
-Za pokretanje primjera koda,
+Da biste pokrenuli primjer koda,
 
 ```bash
 # zsh/bash
@@ -108,146 +113,17 @@ chmod +x ./04-dotnet-agent-framework.cs
 ./04-dotnet-agent-framework.cs
 ```
 
-Ili koristeći dotnet CLI:
+Ili pomoću dotnet CLI-ja:
 
 ```bash
 dotnet run ./04-dotnet-agent-framework.cs
 ```
 
-Pogledajte [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) za kompletan kod.
-
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-
-using System.ClientModel;
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using OpenAI;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Extract configuration from environment variables
-// Retrieve the GitHub Models API endpoint, defaults to https://models.github.ai/inference if not specified
-// Retrieve the model ID, defaults to openai/gpt-5-mini if not specified
-// Retrieve the GitHub token for authentication, throws exception if not specified
-var github_endpoint = Environment.GetEnvironmentVariable("GH_ENDPOINT") ?? "https://models.github.ai/inference";
-var github_model_id = Environment.GetEnvironmentVariable("GH_MODEL_ID") ?? "openai/gpt-5-mini";
-var github_token = Environment.GetEnvironmentVariable("GH_TOKEN") ?? throw new InvalidOperationException("GH_TOKEN is not set.");
-
-// Configure OpenAI Client Options
-// Create configuration options to point to GitHub Models endpoint
-// This redirects OpenAI client calls to GitHub's model inference service
-var openAIOptions = new OpenAIClientOptions()
-{
-    Endpoint = new Uri(github_endpoint)
-};
-
-// Initialize OpenAI Client with GitHub Models Configuration
-// Create OpenAI client using GitHub token for authentication
-// Configure it to use GitHub Models endpoint instead of OpenAI directly
-var openAIClient = new OpenAIClient(new ApiKeyCredential(github_token), openAIOptions);
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Initialize complete agent pipeline: OpenAI client → Chat client → AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = openAIClient
-    .GetChatClient(github_model_id)
-    .CreateAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Thread for Context Management
-// Initialize a new conversation thread to maintain context across multiple interactions
-// Threads enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-AgentThread thread = agent.GetNewThread();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the thread parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation threads and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
+Potpuni kod potražite u [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs).
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati mjerodavnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za bilo kakve nesporazume ili pogrešne interpretacije proizašle iz korištenja ovog prijevoda.
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

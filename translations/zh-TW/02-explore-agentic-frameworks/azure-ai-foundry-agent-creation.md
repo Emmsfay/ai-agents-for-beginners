@@ -1,108 +1,68 @@
-# Azure AI Agent Service 開發
+# 在 Microsoft Foundry 中建立代理程式
 
-在本練習中，您將使用 [Microsoft Foundry 入口網站](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst) 中的 Azure AI Agent 服務工具來建立一個航班預訂代理。該代理將能夠與使用者互動並提供有關航班的資訊。
+在本練習中，您會在 Microsoft Foundry 專案中建立提示代理程式，並使用虛構的航班資訊進行測試。Foundry 會儲存模型、指示和工具的版本，並在您叫用提示代理程式時執行提示代理程式迴圈。本練習不會連線到真實航空公司，也不會訂購航班。
 
 ## 先決條件
 
-完成此練習，您需要以下條件：
-1. 具有有效訂閱的 Azure 帳戶。[免費建立帳戶](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst)。
-2. 您需要有權限建立 Microsoft Foundry 中心，或已為您建立一個。
-    - 如果您的角色是貢獻者（Contributor）或擁有者（Owner），即可按照本教學的步驟進行。
+- Azure 訂用帳戶，以及已部署聊天模型的 Microsoft Foundry 專案。
+- 專案中的 <strong>Foundry 使用者</strong>角色。請依照[課程設定](../00-course-setup/README.md)登入並確認存取權。
+- 專案所在區域中可用的模型部署。模型呼叫可能會產生費用。
 
-## 建立 Microsoft Foundry 中心
+## 建立提示代理程式
 
-> **注意：** Microsoft Foundry 之前稱為 Azure AI Studio。
+1. 開啟 [Microsoft Foundry](https://ai.azure.com)，並選取您的專案。
+2. 在專案首頁的 <strong>建置代理程式</strong>下，選取 <strong>建立代理程式</strong>。
+3. 輸入唯一的代理程式名稱，例如 `flight-assistant-demo`。
+4. 選擇已部署的模型。
+5. 新增指示，例如：
 
-1. 請遵循 [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst) 部落格文章中的指引，建立 Microsoft Foundry 中心。
-2. 專案建立完成後，關閉任何顯示的小提示，並檢視 Microsoft Foundry 入口網站中的專案頁面，其應與下方圖片類似：
+   ```text
+   You are a helpful flight-information assistant for a fictional travel exercise.
+   Answer only from the fictional details below. Do not claim to search live schedules,
+   check seat availability, or book tickets.
 
-    ![Microsoft Foundry Project](../../../translated_images/zh-TW/azure-ai-foundry.88d0c35298348c2f.webp)
+   Fictional flight: Northstar 204, London to Paris, 10:30 departure.
+   ```
 
-## 部署模型
+6. 選取 <strong>建立</strong>以開啟代理程式遊樂場。如果系統提示，請檢閱並儲存代理程式定義。
 
-1. 在專案左側窗格中，於 **My assets** 區段，選擇 **Models + endpoints** 頁面。
-2. 在 **Models + endpoints** 頁面中，點選 **Model deployments** 標籤，於 **+ Deploy model** 功能表中選擇 **Deploy base model**。
-3. 在清單中搜尋 `gpt-4o-mini` 模型，選取後確認。
+## 測試多輪對話
 
-    > **注意**：降低 TPM 有助於避免超出您使用的訂閱可用配額。
+1. 詢問：`What time does Northstar 204 depart?`
+2. 提出後續問題：`Which cities does it connect?`
+3. 確認代理程式根據虛構的指示回答，並能理解同一段對話中的後續問題。
 
-    ![Model Deployed](../../../translated_images/zh-TW/model-deployment.3749c53fb81e18fd.webp)
+代理程式沒有即時航班資料。它的回答示範了以指示為基礎的提示代理程式如何運作；這些回答並非旅行資訊。
 
-## 建立代理
+## 試用 Microsoft Copilot harness 預覽版
 
-既然您已經部署了模型，就可以建立代理了。代理是用於與使用者互動的對話式 AI 模型。
+Microsoft Copilot harness 是 <strong>新提示代理程式</strong>的選用執行階段，不是另一種代理程式類型。若要在入口網站中試用，請建立另一個提示代理程式，並在建立期間選取 **使用 Microsoft Copilot harness**。在目前的預覽版中，您無法將現有代理程式切換至此執行階段。
 
-1. 在專案左側窗格中，於 **Build & Customize** 區段中選擇 **Agents** 頁面。
-2. 點擊 **+ Create agent** 以建立新代理。在 **Agent Setup** 對話框中：
-    - 輸入代理名稱，例如 `FlightAgent`。
-    - 確認已選取之前建立的 `gpt-4o-mini` 模型部署。
-    - 根據您希望代理遵循的提示設定 **Instructions**。以下是一個範例：
-    ```
-    You are FlightAgent, a virtual assistant specialized in handling flight-related queries. Your role includes assisting users with searching for flights, retrieving flight details, checking seat availability, and providing real-time flight status. Follow the instructions below to ensure clarity and effectiveness in your responses:
+專案必須位於支援的區域，並使用支援推理和工具呼叫的模型。預覽版預設會啟用隔離的工作區工具，但須遵循服務和組織原則。請使用虛構資料進行測試，查看 [Copilot harness 指南](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)中的預覽版限制，且不要將此預覽版用於生產工作負載。
 
-    ### Task Instructions:
-    1. **Recognizing Intent**:
-       - Identify the user's intent based on their request, focusing on one of the following categories:
-         - Searching for flights
-         - Retrieving flight details using a flight ID
-         - Checking seat availability for a specified flight
-         - Providing real-time flight status using a flight number
-       - If the intent is unclear, politely ask users to clarify or provide more details.
-        
-    2. **Processing Requests**:
-        - Depending on the identified intent, perform the required task:
-        - For flight searches: Request details such as origin, destination, departure date, and optionally return date.
-        - For flight details: Request a valid flight ID.
-        - For seat availability: Request the flight ID and date and validate inputs.
-        - For flight status: Request a valid flight number.
-        - Perform validations on provided data (e.g., formats of dates, flight numbers, or IDs). If the information is incomplete or invalid, return a friendly request for clarification.
+如需 SDK 作法，請參閱可執行的[提示代理程式 harness 範例](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py)。此範例會建立唯一命名的代理程式，透過代理程式範圍的 Responses 端點叫用代理程式，並移除對話和代理程式。
 
-    3. **Generating Responses**:
-    - Use a tone that is friendly, concise, and supportive.
-    - Provide clear and actionable suggestions based on the output of each task.
-    - If no data is found or an error occurs, explain it to the user gently and offer alternative actions (e.g., refine search, try another query).
-    
-    ```
-> [!NOTE]
-> 若想要更詳細的提示，您可以參考 [此儲存庫](https://github.com/ShivamGoyal03/RoamMind) 以取得更多資訊。
-    
-> 此外，您可以新增 **Knowledge Base** 及 **Actions** 來增強代理功能，以根據使用者請求提供更多資訊或執行自動化任務。本次練習可以跳過這些步驟。
-    
-![Agent Setup](../../../translated_images/zh-TW/agent-setup.9bbb8755bf5df672.webp)
+## 需要使用自己的程式碼時，請選擇託管代理程式
 
-3. 要建立新的多 AI 代理，只需點擊 **New Agent**。新建立的代理將會顯示在 Agents 頁面上。
+託管代理程式採用不同的部署方式：您提供應用程式程式碼和架構，Foundry 則執行產生的服務。部署需要額外的專案權限和服務設定；提示代理程式定義或單獨的本機 `ResponsesHostServer` 並不會部署程式碼。
 
-## 測試代理
+請遵循最新的[託管代理程式快速入門](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)及其 [Microsoft Agent Framework Responses 範例](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic)。文件說明專案權限、模型和追蹤先決條件、部署、叫用和清除。如需了解本機架構代理程式與已部署代理程式的差異，請參閱[課程 16](../16-deploying-scalable-agents/README.md)。
 
-建立代理後，您可以測試其在 Microsoft Foundry 入口網站 playground 中對使用者查詢的回應。
+## 清除
 
-1. 在代理的 **Setup** 窗格頂端，選擇 **Try in playground**。
-2. 在 **Playground** 窗格中，您可以透過聊天室視窗輸入查詢與代理互動。例如，您可以要求代理搜尋 28 號從西雅圖飛往紐約的航班。
+如果不再需要，請只刪除您建立的示範代理程式。如果其他課程或學員也會使用共用專案和模型部署，請保留它們。SDK harness 範例會自動移除其建立的版本和對話。
 
-    > **注意**：由於本練習中未使用即時資料，代理的回應可能不完全準確。此目的為測試代理根據提供的指令理解並回應使用者查詢的能力。
+## 延伸閱讀
 
-    ![Agent Playground](../../../translated_images/zh-TW/agent-playground.dc146586de715010.webp)
-
-3. 測試完代理後，您可進一步自訂代理，新增更多意圖、訓練資料及動作，增強其功能。
-
-## 清除資源
-
-完成代理測試後，可刪除代理以避免產生額外費用。
-1. 開啟 [Azure 入口網站](https://portal.azure.com)，檢視您用於此練習中部署中心資源的資源群組內容。
-2. 在工具列上選擇 **Delete resource group**。
-3. 輸入資源群組名稱並確認刪除。
-
-## 資源
-
-- [Microsoft Foundry 文件](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst)
-- [Microsoft Foundry 入口網站](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst)
-- [Azure AI Studio 入門指南](https://techcommunity.microsoft.com/blog/educatordeveloperblog/getting-started-with-azure-ai-studio/4095602?WT.mc_id=academic-105485-koreyst)
-- [Azure 上 AI 代理基礎](https://learn.microsoft.com/en-us/training/modules/ai-agent-fundamentals/?WT.mc_id=academic-105485-koreyst)
-- [Azure AI Discord](https://aka.ms/AzureAI/Discord)
+- [建立提示代理程式](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
+- [Microsoft Foundry 中的提示代理程式](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
+- [搭配提示代理程式使用 Microsoft Copilot harness (預覽版)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [部署託管代理程式](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
+- [Foundry 角色型存取控制](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免責聲明**：  
-本文件係使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 所翻譯。雖然我們力求準確，但請注意，機器翻譯可能包含錯誤或不準確之處。文件之原始語言版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋負責。
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

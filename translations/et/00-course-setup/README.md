@@ -2,63 +2,63 @@
 
 ## Sissejuhatus
 
-Selles õppetükis käsitletakse, kuidas käivitada selle kursuse koodinäited.
+Selles õppetükis käsitleme, kuidas käivitada selle kursuse koodinäiteid&#46;
 
 ## Liitu teiste õppijatega ja saa abi
 
-Enne oma repositooriumi kloonimise alustamist liitu [AI Agents For Beginners Discordi kanaliga](https://aka.ms/ai-agents/discord), et saada abi seadistamisel, esitada küsimusi kursuse kohta või suhelda teiste õppijatega.
+Enne hoidla kloonimist liitu [AI Agents For Beginnersi Discordi kanaliga](https://aka.ms/ai-agents/discord) et saada abi seadistamisel, esitada kursuse kohta küsimusi või suhelda teiste õppijatega&#46;
 
-## Klooni või tee sellele repositooriumile fork
+## Klooni või hargi see hoidla
 
-Alustamiseks klooni või tee GitHubi repositooriumile fork. See võimaldab sul teha kursuse materjalidest oma isikliku versiooni, kus saad koodi käivitada, testida ja muuta!
+Alustamiseks klooni või hargi GitHubi hoidla&#46; Nii saad kursusematerjalist oma versiooni, milles saad koodi käivitada, katsetada ja muuta!
 
-Seda saab teha, klõpsates lingil <a href="https://github.com/microsoft/ai-agents-for-beginners/fork" target="_blank">forkida repositoorium</a>
+Seda saad teha, klõpsates lingil <a href="https://github.com/microsoft/ai-agents-for-beginners/fork" target="_blank">hargi hoidla</a>
 
-Nüüd peaks sul olema kursuse oma forkitud versioon järgmise lingi all:
+Nüüd peaks sul olema selle kursuse enda hargitud versioon järgmisel lingil&#58;
 
-![Forked Repo](../../../translated_images/et/forked-repo.33f27ca1901baa6a.webp)
+![Hargitud hoidla](../../../translated_images/et/forked-repo.33f27ca1901baa6a.webp)
 
-### Shallow Clone (soovitatav töötubadele / Codespaces)
+### Pinnapealne kloonimine (töötoa jaoks soovitatav / Codespaces)
 
-  >Täielik repositoorium võib olla suur (~3 GB), kui laadid alla kogu ajaloo ja kõik failid. Kui osaled ainult töötubades või vajad ainult mõnda õppetüki kausta, väldib shallow clone (või sparse clone) enamikku sellest allalaadimisest, lühendades ajalugu ja/või jättes blobid vahele.
+  >Kogu hoidla võib olla suur (~3 GB) kui laadid alla kogu ajaloo ja kõik failid&#46; Kui osaled ainult töötoas või vajad vaid mõne õppetüki kaustu, laadib pinnapealne kloonimine (või valikuline kloonimine) alla palju vähem&#46;
 
-#### Kiire shallow clone — minimaalne ajalugu, kõik failid
+#### Kiire pinnapealne kloonimine — minimaalne ajalugu, kõik failid
 
-Asenda allolevates käskudes `<your-username>` oma fork URL-iga (või eelistatud upstream URL-iga).
+Asenda `<your-username>` allolevates käskudes oma hargi URL&#45;iga (või soovi korral algse hoidla URL&#45;iga).
 
-Ainult viimase commit ajaloo kloonimiseks (väike allalaadimine):
+Ainult viimaste sissekannete ajaloo kloonimiseks (väike allalaaditav maht):
 
-```bash|powershell
+```bash
 git clone --depth 1 https://github.com/<your-username>/ai-agents-for-beginners.git
 ```
 
-Konkreetse haru kloonimiseks:
+Kindla haru kloonimiseks&#58;
 
-```bash|powershell
+```bash
 git clone --depth 1 --branch <branch-name> https://github.com/<your-username>/ai-agents-for-beginners.git
 ```
 
-#### Osaline (sparse) kloon — minimaalsed blobid + valitud kaustad
+#### Osaline (valikuline) kloonimine — minimaalselt faile ja ainult valitud kaustad
 
-See kasutab osalist klooni ja sparse-checkouti (nõuab Git 2.25+ ja soovitatavalt uuemat Git versiooni osalise klooni toega):
+See kasutab osalist kloonimist ja valikulist väljavõtet (vajab Git 2&#46;25 või uuemat; soovitatav on kasutada tänapäevast Giti, mis toetab osalist kloonimist):
 
-```bash|powershell
+```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/<your-username>/ai-agents-for-beginners.git
 ```
 
-Mine repositooriumi kausta:
+Liigu hoidla kausta&#58;
 
-```bash|powershell
+```bash
 cd ai-agents-for-beginners
 ```
 
-Seejärel määra, millised kaustad soovid (alltoodud näide näitab kahte kausta):
+Seejärel määra, milliseid kaustu soovid (allolevas näites on kaks kausta):
 
-```bash|powershell
+```bash
 git sparse-checkout set 00-course-setup 01-intro-to-ai-agents
 ```
 
-Pärast kloonimist ja failide kontrollimist, kui vajad ainult faile ja soovid ruumi vabastada (ilma git ajalool), palun kustuta repositooriumi metaandmed (💀 pöördumatu — kaotad kogu Git funktsionaalsuse: ei commite, ei pulli, ei pushi ega ajalugu).
+Kui kloonimine on lõpetatud ja failid kontrollitud ning vajad ainult faile ja soovid ruumi vabastada (ilma Giti ajaloota), kustuta hoidla metaandmed (💀tagasipööramatu toiming — kaotad kõik Giti funktsioonid):
 
 ```bash
 # zsh/bash
@@ -70,41 +70,41 @@ rm -rf .git
 Remove-Item -Recurse -Force .git
 ```
 
-#### GitHub Codespaces'i kasutamine (soovitatav suurt lokaalset allalaadimist vältimiseks)
+#### GitHub Codespacesi kasutamine (soovitatav, et vältida suuri kohalikke allalaadimisi)
 
-- Loo selle repositooriumi jaoks uus Codespace läbi [GitHub UI](https://github.com/codespaces).  
+- Loo sellele hoidlale uus Codespace, kasutades [GitHubi kasutajaliidest](https://github.com/codespaces).  
 
-- Käivita uue Codespace'i terminalis üks ülaltoodud shallow/sparse clone käskudest, et tuua Codespace tööruumi vaid vajalikud õppetüki kaustad.
-- Valikuline: pärast kloonimist Codespaces sisemuses eemalda .git, et vabastada lisaruumi (vt ülaltoodud eemaldamiskäsud).
-- Märkus: Kui eelistad avada repositooriumi otse Codespaces (ilma lisakloonimiseta), pea meeles, et Codespaces loob devcontainer keskkonna ja võib siiski ette valmistada rohkem, kui vajad. Shallow copy kloonimine uues Codespaces annab suurema kontrolli ketta kasutuse üle.
+- Käivita äsja loodud Codespace&#39;i terminalis üks ülaltoodud pinnapealse või/valikulise kloonimise käskudest, et tuua Codespace&#39;i tööruumi ainult vajalikud õppetükkide kaustad&#46;
+- Valikuline&#58; pärast Codespacesis kloonimist eemalda &#46;git, et lisaruumi vabastada (vaata eemaldamiskäske ülalt).
+- Märkus&#46; Kui eelistad avada hoidla otse Codespacesis (ilma täiendava kloonimiseta), arvesta, et Codespaces loob arenduskeskkonna ja võib siiski ette valmistada rohkem, kui vajad&#46;
 
-#### Näpunäited
+#### Nõuanded
 
-- Asenda klooni URL alati oma forkiga, kui soovid redigeerida/commitida.
-- Kui hiljem vajad rohkem ajalugu või faile, saad need hankida või sparse-checkouti muuta, lisades täiendavaid kaustu.
+- Kui soovid muudatusi teha ja sisse kanda, asenda kloonimise URL alati oma hargi URL&#45;iga/sissekanne&#46;
+- Kui vajad hiljem rohkem ajalugu või faile, saad need alla laadida või muuta valikulist väljavõtet nii, et see hõlmaks lisakaustu&#46;
 
 ## Koodi käivitamine
 
-See kursus pakub seeria Jupyter Notebook'e, mida saad käivitada, et saada praktilist kogemust AI agentide loomisel.
+See kursus sisaldab Jupyteri märkmikke, mida saad kasutada praktiliseks AI&#45;agentide loomise kogemuseks&#46;
 
-Koodinäited kasutavad **Microsoft Agent Frameworki (MAF)** koos `AzureAIProjectAgentProvider`-ga, mis ühendub **Azure AI Agent Service V2** (Responses API) kaudu **Microsoft Foundryga**.
+Foundry märkmikud kasutavad **Microsoft Agent Frameworki (MAF)**. `FoundryChatClient` saadab päringuid sinu Foundry projekti **Responses API&#45;le**. Agendi ja selle Pythoni tööriistad käivitatakse tuumas; funktsiooni kutsumine `as_agent()` ei avalda majutatud agenti&#46;
 
-Kõik Python notebookid on märgistatud kui `*-python-agent-framework.ipynb`.
+Alltoodud juhised kehtivad `*-python-agent-framework.ipynb` märkmike kohta&#46; Teistel Pythoni näidetel, sealhulgas eraldi Azure OpenAI ja kohaliku mudeli märkmikel, on omad eeltingimused&#46;
 
 ## Nõuded
 
-- Python 3.12+
-  - **MÄRKUS**: Kui sul ei ole Python 3.12 installitud, veendu, et paigaldad selle. Seejärel loo oma virtuaalne keskkond, kasutades python3.12, et tagada õigete versioonide installimine requirements.txt failist.
-
+- Python 3&#46;12 või uuem
+  - **MÄRKUS**: Kui Python 3&#46;12 pole installitud, installi see kindlasti&#46; Seejärel loo virtuaalkeskkond käsuga python3&#46;12, et failis requirements&#46;txt määratud versioonid õigesti installitaks&#46;
+  
     >Näide
 
-    Loo Python virtuaalne keskkond kaust:
+    Loo Pythoni virtuaalkeskkonna kaust&#58;
 
-    ```bash|powershell
+    ```bash
     python -m venv venv
     ```
 
-    Seejärel aktiveeri virtuaalne keskkond:
+    Seejärel aktiveeri virtuaalkeskkond&#58;
 
     ```bash
     # zsh/bash
@@ -116,84 +116,84 @@ Kõik Python notebookid on märgistatud kui `*-python-agent-framework.ipynb`.
     venv\Scripts\activate
     ```
 
-- .NET 10+: Näidiskoodide jaoks, mis kasutavad .NET-i, veendu, et oled paigaldanud [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) või uuema. Seejärel kontrolli installitud .NET SDK versiooni:
+- &#46;NET 10 või uuem&#58; &#46;NET&#45;i kasutavate koodinäidete jaoks installi kindlasti [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) või uuem&#46; Seejärel kontrolli installitud &#46;NET SDK versiooni&#58;
 
-    ```bash|powershell
+    ```bash
     dotnet --list-sdks
     ```
 
-- **Azure CLI** — nõutav autentimiseks. Paigalda aadressilt [aka.ms/installazurecli](https://aka.ms/installazurecli).
-- **Azure tellimus** — Microsoft Foundry ja Azure AI Agent Service ligipääsuks.
-- **Microsoft Foundry projekt** — projekt, kus on juurutatud mudel (nt `gpt-4o`). Vaata [1. sammu](../../../00-course-setup) allpool.
+- **Azure CLI** — vajalik autentimiseks&#46; Installi aadressilt [aka.ms/installazurecli](https://aka.ms/installazurecli).
+- **Azure&#39;i tellimus** — juurdepääsuks Microsoft Foundryle ja Microsoft Foundry Agent Service&#39;ile&#46;
+- **Microsoft Foundry projekt** — projekt juurutatud mudeliga (nt `gpt-5-mini`)&#46; Vt [1&#46; sammu](#step-1-create-a-microsoft-foundry-project) allpool&#46;
 
-Selles repositooriumis on olemas `requirements.txt` fail, mis sisaldab kõiki vajalikke Python pakette koodinäidete jooksutamiseks.
+Oleme lisanud hoidla juurkausta `requirements.txt` faili, mis sisaldab kõiki koodinäidete käivitamiseks vajalikke Pythoni pakette&#46;
 
-Sa saad need paigaldada, käivitades alloleva käsu terminalis repositooriumi juurest:
+Saad need installida, käivitades hoidla juurkaustas terminalis järgmise käsu&#58;
 
-```bash|powershell
+```bash
 pip install -r requirements.txt
 ```
 
-Soovitame luua Pythoni virtuaalse keskkonna, et vältida konflikte ja probleeme.
+Soovitame luua Pythoni virtuaalkeskkonna, et vältida konflikte ja probleeme&#46;
 
-## VSCode seadistamine
+## VSCode&#39;i seadistamine
 
-Veendu, et kasutad VSCode-s õiget Pythoni versiooni.
+Veendu, et kasutad VSCode&#39;is õiget Pythoni versiooni&#46;
 
-![image](https://github.com/user-attachments/assets/a85e776c-2edb-4331-ae5b-6bfdfb98ee0e)
+![pilt](https://github.com/user-attachments/assets/a85e776c-2edb-4331-ae5b-6bfdfb98ee0e)
 
-## Microsoft Foundry ja Azure AI Agent Service seadistamine
+## Microsoft Foundry ja Microsoft Foundry Agent Service&#39;i seadistamine
 
-### Samm 1: Loo Microsoft Foundry projekt
+### 1&#46; samm&#58; loo Microsoft Foundry projekt
 
-Sul peab olema Azure AI Foundry **hub** ja **projekt** juurutatud mudeliga, et notebooke käivitada.
+Märkmike käivitamiseks vajad Microsoft Foundry **projekti** juurutatud mudeliga&#46; Kui sul on juba juurdepääs sobivale projektile, jätka 2&#46; sammuga&#46; Vastasel juhul loo projekt praeguses Microsoft Foundry keskkonnas; keskust pole vaja&#46;
 
-1. Mine aadressile [ai.azure.com](https://ai.azure.com) ja logi sisse oma Azure kontoga.
-2. Loo **hub** (või kasuta olemasolevat). Vaata: [Hub ressurside ülevaade](https://learn.microsoft.com/azure/ai-foundry/concepts/ai-resources).
-3. Hubi sees loo **projekt**.
-4. Juuruta mudel (nt `gpt-4o`) valides **Models + Endpoints** → **Deploy model**.
+1. Mine aadressile [ai.azure.com](https://ai.azure.com) ja logi sisse oma Azure&#39;i kontoga&#46;
+2. Vali **Loo projekt** ja järgi projekti loomiseks kuvatavaid juhiseid&#46;
+3. Mine projektis jaotisse **Build** → **Models**, vali toetatud mudel ja juuruta see&#46;
 
-### Samm 2: Hangi oma projekti endpoint ja mudeli juurutuse nimi
+### 2&#46; samm&#58; hangi oma projekti lõpp&#45;punkt ja mudeli juurutuse nimi
 
-Microsoft Foundry portaali projektist:
+Microsoft Foundry portaalis oma projektis&#58;
 
-- **Project Endpoint** — Mine **Overview** lehele ja kopeeri endpoint URL.
+- **Projekti lõpp&#45;punkt** — mine lehele **Overview** ja kopeeri lõpp&#45;punkti URL&#46;
 
-![Project Connection String](../../../translated_images/et/project-endpoint.8cf04c9975bbfbf1.webp)
+![Projekti ühendusstring](../../../translated_images/et/project-endpoint.8cf04c9975bbfbf1.webp)
 
-- **Model Deployment Name** — Mine **Models + Endpoints** lehele, vali juurutatud mudel ja pane tähele **Deployment name** (nt `gpt-4o`).
+- **Mudeli juurutuse nimi** — mine jaotisse **Build** → **Models**, vali juurutatud mudel ja pane selle juurutuse nimi kirja&#46;
 
-### Samm 3: Logi sisse Azure'i käsureal `az login`
+### 3&#46; samm&#58; logi Azure&#39;i sisse käsuga `az login`
 
-Kõik notebookid kasutavad autentimiseks **`AzureCliCredential`** — API võtit pole vaja hallata. See nõuab, et oled Azure CLI kaudu sisse loginud.
+Käivita `az login` terminalis **arvutis või Codespace&#39;is, kus töötab sinu Jupyteri tuum**. Vali tellimus, mis sisaldab 1&#46; sammus loodud projekti&#46;
 
-1. **Paigalda Azure CLI**, kui see pole veel tehtud: [aka.ms/installazurecli](https://aka.ms/installazurecli)
+#### Isiklikud Microsofti kontod
 
-2. **Logi sisse** käsuga:
+Isikliku Microsofti kontoga (näiteks `@hotmail.com` või `@outlook.com`) Azure&#39;i tasuta või tasulise tellimusega saab neid märkmikke kasutada&#46; Sa **ei** vaja töö&#45; ega koolikontot ega uut rentnikku&#46; Sinu tellimus on juba seotud Microsoft Entra rentnikuga, mida nimetatakse sageli **vaikekataloogiks**. Sul peab siiski olema saadaval mudeli juurutus ja kvoot; mudeli päringud võivad olla tasulised&#46;
 
-    ```bash|powershell
-    az login
-    ```
+Azure&#39;i portaalis lülitu kataloogi, mis sisaldab sinu tellimust, ning kopeeri **Microsoft Entra ID → Overview → Tenant ID**. Kui CLI&#45;s on juba valitud õige tellimus, annab `az account show --query tenantId -o tsv` sama ID&#46; Asenda allolevad kohatäited (sealhulgas nurksulgudes kohatäited):
 
-    Või kui oled kaugekeskkonnas/Codespace'is ilma brauserita:
+```azurecli
+az login --tenant "<tenant-id>"
+az account set --subscription "<subscription-id>"
+```
 
-    ```bash|powershell
-    az login --use-device-code
-    ```
+> **Miks? `az login`?** Need märkmikud kasutavad `AzureCliCredential` seega kasutavad need sinu valitud CLI identiteeti, mitte muud sinu redaktoris vahemällu salvestatud kontot&#46; Mudeli API&#45;võtit pole vaja&#46; Tavaliselt sa **ei** anna kaasa `--scope`&#58; SDK taotleb teenuse jaoks tunnust&#46; Kui CLI palub sul Foundry sihtrühma jaoks selgesõnaliselt uuesti sisse logida, kasuta `az login --tenant "<tenant-id>" --scope https://ai.azure.com/.default`&#46; Säilita `https://` eesliide&#46;
 
-3. **Vali oma tellimus**, kui seda küsitakse — vali see, kus on sinu Foundry projekt.
+#### Anna õppijale juurdepääs projektile
 
-4. **Kontrolli**, et oled sisse logitud:
+Nende märkmike käitamiseks olemasoleva juurutuse vastu kasuta rolli **Foundry User** (varasema nimega **Azure AI User**) selles **Foundry projektis**, või samaväärseid emaressursilt päritud andmetasandi õigusi&#46; See roll võimaldab projektis järeldamist ja agentide loomist&#46; Azure&#39;i ressursi vaatamise või haldamise õigus ei anna iseenesest andmetasandi juurdepääsu&#46; 1&#46; sammus projekti loomine ja mudeli juurutamine on eraldi haldustoimingud&#46;
 
-    ```bash|powershell
-    az account show
-    ```
+Projekti jaotises **Access control (IAM)**, kontrolli enne rolli lisamist õppija juurdepääsu&#46; Vajaduse korral palu kellelgi, kellel on selles ulatuses rollide määramise õigus, (näiteks **Owneri roll** selles ulatuses) käivitada järgmine käsk&#46; Kasuta õppija **kasutajaobjekti ID&#45;d projekti rentnikus**, mitte tema e&#45;posti aadressi, rentniku ID&#45;d ega tellimuse ID&#45;d&#46; Õppija saab selle pärast sisselogimist käsuga `az ad signed-in-user show --query id -o tsv`&#46; Kopeeri projekti täielik Azure&#39;i **ressursi ID** (mis lõpeb väärtusega `/accounts/<account>/projects/<project>`) portaali atribuutidest; see **ei ole** HTTPS&#45;i lõpp&#45;punkt&#46;
 
-> **Miks `az login`?** Notebookid kasutavad autentimiseks `azure-identity` paketist `AzureCliCredential`-i. See tähendab, et Azure CLI seanss annab vajaliku mandaadi — .env faili ei ole vaja lisada API võtmeid ega salajasi andmeid. See on turvalisuse parim tava [keyless connections](https://learn.microsoft.com/azure/developer/ai/keyless-connections).
+```azurecli
+az role assignment create --assignee-object-id "<learner-object-id>" --assignee-principal-type User --role "53ca6127-db72-4b80-b1b0-d745d6d5456d" --scope "<project-resource-id>" --output none
+```
 
-### Samm 4: Loo oma `.env` fail
+See on stabiilne rolli ID, mida soovitatakse juhendis [Microsoft Learn&#58; rollipõhine juurdepääsu reguleerimine Foundry jaoks](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)&#46; Uue määrangu jõustumiseks võib kuluda mõni minut&#46;
 
-Kopeeri näidiskaust:
+### 4&#46; samm&#58; loo oma `.env` fail
+
+Kopeeri näidisfail&#58;
 
 ```bash
 # zsh/bash
@@ -205,114 +205,242 @@ cp .env.example .env
 Copy-Item .env.example .env
 ```
 
-Ava `.env` ja täida järgmised kaks väärtust:
+Ava `.env` ja täida need kaks väärtust&#58;
 
 ```env
-AZURE_AI_PROJECT_ENDPOINT=https://<your-project>.services.ai.azure.com/api/projects/<your-project-id>
-AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-4o
+AZURE_AI_PROJECT_ENDPOINT=https://<your-foundry-account>.services.ai.azure.com/api/projects/<your-project-name>
+AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-5-mini
 ```
 
-| Muutuja | Kus seda leida |
+| Muutuja | Kust selle leida |
 |----------|-----------------|
-| `AZURE_AI_PROJECT_ENDPOINT` | Foundry portaali su projekti **Overview** lehelt |
-| `AZURE_AI_MODEL_DEPLOYMENT_NAME` | Foundry portaali **Models + Endpoints** alt su juurutatud mudeli nimi |
+| `AZURE_AI_PROJECT_ENDPOINT` | Foundry portaal → sinu projekt → **Overview** leht |
+| `AZURE_AI_MODEL_DEPLOYMENT_NAME` | Foundry portaal → **Build** → **Models** → sinu juurutatud mudeli juurutuse nimi |
+| `AZURE_TENANT_ID` (valikuline) | Määra see 3&#46; sammus saadud rentniku ID&#45;ks, et suunata tunnusepäringud projekti kataloogi&#46; Kui jätad selle määramata, kasutatakse aktiivset CLI kataloogi&#46; |
 
-Enamus õppetundide jaoks on see kõik! Notebookid autentivad automaatselt läbi sinu `az login` seansi.
+Enamiku õppetükkide jaoks ongi kõik valmis! Märkmikud autendivad automaatselt sinu `az login` seansi kaudu&#46;
 
-### Samm 5: Paigalda Python sõltuvused
+### 5&#46; samm&#58; installi Pythoni sõltuvused
 
-```bash|powershell
+```bash
 pip install -r requirements.txt
 ```
 
-Soovituslik on seda teha loodud virtuaal-keskkonnas.
+Käivita see varem loodud virtuaalkeskkonnas ja seejärel vali see keskkond märkmiku Jupyteri tuumaks&#46;
 
-## Täiendav seadistus õppetükiks 5 (Agentic RAG)
+### Kontrolli seadistust
 
-Õppetükk 5 kasutab **Azure AI Search** päringul põhineva genereerimise jaoks. Kui plaanid seda õppetundi teha, lisa oma `.env` faili järgmised muutujad:
+- [ ] Käivita `az account show` tuuma keskkonnas&#46; Kontrolli, et `tenantId` ja tellimus `id` vastaksid Azure&#39;i portaalis Foundry projekti juures näidatud kataloogile ja tellimusele&#46;
+- [ ] Käivita `az account get-access-token --resource https://ai.azure.com --query expires_on -o tsv`&#46; Ajatempel näitab, et Entra väljastas Foundry tunnuse; päring väldib tunnuse enda kuvamist&#46; See **ei** kontrolli projekti õigusi&#46;
+- [ ] Ava selle tellimuse Foundry ressurss ja projekt&#46; Võrdle nende **Overview → Project endpoint** väärtust muutujaga `AZURE_AI_PROJECT_ENDPOINT` oma `.env`failis, sealhulgas konto hostinime ja `/api/projects/<project-name>`&#46; Kontrolli mudeli juurutuse nime samas projektis&#46; Ainult URL&#45;i põhjal ei saa tellimust ega rentnikku kindlaks teha&#46;
+- [ ] Pärast `az login`, `az account set` või `.env` muutmist taaskäivita Jupyteri tuum ja seejärel käivita märkmik esimesest lahtrist&#46; Eelkontrollid kontrollivad seadistust ja tunnuse hankimist; esimene agendi käivitamine kontrollib teenusele juurdepääsu&#46; Abi küsides ära jaga tunnuseid ega redigeerimata kontoteavet&#46;
 
-| Muutuja | Kus seda leida |
+## Valikuline seadistus&#58; Foundry IQ (Azure AI Search; 5&#46; ja 16&#46; õppetükk)
+
+5&#46; ja 16&#46; õppetükis kasutatakse vaikimisi **mälus olevat teadmistebaasi** &#46; 5&#46; õppetükk ei loo kunagi ühendust Searchi teenusega&#46; 16&#46; õppetükk kasutab olemasolevat indeksit ainult siis, kui määratud on **mõlemad** `AZURE_SEARCH_SERVICE_ENDPOINT` ja `AZURE_SEARCH_API_KEY` &#46; Indeksist tehakse ainult päringuid, seega kasuta **päringuvõtit**, mitte administraatori võtit&#46; Vt [16&#46; õppetüki eeltingimusi](../16-deploying-scalable-agents/README.md#prerequisites) indeksi väljade kohta&#46;
+
+Allolevad RBAC&#45;i toimingud kehtivad eraldi indeksi loomise juhendi ja sinu enda koodi kohta&#46; Jäta need märkmike puhul vahele; need ei võimalda 16&#46; õppetükis võtmeta Searchi kasutamist&#46;
+
+1. **Luba rollipõhine juurdepääs** oma otsinguteenuses&#58;
+
+    ```bash
+    az search service update --name <service-name> --resource-group <resource-group> --auth-options aadOrApiKey
+    ```
+
+2. **Määra endale vajalikud rollid** (loomiseks/indeksite laadimiseks ja päringute tegemiseks):
+
+    ```bash
+    az role assignment create --assignee <your-user-or-principal-id> --role "Search Service Contributor" --scope $(az search service show -g <resource-group> -n <service-name> --query id -o tsv)
+    az role assignment create --assignee <your-user-or-principal-id> --role "Search Index Data Contributor" --scope $(az search service show -g <resource-group> -n <service-name> --query id -o tsv)
+    ```
+
+3. **Lisa lõpp&#45;punkt** oma `.env` faili&#58;
+
+| Muutuja | Kust selle leida |
 |----------|-----------------|
-| `AZURE_SEARCH_SERVICE_ENDPOINT` | Azure portaali **Azure AI Search** ressursi **Overview** → URL |
-| `AZURE_SEARCH_API_KEY` | Azure portaali **Azure AI Search** ressursi **Settings** → **Keys** → peamine administraatori võti |
+| `AZURE_SEARCH_SERVICE_ENDPOINT` | Azure&#39;i portaal → sinu **Azure AI Searchi** ressurss → **Overview** → URL |
+| `AZURE_SEARCH_API_KEY` | Valikulise 16&#46; õppetüki integratsiooni jaoks&#58; Azure&#39;i portaal → sinu otsinguteenus → **Settings** → **Keys** → **Manage query keys** |
 
-## Täiendav seadistus  õppetükkideks 6 ja 8 (GitHub mudelid)
+> **Miks kasutada võtmeta ühendust??** Administraatori võtmed annavad täieliku kirjutusõiguse sinu otsinguteenusele ja võivad lekkida `.env` failide kaudu&#46; RBAC&#45;i korral kasutatakse hoopis sinu `az login` identiteeti — sama võtmeta Entra ID mustrit, mida kursuse märkmikud kasutavad (abil `AzureCliCredential` / `DefaultAzureCredential`)&#46; Vt [Azure AI Searchiga ühenduse loomine rollide abil](https://learn.microsoft.com/azure/search/search-security-rbac).
 
-Mõned notebookid õppetundides 6 ja 8 kasutavad **GitHub mudeleid** Azure AI Foundry asemel. Kui plaanid neid näiteid käivitada, lisa oma `.env` faili järgmised muutujad:
+Vaata [Azure AI Searchi seadistamise juhendist](./AzureSearch.md) täielikke indeksi loomise näiteid Pythonis ja &#46;NET&#45;is&#46;
 
-| Muutuja | Kus seda leida |
+## Lisaseadistus märkmikele, mis kutsuvad Azure OpenAI&#45;d otse
+
+2. õppetunni Azure OpenAI variant ja 6. õppetunni süsteemisõnumi märkmik kasutavad **Azure OpenAI**-d otse, mitte Foundry projekti kaudu. Määra järgmised muutujad ainult näidiste jaoks, mis neid kasutavad; need pole `*-python-agent-framework.ipynb` jaoks vajalikud.
+
+| Muutuja | Kust see leida |
 |----------|-----------------|
-| `GITHUB_TOKEN` | GitHub → **Settings** → **Developer settings** → **Personal access tokens** |
-| `GITHUB_ENDPOINT` | Kasuta `https://models.inference.ai.azure.com` (vaikimisi väärtus) |
-| `GITHUB_MODEL_ID` | Kasutatava mudeli nimi (nt `gpt-4o-mini`) |
+| `AZURE_OPENAI_ENDPOINT` | Azure’i portaal → sinu **Azure OpenAI** ressurss → **Keys and Endpoint** → Endpoint (nt `https://<your-resource>.openai.azure.com`) |
+| `AZURE_OPENAI_DEPLOYMENT` | Juurutatud mudeli nimi (nt `gpt-5-mini`), mis toetab Responses API-t |
+| `AZURE_OPENAI_API_KEY` | Valikuline — ainult siis, kui kasutad võtmega autentimist, mitte `az login` / Entra ID-d |
 
-## Täiendav seadistus õppetüki 8 jaoks (Bing Grounding Workflow)
+> Responses API kasutab stabiilset `/openai/v1/` lõpp-punkti, seega pole `api-version` vajalik. Võtmeta Entra ID autentimiseks logi sisse käsuga `az login`.
 
-Õppetüki 8 tingimuslik workflow notebook kasutab **Bing grounding'ut** läbi Azure AI Foundry. Kui plaanid seda näidet jooksutada, lisa oma `.env` faili järgmine muutuja:
+## Alternatiivne teenusepakkuja: MiniMax (OpenAI-ga ühilduv)
 
-| Muutuja | Kus seda leida |
+[MiniMax](https://platform.minimaxi.com/) pakub OpenAI-ga ühilduva API kaudu suure kontekstimahuga mudeleid (kuni 204K tokenit). Kuna Microsoft Agent Frameworki `OpenAIChatClient` töötab mis tahes OpenAI-ga ühilduva lõpp-punktiga, saad kasutada MiniMaxi asendusena õppetundides, kus kasutatakse `OpenAIChatClient`.
+
+Lisa need muutujad oma `.env` faili:
+
+| Muutuja | Kust see leida |
 |----------|-----------------|
-| `BING_CONNECTION_ID` | Azure AI Foundry portaali su projekti **Management** → **Connected resources** → su Bing ühendus → kopeeri ühenduse ID |
+| `MINIMAX_API_KEY` | [MiniMaxi platvorm](https://platform.minimaxi.com/) → API Keys |
+| `MINIMAX_BASE_URL` | Kasuta väärtust `https://api.minimax.io/v1` (vaikeväärtus) |
+| `MINIMAX_MODEL_ID` | Kasutatava mudeli nimi (nt `MiniMax-M3`) |
+
+**Näidismudelid**: `MiniMax-M3` (soovitatav), `MiniMax-M2.7`, `MiniMax-M2.7-highspeed` (kiiremad vastused). Mudelite nimed ja kättesaadavus võivad aja jooksul muutuda ning ligipääs konkreetsele mudelile võib sõltuda sinu kontost.
+
+Näidised, kus kasutatakse `OpenAIChatClient` (nt 14. õppetunni hotellibroneeringu töövoog), tuvastavad sinu MiniMaxi konfiguratsiooni automaatselt ja kasutavad seda, kui `MINIMAX_API_KEY` on määratud.
+
+## Alternatiivne teenusepakkuja: Novita AI (OpenAI-ga ühilduv)
+
+[Novita AI](https://novita.ai/llm-api) pakub avatud lähtekoodiga ja tipptasemel LLM-ide (DeepSeek, Llama, Qwen ja muud) jaoks OpenAI-ga ühilduvat API-t. Kuna Microsoft Agent Frameworki `OpenAIChatClient` töötab mis tahes OpenAI-ga ühilduva lõpp-punktiga, saad kasutada Novita AI-d Azure OpenAI või OpenAI asendusena.
+
+Lisa need muutujad oma `.env` faili:
+
+| Muutuja | Kust see leida |
+|----------|-----------------|
+| `NOVITA_API_KEY` | [Novita AI juhtpaneel](https://novita.ai/settings/key-management) → API Keys |
+| `NOVITA_BASE_URL` | Kasuta väärtust `https://api.novita.ai/openai/v1` (vaikeväärtus) |
+| `NOVITA_MODEL_ID` | Kasutatava mudeli nimi (nt `moonshotai/kimi-k3`) |
+
+**Näidismudelid**: `moonshotai/kimi-k3`, `zai-org/glm-5.2`, `deepseek/deepseek-v4-flash-0731`. Novita AI majutab ka paljusid teisi avatud lähtekoodiga mudeliperekondi (Llama, Qwen, GLM ja muud) — vaata [Novita AI mudeliteeki](https://novita.ai/llm-api), et näha praegust saadaolevate mudelite ja nende mudeli-ID-de loendit.
+
+Praegused näidised ei kasuta muutujaid `NOVITA_*` automaatselt. Novita AI kasutamiseks anna need väärtused käivitatavas näidises `OpenAIChatClient` loomisel selgesõnaliselt edasi.
+
+## Alternatiivne teenusepakkuja: Foundry Local (käivita mudeleid seadmes)
+
+[Foundry Local](https://foundrylocal.ai) on kerge käituskeskkond, mis laadib alla, haldab ja pakub keelemudeleid **täielikult sinu enda masinas** OpenAI-ga ühilduva API kaudu — pilve pole vaja.
+
+Kuna Microsoft Agent Frameworki `OpenAIChatClient` töötab mis tahes OpenAI-ga ühilduva lõpp-punktiga, on Foundry Local Azure OpenAI asendav kohalik alternatiiv.
+
+**1. Installi Foundry Local**
+
+```bash
+# Windows
+winget install Microsoft.FoundryLocal
+
+# macOS
+brew install foundrylocal
+```
+
+**2. Laadi alla mudel ja käivita see** (see käivitab ka kohaliku teenuse):
+
+```bash
+foundry model list          # see available models
+foundry model run phi-4-mini
+```
+
+**3. Installi Pythoni SDK**, mida kasutatakse mudeli laadimiseks ja kohaliku lõpp-punkti käivitamiseks:
+
+```bash
+pip install "foundry-local-sdk>=2.0.1,<3"
+```
+
+**4. Suuna Microsoft Agent Framework oma kohaliku mudeli juurde:**
+
+```python
+from foundry_local_sdk import Configuration, FoundryLocalManager
+from agent_framework.openai import OpenAIChatCompletionClient
+
+# Downloads (if needed) and loads the model, then starts the local OpenAI-compatible web service.
+FoundryLocalManager.initialize(Configuration(app_name="ai_agents_for_beginners"))
+manager = FoundryLocalManager.instance
+model = manager.catalog.get_model("phi-4-mini")
+if not model.is_cached:
+    model.download()
+model.load()
+manager.start_web_service()
+
+# Foundry Local serves the Chat Completions API, so use the Chat Completions client.
+chat_client = OpenAIChatCompletionClient(
+    base_url=manager.urls[0].rstrip("/") + "/v1",   # e.g. http://127.0.0.1:<port>/v1
+    api_key="not-required",                          # Foundry Local does not check the key
+    model=model.id,
+)
+
+agent = chat_client.as_agent(
+    name="LocalAgent",
+    instructions="You are a helpful assistant running fully on-device.",
+)
+```
+
+> **Märkus:** Foundry Local pakub OpenAI-ga ühilduvat **Chat Completions**-i lõpp-punkti. Kasuta seda kohalikuks arenduseks ja võrguühenduseta olukordades. Kõigi **Responses API** funktsioonide (olekupõhised vestlused jne) kasutamiseks kasuta Azure OpenAI-d või Microsoft Foundry projekti.
+
+## 8. õppetunni täiendav seadistamine (Bing Groundingu töövoog)
+
+8. õppetunni tingimusliku töövoo näidis kasutab **Grounding with Bing Searchi**. Selleks on vaja eraldi tasulist Bingi ressurssi, mis on ühendatud sinu Foundry projektiga, ning tööriista toetavat mudelijuurutust. Palu projekti administraatoril ressurss kasutamiseks ette valmistada ja ühendada; märkmike igapäevased kasutajad vajavad ainult õigust olemasolevat projektiühendust kasutada. Praeguseid seadistamise samme vaata juhendist [Agentide grounding Bing Searchi tööriistadega](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools).
+
+Kui plaanid näidist käivitada, määra see muutuja failis `.env`:
+
+| Muutuja | Kust see leida |
+|----------|-----------------|
+| `BING_CONNECTION_ID` | Ava Foundry projektis **Connections**, vali Bing Searchi ühendus ja kopeeri selle täielik projektiühenduse ID. Vaata [Bing Searchi seadistusjuhendit](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools). |
 
 ## Tõrkeotsing
 
-### SSL sertifikaadi valideerimise vead macOS-is
+### „Autentimine rentniku vastu nurjus” või AADSTS-i vead
 
-Kui sa kasutad macOS-i ja saa veateate nagu:
+Kontrolli projekti kataloogi, seejärel käivita `az login --tenant "<tenant-id>"` ja vali tellimus uuesti. Kui määrad `AZURE_TENANT_ID`, peab see vastama. Lõpeta kõik interaktiivsed MFA- või nõusolekupäringud. Kui viga püsib, kasuta selle diagnoosimiseks konkreetset AADSTS-koodi; uue kataloogi loomine ei anna ligipääsu olemasolevale projektile.
+
+### 401 või 403 PermissionDenied
+
+**401** tähendab tavaliselt, et teenus ei aktsepteerinud luba: kontrolli sisselogimist, rentnikku, projekti lõpp-punkti ja loa sihtrühma jaotises [Kontrolli seadistust](#verify-your-setup). **403** pärast loa edukat hankimist tähendab tavaliselt, et sisselogitud põhikasutajal puudub selle projekti jaoks **Foundry User**-i roll. Enne uuesti proovimist kontrolli tegelikku määrangut, ulatust ja levimiseks kuluvat aega. Azure OpenAI mudelile tehtud edukas otsepäring ei tõenda ligipääsu Foundry Agent Service’ile.
+
+### Terminal töötab, kuid märkmik mitte
+
+Vali VS Code’is suvandiga **Select Kernel** Pythoni keskkond, kuhu installisid `requirements.txt`. Kui sa pole kindel, kontrolli märkmikus väärtust `import sys; print(sys.executable)`. Kohalikul terminalil, kaugkernelil ja Codespace’il võivad kõigil olla erinevad CLI-seansid. Logi sisse seal, kus kernel töötab, kontrolli, kas aegunud kesta muutujad kirjutavad väärtuse `.env` üle, taaskäivita kernel ja käivita kõik lahtrid uuesti alates esimesest. VS Code’i Azure’i konto võib erineda väärtusest `az account show`; need märkmikud kasutavad teadlikult viimast.
+
+Kui mõni teine näidis kasutab `DefaultAzureCredential`, võib [selle mandaadiahel](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains) valida keskkonnas konfigureeritud teenusepõhise identiteedi, hallatava identiteedi või vahemällu salvestatud VS Code’i identiteedi enne CLI-d. Kontrolli, millisel identiteedil on projektiroll. Kohaliku CLI-põhise harjutuse jaoks kasuta käsku `AzureCliCredential`, selle asemel et anda õigused soovimatule identiteedile.
+
+### Sisselogimisaken ei tööta Windowsis või ei avane kaugkeskkonnas
+
+Windows Web Account Manageri (WAM) vea korral proovi brauseriga sisselogimist: käivita `az config set core.enable_broker_on_windows=false` ja seejärel `az login --tenant "<tenant-id>"`. WAM-i taastamiseks määra suvandiks tagasi `true`. Codespace’i, SSH või mõne muu brauserita keskkonna puhul käivita `az login --tenant "<tenant-id>" --use-device-code` **kaugterminalis** ja järgi juhiseid. Vaata [interaktiivse Azure CLI-sisselogimise juhendit](https://learn.microsoft.com/cli/azure/authenticate-azure-cli-interactively?view=azure-cli-latest).
+
+### SSL-sertifikaadi kontrollimise vead macOS-is
+
+Kui kasutad macOS-i ja näed näiteks järgmist viga:
 
 ```plaintext
 ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain
 ```
 
-See on teadaolev probleem Pythoniga macOS-is, kus süsteemi SSL sertifikaate ei usaldata automaatselt. Proovi järgmist lahendust järjekorras:
+See on teadaolev Pythoni probleem macOS-is, kus süsteemi SSL-sertifikaate ei usaldata automaatselt. Proovi järgmisi lahendusi esitatud järjekorras:
 
-**Valik 1: Käivita Python'i Install Certificates skript (soovitatav)**
+**1. võimalus: käivita Pythoni sertifikaatide installimise skript (soovitatav)**
 
 ```bash
-# Asendage 3.XX oma paigaldatud Pythoni versiooniga (nt 3.12 või 3.13):
+# Replace 3.XX with your installed Python version (e.g., 3.12 or 3.13):
 /Applications/Python\ 3.XX/Install\ Certificates.command
 ```
 
-**Valik 2: Kasuta `connection_verify=False` oma notebookis (ainult GitHub Models notebookide jaoks)**
-
-Õppetüki 6 notebookis (`06-building-trustworthy-agents/code_samples/06-system-message-framework.ipynb`) on juba kommentaarina lahendus olemas. Tühista `connection_verify=False` kommentaar, kui lood klienti:
-
-```python
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
-    connection_verify=False,  # Keela SSL-i kontroll, kui tekivad sertifikaadi vead
-)
-```
-
-> **⚠️ Hoiatus:** SSL valideerimise keelamine (`connection_verify=False`) vähendab turvalisust, jättes sertifikaadi valideerimise vahele. Kasuta seda ainult ajutise lahendusena arenduskeskkonnas, mitte tootmises.
-
-**Valik 3: Paigalda ja kasuta `truststore`**
+**2. võimalus: installi ja kasuta `truststore`**
 
 ```bash
 pip install truststore
 ```
 
-Seejärel lisa see oma notebooki või skripti algusesse enne ükskõik millise võrgukõne tegemist:
+Seejärel lisa järgmine kood märkmiku või skripti algusse enne võrgupäringute tegemist:
 
 ```python
 import truststore
 truststore.inject_into_ssl()
 ```
 
-## Jäädud kuskile kinni?
+## Jäid hätta?
 
-Kui sul on probleeme seadistuse käivitamisega, tule meie <a href="https://discord.gg/kzRShWzttr" target="_blank">Azure AI Community Discordi</a> või <a href="https://github.com/microsoft/ai-agents-for-beginners/issues?WT.mc_id=academic-105485-koreyst" target="_blank">loo viga</a>.
+Kui sul tekib selle seadistuse käivitamisel probleeme, liitu meie <a href="https://discord.gg/kzRShWzttr" target="_blank">Azure AI Community Discordi serveriga</a> või <a href="https://github.com/microsoft/ai-agents-for-beginners/issues?WT.mc_id=academic-105485-koreyst" target="_blank">loo probleemipilet</a>.
 
-## Järgmine õppetükk
+## Järgmine õppetund
 
-Nüüd oled valmis kursuse koodi käivitama. Head õppimist AI agentide maailma avastamisel!
+Nüüd oled valmis selle kursuse koodi käivitama. Edu AI-agentide maailma avastamisel!
 
-[Juhtimine AI Agentide ja Agentide kasutusjuhtumite juurde](../01-intro-to-ai-agents/README.md)
+[Sissejuhatus AI-agentidesse ja agentide kasutusjuhtudesse](../01-intro-to-ai-agents/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Vastutusest loobumine**:
-See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüame tagada täpsust, pidage palun meeles, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Originaaldokument oma algkeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tekkida võivate arusaamatuste või valesti mõistmiste eest.
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

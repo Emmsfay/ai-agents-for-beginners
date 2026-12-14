@@ -1,43 +1,47 @@
-# 🎯 GitHub మోడల్స్ (.NET) తో ప్లానింగ్ & డిజైన్ ప్యాటర్న్స్
+# 🎯 Microsoft Foundry (Responses API)తో ప్రణాళిక మరియు డిజైన్ నమూనాలు (.NET)
 
-## 📋 నేర్చుకునే లక్ష్యాలు
+## 📋 అభ్యాస లక్ష్యాలు
 
-ఈ నోట్‌బుక్ Microsoft Agent Frameworkను ఉపయోగించి GitHub మోడల్స్‌తో తెలివైన ఏజెంట్లను నిర్మించడానికి ఎంటర్‌ప్రైజ్-గ్రేడ్ ప్లానింగ్ మరియు డిజైన్ ప్యాటర్న్స్‌ను ప్రదర్శిస్తుంది. మీరు క్లిష్టమైన సమస్యలను విభజించగలిగే, బహుళ-దశ పరిష్కారాలను ప్లాన్ చేయగలిగే మరియు .NET యొక్క ఎంటర్‌ప్రైజ్ ఫీచర్లతో అధునాతన వర్క్‌ఫ్లోలను అమలు చేయగలిగే ఏజెంట్లను సృష్టించడం నేర్చుకుంటారు.
+ఈ నోట్‌బుక్, Microsoft Foundry (Responses API)తో .NETలో Microsoft Agent Framework ఉపయోగించి తెలివైన ఏజెంట్లను రూపొందించడానికి ఎంటర్‌ప్రైజ్-స్థాయి ప్రణాళిక మరియు డిజైన్ నమూనాలను ప్రదర్శిస్తుంది. సంక్లిష్ట సమస్యలను విభజించి, బహుళ-దశల పరిష్కారాలను ప్రణాళిక చేసి, .NET ఎంటర్‌ప్రైజ్ ఫీచర్‌లతో అధునాతన వర్క్‌ఫ్లోలను అమలు చేయగల ఏజెంట్లను ఎలా సృష్టించాలో మీరు నేర్చుకుంటారు.
 
-## ⚙️ అవసరమైనవి & సెటప్
+## ⚙️ ముందస్తు అవసరాలు మరియు సెటప్
 
-**డెవలప్‌మెంట్ ఎన్విరాన్‌మెంట్:**
-- .NET 9.0 SDK లేదా అంతకంటే ఎక్కువ
-- Visual Studio 2022 లేదా VS Code C# ఎక్స్‌టెన్షన్‌తో
-- GitHub మోడల్స్ API యాక్సెస్
+ఈ నమూనాలోని ఏజెంట్లు ప్రాసెస్‌లోనే నడుస్తాయి. మోడల్ ఇన్‌ఫరెన్స్ కోసం అవి ప్రాజెక్ట్ Responses APIని పిలుస్తాయి; అవి Foundryలో నమోదు చేయబడిన ఏజెంట్ వెర్షన్‌లు కావు. పిన్ చేసిన SDK ప్యాకేజీలలోని కొన్ని Responses మరియు టూల్ రకాలు ప్రయోగాత్మకమైనవిగా గుర్తించబడ్డాయి; ఉదాహరణలు ఆ డయాగ్నస్టిక్‌లకు స్పష్టంగా అనుమతిస్తాయి.
+
+**డెవలప్‌మెంట్ వాతావరణం:**
+- .NET 10 SDK లేదా అంతకంటే ఎక్కువ
+- .NET 10 మద్దతుతో Visual Studio లేదా C# ఎక్స్‌టెన్షన్‌తో VS Code
+- Microsoft Foundry ప్రాజెక్ట్ మరియు Responses-సామర్థ్యం గల మోడల్ డిప్లాయ్‌మెంట్ ఉన్న Azure సబ్‌స్క్రిప్షన్
+- Azure CLI — `az login`తో సైన్ ఇన్ చేయండి
 
 **అవసరమైన డిపెండెన్సీలు:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="9.9.0" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="9.9.0-preview.1.25458.4" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**ఎన్విరాన్‌మెంట్ కాన్ఫిగరేషన్ (.env ఫైల్):**
+**పర్యావరణ కాన్ఫిగరేషన్ (.env ఫైల్):**
 ```env
-GITHUB_TOKEN=your_github_personal_access_token
-GITHUB_ENDPOINT=https://models.inference.ai.azure.com
-GITHUB_MODEL_ID=gpt-4o-mini
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-## కోడ్ రన్ చేయడం
+## కోడ్‌ను నడపడం
 
-ఈ పాఠంలో .NET సింగిల్ ఫైల్ యాప్ అమలు ఉంది. దీన్ని రన్ చేయడానికి:
+ఈ పాఠంలో .NET సింగిల్ ఫైల్ యాప్ అమలు ఉంది. దీన్ని నడపడానికి:
 
 ```bash
-# ఫైల్‌ను అమలు చేయగలిగేలా చేయండి (లినక్స్/మ్యాక్‌ఓఎస్)
+# Make the file executable (Linux/macOS)
 chmod +x 07-dotnet-agent-framework.cs
 
-# అప్లికేషన్‌ను నడపండి
+# Run the application
 ./07-dotnet-agent-framework.cs
 ```
 
-లేదా dotnet run కమాండ్ ఉపయోగించండి:
+లేదా dotnet run కమాండ్‌ను ఉపయోగించండి:
 
 ```bash
 dotnet run 07-dotnet-agent-framework.cs
@@ -45,19 +49,19 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## కోడ్ అమలు
 
-పూర్తి అమలు `07-dotnet-agent-framework.cs` లో అందుబాటులో ఉంది, ఇది ప్రదర్శిస్తుంది:
+పూర్తి అమలు `07-dotnet-agent-framework.cs`లో అందుబాటులో ఉంది; ఇది వీటిని ప్రదర్శిస్తుంది:
 
-- DotNetEnv తో ఎన్విరాన్‌మెంట్ కాన్ఫిగరేషన్ లోడ్ చేయడం
-- GitHub మోడల్స్ కోసం OpenAI క్లయింట్ కాన్ఫిగర్ చేయడం
-- JSON సీరియలైజేషన్‌తో నిర్మిత డేటా మోడల్స్ (Plan మరియు TravelPlan) నిర్వచించడం
-- JSON schema ఉపయోగించి నిర్మిత అవుట్‌పుట్‌తో AI ఏజెంట్ సృష్టించడం
-- టైప్-సేఫ్ రెస్పాన్స్‌లతో ప్లానింగ్ రిక్వెస్ట్‌లను అమలు చేయడం
+- DotNetEnvతో పర్యావరణ కాన్ఫిగరేషన్‌ను లోడ్ చేయడం
+- Microsoft Foundry క్లయింట్‌ను కాన్ఫిగర్ చేసి, `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()` ఉపయోగించి AI ఏజెంట్‌ను సృష్టించడం
+- JSON సీరియలైజేషన్‌తో నిర్మిత డేటా మోడళ్లను (Plan మరియు TravelPlan) నిర్వచించడం
+- JSON స్కీమాను ఉపయోగించి నిర్మిత అవుట్‌పుట్‌తో AI ఏజెంట్‌ను సృష్టించడం
+- టైప్-సేఫ్ ప్రతిస్పందనలతో ప్రణాళిక అభ్యర్థనలను అమలు చేయడం
 
-## ముఖ్యమైన కాన్సెప్ట్‌లు
+## ముఖ్య భావనలు
 
-### టైప్-సేఫ్ మోడల్స్‌తో నిర్మిత ప్లానింగ్
+### టైప్-సేఫ్ మోడళ్లతో నిర్మిత ప్రణాళిక
 
-ఏజెంట్ ప్లానింగ్ అవుట్‌పుట్‌ల నిర్మాణాన్ని నిర్వచించడానికి C# క్లాసులను ఉపయోగిస్తుంది:
+ప్రణాళిక అవుట్‌పుట్‌ల నిర్మాణాన్ని నిర్వచించడానికి ఏజెంట్ C# క్లాస్‌లను ఉపయోగిస్తుంది:
 
 ```csharp
 public class Plan
@@ -79,41 +83,46 @@ public class TravelPlan
 }
 ```
 
-### JSON స్కీమా నిర్మిత అవుట్‌పుట్‌ల కోసం
+### నిర్మిత అవుట్‌పుట్‌ల కోసం JSON స్కీమా
 
-ఏజెంట్ TravelPlan schemaకి సరిపోయే రెస్పాన్స్‌లను తిరిగి ఇవ్వడానికి కాన్ఫిగర్ చేయబడింది:
+TravelPlan స్కీమాకు సరిపోలే ప్రతిస్పందనలను అందించేలా ఏజెంట్ కాన్ఫిగర్ చేయబడింది:
 
 ```csharp
-ChatClientAgentOptions agentOptions = new(name: AGENT_NAME, instructions: AGENT_INSTRUCTIONS)
+ChatClientAgentOptions agentOptions = new()
 {
+    Name = AGENT_NAME,
     ChatOptions = new()
     {
+        Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
-            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
+            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan), inferenceOptions: new()
+            {
+                TransformOptions = new() { DisallowAdditionalProperties = true, RequireAllProperties = true }
+            }),
             schemaName: "TravelPlan",
             schemaDescription: "Travel Plan with main_task and subtasks")
     }
 };
 ```
 
-### ప్లానింగ్ ఏజెంట్ సూచనలు
+### ప్రణాళిక ఏజెంట్ సూచనలు
 
-ఏజెంట్ సమన్వయకర్తగా పనిచేస్తుంది, ప్రత్యేకమైన ఉప-ఏజెంట్లకు పనులను అప్పగిస్తుంది:
+ప్రణాళిక ఏజెంట్ తన రూటింగ్ సూచనలను `ChatOptions.Instructions` ద్వారా స్వీకరిస్తుంది; వాటిని ఉపయోగించి కింద జాబితా చేసిన ఏజెంట్లకు ఉప-పనులను కేటాయిస్తుంది.
 
-- FlightBooking: విమానాలను బుక్ చేయడం మరియు విమాన సమాచారం అందించడం
-- HotelBooking: హోటళ్లను బుక్ చేయడం మరియు హోటల్ సమాచారం అందించడం
-- CarRental: కార్లను బుక్ చేయడం మరియు కార్ రెంటల్ సమాచారం అందించడం
-- ActivitiesBooking: కార్యకలాపాలను బుక్ చేయడం మరియు కార్యకలాపాల సమాచారం అందించడం
-- DestinationInfo: గమ్యస్థానాల గురించి సమాచారం అందించడం
-- DefaultAgent: సాధారణ అభ్యర్థనలను నిర్వహించడం
+- FlightBooking: విమానాలను బుక్ చేయడానికి మరియు విమాన సమాచారం అందించడానికి
+- HotelBooking: హోటళ్లను బుక్ చేయడానికి మరియు హోటల్ సమాచారం అందించడానికి
+- CarRental: కార్లను బుక్ చేయడానికి మరియు కారు అద్దె సమాచారం అందించడానికి
+- ActivitiesBooking: కార్యకలాపాలను బుక్ చేయడానికి మరియు కార్యకలాపాల సమాచారం అందించడానికి
+- DestinationInfo: గమ్యస్థానాల గురించి సమాచారం అందించడానికి
+- DefaultAgent: సాధారణ అభ్యర్థనలను నిర్వహించడానికి
 
-## ఆశించిన అవుట్‌పుట్
+## ఆశించదగిన అవుట్‌పుట్
 
-మీరు ట్రావెల్ ప్లానింగ్ అభ్యర్థనతో ఏజెంట్‌ను రన్ చేసినప్పుడు, అది అభ్యర్థనను విశ్లేషించి, TravelPlan schemaకి అనుగుణంగా JSONగా ఫార్మాట్ చేయబడిన ప్రత్యేకమైన ఏజెంట్లకు సరైన పనుల కేటాయింపులతో నిర్మిత ప్లాన్‌ను రూపొందిస్తుంది.
+ప్రయాణ ప్రణాళిక అభ్యర్థనతో ఏజెంట్‌ను నడిపినప్పుడు, అది అభ్యర్థనను విశ్లేషించి, ప్రత్యేక ఏజెంట్లకు తగిన పనులను కేటాయించే నిర్మిత ప్రణాళికను రూపొందిస్తుంది; అది TravelPlan స్కీమాకు అనుగుణమైన JSON రూపంలో ఉంటుంది.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**విమర్శ**:  
-ఈ పత్రాన్ని AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించారు. మేము ఖచ్చితత్వానికి ప్రయత్నిస్తున్నప్పటికీ, ఆటోమేటెడ్ అనువాదాలలో తప్పులు లేదా అసమానతలు ఉండవచ్చు. దయచేసి, మూల భాషలో ఉన్న అసలు పత్రాన్ని అధికారం కలిగిన మూలంగా పరిగణించండి. కీలకమైన సమాచారం కోసం, ప్రొఫెషనల్ మానవ అనువాదాన్ని సిఫారసు చేస్తాము. ఈ అనువాదాన్ని ఉపయోగించడం వల్ల కలిగే ఏవైనా అపార్థాలు లేదా తప్పుదారులు కోసం మేము బాధ్యత వహించము.
+**అస్వీకరణ**:
+ఈ పత్రం AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నిస్తున్నప్పటికీ, ఆటోమేటెడ్ అనువాదాలు తప్పులు లేదా అసమగ్రతలను కలిగి ఉండవచ్చు. దాని స్వదేశ భాషలో ఉన్న అసలు పత్రాన్ని అధికారం కలిగిన మూలంగా పరిగణించాలి. కీలకమైన సమాచారం కోసం, ప్రొఫెషనల్ మానవ అనువాదాన్ని సిఫారసు చేస్తాము. ఈ అనువాదం ఉపయోగం వల్ల కలిగే ఏవైనా అపార్థాలు లేదా తప్పుదారులు కోసం మేము బాధ్యత వహించము.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

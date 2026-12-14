@@ -1,39 +1,39 @@
-# 🎨 Agentiska designmönster med GitHub-modeller (.NET)
+# 🎨 Agentiska designmönster med Microsoft Foundry (Responses API) (.NET)
 
-## 📋 Inlärningsmål
+## 📋 Lärandemål
 
-Det här exemplet visar designmönster på företagsnivå för att bygga intelligenta agenter med Microsoft Agent Framework i .NET och integration med GitHub-modeller. Du kommer att lära dig professionella mönster och arkitektoniska tillvägagångssätt som gör agenter produktionsklara, underhållbara och skalbara.
+Det här exemplet demonstrerar designmönster för företag för att bygga intelligenta agenter med Microsoft Agent Framework i .NET och integration med Microsoft Foundry (Responses API). Du får lära dig professionella mönster och arkitektoniska angreppssätt som gör agenter produktionsklara, lättunderhållna och skalbara.
 
 ### Designmönster för företag
 
-- 🏭 **Factory Pattern**: Standardiserad agentgenerering med dependency injection
-- 🔧 **Builder Pattern**: Flytande konfiguration och uppsättning av agenter
+- 🏭 **Fabriksmönster**: Standardiserad skapande av agenter med beroendeinjektion
+- 🔧 **Byggarmönster**: Flytande konfigurering och inställning av agenter
 - 🧵 **Trådsäkra mönster**: Hantering av samtidiga konversationer
-- 📋 **Repository Pattern**: Organiserad hantering av verktyg och funktioner
+- 📋 **Repository-mönster**: Organiserad hantering av verktyg och funktioner
 
-## 🎯 Arkitektoniska fördelar med .NET
+## 🎯 Arkitektoniska fördelar specifika för .NET
 
 ### Funktioner för företag
 
 - **Stark typning**: Validering vid kompilering och stöd för IntelliSense
-- **Dependency Injection**: Inbyggd integration med DI-container
-- **Konfigurationshantering**: IConfiguration och Options-mönster
+- **Beroendeinjektion**: Inbyggd integration med DI-containrar
+- **Konfigurationshantering**: Mönstren IConfiguration och Options
 - **Async/Await**: Förstklassigt stöd för asynkron programmering
 
 ### Produktionsklara mönster
 
-- **Loggningsintegration**: ILogger och stöd för strukturerad loggning
+- **Loggningsintegration**: Stöd för ILogger och strukturerad loggning
 - **Hälsokontroller**: Inbyggd övervakning och diagnostik
-- **Konfigurationsvalidering**: Stark typning med dataanoteringar
-- **Felfunktioner**: Strukturerad hantering av undantag
+- **Konfigurationsvalidering**: Stark typning med dataannoteringar
+- **Felhantering**: Strukturerad undantagshantering
 
 ## 🔧 Teknisk arkitektur
 
 ### Centrala .NET-komponenter
 
-- **Microsoft.Extensions.AI**: Enhetliga AI-tjänstabstraktioner
-- **Microsoft.Agents.AI**: Ramverk för företagsagentorkestrering
-- **GitHub Models Integration**: Högpresterande API-klientmönster
+- **Microsoft.Extensions.AI**: Enhetliga abstraktioner för AI-tjänster
+- **Microsoft.Agents.AI**: Ramverk för orkestrering av agenter för företag
+- **Microsoft Foundry (Responses API)**: Mönster för högpresterande API-klienter
 - **Konfigurationssystem**: appsettings.json och miljöintegration
 
 ### Implementering av designmönster
@@ -46,105 +46,110 @@ graph LR
     D --> E[AI Agent]
 ```
 
-## 🏗️ Företagsmönster som demonstreras
+## 🏗️ Demonstrerade mönster för företag
 
 ### 1. **Skapandemönster**
 
-- **Agent Factory**: Centraliserad agentgenerering med konsekvent konfiguration
-- **Builder Pattern**: Flytande API för komplex agentkonfiguration
-- **Singleton Pattern**: Delade resurser och konfigurationshantering
-- **Dependency Injection**: Lös koppling och testbarhet
+- **Agentfabrik**: Centraliserat skapande av agenter med konsekvent konfiguration
+- **Byggarmönster**: Flytande API för komplex konfigurering av agenter
+- **Singleton-mönster**: Delade resurser och konfigurationshantering
+- **Beroendeinjektion**: Lös koppling och testbarhet
 
 ### 2. **Beteendemönster**
 
-- **Strategy Pattern**: Utbytbara strategier för verktygsutförande
-- **Command Pattern**: Inkapslade agentoperationer med ångra/gör om
-- **Observer Pattern**: Händelsedriven hantering av agentens livscykel
-- **Template Method**: Standardiserade arbetsflöden för agentutförande
+- **Strategimönster**: Utbytbara strategier för verktygskörning
+- **Kommandomönster**: Inkapslade agentoperationer med ångra/gör om
+- **Observatörsmönster**: Händelsestyrd hantering av agenters livscykel
+- **Mallmetod**: Standardiserade arbetsflöden för agentkörning
 
 ### 3. **Strukturella mönster**
 
-- **Adapter Pattern**: Integrationslager för GitHub Models API
-- **Decorator Pattern**: Förbättring av agentens funktioner
-- **Facade Pattern**: Förenklade gränssnitt för agentinteraktion
-- **Proxy Pattern**: Laddning vid behov och caching för prestanda
+- **Adaptermönster**: Integreringslager för Microsoft Foundry (Responses API)
+- **Dekoratörsmönster**: Utökning av agentfunktioner
+- **Fasadmönster**: Förenklade gränssnitt för interaktion med agenter
+- **Proxymönster**: Lazy loading och cachelagring för bättre prestanda
 
 ## 📚 Designprinciper för .NET
 
-### SOLID-principer
+### SOLID-principerna
 
-- **Single Responsibility**: Varje komponent har ett tydligt syfte
-- **Open/Closed**: Utbyggbar utan modifiering
-- **Liskov Substitution**: Implementeringar av verktyg baserade på gränssnitt
-- **Interface Segregation**: Fokuserade, sammanhängande gränssnitt
-- **Dependency Inversion**: Beroende av abstraktioner, inte konkretioner
+- **Enskilt ansvar**: Varje komponent har ett tydligt syfte
+- **Öppen/sluten**: Utbyggbar utan ändringar
+- **Liskovs substitutionsprincip**: Gränssnittsbaserade verktygsimplementationer
+- **Gränssnittssegregering**: Fokuserade, sammanhängande gränssnitt
+- **Beroendeinversion**: Bero på abstraktioner, inte konkreta implementationer
 
 ### Ren arkitektur
 
-- **Domänlager**: Kärnabstraktioner för agenter och verktyg
-- **Applikationslager**: Orkestrering och arbetsflöden för agenter
-- **Infrastrukturlager**: Integration med GitHub-modeller och externa tjänster
+- **Domänlager**: Centrala abstraktioner för agenter och verktyg
+- **Applikationslager**: Orkestrering av agenter och arbetsflöden
+- **Infrastrukturlager**: Integration med Microsoft Foundry (Responses API) och externa tjänster
 - **Presentationslager**: Användarinteraktion och formatering av svar
 
-## 🔒 Företagsöverväganden
+## 🔒 Överväganden för företag
 
 ### Säkerhet
 
 - **Hantering av autentiseringsuppgifter**: Säker hantering av API-nycklar med IConfiguration
-- **Validering av indata**: Stark typning och validering med dataanoteringar
+- **Indatavalidering**: Stark typning och validering av dataannoteringar
 - **Sanering av utdata**: Säker bearbetning och filtrering av svar
-- **Revisionsloggning**: Omfattande spårning av operationer
+- **Granskningsloggning**: Omfattande spårning av åtgärder
 
 ### Prestanda
 
 - **Asynkrona mönster**: Icke-blockerande I/O-operationer
 - **Anslutningspoolning**: Effektiv hantering av HTTP-klienter
-- **Caching**: Caching av svar för förbättrad prestanda
-- **Resurshantering**: Korrekt borttagning och städrutiner
+- **Cachelagring**: Cachelagring av svar för bättre prestanda
+- **Resurshantering**: Korrekt mönster för frigöring och rensning
 
 ### Skalbarhet
 
-- **Trådsäkerhet**: Stöd för samtidiga agentutföranden
-- **Resurspoolning**: Effektiv resursanvändning
-- **Belastningshantering**: Begränsning av hastighet och hantering av överbelastning
-- **Övervakning**: Prestandamätningar och hälsokontroller
+- **Trådsäkerhet**: Stöd för samtidig körning av agenter
+- **Resurspoolning**: Effektivt resursutnyttjande
+- **Belastningshantering**: Hastighetsbegränsning och hantering av mottryck
+- **Övervakning**: Prestandamätvärden och hälsokontroller
 
 ## 🚀 Produktionsdistribution
 
 - **Konfigurationshantering**: Miljöspecifika inställningar
-- **Loggningsstrategi**: Strukturerad loggning med korrelations-ID
-- **Felfunktioner**: Global hantering av undantag med korrekt återhämtning
+- **Loggningsstrategi**: Strukturerad loggning med korrelations-ID:n
+- **Felhantering**: Global undantagshantering med korrekt återställning
 - **Övervakning**: Application Insights och prestandaräknare
-- **Testning**: Enhetstester, integrationstester och belastningstestmönster
+- **Testning**: Enhetstester, integrationstester och mönster för belastningstestning
 
-Redo att bygga intelligenta agenter på företagsnivå med .NET? Låt oss skapa något robust! 🏢✨
+Redo att bygga intelligenta agenter för företag med .NET? Nu utformar vi något robust! 🏢✨
 
-## 🚀 Komma igång
+## 🚀 Kom igång
+
+Agenterna i det här exemplet körs i processen. De anropar projektets Responses API för modellinferens; de är inte registrerade agentversioner i Foundry. De låsta SDK-paketen markerar vissa Responses- och verktygstyper som experimentella; exemplen väljer uttryckligen att aktivera dessa diagnostikmeddelanden.
 
 ### Förutsättningar
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) eller högre
-- [GitHub Models API-åtkomsttoken](https://docs.github.com/github-models/github-models-at-scale/using-your-own-api-keys-in-github-models)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) eller senare
+- En [Azure-prenumeration](https://azure.microsoft.com/free/) med ett Microsoft Foundry-projekt och en modelldistribution som stöder Responses
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — logga in med `az login`
 
-### Nödvändiga miljövariabler
+### Obligatoriska miljövariabler
 
 ```bash
 # zsh/bash
-export GH_TOKEN=<your_github_token>
-export GH_ENDPOINT=https://models.github.ai/inference
-export GH_MODEL_ID=openai/gpt-5-mini
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ```powershell
 # PowerShell
-$env:GH_TOKEN = "<your_github_token>"
-$env:GH_ENDPOINT = "https://models.github.ai/inference"
-$env:GH_MODEL_ID = "openai/gpt-5-mini"
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ### Exempelkod
 
-För att köra kodexemplet,
+Så här kör du kodexemplet:
 
 ```bash
 # zsh/bash
@@ -152,146 +157,17 @@ chmod +x ./03-dotnet-agent-framework.cs
 ./03-dotnet-agent-framework.cs
 ```
 
-Eller med hjälp av dotnet CLI:
+Eller med dotnet CLI:
 
 ```bash
 dotnet run ./03-dotnet-agent-framework.cs
 ```
 
-Se [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) för den kompletta koden.
-
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-
-using System.ClientModel;
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using OpenAI;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Extract configuration from environment variables
-// Retrieve the GitHub Models API endpoint, defaults to https://models.github.ai/inference if not specified
-// Retrieve the model ID, defaults to openai/gpt-5-mini if not specified
-// Retrieve the GitHub token for authentication, throws exception if not specified
-var github_endpoint = Environment.GetEnvironmentVariable("GH_ENDPOINT") ?? "https://models.github.ai/inference";
-var github_model_id = Environment.GetEnvironmentVariable("GH_MODEL_ID") ?? "openai/gpt-5-mini";
-var github_token = Environment.GetEnvironmentVariable("GH_TOKEN") ?? throw new InvalidOperationException("GH_TOKEN is not set.");
-
-// Configure OpenAI Client Options
-// Create configuration options to point to GitHub Models endpoint
-// This redirects OpenAI client calls to GitHub's model inference service
-var openAIOptions = new OpenAIClientOptions()
-{
-    Endpoint = new Uri(github_endpoint)
-};
-
-// Initialize OpenAI Client with GitHub Models Configuration
-// Create OpenAI client using GitHub token for authentication
-// Configure it to use GitHub Models endpoint instead of OpenAI directly
-var openAIClient = new OpenAIClient(new ApiKeyCredential(github_token), openAIOptions);
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Initialize complete agent pipeline: OpenAI client → Chat client → AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = openAIClient
-    .GetChatClient(github_model_id)
-    .CreateAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Thread for Context Management
-// Initialize a new conversation thread to maintain context across multiple interactions
-// Threads enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-AgentThread thread = agent.GetNewThread();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the thread parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation threads and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
+Se [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) för den fullständiga koden.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiserade översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess ursprungliga språk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

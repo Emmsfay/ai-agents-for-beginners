@@ -1,126 +1,157 @@
-[![Utangulizi wa Wakala za AI](../../../translated_images/sw/lesson-1-thumbnail.d21b2c34b32d35bb.webp)](https://youtu.be/3zgm60bXmQk?si=QA4CW2-cmul5kk3D)
+[![Utangulizi wa Mawakala wa AI](../../../translated_images/sw/lesson-1-thumbnail.d21b2c34b32d35bb.webp)](https://youtu.be/3zgm60bXmQk?si=QA4CW2-cmul5kk3D)
 
-> _(Bonyeza picha hapo juu ili kutazama video ya somo hili)_
+> _(Bofya picha iliyo hapo juu ili kutazama video ya somo hili)_
 
+# Utangulizi wa Mawakala wa AI na Matumizi ya Mawakala
 
-# Utangulizi wa Wakala za AI na Matumizi yao
+Karibu kwenye kozi ya **Mawakala wa AI kwa Wanaoanza**! Kozi hii inakupa maarifa ya msingi — pamoja na msimbo halisi unaofanya kazi — ili uanze kujenga Mawakala wa AI kuanzia mwanzo.
 
-Karibu kwenye kozi "Wakala za AI kwa Waanzilishi"! Kozi hii inatoa maarifa ya msingi na mifano ya matumizi kwa ajili ya kujenga Wakala za AI.
+Njoo utusalimie katika <a href="https://discord.gg/kzRShWzttr" target="_blank">Jumuiya ya Discord ya Azure AI</a> — imejaa wanafunzi na wajenzi wa AI walio tayari kujibu maswali.
 
-Jiunge na <a href="https://discord.gg/kzRShWzttr" target="_blank">Jamii ya Discord ya Azure AI</a> ili kukutana na wanafunzi wenzako na Wajenzi wa Wakala za AI na kuuliza maswali yoyote kuhusu kozi hii.
+Kabla hatujaanza kujenga, tuhakikishe tunaelewa kwa kweli AI Agent *ni nini* na ni wakati gani inafaa kuitumia.
 
-Ili kuanza kozi hii, tunaanza kwa kupata uelewa bora wa ni nini Wakala za AI na jinsi tunavyoweza kuzitumia katika programu na mtiririko wa kazi tunazojenga.
+---
 
 ## Utangulizi
 
-Somo hili linajumuisha:
+Somo hili linahusu:
 
-- Wakala za AI ni nini na ni aina gani tofauti za mawakala?
-- Ni matukio gani ya matumizi yanayofaa zaidi kwa Wakala za AI na zinaweza kutusaidia vipi?
-- Ni nini baadhi ya vipengele vya msingi katika kubuni Suluhisho za Agentic?
+- Mawakala wa AI ni nini, na aina mbalimbali zilizopo
+- Ni aina gani za kazi zinazofaa zaidi kwa Mawakala wa AI
+- Vipengele vya msingi utakavyotumia unapobuni suluhisho la kiwakala
 
 ## Malengo ya Kujifunza
-Baada ya kumaliza somo hili, unapaswa kuwa na uwezo wa:
 
-- Kuelewa dhana za Wakala wa AI na jinsi zinavyotofautiana na suluhisho nyingine za AI.
-- Tumia Wakala za AI kwa ufanisi zaidi.
-- Buni suluhisho za Agentic kwa ufanisi kwa watumiaji na wateja.
+Mwishoni mwa somo hili, unapaswa kuwa na uwezo wa:
 
-## Kuelezea Wakala za AI na Aina za Wakala wa AI
+- Kueleza AI Agent ni nini na inatofautianaje na suluhisho la kawaida la AI
+- Kujua wakati wa kutumia AI Agent (na wakati wa kutotumia)
+- Kuchora muundo wa msingi wa suluhisho la kiwakala kwa tatizo halisi
 
-### Wakala za AI ni Nini?
+---
 
-Wakala za AI ni **mifumo** zinazowawezesha **Mifumo Mikubwa ya Lugha(LLMs)** **kutekeleza vitendo** kwa kuongeza uwezo wao kwa kuwapa LLMs **ufikiaji wa zana** na **maarifa**.
+## Kufafanua Mawakala wa AI na Aina za Mawakala wa AI
 
-Tuchambue ufafanuzi huu kwa sehemu ndogo:
+### Mawakala wa AI ni Nini?
 
-- **Mfumo** - Ni muhimu kufikiria mawakala si kama sehemu moja tu bali kama mfumo wa sehemu nyingi. Kwa kiwango cha msingi, vipengele vya Wakala wa AI ni:
-  - **Mazingira** - Nafasi iliyowekwa ambapo Wakala wa AI anafanya kazi. Kwa mfano, tukiwa na Wakala wa AI wa kuhifadhi usafiri, mazingira yanaweza kuwa mfumo wa uhifadhi wa usafiri ambao Wakala wa AI anautumia kukamilisha kazi.
-  - **Vihisi** - Mazingira yana taarifa na hutoa maoni. Wakala za AI hutumia vihisi kukusanya na kutafsiri habari hii kuhusu hali ya sasa ya mazingira. Katika mfano wa Wakala wa Uhifadhi Usafiri, mfumo wa uhifadhi unaweza kutoa taarifa kama upatikanaji wa hoteli au bei za ndege.
-  - **Vitendaji** - Mara Wakala wa AI anapopokea hali ya sasa ya mazingira, kwa kazi ya sasa wakala huamua ni hatua gani ya kufanya ili kubadilisha mazingira. Kwa wakala wa uhifadhi usafiri, inaweza kuwa kuhifadhi chumba kilichopo kwa mtumiaji.
+Hii hapa njia rahisi ya kufikiria kuhusu jambo hili:
 
-![Wakala za AI ni Nini?](../../../translated_images/sw/what-are-ai-agents.1ec8c4d548af601a.webp)
+> **Mawakala wa AI ni mifumo inayowezesha Miundo Mikubwa ya Lugha (LLMs) kufanya *mambo* kwa vitendo — kwa kuzipa zana na maarifa ya kutenda katika ulimwengu, badala ya kujibu maelekezo tu.**
 
-**Mifumo Mikubwa ya Lugha** - Dhana ya mawakala ilikuwepo kabla ya kuundwa kwa LLMs. Faida ya kujenga Wakala za AI kwa kutumia LLMs ni uwezo wao wa kutafsiri lugha ya binadamu na data. Uwezo huu unawawezesha LLMs kutafsiri taarifa za mazingira na kuunda mpango wa kubadilisha mazingira.
+Hebu tufafanue hilo zaidi:
 
-**Kutekeleza Vitendo** - Nje ya mifumo ya Wakala za AI, LLMs zimezuiliwa kwa hali ambapo kitendo ni kuunda maudhui au taarifa kulingana na ombi la mtumiaji. Ndani ya mifumo ya Wakala za AI, LLMs zinaweza kutekeleza kazi kwa kutafsiri ombi la mtumiaji na kutumia zana zinazopatikana katika mazingira yao.
+- **Mfumo** — AI Agent si kitu kimoja tu. Ni mkusanyiko wa sehemu zinazofanya kazi pamoja. Kimsingi, kila wakala una vipengele vitatu:
+  - **Mazingira** — Nafasi ambamo wakala hufanya kazi. Kwa wakala wa kuweka nafasi za safari, hili litakuwa jukwaa lenyewe la kuweka nafasi.
+  - **Vihisi** — Jinsi wakala unavyosoma hali ya sasa ya mazingira yake. Wakala wetu wa safari unaweza kukagua upatikanaji wa hoteli au bei za ndege.
+  - **Vitendaji** — Jinsi wakala unavyotekeleza vitendo. Wakala wa safari unaweza kuweka nafasi ya chumba, kutuma uthibitisho, au kughairi nafasi iliyowekwa.
 
-**Ufikiaji wa Vifaa** - Ni zana gani LLM inazo ufikiaji wake zinabainishwa na 1) mazingira ambayo inafanya kazi ndani yake na 2) msanidi wa Wakala wa AI. Kwa mfano wa wakala wetu wa usafiri, zana za wakala zinazuiliwa na operesheni zinazopatikana katika mfumo wa uhifadhi, na/au msanidi anaweza kupunguza ufikiaji wa zana za wakala kwa ndege tu.
+![Mawakala wa AI ni Nini?](../../../translated_images/sw/what-are-ai-agents.1ec8c4d548af601a.webp)
 
-**Kumbukumbu+Maarifa** - Kumbukumbu inaweza kuwa ya muda mfupi katika muktadha wa mazungumzo kati ya mtumiaji na wakala. Kwa muda mrefu, nje ya taarifa zinazotolewa na mazingira, Wakala za AI zinaweza pia kupata maarifa kutoka kwa mifumo mingine, huduma, zana, na hata mawakala wengine. Katika mfano wa wakala wa usafiri, maarifa haya yanaweza kuwa taarifa juu ya mapendeleo ya usafiri ya mtumiaji zilizo katika hifadhidata ya wateja.
+- **Miundo Mikubwa ya Lugha** — Mawakala walikuwepo kabla ya LLMs, lakini LLMs ndizo zinazowezesha mawakala wa kisasa kuwa na nguvu kubwa. Zinaweza kuelewa lugha ya kawaida, kufikiri kuhusu muktadha, na kubadilisha ombi lisilo wazi la mtumiaji kuwa mpango madhubuti wa utekelezaji.
 
-### Aina tofauti za mawakala
+- **Tekeleza Vitendo** — Bila mfumo wa wakala, LLM huzalisha maandishi tu. Ndani ya mfumo wa wakala, LLM inaweza *kutekeleza* hatua — kutafuta kwenye hifadhidata, kupiga API, kutuma ujumbe.
 
-Sasa tukiwa na ufafanuzi wa jumla wa Wakala za AI, tuchunguze baadhi ya aina maalum za mawakala na jinsi zingetumika kwa wakala wa uhifadhi usafiri.
+- **Ufikiaji wa Zana** — Zana ambazo wakala unaweza kutumia hutegemea (1) mazingira ambamo unaendeshwa na (2) kile ambacho msanidi alichagua kukipa. Wakala wa safari unaweza kutafuta ndege lakini usiweze kuhariri rekodi za wateja — yote hutegemea kile ulichounganisha.
 
-| **Aina ya Wakala**                | **Maelezo**                                                                                                                       | **Mfano**                                                                                                                                                                                                                   |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Simple Reflex Agents**      | Hufanya vitendo vya papo hapo kulingana na sheria zilizowekwa.                                                                                  | Wakala wa usafiri huelewa muktadha wa barua pepe na kupeleka malalamiko ya usafiri kwa huduma kwa wateja.                                                                                                                          |
-| **Model-Based Reflex Agents** | Hufanya vitendo kulingana na mfano wa ulimwengu na mabadiliko ya mfano huo.                                                              | Wakala wa usafiri anapeana kipaumbele njia zenye mabadiliko makubwa ya bei kulingana na upatikanaji wa data ya bei ya kihistoria.                                                                                                             |
-| **Goal-Based Agents**         | Hutengeneza mipango ya kufikia malengo maalum kwa kutafsiri lengo na kubaini hatua za kulifikia.                                  | Wakala wa usafiri anahifadhi safari kwa kubaini mpangilio muhimu wa usafiri (gari, usafiri wa umma, ndege) kutoka eneo la sasa hadi marudio.                                                                                |
-| **Utility-Based Agents**      | Huzingatia mapendeleo na kupima mabadiliko kwa takwimu ili kubainisha jinsi ya kufikia malengo.                                               | Wakala wa usafiri huongeza manufaa kwa kupima urahisi dhidi ya gharama wakati wa kuhifadhi usafiri.                                                                                                                                          |
-| **Learning Agents**           | Kuboresha kwa muda kwa kujibu maoni na kurekebisha vitendo ipasavyo.                                                        | Wakala wa usafiri huboresha kwa kutumia maoni ya wateja kutoka kwa tafiti baada ya safari kufanya marekebisho kwa uhifadhi wa baadaye.                                                                                                               |
-| **Hierarchical Agents**       | Inaweka mawakala wengi katika mfumo wa ngazi, ambapo mawakala wa ngazi ya juu wanagawanya kazi kuwa kazi ndogo kwa mawakala wa ngazi ya chini kukamilisha. | Wakala wa usafiri anafuta safari kwa kugawa kazi kuwa kazi ndogo (kwa mfano, kufuta uhifadhi maalum) na kuwaacha mawakala wa ngazi ya chini wakamalize, wakiripoti kwa wakala wa ngazi ya juu.                                     |
-| **Multi-Agent Systems (MAS)** | Mawakala hufanya kazi kwa uhuru, ama kwa ushirikiano au ushindani.                                                           | Ushirikiano: Mawakala kadhaa hununua huduma maalum za usafiri kama hoteli, ndege, na burudani. Ushindani: Mawakala kadhaa husimamia na kushindana juu ya kalenda ya uhifadhi hoteli iliyoshirikiwa kuhifadhi wateja kwenye hoteli. |
+- **Kumbukumbu + Maarifa** — Mawakala wanaweza kuwa na kumbukumbu ya muda mfupi (mazungumzo ya sasa) na kumbukumbu ya muda mrefu (hifadhidata ya wateja, mwingiliano wa awali). Wakala wa safari unaweza "kukumbuka" kwamba unapendelea viti vya dirishani.
 
-## Wakati wa Kutumia Wakala za AI
+---
 
-Katika sehemu ya awali, tulitumia mfano wa Wakala wa Usafiri kuelezea jinsi aina tofauti za mawakala zinavyoweza kutumika katika nyaraka tofauti za uhifadhi wa usafiri. Tutaendelea kutumia mfano huu katika kozi nzima.
+### Aina Mbalimbali za Mawakala wa AI
 
-Tuchukue muda kuangalia aina za matukio ya matumizi ambayo Wakala za AI zinafaa zaidi kwa ajili yao:
+Si mawakala wote wanaojengwa kwa namna moja. Huu hapa muhtasari wa aina kuu, tukitumia wakala wa kuweka nafasi za safari kama mfano unaoendelea:
 
-![Wakati wa Kutumia Wakala za AI?](../../../translated_images/sw/when-to-use-ai-agents.54becb3bed74a479.webp)
+| **Aina ya Wakala** | **Kazi Yake** | **Mfano wa Wakala wa Safari** |
+|---|---|---|
+| **Mawakala Rahisi wa Reflex** | Hufuata kanuni zilizowekwa kwenye msimbo — hawana kumbukumbu wala mipango. | Unaona barua pepe ya malalamiko → huituma kwa huduma kwa wateja. Huo ndio mwisho. |
+| **Mawakala wa Reflex Wanaotegemea Modeli** | Huhifadhi modeli ya ndani ya ulimwengu na kuisasisha mambo yanapobadilika. | Hufuatilia bei za awali za ndege na kuashiria njia ambazo ghafla zimekuwa ghali. |
+| **Mawakala Wenye Malengo** | Huwa na lengo akilini na kubaini jinsi ya kulifikia hatua kwa hatua. | Huweka nafasi ya safari nzima (ndege, gari, hoteli) kuanzia ulipo sasa ili kukufikisha unakoenda. |
+| **Mawakala Wenye Kigezo cha Manufaa** | Hatafuti tu suluhisho *moja* — hutafuta lililo *bora zaidi* kwa kupima mambo yanayokinzana. | Hupima gharama dhidi ya urahisi ili kupata safari inayokidhi mapendeleo yako kwa kiwango cha juu zaidi. |
+| **Mawakala Wanaojifunza** | Huboreka kadiri muda unavyopita kwa kujifunza kutokana na maoni. | Hurekebisha mapendekezo ya baadaye ya kuweka nafasi kwa kutegemea matokeo ya dodoso baada ya safari. |
+| **Mawakala wa Kihierarkia** | Wakala wa ngazi ya juu hugawa kazi katika kazi ndogo na kuzikabidhi kwa mawakala wa ngazi ya chini. | Ombi la "ghairi safari" hugawanywa kuwa: ghairi ndege, ghairi hoteli, ghairi ukodishaji wa gari — kila moja hushughulikiwa na wakala mdogo. |
+| **Mifumo ya Mawakala Wengi (MAS)** | Mawakala wengi huru hufanya kazi pamoja (au hushindana). | Ushirikiano: mawakala tofauti hushughulikia hoteli, ndege na burudani. Ushindani: mawakala wengi hushindana kujaza vyumba vya hoteli kwa bei bora zaidi. |
+
+Majukwaa ya Microsoft pia huainisha mawakala kulingana na nani anayeendesha uratibu — mantiki inayoamua hatua inayofuata. Chaguo hizi za jukwaa ni tofauti na aina zilizo hapo juu zinazotegemea tabia: msaidizi wako wa safari anaweza kutumia uratibu wa Microsoft au msimbo wako mwenyewe. Linganisha chaguo katika [Muhtasari wa haraka wa aina za mawakala wa Microsoft katika Somo la 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
+
+---
+
+## Wakati wa Kutumia Mawakala wa AI
+
+Kwa sababu tu *unaweza* kutumia AI Agent haimaanishi kwamba unapaswa *kuitumia* kila wakati. Hizi hapa hali ambazo mawakala hufaulu zaidi:
+
+![Wakati wa kutumia Mawakala wa AI?](../../../translated_images/sw/when-to-use-ai-agents.54becb3bed74a479.webp)
+
+- **Matatizo Yasiyo na Jibu Lililowekwa** — Wakati hatua za kutatua tatizo haziwezi kupangwa mapema kwenye msimbo. Unahitaji LLM itambue njia kwa nguvu kulingana na hali.
+- **Michakato ya Hatua Nyingi** — Kazi zinazohitaji kutumia zana katika mizunguko kadhaa, si utafutaji au uzalishaji wa mara moja tu.
+- **Uboreshaji Kadiri Muda Unavyopita** — Unapotaka mfumo uwe mahiri zaidi kulingana na maoni ya watumiaji au ishara kutoka kwenye mazingira.
+
+Tutachunguza kwa kina zaidi wakati wa kutumia (na wakati wa *kutotumia*) Mawakala wa AI katika somo la **Kujenga Mawakala wa AI Wanaoaminika** baadaye kwenye kozi.
+
+---
+
+## Misingi ya Suluhisho za Kiwakala
+
+### Utengenezaji wa Mawakala
+
+Jambo la kwanza unalofanya unapojenga wakala ni kufafanua *unachoweza kufanya* — zana, vitendo na mienendo yake.
+
+Katika kozi hii, tunatumia **Microsoft Foundry Agent Service** kama jukwaa letu kuu. Inasaidia:
+
+- Modeli kutoka kwa watoa huduma kama OpenAI, Mistral na Meta (Llama)
+- Data yenye leseni kutoka kwa watoa huduma kama Tripadvisor
+- Ufafanuzi sanifu wa zana za OpenAPI 3.0
+
+### Miundo ya Kiwakala
+
+Unawasiliana na LLMs kupitia maelekezo. Kwa mawakala, huwezi kila mara kuandika kila agizo mwenyewe — wakala unahitaji kuchukua hatua katika hatua nyingi. Hapo ndipo **Miundo ya Kiwakala** inapohitajika. Ni mikakati inayoweza kutumika tena kwa kutoa maelekezo na kuratibu LLMs kwa njia inayopanuka na kutegemewa zaidi.
+
+Kozi hii imeundwa kuzunguka miundo ya kiwakala inayotumika zaidi na yenye manufaa zaidi.
+
+### Mifumo ya Kiwakala
+
+Mifumo ya Kiwakala huwapa wasanidi violezo, zana na miundombinu iliyo tayari kutumika kwa ajili ya kujenga mawakala. Hufanya iwe rahisi zaidi:
+
+- Kuunganisha zana na uwezo
+- Kuchunguza kile ambacho wakala unafanya (na kutatua hitilafu mambo yanapoenda vibaya)
+- Kushirikiana kati ya mawakala wengi
+
+Katika kozi hii, tunalenga **Microsoft Agent Framework (MAF)** kwa ajili ya kujenga mawakala walio tayari kutumika katika uzalishaji.
+
+---
+
+## Sampuli za Msimbo
+
+Kabla ya kuendesha daftari la Python, kamilisha [usanidi wa kozi na ukaguzi wa kuingia](../00-course-setup/README.md#verify-your-setup). Akaunti ya kibinafsi ya Microsoft yenye ufikiaji wa mradi wa Foundry inatosha.
+
+- 🐍 Python: [Agent Framework](./code_samples/01-python-agent-framework.ipynb)
+- 🔷 .NET: [Agent Framework](./code_samples/01-dotnet-agent-framework.md)
+
+---
+
+## Una Maswali?
+
+Jiunge na [Discord ya Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) ili kuwasiliana na wanafunzi wengine, kuhudhuria vipindi vya ushauri, na kupata majibu ya maswali yako kuhusu AI Agent kutoka kwa jumuiya.
 
 
-- **Matatizo Yasiyo na Mwisho** - kuruhusu LLM kubaini hatua zinazohitajika kukamilisha kazi kwa sababu haiwezi kila wakati kutumika kama kanuni thabiti ndani ya mtiririko wa kazi.
-- **Mchakato wa Hatua Nyingi** - kazi zinazohitaji kiwango cha ugumu ambapo Wakala wa AI anahitaji kutumia zana au taarifa kwa mizunguko mingi badala ya upokee mmoja tu.  
-- **Kuboresha kwa Muda** - kazi ambapo wakala anaweza kuboresha kwa muda kwa kupokea maoni kutoka mazingira yake au watumiaji ili kutoa manufaa bora.
+---
 
-Tunakufunika mashauriano zaidi juu ya kutumia Wakala za AI katika somo la Kujenga Wakala wa AI Wanaoaminika.
+## Kupima Wakala Huyu Haraka (Si Lazima)
 
-## Misingi ya Suluhisho za Agentic
+Ukishajifunza kupeleka mawakala katika [Somo la 16](../16-deploying-scalable-agents/README.md), unaweza kuongeza ukaguzi wa haraka wa afya baada ya kupeleka kwa `TravelAgent` ya somo hili ukitumia katalogi iliyo tayari kutumika [`tests/lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json). Tazama [`tests/README.md`](../tests/README.md) ili kujua jinsi ya kuiendesha.
 
-### Uundaji wa Wakala
+---
 
-Hatua ya kwanza katika kubuni mfumo wa Wakala wa AI ni kufafanua zana, vitendo, na tabia. Katika kozi hii, tunazingatia kutumia **Azure AI Agent Service** kufafanua Wakala wetu. Inatoa vipengele kama:
+## Somo Lililotangulia
 
-- Uchaguzi wa Mifano Wazi kama OpenAI, Mistral, na Llama
-- Matumizi ya Data Zenye Leseni kupitia watoa huduma kama Tripadvisor
-- Matumizi ya zana za kiwango cha OpenAPI 3.0
+[Usanidi wa Kozi](../00-course-setup/README.md)
 
-### Mifumo ya Agentic
+## Somo Linalofuata
 
-Mawasiliano na LLM hutokea kupitia maelekezo (prompts). Kutokana na asili ya nusu-hiu ya Wakala za AI, si kila wakati inawezekana au inahitajika kupeleka tena maelekezo kwa LLM kwa mwongozo baada ya mabadiliko ya mazingira. Tunatumia **Agentic Patterns** zinazotuwezesha kuendesha LLM kwa hatua nyingi kwa njia inayoweza kupanuka zaidi.
-
-Kozi hii imegawanywa kwa baadhi ya mifumo za Agentic maarufu za sasa.
-
-### Mifumo ya Agentic
-
-Mifumo ya Agentic inaruhusu wasanidi kutekeleza mifumo ya agentic kupitia msimbo. Mifumo hii hutoa templeti, viendelezi, na zana kwa ajili ya ushirikiano bora wa Wakala za AI. Manufaa haya yanatoa uwezo wa ufuatiliaji bora na utatuzi wa matatizo ya mifumo ya Wakala za AI.
-
-Katika kozi hii, tutachunguza Microsoft Agent Framework (MAF) kwa ajili ya kujenga mawakala wa AI tayari kwa uzalishaji.
-
-## Mifano ya Msimbo
-
-- Python: [Framu ya Wakala](./code_samples/01-python-agent-framework.ipynb)
-- .NET: [Framu ya Wakala](./code_samples/01-dotnet-agent-framework.md)
-
-## Je, Una Maswali Zaidi kuhusu Wakala za AI?
-
-Jiunge na [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) ili kukutana na wanafunzi wenzako, kuhudhuria saa za ofisi na kupata maswali yako kuhusu Wakala za AI yajibiwe.
-
-## Somo lililopita
-
-[Mpangilio wa Kozi](../00-course-setup/README.md)
-
-## Somo lijalo
-
-[Kuchunguza Mifumo ya Agentic](../02-explore-agentic-frameworks/README.md)
+[Kuchunguza Mifumo ya Kiwakala](../02-explore-agentic-frameworks/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Tamko la kutokuwajibika:
-
-Hati hii imetafsiriwa kwa kutumia huduma ya utafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kwamba utafsiri wa moja kwa moja unaweza kuwa na makosa au kutoeleweka kwa usahihi. Hati ya asili katika lugha yake inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tunapendekeza kutumia utafsiri wa kitaalamu unaofanywa na binadamu. Hatujawajibika kwa kutokuelewana au tafsiri potofu zitakazotokana na matumizi ya tafsiri hii.
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

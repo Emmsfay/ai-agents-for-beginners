@@ -1,46 +1,48 @@
-# MCPを使ったエージェント間通信システムの構築
+# MCPを使用したエージェント間通信システムの構築
 
-> TL;DR - MCPでエージェント間通信を構築できるか？答えは「はい」です！
+> この例では、MCP Python SDK 2.3.0を使用して、Streamable HTTP、進捗更新、人間による情報提供、インメモリーイベントストアを紹介します。プロセスの再起動後にクライアントセッションを保持することはありません。サーバー起点のサンプリングは使用しません。サーバーがモデル生成コンテンツを必要とする場合は、モデルプロバイダーに直接接続してください。
 
-MCPは、元々の「LLMにコンテキストを提供する」という目的を大きく超えて進化しました。最近の改良には、[再開可能なストリーム](https://modelcontextprotocol.io/docs/concepts/transports#resumability-and-redelivery)、[エリシテーション](https://modelcontextprotocol.io/specification/2025-06-18/client/elicitation)、[サンプリング](https://modelcontextprotocol.io/specification/2025-06-18/client/sampling)、および通知（[進捗](https://modelcontextprotocol.io/specification/2025-06-18/basic/utilities/progress)や[リソース](https://modelcontextprotocol.io/specification/2025-06-18/schema#resourceupdatednotification)）が含まれています。これにより、MCPは複雑なエージェント間通信システムを構築するための強力な基盤を提供します。
+MCPは、ホストがツールやデータに接続するための標準的な方法を提供します。このサンプルでは、Streamable HTTP、進捗通知、情報提供に関する現在のSDKパターンに焦点を当てています。Agent Frameworkとの現在の統合方法については、[MCP SDK 2.x移行ガイド](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x)を参照してください。
 
-## エージェント/ツールに関する誤解
+スタンドアロンのクライアントでは、`ClientSession`を使用して、プロトコルレベルの進捗コールバックと情報提供コールバックを直接紹介します。これは、低レベルのセッションをAgent FrameworkのMCPツールに注入する方法とは別のものです。フレームワーク管理のMCPツールには、移行ガイドで説明されている高レベルの`mcp.Client`ライフサイクルを使用してください。
 
-エージェント的な動作を持つツール（長時間実行される、実行中に追加の入力が必要になる場合があるなど）を探求する開発者が増える中で、MCPが不適切だという誤解が広まっています。これは、初期のツールの例が単純なリクエスト-レスポンスパターンに焦点を当てていたためです。
+## エージェント／ツールに関する誤解
 
-この認識は時代遅れです。MCP仕様は過去数か月で大幅に強化され、長時間実行されるエージェント的な動作を構築するためのギャップを埋める機能が追加されました：
+エージェント的な動作（長時間実行される、実行中に追加の入力が必要になる場合があるなど）を伴うツールを検討する開発者が増えるにつれて、よくある誤解として、MCPは主に、ツールのプリミティブに関する初期の例が単純な要求・応答パターンに焦点を当てていたために不適切だというものがあります。
 
-- **ストリーミングと部分的な結果**：実行中のリアルタイム進捗更新
-- **再開可能性**：クライアントが切断後に再接続して続行可能
-- **耐久性**：サーバー再起動後も結果が保持される（例：リソースリンクを介して）
-- **マルチターン**：エリシテーションやサンプリングを介した実行中のインタラクティブな入力
+MCPツールは、ホストとサーバーが関連するプロトコル機能を実装すれば、長時間実行されるエージェントの動作をサポートできます。
 
-これらの機能を組み合わせることで、MCPプロトコル上で複雑なエージェント的およびマルチエージェントアプリケーションを構築できます。
+- <strong>ストリーミングと部分結果</strong>: 実行中のリアルタイムな進捗更新
+- <strong>イベントの再生</strong>: サーバーは、サポートされている再接続フローのためにイベントストアを提供できます。このサンプルのストアはインメモリーであり、永続的ではありません。
+- <strong>永続性</strong>: 永続ストレージを使用することで、永続リソースはサーバーの再起動後もタスクの状態を保持できます。
+- <strong>複数ターン</strong>: 情報提供により、サーバーは人間に入力を求めることができます。モデル生成コンテンツには、新たなサーバー起点のサンプリング統合を開始するのではなく、プロバイダーを直接呼び出してください。
 
-参考として、MCPサーバー上で利用可能な「ツール」をエージェントと呼びます。これは、MCPクライアントを実装するホストアプリケーションが存在し、MCPサーバーとセッションを確立してエージェントを呼び出すことを意味します。
+これらの機能を組み合わせることで、複雑なエージェント型アプリケーションやマルチエージェントアプリケーションを構築し、すべてをMCPプロトコル上にデプロイできます。
 
-## MCPツールが「エージェント的」であるための条件
+参考として、ここではMCPサーバー上で利用できる「ツール」をエージェントと呼びます。これは、MCPサーバーとのセッションを確立するMCPクライアントを実装し、そのエージェントを呼び出せるホストアプリケーションが存在することを前提としています。
 
-実装に進む前に、長時間実行されるエージェントをサポートするために必要なインフラストラクチャの能力を確認しましょう。
+## MCPツールを「エージェント的」にするものとは？
 
-> エージェントとは、長期間にわたって自律的に動作し、複雑なタスクを処理し、リアルタイムのフィードバックに基づいて複数回のインタラクションや調整を必要とするエンティティと定義します。
+実装に入る前に、長時間実行されるエージェントをサポートするために必要なインフラストラクチャ機能を確認しましょう。
 
-### 1. ストリーミングと部分的な結果
+> エージェントとは、長時間にわたって自律的に動作でき、複雑なタスクを処理する能力を持つ主体と定義します。そのようなタスクでは、リアルタイムのフィードバックに基づいて複数回のやり取りや調整が必要になる場合があります。
 
-従来のリクエスト-レスポンスパターンは、長時間実行されるタスクには適していません。エージェントは以下を提供する必要があります：
+### 1. ストリーミングと部分結果
+
+従来の要求・応答パターンは、長時間実行されるタスクには適していません。エージェントには、次のものを提供する必要があります。
 
 - リアルタイムの進捗更新
 - 中間結果
 
-**MCPのサポート**：リソース更新通知により部分的な結果のストリーミングが可能ですが、JSON-RPCの1:1リクエスト/レスポンスモデルとの競合を避けるための慎重な設計が必要です。
+**MCPのサポート**: リソース更新通知によって部分結果をストリーミングできますが、JSON-RPCの1対1の要求／応答モデルとの競合を避けるには、慎重な設計が必要です。
 
-| 機能                      | ユースケース                                                                                                                                                                       | MCPのサポート                                                                                |
+| 機能                       | ユースケース                                                                                                                                                                       | MCPのサポート                                                                               |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| リアルタイム進捗更新       | ユーザーがコードベース移行タスクをリクエスト。エージェントが進捗をストリーム配信：「10% - 依存関係を分析中... 25% - TypeScriptファイルを変換中... 50% - インポートを更新中...」          | ✅ 進捗通知                                                                                  |
-| 部分的な結果              | 「本を生成する」タスクが部分的な結果をストリーム配信。例：1) ストーリーアークの概要、2) 章のリスト、3) 完成した各章。ホストは任意の段階で検査、キャンセル、またはリダイレクト可能。 | ✅ 通知は部分的な結果を含むように「拡張」可能。PR 383, 776の提案を参照。                     |
+| リアルタイムの進捗更新       | ユーザーがコードベースの移行タスクを依頼します。エージェントは進捗をストリーミングします。「10% - 依存関係を分析中... 25% - TypeScriptファイルを変換中... 50% - インポートを更新中...」          | ✅ 進捗通知                                                                                 |
+| 部分結果                   | 「本を生成する」タスクで部分結果をストリーミングします。例: 1) ストーリーの構成案、2) 章の一覧、3) 完成した章。ホストはどの段階でも内容を確認、キャンセル、または方向転換できます。 | ✅ 通知を「拡張」して部分結果を含めることができます。PR 383、776の提案を参照してください |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>図1:</strong> この図は、MCPエージェントが長時間実行されるタスク中にホストアプリケーションにリアルタイム進捗更新と部分的な結果をストリーム配信する方法を示しています。これにより、ユーザーは実行状況をリアルタイムで監視できます。
+<strong>図1:</strong> この図は、長時間実行されるタスクの実行中に、MCPエージェントがリアルタイムの進捗更新と部分結果をホストアプリケーションにストリーミングし、ユーザーが実行状況をリアルタイムで監視できるようにする仕組みを示しています。
 </div>
 
 ```mermaid
@@ -63,20 +65,19 @@ sequenceDiagram
 
 ### 2. 再開可能性
 
-エージェントはネットワークの中断を適切に処理する必要があります：
+エージェントはネットワークの中断に適切に対処する必要があります。
 
-- （クライアントの）切断後に再接続
-- 中断した場所から続行（メッセージの再配信）
+- （クライアントの）切断後に再接続する
+- 中断した箇所から続行する（メッセージの再配信）
 
-**MCPのサポート**：MCPのStreamableHTTPトランスポートは現在、セッションIDと最後のイベントIDを使用してセッションの再開とメッセージの再配信をサポートしています。ここで重要なのは、サーバーがクライアント再接続時にイベントを再生できるEventStoreを実装する必要があることです。  
-なお、トランスポートに依存しない再開可能なストリームを探るコミュニティ提案（PR #975）があります。
+**MCPのサポート**: サーバーがイベントストアを提供する場合、Streamable HTTPは保存されたイベントを再生できます。このリポジトリの`SimpleEventStore`はインメモリーのため、サーバーが停止すると内容は失われます。ここにあるSDK 2.xクライアントの例は、アクティブな接続を対象としています。クライアントセッションIDを永続化したり、再起動後にクライアントプロセスを再開したりすることはありません。
 
-| 機能          | ユースケース                                                                                                                                                   | MCPのサポート                                                                |
+| 機能         | ユースケース                                                                                                                                                   | MCPのサポート                                                               |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| 再開可能性   | 長時間実行されるタスク中にクライアントが切断。再接続時にセッションが再開され、失われたイベントが再生され、シームレスに続行可能。                                 | ✅ StreamableHTTPトランスポート（セッションID、イベント再生、EventStore）     |
+| イベント再生 | サーバーの稼働中にクライアントが再接続し、保存済みのイベントID以降のイベントを要求します。 | ✅ イベントストアが構成されていれば、Streamable HTTPでイベントを再生できます。このサンプルではインメモリーストレージを使用します。 |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>図2:</strong> この図は、MCPのStreamableHTTPトランスポートとイベントストアがどのようにシームレスなセッション再開を可能にするかを示しています。クライアントが切断した場合でも、再接続して失われたイベントを再生し、進捗を失うことなくタスクを続行できます。
+<strong>図2:</strong> この図は、サーバー側のイベント再生パターンを示しています。このサンプルのインメモリーストアはサーバーの再起動後も保持されず、クライアントもセッション状態を永続化しません。
 </div>
 
 ```mermaid
@@ -98,26 +99,26 @@ sequenceDiagram
     Host-->>User: ✅ Complete
 ```
 
-### 3. 耐久性
+### 3. 永続性
 
-長時間実行されるエージェントには永続的な状態が必要です：
+長時間実行されるエージェントには、永続的な状態が必要です。
 
 - サーバー再起動後も結果が保持される
-- 状態を外部から取得可能
-- セッションをまたいだ進捗追跡
+- サーバー外部からステータスを取得できる
+- セッションをまたいで進捗を追跡できる
 
-**MCPのサポート**：MCPは現在、ツール呼び出しに対してリソースリンクの戻り値タイプをサポートしています。今日の可能なパターンとして、リソースを作成し、すぐにリソースリンクを返すツールを設計することが挙げられます。ツールはバックグラウンドでタスクを処理し、リソースを更新します。一方、クライアントはこのリソースの状態をポーリングして部分的または完全な結果を取得する（サーバーが提供するリソース更新に基づく）か、リソースの更新通知を購読することができます。
+**MCPのサポート**: MCPは現在、ツール呼び出しの戻り値としてリソースリンク型をサポートしています。現在考えられるパターンの1つは、リソースを作成してリソースリンクをすぐに返すツールを設計することです。ツールはバックグラウンドでタスクの処理を続け、リソースを更新できます。クライアントはリソースの状態をポーリングして部分結果または全結果を取得する（サーバーが提供するリソース更新内容による）か、リソースをサブスクライブして更新通知を受け取るかを選択できます。
 
-ここでの制限は、リソースのポーリングや更新通知の購読がリソースを消費し、スケールに影響を与える可能性があることです。サーバーがクライアント/ホストアプリケーションに更新を通知するためのWebhookやトリガーを含む可能性を探るコミュニティ提案（#992を含む）があります。
+ここでの制限の1つは、リソースのポーリングや更新のサブスクライブが、規模の拡大に伴う影響を持つリソース消費につながる可能性があることです。サーバーが更新をクライアント／ホストアプリケーションに通知するために呼び出せるWebhookやトリガーを含める可能性を探る、コミュニティの提案（#992を含む）が公開されています。
 
-| 機能        | ユースケース                                                                                                                                        | MCPのサポート                                                        |
-| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| 耐久性     | データ移行タスク中にサーバーがクラッシュ。結果と進捗が再起動後も保持され、クライアントが状態を確認して永続的なリソースから続行可能。                     | ✅ リソースリンク（永続的なストレージと状態通知）                     |
+| 機能     | ユースケース                                                                                                                                       | MCPのサポート                                                       |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| 永続性   | データ移行タスクの実行中にサーバーがクラッシュします。結果と進捗は再起動後も保持され、クライアントはステータスを確認して永続リソースから続行できます。 | ✅ 永続ストレージとステータス通知を備えたリソースリンク |
 
-今日の一般的なパターンとして、リソースを作成し、すぐにリソースリンクを返すツールを設計することが挙げられます。ツールはバックグラウンドでタスクを処理し、進捗更新や部分的な結果として機能するリソース通知を発行し、必要に応じてリソースの内容を更新します。
+現在よく使われるパターンは、リソースを作成してリソースリンクをすぐに返すツールを設計することです。ツールはバックグラウンドでタスクを処理し、進捗更新として機能するリソース通知を発行したり、部分結果を含めたりして、必要に応じてリソース内の内容を更新できます。
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>図3:</strong> この図は、MCPエージェントが永続的なリソースと状態通知を使用して、長時間実行されるタスクがサーバー再起動後も保持される方法を示しています。これにより、クライアントは進捗を確認し、障害後でも結果を取得できます。
+<strong>図3:</strong> この図は、MCPエージェントが永続リソースとステータス通知を使用して長時間実行されるタスクをサーバーの再起動後も保持し、障害発生後もクライアントが進捗を確認して結果を取得できるようにする仕組みを示しています。
 </div>
 
 ```mermaid
@@ -142,22 +143,22 @@ sequenceDiagram
     Host-->>User: ✅ Complete
 ```
 
-### 4. マルチターンインタラクション
+### 4. 複数ターンのやり取り
 
-エージェントは実行中に追加の入力を必要とする場合があります：
+エージェントは実行途中で追加の入力が必要になることがよくあります。
 
 - 人間による確認や承認
-- 複雑な決定のためのAI支援
-- 動的なパラメータ調整
+- 複雑な判断に対するAIの支援
+- パラメーターの動的な調整
 
-**MCPのサポート**：サンプリング（AI入力用）とエリシテーション（人間入力用）を介して完全にサポートされています。
+**MCPのサポート**: 情報提供は人間からの入力をサポートします。Agent Frameworkの移行ガイドでは、新たなサーバー起点のサンプリング統合は非推奨とされています。AI生成コンテンツが必要な場合は、サーバーからモデルプロバイダーを直接呼び出してください。
 
-| 機能                 | ユースケース                                                                                                                                     | MCPのサポート                                           |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| マルチターンインタラクション | 旅行予約エージェントがユーザーに価格確認を求め、その後AIに旅行データを要約させて予約取引を完了する。                                         | ✅ エリシテーション（人間入力）、サンプリング（AI入力） |
+| 機能                     | ユースケース                                                                                                                                     | MCPのサポート                          |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| 複数ターンのやり取り       | 旅行予約エージェントが、予約を完了する前にユーザーに料金の確認を求めます。 | ✅ 人間による入力のための情報提供 |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>図4:</strong> この図は、MCPエージェントが実行中に人間の入力をインタラクティブに引き出したり、AI支援を要求したりする方法を示しています。これにより、確認や動的な意思決定を含む複雑なマルチターンワークフローをサポートします。
+<strong>図4:</strong> この図は、MCPサーバーが実行途中で人間に入力を求める方法を示しています。モデル呼び出しは引き続きアプリケーション／プロバイダー側の責任です。
 </div>
 
 ```mermaid
@@ -175,97 +176,71 @@ sequenceDiagram
     User->>Host: "Yes"
     Host->>Server: Confirmed
 
-    Server->>Host: Sampling: "Summarize data"
-    Note over Host: AI callback (if available)
-    Host->>Server: Report summary
-
     Server->>Host: ✅ Flight booked
 ```
 
-## MCPで長時間実行されるエージェントを実装する - コード概要
+## MCPでの長時間実行エージェントの実装 - コードの概要
 
-この記事の一環として、[コードリポジトリ](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents)を提供します。このリポジトリには、MCP Python SDKを使用してStreamableHTTPトランスポートでセッション再開とメッセージ再配信を実現する長時間実行されるエージェントの完全な実装が含まれています。この実装は、MCPの機能を組み合わせて高度なエージェント的な動作を可能にする方法を示しています。
+このサンプルでは、Streamable HTTPを使用するMCP Python SDK 2.3.0を使用します。進捗通知と情報提供を紹介します。また、サーバーにはイベント再生を示すためのインメモリーイベントストアも含まれています。対話型クライアントはセッションIDを永続化せず、プロセスの再起動後に再開することもありません。
 
-具体的には、以下の2つの主要なエージェントツールを備えたサーバーを実装します：
+具体的には、次の2つの主要なエージェントツールを備えたサーバーを実装します。
 
-- **旅行エージェント** - エリシテーションを介した価格確認をシミュレートする旅行予約サービス
-- **リサーチエージェント** - サンプリングを介したAI支援の要約を伴うリサーチタスク
+- <strong>旅行エージェント</strong> - 情報提供による料金確認を備えた旅行予約サービスをシミュレートします
+- <strong>調査エージェント</strong> - 調査ワークフローをシミュレートし、情報源やモデルへの問い合わせを行わないことを報告します
 
-両エージェントはリアルタイム進捗更新、インタラクティブな確認、完全なセッション再開機能を示します。
+どちらのツールも進捗更新を実演します。旅行ツールは、情報提供を通じて人間による確認も求めます。調査ツールは意図的にサーバー起点のサンプリングを避けています。本番環境のサーバーでは、モデルプロバイダーを直接呼び出してください。
 
-### 主要な実装コンセプト
+### 主な実装の概念
 
-以下のセクションでは、各機能に対するサーバー側エージェントの実装とクライアント側ホストの処理を示します：
+以下のセクションでは、各機能について、サーバー側のエージェント実装とクライアント側のホスト処理を示します。
 
-#### ストリーミングと進捗更新 - リアルタイムタスクステータス
+#### ストリーミングと進捗更新 - リアルタイムのタスク状況
 
-ストリーミングにより、エージェントは長時間実行されるタスク中にリアルタイムの進捗更新を提供し、ユーザーにタスクの状態と中間結果を通知します。
+ストリーミングにより、エージェントは長時間実行されるタスクの進行中にリアルタイムの進捗更新を提供し、ユーザーにタスクの状況と中間結果を知らせることができます。
 
-**サーバー実装（エージェントが進捗通知を送信）：**
+**サーバーの実装（エージェントが進捗通知を送信）:**
 
 ```python
 # From server/server.py - Travel agent sending progress updates
 for i, step in enumerate(steps):
-    await ctx.session.send_progress_notification(
-        progress_token=ctx.request_id,
-        progress=i * 25,
-        total=100,
-        message=step,
-        related_request_id=str(ctx.request_id)
-    )
+    await ctx.report_progress(i * 25, 100, step)
     await anyio.sleep(2)  # Simulate work
+```
 
-# Alternative: Log messages for detailed step-by-step updates
-await ctx.session.send_log_message(
-    level="info",
-    data=f"Processing step {current_step}/{steps} ({progress_percent}%)",
-    logger="long_running_agent",
-    related_request_id=ctx.request_id,
+**クライアントの実装（ホストが進捗更新を受信）:**
+
+```python
+async def progress_callback(progress, total, message):
+    print(f"{progress}/{total}: {message}")
+
+result = await session.call_tool(
+    "long_running_agent",
+    progress_callback=progress_callback,
 )
 ```
 
-**クライアント実装（ホストが進捗更新を受信）：**
+#### 情報提供 - ユーザー入力の要求
 
-```python
-# From client/client.py - Client handling real-time notifications
-async def message_handler(message) -> None:
-    if isinstance(message, types.ServerNotification):
-        if isinstance(message.root, types.LoggingMessageNotification):
-            console.print(f"📡 [dim]{message.root.params.data}[/dim]")
-        elif isinstance(message.root, types.ProgressNotification):
-            progress = message.root.params
-            console.print(f"🔄 [yellow]{progress.message} ({progress.progress}/{progress.total})[/yellow]")
+情報提供により、エージェントは実行途中でユーザーに入力を求めることができます。長時間実行されるタスク中の確認、明確化、承認に不可欠です。
 
-# Register message handler when creating session
-async with ClientSession(
-    read_stream, write_stream,
-    message_handler=message_handler
-) as session:
-```
-
-#### エリシテーション - ユーザー入力の要求
-
-エリシテーションにより、エージェントは実行中にユーザー入力を要求できます。これは、長時間実行されるタスク中の確認、明確化、または承認に不可欠です。
-
-**サーバー実装（エージェントが確認を要求）：**
+**サーバーの実装（エージェントが確認を要求）:**
 
 ```python
 # From server/server.py - Travel agent requesting price confirmation
-elicit_result = await ctx.session.elicit(
+elicit_result = await ctx.elicit(
     message=f"Please confirm the estimated price of $1200 for your trip to {destination}",
-    requestedSchema=PriceConfirmationSchema.model_json_schema(),
-    related_request_id=ctx.request_id,
+    schema=PriceConfirmationSchema,
 )
 
-if elicit_result and elicit_result.action == "accept":
+if elicit_result.action == "accept":
     # Continue with booking
-    logger.info(f"User confirmed price: {elicit_result.content}")
-elif elicit_result and elicit_result.action == "decline":
+    logger.info("User confirmed price: %s", elicit_result.data)
+elif elicit_result.action == "decline":
     # Cancel the booking
     booking_cancelled = True
 ```
 
-**クライアント実装（ホストがエリシテーションコールバックを提供）：**
+**クライアントの実装（ホストが情報提供コールバックを提供）:**
 
 ```python
 # From client/client.py - Client handling elicitation requests
@@ -281,10 +256,7 @@ async def elicitation_callback(context, params):
             content={"confirm": True, "notes": "Confirmed by user"}
         )
     else:
-        return types.ElicitResult(
-            action="decline",
-            content={"confirm": False, "notes": "Declined by user"}
-        )
+        return types.ElicitResult(action="decline")
 
 # Register the callback when creating the session
 async with ClientSession(
@@ -293,63 +265,15 @@ async with ClientSession(
 ) as session:
 ```
 
-#### サンプリング - AI支援の要求
+#### モデル呼び出し
 
-サンプリングにより、エージェントは実行中に複雑な決定やコンテンツ生成のためにLLM支援を要求できます。これにより、人間とAIのハイブリッドワークフローが可能になります。
+このサンプルの調査ツールはプロトコルのデモであり、AI調査ツールではありません。進捗をシミュレートし、情報源やモデルへの問い合わせを行っていないことを明示的に報告します。サーバーでモデル生成コンテンツが必要な場合は、構成済みのプロバイダーを直接呼び出してください。現在のAgent Framework移行ガイドでは、新たなサーバー起点のMCPサンプリング統合は非推奨とされています。
 
-**サーバー実装（エージェントがAI支援を要求）：**
+#### イベントストアを使用したイベント再生
 
-```python
-# From server/server.py - Research agent requesting AI summary
-sampling_result = await ctx.session.create_message(
-    messages=[
-        SamplingMessage(
-            role="user",
-            content=TextContent(type="text", text=f"Please summarize the key findings for research on: {topic}")
-        )
-    ],
-    max_tokens=100,
-    related_request_id=ctx.request_id,
-)
+サーバーは`EventStore`を`MCPServer.streamable_http_app`に渡し、トランスポートが保存済みのイベントを再生できるようにします。`SimpleEventStore`はインメモリーであり、サーバープロセスの存続期間中のみ有効です。このサンプルのSDK 2.xクライアントはセッションIDを永続化せず、クライアントプロセスの再起動後に再開することもありません。
 
-if sampling_result and sampling_result.content:
-    if sampling_result.content.type == "text":
-        sampling_summary = sampling_result.content.text
-        logger.info(f"Received sampling summary: {sampling_summary}")
-```
-
-**クライアント実装（ホストがサンプリングコールバックを提供）：**
-
-```python
-# From client/client.py - Client handling sampling requests
-async def sampling_callback(context, params):
-    message_text = params.messages[0].content.text if params.messages else 'No message'
-    console.print(f"🧠 Server requested sampling: {message_text}")
-
-    # In a real application, this could call an LLM API
-    # For demo purposes, we provide a mock response
-    mock_response = "Based on current research, MCP has evolved significantly..."
-
-    return types.CreateMessageResult(
-        role="assistant",
-        content=types.TextContent(type="text", text=mock_response),
-        model="interactive-client",
-        stopReason="endTurn"
-    )
-
-# Register the callback when creating the session
-async with ClientSession(
-    read_stream, write_stream,
-    sampling_callback=sampling_callback,
-    elicitation_callback=elicitation_callback
-) as session:
-```
-
-#### 再開可能性 - 切断後のセッション継続
-
-再開可能性により、長時間実行されるエージェントタスクがクライアントの切断を生き延び、再接続時にシームレスに続行できます。これはイベントストアと再開トークンを通じて実装されます。
-
-**イベントストア実装（サーバーがセッション状態を保持）：**
+**イベントストアの実装（サーバーがセッション状態を保持）:**
 
 ```python
 # From server/event_store.py - Simple in-memory event store
@@ -367,67 +291,45 @@ class SimpleEventStore(EventStore):
 
     async def replay_events_after(self, last_event_id: EventId, send_callback: EventCallback) -> StreamId | None:
         """Replay events after the specified ID for resumption."""
-        # Find events after the last known event and replay them
-        for _, event_id, message in self._events[start_index:]:
+        start_index = None
+        stream_id = None
+        for index, (event_stream_id, event_id, _) in enumerate(self._events):
+            if event_id == last_event_id:
+                start_index = index + 1
+                stream_id = event_stream_id
+                break
+
+        if start_index is None:
+            return None
+
+        # Replay only later events from the session's original stream.
+        for event_stream_id, event_id, message in self._events[start_index:]:
+            if event_stream_id != stream_id:
+                continue
             await send_callback(EventMessage(message, event_id))
 
-# From server/server.py - Passing event store to session manager
-def create_server_app(event_store: Optional[EventStore] = None) -> Starlette:
+        return stream_id
+
+# From server/server.py - Passing the event store to MCPServer
+def create_server_app(event_store: EventStore | None = None) -> Starlette:
     server = ResumableServer()
-
-    # Create session manager with event store for resumption
-    session_manager = StreamableHTTPSessionManager(
-        app=server,
-        event_store=event_store,  # Event store enables session resumption
+    return server.streamable_http_app(
+        event_store=event_store,
         json_response=False,
-        security_settings=security_settings,
+        transport_security=security_settings,
     )
-
-    return Starlette(routes=[Mount("/mcp", app=session_manager.handle_request)])
 
 # Usage: Initialize with event store
 event_store = SimpleEventStore()
 app = create_server_app(event_store)
 ```
 
-**クライアントメタデータと再開トークン（クライアントが保存された状態を使用して再接続）：**
+ホストアプリケーションは、必要なトランスポート状態を保持していれば、再接続して再生を要求できます。このサンプルでは意図的にクライアント側の状態永続化を実装していません。本番アプリケーションでは、従来のトークンファイル方式をコピーするのではなく、現在のSDKライフサイクルと永続的なタスクストアを使用してください。
 
-```python
-# From client/client.py - Client resumption with metadata
-if existing_tokens and existing_tokens.get("resumption_token"):
-    # Use existing resumption token to continue where we left off
-    metadata = ClientMessageMetadata(
-        resumption_token=existing_tokens["resumption_token"],
-    )
-else:
-    # Create callback to save resumption token when received
-    def enhanced_callback(token: str):
-        protocol_version = getattr(session, 'protocol_version', None)
-        token_manager.save_tokens(session_id, token, protocol_version, command, args)
-
-    metadata = ClientMessageMetadata(
-        on_resumption_token_update=enhanced_callback,
-    )
-
-# Send request with resumption metadata
-result = await session.send_request(
-    types.ClientRequest(
-        types.CallToolRequest(
-            method="tools/call",
-            params=types.CallToolRequestParams(name=command, arguments=args)
-        )
-    ),
-    types.CallToolResult,
-    metadata=metadata,
-)
-```
-
-ホストアプリケーションはセッションIDと再開トークンをローカルに保持し、進捗や状態を失うことなく既存のセッションに再接続できます。
-
-### コード構成
+### コードの構成
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>図5:</strong> MCPベースのエージェントシステムアーキテクチャ
+<strong>図5:</strong> MCPベースのエージェントシステムのアーキテクチャ
 </div>
 
 ```mermaid
@@ -446,23 +348,72 @@ graph LR
     class Host,Server,StateUpdates core;
 ```
 
-**主要ファイル：**
+**主なファイル:**
 
-- **`server/server.py`** - 旅行およびリサーチエージェントを備えた再開可能なMCPサーバー。エリシテーション、サンプリング、進捗更新を示します。
-- **`client/client.py`** - 再開サポート、コールバックハンドラ、トークン管理を備えたインタラクティブなホストアプリケーション
-- **`server/event_store.py`** - セッション再開とメッセージ再配信を可能にするイベントストア実装
+- **`server/server.py`** - 旅行予約の確認、シミュレーション調査、進捗更新、オプションのイベントストレージを備えたMCPサーバー
+- **`client/client.py`** - 現在のStreamable HTTP、進捗、情報提供APIを使用する対話型MCP SDK 2.xクライアント
+- **`client/long_running_client.py`** - 非対話型の進捗通知デモ
+- **`server/event_store.py`** - インメモリーおよびSQLiteのイベントストア実装
 
 ## MCPでのマルチエージェント通信への拡張
 
-上記の実装は、ホストアプリケーションの知能と範囲を拡張することでマルチエージェントシステムに拡張できます：
+上記の実装は、ホストアプリケーションのインテリジェンスと対象範囲を強化することで、マルチエージェントシステムに拡張できます。
 
-- **インテリジェントなタスク分解**：ホストが複雑なユーザーリクエストを分析し、異なる専門エージェント向けにサブタスクに分解
-- **マルチサーバー調整**：ホストが複数のMCPサーバーに接続し、それぞれ異なるエージェント機能を公開
-- **タスク状態管理**：ホストが複数の同時エージェントタスク間の進捗を追跡し、依存関係とシーケンシングを処理
-- **回復力とリトライ**：ホストが障害を管理し、リトライロジックを実装し、エージェントが利用できなくなった場合にタスクを再ルート
-- **結果の統合**：ホストが複数のエージェントからの出力
+- <strong>インテリジェントなタスク分解</strong>: ホストが複雑なユーザー要求を分析し、異なる専門エージェント向けのサブタスクに分割する
+- <strong>複数サーバーの調整</strong>: ホストが複数のMCPサーバーへの接続を維持し、各サーバーが異なるエージェント機能を提供する
+- <strong>タスク状態の管理</strong>: ホストが複数の同時実行エージェントタスクの進捗を追跡し、依存関係と順序を処理する
+- <strong>回復性と再試行</strong>: ホストが障害を管理し、再試行ロジックを実装して、エージェントが利用できなくなった場合にタスクを再ルーティングする
+- <strong>結果の統合</strong>: ホストが複数のエージェントの出力を一貫性のある最終結果にまとめる
+
+ホストは単純なクライアントからインテリジェントなオーケストレーターへと進化し、同じMCPプロトコル基盤を維持しながら、分散したエージェント機能を調整します。
+
+## まとめ
+
+MCPツールは、ホストのモデルプロバイダーに関する責任を引き受けることなく、進捗を公開してユーザー入力を求めることができます。クライアント／サーバーの状態を明示し、プロセスの再起動後もタスクを保持する必要がある場合は永続ストレージを使用してください。
+
+## はじめに
+
+独自のagent2agentシステムを構築する準備はできましたか？次の手順に従ってください。
+
+### 1. デモを実行する
+
+```bash
+# Start the server with an in-memory event store
+python -m server.server --port 8006
+
+# In another terminal, run the interactive client
+python -m client.client --url http://127.0.0.1:8006/mcp
+```
+
+**対話モードで使用できるコマンド:**
+
+- `travel_agent` - 情報提供による料金確認を行って旅行を予約する
+- `research_agent` - 調査ワークフローをシミュレートする（情報源やモデルへの問い合わせは行いません）
+- `list` - 利用可能なすべてのツールを表示する
+- `help` - 詳細なコマンドヘルプを表示する
+- `quit` - クライアントを終了する
+
+別のターミナルで、次のコマンドを実行して短い進捗デモを実行します。
+
+```bash
+python -m client.long_running_client --url http://127.0.0.1:8006/mcp
+```
+
+サーバーが停止すると、インメモリーイベントストアは失われます。このサンプルでは、プロセスの再起動後にクライアントを再開しません。
+
+### 2. 調べて拡張する
+
+- <strong>例を調べる</strong>: この[mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents)を確認してください
+- <strong>コミュニティに参加する</strong>: GitHubでMCPに関する議論に参加する
+- <strong>実験する</strong>: シンプルなツールから始めて、進捗通知、情報提供、マルチエージェント調整を追加する
+
+これは、ツールベースのシンプルさを保ちながら、MCPがインテリジェントなエージェントの振る舞いをどのように実現するかを示しています。
+
+全体として、MCPプロトコル仕様は急速に進化しています。最新の更新情報については、公式ドキュメントサイトを確認することをお勧めします - https://modelcontextprotocol.io/introduction
 
 ---
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知ください。元の言語で記載された文書が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤った解釈について、当方は一切の責任を負いません。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

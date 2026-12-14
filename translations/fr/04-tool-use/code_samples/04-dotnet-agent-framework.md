@@ -1,106 +1,111 @@
-# 🛠️ Utilisation avancée des outils avec les modèles GitHub (.NET)
+# 🛠️ Utilisation avancée des outils avec Microsoft Foundry (API Responses) (.NET)
 
 ## 📋 Objectifs d'apprentissage
 
-Ce notebook illustre les modèles d'intégration d'outils de niveau entreprise en utilisant le Microsoft Agent Framework en .NET avec les modèles GitHub. Vous apprendrez à créer des agents sophistiqués dotés de plusieurs outils spécialisés, en tirant parti du typage fort de C# et des fonctionnalités d'entreprise de .NET.
+Ce notebook présente des modèles d’intégration d’outils de niveau entreprise à l’aide de Microsoft Agent Framework dans .NET avec Microsoft Foundry (Responses API). Vous apprendrez à créer des agents sophistiqués dotés de plusieurs outils spécialisés, en tirant parti du typage fort de C# et des fonctionnalités d’entreprise de .NET.
 
 ### Capacités avancées des outils que vous maîtriserez
 
-- 🔧 **Architecture multi-outils** : Construire des agents avec plusieurs capacités spécialisées
-- 🎯 **Exécution d'outils type-safe** : Exploiter la validation au moment de la compilation de C#
-- 📊 **Modèles d'outils d'entreprise** : Conception d'outils prêts pour la production et gestion des erreurs
-- 🔗 **Composition d'outils** : Combiner des outils pour des workflows métier complexes
+- 🔧 **Architecture Multi-Outils** : Construction d’agents avec plusieurs capacités spécialisées
+- 🎯 **Exécution d’Outils Typée** : Exploiter la validation à la compilation de C#
+- 📊 **Modèles d'Outils Entreprise** : Conception d’outils prêts pour la production et gestion des erreurs
+- 🔗 **Composition d’Outils** : Combinaison d’outils pour des flux métier complexes
 
-## 🎯 Avantages de l'architecture d'outils .NET
+## 🎯 Avantages de l’Architecture d’Outils .NET
 
-### Fonctionnalités d'outils d'entreprise
+### Fonctionnalités d’Outils Entreprise
 
-- **Validation au moment de la compilation** : Le typage fort garantit la correction des paramètres des outils
-- **Injection de dépendances** : Intégration du conteneur IoC pour la gestion des outils
-- **Modèles Async/Await** : Exécution non bloquante des outils avec une gestion appropriée des ressources
-- **Journalisation structurée** : Intégration de la journalisation pour le suivi de l'exécution des outils
+- **Validation à la Compilation** : Le typage fort garantit la justesse des paramètres d’outils
+- **Injection de Dépendances** : Intégration du conteneur IoC pour la gestion des outils
+- **Modèles Async/Await** : Exécution non bloquante des outils avec gestion appropriée des ressources
+- **Journalisation Structurée** : Intégration native de la journalisation pour le suivi d’exécution des outils
 
-### Modèles prêts pour la production
+### Modèles Prêts pour la Production
 
-- **Gestion des exceptions** : Gestion complète des erreurs avec des exceptions typées
-- **Gestion des ressources** : Modèles de disposition appropriés et gestion de la mémoire
-- **Surveillance des performances** : Métriques intégrées et compteurs de performance
-- **Gestion de la configuration** : Configuration type-safe avec validation
+- **Gestion des Exceptions** : Gestion complète des erreurs avec exceptions typées
+- **Gestion des Ressources** : Modèles de disposition correcte et gestion de la mémoire
+- **Suivi des Performances** : Métriques intégrées et compteurs de performance
+- **Gestion de Configuration** : Configuration typée avec validation
 
-## 🔧 Architecture technique
+## 🔧 Architecture Technique
 
 ### Composants principaux des outils .NET
 
-- **Microsoft.Extensions.AI** : Couche d'abstraction unifiée pour les outils
-- **Microsoft.Agents.AI** : Orchestration d'outils de niveau entreprise
-- **Intégration des modèles GitHub** : Client API haute performance avec gestion des connexions
+- **Microsoft.Extensions.AI** : Couche d’abstraction unifiée des outils
+- **Microsoft.Agents.AI** : Orchestration des outils de niveau entreprise
+- **Microsoft Foundry (Responses API)** : Client API haute performance avec mise en pool des connexions
 
-### Pipeline d'exécution des outils
+### Pipeline d’Exécution des Outils
 
 ```mermaid
 graph LR
-    A[User Request] --> B[Agent Analysis]
-    B --> C[Tool Selection]
-    C --> D[Type Validation]
-    B --> E[Parameter Binding]
-    E --> F[Tool Execution]
+    A[Requête Utilisateur] --> B[Analyse de l'Agent]
+    B --> C[Sélection de l'Outil]
+    C --> D[Validation du Type]
+    B --> E[Liaison des Paramètres]
+    E --> F[Exécution de l'Outil]
     C --> F
-    F --> G[Result Processing]
+    F --> G[Traitement du Résultat]
     D --> G
-    G --> H[Response]
+    G --> H[Réponse]
 ```
 
-## 🛠️ Catégories et modèles d'outils
+## 🛠️ Catégories et Modèles d’Outils
 
-### 1. **Outils de traitement des données**
+### 1. **Outils de Traitement des Données**
 
-- **Validation des entrées** : Typage fort avec annotations de données
-- **Opérations de transformation** : Conversion et formatage des données type-safe
-- **Logique métier** : Outils de calcul et d'analyse spécifiques au domaine
-- **Formatage des sorties** : Génération de réponses structurées
+- **Validation d’Entrée** : Typage fort avec annotations de données
+- **Opérations de Transformation** : Conversion et formatage de données typé
+- **Logique Métier** : Outils de calcul et d’analyse spécifiques au domaine
+- **Formatage de Sortie** : Génération de réponses structurées
 
-### 2. **Outils d'intégration**
+### 2. **Outils d’Intégration**
 
 - **Connecteurs API** : Intégration de services RESTful avec HttpClient
-- **Outils de base de données** : Intégration d'Entity Framework pour l'accès aux données
-- **Opérations sur les fichiers** : Opérations sécurisées sur le système de fichiers avec validation
-- **Services externes** : Modèles d'intégration de services tiers
+- **Outils de Base de Données** : Intégration Entity Framework pour accès aux données
+- **Opérations sur Fichiers** : Opérations sécurisées sur le système de fichiers avec validation
+- **Services Externes** : Modèles d’intégration de services tiers
 
-### 3. **Outils utilitaires**
+### 3. **Outils Utilitaires**
 
-- **Traitement de texte** : Manipulation et formatage de chaînes de caractères
-- **Opérations sur les dates/heures** : Calculs de dates/heures tenant compte des cultures
-- **Outils mathématiques** : Calculs précis et opérations statistiques
-- **Outils de validation** : Validation des règles métier et vérification des données
+- **Traitement de Texte** : Utilitaires de manipulation et formatage de chaînes
+- **Opérations Date/Heure** : Calculs date/heure sensibles à la culture
+- **Outils Mathématiques** : Calculs de précision et opérations statistiques
+- **Outils de Validation** : Validation des règles métier et vérification de données
 
-Prêt à créer des agents de niveau entreprise avec des capacités d'outils puissantes et type-safe en .NET ? Architecturons des solutions professionnelles ! 🏢⚡
+Prêt à créer des agents de qualité entreprise avec des capacités d’outils puissantes et typées en .NET ? Architecturons des solutions professionnelles ! 🏢⚡
 
-## 🚀 Premiers pas
+## 🚀 Démarrage
+
+Les agents de cet exemple s’exécutent dans le processus. Ils appellent l’API Responses du projet pour l’inférence du modèle ; ils ne sont pas des versions d’agents enregistrées dans Foundry. Les versions verrouillées des packages SDK marquent certains types Responses et d’outils comme expérimentaux ; les exemples activent explicitement ces diagnostics.
 
 ### Prérequis
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) ou version ultérieure
-- [Jeton d'accès API des modèles GitHub](https://docs.github.com/github-models/github-models-at-scale/using-your-own-api-keys-in-github-models)
+- [SDK .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) ou version ultérieure
+- Un [abonnement Azure](https://azure.microsoft.com/free/) avec un projet Microsoft Foundry et un déploiement de modèle compatible avec Responses
+- L’[interface de ligne de commande Azure](https://learn.microsoft.com/cli/azure/install-azure-cli) — connectez-vous avec `az login`
 
-### Variables d'environnement requises
+### Variables d’Environnement Requises
 
 ```bash
 # zsh/bash
-export GH_TOKEN=<your_github_token>
-export GH_ENDPOINT=https://models.github.ai/inference
-export GH_MODEL_ID=openai/gpt-5-mini
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ```powershell
 # PowerShell
-$env:GH_TOKEN = "<your_github_token>"
-$env:GH_ENDPOINT = "https://models.github.ai/inference"
-$env:GH_MODEL_ID = "openai/gpt-5-mini"
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
-### Exemple de code
+### Exemple de Code
 
-Pour exécuter l'exemple de code,
+Pour exécuter l’exemple de code,
 
 ```bash
 # zsh/bash
@@ -116,138 +121,11 @@ dotnet run ./04-dotnet-agent-framework.cs
 
 Voir [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) pour le code complet.
 
-```csharp
-#!/usr/bin/dotnet run
 
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-
-using System.ClientModel;
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using OpenAI;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Extract configuration from environment variables
-// Retrieve the GitHub Models API endpoint, defaults to https://models.github.ai/inference if not specified
-// Retrieve the model ID, defaults to openai/gpt-5-mini if not specified
-// Retrieve the GitHub token for authentication, throws exception if not specified
-var github_endpoint = Environment.GetEnvironmentVariable("GH_ENDPOINT") ?? "https://models.github.ai/inference";
-var github_model_id = Environment.GetEnvironmentVariable("GH_MODEL_ID") ?? "openai/gpt-5-mini";
-var github_token = Environment.GetEnvironmentVariable("GH_TOKEN") ?? throw new InvalidOperationException("GH_TOKEN is not set.");
-
-// Configure OpenAI Client Options
-// Create configuration options to point to GitHub Models endpoint
-// This redirects OpenAI client calls to GitHub's model inference service
-var openAIOptions = new OpenAIClientOptions()
-{
-    Endpoint = new Uri(github_endpoint)
-};
-
-// Initialize OpenAI Client with GitHub Models Configuration
-// Create OpenAI client using GitHub token for authentication
-// Configure it to use GitHub Models endpoint instead of OpenAI directly
-var openAIClient = new OpenAIClient(new ApiKeyCredential(github_token), openAIOptions);
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Initialize complete agent pipeline: OpenAI client → Chat client → AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = openAIClient
-    .GetChatClient(github_model_id)
-    .CreateAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Thread for Context Management
-// Initialize a new conversation thread to maintain context across multiple interactions
-// Threads enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-AgentThread thread = agent.GetNewThread();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the thread parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation threads and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction IA [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de recourir à une traduction humaine professionnelle. Nous ne sommes pas responsables des malentendus ou des interprétations erronées résultant de l'utilisation de cette traduction.
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

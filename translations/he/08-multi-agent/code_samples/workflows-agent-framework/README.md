@@ -1,61 +1,65 @@
-# בניית יישומים מרובי סוכנים עם Microsoft Agent Framework Workflow
+# בניית יישומים מרובי־סוכנים באמצעות Microsoft Agent Framework Workflow
 
-מדריך זה יסביר כיצד להבין ולבנות יישומים מרובי סוכנים באמצעות Microsoft Agent Framework. נחקור את המושגים המרכזיים של מערכות מרובות סוכנים, נעמיק בארכיטקטורה של רכיב ה-Workflow של המסגרת, ונעבור על דוגמאות מעשיות ב-Python וב-.NET עבור דפוסי עבודה שונים.
+המדריך הזה ילווה אתכם בהבנה ובבניית יישומים מרובי־סוכנים באמצעות Microsoft Agent Framework. נסקור את המושגים המרכזיים של מערכות מרובות־סוכנים, נעמיק בארכיטקטורה של רכיב Workflow במסגרת, ונעבור על דוגמאות מעשיות ב-Python וב-.NET עבור דפוסי זרימת עבודה שונים.
 
-## 1\. הבנת מערכות מרובות סוכנים
+### דרישות קדם של Microsoft Foundry עבור זרימת העבודה המותנית
 
-סוכן AI הוא מערכת שמתקדמת מעבר ליכולות של מודל שפה גדול (LLM) סטנדרטי. הוא יכול לתפוס את סביבתו, לקבל החלטות ולבצע פעולות כדי להשיג מטרות ספציפיות. מערכת מרובת סוכנים כוללת מספר סוכנים כאלה שמשתפים פעולה כדי לפתור בעיה שקשה או בלתי אפשרי לפתור באמצעות סוכן יחיד.
+זרימת העבודה המותנית בשיעור 8 דורשת פרויקט Foundry עם פריסה שתומכת ב-Responses API, בפלט מובנה ובכלים המובנים של הדוגמה. כמו כן נדרש משאב בתשלום של **Grounding with Bing Search** המחובר לפרויקט. לזהות המחוברת נדרשים **Foundry User** בפרויקט והרשאה להשתמש בחיבור Bing. בקשו ממנהל הפרויקט שיש לו **Foundry Project Manager** ליצור את החיבור או לשנות אותו. עקבו אחר [הגדרת הקורס](../../../00-course-setup/README.md) לקבלת הוראות להתחברות ל-Azure ולהגדרת החיבור.
 
-### תרחישי יישום נפוצים
+## 1\. הבנת מערכות מרובות־סוכנים
 
-  * **פתרון בעיות מורכבות**: פירוק משימה גדולה (לדוגמה, תכנון אירוע לכל החברה) למשימות קטנות שמטופלות על ידי סוכנים מתמחים (לדוגמה, סוכן תקציב, סוכן לוגיסטיקה, סוכן שיווק).
-  * **עוזרים וירטואליים**: סוכן עוזר ראשי שמאציל משימות כמו תזמון, מחקר והזמנות לסוכנים מתמחים אחרים.
-  * **יצירת תוכן אוטומטית**: תהליך שבו סוכן אחד כותב טיוטה, סוכן אחר בודק אותה מבחינת דיוק וטון, וסוכן שלישי מפרסם אותה.
+סוכן AI הוא מערכת שמציעה יכולות מעבר לאלה של מודל שפה גדול רגיל (LLM). הוא יכול לקלוט את סביבתו, לקבל החלטות ולפעול כדי להשיג מטרות מסוימות. מערכת מרובת־סוכנים כוללת כמה סוכנים שמשתפים פעולה כדי לפתור בעיה שסוכן יחיד יתקשה או לא יוכל לפתור לבדו.
 
-### דפוסי מערכות מרובות סוכנים
+### תרחישי שימוש נפוצים
 
-מערכות מרובות סוכנים יכולות להיות מאורגנות בכמה דפוסים, אשר קובעים כיצד הן מתקשרות:
+  * **פתרון בעיות מורכבות**: פירוק משימה גדולה ((לדוגמה, תכנון אירוע לכלל החברה)) למשימות משנה קטנות יותר שמטופלות בידי סוכנים בעלי התמחות ((לדוגמה, סוכן תקציב, סוכן לוגיסטיקה וסוכן שיווק)).
+  * **עוזרים וירטואליים**: סוכן עוזר ראשי שמאציל משימות כמו תזמון, מחקר והזמנות לסוכנים אחרים בעלי התמחות.
+  * **יצירת תוכן אוטומטית**: זרימת עבודה שבה סוכן אחד מנסח תוכן, אחר בודק את דיוקו ואת הטון שלו, וסוכן שלישי מפרסם אותו.
 
-  * **רציף**: סוכנים עובדים בסדר מוגדר מראש, כמו פס ייצור. התפוקה של סוכן אחד הופכת לקלט עבור הבא בתור.
-  * **מקבילי**: סוכנים עובדים במקביל על חלקים שונים של משימה, והתוצאות שלהם מאוגדות בסוף.
-  * **תנאי**: תהליך העבודה עוקב אחר מסלולים שונים בהתאם לתפוקה של סוכן, בדומה להצהרת if-then-else.
+### דפוסים של מערכות מרובות־סוכנים
+
+אפשר לארגן מערכות מרובות־סוכנים בכמה דפוסים, הקובעים כיצד הן מתקשרות זו עם זו:
+
+  * **רציף**: הסוכנים פועלים לפי סדר שנקבע מראש, בדומה לפס ייצור. הפלט של סוכן אחד הופך לקלט של הסוכן הבא.
+  * **מקבילי**: הסוכנים עובדים במקביל על חלקים שונים של משימה, והתוצאות שלהם מצטברות בסוף.
+  * **מותנה**: זרימת העבודה ממשיכה בנתיבים שונים בהתאם לפלט של סוכן, בדומה להצהרת if-then-else.
 
 ## 2\. ארכיטקטורת Workflow של Microsoft Agent Framework
 
-מערכת ה-Workflow של המסגרת היא מנוע תזמור מתקדם שנועד לנהל אינטראקציות מורכבות בין סוכנים מרובים. היא בנויה על ארכיטקטורה מבוססת גרף שמשתמשת במודל ביצוע בסגנון [Pregel](https://kowshik.github.io/JPregel/pregel_paper.pdf), שבו העיבוד מתבצע בשלבים מסונכרנים הנקראים "supersteps".
+מערכת זרימות העבודה של Agent Framework היא מנוע תזמור מתקדם שנועד לנהל אינטראקציות מורכבות בין כמה סוכנים. היא מבוססת על ארכיטקטורה מבוססת גרף ומשתמשת ב [מודל ביצוע בסגנון Pregel](https://kowshik.github.io/JPregel/pregel_paper.pdf), שבו העיבוד מתבצע בשלבים מסונכרנים שנקראים "supersteps".
 
-### רכיבים מרכזיים
+### רכיבי הליבה
 
 הארכיטקטורה מורכבת משלושה חלקים עיקריים:
 
-1.  **Executors**: יחידות העיבוד הבסיסיות. בדוגמאות שלנו, `Agent` הוא סוג של executor. לכל executor יכולים להיות מספר מטפלי הודעות שמופעלים אוטומטית בהתאם לסוג ההודעה שהתקבלה.
-2.  **Edges**: מגדירים את המסלול שהודעות עוברות בין ה-executors. ל-Edges יכולים להיות תנאים, שמאפשרים ניתוב דינמי של מידע דרך גרף ה-Workflow.
-3.  **Workflow**: רכיב זה מתזמר את כל התהליך, מנהל את ה-executors, ה-edges, ואת זרימת הביצוע הכוללת. הוא מבטיח שהודעות מעובדות בסדר הנכון ומשדר אירועים לצורך תצפית.
+1.  **מבצעים**: אלה יחידות העיבוד הבסיסיות. בדוגמאות שלנו, `Agent` הוא סוג של מבצע. לכל מבצע יכולים להיות כמה מטפלי הודעות, המופעלים אוטומטית בהתאם לסוג ההודעה שהתקבלה.
+2.  **קשתות**: הן מגדירות את הנתיב שעוברות בו הודעות בין מבצעים. אפשר להגדיר תנאים לקשתות, וכך לאפשר ניתוב דינמי של מידע בגרף זרימת העבודה.
+3.  **זרימת עבודה**: רכיב זה מתזמר את התהליך כולו, מנהל את המבצעים, הקשתות ואת זרימת הביצוע הכוללת. הוא מוודא שההודעות מעובדות בסדר הנכון ומזרים אירועים לצורכי תצפית.
 
-*תרשים שממחיש את הרכיבים המרכזיים של מערכת ה-Workflow.*
+*תרשים שמציג את רכיבי הליבה של מערכת זרימות העבודה.*
 
-מבנה זה מאפשר בניית יישומים חזקים וניתנים להרחבה באמצעות דפוסים בסיסיים כמו שרשראות רציפות, fan-out/fan-in לעיבוד מקבילי, ולוגיקת switch-case לזרימות תנאים.
+המבנה הזה מאפשר לבנות יישומים חזקים וניתנים להרחבה באמצעות דפוסים בסיסיים, כגון שרשראות רציפות, פיצול-והתכנסות/לעיבוד מקבילי, ולוגיקת switch-case עבור זרימות מותנות.
 
 ## 3\. דוגמאות מעשיות וניתוח קוד
 
-כעת, נחקור כיצד ליישם דפוסי עבודה שונים באמצעות המסגרת. נבחן קוד ב-Python וב-.NET עבור כל דוגמה.
+כעת נבדוק כיצד לממש דפוסי זרימת עבודה שונים באמצעות המסגרת. נעיין בקוד Python ובקוד .NET עבור כל דוגמה.
 
-### מקרה 1: Workflow רציף בסיסי
+### מקרה 1: זרימת עבודה רציפה בסיסית
 
-זהו הדפוס הפשוט ביותר, שבו התפוקה של סוכן אחד מועברת ישירות לסוכן אחר. התרחיש שלנו כולל סוכן `FrontDesk` של המלון שממליץ על טיול, ולאחר מכן סוכן `Concierge` שבודק את ההמלצה.
+זהו הדפוס הפשוט ביותר, שבו הפלט של סוכן אחד מועבר ישירות לסוכן אחר. התרחיש שלנו כולל סוכן מלון `FrontDesk` שממליץ על יעד לטיול, ולאחר מכן ההמלצה נבדקת בידי סוכן `Concierge` .
 
-*תרשים של Workflow בסיסי FrontDesk -> Concierge.*
+*תרשים של זרימת העבודה הבסיסית של FrontDesk -\> Concierge.*
 
-#### רקע התרחיש
+#### רקע לתרחיש
 
 מטייל מבקש המלצה בפריז.
 
-1.  סוכן `FrontDesk`, שמתמקד בקיצור, מציע לבקר במוזיאון הלובר.
-2.  סוכן `Concierge`, שמעדיף חוויות אותנטיות, מקבל את ההצעה. הוא בודק את ההמלצה ומספק משוב, ומציע חלופה מקומית ופחות תיירותית.
+1.  סוכן `FrontDesk` , שתוכנן לתשובות תמציתיות, ממליץ לבקר במוזיאון הלובר.
+2.  סוכן `Concierge` , שמעדיף חוויות אותנטיות, מקבל את ההצעה. הוא בודק את ההמלצה ומספק משוב, ומציע חלופה מקומית יותר ופחות תיירותית.
 
-#### ניתוח יישום ב-Python
+#### ניתוח המימוש ב-Python
 
-בדוגמה ב-Python, אנו קודם מגדירים ויוצרים את שני הסוכנים, כל אחד עם הוראות ספציפיות.
+בדוגמת Python, תחילה נגדיר וניצור את שני הסוכנים, שלכל אחד מהם הוראות ייעודיות.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
@@ -63,7 +67,7 @@
 # Define agent roles and instructions
 REVIEWER_NAME = "Concierge"
 REVIEWER_INSTRUCTIONS = """
-    You are an are hotel concierge who has opinions about providing the most local and authentic experiences for travelers...
+    You are a hotel concierge who has opinions about providing the most local and authentic experiences for travelers...
     """
 
 FRONTDESK_NAME = "FrontDesk"
@@ -72,62 +76,63 @@ FRONTDESK_INSTRUCTIONS = """
     """
 
 # Create agent instances
-reviewer_agent = chat_client.create_agent(
+reviewer_agent = chat_client.as_agent(
     instructions=(REVIEWER_INSTRUCTIONS),
     name=REVIEWER_NAME,
 )
 
-front_desk_agent = chat_client.create_agent(
+front_desk_agent = chat_client.as_agent(
     instructions=(FRONTDESK_INSTRUCTIONS),
     name=FRONTDESK_NAME,
 )
 ```
 
-לאחר מכן, משתמשים ב-`WorkflowBuilder` כדי לבנות את הגרף. סוכן `front_desk_agent` מוגדר כנקודת ההתחלה, ונוצר edge שמחבר את התפוקה שלו ל-`reviewer_agent`.
+לאחר מכן, `WorkflowBuilder` משמש לבניית הגרף. ה- `front_desk_agent` מוגדר כנקודת ההתחלה, ונוצרת קשת שמחברת את הפלט שלו ל- `reviewer_agent`.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
-workflow = WorkflowBuilder().set_start_executor(front_desk_agent).add_edge(front_desk_agent, reviewer_agent).build()
+workflow = WorkflowBuilder(start_executor=front_desk_agent).add_edge(front_desk_agent, reviewer_agent).build()
 ```
 
-לבסוף, ה-Workflow מבוצע עם ההנחיה הראשונית של המשתמש.
+לבסוף, זרימת העבודה מופעלת עם הנחיית המשתמש הראשונית.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
 result =''
-# The run_stream method executes the workflow and streams events.
-async for event in workflow.run_stream('I would like to go to Paris.'):
-    if isinstance(event, WorkflowEvent):
-        result += str(event.data)
+# run executes the workflow; get_outputs() returns the output executor's result.
+events = await workflow.run('I would like to go to Paris.')
+outputs = events.get_outputs()
+result = outputs[0].text if outputs else ''
 ```
 
-#### ניתוח יישום ב-.NET (C#)
+#### .NET (C\#) ניתוח המימוש
 
-היישום ב-.NET עוקב אחר לוגיקה דומה מאוד. תחילה, מוגדרים קבועים עבור שמות הסוכנים וההוראות שלהם.
+מימוש ה-.NET פועל לפי היגיון דומה מאוד. תחילה מוגדרים קבועים עבור שמות הסוכנים וההוראות שלהם.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
 
 const string ReviewerAgentName = "Concierge";
 const string ReviewerAgentInstructions = @"
-    You are an are hotel concierge who has opinions about providing the most local and authentic experiences for travelers...";
+    You are a hotel concierge who has opinions about providing the most local and authentic experiences for travelers...";
 
 const string FrontDeskAgentName = "FrontDesk";
-const string FrontDeskAgentInstructions = @"""
+const string FrontDeskAgentInstructions = @"
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...";
 ```
 
-הסוכנים נוצרים באמצעות `OpenAIClient`, ולאחר מכן `WorkflowBuilder` מגדיר את הזרימה הרציפה על ידי הוספת edge מ-`frontDeskAgent` ל-`reviewerAgent`.
+סוכני .NET חולקים לקוח Responses הנתמך במודל, מתוך פרויקט Microsoft Foundry. `WorkflowBuilder` מנתב את ההמלצה של דלפק הקבלה אל הבודק.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
 
 // Create AIAgent instances
-AIAgent reviewerAgent = openAIClient.GetChatClient(github_model_id).CreateAIAgent(
+var chatClient = project.ProjectOpenAIClient.GetProjectResponsesClientForModel(deployment).AsIChatClient(deployment);
+AIAgent reviewerAgent = chatClient.AsAIAgent(
     name:ReviewerAgentName,instructions:ReviewerAgentInstructions);
-AIAgent frontDeskAgent  = openAIClient.GetChatClient(github_model_id).CreateAIAgent(
+AIAgent frontDeskAgent = chatClient.AsAIAgent(
     name:FrontDeskAgentName,instructions:FrontDeskAgentInstructions);
 
 // Build the workflow
@@ -136,39 +141,39 @@ var workflow = new WorkflowBuilder(frontDeskAgent)
             .Build();
 ```
 
-ה-Workflow מופעל עם הודעת המשתמש, והתוצאות משודרות בחזרה.
+לאחר מכן, זרימת העבודה מופעלת עם הודעת המשתמש, והתוצאות מוזרמות בחזרה.
 
-### מקרה 2: Workflow רציף רב-שלבי
+### מקרה 2: זרימת עבודה רציפה מרובת־שלבים
 
-דפוס זה מרחיב את הרצף הבסיסי לכלול יותר סוכנים. הוא אידיאלי לתהליכים שדורשים מספר שלבי עיבוד או שינוי.
+דפוס זה מרחיב את הרצף הבסיסי וכולל סוכנים נוספים. הוא מתאים במיוחד לתהליכים שדורשים כמה שלבים של שיפור או המרה.
 
-#### רקע התרחיש
+#### רקע לתרחיש
 
-משתמש מספק תמונה של סלון ומבקש הצעת מחיר לריהוט.
+משתמש מספק תמונה של סלון ומבקש הצעת מחיר לרהיטים.
 
-1.  **Sales-Agent**: מזהה את פריטי הריהוט בתמונה ויוצר רשימה.
-2.  **Price-Agent**: לוקח את רשימת הפריטים ומספק פירוט מחירים, כולל אפשרויות תקציב, ביניים ופרימיום.
-3.  **Quote-Agent**: מקבל את הרשימה עם המחירים ומעצב אותה למסמך הצעת מחיר פורמלי ב-Markdown.
+1.  **Sales-Agent**: מזהה את פריטי הריהוט שבתמונה ויוצר רשימה.
+2.  **Price-Agent**: מקבל את רשימת הפריטים ומספק פירוט מחירים, כולל אפשרויות חסכוניות, בטווח בינוני ויוקרתיות.
+3.  **Quote-Agent**: מקבל את רשימת הפריטים עם המחירים ומעצב אותה כמסמך הצעת מחיר רשמי ב-Markdown.
 
-*תרשים של Workflow Sales -> Price -> Quote.*
+*תרשים של זרימת העבודה Sales -\> Price -\> Quote.*
 
-#### ניתוח יישום ב-Python
+#### ניתוח המימוש ב-Python
 
-שלושה סוכנים מוגדרים, כל אחד עם תפקיד ייחודי. ה-Workflow נבנה באמצעות `add_edge` ליצירת שרשרת: `sales_agent` -> `price_agent` -> `quote_agent`.
+מוגדרים שלושה סוכנים, שלכל אחד מהם תפקיד ייעודי. זרימת העבודה נבנית באמצעות `add_edge` ליצירת שרשרת: `sales_agent` -\> `price_agent` -\> `quote_agent`.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
 # Create three specialized agents
-sales_agent = chat_client.create_agent(...)
-price_agent = chat_client.create_agent(...)
-quote_agent = chat_client.create_agent(...)
+sales_agent = chat_client.as_agent(...)
+price_agent = chat_client.as_agent(...)
+quote_agent = chat_client.as_agent(...)
 
 # Build the sequential workflow
-workflow = WorkflowBuilder().set_start_executor(sales_agent).add_edge(sales_agent, price_agent).add_edge(price_agent, quote_agent).build()
+workflow = WorkflowBuilder(start_executor=sales_agent).add_edge(sales_agent, price_agent).add_edge(price_agent, quote_agent).build()
 ```
 
-הקלט הוא `ChatMessage` שכולל גם טקסט וגם URI של התמונה. המסגרת מטפלת בהעברת התפוקה של כל סוכן לבא בתור ברצף עד שהצעת המחיר הסופית נוצרת.
+הקלט הוא `ChatMessage` שכוללת גם טקסט וגם את ה-URI של התמונה. המסגרת מעבירה את הפלט של כל סוכן לסוכן הבא ברצף, עד להפקת הצעת המחיר הסופית.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
@@ -183,68 +188,89 @@ message = ChatMessage(
 )
 
 # Run the workflow
-async for event in workflow.run_stream(message):
-    ...
+events = await workflow.run(message)
 ```
 
-#### ניתוח יישום ב-.NET (C#)
+#### .NET (C\#) ניתוח המימוש
 
-הדוגמה ב-.NET משקפת את הגרסה ב-Python. שלושה סוכנים (`salesagent`, `priceagent`, `quoteagent`) נוצרים. `WorkflowBuilder` מקשר אותם ברצף.
+דוגמת .NET מקבילה לגרסת Python. נוצרים שלושה סוכנים (`salesAgent`, `priceAgent`, `quoteAgent`) . ה- `WorkflowBuilder` מחבר ביניהם ברצף.
 
 ```csharp
 // 02.dotnet-agent-framework-workflow-ghmodel-sequential.ipynb
 
 // Create agent instances
-AIAgent salesagent = openAIClient.GetChatClient(github_model_id).CreateAIAgent(...);
-AIAgent priceagent  = openAIClient.GetChatClient(github_model_id).CreateAIAgent(...);
-AIAgent quoteagent = openAIClient.GetChatClient(github_model_id).CreateAIAgent(...);
+AIAgent salesAgent = chatClient.AsAIAgent(name: SalesAgentName, instructions: SalesAgentInstructions);
+AIAgent priceAgent = chatClient.AsAIAgent(name: PriceAgentName, instructions: PriceAgentInstructions);
+AIAgent quoteAgent = chatClient.AsAIAgent(name: QuoteAgentName, instructions: QuoteAgentInstructions);
 
 // Build the workflow by adding edges sequentially
-var workflow = new WorkflowBuilder(salesagent)
-            .AddEdge(salesagent,priceagent)
-            .AddEdge(priceagent, quoteagent)
+var workflow = new WorkflowBuilder(salesAgent)
+            .AddEdge(salesAgent, priceAgent)
+            .AddEdge(priceAgent, quoteAgent)
             .Build();
 ```
 
-הודעת המשתמש נבנית עם נתוני התמונה (כבתים) והטקסט. שיטת `InProcessExecution.StreamAsync` מפעילה את ה-Workflow, והתפוקה הסופית נתפסת מהזרם.
+הודעת המשתמש נבנית כך שהיא כוללת גם את נתוני התמונה (כבייטים) וגם את הנחיית הטקסט. השיטה `InProcessExecution.RunStreamingAsync` מפעילה את זרימת העבודה, והפלט הסופי נלכד מהזרם.
 
-### מקרה 3: Workflow מקבילי
+### מקרה 3: זרימת עבודה מקבילית
 
-דפוס זה משמש כאשר ניתן לבצע משימות בו-זמנית כדי לחסוך זמן. הוא כולל "fan-out" למספר סוכנים ו-"fan-in" לאיגוד התוצאות.
+משתמשים בדפוס זה כאשר אפשר לבצע משימות בו־זמנית כדי לחסוך זמן. הוא כולל "פיצול" לכמה סוכנים ו"התכנסות" לצבירת התוצאות.
 
-#### רקע התרחיש
+#### רקע לתרחיש
 
 משתמש מבקש לתכנן טיול לסיאטל.
 
-1.  **Dispatcher (Fan-Out)**: בקשת המשתמש נשלחת לשני סוכנים בו-זמנית.
+1.  **מפיץ (פיצול)**: בקשת המשתמש נשלחת לשני סוכנים בו־זמנית.
 2.  **Researcher-Agent**: חוקר אטרקציות, מזג אוויר ושיקולים מרכזיים לטיול בסיאטל בדצמבר.
-3.  **Plan-Agent**: יוצר באופן עצמאי מסלול טיול מפורט לפי ימים.
-4.  **Aggregator (Fan-In)**: התפוקות משני הסוכנים נאספות ומוצגות יחד כתוצאה סופית.
+3.  **Plan-Agent**: יוצר באופן עצמאי מסלול טיול מפורט, יום אחר יום.
+4.  **צובר (התכנסות)**: הפלטים של החוקר ושל מתכנן הטיול נאספים ומוצגים יחד כתוצאה הסופית.
 
-*תרשים של Workflow מקבילי Researcher ו-Planner.*
+*תרשים של זרימת העבודה המקבילית של Researcher ו-Planner.*
 
-#### ניתוח יישום ב-Python
+#### ניתוח המימוש ב-Python
 
-ה-`ConcurrentBuilder` מפשט את יצירת דפוס זה. פשוט מציינים את הסוכנים המשתתפים, וה-builder יוצר אוטומטית את לוגיקת ה-fan-out וה-fan-in הנדרשת.
+המחברת משתמשת ב- `InputDispatcher` כדי לשלוח את אותה בקשה לשני הסוכנים. `WorkflowBuilder` לאחר מכן מפצל את ההודעה לשניהם ומגדיר את שני הסוכנים כמבצעי פלט:
 
 ```python
 # 03.python-agent-framework-workflow-ghmodel-concurrent.ipynb
 
-research_agent = chat_client.create_agent(name="Researcher-Agent", ...)
-plan_agent = chat_client.create_agent(name="Plan-Agent", ...)
+class InputDispatcher(Executor):
+    @handler
+    async def forward(self, text: str, ctx: WorkflowContext[str]) -> None:
+        await ctx.send_message(text)
 
-# ConcurrentBuilder handles the fan-out/fan-in logic
-workflow = ConcurrentBuilder().participants([research_agent, plan_agent]).build()
-
-# Run the workflow
-events = await workflow.run("Plan a trip to Seattle in December")
+dispatcher = InputDispatcher(id="dispatcher")
+agents = [research_agent, plan_agent]
+workflow = (
+    WorkflowBuilder(start_executor=dispatcher, output_executors=agents)
+    .add_fan_out_edges(dispatcher, agents)
+    .build()
+)
 ```
 
-המסגרת מבטיחה שה-`research_agent` וה-`plan_agent` מבוצעים במקביל, והתפוקות הסופיות שלהם נאספות לרשימה.
+שני הסוכנים מקבלים כל אחד את הבקשה המקורית. המתכנן יוצר מסלול על סמך הבקשה, אך אינו יכול להשתמש בתשובת החוקר בגרף הזה. הזרימו את אירועי הפלט של זרימת העבודה כדי לתייג כל תשובה באמצעות ה- `event.executor_id`; סדר ההשלמה עשוי להשתנות, לכן אל תייחסו משמעות למיקום התשובה.
 
-#### ניתוח יישום ב-.NET (C#)
+```python
+async for event in workflow.run("Plan a trip to Seattle in December", stream=True):
+    if event.type == "output":
+        print(f"{event.executor_id}: {event.data.text}")
+```
 
-ב-.NET, דפוס זה דורש הגדרה מפורשת יותר. Executors מותאמים אישית (`ConcurrentStartExecutor` ו-`ConcurrentAggregationExecutor`) נוצרים כדי לטפל בלוגיקת ה-fan-out וה-fan-in.
+אם המתכנן צריך להשתמש בממצאי החוקר, השתמשו בקשת רציפה במקום בפיצול:
+
+```python
+workflow = (
+    WorkflowBuilder(start_executor=research_agent, output_executors=[plan_agent])
+    .add_edge(research_agent, plan_agent)
+    .build()
+)
+```
+
+הגרף הרציף מעביר את הפלט של החוקר למתכנן לפני שהמתכנן מתחיל לפעול. עיינו ב [דוגמה לזרימת עבודה רציפה](#case-2-multi-step-sequential-workflow) כדי לראות את הדפוס.
+
+#### .NET (C\#) ניתוח המימוש
+
+ב-.NET, הדפוס הזה דורש הגדרה מפורשת יותר. נוצרים מבצעים מותאמים אישית (`ConcurrentStartExecutor` ו- `ConcurrentAggregationExecutor`) כדי לטפל בלוגיקת הפיצול וההתכנסות.
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -252,7 +278,7 @@ events = await workflow.run("Plan a trip to Seattle in December")
 // Custom executor to broadcast the message to all agents
 public class ConcurrentStartExecutor() : ...
 {
-    public async ValueTask HandleAsync(string message, IWorkflowContext context)
+    public override async ValueTask HandleAsync(string message, IWorkflowContext context, CancellationToken cancellationToken = default)
     {
         // Send message to all connected agents
         await context.SendMessageAsync(new ChatMessage(ChatRole.User, message));
@@ -265,7 +291,7 @@ public class ConcurrentStartExecutor() : ...
 public class ConcurrentAggregationExecutor() : ...
 {
     private readonly List<ChatMessage> _messages = [];
-    public async ValueTask HandleAsync(ChatMessage message, IWorkflowContext context)
+    public override async ValueTask HandleAsync(ChatMessage message, IWorkflowContext context, CancellationToken cancellationToken = default)
     {
         this._messages.Add(message);
         // Once both agents have responded, yield the final output
@@ -278,36 +304,36 @@ public class ConcurrentAggregationExecutor() : ...
 }
 ```
 
-ה-`WorkflowBuilder` משתמש ב-`AddFanOutEdge` וב-`AddFanInEdge` כדי לבנות את הגרף עם ה-executors המותאמים והסוכנים.
+ה- `WorkflowBuilder` משתמש לאחר מכן ב- `AddFanOutEdge` וב- `AddFanInBarrierEdge` כדי לבנות את הגרף עם המבצעים המותאמים אישית והסוכנים האלה.
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
 
 var workflow = new WorkflowBuilder(startExecutor)
             .AddFanOutEdge(startExecutor, targets: [researcherAgent, plannerAgent])
-            .AddFanInEdge(aggregationExecutor, sources: [researcherAgent, plannerAgent])
+            .AddFanInBarrierEdge(sources: [researcherAgent, plannerAgent], target: aggregationExecutor)
             .WithOutputFrom(aggregationExecutor)
             .Build();
 ```
 
-### מקרה 4: Workflow תנאי
+### מקרה 4: זרימת עבודה מותנית
 
-Workflows תנאיים מציגים לוגיקת הסתעפות, שמאפשרת למערכת לבחור מסלולים שונים בהתאם לתוצאות ביניים.
+זרימות עבודה מותנות מוסיפות לוגיקת הסתעפות, שמאפשרת למערכת לבחור נתיבים שונים בהתאם לתוצאות ביניים.
 
-#### רקע התרחיש
+#### רקע לתרחיש
 
-Workflow זה מבצע אוטומציה ליצירה ופרסום של מדריך טכני.
+זרימת העבודה הזאת הופכת את היצירה והפרסום של מדריך טכני לאוטומטיים.
 
-1.  **Evangelist-Agent**: כותב טיוטה של המדריך בהתבסס על מתווה ו-URLs נתונים.
-2.  **ContentReviewer-Agent**: בודק את הטיוטה. הוא בודק אם מספר המילים עולה על 200.
-3.  **הסתעפות תנאית**:
-      * **אם מאושר (`Yes`)**: ה-Workflow ממשיך ל-`Publisher-Agent`.
-      * **אם נדחה (`No`)**: ה-Workflow נעצר ומציג את סיבת הדחייה.
-4.  **Publisher-Agent**: אם הטיוטה מאושרת, סוכן זה שומר את התוכן לקובץ Markdown.
+1.  **Evangelist-Agent**: כותב טיוטה של המדריך על סמך מתווה וכתובות URL נתונות.
+2.  **ContentReviewer-Agent**: בודק את הטיוטה. הוא בודק אם אורכה עולה על 200 מילים.
+3.  **ענף מותנה**:
+      * **אם אושר (`Yes`)**: זרימת העבודה ממשיכה אל ה- `Publisher-Agent`.
+      * **אם נדחה (`No`)**: זרימת העבודה נעצרת ומציגה את סיבת הדחייה.
+4.  **Publisher-Agent**: אם הטיוטה מאושרת, הסוכן הזה שומר את התוכן בקובץ Markdown.
 
-#### ניתוח יישום ב-Python
+#### ניתוח המימוש ב-Python
 
-בדוגמה זו משתמשים בפונקציה מותאמת אישית, `select_targets`, כדי ליישם את הלוגיקה התנאית. פונקציה זו מועברת ל-`add_multi_selection_edge_group` ומכוונת את ה-Workflow בהתבסס על השדה `review_result` מתפוקת הסוקר.
+דוגמה זו משתמשת בפונקציה מותאמת אישית, `select_targets`, למימוש הלוגיקה המותנית. פונקציה זו מועברת אל `add_multi_selection_edge_group` ומכוונת את זרימת העבודה בהתאם לשדה `review_result` בפלט של הבודק.
 
 ```python
 # 04.python-agent-framework-workflow-aifoundry-condition.ipynb
@@ -339,36 +365,35 @@ workflow = (
 )
 ```
 
-Executors מותאמים אישית כמו `to_reviewer_result` משמשים לניתוח פלט JSON מהסוכנים ולהמרתו לאובייקטים חזקים שהפונקציה יכולה לבדוק.
+מבצעים מותאמים אישית כמו `to_reviewer_result` משמשים לניתוח פלט ה-JSON מהסוכנים ולהמרתו לאובייקטים מטיפוס מוגדר, שפונקציית הבחירה יכולה לבדוק.
 
-#### ניתוח יישום ב-.NET (C#)
+#### .NET (C\#) ניתוח המימוש
 
-הגרסה ב-.NET משתמשת בגישה דומה עם פונקציית תנאי. מוגדר `Func<object?, bool>` כדי לבדוק את המאפיין `Result` של אובייקט `ReviewResult`.
+ב-.NET, המנסח משתמש בחיבור Grounding with Bing Search של הפרויקט. התשובה המובנית של הבודק הופכת ל- `ReviewResult`; תנאי קשת מטיפוס מוגדר בוחרים בין מפרסם Code Interpreter לבין הודעת תיקון.
 
 ```csharp
 // 04.dotnet-agent-framework-workflow-aifoundry-condition.ipynb
-
-// This function creates a lambda for the condition check
-public Func<object?, bool> GetCondition(string expectedResult) =>
-        reviewResult => reviewResult is ReviewResult review && review.Result == expectedResult;
 
 // The workflow is built with conditional edges
 var workflow = new WorkflowBuilder(draftExecutor)
             .AddEdge(draftExecutor, contentReviewerExecutor)
             // Add an edge to the publisher only if the review result is "Yes"
-            .AddEdge(contentReviewerExecutor, publishExecutor, condition: GetCondition(expectedResult: "Yes"))
+            .AddEdge<ReviewResult>(contentReviewerExecutor, publishExecutor, review => review?.Result == "Yes")
             // Add an edge to the reviewer feedback executor if the result is "No"
-            .AddEdge(contentReviewerExecutor, sendReviewerExecutor, condition: GetCondition(expectedResult: "No"))
+            .AddEdge<ReviewResult>(contentReviewerExecutor, sendReviewerExecutor, review => review?.Result == "No")
+            .WithOutputFrom(publishExecutor, sendReviewerExecutor)
             .Build();
 ```
 
-הפרמטר `condition` של שיטת `AddEdge` מאפשר ל-`WorkflowBuilder` ליצור מסלול הסתעפות. ה-Workflow יעקוב אחר ה-edge ל-`publishExecutor` רק אם התנאי `GetCondition(expectedResult: "Yes")` מחזיר true. אחרת, הוא יעקוב אחר המסלול ל-`sendReviewerExecutor`.
+רק `Yes` מגיע אל `publishExecutor`; `No` שולח את הסיבה ואת הטיוטה בחזרה לתיקון. המבצע של הבודק דוחה כל ערך אחר.
 
 ## סיכום
 
-Microsoft Agent Framework Workflow מספק בסיס חזק וגמיש לתזמור מערכות מורכבות מרובות סוכנים. באמצעות ארכיטקטורה מבוססת גרף ורכיבים מרכזיים, מפתחים יכולים לעצב וליישם Workflows מתוחכמים ב-Python וב-.NET. בין אם היישום שלך דורש עיבוד רציף פשוט, ביצוע מקבילי או לוגיקה תנאית דינמית, המסגרת מציעה את הכלים לבניית פתרונות AI חזקים, ניתנים להרחבה ובטוחים.
+Microsoft Agent Framework Workflow מספקת בסיס חזק וגמיש לתזמור מערכות מורכבות מרובות־סוכנים. באמצעות הארכיטקטורה מבוססת הגרף ורכיבי הליבה שלה, מפתחים יכולים לתכנן ולממש זרימות עבודה מתוחכמות גם ב-Python וגם ב-.NET. בין אם היישום שלכם דורש עיבוד רציף פשוט, ביצוע מקבילי או לוגיקה מותנית דינמית, המסגרת מספקת את הכלים לבניית פתרונות רבי־עוצמה, ניתנים להרחבה ובטוחים מבחינת טיפוסים, המבוססים על AI.
 
 ---
 
-**כתב ויתור**:  
-מסמך זה תורגם באמצעות שירות תרגום מבוסס AI [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עשויים להכיל שגיאות או אי דיוקים. המסמך המקורי בשפתו המקורית צריך להיחשב כמקור הסמכותי. עבור מידע קריטי, מומלץ להשתמש בתרגום מקצועי על ידי אדם. אנו לא נושאים באחריות לאי הבנות או לפרשנויות שגויות הנובעות משימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

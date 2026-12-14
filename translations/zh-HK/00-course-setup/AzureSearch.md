@@ -1,89 +1,108 @@
-# Azure AI Search 設置指南
+# Foundry IQ (Azure AI Search) 設定指南
 
-本指南將幫助您使用 Azure 入口網站設置 Azure AI Search。請按照以下步驟創建並配置您的 Azure AI Search 服務。
+本指南會為課程中的直接搜尋範例設定 Azure AI Search 服務和索引。目前的產品名稱是 **Foundry IQ (Azure AI Search)**。將索引連線為受管理的 Foundry 代理程式工具屬於另一項整合；請參閱 [Foundry IQ 工具指南](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search)。
 
 ## 先決條件
 
-在開始之前，請確保您具備以下條件：
+開始之前，請確保你具備以下項目：
 
-- 一個 Azure 訂閱。如果您尚未擁有 Azure 訂閱，可以在 [Azure 免費帳戶](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691) 創建一個免費帳戶。
+- Azure 訂用帳戶。如果你沒有 Azure 訂用帳戶，可以在 [Azure 免費帳戶](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691)建立免費帳戶。
 
-## 步驟 1：創建 Azure 儲存帳戶
+## 步驟 1：建立 Azure 儲存體帳戶
 
-1. 按照此指引 [創建 Azure 儲存帳戶](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal) 創建一個新的 Azure 儲存帳戶。
-   **注意**：請確保儲存帳戶類型為標準通用 V2。
+1. 按照此指示[建立 Azure 儲存體帳戶](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal)，以建立新的 Azure 儲存體帳戶。
+   <strong>注意</strong>：請確保儲存體帳戶類型為 Standard General Purpose V2。
 
-## 步驟 2：創建 Azure AI Search 服務
+## 步驟 2：建立 Foundry IQ (Azure AI Search) 服務
 
-1. 登錄 [Azure 入口網站](https://portal.azure.com/?wt.mc_id=studentamb_258691)。
-2. 在左側導航欄中，點擊 **創建資源**。
-3. 在搜索框中輸入 "Azure AI Search"，並從結果列表中選擇 **Azure AI Search**。
-4. 點擊 **創建** 按鈕。
-5. 在 **基本信息** 標籤中，提供以下信息：
-   - **訂閱**：選擇您的 Azure 訂閱。
-   - **資源組**：創建一個新的資源組或選擇現有的資源組。
-   - **資源名稱**：輸入您的搜索服務的唯一名稱。
-   - **地區**：選擇最接近您用戶的地區。
-   - **定價層**：選擇適合您需求的定價層。您可以從免費層開始進行測試。
-6. 點擊 **查看 + 創建**。
-7. 查看設置並點擊 **創建** 以創建搜索服務。
+1. 登入 [Azure 入口網站](https://portal.azure.com/?wt.mc_id=studentamb_258691)。
+2. 在左側導覽窗格中，按一下 <strong>建立資源</strong>。
+3. 在搜尋方塊中輸入「Azure AI Search」，然後從結果清單中選取 **Azure AI Search**。
+4. 按一下 <strong>建立</strong> 按鈕。
+5. 在 <strong>基本資料</strong> 索引標籤中，提供以下資訊：
+   - <strong>訂用帳戶</strong>：選取你的 Azure 訂用帳戶。
+   - <strong>資源群組</strong>：建立新的資源群組或選取現有的資源群組。
+   - <strong>資源名稱</strong>：輸入搜尋服務的唯一名稱。
+   - <strong>區域</strong>：選取最接近使用者的區域。
+   - <strong>定價層</strong>：選擇符合你需求的定價層。你可以先使用免費層進行測試。
+6. 按一下 **檢閱 + 建立**。
+7. 檢閱設定，然後按一下 <strong>建立</strong> 以建立搜尋服務。
 
-## 步驟 3：開始使用 Azure AI Search
+## 步驟 3：開始使用 Foundry IQ (Azure AI Search)
 
-1. 部署完成後，前往 Azure 入口網站中的搜索服務。
-2. 在搜索服務概覽面板中，複製 URL。它應該類似於 `https://<service-name>.search.windows.net`。
-3. 在設置 > 密鑰面板中，複製查詢密鑰。
-4. 按照 [快速入門指南](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) 中的步驟創建索引、上傳數據並執行搜索查詢。
+1. 部署完成後，在 Azure 入口網站中瀏覽至你的搜尋服務。
+2. 在搜尋服務概觀窗格中，複製 URL。格式應如下：`https://<service-name>.search.windows.net`。
+3. **（建議）** 按照下方步驟 4 所示，使用 Microsoft Entra ID (RBAC) 啟用無金鑰存取 — 無需金鑰。本指南中的範例會建立／更新索引和上載文件，因此需要 <strong>搜尋服務參與者</strong> 和 <strong>搜尋索引資料參與者</strong> 角色（若使用金鑰驗證，則需要 <strong>主要管理員金鑰</strong>，而非查詢金鑰）。只有在無法使用 RBAC 時，才開啟 **設定 > 金鑰** 窗格並複製 <strong>主要管理員金鑰</strong>。
+4. 按照[快速入門指南](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new)頁面中的步驟建立索引、上載資料並執行搜尋。
 
 ## 步驟 4：使用 Azure AI Search 工具
 
-Azure AI Search 可與多種工具集成，以增強您的搜索功能。您可以使用 Azure CLI、Python SDK、.NET SDK 和其他工具進行高級配置和操作。
+Azure AI Search 可與各種工具整合，以提升搜尋功能。你可以使用 Azure CLI、Python SDK、.NET SDK 和其他工具進行進階設定和操作。
 
 ### 使用 Azure CLI
 
-1. 按照 [安裝 Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli?wt.mc_id=studentamb_258691) 的指引安裝 Azure CLI。
-2. 使用以下命令登錄 Azure CLI：
+1. 按照 [安裝 Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli?wt.mc_id=studentamb_258691) 中的指示安裝 Azure CLI。
+2. 使用以下命令登入 Azure CLI：
 
    ```bash
    az login
    ```
-
-3. 將 Azure AI Search 實例的端點和 API 密鑰存儲到環境變量中。
+3. **（建議）使用 Microsoft Entra ID (RBAC) 啟用無金鑰存取：**
 
     ```bash
-    # zsh/bash
-    export AZURE_SEARCH_SERVICE_ENDPOINT=$(az search service show -g <resource-group> -n <service-name> --query "endpoint" -o tsv)
-    export AZURE_SEARCH_API_KEY=$(az search service admin-key list -g <resource-group> --search-service-name <service-name> --query "primaryKey" -o tsv)
+    az search service update --name <service-name> --resource-group <resource-group> --auth-options aadOrApiKey
+    az role assignment create --assignee <your-user-or-principal-id> --role "Search Service Contributor" --scope $(az search service show -g <resource-group> -n <service-name> --query id -o tsv)
+    az role assignment create --assignee <your-user-or-principal-id> --role "Search Index Data Contributor" --scope $(az search service show -g <resource-group> -n <service-name> --query id -o tsv)
+    # az search service show has no "endpoint" field; build the URL from the service name.
+    export AZURE_SEARCH_SERVICE_ENDPOINT="https://<service-name>.search.windows.net"
     ```
 
-    ```powershell
-    # PowerShell
-    $env:AZURE_SEARCH_SERVICE_ENDPOINT = az search service show -g <resource-group> -n <service-name> --query "endpoint" -o tsv
-    $env:AZURE_SEARCH_API_KEY = $(az search service admin-key list -g <resource-group> --search-service-name <service-name> --query "primaryKey" -o tsv)
-    ```
+    啟用 RBAC 後，下方的 Python 和 .NET SDK 範例會使用 `DefaultAzureCredential` 進行驗證，並在本機開發期間使用你的 `az login` 工作階段 — 無需管理員金鑰。請參閱[使用角色連線至 Azure AI Search](https://learn.microsoft.com/azure/search/search-security-rbac)。
+
+4. **（後備方案）使用金鑰驗證** — 只有在無法使用 RBAC 時，才同時儲存管理員金鑰：
+
+#### 將 Azure AI Search 執行個體的端點和 API 金鑰都儲存至環境變數。
+
+   * **zsh / bash**
+     ```bash
+     # az search service show has no "endpoint" field; build the URL from the service name.
+     export AZURE_SEARCH_SERVICE_ENDPOINT="https://<service-name>.search.windows.net"
+     export AZURE_SEARCH_API_KEY=$(az search admin-key show -g <resource-group> --service-name <service-name> --query "primaryKey" -o tsv)
+     ```
+
+   * **PowerShell**
+     ```powershell
+     # az search service show has no "endpoint" field; build the URL from the service name.
+     $env:AZURE_SEARCH_SERVICE_ENDPOINT = "https://<service-name>.search.windows.net"
+     $env:AZURE_SEARCH_API_KEY = $(az search admin-key show -g <resource-group> --service-name <service-name> --query "primaryKey" -o tsv)
+     ```
 
 ### 使用 Python SDK
 
-1. 安裝 Azure Cognitive Search 的 Python 客戶端庫：
+1. 安裝適用於 Python 的 Azure Cognitive Search 用戶端程式庫和 Azure Identity：
 
    ```bash
-   pip install azure-search-documents
+   pip install azure-search-documents azure-identity
    ```
 
-2. 使用以下 Python 代碼創建索引並上傳文檔：
+2. 使用以下 Python 程式碼建立索引並上載文件：
 
     ```python
     import os
-    from azure.core.credentials import AzureKeyCredential
+    from azure.identity import DefaultAzureCredential
     from azure.search.documents import SearchClient
     from azure.search.documents.indexes import SearchIndexClient
     from azure.search.documents.indexes.models import SearchIndex, SimpleField, edm
 
     service_endpoint = os.getenv("AZURE_SEARCH_SERVICE_ENDPOINT")
-    api_key = os.getenv("AZURE_SEARCH_API_KEY")
     index_name = "sample-index"
 
-    credential = AzureKeyCredential(api_key)
+    # Keyless (recommended): uses your `az login` identity via Entra ID RBAC.
+    # Requires the "Search Service Contributor" and "Search Index Data Contributor" roles.
+    credential = DefaultAzureCredential()
+    # Fallback (key-based auth):
+    # from azure.core.credentials import AzureKeyCredential
+    # credential = AzureKeyCredential(os.getenv("AZURE_SEARCH_API_KEY"))
     index_client = SearchIndexClient(service_endpoint, credential)
 
     fields = [
@@ -107,66 +126,31 @@ Azure AI Search 可與多種工具集成，以增強您的搜索功能。您可�
 
 ### 使用 .NET SDK
 
-1. 運行以下命令創建索引並上傳文檔：
+1. 使用 .NET 10 SDK，執行以下命令以建立索引並上載文件：
 
     ```bash
     dotnet run ./AzureSearch.cs
     ```
 
-2. 以下是 `AzureSearch.cs` 的 .NET 代碼：
+    .NET 範例使用 `DefaultAzureCredential`，在本機開發期間可透過 `az login` 使用 Azure CLI 登入工作階段。
 
-    ```csharp
-    #:package Azure.Search.Documents@11.*
-    #:property PublishAot=false
+2. 請參閱 [AzureSearch.cs](../../../00-course-setup/AzureSearch.cs)，了解已固定版本的套件、索引結構描述、文件上載及選用的金鑰驗證。
 
-    using Azure;
-    using Azure.Search.Documents;
-    using Azure.Search.Documents.Indexes;
-    using Azure.Search.Documents.Indexes.Models;
+如需更詳細的資訊，請參閱以下文件：
 
-    var serviceEndpoint = new Uri(Environment.GetEnvironmentVariable("AZURE_SEARCH_SERVICE_ENDPOINT")!);
-    var apiKey = Environment.GetEnvironmentVariable("AZURE_SEARCH_API_KEY")!;
-    var indexName = "sample-index";
-
-    var credential = new AzureKeyCredential(apiKey);
-    var indexClient = new SearchIndexClient(serviceEndpoint, credential);
-
-    var fields = new List<SearchField>()
-    {
-        new SimpleField("id", SearchFieldDataType.String) { IsKey = true },
-        new SearchableField("content")
-    };
-
-    var index = new SearchIndex(name: indexName, fields: fields);
-
-    var response = await indexClient.CreateOrUpdateIndexAsync(index);
-    Console.WriteLine($"Index '{response.Value.Name}' ready.");
-
-    var searchClient = new SearchClient(serviceEndpoint, indexName, credential);
-
-    var documents = new[]
-    {
-        new { id = "1", content = "Hello world" },
-        new { id = "2", content = "Azure Cognitive Search" }
-    };
-
-    var result = await searchClient.UploadDocumentsAsync(documents);
-    Console.WriteLine($"Uploaded {result.Value.Results.Count} documents to index '{response.Value.Name}'.");
-    ```
-
-如需更詳細的信息，請參考以下文檔：
-
-- [創建 Azure Cognitive Search 服務](https://learn.microsoft.com/azure/search/search-create-service-portal?wt.mc_id=studentamb_258691)
-- [開始使用 Azure Cognitive Search](https://learn.microsoft.com/azure/search/search-get-started-portal?wt.mc_id=studentamb_258691)
-- [Azure AI Search 工具](https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-ai-search?tabs=azurecli%2Cpython&pivots=code-examples?wt.mc_id=studentamb_258691)
+- [建立 Foundry IQ (Azure AI Search) 服務](https://learn.microsoft.com/azure/search/search-create-service-portal)
+- [開始使用 Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/search-get-started-portal)
+- [適用於代理程式的 Foundry IQ (Azure AI Search) 工具](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search)
 
 ## 結論
 
-您已成功使用 Azure 入口網站設置 Azure AI Search 並集成工具。現在，您可以探索 Azure AI Search 的更多高級功能和能力，以提升您的搜索解決方案。
+你已成功使用 Azure 入口網站設定 Azure AI Search，並整合相關工具。現在，你可以探索 Azure AI Search 的更多進階功能和能力，以提升你的搜尋方案。
 
-如需進一步協助，請訪問 [Azure Cognitive Search 文檔](https://learn.microsoft.com/azure/search/?wt.mc_id=studentamb_258691)。
+如需進一步協助，請瀏覽 [Foundry IQ (Azure AI Search) 文件](https://learn.microsoft.com/azure/search/)。
 
 ---
 
-**免責聲明**：  
-此文件已使用人工智能翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要信息，建議使用專業人工翻譯。我們不對因使用此翻譯而引起的任何誤解或誤釋承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

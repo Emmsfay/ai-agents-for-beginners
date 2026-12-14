@@ -1,40 +1,40 @@
-# 🎨 Agenttiset suunnittelumallit GitHub-mallien kanssa (.NET)
+# 🎨 Agenttisuunnittelun mallit Microsoft Foundryn avulla (Responses API) (.NET)
 
 ## 📋 Oppimistavoitteet
 
-Tämä esimerkki esittelee yritystason suunnittelumalleja älykkäiden agenttien rakentamiseen Microsoft Agent Frameworkin avulla .NET-ympäristössä, integroituna GitHub-malleihin. Opit ammattimaisia malleja ja arkkitehtuurilähestymistapoja, jotka tekevät agenteista tuotantovalmiita, helposti ylläpidettäviä ja skaalautuvia.
+Tämä esimerkki esittelee yritystason suunnittelumalleja älykkäiden agenttien rakentamiseen .NETissä Microsoft Agent Frameworkin avulla ja integroimiseen Microsoft Foundryyn (Responses API). Opit ammattimaisia malleja ja arkkitehtuuritapoja, joiden avulla agenteista tulee tuotantovalmiita, ylläpidettäviä ja skaalautuvia.
 
 ### Yritystason suunnittelumallit
 
-- 🏭 **Tehdasmalli**: Vakioitu agenttien luonti riippuvuuksien injektoinnilla
-- 🔧 **Rakentajamalli**: Sujuva agenttien konfigurointi ja asennus
-- 🧵 **Säikeiden turvallisuusmallit**: Samanaikainen keskustelujen hallinta
-- 📋 **Repositoriomalli**: Järjestelmällinen työkalujen ja kyvykkyyksien hallinta
+- 🏭 **Factory-malli**: Agenttien yhdenmukainen luominen riippuvuusinjektion avulla
+- 🔧 **Builder-malli**: Agenttien sujuva määritys ja käyttöönotto
+- 🧵 **Säieturvalliset mallit**: Samanaikaisten keskustelujen hallinta
+- 📋 **Repository-malli**: Työkalujen ja ominaisuuksien järjestelmällinen hallinta
 
-## 🎯 .NET-spesifiset arkkitehtuuriedut
+## 🎯 .NET-kohtaiset arkkitehtuuriedut
 
-### Yritysominaisuudet
+### Yritystason ominaisuudet
 
-- **Vahva tyypitys**: Kääntöaikainen validointi ja IntelliSense-tuki
-- **Riippuvuuksien injektointi**: Sisäänrakennettu DI-kontainerin integrointi
-- **Konfiguraation hallinta**: IConfiguration- ja Options-mallit
-- **Async/Await**: Ensiluokkainen asynkroninen ohjelmointituki
+- **Vahva tyypitys**: Käännösaikainen validointi ja IntelliSense-tuki
+- **Riippuvuusinjektio**: Sisäänrakennettu DI-säilöintegraatio
+- **Määritysten hallinta**: IConfiguration- ja Options-mallit
+- **Async/Await**: Ensiluokkainen tuki asynkroniselle ohjelmoinnille
 
 ### Tuotantovalmiit mallit
 
-- **Lokitusintegraatio**: ILogger ja rakenteellinen lokitustuki
-- **Terveystarkistukset**: Sisäänrakennettu seuranta ja diagnostiikka
-- **Konfiguraation validointi**: Vahva tyypitys ja data-anotaatiot
-- **Virheenkäsittely**: Rakenteellinen poikkeusten hallinta
+- **Lokituksen integrointi**: ILogger- ja rakenteisen lokituksen tuki
+- **Kuntotarkistukset**: Sisäänrakennettu valvonta ja diagnostiikka
+- **Määritysten validointi**: Vahva tyypitys tietomerkintöjen avulla
+- **Virheenkäsittely**: Jäsennelty poikkeusten hallinta
 
 ## 🔧 Tekninen arkkitehtuuri
 
-### Keskeiset .NET-komponentit
+### .NETin ydinkomponentit
 
-- **Microsoft.Extensions.AI**: Yhtenäiset AI-palvelujen abstraktiot
+- **Microsoft.Extensions.AI**: Yhtenäiset tekoälypalveluiden abstraktiot
 - **Microsoft.Agents.AI**: Yritystason agenttien orkestrointikehys
-- **GitHub-mallien integrointi**: Suorituskykyiset API-asiakasmallit
-- **Konfiguraatiojärjestelmä**: appsettings.json ja ympäristöintegraatio
+- **Microsoft Foundry (Responses API)**: Tehokkaat API-asiakasmallit
+- **Määritysjärjestelmä**: appsettings.json- ja ympäristöintegraatio
 
 ### Suunnittelumallien toteutus
 
@@ -46,105 +46,110 @@ graph LR
     D --> E[AI Agent]
 ```
 
-## 🏗️ Esitetyt yritysmallit
+## 🏗️ Esiteltävät yritystason mallit
 
 ### 1. **Luontimallit**
 
-- **Agenttitehdas**: Keskitetty agenttien luonti johdonmukaisella konfiguraatiolla
-- **Rakentajamalli**: Sujuva API monimutkaiseen agenttien konfigurointiin
-- **Singleton-malli**: Jaettujen resurssien ja konfiguraation hallinta
-- **Riippuvuuksien injektointi**: Löyhä kytkentä ja testattavuus
+- **Agent Factory**: Agenttien keskitetty luominen yhdenmukaisilla määrityksillä
+- **Builder-malli**: Sujuva API agenttien monimutkaiseen määritykseen
+- **Singleton-malli**: Jaetut resurssit ja määritysten hallinta
+- **Riippuvuusinjektio**: Löyhä kytkentä ja testattavuus
 
-### 2. **Käyttäytymismallit**
+### 2. **Toimintamallit**
 
-- **Strategiamalli**: Vaihdettavat työkalujen suoritusstrategiat
-- **Komento-malli**: Kapseloidut agenttitoiminnot undo/redo-toiminnolla
-- **Havainnoijamalli**: Tapahtumapohjainen agenttien elinkaaren hallinta
-- **Template Method**: Vakioidut agenttien suoritusprosessit
+- **Strategy-malli**: Vaihdettavissa olevat työkalujen suoritustavat
+- **Command-malli**: Kapseloidut agenttitoiminnot, joissa on kumoa- ja tee uudelleen -toiminnot
+- **Observer-malli**: Tapahtumapohjainen agentin elinkaaren hallinta
+- **Template Method -malli**: Agenttien suoritusprosessien yhdenmukaistaminen
 
 ### 3. **Rakennemallit**
 
-- **Adapterimalli**: GitHub-mallien API-integraatiokerros
-- **Dekoraattorimalli**: Agenttien kyvykkyyksien parantaminen
-- **Fasadi-malli**: Yksinkertaistetut agenttien vuorovaikutusrajapinnat
-- **Proxymalli**: Viivästetty lataus ja välimuisti suorituskyvyn parantamiseksi
+- **Adapter-malli**: Microsoft Foundryn (Responses API) integrointikerros
+- **Decorator-malli**: Agentin ominaisuuksien laajentaminen
+- **Facade-malli**: Yksinkertaistetut agenttien vuorovaikutusrajapinnat
+- **Proxy-malli**: Laiska lataus ja välimuistitus suorituskyvyn parantamiseksi
 
-## 📚 .NET-suunnitteluperiaatteet
+## 📚 .NETin suunnitteluperiaatteet
 
 ### SOLID-periaatteet
 
-- **Yksi vastuualue**: Jokaisella komponentilla on yksi selkeä tarkoitus
-- **Avoin/Suljettu**: Laajennettavissa ilman muutoksia
-- **Liskovin korvausperiaate**: Rajapintapohjaiset työkalutoteutukset
-- **Rajapinnan erottelu**: Keskittyneet, yhtenäiset rajapinnat
-- **Riippuvuuksien inversio**: Riippuvuus abstraktioista, ei konkreettisista toteutuksista
+- **Yksi vastuu**: Jokaisella komponentilla on yksi selkeä tarkoitus
+- **Avoin/suljettu**: Laajennettavissa ilman muutoksia
+- **Liskovin korvausperiaate**: Rajapintoihin perustuvat työkalutoteutukset
+- **Rajapintojen eriyttäminen**: Rajatut ja yhtenäiset rajapinnat
+- **Riippuvuuksien kääntäminen**: Riippuvuus abstraktioista, ei konkreettisista toteutuksista
 
 ### Puhdas arkkitehtuuri
 
-- **Domain-kerros**: Keskeiset agentti- ja työkaluabstraktiot
+- **Toimialuekerros**: Agenttien ja työkalujen keskeiset abstraktiot
 - **Sovelluskerros**: Agenttien orkestrointi ja työnkulut
-- **Infrastruktuurikerros**: GitHub-mallien integrointi ja ulkoiset palvelut
-- **Esityskerros**: Käyttäjävuorovaikutus ja vastausten muotoilu
+- **Infrastruktuurikerros**: Microsoft Foundryn (Responses API) integrointi ja ulkoiset palvelut
+- **Esityskerros**: Käyttäjän vuorovaikutus ja vastausten muotoilu
 
-## 🔒 Yritystason näkökohdat
+## 🔒 Yritystason huomioitavaa
 
-### Turvallisuus
+### Tietoturva
 
-- **Tunnusten hallinta**: Turvallinen API-avainten käsittely IConfigurationin avulla
-- **Syötteen validointi**: Vahva tyypitys ja data-anotaatiot
-- **Tulosten puhdistus**: Turvallinen vastausten käsittely ja suodatus
-- **Auditointilokitus**: Kattava toimintojen seuranta
+- **Tunnistetietojen hallinta**: API-avainten turvallinen käsittely IConfigurationin avulla
+- **Syötteiden validointi**: Vahva tyypitys ja tietomerkintöihin perustuva validointi
+- **Tulosteiden puhdistaminen**: Vastausten turvallinen käsittely ja suodatus
+- **Tarkastuslokitus**: Kattava toimintojen seuranta
 
 ### Suorituskyky
 
-- **Asynkroniset mallit**: Ei-blokkaavat I/O-toiminnot
-- **Yhteyspoolaus**: Tehokas HTTP-asiakashallinta
-- **Välimuisti**: Vastausten välimuisti suorituskyvyn parantamiseksi
-- **Resurssien hallinta**: Asianmukainen hävitys ja siivousmallit
+- **Asynkroniset mallit**: Estämättömät I/O-toiminnot
+- **Yhteyksien yhdistäminen**: HTTP-asiakkaiden tehokas hallinta
+- **Välimuistitus**: Vastausten välimuistitus suorituskyvyn parantamiseksi
+- **Resurssien hallinta**: Asianmukaiset vapautus- ja siivousmallit
 
 ### Skaalautuvuus
 
-- **Säikeiden turvallisuus**: Samanaikainen agenttien suorituskyky
-- **Resurssipoolaus**: Tehokas resurssien hyödyntäminen
-- **Kuormanhallinta**: Nopeusrajoitukset ja paineenhallinta
-- **Seuranta**: Suorituskykymittarit ja terveystarkistukset
+- **Säieturvallisuus**: Samanaikaisen agenttien suorituksen tuki
+- **Resurssien yhdistäminen**: Resurssien tehokas käyttö
+- **Kuormituksen hallinta**: Nopeusrajoitukset ja taustapaineen käsittely
+- **Valvonta**: Suorituskykymittarit ja kuntotarkistukset
 
-## 🚀 Tuotantokäyttöön ottaminen
+## 🚀 Tuotantoon käyttöönotto
 
-- **Konfiguraation hallinta**: Ympäristökohtaiset asetukset
-- **Lokitusstrategia**: Rakenteellinen lokitus korrelaatio-ID:illä
-- **Virheenkäsittely**: Globaali poikkeusten hallinta ja asianmukainen palautuminen
-- **Seuranta**: Application Insights ja suorituskykylaskurit
-- **Testaus**: Yksikkötestit, integraatiotestit ja kuormitustestauksen mallit
+- **Määritysten hallinta**: Ympäristökohtaiset asetukset
+- **Lokitusstrategia**: Rakenteinen lokitus korrelaatiotunnisteiden avulla
+- **Virheenkäsittely**: Poikkeusten globaali käsittely ja asianmukainen palautuminen
+- **Valvonta**: Sovelluksen suorituskykyhavainnot ja suorituskykylaskurit
+- **Testaus**: Yksikkötestit, integraatiotestit ja kuormitustestausmallit
 
-Valmiina rakentamaan yritystason älykkäitä agentteja .NET-ympäristössä? Suunnitellaan jotain kestävää! 🏢✨
+Oletko valmis rakentamaan yritystason älykkäitä agentteja .NETillä? Suunnitellaan jotain kestävää! 🏢✨
 
 ## 🚀 Aloittaminen
 
-### Esivaatimukset
+Tämän esimerkin agentit suoritetaan prosessin sisällä. Ne kutsuvat projektin Responses APIa mallin päättelyä varten; ne eivät ole Foundryyn rekisteröityjä agenttiversioita. Kiinnitetyt SDK-paketit merkitsevät osan Responses- ja työkalutyypeistä kokeellisiksi; esimerkit ottavat kyseiset diagnostiikat käyttöön erikseen.
+
+### Edellytykset
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) tai uudempi
-- [GitHub Models API -pääsytunnus](https://docs.github.com/github-models/github-models-at-scale/using-your-own-api-keys-in-github-models)
+- [Azure-tilaus](https://azure.microsoft.com/free/), jossa on Microsoft Foundry -projekti ja Responses-rajapintaa tukeva mallin käyttöönotto
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — kirjaudu sisään komennolla `az login`
 
 ### Vaaditut ympäristömuuttujat
 
 ```bash
 # zsh/bash
-export GH_TOKEN=<your_github_token>
-export GH_ENDPOINT=https://models.github.ai/inference
-export GH_MODEL_ID=openai/gpt-5-mini
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ```powershell
 # PowerShell
-$env:GH_TOKEN = "<your_github_token>"
-$env:GH_ENDPOINT = "https://models.github.ai/inference"
-$env:GH_MODEL_ID = "openai/gpt-5-mini"
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ### Esimerkkikoodi
 
-Koodiesimerkin suorittamiseksi,
+Koodiesimerkin suorittaminen:
 
 ```bash
 # zsh/bash
@@ -152,146 +157,17 @@ chmod +x ./03-dotnet-agent-framework.cs
 ./03-dotnet-agent-framework.cs
 ```
 
-Tai käyttämällä dotnet CLI:tä:
+Tai dotnet CLI:n avulla:
 
 ```bash
 dotnet run ./03-dotnet-agent-framework.cs
 ```
 
-Katso [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) täydellinen koodi.
-
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-
-using System.ClientModel;
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using OpenAI;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Extract configuration from environment variables
-// Retrieve the GitHub Models API endpoint, defaults to https://models.github.ai/inference if not specified
-// Retrieve the model ID, defaults to openai/gpt-5-mini if not specified
-// Retrieve the GitHub token for authentication, throws exception if not specified
-var github_endpoint = Environment.GetEnvironmentVariable("GH_ENDPOINT") ?? "https://models.github.ai/inference";
-var github_model_id = Environment.GetEnvironmentVariable("GH_MODEL_ID") ?? "openai/gpt-5-mini";
-var github_token = Environment.GetEnvironmentVariable("GH_TOKEN") ?? throw new InvalidOperationException("GH_TOKEN is not set.");
-
-// Configure OpenAI Client Options
-// Create configuration options to point to GitHub Models endpoint
-// This redirects OpenAI client calls to GitHub's model inference service
-var openAIOptions = new OpenAIClientOptions()
-{
-    Endpoint = new Uri(github_endpoint)
-};
-
-// Initialize OpenAI Client with GitHub Models Configuration
-// Create OpenAI client using GitHub token for authentication
-// Configure it to use GitHub Models endpoint instead of OpenAI directly
-var openAIClient = new OpenAIClient(new ApiKeyCredential(github_token), openAIOptions);
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Initialize complete agent pipeline: OpenAI client → Chat client → AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = openAIClient
-    .GetChatClient(github_model_id)
-    .CreateAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Thread for Context Management
-// Initialize a new conversation thread to maintain context across multiple interactions
-// Threads enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-AgentThread thread = agent.GetNewThread();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the thread parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation threads and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
+Katso täydellinen koodi kohdasta [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs).
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Tärkeissä tiedoissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

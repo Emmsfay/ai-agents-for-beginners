@@ -1,34 +1,34 @@
 #!/usr/bin/dotnet run
-#:package Microsoft.Extensions.AI@9.9.1
-#:package Microsoft.Agents.AI.OpenAI@1.0.0-preview.251001.3
-#:package Microsoft.Agents.AI@1.0.0-preview.251001.3
-#:package DotNetEnv@3.1.1
+#:package Azure.AI.Projects@3.0.0
+#:package Azure.Identity@1.21.0
+#:package Microsoft.Extensions.AI.OpenAI@10.11.0
+#:package Microsoft.Agents.AI@1.28.0
+#:package DotNetEnv@3.2.0
+#:property PublishAot=false
 
 using System;
-using System.ClientModel;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Microsoft.Extensions.AI;
 using Microsoft.Agents.AI;
-using OpenAI;
+using Azure.AI.Projects;
+using Azure.Identity;
 using DotNetEnv;
 
 // Load environment variables from .env file
-Env.Load("../../../.env");
+Env.NoClobber().TraversePath().Load();
 
-// Get environment configuration
-var github_endpoint = Environment.GetEnvironmentVariable("GITHUB_ENDPOINT") ?? throw new InvalidOperationException("GITHUB_ENDPOINT is not set.");
-var github_model_id = Environment.GetEnvironmentVariable("GITHUB_MODEL_ID") ?? "gpt-4o-mini";
-var github_token = Environment.GetEnvironmentVariable("GITHUB_TOKEN") ?? throw new InvalidOperationException("GITHUB_TOKEN is not set.");
+// Use the Microsoft Foundry project endpoint, not the resource or deployment URL.
+var projectEndpoint = Environment.GetEnvironmentVariable("AZURE_AI_PROJECT_ENDPOINT")
+    ?? throw new InvalidOperationException("AZURE_AI_PROJECT_ENDPOINT is not set.");
+var deployment = Environment.GetEnvironmentVariable("AZURE_AI_MODEL_DEPLOYMENT_NAME")
+    ?? throw new InvalidOperationException("AZURE_AI_MODEL_DEPLOYMENT_NAME is not set.");
 
-// Configure OpenAI client options
-var openAIOptions = new OpenAIClientOptions()
-{
-    Endpoint = new Uri(github_endpoint)
-};
-
-// Create OpenAI client
-var openAIClient = new OpenAIClient(new ApiKeyCredential(github_token), openAIOptions);
+var project = new AIProjectClient(new Uri(projectEndpoint), new AzureCliCredential());
+// The pinned SDKs mark the Responses adapters experimental.
+#pragma warning disable AAIP002, OPENAI001
+var chatClient = project.ProjectOpenAIClient.GetProjectResponsesClientForModel(deployment).AsIChatClient(deployment);
+#pragma warning restore AAIP002, OPENAI001
 
 // Define agent configuration
 const string AGENT_NAME = "TravelPlanAgent";
@@ -44,21 +44,25 @@ const string AGENT_INSTRUCTIONS = @"You are an planner agent.
     - DefaultAgent: For handling general request";
 
 // Configure agent with structured output
-ChatClientAgentOptions agentOptions = new(name: AGENT_NAME, instructions: AGENT_INSTRUCTIONS)
+ChatClientAgentOptions agentOptions = new()
 {
+    Name = AGENT_NAME,
     ChatOptions = new()
     {
+        Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
-            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
+            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan), inferenceOptions: new()
+            {
+                TransformOptions = new() { DisallowAdditionalProperties = true, RequireAllProperties = true }
+            }),
             schemaName: "TravelPlan",
             schemaDescription: "Travel Plan with main_task and subtasks")
     }
 };
 
 // Create AI agent
-AIAgent agent = new OpenAIClient(new ApiKeyCredential(github_token), openAIOptions)
-    .GetChatClient(github_model_id)
-    .CreateAIAgent(agentOptions);
+AIAgent agent = chatClient
+    .AsAIAgent(agentOptions);
 
 // Execute planning request
 Console.WriteLine(await agent.RunAsync("Create a travel plan for a family of 4, with 2 kids, from Singapore to Melbourne"));

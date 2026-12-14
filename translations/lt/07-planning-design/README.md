@@ -1,55 +1,55 @@
-[![Planning Design Pattern](../../../translated_images/lt/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
+[![Planavimo projektavimo šablonas](../../../translated_images/lt/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
 
 > _(Spustelėkite aukščiau esantį paveikslėlį, kad peržiūrėtumėte šios pamokos vaizdo įrašą)_
 
-# Planavimo modelis
+# Planavimo projektavimas
 
 ## Įvadas
 
 Šioje pamokoje aptarsime
 
-* Aiškaus bendro tikslo apibrėžimą ir sudėtingos užduoties suskaidymą į valdomas užduotis.
-* Struktūruoto atsakymo naudojimą patikimesniems ir mašininiam apdorojimui pritaikytiems rezultatams.
-* Įvykiais grindžiamo požiūrio taikymą dinamiškoms užduotims ir netikėtiems įvestims valdyti.
+* Aiškaus bendro tikslo apibrėžimą ir sudėtingos užduoties suskaidymą į įveikiamas užduotis.
+* Struktūrizuotos išvesties naudojimą, kad atsakymai būtų patikimesni ir nuskaitomi kompiuteriu.
+* Įvykiais pagrįsto metodo taikymą dinaminėms užduotims ir netikėtoms įvestims apdoroti.
 
 ## Mokymosi tikslai
 
-Pabaigę šią pamoką, suprasite:
+Baigę šią pamoką, suprasite, kaip:
 
-* Kaip identifikuoti ir nustatyti bendrą tikslą AI agentui, kad jis aiškiai žinotų, ką reikia pasiekti.
-* Kaip suskaidyti sudėtingą užduotį į valdomas pogrupes ir jas organizuoti į logišką seką.
-* Kaip aprūpinti agentus tinkamais įrankiais (pvz., paieškos arba duomenų analizės įrankiais), nuspręsti kada ir kaip juos naudoti, bei kaip valdyti netikėtas situacijas.
-* Kaip įvertinti pogrupių rezultatus, matuoti veiksmingumą ir iteruoti veiksmus galutiniam rezultatui pagerinti.
+* Nustatyti bendrą AI agento tikslą ir užtikrinti, kad jis aiškiai žinotų, ką reikia pasiekti.
+* Suskaidyti sudėtingą užduotį į įveikiamas smulkesnes užduotis ir išdėstyti jas logiška seka.
+* Aprūpinti agentus tinkamais įrankiais (pvz., paieškos arba duomenų analizės įrankiais), nuspręsti, kada ir kaip juos naudoti, ir spręsti iškylančias netikėtas situacijas.
+* Įvertinti smulkesnių užduočių rezultatus, pamatuoti našumą ir kartoti veiksmus, kad būtų pagerintas galutinis rezultatas.
 
 ## Bendro tikslo apibrėžimas ir užduoties suskaidymas
 
-![Defining Goals and Tasks](../../../translated_images/lt/defining-goals-tasks.d70439e19e37c47a.webp)
+![Tikslų ir užduočių apibrėžimas](../../../translated_images/lt/defining-goals-tasks.d70439e19e37c47a.webp)
 
-Dauguma realaus pasaulio užduočių yra pernelyg sudėtingos, kad jas būtų galima įvykdyti vienu žingsniu. AI agentui reikia glausto tikslo, kuris nukreiptų jo planavimą ir veiksmus. Pavyzdžiui, apgalvokite tikslą:
+Dauguma realaus pasaulio užduočių yra pernelyg sudėtingos, kad jas būtų galima atlikti vienu žingsniu. AI agentui reikia glausto tikslo, kuris padėtų planuoti ir veikti. Pavyzdžiui, apsvarstykite šį tikslą:
 
-    „Sukurkite 3 dienų kelionės maršrutą.“
+    "Generate a 3-day travel itinerary."
 
-Nors tai paprasta išsakyti, reikia jį patikslinti. Kuo aiškesnis tikslas, tuo geriau agentas (ir jo bendradarbiai) gali susikoncentruoti į tinkamo rezultato pasiekimą, pvz., sukurti išsamų maršrutą su skrydžių pasirinkimais, viešbučių rekomendacijomis ir veiklų pasiūlymais.
+Nors jį paprasta suformuluoti, jį vis tiek reikia patikslinti. Kuo aiškesnis tikslas, tuo geriau agentas (ir visi su juo bendradarbiaujantys žmonės) gali sutelkti dėmesį į tinkamo rezultato siekimą, pavyzdžiui, parengti išsamų kelionės planą su skrydžių pasirinkimais, viešbučių rekomendacijomis ir veiklos pasiūlymais.
 
-### Užduoties suskaidymas
+### Užduočių skaidymas
 
-Didelės ar sudėtingos užduotys tampa valdomesnės, kai jos suskaidomos į mažesnes, tikslingas pogrupes.
-Kelionės maršruto pavyzdyje tikslą galite suskaidyti į:
+Didelės arba sudėtingos užduotys tampa lengviau įveikiamos, kai suskaidomos į mažesnes, tikslo siekiančias užduotis.
+Kelionės plano pavyzdyje tikslą būtų galima suskaidyti į:
 
-* Skrydžių užsakymas
-* Viešbučių užsakymas
+* Skrydžio užsakymas
+* Viešbučio užsakymas
 * Automobilio nuoma
-* Asmeninimas
+* Pritaikymas pagal asmeninius poreikius
 
-Kiekvieną pogrupį gali vykdyti specializuoti agentai arba procesai. Vienas agentas gali specializuotis paieškoje geriausių skrydžių pasiūlymų, kitas – viešbučių užsakymuose ir t. t. Koordinuojantis ar „žemesnio lygio“ agentas gali sujungti šiuos rezultatus į vientisą maršrutą galutiniam vartotojui.
+Tada kiekvieną smulkesnę užduotį gali atlikti jai skirti agentai arba procesai. Vienas agentas gali specializuotis ieškodamas geriausių skrydžių pasiūlymų, kitas – užsakydamas viešbučius ir t. t. Koordinuojantis arba „žemesnės grandies“ agentas gali sujungti šiuos rezultatus į vientisą kelionės planą galutiniam naudotojui.
 
-Šis modulinis požiūris leidžia palaipsniui tobulinti sistemą. Pavyzdžiui, galite pridėti specializuotus agentus maisto rekomendacijoms ar vietinėms veikloms ir pamažu patobulinti maršrutą.
+Šis modulinis metodas taip pat leidžia palaipsniui tobulinti sprendimą. Pavyzdžiui, galėtumėte pridėti specializuotų agentų, kurie teiktų maisto rekomendacijas arba pasiūlymus dėl vietinių veiklų, ir laikui bėgant tobulinti kelionės planą.
 
-### Struktūruotas atsakymas
+### Struktūrizuota išvestis
 
-Dideli kalbos modeliai (LLM) gali generuoti struktūruotą atsakymą (pvz., JSON), kurį lengviau analizuoja ir apdoroja vėlesni agentai ar paslaugos. Tai ypač naudinga daugiagentėje aplinkoje, kur užduotys gali būti vykdomos gavus planavimo rezultatą.
+Dideli kalbos modeliai (LLM) gali generuoti struktūrizuotą išvestį (pvz., JSON), kurią žemesnės grandies agentams ar paslaugoms lengviau išanalizuoti ir apdoroti. Tai ypač naudinga kelių agentų aplinkoje, kurioje šias užduotis galime vykdyti gavę planavimo išvestį.
 
-Žemiau pateiktas Python kodo fragmentas demonstruoja, kaip paprastas planavimo agentas suskaido tikslą į pogrupes ir generuoja struktūruotą planą:
+Toliau pateiktas Python kodo fragmentas parodo paprastą planavimo agentą, kuris suskaido tikslą į smulkesnes užduotis ir sugeneruoja struktūrizuotą planą:
 
 ```python
 from pydantic import BaseModel
@@ -59,7 +59,7 @@ import json
 import os
 from typing import Optional
 from pprint import pprint
-from agent_framework.azure import AzureAIProjectAgentProvider
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
 class AgentEnum(str, Enum):
@@ -71,19 +71,23 @@ class AgentEnum(str, Enum):
     DefaultAgent = "default_agent"
     GroupChatManager = "group_chat_manager"
 
-# Kelionės použduoties modelis
+# Travel SubTask Model
 class TravelSubTask(BaseModel):
     task_details: str
-    assigned_agent: AgentEnum  # norime priskirti užduotį agentui
+    assigned_agent: AgentEnum  # we want to assign the task to the agent
 
 class TravelPlan(BaseModel):
     main_task: str
     subtasks: List[TravelSubTask]
     is_greeting: bool
 
-provider = AzureAIProjectAgentProvider(credential=AzureCliCredential())
+provider = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
 
-# Apibrėžti naudotojo žinutę
+# Define the user message
 system_prompt = """You are a planner agent.
     Your job is to decide which agents to run based on the user's request.
     Provide your response in JSON format with the following structure:
@@ -107,17 +111,17 @@ response_content = response.output_text
 pprint(json.loads(response_content))
 ```
 
-### Planavimo agentas su daugiagentine orkestracija
+### Planavimo agentas su kelių agentų orkestravimu
 
-Šiame pavyzdyje Semantinis maršrutizavimo agentas gauna naudotojo užklausą (pvz., „Man reikia viešbučio plano mano kelionei.“).
+Šiame pavyzdyje semantinio maršrutizavimo agentas gauna naudotojo užklausą (pvz., „Man reikia kelionės viešbučių plano.“).
 
-Planavimo agentas tada:
+Tada planuotojas:
 
-* Gautas viešbučio planas: gauna naudotojo pranešimą ir, remdamasis sistemos užklausa (kuriame pateikiama informacija apie galimus agentus), generuoja struktūruotą kelionės planą.
-* Išnagrinėja agentus ir jų įrankius: agentų registras saugo agentų sąrašą (pvz., skrydžiams, viešbučiams, automobilių nuomai ir veikloms) kartu su jų teikiamomis funkcijomis ar įrankiais.
-* Nukreipia planą atitinkamiems agentams: priklausomai nuo pogrupių skaičiaus, planuotojas pranešimą tiesiogiai siunčia specializuotam agentui (vienos užduoties scenarijai) arba koordinuoja per grupinio pokalbio valdytoją, jei veikia keli agentai.
-* Apibendrina rezultatą: galiausiai, planuotojas pateikia suformuotą plano santrauką.
-Toliau pateiktas Python kodo pavyzdys iliustruoja šiuos veiksmus:
+* Gauna viešbučių planą: planuotojas apdoroja naudotojo pranešimą ir, remdamasis sistemos raginimu (įskaitant informaciją apie galimus agentus), sugeneruoja struktūrizuotą kelionės planą.
+* Išvardija agentus ir jų įrankius: agentų registre pateiktas agentų (pvz., skrydžių, viešbučių, automobilių nuomos ir veiklų agentų) sąrašas bei jų siūlomos funkcijos ar įrankiai.
+* Nukreipia planą atitinkamiems agentams: atsižvelgdamas į smulkesnių užduočių skaičių, planuotojas arba siunčia pranešimą tiesiogiai specializuotam agentui (kai reikia atlikti vieną užduotį), arba koordinuoja darbą per grupės pokalbių tvarkytuvą, kai bendradarbiauja keli agentai.
+* Apibendrina rezultatą: galiausiai planuotojas aiškumo dėlei apibendrina sugeneruotą planą.
+Toliau pateiktame Python kodo pavyzdyje pavaizduoti šie veiksmai:
 
 ```python
 
@@ -135,11 +139,11 @@ class AgentEnum(str, Enum):
     DefaultAgent = "default_agent"
     GroupChatManager = "group_chat_manager"
 
-# Kelionės posužduoties modelis
+# Travel SubTask Model
 
 class TravelSubTask(BaseModel):
     task_details: str
-    assigned_agent: AgentEnum # norime priskirti užduotį agentui
+    assigned_agent: AgentEnum # we want to assign the task to the agent
 
 class TravelPlan(BaseModel):
     main_task: str
@@ -149,16 +153,20 @@ import json
 import os
 from typing import Optional
 
-from agent_framework.azure import AzureAIProjectAgentProvider
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-# Sukurti klientą
+# Create the client
 
-provider = AzureAIProjectAgentProvider(credential=AzureCliCredential())
+provider = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
 
 from pprint import pprint
 
-# Apibrėžti vartotojo žinutę
+# Define the user message
 
 system_prompt = """You are a planner agent.
     Your job is to decide which agents to run based on the user's request.
@@ -176,12 +184,12 @@ response = client.create_response(input=user_message, instructions=system_prompt
 
 response_content = response.output_text
 
-# Išvesti atsakymo turinį po jo užkėlimo kaip JSON
+# Print the response content after loading it as JSON
 
 pprint(json.loads(response_content))
 ```
 
-Toliau pateiktas rezultatas iš ankstesnio kodo, kurį galite naudoti perduoti struktūruotą atsakymą agentui `assigned_agent` ir santraukoti kelionės planą galutiniam naudotojui.
+Toliau pateikiama ankstesnio kodo išvestis. Tada galite naudoti šią struktūrizuotą išvestį, kad nukreiptumėte ją į `assigned_agent` ir apibendrintumėte kelionės planą galutiniam naudotojui.
 
 ```json
 {
@@ -212,20 +220,21 @@ Toliau pateiktas rezultatas iš ankstesnio kodo, kurį galite naudoti perduoti s
 }
 ```
 
-Pavyzdinį užrašų knygelės failą su aukščiau pateiktu kodo pavyzdžiu galite rasti [čia](07-python-agent-framework.ipynb).
+Atlikite [Foundry bloknoto sąranką](../00-course-setup/README.md#verify-your-setup), tada paleiskite [planavimo bloknotą](./code_samples/07-python-agent-framework.ipynb). Jame naudojami imituojami užsakymo įrankiai; kelionių paslaugų kredencialų nereikia.
 
-### Iteratyvus planavimas
+### Iteracinis planavimas
 
-Kai kurios užduotys reikalauja derybų ar perplanavimo, kai vieno pogrupio rezultatas veikia kitą. Pavyzdžiui, jei agentas aptinka netikėtą duomenų formatą rezervuojant skrydžius, gali tekti keisti strategiją prieš pereinant prie viešbučių užsakymų.
+Kai kurioms užduotims reikia grįžtamojo ryšio arba pakartotinio planavimo, kai vienos smulkesnės užduoties rezultatas daro įtaką kitai. Pavyzdžiui, jei užsakydamas skrydžius agentas aptinka netikėtą duomenų formatą, prieš pereidamas prie viešbučių užsakymo jam gali tekti pritaikyti savo strategiją.
 
-Be to, naudotojo atsiliepimai (pvz., žmogus pasirenka ankstesnį skrydį) gali inicijuoti dalinį perplanavimą. Šis dinamiškas, iteratyvus požiūris užtikrina, kad galutinis sprendimas atitiktų realaus pasaulio ribojimus ir kintančius vartotojų pageidavimus.
+Be to, naudotojo atsiliepimai (pvz., žmogui nusprendus, kad jis teikia pirmenybę ankstesniam skrydžiui) gali paskatinti iš dalies perplanuoti. Šis dinamiškas, iteracinis metodas užtikrina, kad galutinis sprendimas atitiktų realaus pasaulio apribojimus ir kintančius naudotojo pageidavimus.
 
-pavyzdinis kodas
+pvz., kodo pavyzdys
 
 ```python
-from agent_framework.azure import AzureAIProjectAgentProvider
+import os
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
-#.. tas pats kaip ankstesniame kode ir perduoti vartotojo istoriją, dabartinį planą
+#.. same as previous code and pass on the user history, current plan
 
 system_prompt = """You are a planner agent to optimize the
     Your job is to decide which agents to run based on the user's request.
@@ -244,34 +253,34 @@ response = client.create_response(
     instructions=system_prompt,
     context=f"Previous travel plan - {TravelPlan}",
 )
-# .. perdaryti planą ir siųsti užduotis atitinkamiems agentams
+# .. re-plan and send the tasks to respective agents
 ```
 
-Išsamesniam planavimui peržiūrėkite Magnetic One <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Įrašą tinklaraštyje</a> apie sudėtingų užduočių sprendimą.
+Jei norite išsamesnio planavimo, peržiūrėkite „Magnetic One“ <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">tinklaraščio įrašą</a> apie sudėtingų užduočių sprendimą.
 
 ## Santrauka
 
-Šiame straipsnyje apžvelgėme, kaip sukurti planuotoją, galintį dinamiškai pasirinkti apibrėžtus prieinamus agentus. Planuotojo išvestis suskaido užduotis ir paskiria agentus, kad jos būtų įvykdytos. Manoma, kad agentai turi prieigą prie funkcijų/įrankių, reikalingų užduočiai įvykdyti. Be agentų, galima naudoti kitus modelius, tokius kaip refleksija, santraukų kūrėjas ir rotacinis pokalbis, siekiant toliau pritaikyti sistemą.
+Šiame straipsnyje aptarėme pavyzdį, kaip sukurti planuotoją, kuris gali dinamiškai pasirinkti apibrėžtus galimus agentus. Planuotojo išvestis suskaido užduotis ir priskiria agentus, kad jos būtų įvykdytos. Daroma prielaida, kad agentai turi prieigą prie užduočiai atlikti reikalingų funkcijų ir įrankių. Be agentų, galite įtraukti ir kitus šablonus, tokius kaip refleksija, apibendrinimas ir ciklinis pokalbis, kad sprendimą galėtumėte dar labiau pritaikyti.
 
 ## Papildomi ištekliai
 
-Magentic One – universali daugiagentė sistema sudėtingoms užduotims spręsti, kuri pasiekė įspūdingus rezultatus įvairiuose sudėtinguose agentų vertinimuose. Nuoroda: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. Šioje įgyvendinimo versijoje orkestratorius kuria užduotims specifinius planus ir deleguoja užduotis prieinamiesiems agentams. Be planavimo, orkestratorius taip pat naudoja stebėjimo mechanizmą, kad sektų užduoties eigą ir prireikus pertvarkytų planus.
+„Magentic One“ – universali kelių agentų sistema, skirta sudėtingoms užduotims spręsti; ji pasiekė įspūdingų rezultatų atliekant kelis sudėtingus agentų veikimo etaloninius bandymus. Nuoroda: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">„Magentic One“</a>. Šiame įgyvendinime orkestratorius sudaro konkrečioms užduotims skirtus planus ir deleguoja šias užduotis galimiems agentams. Be planavimo, orkestratorius taip pat naudoja sekimo mechanizmą užduoties eigai stebėti ir prireikus planą sudaryti iš naujo.
 
-### Turite daugiau klausimų apie Planavimo modelį?
+### Turite daugiau klausimų apie planavimo projektavimo šabloną?
 
-Prisijunkite prie [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord), susitikite su kitais mokiniais, dalyvaukite konsultacijose ir gaukite atsakymus į savo AI agentų klausimus.
+Prisijunkite prie [„Microsoft Foundry“ „Discord“](https://discord.com/invite/ATgtXmAS5D), susipažinkite su kitais besimokančiaisiais, dalyvaukite konsultacijų valandose ir gaukite atsakymus į klausimus apie AI agentus.
 
 ## Ankstesnė pamoka
 
 [Patikimų AI agentų kūrimas](../06-building-trustworthy-agents/README.md)
 
-## Kitoji pamoka
+## Kita pamoka
 
-[Daugiagentės sistemos modelis](../08-multi-agent/README.md)
+[Kelių agentų projektavimo šablonas](../08-multi-agent/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatizuoti vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojamas profesionalus žmogaus vertimas. Mes neatsakome už jokius nesusipratimus ar klaidingą aiškinimą, kilusius dėl šio vertimo naudojimo.
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

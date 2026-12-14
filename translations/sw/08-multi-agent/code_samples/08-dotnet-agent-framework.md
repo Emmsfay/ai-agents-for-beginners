@@ -1,38 +1,45 @@
-# 🤝 Mfumo wa Kazi wa Wakala wa Wingi wa Biashara (.NET)
+# 🤝 Mifumo ya Mtiririko wa Kazi ya Mawakala Wengi ya Kiwango cha Biashara (.NET)
 
 ## 📋 Malengo ya Kujifunza
 
-Notebook hii inaonyesha jinsi ya kujenga mifumo ya wakala wa wingi ya kiwango cha biashara kwa kutumia Microsoft Agent Framework katika .NET na GitHub Models. Utajifunza jinsi ya kuratibu mawakala maalum wanaofanya kazi pamoja kupitia mifumo ya kazi iliyopangwa, ukitumia vipengele vya biashara vya .NET kwa suluhisho tayari kwa uzalishaji.
+Daftari hili linaonyesha jinsi ya kuunda mifumo ya kisasa ya mawakala wengi ya kiwango cha biashara kwa kutumia Microsoft Agent Framework katika .NET pamoja na Microsoft Foundry (Responses API). Utajifunza kupanga kazi za mawakala wengi waliobobea wanaoshirikiana kupitia mitiririko ya kazi iliyopangwa, huku ukitumia vipengele vya .NET vya biashara kwa suluhisho zilizo tayari kwa matumizi ya uzalishaji.
 
-**Uwezo wa Wakala wa Wingi wa Biashara Utakaoujenga:**
-- 👥 **Ushirikiano wa Mawakala**: Uratibu wa wakala salama kwa aina na uthibitisho wa wakati wa kuandaa
-- 🔄 **Uratibu wa Mfumo wa Kazi**: Ufafanuzi wa mfumo wa kazi kwa njia ya tamko ukitumia mifumo ya async ya .NET
-- 🎭 **Utaalamu wa Majukumu**: Utu wa wakala ulio na aina kali na maeneo ya utaalamu
-- 🏢 **Ujumuishaji wa Biashara**: Mifumo tayari kwa uzalishaji yenye ufuatiliaji na utunzaji wa makosa
+**Uwezo wa Mawakala Wengi wa Kiwango cha Biashara Utakaounda:**
+- 👥 **Ushirikiano wa Mawakala**: Uratibu wa mawakala wenye usalama wa aina na uthibitishaji wakati wa uundaji
+- 🔄 **Upangaji wa Mitiririko ya Kazi**: Ufafanuzi wa mtiririko wa kazi kwa tamko kwa kutumia mifumo ya async ya .NET
+- 🎭 **Utaalamu wa Majukumu**: Haiba za mawakala zenye aina thabiti na nyanja za utaalamu
+- 🏢 **Muunganisho wa Biashara**: Miundo iliyo tayari kwa matumizi ya uzalishaji yenye ufuatiliaji na ushughulikiaji wa hitilafu
 
 ## ⚙️ Mahitaji ya Awali na Usanidi
 
-**Mazingira ya Maendeleo:**
-- .NET 9.0 SDK au zaidi
-- Visual Studio 2022 au VS Code na kiendelezi cha C#
-- Usajili wa Azure (kwa mawakala wa kudumu)
+Mawakala katika sampuli hii huendeshwa ndani ya mchakato. Hupiga API ya Responses ya mradi ili kupata makisio ya modeli; si matoleo ya mawakala yaliyosajiliwa katika Foundry. Vifurushi vya SDK vilivyobandikwa huweka baadhi ya aina za Responses na zana katika hali ya majaribio; mifano hii hujijumuisha waziwazi katika uchunguzi huo.
 
-**Paket Zinazohitajika za NuGet:**
+**Mazingira ya Uendelezaji:**
+- .NET 10 SDK au toleo la juu zaidi
+- Visual Studio yenye usaidizi wa .NET 10 au VS Code yenye kiendelezi cha C#
+- Mradi wa Microsoft Foundry wenye uwekaji wa modeli unaoweza kutumia Responses; ingia ukitumia `az login`
+
+**Vifurushi vya NuGet Vinavyohitajika:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="9.9.0" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.4" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="Microsoft.Extensions.AI" Version="9.8.0" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="9.9.0-preview.1.25458.4" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-## Mfano wa Msimbo
+**Usanidi wa mazingira** (vigezo vya shell au `.env` ambayo haifuatiliwi):
 
-Msimbo kamili wa kazi kwa somo hili unapatikana katika faili ya C# inayotolewa: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+```
 
-Ili kuendesha mfano:
+## Sampuli ya Msimbo
+
+Msimbo kamili unaofanya kazi wa somo hili unapatikana katika faili ya C# inayoambatana nalo: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+
+Kuendesha sampuli:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -48,37 +55,39 @@ Au kwa kutumia .NET CLI:
 dotnet run 08-dotnet-agent-framework.cs
 ```
 
-## Kile Mfano Huu Unaonyesha
+## Sampuli Hii Inaonyesha Nini
 
-Mfumo huu wa kazi wa wakala wa wingi unaunda huduma ya mapendekezo ya kusafiri kwa hoteli na mawakala wawili maalum:
+Mfumo huu wa mtiririko wa kazi wa mawakala wengi huunda huduma ya mapendekezo ya safari za hoteli yenye mawakala wawili waliobobea:
 
-1. **Wakala wa FrontDesk**: Wakala wa kusafiri anayetoa mapendekezo ya shughuli na maeneo
-2. **Wakala wa Concierge**: Anapitia mapendekezo ili kuhakikisha uzoefu halisi, usio wa kitalii
+1. **FrontDesk Agent**: Wakala wa usafiri anayetoa mapendekezo ya shughuli na maeneo
+2. **Concierge Agent**: Hukagua mapendekezo ili kuhakikisha yanatoa uzoefu halisi usio wa kitalii
 
-Mawakala hufanya kazi pamoja katika mfumo wa kazi ambapo:
-- Wakala wa FrontDesk hupokea ombi la awali la kusafiri
-- Wakala wa Concierge hupitia na kuboresha pendekezo
-- Mfumo wa kazi hutiririsha majibu kwa wakati halisi
+Mawakala hushirikiana katika mtiririko wa kazi ambapo:
+- Wakala wa FrontDesk hupokea ombi la awali la usafiri
+- Wakala wa Concierge hukagua na kuboresha pendekezo
+- Mtiririko wa kazi hutiririsha majibu kwa wakati halisi
 
 ## Dhana Muhimu
 
 ### Uratibu wa Mawakala
-Mfano unaonyesha uratibu wa wakala salama kwa aina ukitumia Microsoft Agent Framework na uthibitisho wa wakati wa kuandaa.
+Sampuli hii inaonyesha uratibu wa mawakala wenye usalama wa aina kwa kutumia Microsoft Agent Framework pamoja na uthibitishaji wakati wa uundaji.
 
-### Uratibu wa Mfumo wa Kazi
-Unatumia ufafanuzi wa mfumo wa kazi kwa njia ya tamko ukitumia mifumo ya async ya .NET kuunganisha mawakala wengi katika bomba.
+### Upangaji wa Mitiririko ya Kazi
+Hutumia ufafanuzi wa mtiririko wa kazi kwa tamko pamoja na mifumo ya async ya .NET kuunganisha mawakala wengi katika mfululizo wa hatua.
 
-### Majibu ya Kutiririka
-Unatekeleza utiririshaji wa majibu ya wakala kwa wakati halisi ukitumia async enumerables na usanifu unaoendeshwa na matukio.
+### Utiririshaji wa Majibu
+Hutekeleza utiririshaji wa majibu ya mawakala kwa wakati halisi kwa kutumia enumerables za async na usanifu unaoendeshwa na matukio.
 
-### Ujumuishaji wa Biashara
-Unaonyesha mifumo tayari kwa uzalishaji ikijumuisha:
+### Muunganisho wa Biashara
+Huonyesha miundo iliyo tayari kwa matumizi ya uzalishaji ikijumuisha:
 - Usanidi wa vigezo vya mazingira
-- Usimamizi salama wa hati za siri
-- Utunzaji wa makosa
-- Usindikaji wa matukio kwa njia ya async
+- Usimamizi salama wa vitambulisho
+- Ushughulikiaji wa hitilafu
+- Uchakataji wa matukio usio wa kusawazisha
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

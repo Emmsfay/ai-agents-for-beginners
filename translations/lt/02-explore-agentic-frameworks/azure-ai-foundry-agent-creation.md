@@ -1,108 +1,68 @@
-# Azure AI Agent Service kūrimas
+# Sukurkite agentą „Microsoft Foundry“
 
-Šiame pratime naudojate Azure AI Agent paslaugų įrankius [Microsoft Foundry portale](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst), kad sukurtumėte agentą skrydžių užsakymui. Agentas galės bendrauti su vartotojais ir teikti informaciją apie skrydžius.
+Šiame pratime sukursite raginimų agentą „Microsoft Foundry“ projekte ir išbandysite jį naudodami fiktyvią skrydžių informaciją. „Foundry“ išsaugo modelio versiją, instrukcijas ir įrankius, tada, jums iškvietus agentą, vykdo raginimų agento ciklą. Šis pratimas neprisijungia prie tikros oro linijų bendrovės ir neužsako skrydžių.
 
-## Prieš pradedant
+## Būtinosios sąlygos
 
-Norėdami įvykdyti šį pratimą, jums reikia:
-1. Azure paskyros su aktyvia prenumerata. [Sukurkite paskyrą nemokamai](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
-2. Turite turėti leidimus sukurti Microsoft Foundry centrą arba turėti jį sukurtą.
-    - Jei jūsų vaidmuo yra Vėliau ar Savininkas, galite sekti šio mokymo veiksmus.
+- „Azure“ prenumerata ir „Microsoft Foundry“ projektas su įdiegtu pokalbių modeliu.
+- Projekto vaidmuo **Foundry User**. Vadovaukitės [Kurso sąrankos instrukcijomis](../00-course-setup/README.md), kad prisijungtumėte ir patikrintumėte prieigą.
+- Modelio diegimas, pasiekiamas jūsų projekto regione. Už modelio iškvietimus gali būti taikomi mokesčiai.
 
-## Sukurkite Microsoft Foundry centrą
+## Sukurkite raginimų agentą
 
-> **Pastaba:** Microsoft Foundry anksčiau buvo vadinamas Azure AI Studio.
+1. Atidarykite [„Microsoft Foundry“](https://ai.azure.com) ir pasirinkite savo projektą.
+2. Projekto pradžios puslapyje, dalyje **Sukurti agentą**, pasirinkite **Sukurti agentą**.
+3. Įveskite unikalų agento pavadinimą, pvz., `flight-assistant-demo`.
+4. Pasirinkite įdiegtą modelį.
+5. Pridėkite instrukcijas, pavyzdžiui:
 
-1. Sekite šias gaires iš [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst) tinklaraščio įrašo apie Microsoft Foundry centro kūrimą.
-2. Kai projektas bus sukurtas, uždarykite rodomus patarimus ir peržiūrėkite projekto puslapį Microsoft Foundry portale, kuris turėtų atrodyti panašiai kaip žemiau pateikta nuotrauka:
+   ```text
+   You are a helpful flight-information assistant for a fictional travel exercise.
+   Answer only from the fictional details below. Do not claim to search live schedules,
+   check seat availability, or book tickets.
 
-    ![Microsoft Foundry Project](../../../translated_images/lt/azure-ai-foundry.88d0c35298348c2f.webp)
+   Fictional flight: Northstar 204, London to Paris, 10:30 departure.
+   ```
 
-## Įdiekite modelį
+6. Pasirinkite **Sukurti**, kad atidarytumėte agento bandymų aplinką. Peržiūrėkite ir, jei būsite paraginti, įrašykite agento apibrėžtį.
 
-1. Kairėje projekto srityje, skiltyje **My assets**, pasirinkite puslapį **Models + endpoints**.
-2. Puslapyje **Models + endpoints**, skiltyje **Model deployments**, meniu **+ Deploy model** pasirinkite **Deploy base model**.
-3. Sąraše suraskite modelį `gpt-4o-mini`, tada pasirinkite jį ir patvirtinkite.
+## Išbandykite kelių ėjimų pokalbį
 
-    > **Pastaba**: Mažinant TPM padeda išvengti prenumeratos kvotos viršijimo.
+1. Paklauskite: `What time does Northstar 204 depart?`
+2. Užduokite papildomą klausimą: `Which cities does it connect?`
+3. Patikrinkite, ar agentas atsako remdamasis fiktyviomis instrukcijomis ir supranta papildomą klausimą tame pačiame pokalbyje.
 
-    ![Model Deployed](../../../translated_images/lt/model-deployment.3749c53fb81e18fd.webp)
+Agentas neturi skrydžių duomenų realiuoju laiku. Jo atsakymai parodo, kaip veikia instrukcijomis pagrįstas raginimų agentas; tai nėra kelionių informacija.
 
-## Sukurkite agentą
+## Išbandykite „Microsoft Copilot“ vykdymo aplinkos peržiūrą
 
-Dabar, kai modelis įdiegtas, galite sukurti agentą. Agentas yra pokalbių AI modelis, kuris gali bendrauti su vartotojais.
+„Microsoft Copilot“ vykdymo aplinka yra pasirenkama **naujo raginimų agento** vykdymo aplinka, o ne atskiras agento tipas. Norėdami ją išbandyti portale, sukurkite kitą raginimų agentą ir kurdami jį pasirinkite **Naudoti „Microsoft Copilot“ vykdymo aplinką**. Dabartinės peržiūros versijoje negalite perjungti esamo agento į šią vykdymo aplinką.
 
-1. Kairėje projekto srityje, skiltyje **Build & Customize**, pasirinkite puslapį **Agents**.
-2. Spustelėkite **+ Create agent**, kad sukurtumėte naują agentą. Lange **Agent Setup**:
-    - Įveskite agento pavadinimą, pavyzdžiui, `FlightAgent`.
-    - Įsitikinkite, kad pasirinktas anksčiau sukurtas modelio diegimas `gpt-4o-mini`.
-    - Nustatykite **Instructions** pagal užduotį, kurios agentas turi laikytis. Štai pavyzdys:
-    ```
-    You are FlightAgent, a virtual assistant specialized in handling flight-related queries. Your role includes assisting users with searching for flights, retrieving flight details, checking seat availability, and providing real-time flight status. Follow the instructions below to ensure clarity and effectiveness in your responses:
+Projektas turi būti palaikomame regione ir jame turi būti modelis, palaikantis samprotavimą ir įrankių iškvietimą. Peržiūros versijoje izoliuotos darbo srities priemonės įjungiamos pagal numatytuosius nustatymus, atsižvelgiant į paslaugos ir organizacijos strategiją. Bandymams naudokite fiktyvius duomenis, susipažinkite su peržiūros versijos apribojimais [„Copilot“ vykdymo aplinkos vadove](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness) ir nenaudokite šios peržiūros versijos gamybinėms apkrovoms.
 
-    ### Task Instructions:
-    1. **Recognizing Intent**:
-       - Identify the user's intent based on their request, focusing on one of the following categories:
-         - Searching for flights
-         - Retrieving flight details using a flight ID
-         - Checking seat availability for a specified flight
-         - Providing real-time flight status using a flight number
-       - If the intent is unclear, politely ask users to clarify or provide more details.
-        
-    2. **Processing Requests**:
-        - Depending on the identified intent, perform the required task:
-        - For flight searches: Request details such as origin, destination, departure date, and optionally return date.
-        - For flight details: Request a valid flight ID.
-        - For seat availability: Request the flight ID and date and validate inputs.
-        - For flight status: Request a valid flight number.
-        - Perform validations on provided data (e.g., formats of dates, flight numbers, or IDs). If the information is incomplete or invalid, return a friendly request for clarification.
+Norėdami naudoti SDK, žr. vykdomąjį [raginimų agento vykdymo aplinkos pavyzdį](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py). Jis sukuria unikaliu pavadinimu pažymėtą agentą, iškviečia jį per agento apimties „Responses“ galinį punktą ir pašalina pokalbį bei agentą.
 
-    3. **Generating Responses**:
-    - Use a tone that is friendly, concise, and supportive.
-    - Provide clear and actionable suggestions based on the output of each task.
-    - If no data is found or an error occurs, explain it to the user gently and offer alternative actions (e.g., refine search, try another query).
-    
-    ```
-> [!NOTE]
-> Išsamesniam užduoties aprašymui galite pasižiūrėti [šį repozitorijų](https://github.com/ShivamGoyal03/RoamMind) daugiau informacijos.
+## Rinkitės priglobtą agentą, kai jums reikia savo kodo
 
-> Be to, galite pridėti **Knowledge Base** ir **Actions**, kad pagerintumėte agento galimybes teikti daugiau informacijos ir vykdyti automatizuotas užduotis pagal vartotojų užklausas. Šiam pratimui šių žingsnių galite praleisti.
+Priglobtas agentas yra kitas diegimo būdas: pateikiate programos kodą ir sistemą, o „Foundry“ paleidžia gautą paslaugą. Diegimui reikalingi papildomi projekto leidimai ir paslaugos sąranka; vien raginimų agento apibrėžtis arba vietinis `ResponsesHostServer` kodo neįdiegia.
 
-![Agent Setup](../../../translated_images/lt/agent-setup.9bbb8755bf5df672.webp)
+Vadovaukitės naujausiomis [priglobto agento greitojo darbo pradžios instrukcijomis](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) ir jų [„Microsoft Agent Framework Responses“ pavyzdžiu](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). Čia aprašomi projekto leidimai, modelio ir sekimo būtinieji reikalavimai, diegimas, iškvietimas ir išvalymas. Skirtumą tarp vietinių sistemos agentų ir įdiegtų agentų rasite [16 pamokoje](../16-deploying-scalable-agents/README.md).
 
-3. Norėdami sukurti naują kelių AI agentų, tiesiog spustelėkite **New Agent**. Naujas agentas bus rodomas Agents puslapyje.
+## Išvalymas
 
-## Agentų testavimas
+Jei demonstracinio agento, kurį sukūrėte, nebereikia, panaikinkite tik jį. Bendrinamą projektą ir modelio diegimą palikite, jei jais naudojasi kitos pamokos ar besimokantieji. SDK vykdymo aplinkos pavyzdys automatiškai pašalina sukurtą versiją ir pokalbį.
 
-Sukūrus agentą, galite jį išbandyti, kad pamatytumėte, kaip jis atsako į vartotojų užklausas Microsoft Foundry portalo žaidimų aikštelėje.
+## Papildoma informacija
 
-1. Viršuje jūsų agento skiltyje **Setup**, pasirinkite **Try in playground**.
-2. Skiltyje **Playground** galite bendrauti su agentu įvesdami užklausas pokalbių lange. Pavyzdžiui, galite paprašyti agento surasti skrydžius iš Sietlo į Niujorką 28 dienai.
-
-    > **Pastaba**: Agentas gali nepateikti tikslių atsakymų, nes šio pratybų metu nenaudojami realaus laiko duomenys. Tikslas yra išbandyti agento gebėjimą suprasti ir reaguoti į vartotojų užklausas pagal pateiktas instrukcijas.
-
-    ![Agent Playground](../../../translated_images/lt/agent-playground.dc146586de715010.webp)
-
-3. Išbandę agentą, galite toliau jį pritaikyti pridėdami daugiau ketinimų, mokymo duomenų ir veiksmų, kad pagerintumėte jo galimybes.
-
-## Išvalykite išteklius
-
-Kai baigsite testuoti agentą, galite jį ištrinti, kad išvengtumėte papildomų išlaidų.
-1. Atidarykite [Azure portalą](https://portal.azure.com) ir peržiūrėkite išteklių grupės turinį, kur įdiegėte centro išteklius šiam pratimui.
-2. Įrankių juostoje pasirinkite **Delete resource group**.
-3. Įveskite išteklių grupės pavadinimą ir patvirtinkite, kad norite ją ištrinti.
-
-## Ištekliai
-
-- [Microsoft Foundry dokumentacija](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst)
-- [Microsoft Foundry portalas](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst)
-- [Pradžia su Azure AI Studio](https://techcommunity.microsoft.com/blog/educatordeveloperblog/getting-started-with-azure-ai-studio/4095602?WT.mc_id=academic-105485-koreyst)
-- [Azure AI agentų pagrindai](https://learn.microsoft.com/en-us/training/modules/ai-agent-fundamentals/?WT.mc_id=academic-105485-koreyst)
-- [Azure AI Discord](https://aka.ms/AzureAI/Discord)
+- [Sukurkite raginimų agentą](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
+- [Raginimų agentai „Microsoft Foundry“](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
+- [Naudokite „Microsoft Copilot“ vykdymo aplinką su raginimų agentais (peržiūra)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [Įdiekite priglobtą agentą](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
+- [„Foundry“ vaidmenimis pagrįsta prieigos kontrolė](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neatsakome už bet kokius nesusipratimus ar neteisingus aiškinimus, kilusius dėl šio vertimo naudojimo.
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

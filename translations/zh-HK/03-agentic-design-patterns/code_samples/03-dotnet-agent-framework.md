@@ -1,42 +1,42 @@
-# 🎨 使用 GitHub 模型的 Agentic 設計模式 (.NET)
+# 🎨 使用 Microsoft Foundry (Responses API) 的代理式設計模式 (.NET)
 
 ## 📋 學習目標
 
-此範例展示了使用 Microsoft Agent Framework 與 GitHub 模型整合在 .NET 中建立智能代理的企業級設計模式。您將學習專業的模式和架構方法，使代理具備生產就緒性、可維護性和可擴展性。
+此範例示範如何在 .NET 中使用 Microsoft Agent Framework，並整合 Microsoft Foundry (Responses API)，以建立智能代理的企業級設計模式。你將學習專業模式和架構方法，令代理可投入生產環境使用、易於維護，並具備擴展能力。
 
-### 企業設計模式
+### 企業級設計模式
 
-- 🏭 **工廠模式**：使用依賴注入標準化代理創建
-- 🔧 **建造者模式**：流暢的代理配置和設置
-- 🧵 **線程安全模式**：並發對話管理
-- 📋 **儲存庫模式**：有組織的工具和能力管理
+- 🏭 <strong>工廠模式</strong>：透過相依性注入標準化代理建立流程
+- 🔧 <strong>建造者模式</strong>：以流暢方式設定及配置代理
+- 🧵 <strong>執行緒安全模式</strong>：並行對話管理
+- 📋 <strong>儲存庫模式</strong>：有條理地管理工具和功能
 
-## 🎯 .NET 特定架構優勢
+## 🎯 .NET 專屬架構優勢
 
 ### 企業功能
 
-- **強類型**：編譯時驗證和 IntelliSense 支援
-- **依賴注入**：內建 DI 容器整合
-- **配置管理**：IConfiguration 和 Options 模式
-- **Async/Await**：一流的異步編程支援
+- <strong>強型別</strong>：編譯時驗證和 IntelliSense 支援
+- <strong>相依性注入</strong>：內建 DI 容器整合
+- <strong>設定管理</strong>：IConfiguration 和 Options 模式
+- **Async/Await**：一流的非同步程式設計支援
 
-### 生產就緒模式
+### 可投入生產環境使用的模式
 
-- **日誌整合**：ILogger 和結構化日誌支援
-- **健康檢查**：內建監控和診斷
-- **配置驗證**：使用數據註解的強類型
-- **錯誤處理**：結構化異常管理
+- <strong>記錄整合</strong>：ILogger 和結構化記錄支援
+- <strong>健康狀態檢查</strong>：內建監察和診斷功能
+- <strong>設定驗證</strong>：透過資料註釋實現強型別
+- <strong>錯誤處理</strong>：結構化例外狀況管理
 
 ## 🔧 技術架構
 
-### 核心 .NET 元件
+### .NET 核心元件
 
 - **Microsoft.Extensions.AI**：統一的 AI 服務抽象
-- **Microsoft.Agents.AI**：企業代理編排框架
-- **GitHub 模型整合**：高效能 API 客戶端模式
-- **配置系統**：appsettings.json 和環境整合
+- **Microsoft.Agents.AI**：企業級代理協調框架
+- **Microsoft Foundry (Responses API)**：高效能 API 用戶端模式
+- <strong>設定系統</strong>：appsettings.json 和環境整合
 
-### 設計模式實現
+### 設計模式實作
 
 ```mermaid
 graph LR
@@ -46,105 +46,110 @@ graph LR
     D --> E[AI Agent]
 ```
 
-## 🏗️ 展示的企業模式
+## 🏗️ 示範的企業級模式
 
-### 1. **創建模式**
+### 1. <strong>建立型模式</strong>
 
-- **代理工廠**：集中化代理創建，具有一致的配置
-- **建造者模式**：流暢的 API 用於複雜代理配置
-- **單例模式**：共享資源和配置管理
-- **依賴注入**：鬆耦合和可測試性
+- <strong>代理工廠</strong>：集中建立代理並統一設定
+- <strong>建造者模式</strong>：用於複雜代理設定的流暢 API
+- <strong>單例模式</strong>：共用資源和設定管理
+- <strong>相依性注入</strong>：鬆散耦合和可測試性
 
-### 2. **行為模式**
+### 2. <strong>行為型模式</strong>
 
-- **策略模式**：可互換的工具執行策略
-- **命令模式**：封裝的代理操作，支持撤銷/重做
-- **觀察者模式**：事件驅動的代理生命周期管理
-- **模板方法**：標準化的代理執行工作流
+- <strong>策略模式</strong>：可互換的工具執行策略
+- <strong>命令模式</strong>：封裝代理操作，並支援復原/重做
+- <strong>觀察者模式</strong>：以事件為導向的代理生命週期管理
+- <strong>範本方法</strong>：標準化代理執行工作流程
 
-### 3. **結構模式**
+### 3. <strong>結構型模式</strong>
 
-- **適配器模式**：GitHub 模型 API 整合層
-- **裝飾者模式**：代理能力增強
-- **外觀模式**：簡化的代理交互介面
-- **代理模式**：延遲加載和緩存以提升效能
+- <strong>介面卡模式</strong>：Microsoft Foundry (Responses API) 整合層
+- <strong>裝飾者模式</strong>：增強代理功能
+- <strong>外觀模式</strong>：簡化代理互動介面
+- <strong>代理模式</strong>：透過延遲載入和快取提升效能
 
 ## 📚 .NET 設計原則
 
 ### SOLID 原則
 
-- **單一職責**：每個元件有一個明確的目的
-- **開放/封閉**：可擴展而無需修改
-- **里氏替換**：基於介面的工具實現
-- **介面隔離**：專注且內聚的介面
-- **依賴反轉**：依賴抽象而非具體實現
+- <strong>單一職責</strong>：每個元件都有一個明確用途
+- **開放/封閉**：可擴充而無需修改
+- <strong>里氏替換</strong>：以介面為基礎的工具實作
+- <strong>介面隔離</strong>：專注且內聚的介面
+- <strong>相依性反轉</strong>：依賴抽象，而非具體實作
 
-### 清晰架構
+### 整潔架構
 
-- **領域層**：核心代理和工具抽象
-- **應用層**：代理編排和工作流
-- **基礎設施層**：GitHub 模型整合和外部服務
-- **展示層**：用戶交互和響應格式化
+- <strong>網域層</strong>：核心代理和工具抽象
+- <strong>應用程式層</strong>：代理協調和工作流程
+- <strong>基礎結構層</strong>：Microsoft Foundry (Responses API) 整合和外部服務
+- <strong>表示層</strong>：使用者互動和回應格式設定
 
 ## 🔒 企業考量
 
 ### 安全性
 
-- **憑證管理**：使用 IConfiguration 安全處理 API 密鑰
-- **輸入驗證**：強類型和數據註解驗證
-- **輸出清理**：安全的響應處理和過濾
-- **審計日誌**：全面的操作追蹤
+- <strong>認證資料管理</strong>：透過 IConfiguration 安全地處理 API 金鑰
+- <strong>輸入驗證</strong>：強型別和資料註釋驗證
+- <strong>輸出淨化</strong>：安全的回應處理和篩選
+- <strong>稽核記錄</strong>：全面追蹤操作
 
 ### 效能
 
-- **異步模式**：非阻塞 I/O 操作
-- **連接池**：高效的 HTTP 客戶端管理
-- **緩存**：響應緩存以提升效能
-- **資源管理**：正確的資源釋放和清理模式
+- <strong>非同步模式</strong>：非封鎖 I/O 操作
+- <strong>連線集區</strong>：有效管理 HTTP 用戶端
+- <strong>快取</strong>：快取回應以提升效能
+- <strong>資源管理</strong>：妥善處置及清理模式
 
-### 可擴展性
+### 延展性
 
-- **線程安全**：支持並發代理執行
-- **資源池化**：高效的資源利用
-- **負載管理**：速率限制和反壓處理
-- **監控**：效能指標和健康檢查
+- <strong>執行緒安全</strong>：支援並行執行代理
+- <strong>資源集區</strong>：有效運用資源
+- <strong>負載管理</strong>：速率限制和背壓處理
+- <strong>監察</strong>：效能指標和健康狀態檢查
 
-## 🚀 生產部署
+## 🚀 生產環境部署
 
-- **配置管理**：特定環境的設置
-- **日誌策略**：結構化日誌，支持關聯 ID
-- **錯誤處理**：全局異常處理，支持適當恢復
-- **監控**：應用洞察和效能計數器
-- **測試**：單元測試、整合測試和負載測試模式
+- <strong>設定管理</strong>：環境專屬設定
+- <strong>記錄策略</strong>：使用關聯 ID 的結構化記錄
+- <strong>錯誤處理</strong>：全域例外狀況處理，並妥善復原
+- <strong>監察</strong>：Application Insights 和效能計數器
+- <strong>測試</strong>：單元測試、整合測試和負載測試模式
 
-準備好使用 .NET 建立企業級智能代理了嗎？讓我們設計一些穩健的架構吧！ 🏢✨
+準備好使用 .NET 建立企業級智能代理了嗎？讓我們設計穩健的方案吧！🏢✨
 
 ## 🚀 開始使用
 
+此範例中的代理會在處理序內執行。它們會呼叫專案 Responses API 進行模型推斷；它們並非 Foundry 中已註冊的代理版本。固定版本的 SDK 套件將部分 Responses 和工具類型標示為實驗性功能；範例會明確選擇啟用這些診斷。
+
 ### 先決條件
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) 或更高版本
-- [GitHub 模型 API 訪問令牌](https://docs.github.com/github-models/github-models-at-scale/using-your-own-api-keys-in-github-models)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) 或更新版本
+- 一個具備 Microsoft Foundry 專案和支援 Responses 的模型部署的 [Azure 訂用帳戶](https://azure.microsoft.com/free/)
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — 使用 `az login` 登入
 
-### 必需的環境變數
+### 所需環境變數
 
 ```bash
 # zsh/bash
-export GH_TOKEN=<your_github_token>
-export GH_ENDPOINT=https://models.github.ai/inference
-export GH_MODEL_ID=openai/gpt-5-mini
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ```powershell
 # PowerShell
-$env:GH_TOKEN = "<your_github_token>"
-$env:GH_ENDPOINT = "https://models.github.ai/inference"
-$env:GH_MODEL_ID = "openai/gpt-5-mini"
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
-### 範例代碼
+### 範例程式碼
 
-要運行代碼範例，
+若要執行程式碼範例，
 
 ```bash
 # zsh/bash
@@ -152,146 +157,17 @@ chmod +x ./03-dotnet-agent-framework.cs
 ./03-dotnet-agent-framework.cs
 ```
 
-或者使用 dotnet CLI：
+或使用 dotnet CLI：
 
 ```bash
 dotnet run ./03-dotnet-agent-framework.cs
 ```
 
-請參閱 [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) 以獲取完整代碼。
-
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-
-using System.ClientModel;
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using OpenAI;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Extract configuration from environment variables
-// Retrieve the GitHub Models API endpoint, defaults to https://models.github.ai/inference if not specified
-// Retrieve the model ID, defaults to openai/gpt-5-mini if not specified
-// Retrieve the GitHub token for authentication, throws exception if not specified
-var github_endpoint = Environment.GetEnvironmentVariable("GH_ENDPOINT") ?? "https://models.github.ai/inference";
-var github_model_id = Environment.GetEnvironmentVariable("GH_MODEL_ID") ?? "openai/gpt-5-mini";
-var github_token = Environment.GetEnvironmentVariable("GH_TOKEN") ?? throw new InvalidOperationException("GH_TOKEN is not set.");
-
-// Configure OpenAI Client Options
-// Create configuration options to point to GitHub Models endpoint
-// This redirects OpenAI client calls to GitHub's model inference service
-var openAIOptions = new OpenAIClientOptions()
-{
-    Endpoint = new Uri(github_endpoint)
-};
-
-// Initialize OpenAI Client with GitHub Models Configuration
-// Create OpenAI client using GitHub token for authentication
-// Configure it to use GitHub Models endpoint instead of OpenAI directly
-var openAIClient = new OpenAIClient(new ApiKeyCredential(github_token), openAIOptions);
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Initialize complete agent pipeline: OpenAI client → Chat client → AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = openAIClient
-    .GetChatClient(github_model_id)
-    .CreateAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Thread for Context Management
-// Initialize a new conversation thread to maintain context across multiple interactions
-// Threads enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-AgentThread thread = agent.GetNewThread();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the thread parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation threads and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
+如需完整程式碼，請參閱 [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs)。
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免責聲明**：  
-此文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。應以原文文件作為權威來源。如涉及關鍵資訊，建議尋求專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或誤釋不承擔責任。
+**免責聲明**：
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

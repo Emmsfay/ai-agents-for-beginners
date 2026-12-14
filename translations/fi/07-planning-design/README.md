@@ -1,55 +1,55 @@
-[![Planning Design Pattern](../../../translated_images/fi/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
+[![Suunnittelumalli](../../../translated_images/fi/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
 
-> _(Klikkaa yllä olevaa kuvaa nähdäksesi tämän oppitunnin videon)_
+> _(Napsauta yllä olevaa kuvaa nähdäksesi tämän oppitunnin videon)_
 
-# Suunnittelumalli
+# Suunnittelu
 
 ## Johdanto
 
-Tässä oppitunnissa käsitellään
+Tässä oppitunnissa käsitellään seuraavia aiheita:
 
-* Yhtenäisen tavoitteen määrittäminen ja monimutkaisen tehtävän jakaminen hallittaviin osiin.
-* Rakenteellisen tulosteen hyödyntäminen luotettavampien ja koneellisesti luettavien vastausten aikaansaamiseksi.
+* Selkeän yleistavoitteen määrittely ja monimutkaisen tehtävän jakaminen hallittaviin osatehtäviin.
+* Jäsennellyn tulosteen hyödyntäminen luotettavampien ja koneellisesti luettavien vastausten saamiseksi.
 * Tapahtumalähtöisen lähestymistavan soveltaminen dynaamisten tehtävien ja odottamattomien syötteiden käsittelyyn.
 
 ## Oppimistavoitteet
 
-Oppitunnin suoritettuasi ymmärrät:
+Tämän oppitunnin suoritettuasi ymmärrät seuraavat asiat:
 
-* Tunnistaa ja asettaa tekoälyagentille kokonaisvaltainen tavoite varmistaen, että se tietää selkeästi, mitä pitää saavuttaa.
-* Hajottaa monimutkainen tehtävä hallittaviin alatehtäviin ja järjestää ne loogiseksi kokonaisuudeksi.
-* Varustaa agentit oikeilla työkaluilla (esim. hakutyökalut tai data-analytiikkatyökalut), päättää milloin ja miten niitä käytetään sekä käsitellä odottamattomia tilanteita.
-* Arvioida alatehtävien tuloksia, mitata suorituskykyä ja iteratiivisesti parantaa lopputulosta.
+* Määrittää ja asettaa tekoälyagentille yleistavoitteen varmistaen, että se tietää selkeästi, mitä pitää saavuttaa.
+* Jakaa monimutkaisen tehtävän hallittaviin osatehtäviin ja järjestää ne loogiseen järjestykseen.
+* Varustaa agentit sopivilla työkaluilla (esim. hakutyökaluilla tai data-analytiikkatyökaluilla), päättää milloin ja miten niitä käytetään sekä käsitellä esiin tulevia odottamattomia tilanteita.
+* Arvioida osatehtävien tuloksia, mitata suorituskykyä ja kehittää toimintaa iteratiivisesti lopputuloksen parantamiseksi.
 
-## Kokonaisvaltaisen tavoitteen määrittäminen ja tehtävän pilkkominen
+## Yleistavoitteen määrittely ja tehtävän pilkkominen
 
-![Defining Goals and Tasks](../../../translated_images/fi/defining-goals-tasks.d70439e19e37c47a.webp)
+![Tavoitteiden ja tehtävien määrittely](../../../translated_images/fi/defining-goals-tasks.d70439e19e37c47a.webp)
 
-Useimmat todellisen elämän tehtävät ovat liian monimutkaisia ratkaistavaksi yhdellä askeleella. Tekoälyagentilla tulee olla ytimekäs tavoite, joka ohjaa sen suunnittelua ja toimia. Esimerkiksi tavoite:
+Useimmat tosielämän tehtävät ovat liian monimutkaisia ratkaistaviksi yhdellä kertaa. Tekoälyagentti tarvitsee ytimekkään tavoitteen, joka ohjaa sen suunnittelua ja toimintaa. Tarkastellaan esimerkiksi seuraavaa tavoitetta:
 
-    "Laadi 3 päivän matkaohjelma."
+    "Generate a 3-day travel itinerary."
 
-Vaikka se on yksinkertainen ilmaista, se vaatii silti tarkennusta. Mitä selkeämpi tavoite on, sitä paremmin agentti (ja mahdolliset ihmiskumppanit) voivat keskittyä saavuttamaan oikean lopputuloksen, kuten kattavan reittisuunnitelman lentovaihtoehtoineen, hotellisuosituksineen ja aktiviteettiehdotuksineen.
+Vaikka tavoite on helppo esittää, sitä on silti täsmennettävä. Mitä selkeämpi tavoite on, sitä paremmin agentti (ja mahdolliset ihmisyhteistyökumppanit) voivat keskittyä oikean lopputuloksen saavuttamiseen, esimerkiksi kattavan matkasuunnitelman laatimiseen, joka sisältää lentovaihtoehtoja, hotellisuosituksia ja ehdotuksia aktiviteeteiksi.
 
-### Tehtävän hajottaminen
+### Tehtävän pilkkominen
 
-Suurista tai monimutkaisista tehtävistä tulee hallittavampia, kun ne jaetaan pienempiin, tavoitesuuntautuneisiin alatehtäviin.
-Matkaohjelman esimerkin tapauksessa tavoite voidaan jakaa seuraaviin osiin:
+Suuret tai monimutkaiset tehtävät muuttuvat helpommin hallittaviksi, kun ne jaetaan pienempiin, tavoitteellisiin osatehtäviin.
+Matkasuunnitelmaesimerkin tavoitteen voisi jakaa seuraaviin osatehtäviin:
 
 * Lentojen varaaminen
 * Hotellin varaaminen
-* Auton vuokraus
-* Personalisointi
+* Auton vuokraaminen
+* Henkilökohtaistaminen
 
-Jokainen alatehtävä voidaan käsitellä omistautuneiden agenttien tai prosessien toimesta. Yksi agentti voi erikoistua parhaiden lentotarjousten etsimiseen, toinen hotellivarauksiin, ja niin edelleen. Koordinoiva tai "alemman tason" agentti voi sitten koota nämä tulokset yhdeksi johdonmukaiseksi matkasuunnitelmaksi käyttäjälle.
+Jokainen osatehtävä voidaan sitten antaa erikoistuneiden agenttien tai prosessien hoidettavaksi. Yksi agentti voi erikoistua parhaiden lentotarjousten etsimiseen, toinen keskittyä hotellivarauksiin ja niin edelleen. Koordinoiva eli ”jatkokäsittelyä tekevä” agentti voi sitten koota nämä tulokset yhdeksi yhtenäiseksi matkasuunnitelmaksi loppukäyttäjälle.
 
-Tämä modulaarinen lähestymistapa myös mahdollistaa asteittaiset parannukset. Esimerkiksi voit lisätä erikoistuneita agentteja ruoka- tai paikallisten aktiviteettien suosituksiin ja hioa reissusuunnitelmaa ajan myötä.
+Tämä modulaarinen lähestymistapa mahdollistaa myös asteittaiset parannukset. Voit esimerkiksi lisätä erikoistuneita agentteja ruokasuosituksia tai paikallisia aktiviteettiehdotuksia varten ja kehittää matkasuunnitelmaa ajan myötä.
 
-### Rakenteellinen tuloste
+### Jäsennelty tuloste
 
-Suuret kielimallit (LLM:t) voivat tuottaa rakenteellista tulostetta (esim. JSON), joka on helpompi käsitellä ja jäsentää alempitasoisissa agenteissa tai palveluissa. Tämä on erityisen hyödyllistä monen agentin tilanteissa, joissa voimme suorittaa tehtävät suunnittelun tuottaman tuloksen jälkeen.
+Suuret kielimallit (LLM:t) voivat tuottaa jäsenneltyä tulostetta (esim. JSON), jota jatkokäsittelyä tekevien agenttien tai palveluiden on helpompi jäsentää ja käsitellä. Tämä on erityisen hyödyllistä moniagenttisessa ympäristössä, jossa voimme toteuttaa nämä tehtävät suunnittelutulosteen saatuamme.
 
-Seuraava Python-koodikatkelma havainnollistaa yksinkertaista suunnitteluagenttia, joka pilkkoo tavoitteen alatehtäviin ja tuottaa rakenteellisen suunnitelman:
+Seuraava Python-koodiesimerkki näyttää yksinkertaisen suunnitteluagentin, joka jakaa tavoitteen osatehtäviin ja luo jäsennellyn suunnitelman:
 
 ```python
 from pydantic import BaseModel
@@ -59,7 +59,7 @@ import json
 import os
 from typing import Optional
 from pprint import pprint
-from agent_framework.azure import AzureAIProjectAgentProvider
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
 class AgentEnum(str, Enum):
@@ -71,19 +71,23 @@ class AgentEnum(str, Enum):
     DefaultAgent = "default_agent"
     GroupChatManager = "group_chat_manager"
 
-# Matkan osatehtävämalli
+# Travel SubTask Model
 class TravelSubTask(BaseModel):
     task_details: str
-    assigned_agent: AgentEnum  # haluamme antaa tehtävän agentille
+    assigned_agent: AgentEnum  # we want to assign the task to the agent
 
 class TravelPlan(BaseModel):
     main_task: str
     subtasks: List[TravelSubTask]
     is_greeting: bool
 
-provider = AzureAIProjectAgentProvider(credential=AzureCliCredential())
+provider = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
 
-# Määrittele käyttäjän viesti
+# Define the user message
 system_prompt = """You are a planner agent.
     Your job is to decide which agents to run based on the user's request.
     Provide your response in JSON format with the following structure:
@@ -107,17 +111,17 @@ response_content = response.output_text
 pprint(json.loads(response_content))
 ```
 
-### Suunnitteluagentti monen agentin orkestroinnilla
+### Suunnitteluagentti moniagenttisella orkestroinnilla
 
-Tässä esimerkissä Semanttinen Reititin -agentti vastaanottaa käyttäjän pyynnön (esim. "Tarvitsen hotellisuunnitelman matkalleni.").
+Tässä esimerkissä semanttinen reititinagentti vastaanottaa käyttäjän pyynnön (esim. ”Tarvitsen matkalleni hotellisuunnitelman.”).
 
-Suunnittelija sitten:
+Suunnittelija tekee sitten seuraavaa:
 
-* Vastaanottaa hotellisuunnitelman: Suunnittelija ottaa käyttäjän viestin ja järjestelmän promptin (sisältäen saatavilla olevat agentin tiedot) perusteella tuottaa rakenteellisen matkasuunnitelman.
-* Listaa agentit ja niiden työkalut: Agenttirekisterissä on lista agenteista (esim. lento, hotelli, autonvuokraus ja aktiviteetit) sekä niille tarjottavista toiminnoista tai työkaluista.
-* Reitittää suunnitelman asianmukaisille agenteille: Alatehtävien määrän perusteella suunnittelija joko lähettää viestin suoraan omistautuneelle agentille (yksittäistehtävissä) tai koordinoi ryhmäkeskustelun kautta monen agentin yhteistyötä varten.
+* Vastaanottaa hotellisuunnitelmaa koskevan pyynnön: Suunnittelija ottaa käyttäjän viestin ja luo jäsennellyn matkasuunnitelman järjestelmäkehotteen (joka sisältää käytettävissä olevien agenttien tiedot) perusteella.
+* Luettelee agentit ja niiden työkalut: Agenttirekisterissä on luettelo agenteista (esim. lentoja, hotelleja, autonvuokrausta ja aktiviteetteja varten) sekä niiden tarjoamista funktioista tai työkaluista.
+* Reitittää suunnitelman vastaaville agenteille: Osatehtävien määrästä riippuen suunnittelija joko lähettää viestin suoraan erikoistuneelle agentille (yhden tehtävän tilanteissa) tai koordinoi toimintaa ryhmäkeskustelun hallinnan avulla moniagenttista yhteistyötä varten.
 * Tiivistää lopputuloksen: Lopuksi suunnittelija tiivistää luodun suunnitelman selkeyden vuoksi.
-Seuraava Python-koodiesimerkki havainnollistaa nämä vaiheet:
+Seuraava Python-koodiesimerkki havainnollistaa näitä vaiheita:
 
 ```python
 
@@ -135,11 +139,11 @@ class AgentEnum(str, Enum):
     DefaultAgent = "default_agent"
     GroupChatManager = "group_chat_manager"
 
-# Matkan alitehtävän malli
+# Travel SubTask Model
 
 class TravelSubTask(BaseModel):
     task_details: str
-    assigned_agent: AgentEnum # haluamme osoittaa tehtävän agentille
+    assigned_agent: AgentEnum # we want to assign the task to the agent
 
 class TravelPlan(BaseModel):
     main_task: str
@@ -149,16 +153,20 @@ import json
 import os
 from typing import Optional
 
-from agent_framework.azure import AzureAIProjectAgentProvider
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-# Luo asiakas
+# Create the client
 
-provider = AzureAIProjectAgentProvider(credential=AzureCliCredential())
+provider = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
 
 from pprint import pprint
 
-# Määritä käyttäjän viesti
+# Define the user message
 
 system_prompt = """You are a planner agent.
     Your job is to decide which agents to run based on the user's request.
@@ -176,12 +184,12 @@ response = client.create_response(input=user_message, instructions=system_prompt
 
 response_content = response.output_text
 
-# Tulosta vastaussisältö ladattuaan se JSON-muodossa
+# Print the response content after loading it as JSON
 
 pprint(json.loads(response_content))
 ```
 
-Seuraava on edellisen koodin tuotos, ja voit käyttää tätä rakenteellista tulostetta reitittääksesi viestit `assigned_agent` -kohteeseen ja tiivistääksesi matkasuunnitelman käyttäjälle.
+Edellinen koodi tuottaa seuraavan tulosteen. Voit sitten käyttää tätä jäsenneltyä tulostetta reitittääksesi sen kohteeseen `assigned_agent` ja tiivistääksesi matkasuunnitelman loppukäyttäjälle.
 
 ```json
 {
@@ -212,20 +220,21 @@ Seuraava on edellisen koodin tuotos, ja voit käyttää tätä rakenteellista tu
 }
 ```
 
-Esimerkkimateriaali yllä olevaan koodiin löytyy [täältä](07-python-agent-framework.ipynb).
+Suorita [Foundry-muistikirjan määritys](../00-course-setup/README.md#verify-your-setup) ja käynnistä sitten [suunnittelumuistikirja](./code_samples/07-python-agent-framework.ipynb). Sen varaustyökalut ovat simuloituja; matkapalvelun tunnistetietoja ei tarvita.
 
 ### Iteratiivinen suunnittelu
 
-Joissakin tehtävissä tarvitaan edestakaista kommunikaatiota tai uudelleensuunnittelua, jossa yhden alatehtävän tulos vaikuttaa seuraavaan. Esimerkiksi, jos agentti havaitsee odottamattoman tiedostomuodon lentovarauksia tehdessään, se voi joutua mukauttamaan strategiaansa ennen hotellivarauksia.
+Jotkin tehtävät vaativat vuorovaikutusta tai suunnitelman uudelleentarkastelua, jolloin yhden osatehtävän tulos vaikuttaa seuraavaan. Jos agentti esimerkiksi havaitsee lentojen varaamisen yhteydessä odottamattoman tietomuodon, sen on ehkä mukautettava strategiaansa ennen hotellivarausten käsittelyä.
 
-Lisäksi käyttäjän palaute (esim. ihmisen päätös haluta aikaisempi lento) voi käynnistää osittaisen uudelleensuunnittelun. Tämä dynaaminen, iteratiivinen lähestymistapa varmistaa, että lopullinen ratkaisu vastaa todellisen maailman rajoitteita ja käyttäjän muuttuvia mieltymyksiä.
+Lisäksi käyttäjän palaute (esim. se, että ihminen päättää suosivansa aikaisempaa lentoa) voi käynnistää suunnitelman osittaisen uudelleentarkastelun. Tämä dynaaminen ja iteratiivinen lähestymistapa varmistaa, että lopullinen ratkaisu vastaa tosielämän rajoitteita ja muuttuvia käyttäjämieltymyksiä.
 
-esim. koodia
+esim. koodiesimerkki
 
 ```python
-from agent_framework.azure import AzureAIProjectAgentProvider
+import os
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
-#.. sama kuin edellisessä koodissa ja siirrä käyttäjän historia, nykyinen suunnitelma
+#.. same as previous code and pass on the user history, current plan
 
 system_prompt = """You are a planner agent to optimize the
     Your job is to decide which agents to run based on the user's request.
@@ -244,34 +253,34 @@ response = client.create_response(
     instructions=system_prompt,
     context=f"Previous travel plan - {TravelPlan}",
 )
-# .. tee uusi suunnitelma ja lähetä tehtävät vastaaville agenteille
+# .. re-plan and send the tasks to respective agents
 ```
 
-Laajempaan suunnitteluun tutustu Magnetic One - <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">blogikirjoitukseen</a> monimutkaisten tehtävien ratkaisemiseksi.
+Kattavampaa suunnittelua varten tutustu Magnetic Onea käsittelevään <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">blogikirjoitukseen</a>, jossa käsitellään monimutkaisten tehtävien ratkaisemista.
 
 ## Yhteenveto
 
-Tässä artikkelissa olemme tarkastelleet esimerkkiä siitä, miten suunnittelija pystyy dynaamisesti valitsemaan määritellyt saatavilla olevat agentit. Suunnittelijan tuotos hajottaa tehtävät ja määrittää agentit, jotta ne voidaan suorittaa. Oletetaan, että agenteilla on pääsy tehtävän suorittamiseen vaadittuihin toimintoihin/työkaluihin. Agenttien lisäksi voit sisällyttää myös muita malleja, kuten reflektoinnin, tiivistäjän ja pyörivän keskustelun mukauttamaan prosessia lisää.
+Tässä artikkelissa tarkastelimme esimerkkiä suunnittelijasta, joka voi valita määritellyistä käytettävissä olevista agenteista dynaamisesti. Suunnittelijan tuloste pilkkoo tehtävät ja määrittää agentit niiden suorittamista varten. Oletuksena on, että agenteilla on käytössään tehtävän suorittamiseen tarvittavat funktiot/työkalut. Agenttien lisäksi voit sisällyttää muita malleja, kuten reflektointia, tiivistäjää ja vuorotteluun perustuvaa keskustelua, mukauttaaksesi ratkaisua edelleen.
 
 ## Lisäresurssit
 
-Magentic One - Yleiskäyttöinen monien agenttien järjestelmä monimutkaisten tehtävien ratkaisuun, joka on saavuttanut vaikuttavia tuloksia useissa haastavissa agenttiparametreissa. Lähde: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. Tässä toteutuksessa orkestroija laatii tehtäväkohtaiset suunnitelmat ja delegoi ne saatavilla oleville agenteille. Suunnittelun lisäksi orkestroija käyttää myös seurantamekanismia tehtävän etenemisen tarkkailuun ja tarvittaessa uudelleensuunnitteluun.
+Magentic One – yleiskäyttöinen moniagenttijärjestelmä monimutkaisten tehtävien ratkaisemiseen, joka on saavuttanut vaikuttavia tuloksia useissa vaativissa agenttijärjestelmien vertailutesteissä. Viite: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. Tässä toteutuksessa orkestroija luo tehtäväkohtaisia suunnitelmia ja delegoi tehtävät käytettävissä oleville agenteille. Suunnittelun lisäksi orkestroija käyttää myös seurantamekanismia tehtävän etenemisen tarkkailuun ja suunnitelman uudelleentarkasteluun tarpeen mukaan.
 
-### Lisää kysymyksiä Suunnittelumallista?
+### Lisää kysyttävää suunnittelumallista?
 
-Liity [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) -kanavalle tavata muita oppijoita, osallistua työaikoihin ja saada vastauksia AI-agenttikysymyksiisi.
+Liity [Microsoft Foundry Discordiin](https://discord.com/invite/ATgtXmAS5D), jossa voit tavata muita oppijoita, osallistua vastaanottoaikoihin ja saada vastauksia tekoälyagentteja koskeviin kysymyksiisi.
 
 ## Edellinen oppitunti
 
-[Luotettavien AI-agenttien rakentaminen](../06-building-trustworthy-agents/README.md)
+[Luotettavien tekoälyagenttien rakentaminen](../06-building-trustworthy-agents/README.md)
 
 ## Seuraava oppitunti
 
-[Moni-agentin suunnittelumalli](../08-multi-agent/README.md)
+[Moniagenttinen suunnittelumalli](../08-multi-agent/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Vastuuvapauslauseke**:
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Pyrimme tarkkuuteen, mutta automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäiskielellä tulisi pitää virallisena lähteenä. Tärkeissä asioissa suositellaan ammattilaisen tekemää ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä johtuvista väärinymmärryksistä tai tulkinnoista.
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,196 +1,209 @@
-[![Multi-Agent Design](../../../translated_images/sw/lesson-8-thumbnail.278a3e4a59137d62.webp)](https://youtu.be/V6HpE9hZEx0?si=A7K44uMCqgvLQVCa)
+[![Muundo wa Mawakala Wengi](../../../translated_images/sw/lesson-8-thumbnail.278a3e4a59137d62.webp)](https://youtu.be/V6HpE9hZEx0?si=A7K44uMCqgvLQVCa)
 
-> _(Bofya picha hapo juu kutazama video ya somo hili)_
+> _(Bofya picha iliyo hapo juu kutazama video ya somo hili)_
 
-# Mifumo ya muundo wa mawakala wengi
+# Miundo ya mifumo ya mawakala wengi
 
-Mara tu unapoinzia kazi kwenye mradi unaohusisha mawakala wengi, utahitaji kuzingatia mtindo wa muundo wa mawakala wengi. Hata hivyo, huenda si rahisi mara moja kuelewa lini kubadili kuwa mawakala wengi na ni faida gani zilizopo.
+Mara tu unapoanza kufanya kazi kwenye mradi unaohusisha mawakala wengi, utahitaji kuzingatia muundo wa mfumo wa mawakala wengi. Hata hivyo, huenda isiwe dhahiri mara moja ni wakati gani wa kutumia mawakala wengi na faida zake ni zipi.
 
 ## Utangulizi
 
-Katika somo hili, tunatazamia kujibu maswali yafuatayo:
+[Daftari la mawakala wengi](./code_samples/08-python-agent-framework.ipynb) hutumia usanidi mmoja wa Foundry kwa mawakala wote. Kamilisha [usanidi wa kozi](../00-course-setup/README.md#verify-your-setup); hakuna haja ya muunganisho wa Bing kwa daftari hili.
 
-- Ni hali gani ambapo mawakala wengi yanatumika?
-- Ni faida gani za kutumia mawakala wengi badala ya wakala mmoja anayefanya kazi nyingi?
-- Ni vipengele gani vya msingi vya kutekeleza mtindo wa muundo wa mawakala wengi?
-- Tunawezaje kupata mwonekano wa jinsi mawakala wengi wanavyoshirikiana?
+Katika somo hili, tunalenga kujibu maswali yafuatayo:
+
+- Ni hali zipi zinazofaa kutumiwa mawakala wengi?
+- Kuna faida gani za kutumia mawakala wengi badala ya wakala mmoja kufanya kazi nyingi?
+- Ni vipengele gani vya msingi vya kutekeleza muundo wa mfumo wa mawakala wengi?
+- Tunawezaje kufuatilia jinsi mawakala wengi wanavyowasiliana wao kwa wao?
 
 ## Malengo ya Kujifunza
 
-Baada ya somo hili, unapaswa kuwa na uwezo wa:
+Baada ya somo hili, unapaswa kuweza:
 
-- Kutambua hali ambapo mawakala wengi yanatumika
+- Kutambua hali zinazofaa kutumiwa mawakala wengi
 - Kutambua faida za kutumia mawakala wengi badala ya wakala mmoja.
-- Kuelewa vipengele vya msingi vya kutekeleza mtindo wa muundo wa mawakala wengi.
+- Kuelewa vipengele vya msingi vya kutekeleza muundo wa mfumo wa mawakala wengi.
 
-Picha kubwa ni ipi?
+Picha kubwa zaidi ni ipi?
 
-*Mawakala wengi ni mtindo wa muundo unaoruhusu mawakala mbalimbali kufanya kazi pamoja kufikia malengo makubwa*.
+*Mawakala wengi ni muundo unaowaruhusu mawakala kadhaa kufanya kazi pamoja ili kufikia lengo moja*.
 
-Mtindo huu unatumika sana katika nyanja mbalimbali, ikiwemo roboti, mifumo ya kujitegemea, na kompyuta za kugawanyika.
+Muundo huu hutumiwa sana katika nyanja mbalimbali, zikiwemo roboti, mifumo inayojitegemea na kompyuta zinazosambazwa.
 
-## Hali Ambapo Mawakala Wengi Yanatumika
+## Hali Zinazofaa Kutumiwa Mawakala Wengi
 
-Kwa hivyo ni hali gani ambazo ni matumizi mazuri ya mawakala wengi? Jibu ni kwamba kuna hali nyingi ambapo kutumia mawakala wengi ni faida hasa katika kesi zifuatazo:
+Basi, ni hali zipi zinazofaa kutumia mawakala wengi? Jibu ni kwamba kuna hali nyingi ambapo kutumia mawakala wengi kuna manufaa, hasa katika visa vifuatavyo:
 
-- **Mizigo mikubwa ya kazi**: Mizigo mikubwa ya kazi inaweza kugawanywa katika kazi ndogo ndogo na kupewa mawakala tofauti, kuruhusu usindikaji sambamba na kukamilika kwa kasi zaidi. Mfano wa hili ni katika kazi kubwa ya usindikaji wa data.
-- **Kazi ngumu**: Kazi ngumu, kama mizigo mikubwa ya kazi, inaweza kubebwa katika kazi ndogo ndogo na kupewa mawakala tofauti, kila mmoja akibobea katika sehemu maalum ya kazi. Mfano mzuri ni katika magari ya kujitegemea ambapo mawakala tofauti huchukua jukumu la uratibu wa navigesheni, kugundua vikwazo, na mawasiliano na magari mengine.
-- **Utaalamu mbalimbali**: Mawakala tofauti wanaweza kuwa na utaalamu tofauti, juu ya kushughulikia maeneo tofauti ya kazi kwa ufanisi zaidi kuliko wakala mmoja. Kwa kesi hii, mfano mzuri ni katika huduma za afya ambapo mawakala wanaweza kusimamia utambuzi, mipango ya matibabu, na ufuatiliaji wa mgonjwa.
+- **Kazi nyingi**: Kazi nyingi zinaweza kugawanywa katika kazi ndogo na kukabidhiwa kwa mawakala tofauti, jambo linalowezesha uchakataji sambamba na kukamilisha kazi haraka zaidi. Mfano mmoja ni kazi kubwa ya kuchakata data.
+- **Kazi changamano**: Kama ilivyo kwa kazi nyingi, kazi changamano zinaweza kugawanywa katika kazi ndogo na kukabidhiwa kwa mawakala tofauti, kila mmoja akiwa na utaalamu katika kipengele mahususi cha kazi hiyo. Mfano mzuri ni magari yanayojiendesha, ambapo mawakala tofauti husimamia urambazaji, utambuzi wa vizuizi na mawasiliano na magari mengine.
+- **Utaalamu mbalimbali**: Mawakala tofauti wanaweza kuwa na utaalamu mbalimbali, unaowawezesha kushughulikia vipengele tofauti vya kazi kwa ufanisi zaidi kuliko wakala mmoja. Mfano mzuri katika hali hii ni huduma za afya, ambapo mawakala wanaweza kusimamia uchunguzi, mipango ya matibabu na ufuatiliaji wa wagonjwa.
 
 ## Faida za Kutumia Mawakala Wengi Badala ya Wakala Mmoja
 
-Mfumo wa wakala mmoja unaweza kufanya kazi vizuri kwa kazi rahisi, lakini kwa kazi ngumu zaidi, kutumia mawakala wengi kunaweza kutoa faida kadhaa:
+Mfumo wa wakala mmoja unaweza kufanya kazi vizuri kwa kazi rahisi, lakini kwa kazi changamano zaidi, kutumia mawakala wengi kunaweza kutoa faida kadhaa:
 
-- **Utaalamu maalum**: Kila wakala anaweza kuwa na utaalamu maalum kwa kazi fulani. Kukosekana kwa utaalamu maalum katika wakala mmoja inamaanisha kuwa una wakala anayeweza kufanya kila kitu lakini anaweza kuchanganyikiwa kile cha kufanya anapokumbana na kazi ngumu. Kwa mfano, anaweza kumaliza kufanya kazi ambayo yeye si mtaalamu hasa.
-- **Kuweza kupanuka**: Ni rahisi kupanua mifumo kwa kuongeza mawakala zaidi badala ya kumlazimisha wakala mmoja.
-- **Uvumilivu wa hitilafu**: Ikiwa wakala mmoja anashindwa, wengine wanaweza kuendelea kufanya kazi, kuhakikisha mfumo unaendelea kuaminika.
+- **Utaalamu mahususi**: Kila wakala anaweza kuwa na utaalamu kwa kazi mahususi. Kukosekana kwa utaalamu mahususi kwa wakala mmoja kunamaanisha kuwa una wakala anayeweza kufanya kila kitu, lakini anaweza kuchanganyikiwa kuhusu cha kufanya anapokabiliwa na kazi changamano. Kwa mfano, anaweza kuishia kufanya kazi ambayo haifai zaidi kwake.
+- **Uwezo wa kupanuka**: Ni rahisi zaidi kupanua mifumo kwa kuongeza mawakala badala ya kumpa wakala mmoja kazi nyingi kupita kiasi.
+- **Uvumilivu wa hitilafu**: Wakala mmoja akishindwa, wengine wanaweza kuendelea kufanya kazi, na hivyo kuhakikisha mfumo unaendelea kutegemewa.
 
-Tuchukulie mfano, tuchukue safari kwa mtumiaji. Mfumo wa wakala mmoja ungetakiwa kushughulikia nyanja zote za mchakato wa kuweka safari, kutoka kutafuta ndege hadi kuhifadhi hoteli na magari ya kukodisha. Ili kufanikisha hili kwa wakala mmoja, wakala angenahitaji kuwa na zana za kushughulikia kazi zote hizi. Hii inaweza kusababisha mfumo mgumu na mkubwa ambao ni mgumu kudumisha na kupanua. Mfumo wa mawakala wengi, kwa upande mwingine, unaweza kuwa na mawakala tofauti waliobobea katika kutafuta ndege, kuhifadhi hoteli, na magari ya kukodisha. Hii ingefanya mfumo kuwa wa moduli, rahisi kudumisha, na wenye uwezo wa kupanuka.
+Tuchukue mfano huu: tumwekee mtumiaji nafasi ya safari. Mfumo wa wakala mmoja ungelazimika kushughulikia vipengele vyote vya mchakato wa kuweka nafasi ya safari, kuanzia kutafuta safari za ndege hadi kuweka nafasi za hoteli na magari ya kukodi. Ili kufanikisha hili kwa wakala mmoja, wakala huyo angehitaji kuwa na zana za kushughulikia kazi hizi zote. Hili lingeweza kusababisha mfumo changamano na uliofungamana sana, ambao ni mgumu kudumisha na kupanua. Kwa upande mwingine, mfumo wa mawakala wengi ungeweza kuwa na mawakala tofauti waliobobea katika kutafuta safari za ndege, kuweka nafasi za hoteli na magari ya kukodi. Hili lingeufanya mfumo uwe na moduli tofauti, rahisi zaidi kudumisha na wenye uwezo wa kupanuka.
 
-Linganisheni hili na ofisi ya usafiri inayendeshwa kama duka la familia dhidi ya ofisi ya usafiri inayendeshwa kama shirika kubwa. Duka la familia litaacha wakala mmoja akishughulikia nyanja zote za mchakato wa kuweka safari, wakati shirika kubwa litakuwa na mawakala tofauti wakishughulikia nyanja tofauti za mchakato wa kuweka safari.
+Linganisha hili na ofisi ya usafiri inayoendeshwa kama duka la familia dhidi ya ofisi ya usafiri inayoendeshwa kama mtandao wa biashara. Duka la familia lingekuwa na wakala mmoja anayeshughulikia vipengele vyote vya mchakato wa kuweka nafasi ya safari, ilhali mtandao wa biashara ungekuwa na mawakala tofauti wanaoshughulikia vipengele tofauti vya mchakato huo.
 
-## Vipengele vya Msingi vya Kutekeleza Mtindo wa Muundo wa Mawakala Wengi
+## Vipengele vya Msingi vya Kutekeleza Muundo wa Mfumo wa Mawakala Wengi
 
-Kabla hujatekeleza mtindo wa muundo wa mawakala wengi, unahitaji kuelewa vipengele vya msingi vinavyojumuisha mtindo huu.
+Kabla ya kutekeleza muundo wa mfumo wa mawakala wengi, unahitaji kuelewa vipengele vya msingi vinavyounda muundo huo.
 
-Tufanye hili kuwa halisi tena kwa kuangalia mfano wa kuweka safari kwa mtumiaji. Katika kesi hii, vipengele vya msingi ni pamoja na:
+Tufafanue hili kwa kuangalia tena mfano wa kumwekea mtumiaji nafasi ya safari. Katika hali hii, vipengele vya msingi vingejumuisha:
 
-- **Mawasiliano ya Wakala**: Mawakala wa kutafuta ndege, kuhifadhi hoteli, na magari ya kukodisha wanahitaji kuwasiliana na kushirikiana habari kuhusu mapendeleo na vizingiti vya mtumiaji. Unahitaji kuamua itifaki na mbinu za mawasiliano haya. Hii ina maana dhahiri ni kuwa wakala wa kutafuta ndege anahitaji kuwasiliana na wakala wa kuhifadhi hoteli kuhakikisha hoteli imeshirikiwa kwa tarehe zilezile kama ndege. Hii ina maana mawakala wanapaswa kushirikiana habari kuhusu tarehe za safari za mtumiaji, yaani unahitaji kuamua *ni mawakala gani wanashirikiana habari na wanavyoshirikiana*.
-- **Mbinu za Kuratibu**: Mawakala wanahitaji kuratibu vitendo vyao kuhakikisha mapendeleo na vizingiti vya mtumiaji vinazingatiwa. Mapendeleo ya mtumiaji yanaweza kuwa wanataka hoteli karibu na uwanja wa ndege wakati kizuizi kinaweza kuwa magari ya kukodisha yanapatikana tu uwanjani. Hii ina maana wakala wa kuhifadhi hoteli anahitaji kuratibu na wakala wa kuhifadhi magari ili kuhakikisha mapendeleo na vizingiti vinazingatiwa. Hii ina maana unahitaji kuamua *wanavyoratibu vitendo vyao*.
-- **Miundo ya Wakala**: Mawakala wanahitaji kuwa na muundo wa ndani wa kufanya maamuzi na kujifunza kutokana na mwingiliano na mtumiaji. Hii ina maana wakala wa kutafuta ndege anahitaji kuwa na muundo unaowawezesha kufanya maamuzi ya ndege gani kupendekeza mtumiaji. Hii ina maana unahitaji kuamua *wanavyofanya maamuzi na kujifunza kutokana na mwingiliano na mtumiaji*. Mifano ya jinsi wakala anavyojifunza na kuboresha inaweza kuwa wakala wa kutafuta ndege anaweza kutumia mfano wa kujifunza kwa mashine kupendekeza ndege kulingana na mapendeleo ya mtumiaji ya zamani.
-- **Mwonekano wa Mwingiliano wa Mawakala Wengi**: Unahitaji kuwa na mwonekano wa jinsi mawakala wengi wanavyoshirikiana. Hii ina maana unahitaji zana na mbinu za kufuatilia shughuli na mwingiliano wa wakala. Hii inaweza kuwa katika mfumo wa zana za kurekodi na kufuatilia, zana za kuona kwa picha, na vipimo vya utendaji.
-- **Mifumo ya Mawakala Wengi**: Kuna mifumo tofauti ya kutekeleza mifumo ya wakala wengi, kama vile miundo ya katikati, isiyo katikati, na mchanganyiko. Unahitaji kuamua mfumo unaofaa zaidi kwa matumizi yako.
-- **Mtu katika mzunguko**: Katika hali nyingi, utakuwa na mtu katika mzunguko na unahitaji kuamuru mawakala lini waombe msaada wa mtu. Hii inaweza kuwa katika mfumo wa mtumiaji kuomba hoteli maalum au ndege ambayo mawakala hayajapendekeza au kuomba uthibitisho kabla ya kuhifadhi ndege au hoteli.
+- **Mawasiliano baina ya mawakala**: Mawakala wa kutafuta safari za ndege, kuweka nafasi za hoteli na magari ya kukodi wanahitaji kuwasiliana na kubadilishana taarifa kuhusu mapendeleo na masharti ya mtumiaji. Unahitaji kuamua itifaki na mbinu za mawasiliano haya. Kwa maana halisi, wakala wa kutafuta safari za ndege anahitaji kuwasiliana na wakala wa kuweka nafasi za hoteli ili kuhakikisha kuwa hoteli imewekewa nafasi kwa tarehe zilezile za safari ya ndege. Hii inamaanisha kuwa mawakala wanahitaji kubadilishana taarifa kuhusu tarehe za safari za mtumiaji; kwa hiyo, unahitaji kuamua *ni mawakala gani wanaobadilishana taarifa na jinsi wanavyobadilishana taarifa hizo*.
+- **Mbinu za uratibu**: Mawakala wanahitaji kuratibu vitendo vyao ili kuhakikisha kuwa mapendeleo na masharti ya mtumiaji yanatimizwa. Upendeleo wa mtumiaji unaweza kuwa kutaka hoteli iliyo karibu na uwanja wa ndege, ilhali sharti linaweza kuwa kwamba magari ya kukodi yanapatikana uwanja wa ndege pekee. Hii inamaanisha kuwa wakala wa kuweka nafasi za hoteli anahitaji kuratibu na wakala wa kuweka nafasi za magari ya kukodi ili kuhakikisha kuwa mapendeleo na masharti ya mtumiaji yanatimizwa. Hii inamaanisha kuwa unahitaji kuamua *jinsi mawakala wanavyoratibu vitendo vyao*.
+- **Muundo wa wakala**: Mawakala wanahitaji kuwa na muundo wa ndani unaowawezesha kufanya maamuzi na kujifunza kutokana na mawasiliano yao na mtumiaji. Hii inamaanisha kuwa wakala wa kutafuta safari za ndege anahitaji kuwa na muundo wa ndani wa kufanya maamuzi kuhusu safari za ndege atakazopendekeza kwa mtumiaji. Hii inamaanisha kuwa unahitaji kuamua *jinsi mawakala wanavyofanya maamuzi na kujifunza kutokana na mawasiliano yao na mtumiaji*. Mifano ya jinsi wakala anavyojifunza na kuboresha utendaji wake ni pamoja na wakala wa kutafuta safari za ndege kutumia modeli ya kujifunza kwa mashine kupendekeza safari za ndege kwa mtumiaji kulingana na mapendeleo yake ya awali.
+- **Uwezo wa kuona mawasiliano baina ya mawakala wengi**: Unahitaji kuwa na uwezo wa kuona jinsi mawakala wengi wanavyowasiliana wao kwa wao. Hii inamaanisha kuwa unahitaji zana na mbinu za kufuatilia shughuli na mawasiliano ya mawakala. Hii inaweza kujumuisha zana za kuweka kumbukumbu na ufuatiliaji, zana za kuonyesha taswira na vipimo vya utendaji.
+- **Miundo ya mawakala wengi**: Kuna miundo tofauti ya kutekeleza mifumo ya mawakala wengi, kama vile usanifu wa kati, uliogatuliwa na mseto. Unahitaji kuamua muundo unaofaa zaidi kwa matumizi yako.
+- **Mwanadamu katika mchakato**: Mara nyingi, utakuwa na mwanadamu katika mchakato, na unahitaji kuwaelekeza mawakala ni wakati gani wa kuomba uingiliaji wa mwanadamu. Hili linaweza kuwa mtumiaji kuomba hoteli au safari mahususi ya ndege ambayo mawakala hawakupendekeza, au kuomba uthibitisho kabla ya kuweka nafasi ya safari ya ndege au hoteli.
 
-## Mwonekano wa Mwingiliano wa Mawakala Wengi
+## Uwezo wa Kuona Mawasiliano baina ya Mawakala Wengi
 
-Ni muhimu kuwa na mwonekano wa jinsi mawakala wengi wanavyoshirikiana. Mwonekano huu ni muhimu kwa ajili ya kutatua matatizo, kuboresha, na kuhakikisha ufanisi wa jumla wa mfumo. Ili kufanikisha hili, unahitaji zana na mbinu za kufuatilia shughuli na mwingiliano wa wakala. Hii inaweza kuwa katika mfumo wa zana za kurekodi na kufuatilia, zana za kuona kwa picha, na vipimo vya utendaji.
+Ni muhimu uweze kuona jinsi mawakala wengi wanavyowasiliana wao kwa wao. Uwezo huu ni muhimu kwa utatuzi wa hitilafu, uboreshaji na kuhakikisha ufanisi wa jumla wa mfumo. Ili kufanikisha hili, unahitaji zana na mbinu za kufuatilia shughuli na mawasiliano ya mawakala. Hii inaweza kujumuisha zana za kuweka kumbukumbu na ufuatiliaji, zana za kuonyesha taswira na vipimo vya utendaji.
 
-Kwa mfano, katika kesi ya kuweka safari kwa mtumiaji, unaweza kuwa na dashibodi inayonyesha hali ya kila wakala, mapendeleo na vizingiti vya mtumiaji, na mwingiliano kati ya mawakala. Dashibodi hii inaweza kuonyesha tarehe za safari za mtumiaji, ndege zilizopendekezwa na wakala wa ndege, hoteli zilizopendekezwa na wakala wa hoteli, na magari ya kukodisha yaliyopendekezwa na wakala wa magari. Hii ingekupa muonekano wazi wa jinsi mawakala wanavyoshirikiana na kama mapendeleo na vizingiti vya mtumiaji vinafuatwa.
+Kwa mfano, katika hali ya kumwekea mtumiaji nafasi ya safari, unaweza kuwa na dashibodi inayoonyesha hali ya kila wakala, mapendeleo na masharti ya mtumiaji, na mawasiliano baina ya mawakala. Dashibodi hii inaweza kuonyesha tarehe za safari za mtumiaji, safari za ndege zilizopendekezwa na wakala wa safari za ndege, hoteli zilizopendekezwa na wakala wa hoteli, na magari ya kukodi yaliyopendekezwa na wakala wa magari ya kukodi. Hili litakupa mwonekano wazi wa jinsi mawakala wanavyowasiliana wao kwa wao na kama mapendeleo na masharti ya mtumiaji yanatimizwa.
 
-Tuchunguze kila moja ya haya kwa undani zaidi.
+Hebu tuchunguze kila mojawapo ya vipengele hivi kwa undani zaidi.
 
-- **Zana za Kurekodi na Kufuatilia**: Unataka kurekodi kila hatua inayochukuliwa na wakala. Kuingia kwa logi kunaweza kuhifadhi taarifa kuhusu wakala aliyefanya hatua, hatua iliyofanywa, muda wa hatua, na matokeo ya hatua. Taarifa hizi zinaweza kutumika kutatua matatizo, kuboresha na zaidi.
-- **Zana za Kuonyesha kwa Picha**: Zana za kuonyesha kwa picha zinaweza kukusaidia kuona mwingiliano kati ya mawakala kwa njia inayosisimua zaidi. Kwa mfano, unaweza kuwa na grafu inayoonyesha mtiririko wa taarifa kati ya mawakala. Hii inaweza kusaidia kutambua vikwazo, ufanisi mdogo, na matatizo mengine katika mfumo.
-- **Vipimo vya Utendaji**: Vipimo vya utendaji vinaweza kusaidia kufuatilia ufanisi wa mfumo wa mawakala wengi. Kwa mfano, unaweza kufuatilia muda uliotumika kumaliza kazi, idadi ya kazi zilizokamilika kwa muda fulani, na usahihi wa mapendekezo ya mawakala. Taarifa hizi zinaweza kusaidia kutambua maeneo ya kuboresha na kuboresha mfumo.
+- **Zana za kuweka kumbukumbu na ufuatiliaji**: Unataka kuweka kumbukumbu ya kila hatua inayochukuliwa na wakala. Rekodi ya kumbukumbu inaweza kuhifadhi taarifa kuhusu wakala aliyechukua hatua, hatua iliyochukuliwa, wakati hatua hiyo ilipochukuliwa na matokeo yake. Taarifa hii inaweza kutumika kwa utatuzi wa hitilafu, uboreshaji na mengineyo.
 
-## Mifumo ya Mawakala Wengi
+- **Zana za kuonyesha taswira**: Zana za kuonyesha taswira zinaweza kukusaidia kuona mawasiliano baina ya mawakala kwa njia inayoeleweka kwa urahisi zaidi. Kwa mfano, unaweza kuwa na grafu inayoonyesha mtiririko wa taarifa baina ya mawakala. Hii inaweza kukusaidia kutambua vikwazo, uzembe na matatizo mengine katika mfumo.
 
-Tuingie katika mifumo halisi tunayotumia kuunda programu za mawakala wengi. Hapa kuna mifumo kadhaa ya kuvutia inayostahili kuzingatiwa:
+- **Vipimo vya utendaji**: Vipimo vya utendaji vinaweza kukusaidia kufuatilia ufanisi wa mfumo wa mawakala wengi. Kwa mfano, unaweza kufuatilia muda unaotumika kukamilisha kazi, idadi ya kazi zinazokamilishwa kwa kila kipindi cha muda na usahihi wa mapendekezo yanayotolewa na mawakala. Taarifa hii inaweza kukusaidia kutambua maeneo ya kuboresha na kuboresha mfumo.
+
+## Miundo ya Mawakala Wengi
+
+Hebu tuchunguze baadhi ya miundo halisi tunayoweza kutumia kuunda programu za mawakala wengi. Hapa kuna baadhi ya miundo ya kuvutia inayofaa kuzingatiwa:
 
 ### Gumzo la kikundi
 
-Mfumo huu ni muhimu unapotaka kuunda programu ya gumzo la kikundi ambapo mawakala wengi wanaweza kuwasiliana.
+Muundo huu ni muhimu unapotaka kuunda programu ya gumzo la kikundi ambamo mawakala wengi wanaweza kuwasiliana wao kwa wao. Matumizi ya kawaida ya muundo huu ni pamoja na ushirikiano wa timu, usaidizi kwa wateja na mitandao ya kijamii.
 
-Matumizi ya kawaida ya mfumo huu ni ushirikiano wa timu, msaada wa wateja, na mtandao wa kijamii.
+Katika muundo huu, kila wakala humwakilisha mtumiaji kwenye gumzo la kikundi, na ujumbe hubadilishana baina ya mawakala kwa kutumia itifaki ya kutuma ujumbe. Mawakala wanaweza kutuma ujumbe kwenye gumzo la kikundi, kupokea ujumbe kutoka kwenye gumzo la kikundi na kujibu ujumbe kutoka kwa mawakala wengine.
 
-Katika mfumo huu, kila wakala anawakilisha mtumiaji katika gumzo la kikundi, na ujumbe hubadilishana kati ya mawakala kwa kutumia protokoli ya ujumbe. Mawakala wanaweza kutuma ujumbe kwa gumzo la kikundi, kupokea ujumbe kutoka kwa gumzo la kikundi, na kujibu ujumbe kutoka kwa mawakala wengine.
+Muundo huu unaweza kutekelezwa kwa kutumia usanifu wa kati ambapo ujumbe wote hupitishwa kupitia seva kuu, au usanifu uliogatuliwa ambapo ujumbe hubadilishana moja kwa moja.
 
-Mfumo huu unaweza kutekelezwa kwa kutumia muundo wa katikati ambapo ujumbe wote hupitishwa kupitia seva kuu, au muundo usio wa katikati ambapo ujumbe hubadilishana moja kwa moja.
+![Gumzo la kikundi](../../../translated_images/sw/multi-agent-group-chat.ec10f4cde556babd.webp)
 
-![Group chat](../../../translated_images/sw/multi-agent-group-chat.ec10f4cde556babd.webp)
+### Kukabidhiana
 
-### Kuperuzi kazi
+Muundo huu ni muhimu unapotaka kuunda programu ambamo mawakala wengi wanaweza kukabidhiana kazi.
 
-Mfumo huu ni muhimu unapotaka kuunda programu ambapo mawakala wengi wanaweza kupa kazi kwa kila mmoja.
+Matumizi ya kawaida ya muundo huu ni pamoja na usaidizi kwa wateja, usimamizi wa kazi na uendeshaji wa kiotomatiki wa mtiririko wa kazi.
 
-Matumizi ya kawaida ya mfumo huu ni msaada wa wateja, usimamizi wa kazi, na otomatiki wa mtiririko wa kazi.
+Katika muundo huu, kila wakala huwakilisha kazi au hatua katika mtiririko wa kazi, na mawakala wanaweza kukabidhi kazi kwa mawakala wengine kulingana na kanuni zilizowekwa awali.
 
-Katika mfumo huu, kila wakala anawakilisha kazi au hatua katika mtiririko wa kazi, na mawakala wanaweza kupeana kazi kwa mawakala wengine kulingana na sheria zilizowekwa.
+![Kukabidhiana](../../../translated_images/sw/multi-agent-hand-off.4c5fb00ba6f8750a.webp)
 
-![Hand off](../../../translated_images/sw/multi-agent-hand-off.4c5fb00ba6f8750a.webp)
+### Uchujaji shirikishi
 
-### Kuchuja kwa kushirikiana
+Muundo huu ni muhimu unapotaka kuunda programu ambamo mawakala wengi wanaweza kushirikiana kutoa mapendekezo kwa watumiaji.
 
-Mfumo huu ni muhimu unapotaka kuunda programu ambapo mawakala wengi wanaweza kushirikiana kutoa mapendekezo kwa watumiaji.
+Sababu ya kutaka mawakala wengi washirikiane ni kwamba kila wakala anaweza kuwa na utaalamu tofauti na kuchangia katika mchakato wa kutoa mapendekezo kwa njia tofauti.
 
-Sababu ya kutumia mawakala wengi kushirikiana ni kwamba kila wakala ana utaalamu tofauti na anaweza kuchangia katika mchakato wa mapendekezo kwa njia tofauti.
+Tuchukue mfano ambapo mtumiaji anataka mapendekezo kuhusu hisa bora zaidi ya kununua kwenye soko la hisa.
 
-Tuchukulie mfano ambapo mtumiaji anataka mapendekezo ya hisa bora kununua kwenye soko la hisa.
+- **Mtaalamu wa sekta**:. Wakala mmoja anaweza kuwa mtaalamu wa sekta mahususi.
+- **Uchanganuzi wa kiufundi**: Wakala mwingine anaweza kuwa mtaalamu wa uchanganuzi wa kiufundi.
+- **Uchanganuzi wa msingi**: na wakala mwingine anaweza kuwa mtaalamu wa uchanganuzi wa msingi. Kwa kushirikiana, mawakala hawa wanaweza kumpa mtumiaji pendekezo lenye maelezo ya kina zaidi.
 
-- **Mtaalamu wa sekta**: Wakala mmoja anaweza kuwa mtaalamu wa sekta maalum.
-- **Uchambuzi wa kiufundi**: Wakala mwingine anaweza kuwa mtaalamu wa uchambuzi wa kiufundi.
-- **Uchambuzi wa msingi**: na wakala mwingine anaweza kuwa mtaalamu wa uchambuzi wa msingi. Kwa kushirikiana, mawakala hawa wanaweza kutoa mapendekezo ya kina zaidi kwa mtumiaji.
+![Pendekezo](../../../translated_images/sw/multi-agent-filtering.d959cb129dc9f608.webp)
 
-![Recommendation](../../../translated_images/sw/multi-agent-filtering.d959cb129dc9f608.webp)
+## Hali: Mchakato wa kurejesha pesa
 
-## Mfano: Mchakato wa Marejesho
+Fikiria hali ambapo mteja anajaribu kurejeshewa pesa za bidhaa. Mawakala kadhaa wanaweza kuhusika katika mchakato huu, lakini tugawanye mawakala wanaohusika katika mawakala maalumu kwa mchakato huu na mawakala wa jumla wanaoweza kutumiwa katika michakato mingine.
 
-Fikiria hali ambapo mteja anajaribu kupata marejesho ya bidhaa, kunaweza kuwa na mawakala wengi wanaohusika katika mchakato huu lakini tuyaane kwa mawakala maalum kwa mchakato huu na mawakala wa jumla wanaoweza kutumika katika michakato mingine.
+**Mawakala maalumu kwa mchakato wa kurejesha pesa**:
 
-**Mawakala maalum kwa mchakato wa marejesho**:
+Wafuatao ni baadhi ya mawakala wanaoweza kuhusika katika mchakato wa kurejesha pesa:
 
-Hapa ni baadhi ya mawakala yanayoweza kuwa sehemu ya mchakato wa marejesho:
-
-- **Wakala wa mteja**: Wakala huyu anamwakilisha mteja na anahusika kuanzisha mchakato wa marejesho.
-- **Wakala wa muuzaji**: Wakala huyu anamwakilisha muuzaji na anahusika kushughulikia marejesho.
-- **Wakala wa malipo**: Wakala huyu anamwakilisha mchakato wa malipo na anahusika kurudisha malipo ya mteja.
-- **Wakala wa utatuzi**: Wakala huyu anamwakilisha mchakato wa utatuzi na anahusika kutatua matatizo yoyote yanayotokea wakati wa mchakato wa marejesho.
-- **Wakala wa utii**: Wakala huyu anamwakilisha mchakato wa utii na anahakikisha mchakato wa marejesho unazingatia kanuni na sera.
+- **Wakala wa mteja**: Wakala huyu humwakilisha mteja na anawajibika kuanzisha mchakato wa kurejesha pesa.
+- **Wakala wa muuzaji**: Wakala huyu humwakilisha muuzaji na anawajibika kushughulikia urejeshaji wa pesa.
+- **Wakala wa malipo**: Wakala huyu huwakilisha mchakato wa malipo na anawajibika kurejesha malipo ya mteja.
+- **Wakala wa utatuzi**: Wakala huyu huwakilisha mchakato wa utatuzi na anawajibika kutatua matatizo yoyote yanayotokea wakati wa mchakato wa kurejesha pesa.
+- **Wakala wa uzingatiaji**: Wakala huyu huwakilisha mchakato wa uzingatiaji na anawajibika kuhakikisha kuwa mchakato wa kurejesha pesa unatii kanuni na sera.
 
 **Mawakala wa jumla**:
 
-Mawakala hawa wanaweza kutumika katika sehemu nyingine za biashara yako.
+Mawakala hawa wanaweza kutumiwa na sehemu nyingine za biashara yako.
 
-- **Wakala wa usafirishaji**: Wakala huyu anamwakilisha mchakato wa usafirishaji na anahusika kusafirisha bidhaa kurudi kwa muuzaji. Wakala huyu anaweza kutumika kwa mchakato wa marejesho na kwa usafirishaji wa kawaida wa bidhaa kwa mfano kupitia ununuzi.
-- **Wakala wa maoni**: Wakala huyu anamwakilisha mchakato wa ukusanyaji maoni na anahusika kukusanya maoni kutoka kwa mteja. Maoni yanaweza kukusanywa wakati wowote na si wakati wa mchakato wa marejesho tu.
-- **Wakala wa kupandisha ngazi**: Wakala huyu anamwakilisha mchakato wa kupandisha ngazi na anahusika kupandisha ngazi matatizo kwa ngazi ya msaada ya juu. Unaweza kutumia aina hii ya wakala kwa mchakato wowote ambapo unahitaji kupandisha ngazi ya tatizo.
-- **Wakala wa taarifa**: Wakala huyu anamwakilisha mchakato wa taarifa na anahusika kutuma taarifa kwa mteja katika hatua mbalimbali za mchakato wa marejesho.
-- **Wakala wa uchambuzi**: Wakala huyu anamwakilisha mchakato wa uchambuzi na anahusika kuchambua data inayohusiana na mchakato wa marejesho.
-- **Wakala wa ukaguzi**: Wakala huyu anamwakilisha mchakato wa ukaguzi na anahusika kuhakiki mchakato wa marejesho kuhakikisha unafanywa kwa usahihi.
-- **Wakala wa utoaji ripoti**: Wakala huyu anamwakilisha mchakato wa utoaji ripoti na anahusika kuandaa ripoti kuhusu mchakato wa marejesho.
-- **Wakala wa maarifa**: Wakala huyu anamwakilisha mchakato wa maarifa na anahusika kudumisha hifadhidata ya taarifa zinazohusiana na mchakato wa marejesho. Wakala huyu anaweza kuwa na maarifa kuhusu marejesho na sehemu nyingine za biashara yako.
-- **Wakala wa usalama**: Wakala huyu anamwakilisha mchakato wa usalama na anahakikisha usalama wa mchakato wa marejesho.
-- **Wakala wa ubora**: Wakala huyu anamwakilisha mchakato wa ubora na anahakikisha ubora wa mchakato wa marejesho.
+- **Wakala wa usafirishaji**: Wakala huyu huwakilisha mchakato wa usafirishaji na anawajibika kurudisha bidhaa kwa muuzaji. Wakala huyu anaweza kutumiwa katika mchakato wa kurejesha pesa na pia kwa usafirishaji wa jumla wa bidhaa kupitia ununuzi, kwa mfano.
+- **Wakala wa maoni**: Wakala huyu huwakilisha mchakato wa maoni na anawajibika kukusanya maoni kutoka kwa mteja. Maoni yanaweza kutolewa wakati wowote, si wakati wa mchakato wa kurejesha pesa pekee.
+- **Wakala wa uhamishaji wa masuala**: Wakala huyu huwakilisha mchakato wa kupeleka masuala ngazi ya juu na anawajibika kupeleka matatizo kwa ngazi ya juu zaidi ya usaidizi. Unaweza kutumia aina hii ya wakala katika mchakato wowote ambapo unahitaji kupeleka tatizo ngazi ya juu.
+- **Wakala wa arifa**: Wakala huyu huwakilisha mchakato wa arifa na anawajibika kutuma arifa kwa mteja katika hatua mbalimbali za mchakato wa kurejesha pesa.
+- **Wakala wa uchanganuzi**: Wakala huyu huwakilisha mchakato wa uchanganuzi na anawajibika kuchanganua data inayohusiana na mchakato wa kurejesha pesa.
+- **Wakala wa ukaguzi**: Wakala huyu huwakilisha mchakato wa ukaguzi na anawajibika kukagua mchakato wa kurejesha pesa ili kuhakikisha kuwa unatekelezwa ipasavyo.
+- **Wakala wa ripoti**: Wakala huyu huwakilisha mchakato wa utoaji ripoti na anawajibika kutayarisha ripoti kuhusu mchakato wa kurejesha pesa.
+- **Wakala wa maarifa**: Wakala huyu huwakilisha mchakato wa maarifa na anawajibika kutunza hifadhidata ya maarifa yenye taarifa zinazohusiana na mchakato wa kurejesha pesa. Wakala huyu anaweza kuwa na maarifa kuhusu urejeshaji wa pesa na sehemu nyingine za biashara yako.
+- **Wakala wa usalama**: Wakala huyu huwakilisha mchakato wa usalama na anawajibika kuhakikisha usalama wa mchakato wa kurejesha pesa.
+- **Wakala wa ubora**: Wakala huyu huwakilisha mchakato wa ubora na anawajibika kuhakikisha ubora wa mchakato wa kurejesha pesa.
 
-Kuna mawakala wengi waliotajwa hapo juu kwa ajili ya mchakato maalum wa marejesho na kwa mawakala wa jumla wanaoweza kutumika katika sehemu nyingine za biashara yako. Natumai hii inakupa wazo la jinsi unavyoweza kuamua ni mawakala gani utatumia katika mfumo wako wa mawakala wengi.
+Kuna mawakala kadhaa walioorodheshwa hapo juu, kwa ajili ya mchakato mahususi wa kurejesha pesa na pia mawakala wa jumla wanaoweza kutumiwa katika sehemu nyingine za biashara yako. Tunatumaini kuwa hili limekupa wazo la jinsi unavyoweza kuamua ni mawakala gani wa kutumia katika mfumo wako wa mawakala wengi.
 
-## Ziada
+## Kazi ya Kufanya
 
-Tengeneza mfumo wa mawakala wengi kwa mchakato wa msaada kwa mteja. Tambua mawakala wanaohusika katika mchakato, majukumu na wajibu wao, na jinsi wanavyoshirikiana. Fikiria mawakala maalum kwa mchakato wa msaada kwa mteja na mawakala wa jumla wanaoweza kutumika sehemu nyingine za biashara yako.
-> Fikiria kabla hujasoma suluhisho lifuatalo, huenda ukahitaji mawakala zaidi kuliko unavyodhani.
+Buni mfumo wa mawakala wengi kwa ajili ya mchakato wa usaidizi kwa wateja. Tambua mawakala wanaohusika katika mchakato huo, majukumu na wajibu wao, na jinsi wanavyoshirikiana. Zingatia mawakala mahususi kwa mchakato wa usaidizi kwa wateja na pia mawakala wa jumla wanaoweza kutumiwa katika sehemu nyingine za biashara yako.
 
-> HINT: Fikiria kuhusu hatua tofauti za mchakato wa msaada kwa wateja na pia zingatia mawakala wanaohitajika kwa mfumo wowote.
+> Fikiria kabla ya kusoma suluhisho lifuatalo; huenda ukahitaji mawakala wengi zaidi kuliko unavyodhani.
+
+> KIDOKEZO: Fikiria kuhusu hatua mbalimbali za mchakato wa usaidizi kwa wateja na pia uzingatie mawakala wanaohitajika kwa mfumo wowote.
 
 ## Suluhisho
 
-[Solution](./solution/solution.md)
+[Suluhisho](./solution/solution.md)
 
-## Vipimo vya Maarifa
+## Majaribio ya maarifa
 
-Swali: Ni lini unapaswa kuzingatia kutumia mawakala wengi?
+### Swali la 1
 
-- [ ] A1: Unapokuwa na mzigo mdogo wa kazi na kazi rahisi.
-- [ ] A2: Unapokuwa na mzigo mkubwa wa kazi
-- [ ] A3: Unapokuwa na kazi rahisi.
+Ni hali ipi inayofaa zaidi kwa mfumo wa mawakala wengi?
 
-[Solution quiz](./solution/solution-quiz.md)
+- [ ] A1: Boti ya usaidizi hujibu maswali ya kawaida kwa kutumia hifadhidata moja ya maarifa na seti ndogo ya zana.
+- [ ] A2: Mchakato wa kurejesha pesa unahitaji majukumu tofauti ya kuzuia ulaghai, malipo na uzingatiaji wa kanuni, kila moja likiwa na zana zake, na matokeo yao lazima yaratibiwe.
+- [ ] A3: Ombi lilelile rahisi la uainishaji huwasilishwa maelfu ya mara kwa saa.
+
+### Swali la 2
+
+Ni wakati gani kwa kawaida ni bora kuchagua wakala mmoja?
+
+- [ ] A1: Kazi inaweza kushughulikiwa kwa seti moja ya maagizo na zana, bila makabidhiano kwa wataalamu.
+- [ ] A2: Wakala anaweza kufikia zaidi ya zana moja.
+- [ ] A3: Mchakato unahitaji majukumu tofauti yenye ruhusa tofauti na rekodi huru za ukaguzi.
+
+[Jaribio la suluhisho](./solution/solution-quiz.md)
 
 ## Muhtasari
 
-Katika somo hili, tumeangalia muundo wa mawakala wengi, ikijumuisha hali ambapo mawakala wengi yanatumika, faida za kutumia mawakala wengi badala ya wakala mmoja, sehemu za msingi za kutekeleza muundo wa mawakala wengi, na jinsi ya kuwa na mwonekano wa jinsi mawakala wengi wanavyoshirikiana.
+Katika somo hili, tumeangalia muundo wa mfumo wa mawakala wengi, ikijumuisha hali zinazofaa kwa mawakala wengi, faida za kutumia mawakala wengi badala ya wakala mmoja, vipengele vya msingi vya kutekeleza muundo wa mfumo wa mawakala wengi, na jinsi ya kuona namna mawakala wengi wanavyoshirikiana.
 
-### Una Maswali Zaidi kuhusu Muundo wa Mawakala Wengi?
+### Una Maswali Zaidi Kuhusu Muundo wa Mfumo wa Mawakala Wengi?
 
-Jiunge na [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) ili kukutana na wanafunzi wengine, kuhudhuria masaa ya ofisi na kupata majibu ya maswali yako kuhusu Mawakala wa AI.
+Jiunge na [Discord ya Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) ili kukutana na wanafunzi wengine, kuhudhuria saa za ushauri na kupata majibu ya maswali yako kuhusu mawakala wa AI.
 
-## Rasilimali Zaidi
+## Nyenzo za ziada
 
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Nyaraka za Mfumo wa Mawakala wa Microsoft</a>
-- <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">Miundo ya muundo wa kijumla ya mawakala</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Nyaraka za Microsoft Agent Framework</a>
+- <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">Miundo ya usanifu wa mifumo ya mawakala</a>
 
 
-## Somo Lililopita
+## Somo Lililotangulia
 
-[Mpango wa Ubunifu](../07-planning-design/README.md)
+[Usanifu wa Mipango](../07-planning-design/README.md)
 
 ## Somo Linalofuata
 
-[Meta-ufahamu katika Mawakala wa AI](../09-metacognition/README.md)
+[Metakognisheni katika Mawakala wa AI](../09-metacognition/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Tangazo la Kukataa**:
-Nyaraka hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za moja kwa moja zinaweza kuwa na makosa au upungufu. Nyaraka asilia katika lugha yake ya asili inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya mtaalamu wa binadamu inapendekezwa. Hatubeba dhamana yoyote kwa maelewano au tafsiri potofu zinazotokana na matumizi ya tafsiri hii.
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

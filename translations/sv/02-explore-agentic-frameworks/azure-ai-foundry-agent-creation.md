@@ -1,108 +1,68 @@
-# Azure AI Agent Service Development
+# Skapa en agent i Microsoft Foundry
 
-I denna övning använder du verktygen för Azure AI Agent-tjänsten i [Microsoft Foundry-portalen](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst) för att skapa en agent för flygbokning. Agenten kommer att kunna interagera med användare och tillhandahålla information om flyg.
+I den här övningen skapar du en promptagent i ett Microsoft Foundry-projekt och testar den med fiktiv flyginformation. Foundry lagrar en version av modellen, instruktioner och verktyg och kör sedan promptagentens loop när du anropar den. Den här övningen ansluter inte till ett riktigt flygbolag och bokar inga flygresor.
 
 ## Förutsättningar
 
-För att slutföra denna övning behöver du följande:
-1. Ett Azure-konto med en aktiv prenumeration. [Skapa ett konto gratis](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
-2. Du behöver behörighet att skapa en Microsoft Foundry-hubb eller ha en skapad för dig.
-    - Om din roll är Bidragsgivare eller Ägare kan du följa stegen i denna handledning.
+- En Azure-prenumeration och ett Microsoft Foundry-projekt med en distribuerad chattmodell.
+- Rollen **Foundry User** i projektet. Följ [Kurskonfiguration](../00-course-setup/README.md) för att logga in och verifiera åtkomsten.
+- En modelldistribution som är tillgänglig i projektets region. Modellanrop kan medföra kostnader.
 
-## Skapa en Microsoft Foundry-hubb
+## Skapa en promptagent
 
-> **Note:** Microsoft Foundry hette tidigare Azure AI Studio.
+1. Öppna [Microsoft Foundry](https://ai.azure.com) och välj ditt projekt.
+2. På projektets startsida väljer du **Create an agent** under **Build an agent**.
+3. Ange ett unikt agentnamn, till exempel `flight-assistant-demo`.
+4. Välj en distribuerad modell.
+5. Lägg till instruktioner, till exempel:
 
-1. Följ dessa riktlinjer från [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst) bloggpost för att skapa en Microsoft Foundry-hubb.
-2. När ditt projekt är skapat, stäng alla tips som visas och granska projektsidan i Microsoft Foundry-portalen, som bör se ut ungefär som bilden nedan:
+   ```text
+   You are a helpful flight-information assistant for a fictional travel exercise.
+   Answer only from the fictional details below. Do not claim to search live schedules,
+   check seat availability, or book tickets.
 
-    ![Microsoft Foundry Project](../../../translated_images/sv/azure-ai-foundry.88d0c35298348c2f.webp)
+   Fictional flight: Northstar 204, London to Paris, 10:30 departure.
+   ```
 
-## Distribuera en modell
+6. Välj **Create** för att öppna agentens lekplats. Granska och spara agentdefinitionen om du uppmanas att göra det.
 
-1. I panelen till vänster för ditt projekt, i avsnittet **My assets**, välj sidan **Models + endpoints**.
-2. På sidan **Models + endpoints**, i fliken **Model deployments**, i menyn **+ Deploy model**, välj **Deploy base model**.
-3. Sök efter modellen `gpt-4o-mini` i listan och välj och bekräfta den.
+## Testa en konversation med flera turer
 
-    > **Note**: Att minska TPM hjälper till att undvika överanvändning av den tillgängliga kvoten i prenumerationen du använder.
+1. Fråga: `What time does Northstar 204 depart?`
+2. Ställ en följdfråga: `Which cities does it connect?`
+3. Bekräfta att agenten svarar utifrån de fiktiva instruktionerna och förstår följdfrågan i samma konversation.
 
-    ![Model Deployed](../../../translated_images/sv/model-deployment.3749c53fb81e18fd.webp)
+Agenten har inga flygdata i realtid. Svaren visar hur en promptagent som styrs av instruktioner fungerar; de är inte reseinformation.
 
-## Skapa en agent
+## Prova förhandsversionen av Microsoft Copilot harness
 
-Nu när du har distribuerat en modell kan du skapa en agent. En agent är en konversations-AI-modell som kan användas för att interagera med användare.
+Microsoft Copilot harness är en valfri körningsmiljö för en **ny promptagent**, inte en separat agenttyp. Om du vill prova den i portalen skapar du en till promptagent och väljer **Use the Microsoft Copilot harness** under skapandet. I den aktuella förhandsversionen går det inte att byta en befintlig agent till den här körningsmiljön.
 
-1. I panelen till vänster för ditt projekt, i avsnittet **Build & Customize**, välj sidan **Agents**.
-2. Klicka på **+ Create agent** för att skapa en ny agent. Under dialogrutan **Agent Setup**:
-    - Ange ett namn för agenten, till exempel `FlightAgent`.
-    - Se till att den modellutplacering `gpt-4o-mini` som du tidigare skapat är vald.
-    - Ställ in **Instructions** enligt den prompt du vill att agenten ska följa. Här är ett exempel:
-    ```
-    You are FlightAgent, a virtual assistant specialized in handling flight-related queries. Your role includes assisting users with searching for flights, retrieving flight details, checking seat availability, and providing real-time flight status. Follow the instructions below to ensure clarity and effectiveness in your responses:
+Projektet måste finnas i en region som stöds och ha en modell som stöder resonemang och verktygsanrop. Förhandsversionen aktiverar isolerade arbetsyteverktyg som standard, med förbehåll för tjänstens policy och organisationens policy. Testa med fiktiva data, kontrollera begränsningarna för förhandsversionen i [Copilot harness-guiden](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness) och använd inte den här förhandsversionen för produktionsarbetsbelastningar.
 
-    ### Task Instructions:
-    1. **Recognizing Intent**:
-       - Identify the user's intent based on their request, focusing on one of the following categories:
-         - Searching for flights
-         - Retrieving flight details using a flight ID
-         - Checking seat availability for a specified flight
-         - Providing real-time flight status using a flight number
-       - If the intent is unclear, politely ask users to clarify or provide more details.
-        
-    2. **Processing Requests**:
-        - Depending on the identified intent, perform the required task:
-        - For flight searches: Request details such as origin, destination, departure date, and optionally return date.
-        - For flight details: Request a valid flight ID.
-        - For seat availability: Request the flight ID and date and validate inputs.
-        - For flight status: Request a valid flight number.
-        - Perform validations on provided data (e.g., formats of dates, flight numbers, or IDs). If the information is incomplete or invalid, return a friendly request for clarification.
+Mer information om SDK-vägen finns i det körbara [prompt-agent-harness-exemplet](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py). Det skapar en agent med ett unikt namn, anropar den via en agentomfattad Responses-slutpunkt och tar bort konversationen och agenten.
 
-    3. **Generating Responses**:
-    - Use a tone that is friendly, concise, and supportive.
-    - Provide clear and actionable suggestions based on the output of each task.
-    - If no data is found or an error occurs, explain it to the user gently and offer alternative actions (e.g., refine search, try another query).
-    
-    ```
-> [!NOTE]
-> För en detaljerad prompt kan du titta på [this repository](https://github.com/ShivamGoyal03/RoamMind) för mer information.
-    
-> Dessutom kan du lägga till **Knowledge Base** och **Actions** för att förbättra agentens förmågor att tillhandahålla mer information och utföra automatiserade uppgifter baserade på användarförfrågningar. För denna övning kan du hoppa över dessa steg.
-    
-![Agent Setup](../../../translated_images/sv/agent-setup.9bbb8755bf5df672.webp)
+## Välj en värdbaserad agent när du behöver egen kod
 
-3. För att skapa en ny multi-AI-agent, klicka enkelt på **New Agent**. Den nytillverkade agenten visas sedan på Agents-sidan.
+En värdbaserad agent är en annan distributionsväg: du tillhandahåller programkoden och ramverket, och Foundry kör den resulterande tjänsten. Distribution kräver ytterligare projektbehörigheter och tjänstkonfiguration; en promptagentdefinition eller en lokal `ResponsesHostServer` räcker inte i sig för att distribuera kod.
 
-## Testa agenten
+Följ den aktuella [snabbstarten för värdbaserade agenter](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) och dess [exempel med Microsoft Agent Framework Responses](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). Där beskrivs projektbehörigheter, förutsättningar för modeller och spårning, distribution, anrop och rensning. En jämförelse mellan lokala ramverksagenter och distribuerade agenter finns i [lektion 16](../16-deploying-scalable-agents/README.md).
 
-Efter att ha skapat agenten kan du testa den för att se hur den svarar på användarfrågor i Microsoft Foundry-portalen playground.
+## Rensa
 
-1. Överst i **Setup**-panelen för din agent, välj **Try in playground**.
-2. I **Playground**-panelen kan du interagera med agenten genom att skriva frågor i chattfönstret. Du kan till exempel be agenten att söka efter flyg från Seattle till New York den 28:e.
+Ta bara bort demagenten som du skapade om du inte längre behöver den. Behåll det delade projektet och modelldistributionen om de används av andra lektioner eller deltagare. SDK-harness-exemplet tar automatiskt bort versionen och konversationen som det skapade.
 
-    > **Note**: Agenten kanske inte ger exakta svar eftersom ingen realtidsdata används i denna övning. Syftet är att testa agentens förmåga att förstå och svara på användares frågor baserat på de instruktioner som givits.
+## Vidare läsning
 
-    ![Agent Playground](../../../translated_images/sv/agent-playground.dc146586de715010.webp)
-
-3. Efter att ha testat agenten kan du ytterligare anpassa den genom att lägga till fler intents, träningsdata och åtgärder för att förbättra dess förmågor.
-
-## Rensa upp resurser
-
-När du är klar med att testa agenten kan du ta bort den för att undvika extra kostnader.
-1. Öppna [Azure-portalen](https://portal.azure.com) och visa innehållet i den resursgrupp där du distribuerade hubbresurserna som användes i denna övning.
-2. I verktygsfältet väljer du **Delete resource group**.
-3. Ange resursgruppens namn och bekräfta att du vill ta bort den.
-
-## Resurser
-
-- [Microsoft Foundry documentation](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst)
-- [Microsoft Foundry portal](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst)
-- [Getting Started with Azure AI Studio](https://techcommunity.microsoft.com/blog/educatordeveloperblog/getting-started-with-azure-ai-studio/4095602?WT.mc_id=academic-105485-koreyst)
-- [Fundamentals of AI agents on Azure](https://learn.microsoft.com/en-us/training/modules/ai-agent-fundamentals/?WT.mc_id=academic-105485-koreyst)
-- [Azure AI Discord](https://aka.ms/AzureAI/Discord)
+- [Skapa en promptagent](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
+- [Promptagenter i Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
+- [Använd Microsoft Copilot harness med promptagenter (förhandsversion)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [Distribuera en värdbaserad agent](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
+- [Rollbaserad åtkomstkontroll i Foundry](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, vänligen observera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår från användningen av denna översättning.
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,46 +1,48 @@
-# 使用 MCP 構建代理對代理的通信系統
+# 使用 MCP 建立 Agent 對 Agent 通訊系統
 
-> 簡而言之 - 可以在 MCP 上構建 Agent2Agent 通信嗎？答案是肯定的！
+> 此範例使用 MCP Python SDK 2.3.0 示範 Streamable HTTP、進度更新、人類引導輸入，以及記憶體內事件儲存區。它不會在程序重新啟動後保留用戶端工作階段。此範例不使用伺服器發起的取樣；當伺服器需要模型生成的內容時，請直接連接模型供應商。
 
-MCP 的功能已經大幅超越了其最初「為 LLM 提供上下文」的目標。隨著最近的增強功能，包括[可恢復的流](https://modelcontextprotocol.io/docs/concepts/transports#resumability-and-redelivery)、[引導](https://modelcontextprotocol.io/specification/2025-06-18/client/elicitation)、[採樣](https://modelcontextprotocol.io/specification/2025-06-18/client/sampling)以及通知（[進度](https://modelcontextprotocol.io/specification/2025-06-18/basic/utilities/progress)和[資源](https://modelcontextprotocol.io/specification/2025-06-18/schema#resourceupdatednotification)），MCP 現在為構建複雜的代理對代理通信系統提供了堅實的基礎。
+MCP 提供連接主機與工具和資料的標準方式。此範例著重於現時 SDK 中使用 Streamable HTTP、進度通知和引導輸入的模式。如需現時 Agent Framework 整合指引，請參閱 [MCP SDK 2.x 遷移指南](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x)。
 
-## 關於代理/工具的誤解
+獨立用戶端使用 `ClientSession` 直接示範協定層級的進度和引導輸入回呼。這與將低階工作階段注入 Agent Framework MCP 工具分開；對於由框架管理的 MCP 工具，請使用遷移指南中描述的高階 `mcp.Client` 生命週期。
 
-隨著越來越多的開發者探索具有代理行為的工具（例如運行時間較長、執行過程中可能需要額外輸入等），一個常見的誤解是 MCP 不適合這類應用，主要是因為其早期工具原型集中於簡單的請求-響應模式。
+## Agent／工具的誤解
 
-這種觀點已經過時了。MCP 規範在過去幾個月中得到了顯著增強，新增的功能填補了構建長時間運行代理行為的空白：
+隨着愈來愈多開發人員探索具備智能體行為的工具（執行時間長、執行期間可能需要額外輸入等），一個常見的誤解是：MCP 並不適用，主要原因是其工具原語的早期範例着重於簡單的請求－回應模式。
 
-- **流式傳輸與部分結果**：執行過程中的實時進度更新
-- **可恢復性**：客戶端斷線後可重新連接並繼續
-- **持久性**：結果在服務器重啟後仍然存在（例如通過資源鏈接）
-- **多輪交互**：通過引導和採樣在執行過程中進行交互式輸入
+當主機和伺服器實作相關協定功能時，MCP 工具可以支援長時間執行的智能體行為：
 
-這些功能可以組合使用，從而支持基於 MCP 協議的複雜代理和多代理應用。
+- <strong>串流及部分結果</strong>：執行期間即時更新進度
+- <strong>事件重播</strong>：伺服器可為支援的重新連線流程提供事件儲存區；此範例的儲存區位於記憶體中，並非持久儲存。
+- <strong>持久性</strong>：以持久儲存為後盾的資源可在伺服器重新啟動後保留工作狀態。
+- <strong>多輪互動</strong>：引導輸入讓伺服器可以請求人類輸入。若需要模型生成的內容，請直接呼叫供應商，而不是開始新的伺服器發起取樣整合。
 
-在本文中，我們將代理定義為 MCP 服務器上可用的一種「工具」。這意味著存在一個主應用程序，它實現了一個 MCP 客戶端，該客戶端與 MCP 服務器建立會話並可以調用代理。
+這些功能可以組合使用，以支援複雜的智能體和多智能體應用程式，並全部部署於 MCP 協定之上。
 
-## MCP 工具如何具備「代理性」？
+作為參考，我們會將可在 MCP 伺服器上使用的「工具」稱為智能體。這表示有一個主機應用程式實作 MCP 用戶端，與 MCP 伺服器建立工作階段，並可呼叫該智能體。
 
-在深入實現之前，我們需要先確定支持長時間運行代理所需的基礎設施能力。
+## MCP 工具如何具備「智能體」特性？
 
-> 我們將代理定義為一個能夠在長時間內自主運行的實體，能夠處理可能需要多次交互或根據實時反饋進行調整的複雜任務。
+在深入探討實作之前，讓我們先確立支援長時間執行智能體所需的基礎架構功能。
 
-### 1. 流式傳輸與部分結果
+> 我們將智能體定義為一種實體，能夠在較長時間內自主運作，並能處理複雜工作；這些工作可能需要多次互動，或根據即時回饋作出調整。
 
-傳統的請求-響應模式不適用於長時間運行的任務。代理需要提供：
+### 1. 串流及部分結果
 
-- 實時進度更新
+傳統的請求－回應模式不適用於長時間執行的工作。智能體需要提供：
+
+- 即時進度更新
 - 中間結果
 
-**MCP 支持**：資源更新通知支持流式傳輸部分結果，但需要仔細設計以避免與 JSON-RPC 的 1:1 請求/響應模型發生衝突。
+**MCP 支援**：資源更新通知可用於串流部分結果，但需要謹慎設計，以免與 JSON-RPC 的 1:1 請求／回應模式產生衝突。
 
-| 功能                     | 用例                                                                                                                                       | MCP 支持                                                                                   |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
-| 實時進度更新            | 用戶請求代碼庫遷移任務。代理流式傳輸進度：「10% - 分析依賴項... 25% - 轉換 TypeScript 文件... 50% - 更新導入...」                          | ✅ 進度通知                                                                                |
-| 部分結果                | 「生成一本書」任務流式傳輸部分結果，例如：1）故事大綱，2）章節列表，3）每完成一章即更新。主機可在任何階段檢查、取消或重定向。 | ✅ 通知可「擴展」以包含部分結果，參見 PR 383 和 776 的提案                                 |
+| 功能                    | 使用情境                                                                                                                                                                       | MCP 支援                                                                                |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| 即時進度更新 | 使用者要求執行程式碼庫遷移工作。智能體串流顯示進度：「10% - 正在分析相依項目... 25% - 正在轉換 TypeScript 檔案... 50% - 正在更新匯入...」          | ✅ 進度通知                                                                  |
+| 部分結果            | 「生成一本書」的工作會串流部分結果，例如：1) 故事情節大綱、2) 章節清單、3) 每完成一章便串流該章內容。主機可在任何階段檢視、取消或重新引導。 | ✅ 通知可「擴充」以包含部分結果，請參閱 PR 383、776 上的提案 |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>圖 1：</strong>此圖展示了 MCP 代理如何在長時間運行的任務中向主應用程序流式傳輸實時進度更新和部分結果，使用戶能夠實時監控執行情況。
+<strong>圖 1：</strong>此圖說明 MCP 智能體如何在長時間執行的工作期間，向主機應用程式串流即時進度更新和部分結果，讓使用者可以即時監察執行情況。
 </div>
 
 ```mermaid
@@ -63,20 +65,19 @@ sequenceDiagram
 
 ### 2. 可恢復性
 
-代理必須能夠優雅地處理網絡中斷：
+智能體必須妥善處理網絡中斷：
 
-- 在（客戶端）斷線後重新連接
-- 從中斷處繼續（消息重新傳遞）
+- 用戶端斷線後重新連線
+- 從中斷處繼續執行（重新傳送訊息）
 
-**MCP 支持**：MCP StreamableHTTP 傳輸目前支持通過會話 ID 和最後事件 ID 進行會話恢復和消息重新傳遞。需要注意的是，服務器必須實現一個 EventStore，允許在客戶端重新連接時重放事件。  
-社區提案（PR #975）正在探索與傳輸無關的可恢復流。
+**MCP 支援**：當伺服器提供事件儲存區時，Streamable HTTP 可以重播已儲存的事件。此程式碼庫的 `SimpleEventStore` 位於記憶體中，因此伺服器停止時，其內容便會遺失。此處的 SDK 2.x 用戶端範例涵蓋作用中的連線；它們不會保留用戶端工作階段 ID，也不會在程序重新啟動後恢復用戶端程序。
 
-| 功能         | 用例                                                                                                                                       | MCP 支持                                                                 |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
-| 可恢復性     | 客戶端在長時間運行任務期間斷線。重新連接後，會話恢復，重放錯過的事件，無縫繼續執行。                                                     | ✅ StreamableHTTP 傳輸支持會話 ID、事件重放和 EventStore                 |
+| 功能      | 使用情境                                                                                                                                                   | MCP 支援                                                                |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| 事件重播 | 用戶端在伺服器仍在執行時重新連線，並要求取得指定已儲存事件 ID 之後的事件。 | ✅ 設定事件儲存區後，Streamable HTTP 可以重播事件；此範例使用記憶體內儲存區。 |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>圖 2：</strong>此圖展示了 MCP 的 StreamableHTTP 傳輸和事件存儲如何實現無縫的會話恢復：如果客戶端斷線，它可以重新連接並重放錯過的事件，繼續任務而不丟失進度。
+<strong>圖 2：</strong>此圖展示伺服器端的事件重播模式。此範例的記憶體內儲存區無法在伺服器重新啟動後保留，而其用戶端亦不會保留工作階段狀態。
 </div>
 
 ```mermaid
@@ -100,24 +101,24 @@ sequenceDiagram
 
 ### 3. 持久性
 
-長時間運行的代理需要持久化狀態：
+長時間執行的智能體需要持久狀態：
 
-- 結果在服務器重啟後仍然存在
-- 狀態可以通過外部方式檢索
-- 跨會話的進度跟蹤
+- 伺服器重新啟動後仍可保留結果
+- 可透過非同步方式查詢狀態
+- 跨工作階段追蹤進度
 
-**MCP 支持**：MCP 現在支持工具調用返回資源鏈接類型。當前，一種可能的模式是設計一個工具，該工具創建一個資源並立即返回資源鏈接。工具可以在後台繼續處理任務並更新資源。客戶端可以選擇輪詢該資源的狀態以獲取部分或完整結果（基於服務器提供的資源更新）或訂閱資源以接收更新通知。
+**MCP 支援**：MCP 現在支援工具呼叫以資源連結作為回傳類型。現時其中一種可行模式，是設計一個建立資源並立即傳回資源連結的工具。工具可在背景繼續處理工作並更新資源。用戶端則可選擇輪詢此資源的狀態，以取得部分或完整結果（視乎伺服器提供的資源更新內容），或訂閱資源以接收更新通知。
 
-需要注意的是，輪詢資源或訂閱更新可能會消耗資源，並對規模產生影響。社區提案（包括 #992）正在探索服務器可以調用的 webhook 或觸發器來通知客戶端/主應用程序更新的可能性。
+這種做法的一個限制是，輪詢資源或訂閱更新可能會消耗資源，並在規模擴大時帶來影響。目前有一項社群公開提案（包括 #992），正在探討加入 webhook 或觸發器的可能性，讓伺服器可以呼叫它們，以通知用戶端／主機應用程式有更新。
 
-| 功能         | 用例                                                                                                           | MCP 支持                                                        |
-| ------------ | ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------- |
-| 持久性       | 服務器在數據遷移任務期間崩潰。結果和進度在重啟後仍然存在，客戶端可以檢查狀態並從持久化資源中繼續。             | ✅ 資源鏈接支持持久存儲和狀態通知                               |
+| 功能    | 使用情境                                                                                                                                        | MCP 支援                                                        |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| 持久性 | 伺服器在資料遷移工作期間當機。重新啟動後仍可保留結果和進度，用戶端可以檢查狀態，並從持久資源繼續工作。 | ✅ 具備持久儲存和狀態通知的資源連結 |
 
-當前，一種常見模式是設計一個工具，該工具創建一個資源並立即返回資源鏈接。工具可以在後台處理任務，發送資源通知作為進度更新或包含部分結果，並根據需要更新資源內容。
+現時一種常見模式，是設計一個建立資源並立即傳回資源連結的工具。工具可以在背景處理工作、發出用作進度更新或包含部分結果的資源通知，並按需要更新資源中的內容。
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>圖 3：</strong>此圖展示了 MCP 代理如何使用持久資源和狀態通知來確保長時間運行的任務在服務器重啟後仍然可用，允許客戶端檢查進度並檢索結果。
+<strong>圖 3：</strong>此圖展示 MCP 智能體如何使用持久資源和狀態通知，確保長時間執行的工作在伺服器重新啟動後仍可繼續，讓用戶端即使在發生故障後亦能檢查進度和擷取結果。
 </div>
 
 ```mermaid
@@ -142,22 +143,22 @@ sequenceDiagram
     Host-->>User: ✅ Complete
 ```
 
-### 4. 多輪交互
+### 4. 多輪互動
 
-代理通常需要在執行過程中獲取額外輸入：
+智能體通常需要在執行期間取得額外輸入：
 
-- 人類的澄清或批准
-- AI 的幫助以進行複雜決策
-- 動態參數調整
+- 人類澄清或批准
+- AI 協助處理複雜決策
+- 動態調整參數
 
-**MCP 支持**：通過採樣（AI 輸入）和引導（人類輸入）完全支持。
+**MCP 支援**：引導輸入支援人類輸入。Agent Framework 遷移指南不再建議新增伺服器發起的取樣整合；需要 AI 生成內容時，請直接從伺服器呼叫模型供應商。
 
-| 功能                 | 用例                                                                                                   | MCP 支持                                           |
-| -------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| 多輪交互             | 旅遊預訂代理請求用戶確認價格，然後請求 AI 總結旅遊數據，最後完成預訂交易。                           | ✅ 引導支持人類輸入，採樣支持 AI 輸入             |
+| 功能                 | 使用情境                                                                                                                                     | MCP 支援                                           |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| 多輪互動 | 旅遊預訂智能體在完成預訂交易前，向使用者確認價格。 | ✅ 透過引導輸入取得人類輸入 |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>圖 4：</strong>此圖展示了 MCP 代理如何在執行過程中交互式地引導人類輸入或請求 AI 幫助，支持複雜的多輪工作流，例如確認和動態決策。
+<strong>圖 4：</strong>此圖描繪 MCP 伺服器如何在執行期間請求人類輸入；模型呼叫仍由應用程式／供應商負責。
 </div>
 
 ```mermaid
@@ -175,97 +176,71 @@ sequenceDiagram
     User->>Host: "Yes"
     Host->>Server: Confirmed
 
-    Server->>Host: Sampling: "Summarize data"
-    Note over Host: AI callback (if available)
-    Host->>Server: Report summary
-
     Server->>Host: ✅ Flight booked
 ```
 
-## 在 MCP 上實現長時間運行代理 - 代碼概述
+## 在 MCP 上實作長時間執行智能體 - 程式碼概覽
 
-作為本文的一部分，我們提供了一個[代碼庫](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents)，其中包含使用 MCP Python SDK 和 StreamableHTTP 傳輸實現長時間運行代理的完整示例。該實現展示了如何組合 MCP 功能以實現複雜的代理行為。
+此範例使用 MCP Python SDK 2.3.0 和 Streamable HTTP。它示範進度通知和引導輸入；伺服器亦包含記憶體內事件儲存區，以示範事件重播。互動式用戶端不會保留工作階段 ID，也不會在程序重新啟動後恢復工作。
 
-具體來說，我們實現了一個服務器，包含兩個主要的代理工具：
+具體而言，我們實作了一個包含兩個主要智能體工具的伺服器：
 
-- **旅遊代理** - 模擬一個旅遊預訂服務，通過引導進行價格確認
-- **研究代理** - 通過採樣進行 AI 幫助的總結研究任務
+- <strong>旅遊智能體</strong> - 模擬旅遊預訂服務，透過引導輸入確認價格
+- <strong>研究智能體</strong> - 模擬研究工作流程，並說明它不會查詢資料來源或模型
 
-這兩個代理展示了實時進度更新、交互式確認以及完整的會話恢復功能。
+兩個工具都會示範進度更新。旅遊工具亦會透過引導輸入請求人類確認。研究工具刻意避免使用伺服器發起的取樣；正式環境中的伺服器應直接呼叫其模型供應商。
 
-### 關鍵實現概念
+### 主要實作概念
 
-以下部分展示了服務器端代理實現和客戶端主機處理每項功能的方式：
+以下各節會展示每項功能的伺服器端智能體實作，以及用戶端主機處理方式：
 
-#### 流式傳輸與進度更新 - 實時任務狀態
+#### 串流及進度更新 - 即時工作狀態
 
-流式傳輸使代理能夠在長時間運行的任務期間提供實時進度更新，讓用戶了解任務狀態和中間結果。
+串流功能讓智能體可以在長時間執行的工作期間提供即時進度更新，讓使用者了解工作狀態和中間結果。
 
-**服務器實現（代理發送進度通知）：**
+**伺服器實作（智能體傳送進度通知）：**
 
 ```python
 # From server/server.py - Travel agent sending progress updates
 for i, step in enumerate(steps):
-    await ctx.session.send_progress_notification(
-        progress_token=ctx.request_id,
-        progress=i * 25,
-        total=100,
-        message=step,
-        related_request_id=str(ctx.request_id)
-    )
+    await ctx.report_progress(i * 25, 100, step)
     await anyio.sleep(2)  # Simulate work
+```
 
-# Alternative: Log messages for detailed step-by-step updates
-await ctx.session.send_log_message(
-    level="info",
-    data=f"Processing step {current_step}/{steps} ({progress_percent}%)",
-    logger="long_running_agent",
-    related_request_id=ctx.request_id,
+**用戶端實作（主機接收進度更新）：**
+
+```python
+async def progress_callback(progress, total, message):
+    print(f"{progress}/{total}: {message}")
+
+result = await session.call_tool(
+    "long_running_agent",
+    progress_callback=progress_callback,
 )
 ```
 
-**客戶端實現（主機接收進度更新）：**
+#### 引導輸入 - 請求使用者輸入
 
-```python
-# From client/client.py - Client handling real-time notifications
-async def message_handler(message) -> None:
-    if isinstance(message, types.ServerNotification):
-        if isinstance(message.root, types.LoggingMessageNotification):
-            console.print(f"📡 [dim]{message.root.params.data}[/dim]")
-        elif isinstance(message.root, types.ProgressNotification):
-            progress = message.root.params
-            console.print(f"🔄 [yellow]{progress.message} ({progress.progress}/{progress.total})[/yellow]")
+引導輸入讓智能體可以在執行期間請求使用者輸入。這對於長時間執行的工作中的確認、澄清或批准至關重要。
 
-# Register message handler when creating session
-async with ClientSession(
-    read_stream, write_stream,
-    message_handler=message_handler
-) as session:
-```
-
-#### 引導 - 請求用戶輸入
-
-引導使代理能夠在執行過程中請求用戶輸入。這對於長時間運行任務中的確認、澄清或批准至關重要。
-
-**服務器實現（代理請求確認）：**
+**伺服器實作（智能體請求確認）：**
 
 ```python
 # From server/server.py - Travel agent requesting price confirmation
-elicit_result = await ctx.session.elicit(
+elicit_result = await ctx.elicit(
     message=f"Please confirm the estimated price of $1200 for your trip to {destination}",
-    requestedSchema=PriceConfirmationSchema.model_json_schema(),
-    related_request_id=ctx.request_id,
+    schema=PriceConfirmationSchema,
 )
 
-if elicit_result and elicit_result.action == "accept":
+if elicit_result.action == "accept":
     # Continue with booking
-    logger.info(f"User confirmed price: {elicit_result.content}")
-elif elicit_result and elicit_result.action == "decline":
+    logger.info("User confirmed price: %s", elicit_result.data)
+elif elicit_result.action == "decline":
     # Cancel the booking
     booking_cancelled = True
 ```
 
-**客戶端實現（主機提供引導回調）：**
+**用戶端實作（主機提供引導輸入回呼）：**
 
 ```python
 # From client/client.py - Client handling elicitation requests
@@ -281,10 +256,7 @@ async def elicitation_callback(context, params):
             content={"confirm": True, "notes": "Confirmed by user"}
         )
     else:
-        return types.ElicitResult(
-            action="decline",
-            content={"confirm": False, "notes": "Declined by user"}
-        )
+        return types.ElicitResult(action="decline")
 
 # Register the callback when creating the session
 async with ClientSession(
@@ -293,63 +265,15 @@ async with ClientSession(
 ) as session:
 ```
 
-#### 採樣 - 請求 AI 幫助
+#### 模型呼叫
 
-採樣允許代理在執行過程中請求 LLM 幫助進行複雜決策或內容生成。這支持人類與 AI 的混合工作流。
+此範例中的研究工具是協定示範，而非 AI 研究員：它會模擬進度，並明確說明沒有查詢資料來源或模型。當伺服器需要模型生成的內容時，請直接呼叫已設定的供應商。現時的 Agent Framework 遷移指南不再建議新增伺服器發起的 MCP 取樣整合。
 
-**服務器實現（代理請求 AI 幫助）：**
+#### 使用事件儲存區重播事件
 
-```python
-# From server/server.py - Research agent requesting AI summary
-sampling_result = await ctx.session.create_message(
-    messages=[
-        SamplingMessage(
-            role="user",
-            content=TextContent(type="text", text=f"Please summarize the key findings for research on: {topic}")
-        )
-    ],
-    max_tokens=100,
-    related_request_id=ctx.request_id,
-)
+伺服器會將 `EventStore` 傳入 `MCPServer.streamable_http_app`，讓傳輸層可以重播已儲存的事件。`SimpleEventStore` 位於記憶體中，僅在伺服器程序執行期間有效。此範例中的 SDK 2.x 用戶端不會保留工作階段 ID，也不會在用戶端程序重新啟動後恢復工作。
 
-if sampling_result and sampling_result.content:
-    if sampling_result.content.type == "text":
-        sampling_summary = sampling_result.content.text
-        logger.info(f"Received sampling summary: {sampling_summary}")
-```
-
-**客戶端實現（主機提供採樣回調）：**
-
-```python
-# From client/client.py - Client handling sampling requests
-async def sampling_callback(context, params):
-    message_text = params.messages[0].content.text if params.messages else 'No message'
-    console.print(f"🧠 Server requested sampling: {message_text}")
-
-    # In a real application, this could call an LLM API
-    # For demo purposes, we provide a mock response
-    mock_response = "Based on current research, MCP has evolved significantly..."
-
-    return types.CreateMessageResult(
-        role="assistant",
-        content=types.TextContent(type="text", text=mock_response),
-        model="interactive-client",
-        stopReason="endTurn"
-    )
-
-# Register the callback when creating the session
-async with ClientSession(
-    read_stream, write_stream,
-    sampling_callback=sampling_callback,
-    elicitation_callback=elicitation_callback
-) as session:
-```
-
-#### 可恢復性 - 跨斷線的會話連續性
-
-可恢復性確保長時間運行的代理任務能夠在客戶端斷線後繼續無縫執行。這通過事件存儲和恢復令牌實現。
-
-**事件存儲實現（服務器保存會話狀態）：**
+**事件儲存區實作（伺服器保留工作階段狀態）：**
 
 ```python
 # From server/event_store.py - Simple in-memory event store
@@ -367,67 +291,45 @@ class SimpleEventStore(EventStore):
 
     async def replay_events_after(self, last_event_id: EventId, send_callback: EventCallback) -> StreamId | None:
         """Replay events after the specified ID for resumption."""
-        # Find events after the last known event and replay them
-        for _, event_id, message in self._events[start_index:]:
+        start_index = None
+        stream_id = None
+        for index, (event_stream_id, event_id, _) in enumerate(self._events):
+            if event_id == last_event_id:
+                start_index = index + 1
+                stream_id = event_stream_id
+                break
+
+        if start_index is None:
+            return None
+
+        # Replay only later events from the session's original stream.
+        for event_stream_id, event_id, message in self._events[start_index:]:
+            if event_stream_id != stream_id:
+                continue
             await send_callback(EventMessage(message, event_id))
 
-# From server/server.py - Passing event store to session manager
-def create_server_app(event_store: Optional[EventStore] = None) -> Starlette:
+        return stream_id
+
+# From server/server.py - Passing the event store to MCPServer
+def create_server_app(event_store: EventStore | None = None) -> Starlette:
     server = ResumableServer()
-
-    # Create session manager with event store for resumption
-    session_manager = StreamableHTTPSessionManager(
-        app=server,
-        event_store=event_store,  # Event store enables session resumption
+    return server.streamable_http_app(
+        event_store=event_store,
         json_response=False,
-        security_settings=security_settings,
+        transport_security=security_settings,
     )
-
-    return Starlette(routes=[Mount("/mcp", app=session_manager.handle_request)])
 
 # Usage: Initialize with event store
 event_store = SimpleEventStore()
 app = create_server_app(event_store)
 ```
 
-**客戶端元數據與恢復令牌（客戶端使用存儲的狀態重新連接）：**
+當主機應用程式保留所需的傳輸狀態時，便可以重新連線並要求重播。此範例刻意不實作用戶端狀態持久化；正式環境應用程式應使用現時的 SDK 生命週期和持久任務儲存區，而不是照搬舊式的權杖檔案模式。
 
-```python
-# From client/client.py - Client resumption with metadata
-if existing_tokens and existing_tokens.get("resumption_token"):
-    # Use existing resumption token to continue where we left off
-    metadata = ClientMessageMetadata(
-        resumption_token=existing_tokens["resumption_token"],
-    )
-else:
-    # Create callback to save resumption token when received
-    def enhanced_callback(token: str):
-        protocol_version = getattr(session, 'protocol_version', None)
-        token_manager.save_tokens(session_id, token, protocol_version, command, args)
-
-    metadata = ClientMessageMetadata(
-        on_resumption_token_update=enhanced_callback,
-    )
-
-# Send request with resumption metadata
-result = await session.send_request(
-    types.ClientRequest(
-        types.CallToolRequest(
-            method="tools/call",
-            params=types.CallToolRequestParams(name=command, arguments=args)
-        )
-    ),
-    types.CallToolResult,
-    metadata=metadata,
-)
-```
-
-主機應用程序本地維護會話 ID 和恢復令牌，使其能夠重新連接到現有會話，而不會丟失進度或狀態。
-
-### 代碼組織
+### 程式碼組織
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>圖 5：</strong>基於 MCP 的代理系統架構
+<strong>圖 5：</strong>以 MCP 為基礎的智能體系統架構
 </div>
 
 ```mermaid
@@ -446,68 +348,72 @@ graph LR
     class Host,Server,StateUpdates core;
 ```
 
-**主要文件：**
+**主要檔案：**
 
-- **`server/server.py`** - 支持恢復的 MCP 服務器，包含展示引導、採樣和進度更新的旅遊和研究代理
-- **`client/client.py`** - 交互式主機應用程序，支持恢復、回調處理和令牌管理
-- **`server/event_store.py`** - 事件存儲實現，支持會話恢復和消息重新傳遞
+- **`server/server.py`** - MCP 伺服器，具備旅遊確認、模擬研究、進度更新和可選事件儲存功能
+- **`client/client.py`** - 互動式 MCP SDK 2.x 用戶端，使用現時的 Streamable HTTP、進度和引導輸入 API
+- **`client/long_running_client.py`** - 非互動式進度通知示範
+- **`server/event_store.py`** - 記憶體內和 SQLite 事件儲存區實作
 
-## 在 MCP 上擴展到多代理通信
+## 擴展至 MCP 上的多智能體通訊
 
-上述實現可以通過增強主機應用程序的智能和範圍來擴展到多代理系統：
+透過擴展主機應用程式的智能和範圍，可以將以上實作擴展至多智能體系統：
 
-- **智能任務分解**：主機分析複雜的用戶請求，將其分解為不同專業代理的子任務
-- **多服務器協調**：主機維護與多個 MCP 服務器的連接，每個服務器提供不同的代理功能
-- **任務狀態管理**：主機跟蹤多個並行代理任務的進度，處理依賴關係和排序
-- **彈性與重試**：主機管理故障，實施重試邏輯，並在代理不可用時重新路由任務
-- **結果綜合**：主機將多個代理的輸出組合成一致的最終結果
+- <strong>智能任務分解</strong>：主機分析複雜的使用者請求，並將其拆分為不同專業智能體負責的子任務
+- <strong>多伺服器協調</strong>：主機維持與多個 MCP 伺服器的連線，每個伺服器都提供不同的智能體功能
+- <strong>任務狀態管理</strong>：主機追蹤多個並行智能體任務的進度，並處理相依關係和執行次序
+- <strong>復原能力及重試</strong>：主機管理故障、實作重試邏輯，並在智能體無法使用時重新分配任務
+- <strong>結果綜合</strong>：主機將多個智能體的輸出整合為連貫的最終結果
 
-主機從簡單的客戶端演變為智能的協調器，協調分佈式代理功能，同時保持相同的 MCP 協議基礎。
+主機會由簡單的用戶端演進為智能協調器，在維持相同 MCP 協定基礎的同時協調分散式智能體功能。
 
 ## 結論
 
-MCP 的增強功能——資源通知、引導/採樣、可恢復流和持久資源——在保持協議簡單性的同時，支持複雜的代理對代理交互。
+MCP 工具可以提供進度並請求使用者輸入，而無需接管主機的模型供應商職責。請明確管理用戶端／伺服器狀態，並在任務必須於程序重新啟動後繼續時使用持久儲存。
 
 ## 開始使用
 
-準備好構建自己的 Agent2Agent 系統了嗎？請按照以下步驟操作：
+準備好建立自己的 agent2agent 系統了嗎？請按照以下步驟操作：
 
-### 1. 運行演示
+### 1. 執行示範
 
 ```bash
-# Start the server with event store for resumption
+# Start the server with an in-memory event store
 python -m server.server --port 8006
 
 # In another terminal, run the interactive client
 python -m client.client --url http://127.0.0.1:8006/mcp
 ```
 
-**交互模式下可用的命令：**
+**互動模式中可用的指令：**
 
-- `travel_agent` - 通過引導進行價格確認的旅遊預訂
-- `research_agent` - 通過採樣進行 AI 幫助的研究主題
+- `travel_agent` - 透過引導輸入確認價格以預訂旅遊
+- `research_agent` - 模擬研究工作流程（不會查詢資料來源或模型）
 - `list` - 顯示所有可用工具
-- `clean-tokens` - 清除恢復令牌
-- `help` - 顯示詳細命令幫助
-- `quit` - 退出客戶端
+- `help` - 顯示詳細指令說明
+- `quit` - 結束用戶端
 
-### 2. 測試恢復功能
+在另一個終端機執行簡短的進度示範：
 
-- 啟動一個長時間運行的代理（例如 `travel_agent`）
-- 在執行過程中中斷客戶端（Ctrl+C）
-- 重新啟動客戶端 - 它將自動從中斷處恢復
+```bash
+python -m client.long_running_client --url http://127.0.0.1:8006/mcp
+```
 
-### 3. 探索與擴展
+伺服器停止時，記憶體內事件儲存區便會遺失。此範例不會在程序重新啟動後恢復用戶端。
 
-- **探索示例**：查看此 [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents)
-- **加入社區**：參與 GitHub 上的 MCP 討論
-- **嘗試實驗**：從一個簡單的長時間運行任務開始，逐步添加流式傳輸、可恢復性和多代理協調
+### 2. 探索及擴展
 
-這展示了 MCP 如何在保持工具簡單性的同時實現智能代理行為。
+- <strong>探索範例</strong>：查看此 [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents)
+- <strong>加入社群</strong>：在 GitHub 參與 MCP 討論
+- <strong>進行實驗</strong>：從簡單的工具開始，再加入進度通知、引導輸入和多智能體協調
 
-總體而言，MCP 協議規範正在快速發展；建議讀者查看官方文檔網站以獲取最新更新 - https://modelcontextprotocol.io/introduction
+這展示了 MCP 如何在維持以工具為本的簡潔性的同時，實現智能代理行為。
+
+整體而言，MCP 協議規格正快速演進；建議讀者查閱官方文件網站，以取得最新更新 - https://modelcontextprotocol.io/introduction
 
 ---
 
-**免責聲明**：  
-本文件已使用人工智能翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。原始語言的文件應被視為權威來源。對於重要資訊，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋概不負責。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

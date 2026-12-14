@@ -1,152 +1,159 @@
 [![Agentic RAG](../../../translated_images/de/lesson-5-thumbnail.20ba9d0c0ae64fae.webp)](https://youtu.be/WcjAARvdL7I?si=BCgwjwFb2yCkEhR9)
 
-> _(Klicken Sie auf das obige Bild, um das Video zu dieser Lektion anzusehen)_
+> _(Klicke auf das obige Bild, um das Video zu dieser Lektion anzusehen)_
 
 # Agentic RAG
 
-Diese Lektion bietet einen umfassenden Überblick über Agentic Retrieval-Augmented Generation (Agentic RAG), ein aufkommendes KI-Paradigma, bei dem große Sprachmodelle (LLMs) autonom ihre nächsten Schritte planen, während sie Informationen aus externen Quellen abrufen. Im Gegensatz zu statischen Mustern aus Abruf und anschließendem Lesen beinhaltet Agentic RAG iterative Aufrufe an das LLM, die von Tool- oder Funktionsaufrufen und strukturierten Ausgaben durchsetzt sind. Das System bewertet Ergebnisse, verfeinert Abfragen, ruft bei Bedarf zusätzliche Tools auf und setzt diesen Zyklus fort, bis eine zufriedenstellende Lösung erreicht ist.
+Diese Lektion bietet einen umfassenden Überblick über Agentic Retrieval-Augmented Generation (Agentic RAG), ein neues KI-Paradigma, bei dem große Sprachmodelle (LLMs) ihre nächsten Schritte autonom planen und dabei Informationen aus externen Quellen abrufen. Anders als bei statischen Mustern nach dem Schema „Abrufen und dann lesen“ umfasst Agentic RAG iterative Aufrufe des LLM, durchsetzt mit Tool- oder Funktionsaufrufen und strukturierten Ausgaben. Das System bewertet die Ergebnisse, verfeinert Abfragen, ruft bei Bedarf zusätzliche Tools auf und setzt diesen Zyklus fort, bis eine zufriedenstellende Lösung erreicht ist.
 
 ## Einführung
 
-In dieser Lektion werden behandelt
+Bearbeite für das [Python-Notebook](./code_samples/05-python-agent-framework.ipynb) die [Einrichtung des Foundry-Notebooks](../00-course-setup/README.md#verify-your-setup). Die Wissensdatenbank befindet sich im Speicher: Es werden weder ein Azure AI Search-Dienst noch ein Index oder Schlüssel benötigt.
 
-- **Agentic RAG verstehen:** Erfahren Sie mehr über das aufkommende Paradigma in der KI, bei dem große Sprachmodelle (LLMs) autonom ihre nächsten Schritte planen, während sie Informationen aus externen Datenquellen abrufen.
-- **Iterativen Maker-Checker-Stil erfassen:** Verstehen Sie die Schleife aus iterativen Aufrufen an das LLM, die von Tool- oder Funktionsaufrufen und strukturierten Ausgaben durchsetzt sind, die darauf ausgelegt sind, Korrektheit zu verbessern und fehlerhafte Anfragen zu bearbeiten.
-- **Praktische Anwendungen erkunden:** Identifizieren Sie Szenarien, in denen Agentic RAG glänzt, wie beispielsweise Umgebungen mit Fokus auf Korrektheit, komplexe Datenbankinteraktionen und erweiterte Workflows.
+Diese Lektion behandelt Folgendes:
+
+- **Agentic RAG verstehen:** Erfahre mehr über das neue KI-Paradigma, bei dem große Sprachmodelle (LLMs) ihre nächsten Schritte autonom planen und dabei Informationen aus externen Datenquellen abrufen.
+- **Den iterativen Maker-Prüfer-Ansatz begreifen:** Verstehe die Abfolge iterativer Aufrufe des LLM, durchsetzt mit Tool- oder Funktionsaufrufen und strukturierten Ausgaben, die darauf ausgelegt ist, die Korrektheit zu verbessern und fehlerhafte Abfragen zu verarbeiten.
+- **Praktische Anwendungsfälle erkunden:** Ermittle Szenarien, in denen Agentic RAG besonders gut geeignet ist, etwa Umgebungen, in denen Korrektheit an erster Stelle steht, komplexe Datenbankinteraktionen und umfangreiche Workflows.
 
 ## Lernziele
 
-Nach Abschluss dieser Lektion wissen Sie, wie man/verstehen Sie:
+Nach Abschluss dieser Lektion weißt du, wie du Folgendes umsetzen kannst bzw. verstehst Folgendes:
 
-- **Agentic RAG verstehen:** Erfahren Sie mehr über das aufkommende Paradigma in der KI, bei dem große Sprachmodelle (LLMs) autonom ihre nächsten Schritte planen, während sie Informationen aus externen Datenquellen abrufen.
-- **Iterativen Maker-Checker-Stil:** Verstehen Sie das Konzept einer Schleife aus iterativen Aufrufen an das LLM, die von Tool- oder Funktionsaufrufen und strukturierten Ausgaben durchsetzt sind, um Korrektheit zu verbessern und fehlerhafte Abfragen zu handhaben.
-- **Den Denkprozess übernehmen:** Verstehen Sie die Fähigkeit des Systems, seinen Denkprozess zu übernehmen und Entscheidungen darüber zu treffen, wie Probleme ohne vorgegebene Pfade angegangen werden.
-- **Workflow:** Verstehen Sie, wie ein agentisches Modell eigenständig entscheidet, Markttrendberichte abzurufen, Wettbewerberdaten zu identifizieren, interne Verkaufskennzahlen zu korrelieren, Ergebnisse zu synthetisieren und die Strategie zu bewerten.
-- **Iterative Schleifen, Tool-Integration und Gedächtnis:** Erfahren Sie mehr über das vom System genutzte Schleifeninteraktionsmuster, bei dem Zustand und Gedächtnis über die Schritte hinweg erhalten bleiben, um Wiederholungsschleifen zu vermeiden und fundierte Entscheidungen zu treffen.
-- **Umgang mit Fehlerarten und Selbstkorrektur:** Erkunden Sie die robusten Selbstkorrekturmechanismen des Systems, einschließlich Iteration und erneuter Abfragen, Verwendung diagnostischer Tools und Rückgriff auf menschliche Aufsicht.
-- **Grenzen der Agentur:** Verstehen Sie die Grenzen von Agentic RAG, mit Fokus auf domänenspezifische Autonomie, Infrastrukturbeschränkungen und Respekt vor Schutzvorrichtungen.
-- **Praktische Anwendungsfälle und Nutzen:** Identifizieren Sie Szenarien, in denen Agentic RAG glänzt, wie beispielsweise Umgebungen mit Fokus auf Korrektheit, komplexe Datenbankinteraktionen und erweiterte Workflows.
-- **Governance, Transparenz und Vertrauen:** Erfahren Sie mehr über die Bedeutung von Governance und Transparenz, einschließlich erklärbarer Entscheidungsfindung, Bias-Kontrolle und menschlicher Aufsicht.
+- **Agentic RAG verstehen:** Erfahre mehr über das neue KI-Paradigma, bei dem große Sprachmodelle (LLMs) ihre nächsten Schritte autonom planen und dabei Informationen aus externen Datenquellen abrufen.
+- **Iterativer Maker-Prüfer-Ansatz:** Begreife das Konzept einer Abfolge iterativer Aufrufe des LLM, durchsetzt mit Tool- oder Funktionsaufrufen und strukturierten Ausgaben, die darauf ausgelegt ist, die Korrektheit zu verbessern und fehlerhafte Abfragen zu verarbeiten.
+- **Den Reasoning-Prozess selbst steuern:** Verstehe, wie das System seinen Reasoning-Prozess selbst steuern und Entscheidungen darüber treffen kann, wie Probleme angegangen werden, ohne auf vordefinierte Abläufe angewiesen zu sein.
+- **Workflow:** Verstehe, wie ein agentisches Modell selbstständig entscheidet, Berichte zu Markttrends abzurufen, Wettbewerberdaten zu ermitteln, interne Vertriebskennzahlen miteinander in Beziehung zu setzen, Ergebnisse zusammenzuführen und die Strategie zu bewerten.
+- **Iterative Schleifen, Tool-Integration und Arbeitsspeicher:** Erfahre mehr über die Abhängigkeit des Systems von einem Interaktionsmuster in Schleifen, bei dem Zustand und Arbeitsspeicher über die einzelnen Schritte hinweg erhalten bleiben, um sich wiederholende Schleifen zu vermeiden und fundierte Entscheidungen zu treffen.
+- **Umgang mit Fehlermodi und Selbstkorrektur:** Erkunde die robusten Selbstkorrekturmechanismen des Systems, darunter iterative Abfragen und erneute Abfragen, die Verwendung von Diagnosetools und die Möglichkeit, auf menschliche Aufsicht zurückzugreifen.
+- **Grenzen der Autonomie:** Verstehe die Einschränkungen von Agentic RAG mit Fokus auf domänenspezifische Autonomie, Abhängigkeit von der Infrastruktur und die Einhaltung von Leitplanken.
+- **Praktische Anwendungsfälle und Nutzen:** Ermittle Szenarien, in denen Agentic RAG besonders gut geeignet ist, etwa Umgebungen, in denen Korrektheit an erster Stelle steht, komplexe Datenbankinteraktionen und umfangreiche Workflows.
+- **Governance, Transparenz und Vertrauen:** Erfahre mehr über die Bedeutung von Governance und Transparenz, einschließlich erklärbarem Reasoning, Bias-Kontrolle und menschlicher Aufsicht.
 
 ## Was ist Agentic RAG?
 
-Agentic Retrieval-Augmented Generation (Agentic RAG) ist ein aufkommendes KI-Paradigma, bei dem große Sprachmodelle (LLMs) autonom ihre nächsten Schritte planen, während sie Informationen aus externen Quellen abrufen. Im Gegensatz zu statischen Mustern aus Abruf und anschließendem Lesen beinhaltet Agentic RAG iterative Aufrufe an das LLM, die von Tool- oder Funktionsaufrufen und strukturierten Ausgaben durchsetzt sind. Das System bewertet Ergebnisse, verfeinert Abfragen, ruft bei Bedarf zusätzliche Tools auf und setzt diesen Zyklus fort, bis eine zufriedenstellende Lösung erreicht ist. Dieser iterative „Maker-Checker“-Stil verbessert die Korrektheit, bearbeitet fehlerhafte Abfragen und sorgt für qualitativ hochwertige Ergebnisse.
+Agentic Retrieval-Augmented Generation (Agentic RAG) ist ein neues KI-Paradigma, bei dem große Sprachmodelle (LLMs) ihre nächsten Schritte autonom planen und dabei Informationen aus externen Quellen abrufen. Anders als bei statischen Mustern nach dem Schema „Abrufen und dann lesen“ umfasst Agentic RAG iterative Aufrufe des LLM, durchsetzt mit Tool- oder Funktionsaufrufen und strukturierten Ausgaben. Das System bewertet die Ergebnisse, verfeinert Abfragen, ruft bei Bedarf zusätzliche Tools auf und setzt diesen Zyklus fort, bis eine zufriedenstellende Lösung erreicht ist. Dieser iterative „Maker-Prüfer“-Ansatz verbessert die Korrektheit, verarbeitet fehlerhafte Abfragen und gewährleistet hochwertige Ergebnisse.
 
-Das System übernimmt aktiv seinen Denkprozess, schreibt fehlgeschlagene Abfragen um, wählt unterschiedliche Abrufmethoden, integriert mehrere Tools – wie Vektorsuche in Azure AI Search, SQL-Datenbanken oder benutzerdefinierte APIs – bevor es seine Antwort finalisiert. Die herausragende Eigenschaft eines agentischen Systems ist seine Fähigkeit, seinen Denkprozess zu übernehmen. Traditionelle RAG-Implementierungen beruhen auf vordefinierten Pfaden, doch ein agentisches System bestimmt die Abfolge der Schritte autonom basierend auf der Qualität der gefundenen Informationen.
+Das System steuert seinen Reasoning-Prozess aktiv selbst, indem es fehlgeschlagene Abfragen umformuliert, andere Abrufmethoden auswählt und mehrere Tools integriert – etwa die Vektorsuche in Azure AI Search, SQL-Datenbanken oder benutzerdefinierte APIs –, bevor es seine Antwort fertigstellt. Die besondere Eigenschaft eines agentischen Systems ist seine Fähigkeit, seinen Reasoning-Prozess selbst zu steuern. Herkömmliche RAG-Implementierungen stützen sich auf vordefinierte Abläufe, doch ein agentisches System bestimmt die Abfolge der Schritte autonom anhand der Qualität der gefundenen Informationen.
 
 ## Definition von Agentic Retrieval-Augmented Generation (Agentic RAG)
 
-Agentic Retrieval-Augmented Generation (Agentic RAG) ist ein aufkommendes Paradigma in der KI-Entwicklung, bei dem LLMs nicht nur Informationen aus externen Datenquellen abrufen, sondern auch autonom ihre nächsten Schritte planen. Im Gegensatz zu statischen Abruf- und Lese-Mustern oder sorgfältig gestalteten Prompt-Sequenzen beinhaltet Agentic RAG eine Schleife aus iterativen Aufrufen an das LLM, die von Tool- oder Funktionsaufrufen und strukturierten Ausgaben unterbrochen werden. Bei jedem Schritt bewertet das System die erhaltenen Ergebnisse, entscheidet, ob es seine Abfragen verfeinern soll, ruft bei Bedarf zusätzliche Tools auf und setzt diesen Zyklus fort, bis eine zufriedenstellende Lösung erreicht ist.
+Agentic Retrieval-Augmented Generation (Agentic RAG) ist ein neues Paradigma in der KI-Entwicklung, bei dem LLMs nicht nur Informationen aus externen Datenquellen abrufen, sondern auch autonom ihre nächsten Schritte planen. Anders als bei statischen Mustern nach dem Schema „Abrufen und dann lesen“ oder sorgfältig ausgearbeiteten Prompt-Abfolgen umfasst Agentic RAG eine Schleife iterativer Aufrufe des LLM, durchsetzt mit Tool- oder Funktionsaufrufen und strukturierten Ausgaben. Bei jedem Schritt bewertet das System die erhaltenen Ergebnisse, entscheidet, ob es seine Abfragen verfeinern muss, ruft bei Bedarf zusätzliche Tools auf und setzt diesen Zyklus fort, bis es eine zufriedenstellende Lösung erreicht.
 
-Dieser iterative „Maker-Checker“-Betriebsstil ist darauf ausgelegt, Korrektheit zu verbessern, mit fehlerhaften Anfragen an strukturierte Datenbanken (z. B. NL2SQL) umzugehen und ausgewogene, hochwertige Ergebnisse sicherzustellen. Anstatt sich ausschließlich auf sorgfältig ausgefeilte Prompt-Ketten zu verlassen, übernimmt das System aktiv seinen Denkprozess. Es kann fehlgeschlagene Abfragen umschreiben, unterschiedliche Abrufmethoden auswählen und mehrere Tools integrieren – wie Vektorsuche in Azure AI Search, SQL-Datenbanken oder benutzerdefinierte APIs – bevor es seine Antwort finalisiert. Dies beseitigt die Notwendigkeit für übermäßig komplexe Orchestrierungsframeworks. Stattdessen kann eine relativ einfache Schleife „LLM-Aufruf → Tool-Nutzung → LLM-Aufruf → …“ hochentwickelte und gut fundierte Ausgaben erzeugen.
+Dieser iterative „Maker-Prüfer“-Ansatz soll die Korrektheit verbessern, fehlerhafte Abfragen an strukturierte Datenbanken verarbeiten (z. B. NL2SQL) und ausgewogene, hochwertige Ergebnisse sicherstellen. Statt sich ausschließlich auf sorgfältig ausgearbeitete Prompt-Ketten zu verlassen, steuert das System seinen Reasoning-Prozess aktiv selbst. Es kann fehlgeschlagene Abfragen umformulieren, andere Abrufmethoden auswählen und mehrere Tools integrieren – etwa die Vektorsuche in Azure AI Search, SQL-Datenbanken oder benutzerdefinierte APIs –, bevor es seine Antwort fertigstellt. Dadurch entfällt die Notwendigkeit übermäßig komplexer Orchestrierungsframeworks. Stattdessen kann eine relativ einfache Schleife nach dem Muster „LLM-Aufruf → Tool-Nutzung → LLM-Aufruf → …“ anspruchsvolle und fundierte Ausgaben liefern.
 
-![Agentic RAG Core Loop](../../../translated_images/de/agentic-rag-core-loop.c8f4b85c26920f71.webp)
+![Agentic RAG-Kernschleife](../../../translated_images/de/agentic-rag-core-loop.c8f4b85c26920f71.webp)
 
-## Den Denkprozess übernehmen
+## Den Reasoning-Prozess selbst steuern
 
-Die herausragende Eigenschaft, die ein System „agentisch“ macht, ist seine Fähigkeit, seinen Denkprozess zu übernehmen. Traditionelle RAG-Implementierungen sind häufig darauf angewiesen, dass Menschen einen Pfad für das Modell vorgeben: eine Chain-of-Thought, die beschreibt, was wann abgerufen werden soll. 
-Ein wirklich agentisches System entscheidet jedoch intern, wie es das Problem angehen will. Es führt nicht einfach ein Skript aus; es bestimmt autonom die Reihenfolge der Schritte basierend auf der Qualität der Informationen, die es findet.
-Zum Beispiel, wenn es gebeten wird, eine Produktlancierungsstrategie zu erstellen, verlässt es sich nicht ausschließlich auf einen Prompt, der den gesamten Forschungs- und Entscheidungsworkflow vorgibt. Stattdessen entscheidet das agentische Modell eigenständig:
+Die besondere Eigenschaft, die ein System „agentisch“ macht, ist seine Fähigkeit, seinen Reasoning-Prozess selbst zu steuern. Herkömmliche RAG-Implementierungen sind oft darauf angewiesen, dass Menschen einen Ablauf für das Modell vordefinieren: eine Gedankenkette, die festlegt, was und wann abgerufen werden soll.
+Doch ein wirklich agentisches System entscheidet selbst, wie es an ein Problem herangeht. Es führt nicht einfach ein Skript aus, sondern bestimmt autonom die Abfolge der Schritte anhand der Qualität der gefundenen Informationen.
+Wenn es beispielsweise gebeten wird, eine Produkteinführungsstrategie zu erstellen, verlässt es sich nicht ausschließlich auf einen Prompt, der den gesamten Recherche- und Entscheidungsworkflow vorgibt. Stattdessen entscheidet das agentische Modell selbstständig, Folgendes zu tun:
 
-1. Aktuelle Markttrendberichte mit Bing Web Grounding abzurufen
-2. Relevante Wettbewerberdaten mit Azure AI Search zu identifizieren
-3. Historische interne Verkaufskennzahlen mit Azure SQL Database zu korrelieren
-4. Die Ergebnisse zu einer kohärenten Strategie zu synthetisieren, orchestriert über Azure OpenAI Service
-5. Die Strategie auf Lücken oder Inkonsistenzen zu evaluieren und bei Bedarf eine weitere Abrufrunde einzuleiten
-Alle diese Schritte – Abfragen verfeinern, Quellen wählen, iterieren bis es „zufrieden“ mit der Antwort ist – werden vom Modell entschieden und nicht von einem Menschen vorab festgelegt.
+1. Aktuelle Berichte zu Markttrends mithilfe von Bing Web Grounding abrufen
+2. Relevante Wettbewerberdaten mithilfe von Azure AI Search ermitteln.
+3.	Interne historische Vertriebskennzahlen mithilfe von Azure SQL Database miteinander in Beziehung setzen.
+4. Die Ergebnisse zu einer schlüssigen, über Azure OpenAI Service orchestrierten Strategie zusammenführen.
+5.	Die Strategie auf Lücken oder Widersprüche prüfen und bei Bedarf eine weitere Abrufrunde anstoßen.
+Alle diese Schritte – Abfragen verfeinern, Quellen auswählen und so lange iterieren, bis das Modell mit der Antwort „zufrieden“ ist – werden vom Modell selbst entschieden und nicht von einem Menschen vorab skriptgesteuert.
 
-## Iterative Schleifen, Tool-Integration und Gedächtnis
+## Iterative Schleifen, Tool-Integration und Arbeitsspeicher
 
-![Tool Integration Architecture](../../../translated_images/de/tool-integration.0f569710b5c17c10.webp)
+![Architektur der Tool-Integration](../../../translated_images/de/tool-integration.0f569710b5c17c10.webp)
 
-Ein agentisches System nutzt ein Schleifeninteraktionsmuster:
+Ein agentisches System beruht auf einem Interaktionsmuster in Schleifen:
 
-- **Erstaufruf:** Das Ziel des Nutzers (aka. Nutzer-Prompt) wird dem LLM präsentiert.
-- **Tool-Aufruf:** Erkennt das Modell fehlende Informationen oder mehrdeutige Anweisungen, wählt es ein Tool oder eine Abrufmethode – wie eine Vektordatenbankabfrage (z. B. Azure AI Search Hybrid-Suche über private Daten) oder einen strukturierten SQL-Aufruf –, um mehr Kontext zu sammeln.
-- **Bewertung & Verfeinerung:** Nach Prüfung der zurückgegebenen Daten entscheidet das Modell, ob die Information ausreicht. Wenn nicht, verfeinert es die Abfrage, probiert ein anderes Tool oder passt seinen Ansatz an.
-- **Wiederholen bis Zufriedenheit:** Dieser Zyklus wiederholt sich, bis das Modell bestimmt, dass es genügend Klarheit und Belege hat, um eine abschließende, gut begründete Antwort zu liefern.
-- **Gedächtnis & Zustand:** Da das System Zustand und Gedächtnis über die Schritte hinweg aufrechterhält, kann es frühere Versuche und deren Ergebnisse erinnern, Wiederholungsschleifen vermeiden und fundiertere Entscheidungen treffen.
+- **Erster Aufruf:** Das Ziel des Benutzers (auch Benutzerprompt genannt) wird dem LLM vorgelegt.
+- **Tool-Aufruf:** Wenn das Modell fehlende Informationen oder mehrdeutige Anweisungen erkennt, wählt es ein Tool oder eine Abrufmethode aus – etwa eine Abfrage einer Vektordatenbank (z. B. eine hybride Suche in Azure AI Search über private Daten) oder einen strukturierten SQL-Aufruf –, um mehr Kontext zu erhalten.
+- **Bewertung und Verfeinerung:** Nachdem das Modell die zurückgegebenen Daten geprüft hat, entscheidet es, ob die Informationen ausreichen. Wenn nicht, verfeinert es die Abfrage, probiert ein anderes Tool aus oder passt seine Vorgehensweise an.
+- **Wiederholen, bis das Ziel erreicht ist:** Dieser Zyklus wird fortgesetzt, bis das Modell feststellt, dass es über genügend Klarheit und Belege verfügt, um eine abschließende, fundierte Antwort zu liefern.
+- **Arbeitsspeicher und Zustand:** Da das System Zustand und Arbeitsspeicher über die einzelnen Schritte hinweg beibehält, kann es sich an frühere Versuche und deren Ergebnisse erinnern, sich wiederholende Schleifen vermeiden und im weiteren Verlauf fundiertere Entscheidungen treffen.
 
-Mit der Zeit entsteht so ein Gefühl eines sich entwickelnden Verständnisses, das dem Modell erlaubt, komplexe, mehrstufige Aufgaben zu navigieren, ohne dass ein Mensch ständig eingreifen oder den Prompt neu gestalten muss.
+Mit der Zeit entsteht dadurch ein Gefühl für ein sich weiterentwickelndes Verständnis, das es dem Modell ermöglicht, komplexe Aufgaben mit mehreren Schritten zu bewältigen, ohne dass ein Mensch ständig eingreifen oder den Prompt umgestalten muss.
 
-## Umgang mit Fehlerarten und Selbstkorrektur
+## Umgang mit Fehlermodi und Selbstkorrektur
 
-Die Autonomie von Agentic RAG umfasst auch robuste Selbstkorrekturmechanismen. Wenn das System Sackgassen erreicht – wie das Abrufen irrelevanter Dokumente oder das Auftreten fehlerhafter Abfragen – kann es:
+Zur Autonomie von Agentic RAG gehören auch robuste Selbstkorrekturmechanismen. Wenn das System in eine Sackgasse gerät – etwa irrelevante Dokumente abruft oder auf fehlerhafte Abfragen stößt –, kann es:
 
-- **Iterieren und neu abfragen:** Statt niedrigwertige Antworten zurückzugeben, versucht das Modell neue Suchstrategien, schreibt Datenbankabfragen um oder betrachtet alternative Datensätze.
-- **Diagnosetools verwenden:** Das System kann zusätzliche Funktionen aufrufen, die ihm helfen, seine Denkprozesse zu debuggen oder die Korrektheit der abgerufenen Daten zu bestätigen. Tools wie Azure AI Tracing sind wichtig, um eine robuste Beobachtbarkeit und Überwachung zu ermöglichen.
-- **Auf menschliche Aufsicht zurückgreifen:** In risikoreichen oder wiederholt fehlschlagenden Szenarien kann das Modell Unsicherheiten signalisieren und menschliche Anleitung anfordern. Sobald der Mensch korrigierendes Feedback gibt, kann das Modell diese Lektion künftig berücksichtigen.
+- **Iterieren und erneut abfragen:** Statt Antworten mit geringem Mehrwert zurückzugeben, versucht das Modell neue Suchstrategien, formuliert Datenbankabfragen um oder betrachtet alternative Datensätze.
+- **Diagnosetools verwenden:** Das System kann zusätzliche Funktionen aufrufen, die ihm beim Debuggen seiner Reasoning-Schritte oder beim Überprüfen der Korrektheit abgerufener Daten helfen. Tools wie Azure AI Tracing werden wichtig sein, um eine zuverlässige Beobachtbarkeit und Überwachung zu ermöglichen.
+- **Auf menschliche Aufsicht zurückgreifen:** In kritischen Situationen oder bei wiederholten Fehlschlägen kann das Modell seine Unsicherheit kenntlich machen und um menschliche Unterstützung bitten. Sobald der Mensch korrigierendes Feedback gibt, kann das Modell diese Erkenntnis für die Zukunft berücksichtigen.
 
-Dieser iterative und dynamische Ansatz ermöglicht es dem Modell, sich kontinuierlich zu verbessern, sodass es nicht nur ein Einmal-System ist, sondern aus seinen Fehlern während einer Sitzung lernt.
+Dieser iterative und dynamische Ansatz ermöglicht es dem Modell, sich kontinuierlich zu verbessern. So ist es nicht nur ein Einmal-System, sondern lernt im Verlauf einer Sitzung auch aus seinen Fehlern.
 
-![Self Correction Mechanism](../../../translated_images/de/self-correction.da87f3783b7f174b.webp)
+![Selbstkorrekturmechanismus](../../../translated_images/de/self-correction.da87f3783b7f174b.webp)
 
-## Grenzen der Agentur
+## Grenzen der Autonomie
 
-Trotz seiner Autonomie innerhalb einer Aufgabe ist Agentic RAG nicht mit Artificial General Intelligence vergleichbar. Seine „agentischen“ Fähigkeiten beschränken sich auf die von menschlichen Entwicklern bereitgestellten Tools, Datenquellen und Richtlinien. Es kann keine eigenen Tools erfinden oder die gesetzten Domänengrenzen überschreiten. Stattdessen ist es darin hervorragend, die zur Verfügung stehenden Ressourcen dynamisch zu orchestrieren.
-Wichtige Unterschiede zu fortgeschritteneren KI-Formen sind:
+Trotz seiner Autonomie innerhalb einer Aufgabe ist Agentic RAG nicht mit künstlicher allgemeiner Intelligenz gleichzusetzen. Seine „agentischen“ Fähigkeiten sind auf die Tools, Datenquellen und Richtlinien beschränkt, die von menschlichen Entwicklern vorgegeben werden. Es kann keine eigenen Tools erfinden und die festgelegten Domänengrenzen nicht überschreiten. Stattdessen zeichnet es sich dadurch aus, die verfügbaren Ressourcen dynamisch zu orchestrieren.
+Zu den wichtigsten Unterschieden gegenüber fortgeschritteneren KI-Formen gehören:
 
-1. **Domänenspezifische Autonomie:** Agentic RAG-Systeme konzentrieren sich darauf, nutzergedefinierte Ziele innerhalb einer bekannten Domäne zu erreichen, und verwenden Strategien wie Abfrageumformulierung oder Tool-Auswahl zur Ergebnisverbesserung.
-2. **Infrastrukturabhängig:** Die Fähigkeiten des Systems hängen von den von Entwicklern integrierten Tools und Daten ab. Ohne menschliches Eingreifen kann es diese Grenzen nicht überschreiten.
-3. **Respekt vor Schutzvorrichtungen:** Ethische Leitlinien, Compliance-Regeln und Unternehmensrichtlinien bleiben sehr wichtig. Die Freiheit des Agenten ist immer durch Sicherheitsmaßnahmen und Kontrollmechanismen beschränkt (hoffentlich).
+1. **Domänenspezifische Autonomie:** Agentic-RAG-Systeme konzentrieren sich darauf, von Benutzern definierte Ziele innerhalb einer bekannten Domäne zu erreichen. Dazu setzen sie Strategien wie das Umformulieren von Abfragen oder die Tool-Auswahl ein, um die Ergebnisse zu verbessern.
+2. **Abhängigkeit von der Infrastruktur:** Die Fähigkeiten des Systems hängen von den Tools und Daten ab, die von Entwicklern integriert wurden. Ohne menschliches Eingreifen kann es diese Grenzen nicht überschreiten.
+3. **Einhaltung von Leitplanken:** Ethische Richtlinien, Compliance-Vorgaben und Geschäftsrichtlinien bleiben sehr wichtig. Die Freiheiten des Agenten werden stets durch Sicherheitsmaßnahmen und Aufsichtsmechanismen eingeschränkt (hoffentlich?)
 
 ## Praktische Anwendungsfälle und Nutzen
 
-Agentic RAG glänzt in Szenarien, die iterative Verfeinerung und Präzision erfordern:
+Agentic RAG eignet sich besonders gut für Szenarien, die iterative Verfeinerung und Präzision erfordern:
 
-1. **Umgebungen mit Fokus auf Korrektheit:** Bei Compliance-Prüfungen, regulatorischen Analysen oder juristischer Recherche kann das agentische Modell Fakten wiederholt überprüfen, mehrere Quellen konsultieren und Abfragen umschreiben, bis es eine gründlich geprüfte Antwort liefert.
-2. **Komplexe Datenbankinteraktionen:** Wenn mit strukturierten Daten umgegangen wird, bei denen Abfragen oft fehlschlagen oder angepasst werden müssen, kann das System seine Abfragen eigenständig mit Azure SQL oder Microsoft Fabric OneLake verfeinern, um sicherzustellen, dass der endgültige Abruf der Intention des Nutzers entspricht.
-3. **Erweiterte Workflows:** Längere Sitzungen können sich weiterentwickeln, wenn neue Informationen auftauchen. Agentic RAG kann fortlaufend neue Daten einbeziehen und seine Strategien anpassen, wenn es mehr über den Problemraum erfährt.
+1. **Umgebungen, in denen Korrektheit an erster Stelle steht:** Bei Compliance-Prüfungen, regulatorischen Analysen oder juristischen Recherchen kann das agentische Modell Fakten wiederholt überprüfen, mehrere Quellen heranziehen und Abfragen umformulieren, bis es eine gründlich geprüfte Antwort liefert.
+2. **Komplexe Datenbankinteraktionen:** Bei strukturierten Daten, bei denen Abfragen häufig fehlschlagen oder angepasst werden müssen, kann das System seine Abfragen mithilfe von Azure SQL oder Microsoft Fabric OneLake autonom verfeinern. So wird sichergestellt, dass der abschließende Abruf der Absicht des Benutzers entspricht.
+3. **Umfangreiche Workflows:** Länger andauernde Sitzungen können sich weiterentwickeln, wenn neue Informationen verfügbar werden. Agentic RAG kann fortlaufend neue Daten einbeziehen und seine Strategien anpassen, während es mehr über den Problemraum erfährt.
 
 ## Governance, Transparenz und Vertrauen
 
-Da diese Systeme in ihrer Entscheidungsfindung immer autonomer werden, sind Governance und Transparenz entscheidend:
+Je autonomer diese Systeme bei ihrem Reasoning werden, desto wichtiger sind Governance und Transparenz:
 
-- **Erklärbare Entscheidungsfindung:** Das Modell kann eine Audit-Spur der getätigten Abfragen, der konsultierten Quellen und der getroffenen Denkprozesse zur Erreichung der Schlussfolgerung bereitstellen. Tools wie Azure AI Content Safety und Azure AI Tracing / GenAIOps helfen, Transparenz zu wahren und Risiken zu minimieren.
-- **Bias-Kontrolle und ausgewogener Abruf:** Entwickler können die Abrufstrategien anpassen, um ausgewogene und repräsentative Datenquellen zu berücksichtigen, und Ausgaben regelmäßig auditieren, um Vorurteile oder verzerrte Muster mit benutzerdefinierten Modellen für fortgeschrittene Data-Science-Organisationen mit Azure Machine Learning zu erkennen.
-- **Menschliche Aufsicht und Compliance:** Bei sensiblen Aufgaben bleibt die menschliche Überprüfung unerlässlich. Agentic RAG ersetzt nicht das menschliche Urteil bei wichtigen Entscheidungen – es ergänzt es, indem es gründlich geprüfte Optionen liefert.
+- **Erklärbares Reasoning:** Das Modell kann einen Prüfpfad zu den gestellten Abfragen, den herangezogenen Quellen und den Reasoning-Schritten bereitstellen, die zu seiner Schlussfolgerung geführt haben. Tools wie Azure AI Content Safety und Azure AI Tracing / GenAIOps können dazu beitragen, Transparenz zu wahren und Risiken zu mindern.
+- **Bias-Kontrolle und ausgewogener Abruf:** Entwickler können Abrufstrategien so anpassen, dass ausgewogene und repräsentative Datenquellen berücksichtigt werden, und Ausgaben regelmäßig prüfen, um mithilfe benutzerdefinierter Modelle Verzerrungen oder verzerrte Muster zu erkennen. Das gilt für fortgeschrittene Data-Science-Organisationen, die Azure Machine Learning verwenden.
+- **Menschliche Aufsicht und Compliance:** Bei sensiblen Aufgaben bleibt eine menschliche Überprüfung unerlässlich. Agentic RAG ersetzt bei Entscheidungen mit hohen Risiken nicht das menschliche Urteilsvermögen – es erweitert es, indem es gründlicher geprüfte Optionen bereitstellt.
 
-Werkzeuge, die eine klare Aufzeichnung der Aktionen bieten, sind essenziell. Ohne diese ist das Debuggen eines mehrstufigen Prozesses sehr schwierig. Siehe folgendes Beispiel von Literal AI (Firma hinter Chainlit) für einen Agentenlauf:
+Tools, die eine klare Aufzeichnung der Aktionen bereitstellen, sind unverzichtbar. Ohne sie kann das Debuggen eines mehrstufigen Prozesses sehr schwierig sein. Hier ist ein Beispiel für einen Agentenlauf von Literal AI (dem Unternehmen hinter Chainlit):
 
-![AgentRunExample](../../../translated_images/de/AgentRunExample.471a94bc40cbdc0c.webp)
+![Beispiel für einen Agentenlauf](../../../translated_images/de/AgentRunExample.471a94bc40cbdc0c.webp)
 
 ## Fazit
 
-Agentic RAG stellt eine natürliche Weiterentwicklung dar, wie KI-Systeme komplexe, datenintensive Aufgaben bewältigen. Durch die Übernahme eines Schleifeninteraktionsmusters, die autonome Auswahl von Werkzeugen und die Verfeinerung von Abfragen bis zur Erzielung eines hochwertigen Ergebnisses geht das System über statisches Prompt-Following hinaus und wird zu einem anpassungsfähigeren, kontextbewussteren Entscheidungsträger. Trotz der durch menschlich definierte Infrastrukturen und ethische Richtlinien gesetzten Grenzen ermöglichen diese agentischen Fähigkeiten reichhaltigere, dynamischere und letztlich nützlichere KI-Interaktionen für Unternehmen und Endanwender.
+Agentic RAG ist eine natürliche Weiterentwicklung der Art und Weise, wie KI-Systeme komplexe, datenintensive Aufgaben bewältigen. Durch ein Interaktionsmuster in Schleifen, die autonome Auswahl von Tools und die Verfeinerung von Abfragen bis zum Erreichen eines hochwertigen Ergebnisses entwickelt sich das System über die statische Befolgung von Prompts hinaus zu einem anpassungsfähigeren, kontextbewussten Entscheidungsträger. Obwohl diese Fähigkeiten weiterhin durch von Menschen definierte Infrastrukturen und ethische Richtlinien begrenzt sind, ermöglichen sie umfassendere, dynamischere und letztlich nützlichere KI-Interaktionen für Unternehmen und Endbenutzer.
 
-### Haben Sie weitere Fragen zu Agentic RAG?
+### Noch Fragen zu Agentic RAG?
 
-Treten Sie dem [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) bei, um andere Lernende zu treffen, an Sprechstunden teilzunehmen und Ihre Fragen zu AI Agents beantwortet zu bekommen.
+Tritt dem [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) bei, um andere Lernende kennenzulernen, an Sprechstunden teilzunehmen und Antworten auf deine Fragen zu KI-Agents zu erhalten.
 
 ## Zusätzliche Ressourcen
-- <a href="https://learn.microsoft.com/training/modules/use-own-data-azure-openai" target="_blank">Implementierung von Retrieval Augmented Generation (RAG) mit dem Azure OpenAI Service: Erfahren Sie, wie Sie Ihre eigenen Daten mit dem Azure OpenAI Service verwenden können. Dieses Microsoft Learn-Modul bietet eine umfassende Anleitung zur Implementierung von RAG</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/concepts/evaluation-approach-gen-ai" target="_blank">Bewertung generativer KI-Anwendungen mit Microsoft Foundry: Dieser Artikel behandelt die Bewertung und den Vergleich von Modellen anhand öffentlich verfügbarer Datensätze, einschließlich agentischer KI-Anwendungen und RAG-Architekturen</a>
-- <a href="https://weaviate.io/blog/what-is-agentic-rag" target="_blank">Was ist Agentic RAG | Weaviate</a>
-- <a href="https://ragaboutit.com/agentic-rag-a-complete-guide-to-agent-based-retrieval-augmented-generation/" target="_blank">Agentic RAG: Ein vollständiger Leitfaden zur agentenbasierten Retrieval Augmented Generation – Neuigkeiten aus Generation RAG</a>
-- <a href="https://huggingface.co/learn/cookbook/agent_rag" target="_blank">Agentic RAG: Beschleunigen Sie Ihr RAG mit Anfragen-Umformulierung und Selbstabfrage! Hugging Face Open-Source AI Cookbook</a>
-- <a href="https://youtu.be/aQ4yQXeB1Ss?si=2HUqBzHoeB5tR04U" target="_blank">Hinzufügen agentenbasierter Schichten zu RAG</a>
-- <a href="https://www.youtube.com/watch?v=zeAyuLc_f3Q&t=244s" target="_blank">Die Zukunft der Wissensassistenten: Jerry Liu</a>
-- <a href="https://www.youtube.com/watch?v=AOSjiXP1jmQ" target="_blank">Wie man agentenbasierte RAG-Systeme baut</a>
-- <a href="https://ignite.microsoft.com/sessions/BRK102?source=sessions" target="_blank">Verwendung des Microsoft Foundry Agent Service zur Skalierung Ihrer KI-Agenten</a>
 
-### Wissenschaftliche Artikel
+- <a href="https://learn.microsoft.com/training/modules/use-own-data-azure-openai" target="_blank">Implementierung von Retrieval-Augmented Generation (RAG) mit Azure OpenAI Service: Erfahre, wie du deine eigenen Daten mit Azure OpenAI Service nutzen kannst. Dieses Microsoft Learn-Modul bietet eine umfassende Anleitung zur Implementierung von RAG</a>
+- <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Evaluierung und Beobachtbarkeit in Microsoft Foundry</a>
+- <a href="https://weaviate.io/blog/what-is-agentic-rag" target="_blank">Was ist Agentic RAG? | Weaviate</a>
+- <a href="https://ragaboutit.com/agentic-rag-a-complete-guide-to-agent-based-retrieval-augmented-generation/" target="_blank">Agentic RAG: Ein vollständiger Leitfaden zu agentenbasierter Retrieval-Augmented Generation – Neuigkeiten zu Generation RAG</a>
+- <a href="https://huggingface.co/learn/cookbook/agent_rag" target="_blank">Agentenbasiertes RAG: Bringen Sie Ihr RAG mit Abfrage-Neuformulierung und Self-Query auf Touren! Hugging Face Open-Source-AI-Kochbuch</a>
+- <a href="https://youtu.be/aQ4yQXeB1Ss?si=2HUqBzHoeB5tR04U" target="_blank">Agentenbasierte Ebenen zu RAG hinzufügen</a>
+- <a href="https://www.youtube.com/watch?v=zeAyuLc_f3Q&t=244s" target="_blank">Die Zukunft wissensbasierter Assistenten: Jerry Liu</a>
+- <a href="https://www.youtube.com/watch?v=AOSjiXP1jmQ" target="_blank">So erstellen Sie agentenbasierte RAG-Systeme</a>
+- <a href="https://ignite.microsoft.com/sessions/BRK102?source=sessions" target="_blank">Microsoft Foundry Agent Service zum Skalieren Ihrer KI-Agenten verwenden</a>
 
-- <a href="https://arxiv.org/abs/2303.17651" target="_blank">2303.17651 Self-Refine: Iterative Verfeinerung mit Selbstfeedback</a>
-- <a href="https://arxiv.org/abs/2303.11366" target="_blank">2303.11366 Reflexion: Sprachagenten mit verbalem Reinforcement Learning</a>
-- <a href="https://arxiv.org/abs/2305.11738" target="_blank">2305.11738 CRITIC: Große Sprachmodelle können sich durch tool-interaktive Kritik selbst korrigieren</a>
-- <a href="https://arxiv.org/abs/2501.09136" target="_blank">2501.09136 Agentic Retrieval-Augmented Generation: Eine Übersicht zu Agentic RAG</a>
+### Wissenschaftliche Arbeiten
+
+- <a href="https://arxiv.org/abs/2303.17651" target="_blank">2303.17651 Self-Refine: Iterative Verfeinerung mit Selbst-Feedback</a>
+- <a href="https://arxiv.org/abs/2303.11366" target="_blank">2303.11366 Reflexion: Sprachagenten mit verbalem bestärkendem Lernen</a>
+- <a href="https://arxiv.org/abs/2305.11738" target="_blank">2305.11738 CRITIC: Große Sprachmodelle können sich durch interaktive Werkzeugkritik selbst korrigieren</a>
+- <a href="https://arxiv.org/abs/2501.09136" target="_blank">2501.09136 Agentenbasierte Retrieval-Augmented Generation: Eine Übersicht über agentenbasiertes RAG</a>
+
+## Smoke-Testen dieses Agenten (optional)
+
+Nachdem Sie in [Lektion 16](../16-deploying-scalable-agents/README.md) gelernt haben, Agenten bereitzustellen, können Sie den `TravelRAGAgent` dieser Lektion mit [`tests/lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json) einem Smoke-Test unterziehen – und überprüfen, ob seine Antworten weiterhin auf der Wissensdatenbank basieren. Wie Sie ihn ausführen, erfahren Sie unter [`tests/README.md`](../tests/README.md).
 
 ## Vorherige Lektion
 
-[Tool Use Design Pattern](../04-tool-use/README.md)
+[Entwurfsmuster für den Werkzeugeinsatz](../04-tool-use/README.md)
 
 ## Nächste Lektion
 
-[Vertrauenswürdige KI-Agenten bauen](../06-building-trustworthy-agents/README.md)
+[Vertrauenswürdige KI-Agenten entwickeln](../06-building-trustworthy-agents/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, möchten wir darauf hinweisen, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Originalsprache gilt als maßgebliche Quelle. Für wichtige Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Verwendung dieser Übersetzung ergeben.
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

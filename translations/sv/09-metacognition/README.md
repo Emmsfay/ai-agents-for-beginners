@@ -1,66 +1,68 @@
-[![Multi-Agent Design](../../../translated_images/sv/lesson-9-thumbnail.38059e8af1a5b71d.webp)](https://youtu.be/His9R6gw6Ec?si=3_RMb8VprNvdLRhX)
+[![Design med flera agenter](../../../translated_images/sv/lesson-9-thumbnail.38059e8af1a5b71d.webp)](https://youtu.be/His9R6gw6Ec?si=3_RMb8VprNvdLRhX)
 
-> _(Klicka på bilden ovan för att se videon av denna lektion)_
+> _(Klicka på bilden ovan för att se en video av den här lektionen)_
 # Metakognition i AI-agenter
 
 ## Introduktion
 
-Välkommen till lektionen om metakognition i AI-agenter! Detta kapitel är utformat för nybörjare som är nyfikna på hur AI-agenter kan reflektera över sina egna tankeprocesser. I slutet av denna lektion kommer du att förstå nyckelbegrepp och ha praktiska exempel för att tillämpa metakognition i AI-agentdesign.
+[Python-anteckningsboken](./code_samples/09-python-agent-framework.ipynb) körs i ett Foundry-projekt med din CLI-inloggning. Följ [kurskonfigurationen](../00-course-setup/README.md#verify-your-setup); API-nyckeln som visas i ett separat exempel nedan behövs inte för anteckningsboken.
+
+Välkommen till lektionen om metakognition i AI-agenter! Det här kapitlet är utformat för nybörjare som är nyfikna på hur AI-agenter kan tänka kring sina egna tankeprocesser. I slutet av lektionen kommer du att förstå viktiga begrepp och ha praktiska exempel till hands för att tillämpa metakognition i utformningen av AI-agenter.
 
 ## Lärandemål
 
-Efter att ha genomfört denna lektion kommer du att kunna:
+När du har slutfört lektionen kommer du att kunna:
 
-1. Förstå konsekvenserna av resonemangsloopar i agentdefinitioner.
-2. Använda planerings- och utvärderingstekniker för att hjälpa självkorrekta agenter.
-3. Skapa egna agenter kapabla att manipulera kod för att utföra uppgifter.
+1. Förstå konsekvenserna av resonemangsslingor i agentdefinitioner.
+2. Använda planerings- och utvärderingstekniker för att hjälpa självkorrigerande agenter.
+3. Skapa egna agenter som kan manipulera kod för att utföra uppgifter.
 
-## Introduktion till Metakognition
+## Introduktion till metakognition
 
-Metakognition hänvisar till de högre ordningens kognitiva processer som involverar att tänka på sitt eget tänkande. För AI-agenter innebär detta att kunna utvärdera och justera sina handlingar baserat på självmedvetenhet och tidigare erfarenheter. Metakognition, eller "tänkande om tänkande," är ett viktigt koncept i utvecklingen av agentbaserade AI-system. Det innebär att AI-system är medvetna om sina egna interna processer och kan övervaka, reglera och anpassa sitt beteende därefter. Precis som vi gör när vi "läser rummet" eller granskar ett problem. Denna självmedvetenhet kan hjälpa AI-system att fatta bättre beslut, identifiera fel och förbättra sin prestation över tid — återknytande till Turingtestet och debatten om huruvida AI kommer att ta över.
+Metakognition syftar på kognitiva processer på högre nivå som innebär att tänka på sitt eget tänkande. För AI-agenter innebär det att kunna utvärdera och justera sina handlingar utifrån självinsikt och tidigare erfarenheter. Metakognition, eller ”att tänka på tänkandet”, är ett viktigt begrepp i utvecklingen av agentiska AI-system. Det innebär att AI-system är medvetna om sina egna interna processer och kan övervaka, reglera och anpassa sitt beteende därefter. Ungefär som när vi läser av stämningen i rummet eller betraktar ett problem. Denna självinsikt kan hjälpa AI-system att fatta bättre beslut, identifiera fel och förbättra sina prestationer över tid – vilket återigen kopplar tillbaka till Turingtestet och debatten om huruvida AI kommer att ta över.
 
-I sammanhanget av agentbaserade AI-system kan metakognition hjälpa till att hantera flera utmaningar, såsom:
-- Transparens: Säkerställa att AI-system kan förklara sitt resonemang och sina beslut.
-- Resonemang: Förbättra AI-systemens förmåga att syntetisera information och fatta välgrundade beslut.
-- Anpassning: Göra det möjligt för AI-system att anpassa sig till nya miljöer och föränderliga villkor.
-- Perception: Förbättra AI-systemens precision i att känna igen och tolka data från sin omgivning.
+I samband med agentiska AI-system kan metakognition hjälpa till att hantera flera utmaningar, till exempel:
+- Transparens: Säkerställa att AI-system kan förklara sina resonemang och beslut.
+- Resonemang: Förbättra AI-systemens förmåga att sammanställa information och fatta välgrundade beslut.
+- Anpassning: Göra det möjligt för AI-system att anpassa sig till nya miljöer och förändrade förhållanden.
+- Perception: Förbättra AI-systemens träffsäkerhet när de känner igen och tolkar data från omgivningen.
 
-### Vad är Metakognition?
+### Vad är metakognition?
 
-Metakognition, eller "tänkande om tänkande," är en högre ordningens kognitiv process som involverar självmedvetenhet och självreglering av ens kognitiva processer. Inom AI-området ger metakognition agenter möjlighet att utvärdera och anpassa sina strategier och handlingar, vilket leder till förbättrade problemlösnings- och beslutsförmågor. Genom att förstå metakognition kan du designa AI-agenter som inte bara är mer intelligenta utan också mer anpassningsbara och effektiva. I äkta metakognition ser du AI:n uttryckligen resonera kring sitt eget resonemang.
+Metakognition, eller ”att tänka på tänkandet”, är en kognitiv process på högre nivå som innebär självinsikt och självreglering av de egna kognitiva processerna. Inom AI gör metakognition det möjligt för agenter att utvärdera och anpassa sina strategier och handlingar, vilket förbättrar deras förmåga att lösa problem och fatta beslut. Genom att förstå metakognition kan du utforma AI-agenter som inte bara är mer intelligenta, utan också mer anpassningsbara och effektiva. Vid verklig metakognition skulle du se AI:n uttryckligen resonera kring sitt eget resonemang.
 
-Exempel: "Jag prioriterade billigare flyg eftersom ... Jag kan missa direktflyg, så låt mig kontrollera igen."
-Hålla koll på hur eller varför den valde en viss rutt.
-- Notera att den gjorde misstag eftersom den överförlitade på användarpreferenser från förra gången, så den modifierar sin beslutsstrategi, inte bara den slutliga rekommendationen.
-- Diagnostisera mönster som: "När jag ser användaren nämna 'för trångt', bör jag inte bara ta bort vissa attraktioner utan också reflektera över att min metod för att välja 'topattraktioner' är bristfällig om jag alltid rankar efter popularitet."
+Exempel: ”Jag prioriterade billigare flyg eftersom… Jag kanske går miste om direktflyg, så låt mig kontrollera igen.”
+Hålla reda på hur eller varför den valde en viss rutt.
+- Notera att den gjorde misstag eftersom den förlitade sig för mycket på användarens önskemål från förra gången, och därför ändrar sin beslutsstrategi – inte bara den slutliga rekommendationen.
+- Diagnostisera mönster som ”När användaren nämner ’för mycket folk’ bör jag inte bara ta bort vissa sevärdheter, utan också inse att min metod för att välja ’de främsta sevärdheterna’ är bristfällig om jag alltid rangordnar efter popularitet.”
 
-### Metakognitions viktighet i AI-agenter
+### Metakognitionens betydelse för AI-agenter
 
-Metakognition spelar en avgörande roll i design av AI-agenter av flera skäl:
+Metakognition spelar en avgörande roll i utformningen av AI-agenter av flera skäl:
 
-![Importance of Metacognition](../../../translated_images/sv/importance-of-metacognition.b381afe9aae352f7.webp)
+![Metakognitionens betydelse](../../../translated_images/sv/importance-of-metacognition.b381afe9aae352f7.webp)
 
-- Självreflektion: Agenter kan bedöma sin egen prestation och identifiera förbättringsområden.
-- Anpassningsförmåga: Agenter kan förändra sina strategier baserat på tidigare erfarenheter och förändrade miljöer.
-- Felkorrigering: Agenter kan upptäcka och rätta till fel självständigt, vilket leder till mer precisa resultat.
-- Resurshantering: Agenter kan optimera användningen av resurser, såsom tid och beräkningskraft, genom att planera och utvärdera sina handlingar.
+- Självreflektion: Agenter kan bedöma sina egna prestationer och identifiera områden som kan förbättras.
+- Anpassningsförmåga: Agenter kan ändra sina strategier utifrån tidigare erfarenheter och förändrade miljöer.
+- Felkorrigering: Agenter kan upptäcka och korrigera fel självständigt, vilket leder till mer träffsäkra resultat.
+- Resurshantering: Agenter kan optimera användningen av resurser, som tid och beräkningskraft, genom att planera och utvärdera sina handlingar.
 
-## Komponenter i en AI-agent
+## En AI-agents komponenter
 
 Innan vi går in på metakognitiva processer är det viktigt att förstå de grundläggande komponenterna i en AI-agent. En AI-agent består vanligtvis av:
 
-- Persona: Agentens personlighet och karaktärsdrag, som definierar hur den interagerar med användare.
-- Verktyg: Kapaciteter och funktioner som agenten kan utföra.
-- Färdigheter: Kunskapen och expertisen som agenten besitter.
+- Persona: Agentens personlighet och egenskaper, som avgör hur den interagerar med användare.
+- Verktyg: Agentens förmågor och funktioner.
+- Färdigheter: Agentens kunskap och expertis.
 
-Dessa komponenter arbetar tillsammans för att skapa en "expertisenhet" som kan utföra specifika uppgifter.
+Dessa komponenter samverkar för att skapa en ”expertisenhet” som kan utföra specifika uppgifter.
 
 **Exempel**:
-Tänk på en resebyråagent, en agenttjänst som inte bara planerar din semester utan också justerar sin väg baserat på realtidsdata och tidigare kundresorfarenheter.
+Tänk dig en reseagenttjänst som inte bara planerar din semester, utan också anpassar sin rutt utifrån realtidsdata och tidigare kunders reseupplevelser.
 
-### Exempel: Metakognition i en resebyråagenttjänst
+### Exempel: Metakognition i en reseagenttjänst
 
-Föreställ dig att du designar en resebyråagenttjänst driven av AI. Denna agent, "Reseagent," hjälper användare att planera sina semestrar. För att införliva metakognition behöver Reseagenten utvärdera och justera sina handlingar baserat på självmedvetenhet och tidigare erfarenheter. Så här kan metakognition spela en roll:
+Föreställ dig att du utformar en AI-driven reseagenttjänst. Agenten, ”Reseagenten”, hjälper användare att planera sina semestrar. För att införliva metakognition behöver Reseagenten utvärdera och anpassa sina handlingar utifrån självinsikt och tidigare erfarenheter. Så här kan metakognition spela en roll:
 
 #### Aktuell uppgift
 
@@ -68,28 +70,28 @@ Den aktuella uppgiften är att hjälpa en användare att planera en resa till Pa
 
 #### Steg för att slutföra uppgiften
 
-1. **Samla användarpreferenser**: Fråga användaren om deras resedatum, budget, intressen (t.ex. museer, mat, shopping) och eventuella specifika krav.
-2. **Hämta information**: Sök efter flygalternativ, boenden, attraktioner och restauranger som matchar användarens preferenser.
-3. **Generera rekommendationer**: Ge en personlig resplan med flygdetaljer, hotellbokningar och föreslagna aktiviteter.
-4. **Justera baserat på feedback**: Fråga användaren om feedback på rekommendationerna och gör nödvändiga justeringar.
+1. **Samla in användarens önskemål**: Fråga användaren om resedatum, budget, intressen (t.ex. museer, mat, shopping) och eventuella särskilda krav.
+2. **Hämta information**: Sök efter flygalternativ, boenden, sevärdheter och restauranger som motsvarar användarens önskemål.
+3. **Ta fram rekommendationer**: Ge en personlig resplan med flyginformation, hotellbokningar och förslag på aktiviteter.
+4. **Justera utifrån återkoppling**: Be användaren om återkoppling på rekommendationerna och gör nödvändiga justeringar.
 
 #### Nödvändiga resurser
 
 - Tillgång till databaser för flyg- och hotellbokningar.
-- Information om attraktioner och restauranger i Paris.
-- Användarfeedback från tidigare interaktioner.
+- Information om sevärdheter och restauranger i Paris.
+- Återkopplingsdata från användare från tidigare interaktioner.
 
 #### Erfarenhet och självreflektion
 
-Reseagenten använder metakognition för att utvärdera sin prestation och lära från tidigare erfarenheter. Till exempel:
+Reseagenten använder metakognition för att utvärdera sina prestationer och lära av tidigare erfarenheter. Till exempel:
 
-1. **Analysera användarfeedback**: Reseagenten granskar användarfeedback för att avgöra vilka rekommendationer som mottogs väl och vilka som inte gjorde det. Den justerar framtida förslag därefter.
-2. **Anpassningsförmåga**: Om en användare tidigare nämnt att hen ogillar trånga platser, undviker Reseagenten att föreslå populära turistmål under rusningstid i framtiden.
-3. **Felkorrigering**: Om Reseagenten gjorde ett misstag vid en tidigare bokning, som att föreslå ett hotell som var fullbokat, lär den sig att kontrollera tillgängligheten mer noggrant innan rekommendationer görs.
+1. **Analysera användarens återkoppling**: Reseagenten granskar användarens återkoppling för att avgöra vilka rekommendationer som uppskattades och vilka som inte gjorde det. Den anpassar sina framtida förslag därefter.
+2. **Anpassningsförmåga**: Om en användare tidigare har nämnt att hen ogillar platser med mycket folk, kommer Reseagenten framöver att undvika att rekommendera populära turistmål under rusningstid.
+3. **Felkorrigering**: Om Reseagenten gjorde ett misstag vid en tidigare bokning, till exempel föreslog ett fullbokat hotell, lär den sig att kontrollera tillgängligheten noggrannare innan den ger rekommendationer.
 
 #### Praktiskt utvecklarexempel
 
-Här är ett förenklat exempel på hur koden för Reseagenten kan se ut när den införlivar metakognition:
+Här är ett förenklat exempel på hur Reseagentens kod kan se ut när metakognition införlivas:
 
 ```python
 class Travel_Agent:
@@ -101,7 +103,7 @@ class Travel_Agent:
         self.user_preferences = preferences
 
     def retrieve_information(self):
-        # Sök efter flyg, hotell och sevärdheter baserat på preferenser
+        # Search for flights, hotels, and attractions based on preferences
         flights = search_flights(self.user_preferences)
         hotels = search_hotels(self.user_preferences)
         attractions = search_attractions(self.user_preferences)
@@ -114,10 +116,10 @@ class Travel_Agent:
 
     def adjust_based_on_feedback(self, feedback):
         self.experience_data.append(feedback)
-        # Analysera feedback och justera framtida rekommendationer
+        # Analyze feedback and adjust future recommendations
         self.user_preferences = adjust_preferences(self.user_preferences, feedback)
 
-# Exempel på användning
+# Example usage
 travel_agent = Travel_Agent()
 preferences = {
     "destination": "Paris",
@@ -132,70 +134,70 @@ feedback = {"liked": ["Louvre Museum"], "disliked": ["Eiffel Tower (too crowded)
 travel_agent.adjust_based_on_feedback(feedback)
 ```
 
-#### Varför Metakognition är Viktigt
+#### Varför metakognition är viktig
 
-- **Självreflektion**: Agenter kan analysera sin prestation och identifiera förbättringsområden.
-- **Anpassningsförmåga**: Agenter kan modifiera strategier baserat på feedback och förändrade förhållanden.
-- **Felkorrigering**: Agenter kan självständigt upptäcka och rätta till misstag.
-- **Resurshantering**: Agenter kan optimera resursanvändning, såsom tid och beräkningskapacitet.
+- **Självreflektion**: Agenter kan analysera sina prestationer och identifiera områden som kan förbättras.
+- **Anpassningsförmåga**: Agenter kan ändra strategier utifrån återkoppling och förändrade förhållanden.
+- **Felkorrigering**: Agenter kan självständigt upptäcka och korrigera misstag.
+- **Resurshantering**: Agenter kan optimera resursanvändningen, till exempel av tid och beräkningskraft.
 
-Genom att införliva metakognition kan Reseagenten erbjuda mer personliga och korrekta reseförslag, vilket förbättrar användarupplevelsen.
+Genom att införliva metakognition kan Reseagenten ge mer personliga och träffsäkra reserekommendationer och förbättra den övergripande användarupplevelsen.
 
 ---
 
 ## 2. Planering i agenter
 
-Planering är en kritisk komponent i AI-agenters beteende. Det innebär att skissa upp de steg som behövs för att nå ett mål, med hänsyn till nuvarande tillstånd, resurser och möjliga hinder.
+Planering är en viktig del av AI-agenters beteende. Den innebär att beskriva stegen som behövs för att nå ett mål, med hänsyn till det aktuella läget, tillgängliga resurser och möjliga hinder.
 
-### Element i planering
+### Planeringens delar
 
 - **Aktuell uppgift**: Definiera uppgiften tydligt.
 - **Steg för att slutföra uppgiften**: Dela upp uppgiften i hanterbara steg.
-- **Nödvändiga resurser**: Identifiera nödvändiga resurser.
-- **Erfarenhet**: Använd tidigare erfarenheter för att informera planeringen.
+- **Nödvändiga resurser**: Identifiera vilka resurser som behövs.
+- **Erfarenhet**: Använd tidigare erfarenheter som underlag för planeringen.
 
 **Exempel**:
-Här är stegen som Reseagenten behöver ta för att effektivt hjälpa en användare att planera sin resa:
+Här är stegen som Reseagenten behöver ta för att hjälpa en användare att planera sin resa på ett effektivt sätt:
 
 ### Steg för Reseagenten
 
-1. **Samla användarpreferenser**
-   - Fråga användaren om detaljer kring resedatum, budget, intressen och eventuella specifika krav.
-   - Exempel: "När planerar du att resa?" "Vad är din budget?" "Vilka aktiviteter tycker du om på semestern?"
+1. **Samla in användarens önskemål**
+   - Fråga användaren om resedatum, budget, intressen och eventuella särskilda krav.
+   - Exempel: ”När planerar du att resa?” ”Vilket budgetintervall har du?” ”Vilka aktiviteter tycker du om på semestern?”
 
 2. **Hämta information**
-   - Sök efter relevanta resealternativ baserat på användarpreferenser.
-   - **Flyg**: Leta efter tillgängliga flyg inom användarens budget och önskade resedatum.
-   - **Boenden**: Hitta hotell eller hyresbostäder som matchar användarens preferenser för läge, pris och faciliteter.
-   - **Attraktioner och restauranger**: Identifiera populära sevärdheter, aktiviteter och matställen som stämmer överens med användarens intressen.
+   - Sök efter relevanta resealternativ utifrån användarens önskemål.
+   - **Flyg**: Leta efter tillgängliga flyg inom användarens budget och på de önskade resedatumen.
+   - **Boenden**: Hitta hotell eller hyrboenden som motsvarar användarens önskemål om läge, pris och bekvämligheter.
+   - **Sevärdheter och restauranger**: Identifiera populära sevärdheter, aktiviteter och matställen som passar användarens intressen.
 
-3. **Generera rekommendationer**
+3. **Ta fram rekommendationer**
    - Sammanställ den hämtade informationen till en personlig resplan.
-   - Ge detaljer som flygalternativ, hotellbokningar och föreslagna aktiviteter, anpassade efter användarens preferenser.
+   - Ge information om exempelvis flygalternativ, hotellbokningar och förslag på aktiviteter. Anpassa rekommendationerna efter användarens önskemål.
 
-4. **Presentera resplanen för användaren**
-   - Dela den föreslagna resplanen för användarens granskning.
-   - Exempel: "Här är ett förslag på resplan för din resa till Paris. Den inkluderar flygdetaljer, hotellbokningar och en lista på rekommenderade aktiviteter och restauranger. Vad tycker du?"
+4. **Visa resplanen för användaren**
+   - Dela den föreslagna resplanen med användaren så att hen kan granska den.
+   - Exempel: ”Här är ett förslag på resplan för din resa till Paris. Den innehåller flyginformation, hotellbokningar och en lista med rekommenderade aktiviteter och restauranger. Berätta gärna vad du tycker!”
 
-5. **Samla feedback**
-   - Fråga användaren om återkoppling på den föreslagna resplanen.
-   - Exempel: "Gillar du flygalternativen?" "Passar hotellet dina behov?" "Finns det några aktiviteter du vill lägga till eller ta bort?"
+5. **Samla in återkoppling**
+   - Be användaren om återkoppling på den föreslagna resplanen.
+   - Exempel: ”Tycker du om flygalternativen?” ”Passar hotellet dina behov?” ”Finns det några aktiviteter som du vill lägga till eller ta bort?”
 
-6. **Justera baserat på feedback**
-   - Modifiera resplanen utifrån användarens återkoppling.
-   - Gör nödvändiga ändringar i rekommendationer av flyg, boende och aktiviteter för att bättre passa användarens preferenser.
+6. **Justera utifrån återkoppling**
+   - Ändra resplanen utifrån användarens återkoppling.
+   - Gör nödvändiga ändringar i rekommendationerna för flyg, boende och aktiviteter så att de bättre motsvarar användarens önskemål.
 
 7. **Slutlig bekräftelse**
-   - Presentera den uppdaterade resplanen för användarens slutgiltiga bekräftelse.
-   - Exempel: "Jag har gjort ändringarna baserat på din feedback. Här är den uppdaterade resplanen. Ser allt bra ut?"
+   - Visa den uppdaterade resplanen för användaren för slutlig bekräftelse.
+   - Exempel: ”Jag har gjort ändringarna utifrån din återkoppling. Här är den uppdaterade resplanen. Ser allt bra ut?”
 
 8. **Boka och bekräfta reservationer**
-   - När användaren godkänt resplanen, fortsätt med bokning av flyg, boenden och eventuella förbokade aktiviteter.
-   - Skicka bekräftelsedetaljer till användaren.
+   - När användaren har godkänt resplanen går du vidare med att boka flyg, boenden och eventuella planerade aktiviteter.
+   - Skicka bekräftelseuppgifterna till användaren.
 
-9. **Erbjuda löpande stöd**
-   - Finns tillgänglig för att hjälpa användaren med ändringar eller ytterligare önskemål före och under resan.
-   - Exempel: "Om du behöver vidare assistans under din resa, tveka inte att kontakta mig när som helst!"
+9. **Erbjud löpande stöd**
+   - Var tillgänglig för att hjälpa användaren med eventuella ändringar eller ytterligare önskemål före och under resan.
+   - Exempel: ”Om du behöver ytterligare hjälp under resan är du välkommen att kontakta mig när som helst!”
 
 ### Exempel på interaktion
 
@@ -223,7 +225,7 @@ class Travel_Agent:
         self.experience_data.append(feedback)
         self.user_preferences = adjust_preferences(self.user_preferences, feedback)
 
-# Exempelanvändning inom en bokningsförfrågan
+# Example usage within a booing request
 travel_agent = Travel_Agent()
 preferences = {
     "destination": "Paris",
@@ -240,46 +242,46 @@ travel_agent.adjust_based_on_feedback(feedback)
 
 ## 3. Korrigerande RAG-system
 
-Låt oss börja med att förstå skillnaden mellan RAG-verktyg och förhandsladdning av kontext
+Låt oss först börja med att förstå skillnaden mellan ett RAG-verktyg och förhandsladdning av kontext
 
-![RAG vs Context Loading](../../../translated_images/sv/rag-vs-context.9eae588520c00921.webp)
+![RAG jämfört med kontextladdning](../../../translated_images/sv/rag-vs-context.9eae588520c00921.webp)
 
 ### Retrieval-Augmented Generation (RAG)
 
-RAG kombinerar ett återhämtningssystem med en generativ modell. När en fråga ställs hämtar återhämtningssystemet relevanta dokument eller data från en extern källa, och denna hämtade information används för att förstärka indata till den generativa modellen. Detta hjälper modellen att generera mer exakta och kontextuellt relevanta svar.
+RAG kombinerar ett hämtningssystem med en generativ modell. När en fråga ställs hämtar hämtningssystemet relevanta dokument eller data från en extern källa, och den hämtade informationen används för att komplettera den generativa modellens indata. Detta hjälper modellen att generera mer träffsäkra och kontextuellt relevanta svar.
 
-I ett RAG-system hämtar agenten relevant information från en kunskapsbas och använder den för att generera lämpliga svar eller handlingar.
+I ett RAG-system hämtar agenten relevant information från en kunskapsbas och använder den för att generera lämpliga svar eller utföra lämpliga åtgärder.
 
-### Korrigerande RAG-ansats
+### Korrigerande RAG-metod
 
-Den korrigerande RAG-ansatsen fokuserar på att använda RAG-tekniker för att rätta till fel och förbättra noggrannheten hos AI-agenter. Detta inkluderar:
+Den korrigerande RAG-metoden fokuserar på att använda RAG-tekniker för att rätta till fel och förbättra AI-agenters träffsäkerhet. Detta innebär:
 
-1. **Prompting-technique**: Använda specifika promptar för att vägleda agenten i att hämta relevant information.
-2. **Verktyg**: Implementera algoritmer och mekanismer som gör det möjligt för agenten att utvärdera informationens relevans och generera korrekta svar.
-3. **Utvärdering**: Kontinuerligt bedöma agentens prestation och göra justeringar för att förbättra dess noggrannhet och effektivitet.
+1. **Promptteknik**: Använda specifika prompter för att vägleda agenten när den hämtar relevant information.
+2. **Verktyg**: Implementera algoritmer och mekanismer som gör det möjligt för agenten att bedöma hur relevant den hämtade informationen är och generera träffsäkra svar.
+3. **Utvärdering**: Kontinuerligt bedöma agentens prestationer och göra justeringar för att förbättra dess träffsäkerhet och effektivitet.
 
 #### Exempel: Korrigerande RAG i en sökagent
 
-Tänk på en sökagent som hämtar information från webben för att svara på användarfrågor. Den korrigerande RAG-ansatsen kan innefatta:
+Tänk dig en sökagent som hämtar information från webben för att besvara användarfrågor. Den korrigerande RAG-metoden kan omfatta:
 
-1. **Prompting-technique**: Formulera sökfrågor baserade på användarens indata.
-2. **Verktyg**: Använda naturlig språkbehandling och maskininlärningsalgoritmer för att rangordna och filtrera sökresultat.
-3. **Utvärdering**: Analysera användarfeedback för att identifiera och korrigera felaktigheter i den hämtade informationen.
+1. **Promptteknik**: Formulera sökfrågor utifrån användarens inmatning.
+2. **Verktyg**: Använda algoritmer för naturlig språkbehandling och maskininlärning för att rangordna och filtrera sökresultat.
+3. **Utvärdering**: Analysera användaråterkoppling för att identifiera och rätta till felaktigheter i den hämtade informationen.
 
 ### Korrigerande RAG i Reseagenten
 
-Korrigerande RAG (Retrieval-Augmented Generation) förbättrar AI:s förmåga att hämta och generera information samtidigt som eventuella fel korrigeras. Låt oss se hur Reseagenten kan använda den korrigerande RAG-ansatsen för att ge mer exakta och relevanta reseförslag.
+Korrigerande RAG (Retrieval-Augmented Generation) förbättrar AI:ns förmåga att hämta och generera information samtidigt som eventuella felaktigheter rättas till. Låt oss se hur Reseagenten kan använda den korrigerande RAG-metoden för att ge mer träffsäkra och relevanta reserekommendationer.
 
 Detta innebär:
 
-- **Prompting-technique:** Använda specifika promptar för att styra agenten att hämta relevant information.
-- **Verktyg:** Implementera algoritmer och mekanismer som gör det möjligt för agenten att utvärdera relevansen av den hämtade informationen och generera korrekta svar.
-- **Utvärdering:** Kontinuerligt bedöma agentens prestation och göra justeringar för att förbättra noggrannhet och effektivitet.
+- **Promptteknik:** Använda specifika prompter för att vägleda agenten när den hämtar relevant information.
+- **Verktyg:** Implementera algoritmer och mekanismer som gör det möjligt för agenten att bedöma hur relevant den hämtade informationen är och generera träffsäkra svar.
+- **Utvärdering:** Kontinuerligt bedöma agentens prestationer och göra justeringar för att förbättra dess träffsäkerhet och effektivitet.
 
-#### Steg för att implementera Korrigerande RAG i Reseagenten
+#### Steg för att implementera korrigerande RAG i Reseagenten
 
-1. **Initial användarinteraktion**
-   - Reseagenten samlar in initiala preferenser från användaren, såsom destination, resedatum, budget och intressen.
+1. **Första interaktionen med användaren**
+   - Reseagenten samlar in användarens första önskemål, till exempel destination, resedatum, budget och intressen.
    - Exempel:
 
      ```python
@@ -291,8 +293,8 @@ Detta innebär:
      }
      ```
 
-2. **Informationshämtning**
-   - Reseagenten hämtar information om flyg, boenden, attraktioner och restauranger baserat på användarens preferenser.
+2. **Hämtning av information**
+   - Reseagenten hämtar information om flyg, boenden, sevärdheter och restauranger utifrån användarens önskemål.
    - Exempel:
 
      ```python
@@ -301,7 +303,7 @@ Detta innebär:
      attractions = search_attractions(preferences)
      ```
 
-3. **Generera initiala rekommendationer**
+3. **Ta fram de första rekommendationerna**
    - Reseagenten använder den hämtade informationen för att skapa en personlig resplan.
    - Exempel:
 
@@ -310,8 +312,8 @@ Detta innebär:
      print("Suggested Itinerary:", itinerary)
      ```
 
-4. **Samla in användarfeedback**
-   - Reseagenten frågar användaren om feedback på de initiala rekommendationerna.
+4. **Samla in återkoppling från användaren**
+   - Reseagenten ber användaren om återkoppling på de första rekommendationerna.
    - Exempel:
 
      ```python
@@ -322,7 +324,7 @@ Detta innebär:
      ```
 
 5. **Korrigerande RAG-process**
-   - **Prompting-technique**: Reseagenten formulerar nya sökfrågor baserat på användarens feedback.
+   - **Promptteknik**: Reseagenten formulerar nya sökfrågor utifrån användarens återkoppling.
      - Exempel:
 
        ```python
@@ -330,7 +332,7 @@ Detta innebär:
            preferences["avoid"] = feedback["disliked"]
        ```
 
-   - **Verktyg**: Reseagenten använder algoritmer för att rangordna och filtrera nya sökresultat, med fokus på relevans baserat på feedback.
+   - **Verktyg**: Reseagenten använder algoritmer för att rangordna och filtrera nya sökresultat, med betoning på relevans utifrån användarens återkoppling.
      - Exempel:
 
        ```python
@@ -339,7 +341,7 @@ Detta innebär:
        print("Updated Itinerary:", new_itinerary)
        ```
 
-   - **Utvärdering**: Reseagenten bedömer kontinuerligt relevans och noggrannhet i sina rekommendationer genom att analysera användarfeedback och göra nödvändiga justeringar.
+   - **Utvärdering**: Reseagenten bedömer kontinuerligt rekommendationernas relevans och träffsäkerhet genom att analysera användarens återkoppling och göra nödvändiga justeringar.
      - Exempel:
 
        ```python
@@ -355,7 +357,7 @@ Detta innebär:
 
 #### Praktiskt exempel
 
-Här är ett förenklat Python-exempel som införlivar den korrigerande RAG-ansatsen i Reseagenten:
+Här är ett förenklat exempel på Python-kod där den korrigerande RAG-metoden används i Reseagenten:
 
 ```python
 class Travel_Agent:
@@ -383,7 +385,7 @@ class Travel_Agent:
         new_itinerary = self.generate_recommendations()
         return new_itinerary
 
-# Exempel på användning
+# Example usage
 travel_agent = Travel_Agent()
 preferences = {
     "destination": "Paris",
@@ -399,17 +401,16 @@ new_itinerary = travel_agent.adjust_based_on_feedback(feedback)
 print("Updated Itinerary:", new_itinerary)
 ```
 
-### Förhandsladdning av kontext
+### Förhandsinläsning av kontext
 
+Förhandsinläsning av kontext innebär att relevant kontext eller bakgrundsinformation läses in i modellen innan en fråga behandlas. Det betyder att modellen har tillgång till informationen från början, vilket kan hjälpa den att generera mer välgrundade svar utan att behöva hämta ytterligare data under processen.
 
-Förhandsladdning av Kontekst innebär att ladda relevant kontext eller bakgrundsinformation till modellen innan en fråga bearbetas. Detta innebär att modellen har tillgång till denna information från början, vilket kan hjälpa den att generera mer informerade svar utan att behöva hämta ytterligare data under processen.
-
-Här är ett förenklat exempel på hur en förhandsladdning av kontext kan se ut för en resebyråapplikation i Python:
+Här är ett förenklat exempel på hur en förhandsinläsning av kontext kan se ut för en resebyråapplikation i Python:
 
 ```python
 class TravelAgent:
     def __init__(self):
-        # Förladda populära destinationer och deras information
+        # Pre-load popular destinations and their information
         self.context = {
             "Paris": {"country": "France", "currency": "Euro", "language": "French", "attractions": ["Eiffel Tower", "Louvre Museum"]},
             "Tokyo": {"country": "Japan", "currency": "Yen", "language": "Japanese", "attractions": ["Tokyo Tower", "Shibuya Crossing"]},
@@ -418,14 +419,14 @@ class TravelAgent:
         }
 
     def get_destination_info(self, destination):
-        # Hämta destinationsinformation från förladdad kontext
+        # Fetch destination information from pre-loaded context
         info = self.context.get(destination)
         if info:
             return f"{destination}:\nCountry: {info['country']}\nCurrency: {info['currency']}\nLanguage: {info['language']}\nAttractions: {', '.join(info['attractions'])}"
         else:
             return f"Sorry, we don't have information on {destination}."
 
-# Exempel på användning
+# Example usage
 travel_agent = TravelAgent()
 print(travel_agent.get_destination_info("Paris"))
 print(travel_agent.get_destination_info("Tokyo"))
@@ -433,27 +434,27 @@ print(travel_agent.get_destination_info("Tokyo"))
 
 #### Förklaring
 
-1. **Initialization (`__init__`-metoden)**: `TravelAgent`-klassen förladdar en ordlista som innehåller information om populära destinationer såsom Paris, Tokyo, New York och Sydney. Denna ordbok inkluderar detaljer som land, valuta, språk och viktiga attraktioner för varje destination.
+1. **Initiering (`__init__`-metoden)**: Klassen `TravelAgent` läser in en ordbok i förväg med information om populära resmål som Paris, Tokyo, New York och Sydney. Ordboken innehåller uppgifter som land, valuta, språk och större sevärdheter för varje resmål.
 
-2. **Hämta Information (`get_destination_info`-metoden)**: När en användare frågar om en specifik destination hämtar `get_destination_info`-metoden relevant information från den förladdade kontextordboken.
+2. **Hämta information (`get_destination_info`-metoden)**: När en användare frågar om ett specifikt resmål hämtar metoden `get_destination_info` relevant information från den förinlästa kontextordboken.
 
-Genom att förladda kontexten kan resebyråapplikationen snabbt svara på användarfrågor utan att behöva hämta denna information från en extern källa i realtid. Detta gör applikationen mer effektiv och lyhörd.
+Genom att läsa in kontexten i förväg kan resebyråapplikationen snabbt svara på användarfrågor utan att behöva hämta informationen från en extern källa i realtid. Detta gör applikationen effektivare och mer responsiv.
 
-### Bootstrapping av Plan med ett Mål Innan Iteration
+### Börja med ett mål innan planen itereras
 
-Att bootstrapa en plan med ett mål innebär att börja med ett tydligt mål eller önskad utgångspunkt i åtanke. Genom att definiera detta mål uppifrån kan modellen använda det som en vägledande princip genom hela den iterativa processen. Detta hjälper till att säkerställa att varje iteration för planeringen närmare det önskade resultatet, vilket gör processen mer effektiv och fokuserad.
+Att börja med ett mål när man tar fram en plan innebär att utgå från ett tydligt syfte eller önskat resultat. Genom att definiera målet från början kan modellen använda det som en vägledande princip genom hela den iterativa processen. Det bidrar till att varje iteration för processen närmare det önskade resultatet och gör den effektivare och mer fokuserad.
 
-Här är ett exempel på hur du kan bootstrapa en reseplan med ett mål innan iteration för en resebyrå i Python:
+Här är ett exempel på hur du kan ta fram en reseplan med ett mål innan du itererar för en resebyrå i Python:
 
 ### Scenario
 
-En reseagent vill planera en skräddarsydd semester för en kund. Målet är att skapa en resplan som maximerar kundens tillfredsställelse baserat på deras preferenser och budget.
+En resebyrå vill planera en skräddarsydd semester åt en kund. Målet är att skapa en resplan som maximerar kundens nöjdhet utifrån kundens preferenser och budget.
 
 ### Steg
 
 1. Definiera kundens preferenser och budget.
-2. Bootstrap den initiala planen baserat på dessa preferenser.
-3. Iterera för att förfina planen med optimering för kundens tillfredsställelse.
+2. Ta fram en första plan utifrån dessa preferenser.
+3. Iterera för att finslipa planen och optimera den utifrån kundens nöjdhet.
 
 #### Python-kod
 
@@ -490,7 +491,7 @@ class TravelAgent:
     def calculate_cost(self, plan, new_destination):
         return sum(destination['cost'] for destination in plan) + new_destination['cost']
 
-# Exempel på användning
+# Example usage
 destinations = [
     {"name": "Paris", "cost": 1000, "activity": "sightseeing"},
     {"name": "Tokyo", "cost": 1200, "activity": "shopping"},
@@ -509,55 +510,55 @@ refined_plan = travel_agent.iterate_plan(initial_plan, preferences, budget)
 print("Refined Plan:", refined_plan)
 ```
 
-#### Förklaring av koden
+#### Kodförklaring
 
-1. **Initialization (`__init__`-metoden)**: `TravelAgent`-klassen initieras med en lista av potentiella destinationer, där varje destination har attribut som namn, kostnad och aktivitetstyp.
+1. **Initiering (`__init__`-metoden)**: Klassen `TravelAgent` initieras med en lista över möjliga resmål, där varje resmål har attribut som namn, kostnad och aktivitetstyp.
 
-2. **Bootstrapping av Plan (`bootstrap_plan`-metoden)**: Denna metod skapar en initial reseplan baserat på kundens preferenser och budget. Den itererar genom listan av destinationer och lägger till dem i planen om de matchar kundens preferenser och ryms inom budgeten.
+2. **Ta fram planen (`bootstrap_plan`-metoden)**: Den här metoden skapar en första reseplan utifrån kundens preferenser och budget. Den går igenom listan över resmål och lägger till dem i planen om de matchar kundens preferenser och ryms inom budgeten.
 
-3. **Matcha Preferenser (`match_preferences`-metoden)**: Denna metod kontrollerar om en destination matchar kundens preferenser.
+3. **Matcha preferenser (`match_preferences`-metoden)**: Den här metoden kontrollerar om ett resmål matchar kundens preferenser.
 
-4. **Iterera Planen (`iterate_plan`-metoden)**: Denna metod förfinar den initiala planen genom att försöka ersätta varje destination i planen med en bättre matchning, med hänsyn till kundens preferenser och budgetbegränsningar.
+4. **Iterera planen (`iterate_plan`-metoden)**: Den här metoden finslipar den första planen genom att försöka ersätta varje resmål i planen med ett bättre alternativ, med hänsyn till kundens preferenser och budgetbegränsningar.
 
-5. **Beräkna Kostnad (`calculate_cost`-metoden)**: Denna metod beräknar den totala kostnaden för den aktuella planen, inklusive en eventuell ny destination.
+5. **Beräkna kostnad (`calculate_cost`-metoden)**: Den här metoden beräknar den aktuella planens totala kostnad, inklusive ett eventuellt nytt resmål.
 
 #### Exempel på användning
 
-- **Initial Plan**: Resebyrån skapar en initial plan baserat på kundens preferenser för sevärdheter och en budget på 2000 dollar.
-- **Förfinad Plan**: Resebyrån itererar planen och optimerar för kundens preferenser och budget.
+- **Första plan**: Resebyrån skapar en första plan utifrån kundens preferenser för sightseeing och en budget på 2 000 dollar.
+- **Finslipad plan**: Resebyrån itererar planen och optimerar den utifrån kundens preferenser och budget.
 
-Genom att bootstrapa planen med ett tydligt mål (t.ex. maximera kundens tillfredsställelse) och iterera för att förfina planen kan reseagenten skapa en skräddarsydd och optimerad resplan för kunden. Detta tillvägagångssätt säkerställer att reseplanen stämmer överens med kundens preferenser och budget från början och förbättras med varje iteration.
+Genom att börja med ett tydligt mål (t.ex. att maximera kundens nöjdhet) och iterera för att finslipa planen kan resebyrån skapa en skräddarsydd och optimerad resplan åt kunden. Det här tillvägagångssättet säkerställer att reseplanen utgår från kundens preferenser och budget och förbättras för varje iteration.
 
-### Utnyttja LLM för Omrangordning och Poängsättning
+### Utnyttja LLM för omrankning och poängsättning
 
-Stora språkmodeller (LLMs) kan användas för omrangordning och poängsättning genom att utvärdera relevansen och kvaliteten på hämtade dokument eller genererade svar. Så här fungerar det:
+Stora språkmodeller (LLM:er) kan användas för omrankning och poängsättning genom att bedöma relevansen och kvaliteten hos hämtade dokument eller genererade svar. Så här fungerar det:
 
-**Hämtning:** Det initiala hämtningsteget hämtar en uppsättning kandidatdokument eller svar baserat på frågan.
+**Hämtning:** Det första hämtningssteget hämtar en uppsättning kandidater i form av dokument eller svar, baserat på frågan.
 
-**Omrangordning:** LLM:n utvärderar dessa kandidater och omrangordnar dem baserat på deras relevans och kvalitet. Detta steg säkerställer att den mest relevanta och kvalitativa informationen presenteras först.
+**Omrankning:** LLM:en bedömer kandidaterna och rangordnar om dem utifrån relevans och kvalitet. Det här steget säkerställer att den mest relevanta informationen av högsta kvalitet visas först.
 
-**Poängsättning:** LLM:n tilldelar poäng till varje kandidat som speglar deras relevans och kvalitet. Detta hjälper till att välja det bästa svaret eller dokumentet för användaren.
+**Poängsättning:** LLM:en tilldelar varje kandidat ett poängtal som återspeglar dess relevans och kvalitet. Det hjälper till att välja det bästa svaret eller dokumentet för användaren.
 
-Genom att utnyttja LLM för omrangordning och poängsättning kan systemet erbjuda mer exakt och kontextuellt relevant information, vilket förbättrar den övergripande användarupplevelsen.
+Genom att utnyttja LLM:er för omrankning och poängsättning kan systemet tillhandahålla mer korrekt och kontextuellt relevant information, vilket förbättrar användarupplevelsen överlag.
 
-Här är ett exempel på hur en reseagent kan använda en Stor Språkmodell (LLM) för omrangordning och poängsättning av resmål baserat på användarens preferenser i Python:
+Här är ett exempel på hur en resebyrå kan använda en stor språkmodell (LLM) för att omrangera och poängsätta resmål utifrån användarens preferenser i Python:
 
-#### Scenario - Resa baserat på Preferenser
+#### Scenario – Resor utifrån preferenser
 
-En reseagent vill rekommendera de bästa resmålen till en kund baserat på deras preferenser. LLM:n hjälper till att omrangordna och poängsätta destinationerna för att säkerställa att de mest relevanta alternativen presenteras.
+En resebyrå vill rekommendera de bästa resmålen till en kund utifrån kundens preferenser. LLM:en hjälper till att rangordna resmålen på nytt och poängsätta dem, så att de mest relevanta alternativen visas.
 
 #### Steg:
 
-1. Samla in användarpreferenser.
-2. Hämta en lista med potentiella resmål.
-3. Använd LLM:n för att omrangordna och poängsätta destinationerna baserat på användarens preferenser.
+1. Samla in användarens preferenser.
+2. Hämta en lista över möjliga resmål.
+3. Använd LLM:en för att rangordna resmålen på nytt och poängsätta dem utifrån användarens preferenser.
 
-Så här kan du uppdatera det tidigare exemplet för att använda Azure OpenAI-tjänster:
+Så här kan du uppdatera det föregående exemplet så att det använder Azure OpenAI Services:
 
 #### Krav
 
-1. Du behöver en Azure-prenumeration.
-2. Skapa en Azure OpenAI-resurs och få din API-nyckel.
+1. Du behöver ha en Azure-prenumeration.
+2. Skapa en Azure OpenAI-resurs och hämta din API-nyckel.
 
 #### Exempel på Python-kod
 
@@ -570,10 +571,10 @@ class TravelAgent:
         self.destinations = destinations
 
     def get_recommendations(self, preferences, api_key, endpoint):
-        # Generera en prompt för Azure OpenAI
+        # Generate a prompt for the Azure OpenAI
         prompt = self.generate_prompt(preferences)
         
-        # Definiera headers och payload för förfrågan
+        # Define headers and payload for the request
         headers = {
             'Content-Type': 'application/json',
             'Authorization': f'Bearer {api_key}'
@@ -584,11 +585,11 @@ class TravelAgent:
             "temperature": 0.7
         }
         
-        # Anropa Azure OpenAI API för att få de omrankade och poängsatta destinationerna
+        # Call the Azure OpenAI API to get the re-ranked and scored destinations
         response = requests.post(endpoint, headers=headers, json=payload)
         response_data = response.json()
         
-        # Extrahera och returnera rekommendationerna
+        # Extract and return the recommendations
         recommendations = response_data['choices'][0]['text'].strip().split('\n')
         return recommendations
 
@@ -601,7 +602,7 @@ class TravelAgent:
             prompt += f"- {destination['name']}: {destination['description']}\n"
         return prompt
 
-# Exempel på användning
+# Example usage
 destinations = [
     {"name": "Paris", "description": "City of lights, known for its art, fashion, and culture."},
     {"name": "Tokyo", "description": "Vibrant city, famous for its modernity and traditional temples."},
@@ -620,75 +621,75 @@ for rec in recommendations:
     print(rec)
 ```
 
-#### Förklaring av koden - Preference Booker
+#### Kodförklaring – Preference Booker
 
-1. **Initialization**: `TravelAgent`-klassen initieras med en lista av potentiella resmål, där varje har attribut som namn och beskrivning.
+1. **Initiering**: Klassen `TravelAgent` initieras med en lista över möjliga resmål, där varje resmål har attribut som namn och beskrivning.
 
-2. **Hämta Rekommendationer (`get_recommendations`-metoden)**: Metoden genererar en prompt för Azure OpenAI-tjänsten baserat på användarens preferenser och gör en HTTP POST-begäran till Azure OpenAI API för att få omrangordnade och poängsatta destinationer.
+2. **Hämta rekommendationer (`get_recommendations`-metoden)**: Den här metoden genererar en prompt för Azure OpenAI-tjänsten utifrån användarens preferenser och skickar en HTTP POST-begäran till Azure OpenAI API för att få resmål som har omrangordnats och poängsatts.
 
-3. **Generera Prompt (`generate_prompt`-metoden)**: Denna metod bygger en prompt till Azure OpenAI, inklusive användarens preferenser och listan över destinationer. Prompten styr modellen att omrangordna och poängsätta destinationerna baserat på de givna preferenserna.
+3. **Generera prompt (`generate_prompt`-metoden)**: Den här metoden utformar en prompt för Azure OpenAI, med användarens preferenser och listan över resmål. Prompten vägleder modellen att rangordna resmålen på nytt och poängsätta dem utifrån de angivna preferenserna.
 
-4. **API-anrop**: `requests`-biblioteket används för att göra en HTTP POST-begäran till Azure OpenAI API-endpointen. Svaret innehåller de omrangordnade och poängsatta destinationerna.
+4. **API-anrop**: Biblioteket `requests` används för att skicka en HTTP POST-begäran till Azure OpenAI API-slutpunkten. Svaret innehåller resmålen som har omrangordnats och poängsatts.
 
-5. **Exempel på användning**: Resebyrån samlar in användarens preferenser (t.ex. intresse för sevärdheter och mångfaldig kultur) och använder Azure OpenAI-tjänsten för att få omrangordnade och poängsatta rekommendationer för resmål.
+5. **Exempel på användning**: Resebyrån samlar in användarens preferenser (t.ex. intresse för sightseeing och mångsidig kultur) och använder Azure OpenAI-tjänsten för att få omrangordnade och poängsatta rekommendationer på resmål.
 
-Se till att ersätta `your_azure_openai_api_key` med din faktiska Azure OpenAI API-nyckel och `https://your-endpoint.com/...` med den faktiska endpoint-URL:en för din Azure OpenAI-distribution.
+Se till att ersätta `your_azure_openai_api_key` med din faktiska Azure OpenAI API-nyckel och `https://your-endpoint.com/...` med den faktiska slutpunkts-URL:en för din Azure OpenAI-distribution.
 
-Genom att utnyttja LLM för omrangordning och poängsättning kan reseagenten erbjuda mer personliga och relevanta rese-rekommendationer till kunder, vilket förbättrar deras totala upplevelse.
+Genom att utnyttja LLM:en för omrankning och poängsättning kan resebyrån ge kunderna mer personliga och relevanta reserrekommendationer och förbättra deras upplevelse överlag.
 
-### RAG: Prompting-teknik vs Verktyg
+### RAG: promptteknik kontra verktyg
 
-Retrieval-Augmented Generation (RAG) kan både vara en prompting-teknik och ett verktyg vid utveckling av AI-agenter. Att förstå skillnaden mellan dessa kan hjälpa dig att använda RAG mer effektivt i dina projekt.
+Retrieval-Augmented Generation (RAG) kan vara både en promptteknik och ett verktyg vid utveckling av AI-agenter. Om du förstår skillnaden mellan de två kan du utnyttja RAG mer effektivt i dina projekt.
 
-#### RAG som Prompting-teknik
-
-**Vad är det?**
-
-- Som prompting-teknik handlar RAG om att formulera specifika frågor eller prompts för att vägleda hämtning av relevant information från en stor korpus eller databas. Denna information används sedan för att generera svar eller handlingar.
-
-**Hur det fungerar:**
-
-1. **Formulera Prompts**: Skapa välstrukturerade prompts eller frågor baserat på den aktuella uppgiften eller användarens input.
-2. **Hämta Information**: Använd promptsen för att söka efter relevant data från en existerande kunskapsdatabas eller dataset.
-3. **Generera Svar**: Kombinera den hämtade informationen med generativa AI-modeller för att producera ett komplett och sammanhängande svar.
-
-**Exempel i Resebyrå:**
-
-- Användarinfodran: "Jag vill besöka museer i Paris."
-- Prompt: "Hitta toppmuseer i Paris."
-- Hämtad Information: Detaljer om Louvre-museet, Musée d'Orsay osv.
-- Genererat Svar: "Här är några av de bästa museerna i Paris: Louvre-museet, Musée d'Orsay och Centre Pompidou."
-
-#### RAG som Verktyg
+#### RAG som promptteknik
 
 **Vad är det?**
 
-- Som verktyg är RAG ett integrerat system som automatiserar hämtning och generering, vilket gör det enklare för utvecklare att implementera komplexa AI-funktioner utan att manuellt skapa prompts för varje fråga.
+- Som promptteknik innebär RAG att formulera specifika frågor eller promptar för att styra hämtningen av relevant information från en stor korpus eller databas. Informationen används sedan för att generera svar eller åtgärder.
 
-**Hur det fungerar:**
+**Så fungerar det:**
 
-1. **Integration**: Bädda in RAG i AI-agentens arkitektur så att den automatiskt hanterar hämtning och generering.
-2. **Automatisering**: Verktyget sköter hela processen, från mottagande av användarinput till att generera slutligt svar, utan krav på explizita prompts för varje steg.
-3. **Effektivitet**: Förbättrar agentens prestanda genom att strömlinjeforma hämtning och generering och möjliggör snabbare och mer precisa svar.
+1. **Formulera promptar**: Skapa välstrukturerade promptar eller frågor utifrån uppgiften eller användarens indata.
+2. **Hämta information**: Använd promptarna för att söka efter relevanta data i en befintlig kunskapsbas eller datamängd.
+3. **Generera svar**: Kombinera den hämtade informationen med generativa AI-modeller för att skapa ett omfattande och sammanhängande svar.
 
-**Exempel i Resebyrå:**
+**Exempel från en resebyrå**:
 
-- Användarinput: "Jag vill besöka museer i Paris."
+- Användarindata: "Jag vill besöka museer i Paris."
+- Prompt: "Hitta de bästa museerna i Paris."
+- Hämtad information: Uppgifter om Louvren, Musée d'Orsay med flera.
+- Genererat svar: "Här är några av de bästa museerna i Paris: Louvren, Musée d'Orsay och Centre Pompidou."
+
+#### RAG som verktyg
+
+**Vad är det?**
+
+- Som verktyg är RAG ett integrerat system som automatiserar hämtningen och genereringen, vilket gör det enklare för utvecklare att implementera komplexa AI-funktioner utan att manuellt utforma promptar för varje fråga.
+
+**Så fungerar det:**
+
+1. **Integrering**: Bygg in RAG i AI-agentens arkitektur så att den automatiskt kan hantera hämtning och generering.
+2. **Automatisering**: Verktyget hanterar hela processen, från att ta emot användarindata till att generera det slutliga svaret, utan att det behövs uttryckliga promptar för varje steg.
+3. **Effektivitet**: Förbättrar agentens prestanda genom att effektivisera hämtningen och genereringen, vilket möjliggör snabbare och mer korrekta svar.
+
+**Exempel från en resebyrå**:
+
+- Användarindata: "Jag vill besöka museer i Paris."
 - RAG-verktyg: Hämtar automatiskt information om museer och genererar ett svar.
-- Genererat Svar: "Här är några av de bästa museerna i Paris: Louvre-museet, Musée d'Orsay och Centre Pompidou."
+- Genererat svar: "Här är några av de bästa museerna i Paris: Louvren, Musée d'Orsay och Centre Pompidou."
 
 ### Jämförelse
 
-| Aspekt                    | Prompting-teknik                                         | Verktyg                                                |
-|---------------------------|------------------------------------------------------------|-------------------------------------------------------|
-| **Manuellt vs Automatiskt** | Manuell formulering av prompts för varje fråga.           | Automatisk process för hämtning och generering.       |
-| **Kontroll**              | Ger mer kontroll över hämtprocessen.                      | Strömlinjeformar och automatiserar hämtning och generering.|
-| **Flexibilitet**          | Möjliggör anpassade prompts baserat på specifika behov.   | Mer effektivt för storskaliga implementationer.       |
-| **Komplexitet**           | Kräver skapande och justering av prompts.                 | Lättare att integrera i en AI-agents arkitektur.       |
+| Aspekt                 | Promptteknik                                                | Verktyg                                               |
+|------------------------|-------------------------------------------------------------|-------------------------------------------------------|
+| **Manuellt kontra automatiskt**| Manuell utformning av promptar för varje fråga.               | Automatiserad hämtning och generering.       |
+| **Kontroll**            | Ger större kontroll över hämtningsprocessen.             | Effektiviserar och automatiserar hämtning och generering.|
+| **Flexibilitet**        | Gör det möjligt att anpassa promptar efter specifika behov.      | Effektivare vid storskaliga implementeringar.       |
+| **Komplexitet**         | Kräver att promptar utformas och finjusteras.                  | Enklare att integrera i en AI-agents arkitektur. |
 
-### Praktiska Exempel
+### Praktiska exempel
 
-**Exempel på Prompting-teknik:**
+**Exempel på promptteknik:**
 
 ```python
 def search_museums_in_paris():
@@ -700,7 +701,7 @@ museums = search_museums_in_paris()
 print("Top Museums in Paris:", museums)
 ```
 
-**Exempel på Verktyg:**
+**Exempel på verktyg:**
 
 ```python
 class Travel_Agent:
@@ -717,32 +718,32 @@ museums = travel_agent.get_museums_in_paris()
 print("Top Museums in Paris:", museums)
 ```
 
-### Utvärdera Relevans
+### Utvärdera relevans
 
-Att utvärdera relevans är en avgörande aspekt för AI-agenters prestanda. Det säkerställer att informationen som hämtas och genereras av agenten är lämplig, korrekt och användbar för användaren. Låt oss utforska hur man kan utvärdera relevans i AI-agenter, inklusive praktiska exempel och tekniker.
+Utvärdering av relevans är en avgörande aspekt av AI-agentens prestanda. Den säkerställer att informationen som agenten hämtar och genererar är lämplig, korrekt och användbar för användaren. Låt oss undersöka hur man utvärderar relevans i AI-agenter, bland annat med praktiska exempel och tekniker.
 
-#### Viktiga begrepp i relevansutvärdering
+#### Centrala begrepp vid utvärdering av relevans
 
-1. **Kontekstmedvetenhet**:
-   - Agenten måste förstå kontexten i användarens fråga för att kunna hämta och generera relevant information.
-   - Exempel: Om en användare frågar efter "bästa restaurangerna i Paris" bör agenten ta hänsyn till användarens preferenser, såsom matkön och budget.
+1. **Kontextmedvetenhet**:
+   - Agenten måste förstå sammanhanget för användarens fråga för att kunna hämta och generera relevant information.
+   - Exempel: Om en användare frågar efter "de bästa restaurangerna i Paris" bör agenten ta hänsyn till användarens preferenser, till exempel typ av mat och budget.
 
-2. **Noggrannhet**:
-   - Informationen som agenten förmedlar ska vara faktamässigt korrekt och uppdaterad.
-   - Exempel: Rekommendera restauranger som är öppna nu och har bra recensioner istället för föråldrade eller stängda alternativ.
+2. **Korrekthet**:
+   - Informationen som agenten tillhandahåller bör vara sakligt korrekt och uppdaterad.
+   - Exempel: Rekommendera restauranger som är öppna för närvarande och har bra recensioner i stället för inaktuella eller stängda alternativ.
 
 3. **Användarens avsikt**:
-   - Agenten bör dra slutsatser om användarens avsikt bakom frågan för att ge den mest relevanta informationen.
-   - Exempel: Om en användare frågar efter "budgetvänliga hotell" ska agenten prioritera prisvärda alternativ.
+   - Agenten bör härleda användarens avsikt med frågan för att ge den mest relevanta informationen.
+   - Exempel: Om en användare frågar efter "prisvärda hotell" bör agenten prioritera alternativ med låga priser.
 
-4. **Feedback-loop**:
-   - Kontinuerlig insamling och analys av användarfeedback hjälper agenten att förbättra dess relevansbedömning.
-   - Exempel: Inkorporera användarbetyg och feedback på tidigare rekommendationer för att förbättra framtida svar.
+4. **Återkopplingsloop**:
+   - Genom att kontinuerligt samla in och analysera användarfeedback kan agenten finslipa sin relevansbedömning.
+   - Exempel: Ta hänsyn till användarbetyg och feedback på tidigare rekommendationer för att förbättra framtida svar.
 
-#### Praktiska tekniker för relevansutvärdering
+#### Praktiska tekniker för att utvärdera relevans
 
-1. **Relevanspoängsättning**:
-   - Tilldela varje hämtat objekt en relevanspoäng baserat på hur väl det matchar användarens fråga och preferenser.
+1. **Relevanspoäng**:
+   - Tilldela varje hämtat objekt en relevanspoäng utifrån hur väl det matchar användarens fråga och preferenser.
    - Exempel:
 
      ```python
@@ -757,14 +758,14 @@ Att utvärdera relevans är en avgörande aspekt för AI-agenters prestanda. Det
          return score
      ```
 
-2. **Filtrering och Rangordning**:
-   - Filtrera bort irrelevanta objekt och rangordna de återstående baserat på deras relevanspoäng.
+2. **Filtrering och rangordning**:
+   - Filtrera bort irrelevanta objekt och rangordna de återstående utifrån deras relevanspoäng.
    - Exempel:
 
      ```python
      def filter_and_rank(items, query):
          ranked_items = sorted(items, key=lambda item: relevance_score(item, query), reverse=True)
-         return ranked_items[:10]  # Returnera topp 10 relevanta objekt
+         return ranked_items[:10]  # Return top 10 relevant items
      ```
 
 3. **Natural Language Processing (NLP)**:
@@ -773,13 +774,13 @@ Att utvärdera relevans är en avgörande aspekt för AI-agenters prestanda. Det
 
      ```python
      def process_query(query):
-         # Använd NLP för att extrahera nyckelinformation från användarens fråga
+         # Use NLP to extract key information from the user's query
          processed_query = nlp(query)
          return processed_query
      ```
 
-4. **Integrering av Användarfeedback**:
-   - Samla in användarfeedback på de givna rekommendationerna och använd den för att justera framtida relevansbedömningar.
+4. **Integrering av användarfeedback**:
+   - Samla in användarfeedback om rekommendationerna och använd den för att justera framtida relevansbedömningar.
    - Exempel:
 
      ```python
@@ -792,9 +793,9 @@ Att utvärdera relevans är en avgörande aspekt för AI-agenters prestanda. Det
          return items
      ```
 
-#### Exempel: Utvärdera relevans i Travel Agent
+#### Exempel: Utvärdera relevans hos en resebyrå
 
-Här är ett praktiskt exempel på hur Travel Agent kan utvärdera relevansen av rese-rekommendationer:
+Här är ett praktiskt exempel på hur Travel Agent kan utvärdera relevansen hos reserrekommendationer:
 
 ```python
 class Travel_Agent:
@@ -819,7 +820,7 @@ class Travel_Agent:
 
     def filter_and_rank(self, items, query):
         ranked_items = sorted(items, key=lambda item: self.relevance_score(item, query), reverse=True)
-        return ranked_items[:10]  # Returnera topp 10 relevanta objekt
+        return ranked_items[:10]  # Return top 10 relevant items
 
     def relevance_score(self, item, query):
         score = 0
@@ -839,7 +840,7 @@ class Travel_Agent:
                 item['relevance'] -= 1
         return items
 
-# Exempel på användning
+# Example usage
 travel_agent = Travel_Agent()
 preferences = {
     "destination": "Paris",
@@ -855,32 +856,32 @@ updated_items = travel_agent.adjust_based_on_feedback(feedback, itinerary['hotel
 print("Updated Itinerary with Feedback:", updated_items)
 ```
 
-### Sökning med Avsikt
+### Sökning utifrån avsikt
 
-Att söka med avsikt innebär att förstå och tolka det bakomliggande syftet eller målet bakom en användares fråga för att hämta och generera den mest relevanta och användbara informationen. Detta tillvägagångssätt går bortom att bara matcha nyckelord och fokuserar på att greppa användarens faktiska behov och kontext.
+Sökning utifrån avsikt innebär att förstå och tolka det underliggande syftet eller målet bakom en användares fråga för att hämta och generera den mest relevanta och användbara informationen. Detta tillvägagångssätt går längre än att bara matcha nyckelord och fokuserar på att förstå användarens faktiska behov och sammanhang.
 
-#### Viktiga begrepp i sökning med avsikt
+#### Centrala begrepp vid sökning utifrån avsikt
 
-1. **Förstå Användarens Avsikt**:
-   - Användarens avsikt kan delas in i tre huvudtyper: informativ, navigations- och transaktionsavsikt.
-     - **Informativ Avsikt**: Användaren söker information om ett ämne (t.ex. "Vilka är de bästa museerna i Paris?").
-     - **Navigationsavsikt**: Användaren vill navigera till en specifik webbplats eller sida (t.ex. "Louvre-museets officiella webbplats").
-     - **Transaktionsavsikt**: Användaren vill genomföra en transaktion, såsom boka en flygning eller göra ett köp (t.ex. "Boka flyg till Paris").
+1. **Förstå användarens avsikt**:
+   - Användarens avsikt kan delas in i tre huvudtyper: informationssökande, navigerande och transaktionell.
+     - **Informationssökande avsikt**: Användaren söker information om ett ämne (t.ex. "Vilka är de bästa museerna i Paris?").
+     - **Navigerande avsikt**: Användaren vill gå till en viss webbplats eller sida (t.ex. "Louvren officiella webbplats").
+     - **Transaktionell avsikt**: Användaren vill genomföra en transaktion, till exempel boka ett flyg eller göra ett köp (t.ex. "Boka ett flyg till Paris").
 
-2. **Kontekstmedvetenhet**:
-   - Att analysera kontexten i användarens fråga hjälper till att korrekt identifiera deras avsikt. Det inkluderar att ta hänsyn till tidigare interaktioner, användarpreferenser och detaljer i den aktuella frågan.
+2. **Kontextmedvetenhet**:
+   - Genom att analysera sammanhanget för användarens fråga blir det lättare att identifiera avsikten korrekt. Det innebär att ta hänsyn till tidigare interaktioner, användarens preferenser och de specifika detaljerna i den aktuella frågan.
 
 3. **Natural Language Processing (NLP)**:
-   - NLP-tekniker används för att förstå och tolka naturliga språkfrågor från användare. Detta inkluderar uppgifter som entity recognition, sentimentanalys och frågeparsing.
+   - NLP-tekniker används för att förstå och tolka frågor som användare ställer på naturligt språk. Det omfattar uppgifter som entitetsigenkänning, sentimentanalys och frågeparsning.
 
 4. **Personalisering**:
-   - Att anpassa sökresultaten baserat på användarens historik, preferenser och feedback förbättrar relevansen av den hämtade informationen.
+   - Genom att anpassa sökresultaten efter användarens historik, preferenser och feedback blir den hämtade informationen mer relevant.
 
-#### Praktiskt exempel: Söka med avsikt i Travel Agent
+#### Praktiskt exempel: Sökning utifrån avsikt i Travel Agent
 
-Låt oss ta Travel Agent som exempel för att se hur sökning med avsikt kan implementeras.
+Låt oss använda Travel Agent som exempel och se hur sökning utifrån avsikt kan implementeras.
 
-1. **Samla in användarpreferenser**
+1. **Insamling av användarpreferenser**
 
    ```python
    class Travel_Agent:
@@ -903,10 +904,11 @@ Låt oss ta Travel Agent som exempel för att se hur sökning med avsikt kan imp
            return "informational"
    ```
 
-3. **Kontekstmedvetenhet**
+3. **Kontextmedvetenhet**
+
    ```python
    def analyze_context(query, user_history):
-       # Kombinera aktuella förfrågan med användarens historik för att förstå kontext
+       # Combine current query with user history to understand context
        context = {
            "current_query": query,
            "user_history": user_history
@@ -930,24 +932,24 @@ Låt oss ta Travel Agent som exempel för att se hur sökning med avsikt kan imp
        return personalized_results
 
    def search_information(query, preferences):
-       # Exempel på söklogik för informationssyfte
+       # Example search logic for informational intent
        results = search_web(f"best {preferences['interests']} in {preferences['destination']}")
        return results
 
    def search_navigation(query):
-       # Exempel på söklogik för navigeringssyfte
+       # Example search logic for navigational intent
        results = search_web(query)
        return results
 
    def search_transaction(query, preferences):
-       # Exempel på söklogik för transaktionssyfte
+       # Example search logic for transactional intent
        results = search_web(f"book {query} to {preferences['destination']}")
        return results
 
    def personalize_results(results, user_history):
-       # Exempel på personaliseringslogik
+       # Example personalization logic
        personalized = [result for result in results if result not in user_history]
-       return personalized[:10]  # Returnera topp 10 personligt anpassade resultat
+       return personalized[:10]  # Return top 10 personalized results
    ```
 
 5. **Exempel på användning**
@@ -967,7 +969,7 @@ Låt oss ta Travel Agent som exempel för att se hur sökning med avsikt kan imp
 
 ---
 
-## 4. Generera kod som ett verktyg
+## 4. Kodgenerering som ett verktyg
 
 Kodgenererande agenter använder AI-modeller för att skriva och köra kod, lösa komplexa problem och automatisera uppgifter.
 
@@ -977,38 +979,38 @@ Kodgenererande agenter använder generativa AI-modeller för att skriva och kör
 
 #### Praktiska tillämpningar
 
-1. **Automatisk kodgenerering**: Generera kodsnuttar för specifika uppgifter, såsom dataanalys, webbscraping eller maskininlärning.
+1. **Automatisk kodgenerering**: Generera kodsnuttar för specifika uppgifter, till exempel dataanalys, webbskrapning eller maskininlärning.
 2. **SQL som RAG**: Använd SQL-frågor för att hämta och manipulera data från databaser.
-3. **Problemlösning**: Skapa och kör kod för att lösa specifika problem, som att optimera algoritmer eller analysera data.
+3. **Problemlösning**: Skapa och kör kod för att lösa specifika problem, till exempel att optimera algoritmer eller analysera data.
 
 #### Exempel: Kodgenererande agent för dataanalys
 
-Föreställ dig att du designar en kodgenererande agent. Så här kan det fungera:
+Föreställ dig att du utformar en kodgenererande agent. Så här skulle den kunna fungera:
 
-1. **Uppgift**: Analysera en dataset för att identifiera trender och mönster.
+1. **Uppgift**: Analysera en datauppsättning för att identifiera trender och mönster.
 2. **Steg**:
-   - Ladda datasetet i ett dataanalysverktyg.
+   - Läs in datauppsättningen i ett dataanalysverktyg.
    - Generera SQL-frågor för att filtrera och aggregera data.
    - Kör frågorna och hämta resultaten.
-   - Använd resultaten för att generera visualiseringar och insikter.
-3. **Nödvändiga resurser**: Tillgång till datasetet, dataanalysverktyg och SQL-funktioner.
-4. **Erfarenhet**: Använd tidigare analysresultat för att förbättra precision och relevans i framtida analyser.
+   - Använd resultaten för att skapa visualiseringar och insikter.
+3. **Nödvändiga resurser**: Åtkomst till datauppsättningen, dataanalysverktyg och SQL-funktioner.
+4. **Erfarenhet**: Använd tidigare analysresultat för att förbättra framtida analysers noggrannhet och relevans.
 
-### Exempel: Kodgenererande agent för resebyrå
+### Exempel: Kodgenererande reseagent
 
-I detta exempel designar vi en kodgenererande agent, Resebyrå, för att hjälpa användare planera sina resor genom att generera och köra kod. Denna agent kan hantera uppgifter som att hämta resealternativ, filtrera resultat och sammanställa en resplan med generativ AI.
+I det här exemplet utformar vi en kodgenererande agent, Travel Agent, som hjälper användare att planera sina resor genom att generera och köra kod. Den här agenten kan hantera uppgifter som att hämta resealternativ, filtrera resultat och sammanställa en resplan med hjälp av generativ AI.
 
-#### Översikt av kodgenererande agent
+#### Översikt över den kodgenererande agenten
 
-1. **Samla användarpreferenser**: Samlar in användarinput som destination, resedatum, budget och intressen.
-2. **Generera kod för datainhämtning**: Genererar kodsnuttar för att hämta data om flyg, hotell och sevärdheter.
-3. **Köra genererad kod**: Kör den genererade koden för att hämta realtidsinformation.
-4. **Generera resplan**: Sammanställer den hämtade datan till en personlig reseplan.
-5. **Justera baserat på feedback**: Tar emot användarfeedback och genererar kod på nytt vid behov för att förbättra resultaten.
+1. **Insamling av användarpreferenser**: Samlar in användarens uppgifter, till exempel resmål, resdatum, budget och intressen.
+2. **Generering av kod för att hämta data**: Genererar kodsnuttar för att hämta data om flyg, hotell och sevärdheter.
+3. **Körning av genererad kod**: Kör den genererade koden för att hämta information i realtid.
+4. **Generering av resplan**: Sammanställer den hämtade datan till en personlig resplan.
+5. **Justering utifrån återkoppling**: Tar emot användarens återkoppling och genererar om kod vid behov för att förfina resultaten.
 
-#### Steg-för-steg-implementering
+#### Stegvis implementering
 
-1. **Samla användarpreferenser**
+1. **Insamling av användarpreferenser**
 
    ```python
    class Travel_Agent:
@@ -1019,11 +1021,11 @@ I detta exempel designar vi en kodgenererande agent, Resebyrå, för att hjälpa
            self.user_preferences = preferences
    ```
 
-2. **Generera kod för datainhämtning**
+2. **Generering av kod för att hämta data**
 
    ```python
    def generate_code_to_fetch_data(preferences):
-       # Exempel: Generera kod för att söka efter flyg baserat på användarens preferenser
+       # Example: Generate code to search for flights based on user preferences
        code = f"""
        def search_flights():
            import requests
@@ -1033,7 +1035,7 @@ I detta exempel designar vi en kodgenererande agent, Resebyrå, för att hjälpa
        return code
 
    def generate_code_to_fetch_hotels(preferences):
-       # Exempel: Generera kod för att söka efter hotell
+       # Example: Generate code to search for hotels
        code = f"""
        def search_hotels():
            import requests
@@ -1043,11 +1045,11 @@ I detta exempel designar vi en kodgenererande agent, Resebyrå, för att hjälpa
        return code
    ```
 
-3. **Köra genererad kod**
+3. **Körning av genererad kod**
 
    ```python
    def execute_code(code):
-       # Kör den genererade koden med exec
+       # Execute the generated code using exec
        exec(code)
        result = locals()
        return result
@@ -1071,7 +1073,7 @@ I detta exempel designar vi en kodgenererande agent, Resebyrå, för att hjälpa
    print("Hotel Options:", hotels)
    ```
 
-4. **Generera resplan**
+4. **Generering av resplan**
 
    ```python
    def generate_itinerary(flights, hotels, attractions):
@@ -1087,11 +1089,11 @@ I detta exempel designar vi en kodgenererande agent, Resebyrå, för att hjälpa
    print("Suggested Itinerary:", itinerary)
    ```
 
-5. **Justera baserat på feedback**
+5. **Justering utifrån återkoppling**
 
    ```python
    def adjust_based_on_feedback(feedback, preferences):
-       # Justera inställningar baserat på användarfeedback
+       # Adjust preferences based on user feedback
        if "liked" in feedback:
            preferences["favorites"] = feedback["liked"]
        if "disliked" in feedback:
@@ -1101,7 +1103,7 @@ I detta exempel designar vi en kodgenererande agent, Resebyrå, för att hjälpa
    feedback = {"liked": ["Louvre Museum"], "disliked": ["Eiffel Tower (too crowded)"]}
    updated_preferences = adjust_based_on_feedback(feedback, preferences)
    
-   # Generera om och kör kod med uppdaterade inställningar
+   # Regenerate and execute code with updated preferences
    updated_flight_code = generate_code_to_fetch_data(updated_preferences)
    updated_hotel_code = generate_code_to_fetch_hotels(updated_preferences)
    
@@ -1114,31 +1116,31 @@ I detta exempel designar vi en kodgenererande agent, Resebyrå, för att hjälpa
 
 ### Utnyttja miljömedvetenhet och resonemang
 
-Baserat på schemat för tabellen kan faktisk förbättra processen för frågegenerering genom att utnyttja miljömedvetenhet och resonemang.
+Att utgå från tabellens schema kan faktiskt förbättra processen för frågegenerering genom att utnyttja miljömedvetenhet och resonemang.
 
-Här är ett exempel på hur detta kan göras:
+Här är ett exempel på hur det kan göras:
 
-1. **Förstå schemat**: Systemet kommer att förstå schemat för tabellen och använda denna information för att förankra frågegenereringen.
-2. **Justera baserat på feedback**: Systemet justerar användarpreferenser baserat på feedback och resonerar kring vilka fält i schemat som behöver uppdateras.
-3. **Generera och köra frågor**: Systemet genererar och kör frågor för att hämta uppdaterade flyg- och hotelluppgifter baserat på de nya preferenserna.
+1. **Förstå schemat**: Systemet förstår tabellens schema och använder den här informationen som grund för frågegenereringen.
+2. **Justering utifrån återkoppling**: Systemet justerar användarpreferenser utifrån återkoppling och resonerar kring vilka fält i schemat som behöver uppdateras.
+3. **Generering och körning av frågor**: Systemet genererar och kör frågor för att hämta uppdaterade flyg- och hotelluppgifter baserat på de nya preferenserna.
 
-Här är ett uppdaterat Python-kodexempel som innehåller dessa koncept:
+Här är ett uppdaterat Python-kodexempel som införlivar dessa begrepp:
 
 ```python
 def adjust_based_on_feedback(feedback, preferences, schema):
-    # Justera preferenser baserat på användarfeedback
+    # Adjust preferences based on user feedback
     if "liked" in feedback:
         preferences["favorites"] = feedback["liked"]
     if "disliked" in feedback:
         preferences["avoid"] = feedback["disliked"]
-    # Resonemang baserat på schema för att justera andra relaterade preferenser
+    # Reasoning based on schema to adjust other related preferences
     for field in schema:
         if field in preferences:
             preferences[field] = adjust_based_on_environment(feedback, field, schema)
     return preferences
 
 def adjust_based_on_environment(feedback, field, schema):
-    # Anpassad logik för att justera preferenser baserat på schema och feedback
+    # Custom logic to adjust preferences based on schema and feedback
     if field in feedback["liked"]:
         return schema[field]["positive_adjustment"]
     elif field in feedback["disliked"]:
@@ -1146,33 +1148,33 @@ def adjust_based_on_environment(feedback, field, schema):
     return schema[field]["default"]
 
 def generate_code_to_fetch_data(preferences):
-    # Generera kod för att hämta flygdata baserat på uppdaterade preferenser
+    # Generate code to fetch flight data based on updated preferences
     return f"fetch_flights(preferences={preferences})"
 
 def generate_code_to_fetch_hotels(preferences):
-    # Generera kod för att hämta hotelldata baserat på uppdaterade preferenser
+    # Generate code to fetch hotel data based on updated preferences
     return f"fetch_hotels(preferences={preferences})"
 
 def execute_code(code):
-    # Simulera körning av kod och returnera simuldata
+    # Simulate execution of code and return mock data
     return {"data": f"Executed: {code}"}
 
 def generate_itinerary(flights, hotels, attractions):
-    # Generera resplan baserat på flyg, hotell och attraktioner
+    # Generate itinerary based on flights, hotels, and attractions
     return {"flights": flights, "hotels": hotels, "attractions": attractions}
 
-# Exempelschema
+# Example schema
 schema = {
     "favorites": {"positive_adjustment": "increase", "negative_adjustment": "decrease", "default": "neutral"},
     "avoid": {"positive_adjustment": "decrease", "negative_adjustment": "increase", "default": "neutral"}
 }
 
-# Exempel på användning
+# Example usage
 preferences = {"favorites": "sightseeing", "avoid": "crowded places"}
 feedback = {"liked": ["Louvre Museum"], "disliked": ["Eiffel Tower (too crowded)"]}
 updated_preferences = adjust_based_on_feedback(feedback, preferences, schema)
 
-# Generera om och kör kod med uppdaterade preferenser
+# Regenerate and execute code with updated preferences
 updated_flight_code = generate_code_to_fetch_data(updated_preferences)
 updated_hotel_code = generate_code_to_fetch_hotels(updated_preferences)
 
@@ -1183,55 +1185,55 @@ updated_itinerary = generate_itinerary(updated_flights, updated_hotels, feedback
 print("Updated Itinerary:", updated_itinerary)
 ```
 
-#### Förklaring - Bokning baserat på feedback
+#### Förklaring – bokning baserad på återkoppling
 
-1. **Schema-medvetenhet**: `schema`-ordboken definierar hur preferenser ska justeras baserat på feedback. Den innehåller fält som `favorites` och `avoid` med motsvarande justeringar.
-2. **Justera preferenser (`adjust_based_on_feedback`-metod)**: Denna metod justerar preferenser baserat på användarfeedback och schemat.
-3. **Miljöbaserade justeringar (`adjust_based_on_environment`-metod)**: Denna metod anpassar justeringarna baserat på schema och feedback.
-4. **Generera och köra frågor**: Systemet genererar kod för att hämta uppdaterad flyg- och hotellinformation baserat på de justerade preferenserna och simulerar körning av frågorna.
-5. **Generera resplan**: Systemet skapar en uppdaterad resplan baserat på den nya flyg-, hotell- och sevärdhetsdatan.
+1. **Schemakännedom**: Ordboken `schema` definierar hur preferenser ska justeras utifrån återkoppling. Den innehåller fält som `favorites` och `avoid`, med motsvarande justeringar.
+2. **Justering av preferenser (`adjust_based_on_feedback`-metoden)**: Den här metoden justerar preferenser utifrån användarens återkoppling och schemat.
+3. **Miljöbaserade justeringar (`adjust_based_on_environment`-metoden)**: Den här metoden anpassar justeringarna utifrån schemat och återkopplingen.
+4. **Generering och körning av frågor**: Systemet genererar kod för att hämta uppdaterade flyg- och hotelluppgifter baserat på de justerade preferenserna och simulerar körningen av dessa frågor.
+5. **Generering av resplan**: Systemet skapar en uppdaterad resplan baserat på de nya uppgifterna om flyg, hotell och sevärdheter.
 
-Genom att göra systemet miljömedvetet och resonera baserat på schema kan det generera mer precisa och relevanta frågor, vilket leder till bättre reseförslag och en mer personlig användarupplevelse.
+Genom att göra systemet miljömedvetet och låta det resonera utifrån schemat kan det generera mer exakta och relevanta frågor, vilket leder till bättre reserekommendationer och en mer personlig användarupplevelse.
 
-### Använda SQL som Retrieval-Augmented Generation (RAG)-teknik
+### Använda SQL som en teknik för Retrieval-Augmented Generation (RAG)
 
-SQL (Structured Query Language) är ett kraftfullt verktyg för att interagera med databaser. När det används som en del av en Retrieval-Augmented Generation (RAG)-metod kan SQL hämta relevant data från databaser för att informera och generera svar eller åtgärder i AI-agenter. Låt oss utforska hur SQL kan användas som en RAG-teknik i kontexten av Resebyrån.
+SQL (Structured Query Language) är ett kraftfullt verktyg för att interagera med databaser. När SQL används som en del av en Retrieval-Augmented Generation-metod (RAG) kan det hämta relevanta data från databaser för att informera och generera svar eller åtgärder i AI-agenter. Låt oss utforska hur SQL kan användas som en RAG-teknik i sammanhanget Travel Agent.
 
-#### Nyckelkoncept
+#### Nyckelbegrepp
 
 1. **Databasinteraktion**:
    - SQL används för att fråga databaser, hämta relevant information och manipulera data.
-   - Exempel: Hämta flyginformation, hotellinformation och sevärdheter från en rese-databas.
+   - Exempel: Hämta flyguppgifter, hotellinformation och sevärdheter från en resedatabas.
 
-2. **Integration med RAG**:
-   - SQL-frågor genereras baserat på användarinmatning och preferenser.
-   - Den hämtade datan används sedan för att generera personliga rekommendationer eller åtgärder.
+2. **Integrering med RAG**:
+   - SQL-frågor genereras utifrån användarens indata och preferenser.
+   - De hämtade uppgifterna används sedan för att generera personliga rekommendationer eller åtgärder.
 
 3. **Dynamisk frågegenerering**:
-   - AI-agenten genererar dynamiska SQL-frågor baserat på kontext och användarbehov.
-   - Exempel: Anpassa SQL-frågor för att filtrera resultat baserat på budget, datum och intressen.
+   - AI-agenten genererar dynamiska SQL-frågor utifrån sammanhanget och användarens behov.
+   - Exempel: Anpassa SQL-frågor för att filtrera resultat utifrån budget, datum och intressen.
 
 #### Tillämpningar
 
 - **Automatisk kodgenerering**: Generera kodsnuttar för specifika uppgifter.
 - **SQL som RAG**: Använd SQL-frågor för att manipulera data.
-- **Problemlösning**: Skapa och köra kod för att lösa problem.
+- **Problemlösning**: Skapa och kör kod för att lösa problem.
 
 **Exempel**:
 En dataanalysagent:
 
-1. **Uppgift**: Analysera en dataset för att hitta trender.
+1. **Uppgift**: Analysera en datauppsättning för att hitta trender.
 2. **Steg**:
-   - Ladda datasetet.
+   - Läs in datauppsättningen.
    - Generera SQL-frågor för att filtrera data.
-   - Kör frågor och hämta resultat.
-   - Generera visualiseringar och insikter.
-3. **Resurser**: Tillgång till dataset, SQL-funktioner.
+   - Kör frågorna och hämta resultaten.
+   - Skapa visualiseringar och insikter.
+3. **Resurser**: Åtkomst till datauppsättning, SQL-funktioner.
 4. **Erfarenhet**: Använd tidigare resultat för att förbättra framtida analyser.
 
-#### Praktiskt exempel: Använda SQL i Resebyrån
+#### Praktiskt exempel: Använda SQL i Travel Agent
 
-1. **Samla användarpreferenser**
+1. **Insamling av användarpreferenser**
 
    ```python
    class Travel_Agent:
@@ -1242,7 +1244,7 @@ En dataanalysagent:
            self.user_preferences = preferences
    ```
 
-2. **Generera SQL-frågor**
+2. **Generering av SQL-frågor**
 
    ```python
    def generate_sql_query(table, preferences):
@@ -1254,7 +1256,7 @@ En dataanalysagent:
        return query
    ```
 
-3. **Köra SQL-frågor**
+3. **Körning av SQL-frågor**
 
    ```python
    import sqlite3
@@ -1268,7 +1270,7 @@ En dataanalysagent:
        return results
    ```
 
-4. **Generera rekommendationer**
+4. **Generering av rekommendationer**
 
    ```python
    def generate_recommendations(preferences):
@@ -1299,7 +1301,7 @@ En dataanalysagent:
    print("Suggested Itinerary:", itinerary)
    ```
 
-#### Exempel SQL-frågor
+#### Exempel på SQL-frågor
 
 1. **Flygfråga**
 
@@ -1313,34 +1315,34 @@ En dataanalysagent:
    SELECT * FROM hotels WHERE destination='Paris' AND budget='moderate';
    ```
 
-3. **Sevärdhetsfråga**
+3. **Fråga om sevärdheter**
 
    ```sql
    SELECT * FROM attractions WHERE destination='Paris' AND interests='museums, cuisine';
    ```
 
-Genom att använda SQL som del av Retrieval-Augmented Generation (RAG)-tekniken kan AI-agenter som Resebyrån dynamiskt hämta och använda relevant data för att ge exakta och personliga rekommendationer.
+Genom att använda SQL som en del av tekniken Retrieval-Augmented Generation (RAG) kan AI-agenter som Travel Agent dynamiskt hämta och använda relevanta data för att ge exakta och personliga rekommendationer.
 
 ### Exempel på metakognition
 
-För att demonstrera en implementation av metakognition, låt oss skapa en enkel agent som *reflekterar över sin beslutsprocess* medan den löser ett problem. I detta exempel bygger vi ett system där en agent försöker optimera valet av hotell, men sedan utvärderar sitt eget resonemang och justerar sin strategi när den gör fel eller mindre bra val.
+För att demonstrera en implementering av metakognition skapar vi alltså en enkel agent som *reflekterar över sin beslutsprocess* medan den löser ett problem. I det här exemplet bygger vi ett system där en agent försöker optimera valet av hotell, men sedan utvärderar sitt eget resonemang och justerar sin strategi när den gör misstag eller suboptimala val.
 
-Vi simulerar detta med ett enkelt exempel där agenten väljer hotell baserat på en kombination av pris och kvalitet, men den kommer att "reflektera" över sina beslut och justera därefter.
+Vi simulerar detta med ett grundläggande exempel där agenten väljer hotell utifrån en kombination av pris och kvalitet, men den kommer att ”reflektera” över sina beslut och justera sig därefter.
 
-#### Hur detta illustrerar metakognition:
+#### Så här illustrerar detta metakognition:
 
-1. **Initialt beslut**: Agenten väljer det billigaste hotellet utan att förstå kvalitetsaspekten.
-2. **Reflektion och utvärdering**: Efter det initiala valet kontrollerar agenten om hotellet var ett "dåligt" val med hjälp av användarfeedback. Om det upptäcks att kvaliteten var för låg reflekterar agenten över sitt resonemang.
-3. **Justera strategi**: Agenten justerar sin strategi baserat på sin reflektion och byter från "billigaste" till "högsta kvalitet", vilket förbättrar beslutsprocessen vid framtida val.
+1. **Ursprungligt beslut**: Agenten väljer det billigaste hotellet utan att förstå hur det påverkar kvaliteten.
+2. **Reflektion och utvärdering**: Efter det ursprungliga valet kontrollerar agenten med hjälp av användarens återkoppling om hotellet är ett ”dåligt” val. Om den upptäcker att hotellets kvalitet var för låg reflekterar den över sitt resonemang.
+3. **Justering av strategi**: Agenten justerar sin strategi utifrån sin reflektion och byter från ”billigast” till ”högsta_kvalitet”, vilket förbättrar beslutsprocessen i framtida iterationer.
 
 Här är ett exempel:
 
 ```python
 class HotelRecommendationAgent:
     def __init__(self):
-        self.previous_choices = []  # Sparar de hotell som valts tidigare
-        self.corrected_choices = []  # Sparar de korrigerade valen
-        self.recommendation_strategies = ['cheapest', 'highest_quality']  # Tillgängliga strategier
+        self.previous_choices = []  # Stores the hotels chosen previously
+        self.corrected_choices = []  # Stores the corrected choices
+        self.recommendation_strategies = ['cheapest', 'highest_quality']  # Available strategies
 
     def recommend_hotel(self, hotels, strategy):
         """
@@ -1365,11 +1367,11 @@ class HotelRecommendationAgent:
             return "No choices made yet."
 
         last_choice_strategy, last_choice = self.previous_choices[-1]
-        # Låt oss anta att vi har viss användarfeedback som talar om huruvida det senaste valet var bra eller inte
+        # Let's assume we have some user feedback that tells us whether the last choice was good or not
         user_feedback = self.get_user_feedback(last_choice)
 
         if user_feedback == "bad":
-            # Justera strategi om det tidigare valet var otillfredsställande
+            # Adjust strategy if the previous choice was unsatisfactory
             new_strategy = 'highest_quality' if last_choice_strategy == 'cheapest' else 'cheapest'
             self.corrected_choices.append((new_strategy, last_choice))
             return f"Reflecting on choice. Adjusting strategy to {new_strategy}."
@@ -1386,56 +1388,56 @@ class HotelRecommendationAgent:
             return "bad"
         return "good"
 
-# Simulera en lista med hotell (pris och kvalitet)
+# Simulate a list of hotels (price and quality)
 hotels = [
     {'name': 'Budget Inn', 'price': 80, 'quality': 6},
     {'name': 'Comfort Suites', 'price': 120, 'quality': 8},
     {'name': 'Luxury Stay', 'price': 200, 'quality': 9}
 ]
 
-# Skapa en agent
+# Create an agent
 agent = HotelRecommendationAgent()
 
-# Steg 1: Agenten rekommenderar ett hotell med hjälp av strategin "billigast"
+# Step 1: The agent recommends a hotel using the "cheapest" strategy
 recommended_hotel = agent.recommend_hotel(hotels, 'cheapest')
 print(f"Recommended hotel (cheapest): {recommended_hotel['name']}")
 
-# Steg 2: Agenten reflekterar över valet och justerar strategin om nödvändigt
+# Step 2: The agent reflects on the choice and adjusts strategy if necessary
 reflection_result = agent.reflect_on_choice()
 print(reflection_result)
 
-# Steg 3: Agenten rekommenderar igen, denna gång med den justerade strategin
+# Step 3: The agent recommends again, this time using the adjusted strategy
 adjusted_recommendation = agent.recommend_hotel(hotels, 'highest_quality')
 print(f"Adjusted hotel recommendation (highest_quality): {adjusted_recommendation['name']}")
 ```
 
-#### Agentens metakognitiva förmågor
+#### Agenters metakognitiva förmågor
 
-Den viktiga aspekten är agentens förmåga att:
-- Utvärdera sina tidigare val och beslutsprocesser.
-- Justera sin strategi baserat på den reflektionen, dvs. metakognition i praktiken.
+Det centrala här är agentens förmåga att:
+- Utvärdera sina tidigare val och sin beslutsprocess.
+- Justera sin strategi utifrån den reflektionen, det vill säga metakognition i praktiken.
 
-Detta är en enkel form av metakognition där systemet kan anpassa sitt resonemang baserat på intern feedback.
+Detta är en enkel form av metakognition där systemet kan justera sin resonemangsprocess utifrån intern återkoppling.
 
 ### Slutsats
 
-Metakognition är ett kraftfullt verktyg som kan avsevärt förbättra AI-agenters kapabiliteter. Genom att integrera metakognitiva processer kan du designa agenter som är mer intelligenta, anpassningsbara och effektiva. Använd de ytterligare resurserna för att fördjupa dig i den fascinerande världen av metakognition i AI-agenter.
+Metakognition är ett kraftfullt verktyg som avsevärt kan förbättra AI-agenters förmågor. Genom att införliva metakognitiva processer kan du utforma agenter som är intelligentare, mer anpassningsbara och effektivare. Använd de ytterligare resurserna för att utforska den fascinerande världen av metakognition i AI-agenter vidare.
 
-### Fler frågor om metakognitionsdesignmönstret?
+### Har du fler frågor om designmönstret metakognition?
 
-Gå med i [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) för att träffa andra som lär sig, delta i office hours och få svar på dina frågor om AI-agenter.
+Gå med i [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) för att träffa andra som lär sig, delta i öppna frågestunder och få svar på dina frågor om AI-agenter.
 
 ## Föregående lektion
 
-[Multi-Agent Design Pattern](../08-multi-agent/README.md)
+[Designmönster för multiagent](../08-multi-agent/README.md)
 
 ## Nästa lektion
 
-[AI Agents in Production](../10-ai-agents-production/README.md)
+[AI-agenter i produktion](../10-ai-agents-production/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Ansvarsfriskrivning**:
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet bör du vara medveten om att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess ursprungliga språk ska betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

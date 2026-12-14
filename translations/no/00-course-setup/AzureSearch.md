@@ -1,89 +1,108 @@
-# Veiledning for oppsett av Azure AI Search
+# Veiledning for oppsett av Foundry IQ (Azure AI Search)
 
-Denne veiledningen hjelper deg med å sette opp Azure AI Search ved hjelp av Azure-portalen. Følg trinnene nedenfor for å opprette og konfigurere din Azure AI Search-tjeneste.
+Denne veiledningen konfigurerer en Azure AI Search-tjeneste og -indeks for kursets eksempler på direkte søk. Det nåværende produktnavnet er **Foundry IQ (Azure AI Search)**. Å koble en indeks til som et administrert verktøy for Foundry-agenter er en separat integrasjon. Se [veiledningen for Foundry IQ-verktøyet](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search).
 
 ## Forutsetninger
 
-Før du begynner, må du ha følgende:
+Før du begynner, må du kontrollere at du har følgende:
 
 - Et Azure-abonnement. Hvis du ikke har et Azure-abonnement, kan du opprette en gratis konto på [Azure Free Account](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691).
 
-## Trinn 1: Opprett en Azure Storage-konto
+## Trinn 1: Opprett en Azure Storage Account
 
-1. Følg denne instruksjonen, [Opprett en Azure Storage-konto](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal), for å opprette en ny Azure Storage-konto.
-   **NOTE**: Sørg for at typen Storage-konto er Standard General Purpose V2.
+1. Følg denne instruksjonen, [Opprett en Azure Storage Account](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal), for å opprette en ny Azure Storage Account.
+   **MERK**: Kontroller at typen Storage Account er Standard General Purpose V2.
 
-## Trinn 2: Opprett en Azure AI Search-tjeneste
+## Trinn 2: Opprett en Foundry IQ (Azure AI Search)-tjeneste
 
-1. Logg inn på [Azure-portalen](https://portal.azure.com/?wt.mc_id=studentamb_258691).
-2. Klikk på **Opprett en ressurs** i navigasjonsfeltet til venstre.
-3. Skriv "Azure AI Search" i søkeboksen og velg **Azure AI Search** fra resultatlisten.
-4. Klikk på **Opprett**-knappen.
-5. I **Grunnleggende**-fanen, oppgi følgende informasjon:
-   - **Abonnement**: Velg ditt Azure-abonnement.
+1. Logg på [Azure-portalen](https://portal.azure.com/?wt.mc_id=studentamb_258691).
+2. Klikk på **Opprett en ressurs** i navigasjonsruten til venstre.
+3. Skriv «Azure AI Search» i søkeboksen, og velg **Azure AI Search** fra resultatlisten.
+4. Klikk på **Opprett**.
+5. Oppgi følgende informasjon i fanen **Grunnleggende**:
+   - **Abonnement**: Velg Azure-abonnementet ditt.
    - **Ressursgruppe**: Opprett en ny ressursgruppe eller velg en eksisterende.
-   - **Ressursnavn**: Angi et unikt navn for søketjenesten din.
-   - **Region**: Velg regionen nærmest brukerne dine.
-   - **Prisnivå**: Velg et prisnivå som passer dine behov. Du kan starte med gratisnivået for testing.
-6. Klikk **Gjennomgå + opprett**.
-7. Gjennomgå innstillingene og klikk **Opprett** for å opprette søketjenesten.
+   - **Ressursnavn**: Skriv inn et unikt navn for søketjenesten.
+   - **Område**: Velg området som er nærmest brukerne dine.
+   - **Prisnivå**: Velg et prisnivå som passer til kravene dine. Du kan starte med Gratis-nivået for testing.
+6. Klikk på **Se gjennom + opprett**.
+7. Gå gjennom innstillingene, og klikk på **Opprett** for å opprette søketjenesten.
 
-## Trinn 3: Kom i gang med Azure AI Search
+## Trinn 3: Kom i gang med Foundry IQ (Azure AI Search)
 
-1. Når distribusjonen er fullført, naviger til søketjenesten din i Azure-portalen.
-2. I oversiktspanelet for søketjenesten, kopier URL-en. Den skal se slik ut: `https://<service-name>.search.windows.net`.
-3. I Innstillinger > Nøkler-panelet, kopier spørringsnøkkelen.
-4. Følg trinnene på [Hurtigstart-veiledningen](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) for å opprette en indeks, laste opp data og utføre en søkespørring.
+1. Når distribusjonen er fullført, går du til søketjenesten i Azure-portalen.
+2. Kopier URL-adressen i oversiktsruten for søketjenesten. Den skal se slik ut: `https://<service-name>.search.windows.net`.
+3. **(Anbefalt)** Aktiver nøkkelfri tilgang med Microsoft Entra ID (RBAC), som vist i trinn 4 nedenfor — ingen nøkkel er nødvendig. Eksemplene i denne veiledningen oppretter/oppdaterer indekser og laster opp dokumenter, noe som krever rollene **Search Service Contributor** og **Search Index Data Contributor** (eller, for nøkkelbasert autentisering, **den primære administrasjonsnøkkelen** — ikke spørringsnøkkelen). Hvis du ikke kan bruke RBAC, åpner du bare ruten **Innstillinger > Nøkler** og kopierer **den primære administrasjonsnøkkelen**.
+4. Følg trinnene på siden [Hurtigstartveiledning](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) for å opprette en indeks, laste opp data og utføre et søk.
 
 ## Trinn 4: Bruk Azure AI Search-verktøy
 
-Azure AI Search integreres med ulike verktøy for å forbedre søkefunksjonaliteten din. Du kan bruke Azure CLI, Python SDK, .NET SDK og andre verktøy for avanserte konfigurasjoner og operasjoner.
+Azure AI Search integreres med ulike verktøy for å forbedre søkefunksjonene dine. Du kan bruke Azure CLI, Python SDK, .NET SDK og andre verktøy til avanserte konfigurasjoner og operasjoner.
 
 ### Bruke Azure CLI
 
 1. Installer Azure CLI ved å følge instruksjonene på [Installer Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli?wt.mc_id=studentamb_258691).
-2. Logg inn på Azure CLI ved å bruke kommandoen:
+2. Logg på Azure CLI med kommandoen:
 
    ```bash
    az login
    ```
-
-3. Lagre både endepunkt og API-nøkkel for Azure AI Search-instansen til miljøvariabler.
+3. **(Anbefalt) Aktiver nøkkelfri tilgang med Microsoft Entra ID (RBAC):**
 
     ```bash
-    # zsh/bash
-    export AZURE_SEARCH_SERVICE_ENDPOINT=$(az search service show -g <resource-group> -n <service-name> --query "endpoint" -o tsv)
-    export AZURE_SEARCH_API_KEY=$(az search service admin-key list -g <resource-group> --search-service-name <service-name> --query "primaryKey" -o tsv)
+    az search service update --name <service-name> --resource-group <resource-group> --auth-options aadOrApiKey
+    az role assignment create --assignee <your-user-or-principal-id> --role "Search Service Contributor" --scope $(az search service show -g <resource-group> -n <service-name> --query id -o tsv)
+    az role assignment create --assignee <your-user-or-principal-id> --role "Search Index Data Contributor" --scope $(az search service show -g <resource-group> -n <service-name> --query id -o tsv)
+    # az search service show has no "endpoint" field; build the URL from the service name.
+    export AZURE_SEARCH_SERVICE_ENDPOINT="https://<service-name>.search.windows.net"
     ```
 
-    ```powershell
-    # PowerShell
-    $env:AZURE_SEARCH_SERVICE_ENDPOINT = az search service show -g <resource-group> -n <service-name> --query "endpoint" -o tsv
-    $env:AZURE_SEARCH_API_KEY = $(az search service admin-key list -g <resource-group> --search-service-name <service-name> --query "primaryKey" -o tsv)
-    ```
+    Når RBAC er aktivert, autentiseres Python- og .NET SDK-eksemplene nedenfor med `DefaultAzureCredential`, som bruker økten din i `az login` under lokal utvikling — ingen administrasjonsnøkkel er nødvendig. Se [Koble til Azure AI Search ved hjelp av roller](https://learn.microsoft.com/azure/search/search-security-rbac).
+
+4. **(Reservealternativ) Nøkkelbasert autentisering** — lagre også administrasjonsnøkkelen hvis du ikke kan bruke RBAC:
+
+#### Lagre både endepunktet og API-nøkkelen for Azure AI Search-forekomsten i miljøvariabler.
+
+   * **zsh / bash**
+     ```bash
+     # az search service show has no "endpoint" field; build the URL from the service name.
+     export AZURE_SEARCH_SERVICE_ENDPOINT="https://<service-name>.search.windows.net"
+     export AZURE_SEARCH_API_KEY=$(az search admin-key show -g <resource-group> --service-name <service-name> --query "primaryKey" -o tsv)
+     ```
+
+   * **PowerShell**
+     ```powershell
+     # az search service show has no "endpoint" field; build the URL from the service name.
+     $env:AZURE_SEARCH_SERVICE_ENDPOINT = "https://<service-name>.search.windows.net"
+     $env:AZURE_SEARCH_API_KEY = $(az search admin-key show -g <resource-group> --service-name <service-name> --query "primaryKey" -o tsv)
+     ```
 
 ### Bruke Python SDK
 
-1. Installer Azure Cognitive Search-klientbiblioteket for Python:
+1. Installer klientbiblioteket Azure Cognitive Search og Azure Identity for Python:
 
    ```bash
-   pip install azure-search-documents
+   pip install azure-search-documents azure-identity
    ```
 
-2. Bruk følgende Python-kode for å opprette en indeks og laste opp dokumenter:
+2. Bruk følgende Python-kode til å opprette en indeks og laste opp dokumenter:
 
     ```python
     import os
-    from azure.core.credentials import AzureKeyCredential
+    from azure.identity import DefaultAzureCredential
     from azure.search.documents import SearchClient
     from azure.search.documents.indexes import SearchIndexClient
     from azure.search.documents.indexes.models import SearchIndex, SimpleField, edm
 
     service_endpoint = os.getenv("AZURE_SEARCH_SERVICE_ENDPOINT")
-    api_key = os.getenv("AZURE_SEARCH_API_KEY")
     index_name = "sample-index"
 
-    credential = AzureKeyCredential(api_key)
+    # Keyless (recommended): uses your `az login` identity via Entra ID RBAC.
+    # Requires the "Search Service Contributor" and "Search Index Data Contributor" roles.
+    credential = DefaultAzureCredential()
+    # Fallback (key-based auth):
+    # from azure.core.credentials import AzureKeyCredential
+    # credential = AzureKeyCredential(os.getenv("AZURE_SEARCH_API_KEY"))
     index_client = SearchIndexClient(service_endpoint, credential)
 
     fields = [
@@ -107,66 +126,31 @@ Azure AI Search integreres med ulike verktøy for å forbedre søkefunksjonalite
 
 ### Bruke .NET SDK
 
-1. Kjør følgende kommando for å opprette en indeks og laste opp dokumenter:
+1. Kjør følgende kommando med .NET 10 SDK for å opprette en indeks og laste opp dokumenter:
 
     ```bash
     dotnet run ./AzureSearch.cs
     ```
 
-2. Her er .NET-koden for `AzureSearch.cs`:
+    .NET-eksemplet bruker `DefaultAzureCredential`, som kan bruke Azure CLI-påloggingen din fra `az login` under lokal utvikling.
 
-    ```csharp
-    #:package Azure.Search.Documents@11.*
-    #:property PublishAot=false
+2. Se [AzureSearch.cs](../../../00-course-setup/AzureSearch.cs) for de låste pakkene, indeksskjemaet, dokumentopplastingen og valgfri nøkkelbasert autentisering.
 
-    using Azure;
-    using Azure.Search.Documents;
-    using Azure.Search.Documents.Indexes;
-    using Azure.Search.Documents.Indexes.Models;
+Du finner mer detaljert informasjon i følgende dokumentasjon:
 
-    var serviceEndpoint = new Uri(Environment.GetEnvironmentVariable("AZURE_SEARCH_SERVICE_ENDPOINT")!);
-    var apiKey = Environment.GetEnvironmentVariable("AZURE_SEARCH_API_KEY")!;
-    var indexName = "sample-index";
-
-    var credential = new AzureKeyCredential(apiKey);
-    var indexClient = new SearchIndexClient(serviceEndpoint, credential);
-
-    var fields = new List<SearchField>()
-    {
-        new SimpleField("id", SearchFieldDataType.String) { IsKey = true },
-        new SearchableField("content")
-    };
-
-    var index = new SearchIndex(name: indexName, fields: fields);
-
-    var response = await indexClient.CreateOrUpdateIndexAsync(index);
-    Console.WriteLine($"Index '{response.Value.Name}' ready.");
-
-    var searchClient = new SearchClient(serviceEndpoint, indexName, credential);
-
-    var documents = new[]
-    {
-        new { id = "1", content = "Hello world" },
-        new { id = "2", content = "Azure Cognitive Search" }
-    };
-
-    var result = await searchClient.UploadDocumentsAsync(documents);
-    Console.WriteLine($"Uploaded {result.Value.Results.Count} documents to index '{response.Value.Name}'.");
-    ```
-
-For mer detaljert informasjon, se følgende dokumentasjon:
-
-- [Opprett en Azure Cognitive Search-tjeneste](https://learn.microsoft.com/azure/search/search-create-service-portal?wt.mc_id=studentamb_258691)
-- [Kom i gang med Azure Cognitive Search](https://learn.microsoft.com/azure/search/search-get-started-portal?wt.mc_id=studentamb_258691)
-- [Azure AI Search-verktøy](https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-ai-search?tabs=azurecli%2Cpython&pivots=code-examples?wt.mc_id=studentamb_258691)
+- [Opprett en Foundry IQ (Azure AI Search)-tjeneste](https://learn.microsoft.com/azure/search/search-create-service-portal)
+- [Kom i gang med Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/search-get-started-portal)
+- [Foundry IQ (Azure AI Search)-verktøy for agenter](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search)
 
 ## Konklusjon
 
-Du har nå satt opp Azure AI Search ved hjelp av Azure-portalen og integrerte verktøy. Du kan nå utforske mer avanserte funksjoner og muligheter i Azure AI Search for å forbedre søkeløsningene dine.
+Du har konfigurert Azure AI Search ved hjelp av Azure-portalen og integrerte verktøy. Nå kan du utforske mer avanserte funksjoner i Azure AI Search for å forbedre søkeløsningene dine.
 
-For ytterligere hjelp, besøk [Azure Cognitive Search-dokumentasjonen](https://learn.microsoft.com/azure/search/?wt.mc_id=studentamb_258691).
+Hvis du trenger mer hjelp, kan du gå til [dokumentasjonen for Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/).
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

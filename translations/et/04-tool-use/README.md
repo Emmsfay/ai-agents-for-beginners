@@ -4,143 +4,141 @@
 
 # Tööriistade kasutamise disainimuster
 
-Tööriistad on huvitavad, sest need võimaldavad AI-agentidel omada laiemat võimekust. Selle asemel, et agentil oleks piiratud hulk toiminguid, mida ta saab teha, võimaldab tööriista lisamine agendil nüüd sooritada palju erinevaid toiminguid. Selles peatükis vaatleme Tool Use Design Patterni ehk tööriistade kasutamise disainimustrit, mis kirjeldab, kuidas AI-agentid saavad kasutada konkreetseid tööriistu oma eesmärkide saavutamiseks.
+Tööriistad on huvitavad, sest need võimaldavad tehisintellekti agentidel kasutada laiemat võimekuste valikut. Selle asemel et agendil oleks piiratud arv toiminguid, mida ta saab teha, võimaldab tööriista lisamine tal nüüd teha väga erinevaid toiminguid. Selles peatükis vaatleme tööriistade kasutamise disainimustrit, mis kirjeldab, kuidas tehisintellekti agendid saavad oma eesmärkide saavutamiseks kasutada konkreetseid tööriistu.
 
 ## Sissejuhatus
 
-Selles õppetunnis püüame vastata järgmistele küsimustele:
+Selles õppetunnis püüame leida vastused järgmistele küsimustele:
 
 - Mis on tööriistade kasutamise disainimuster?
-- Millistel kasutusjuhtudel seda saab rakendada?
-- Millised on elemendid/ehitusplokid, mis on vajalikud disainimustri rakendamiseks?
-- Millised on erikohad, mida arvestada tööriistade kasutamise disainimustri abil usaldusväärsete AI-agentide ehitamisel?
+- Milliste kasutusjuhtude puhul saab seda rakendada?
+- Millised on/disainimustri rakendamiseks vajalikud elemendid ja ehitusplokid?
+- Milliseid erikaalutlusi tuleb arvesse võtta, et tööriistade kasutamise disainimustri abil loodud tehisintellekti agendid oleksid usaldusväärsed?
 
 ## Õpieesmärgid
 
-Pärast selle õppetunni läbimist suudate:
+Pärast selle õppetunni läbimist oskate:
 
 - Määratleda tööriistade kasutamise disainimustri ja selle eesmärgi.
-- Tuvastada kasutusjuhtumeid, kus tööriistade kasutamise disainimuster on asjakohane.
-- Mõista peamisi elemente, mis on vajalikud disainimustri rakendamiseks.
-- Teadvustada kaalutlusi usaldusväärsuse tagamiseks AI-agentide puhul, kes kasutavad seda disainimustrit.
+- Tuvastada kasutusjuhud, mille puhul tööriistade kasutamise disainimuster on rakendatav.
+- Mõista disainimustri rakendamiseks vajalikke põhielemente.
+- Teadvustada kaalutlusi, mis aitavad selle disainimustri abil loodud tehisintellekti agentide usaldusväärsust tagada.
 
 ## Mis on tööriistade kasutamise disainimuster?
 
-The **Tool Use Design Pattern** keskendub LLM-idele võime andmisele suhelda väliste tööriistadega konkreetsete eesmärkide saavutamiseks. Tööriistad on kood, mida agent saab täitmiseks kasutada toimingute sooritamiseks. Tööriist võib olla lihtne funktsioon nagu kalkulaator või kolmanda osapoole teenuse API-kõne, näiteks aktsiahindade päring või ilmaprognoos. AI-agentite kontekstis on tööriistad loodud olema täidetavad agentide poolt vastuseks **model-generated function calls**.
+Tööriistade kasutamise **disainimuster** keskendub sellele, et anda LLM-idele võimalus konkreetsete eesmärkide saavutamiseks väliste tööriistadega suhelda. Tööriistad on kood, mida agent saab toimingute tegemiseks käivitada. Tööriist võib olla lihtne funktsioon, näiteks kalkulaator, või kolmanda osapoole teenuse API-kutse, näiteks aktsiahinna või ilmaennustuse päring. Tehisintellekti agentide puhul on tööriistad mõeldud agentide käivitatavateks vastusena **mudeli loodud funktsioonikutsetele**.
 
-## Millistel kasutusjuhtudel seda saab rakendada?
+## Milliste kasutusjuhtude puhul saab seda rakendada?
 
-AI-agentid saavad tööriistu kasutada keerukate ülesannete täitmiseks, teabe hankimiseks või otsuste tegemiseks. Tööriistade kasutamise disainimustrit kasutatakse sageli olukordades, kus on vaja dünaamilist suhtlust väliste süsteemidega, nagu andmebaasid, veebiteenused või kooditõlgid. See võime on kasulik mitmesuguste kasutusjuhtude jaoks, sealhulgas:
+Tehisintellekti agendid saavad kasutada tööriistu keerukate ülesannete täitmiseks, teabe hankimiseks või otsuste tegemiseks. Tööriistade kasutamise disainimustrit rakendatakse sageli olukordades, kus on vaja dünaamiliselt suhelda väliste süsteemidega, näiteks andmebaaside, veebiteenuste või kooditõlgendajatega. See võimekus on kasulik mitmesugustes kasutusjuhtudes, näiteks:
 
-- **Dünaamiline teabe pärimine:** Agendid saavad pärida väliseid API-sid või andmebaase, et hankida ajakohastatud andmeid (nt SQLite andmebaasi pärimine andmeanalüüsiks, aktsiahindade või ilmainformatsiooni hankimine).
-- **Koodi täitmine ja tõlgendamine:** Agendid saavad täita koodi või skripte matemaatiliste ülesannete lahendamiseks, raportite genereerimiseks või simulatsioonide läbiviimiseks.
-- **Töövoo automatiseerimine:** Korduvate või mitmeastmeliste töövoogude automatiseerimine, integreerides tööriistu nagu ülesannete ajastajad, e-posti teenused või andmetorud.
-- **Klienditugi:** Agendid saavad suhelda CRM-süsteemide, piletisüsteemide või teadmistebaasidega kasutajapäringute lahendamiseks.
-- **Sisu genereerimine ja redigeerimine:** Agendid saavad kasutada tööriistu nagu grammatika kontrollijad, teksti kokkuvõttejad või sisu ohutuse hindajad sisu loomise toetamiseks.
+- **Dünaamiline teabe hankimine:** Agendid saavad ajakohaste andmete hankimiseks teha päringuid välistesse API-desse või andmebaasidesse (nt SQLite'i andmebaasist andmeanalüüsiks andmete pärimine, aktsiahindade või ilmaandmete hankimine).
+- **Koodi käivitamine ja tõlgendamine:** Agendid saavad matemaatiliste probleemide lahendamiseks, aruannete koostamiseks või simulatsioonide tegemiseks koodi või skripte käivitada.
+- **Töövoogude automatiseerimine:** Korduvate või mitmest etapist koosnevate töövoogude automatiseerimine, ühendades näiteks ülesannete ajastajad, e-posti teenused või andmetöötlusvood.
+- **Klienditugi:** Agendid saavad kasutajate päringute lahendamiseks suhelda CRM-süsteemide, piletihaldusplatvormide või teadmistebaasidega.
+- **Sisu loomine ja redigeerimine:** Agendid saavad sisu loomise ülesannete täitmisel kasutada näiteks grammatikakontrollijaid, teksti kokkuvõtjaid või sisu ohutuse hindajaid.
 
-## Millised on elemendid/ehitusplokid, mis on vajalikud tööriistade kasutamise disainimustri rakendamiseks?
+## Millised on/tööriistade kasutamise disainimustri rakendamiseks vajalikud elemendid ja ehitusplokid?
 
-Need ehitusplokid võimaldavad AI-agendil sooritada laia valikut ülesandeid. Vaatame peamisi elemente, mis on vajalikud Tool Use Design Patterni rakendamiseks:
+Need ehitusplokid võimaldavad tehisintellekti agendil täita mitmesuguseid ülesandeid. Vaatame, milliseid põhielemente on tööriistade kasutamise disainimustri rakendamiseks vaja:
 
-- **Funktsioonide/tööriistade skeemid:** Üksikasjalikud definitsioonid saadaolevatest tööriistadest, sealhulgas funktsiooni nimi, eesmärk, vajalikud parameetrid ja eeldatavad väljundid. Need skeemid võimaldavad LLM-il mõista, millised tööriistad on saadaval ja kuidas koostada kehtivaid päringuid.
+- **Funktsiooni/tööriistade skeemid**: Saadaolevate tööriistade üksikasjalikud määratlused, sealhulgas funktsiooni nimi, eesmärk, nõutavad parameetrid ja eeldatavad väljundid. Need skeemid aitavad LLM-il mõista, millised tööriistad on saadaval ja kuidas koostada kehtivaid päringuid.
 
-- **Funktsiooni täitmise loogika:** Reguleerib, kuidas ja millal tööriistu kutsutakse vastavalt kasutaja kavatsusele ja vestluse kontekstile. See võib hõlmata planeerija mooduleid, marsruutimismehhanisme või tingimuslikke vooge, mis määravad tööriistade kasutuse dünaamiliselt.
+- **Funktsioonide täitmise loogika**: Määrab, kuidas ja millal tööriistu kasutaja kavatsuse ja vestluse konteksti põhjal käivitatakse. See võib hõlmata planeerimismooduleid, marsruutimismehhanisme või tingimuslikke vooge, mis määravad dünaamiliselt tööriistade kasutamise.
 
-- **Sõnumite käsitlemise süsteem:** Komponendid, mis haldavad konversatsiooni voogu kasutaja sisendite, LLM-vastuste, tööriistakõnede ja tööriistade väljundite vahel.
+- **Sõnumite haldussüsteem**: Komponendid, mis haldavad kasutaja sisendi, LLM-i vastuste, tööriistakutsete ja tööriistade väljundite vahelist vestlusvoogu.
 
-- **Tööriistade integreerimise raamistik:** Taristu, mis ühendab agendi erinevate tööriistadega, olgu need siis lihtsad funktsioonid või keerukad välisteenused.
+- **Tööriistade integreerimise raamistik**: Taristu, mis ühendab agendi mitmesuguste tööriistadega, olgu need lihtsad funktsioonid või keerukad välisteenused.
 
-- **Veahaldus ja valideerimine:** Mehhanismid tööriista täitmise ebaõnnestumiste käsitlemiseks, parameetrite valideerimiseks ja ootamatute vastuste haldamiseks.
+- **Tõrgete käsitlemine ja valideerimine**: Mehhanismid tööriista käivitamisel tekkivate tõrgete käsitlemiseks, parameetrite valideerimiseks ja ootamatute vastustega toimetulekuks.
 
-- **Oleku haldus:** Jälgib vestluse konteksti, varasemaid tööriistainteresse ja püsivaid andmeid, et tagada järjepidevus mitmevoorulistes interaktsioonides.
+- **Olekute haldus**: Jälgib vestluse konteksti, varasemat suhtlust tööriistadega ja püsivaid andmeid, et tagada järjepidevus mitme vooruga suhtluses.
 
-Järgmisena vaatame funktsiooni/tööriista kutsumist üksikasjalikumalt.
+Järgmisena vaatame funktsioonide/ja tööriistade kutsumist lähemalt.
  
-### Funktsiooni/tööriista kutsumine
+### Funktsioonide/ja tööriistade kutsumine
 
-Funktsioonide kutsumine on peamine viis, kuidas võimaldame Large Language Modelitel (LLM-idel) suhelda tööriistadega. Tihti kasutatakse sõnu 'Function' ja 'Tool' vaheldumisi, sest 'funktsioonid' (taaskasutatava koodi plokid) on 'tööriistad', mida agendid kasutavad ülesannete täitmiseks. Selleks, et funktsiooni kood saaks kutsutud, peab LLM võrdlema kasutaja päringut funktsioonide kirjeldusega. Selleks saadetakse LLM-ile skeem, mis sisaldab kõigi saadaolevate funktsioonide kirjeldusi. LLM valib seejärel ülesande jaoks kõige sobivama funktsiooni ja tagastab selle nime ning argumendid. Valitud funktsioon kutsutakse ära, selle vastus saadetakse tagasi LLM-ile, kes kasutab seda teavet kasutaja päringule vastamiseks.
+Funktsioonikutse on peamine viis, kuidas võimaldame suurtel keelemudelitel (LLM-idel) tööriistadega suhelda. Sageli kasutatakse sõnu „funktsioon” ja „tööriist” samatähenduslikult, sest „funktsioonid” (korduvkasutatava koodi plokid,) on „tööriistad”, mida agendid ülesannete täitmiseks kasutavad. Funktsiooni koodi käivitamiseks peab LLM võrdlema kasutaja päringut funktsiooni kirjeldusega. Selleks saadetakse LLM-ile skeem, mis sisaldab kõigi saadaolevate funktsioonide kirjeldusi. Seejärel valib LLM ülesande jaoks sobivaima funktsiooni ning tagastab selle nime ja argumendid. Valitud funktsioon käivitatakse ja selle vastus saadetakse tagasi LLM-ile, kes kasutab saadud teavet kasutaja päringule vastamiseks.
 
-Arendajatel, kes soovivad agentidele funktsioonikõnede rakendamist, on vaja:
+Funktsioonikutsete rakendamiseks agentides vajavad arendajad järgmist:
 
-1. LLM mudelit, mis toetab funktsioonikõnesid
-2. Skeemi, mis sisaldab funktsioonikirjeldusi
-3. Koodi iga kirjeldatud funktsiooni jaoks
+1. Funktsioonikutseid toetav LLM-mudel
+2. Funktsioonide kirjeldusi sisaldav skeem
+3. Iga kirjeldatud funktsiooni kood
 
-Vaatame näidet, kuidas saada praegust aega linnas, et illustreerida:
+Vaatame näiteks praeguse kellaaja hankimist linnas:
 
-1. **Algata LLM, mis toetab funktsioonikõnesid:**
+1. **Funktsioonikutseid toetava LLM-i lähtestamine:**
 
-    Mitte kõik mudelid ei toeta funktsioonikõnesid, seega on oluline kontrollida, kas kasutatav LLM seda teeb.     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> toetab funktsioonikõnesid. Saame alustada, initsieerides Azure OpenAI kliendi. 
+    Kõik mudelid ei toeta funktsioonikutseid, seega on oluline kontrollida, kas teie kasutatav LLM neid toetab.     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> toetab funktsioonikutseid. Alustuseks loome OpenAI kliendi ühenduse Azure OpenAI **Responses API-ga** (stabiilse `/openai/v1/` lõpp-punktiga — ilma `api_version` vajaduseta). 
 
     ```python
-    # Initsialiseeri Azure OpenAI klient
-    client = AzureOpenAI(
-        azure_endpoint = os.getenv("AZURE_AI_PROJECT_ENDPOINT"), 
-        api_key=os.getenv("AZURE_OPENAI_API_KEY"),  
-        api_version="2024-05-01-preview"
+    # Initialize the OpenAI client for Azure OpenAI (Responses API, v1 endpoint)
+    client = OpenAI(
+        base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/",
+        api_key=os.environ["AZURE_OPENAI_API_KEY"],
     )
+    deployment_name = os.environ["AZURE_OPENAI_DEPLOYMENT"]
     ```
 
-1. **Loo funktsiooni skeem**:
+1. **Funktsiooniskeemi loomine**:
 
-    Järgmisena määratleme JSON-skeemi, mis sisaldab funktsiooni nime, kirjeldust, mida funktsioon teeb, ning funktsiooni parameetrite nimesid ja kirjeldusi.
-    Seejärel edastame selle skeemi varem loodud kliendile koos kasutaja päringuga, kus ta tahab teada kellaaja San Franciscos. Oluline on märkida, et tagastatakse **tööriistakutse**, **mitte** lõplik vastus küsimusele. Nagu eelpool mainitud, tagastab LLM valitud funktsiooni nime ja argumendid, mis talle edastatakse.
+    Järgmisena määratleme JSON-skeemi, mis sisaldab funktsiooni nime, funktsiooni tegevuse kirjeldust ning funktsiooni parameetrite nimesid ja kirjeldusi.
+    Seejärel edastame selle skeemi varem loodud kliendile koos kasutaja päringuga, milles soovitakse teada saada San Francisco kellaaega. Oluline on märkida, et tagastatakse **tööriistakutse,** mitte **lõplik vastus** küsimusele. Nagu eespool mainitud, tagastab LLM ülesande jaoks valitud funktsiooni nime ja sellele edastatavad argumendid.
 
     ```python
-    # Funktsiooni kirjeldus mudeli lugemiseks
+    # Function description for the model to read (Responses API flat tool format)
     tools = [
         {
             "type": "function",
-            "function": {
-                "name": "get_current_time",
-                "description": "Get the current time in a given location",
-                "parameters": {
-                    "type": "object",
-                    "properties": {
-                        "location": {
-                            "type": "string",
-                            "description": "The city name, e.g. San Francisco",
-                        },
+            "name": "get_current_time",
+            "description": "Get the current time in a given location",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "location": {
+                        "type": "string",
+                        "description": "The city name, e.g. San Francisco",
                     },
-                    "required": ["location"],
                 },
-            }
+                "required": ["location"],
+            },
         }
     ]
     ```
    
     ```python
   
-    # Algne kasutaja sõnum
-    messages = [{"role": "user", "content": "What's the current time in San Francisco"}] 
-  
-    # Esimene API-kõne: Palu mudelil kasutada funktsiooni
-      response = client.chat.completions.create(
-          model=deployment_name,
-          messages=messages,
-          tools=tools,
-          tool_choice="auto",
-      )
-  
-      # Töötle mudeli vastust
-      response_message = response.choices[0].message
-      messages.append(response_message)
-  
-      print("Model's response:")  
+    # Initial user message
+    messages = [{"role": "user", "content": "What's the current time in San Francisco"}]
 
-      print(response_message)
+    # First API call: Ask the model to use the function
+    response = client.responses.create(
+        model=deployment_name,
+        input=messages,
+        tools=tools,
+        tool_choice="auto",
+        store=False,
+    )
+
+    # The Responses API returns tool calls as function_call items in response.output.
+    # Append them to the conversation so the model has full context on the next turn.
+    messages += response.output
+
+    print("Model's response:")
+    print(response.output)
   
     ```
 
     ```bash
     Model's response:
-    ChatCompletionMessage(content=None, role='assistant', function_call=None, tool_calls=[ChatCompletionMessageToolCall(id='call_pOsKdUlqvdyttYB67MOj434b', function=Function(arguments='{"location":"San Francisco"}', name='get_current_time'), type='function')])
+    [ResponseFunctionToolCall(arguments='{"location":"San Francisco"}', call_id='call_pOsKdUlqvdyttYB67MOj434b', name='get_current_time', type='function_call')]
     ```
   
-1. **Funktsiooni kood, mis on vajalik ülesande täitmiseks:**
+1. **Ülesande täitmiseks vajalik funktsiooni kood:**
 
-    Nüüd, kui LLM on valinud, millist funktsiooni on vaja käivitada, tuleb realiseerida ja käivitada kood, mis ülesande täidab.
-    Saame Pythonis rakendada koodi, mis hangib praeguse kellaaja. Samuti peame kirjutama koodi, mis ekstraheerib response_message'st nime ja argumendid, et saada lõplik tulemus.
+    Nüüd, kui LLM on valinud käivitatava funktsiooni, tuleb ülesande täitmiseks vajalik kood rakendada ja käivitada.
+    Saame praeguse kellaaja hankimise koodi rakendada Pythonis. Samuti peame kirjutama koodi, mis eraldab nime ja argumendid response_message lõpptulemuse saamiseks.
 
     ```python
       def get_current_time(location):
@@ -162,33 +160,36 @@ Vaatame näidet, kuidas saada praegust aega linnas, et illustreerida:
     ```
 
      ```python
-     # Käsitle funktsioonikõnesid
-      if response_message.tool_calls:
-          for tool_call in response_message.tool_calls:
-              if tool_call.function.name == "get_current_time":
-     
-                  function_args = json.loads(tool_call.function.arguments)
-     
-                  time_response = get_current_time(
-                      location=function_args.get("location")
-                  )
-     
-                  messages.append({
-                      "tool_call_id": tool_call.id,
-                      "role": "tool",
-                      "name": "get_current_time",
-                      "content": time_response,
-                  })
-      else:
-          print("No tool calls were made by the model.")  
-  
-      # Teine API-kõne: Hangi mudelilt lõplik vastus
-      final_response = client.chat.completions.create(
-          model=deployment_name,
-          messages=messages,
-      )
-  
-      return final_response.choices[0].message.content
+    # Handle function calls
+    tool_calls = [item for item in response.output if item.type == "function_call"]
+    if tool_calls:
+        for tool_call in tool_calls:
+            if tool_call.name == "get_current_time":
+
+                function_args = json.loads(tool_call.arguments)
+
+                time_response = get_current_time(
+                    location=function_args.get("location")
+                )
+
+                # Return the tool result as a function_call_output item
+                messages.append({
+                    "type": "function_call_output",
+                    "call_id": tool_call.call_id,
+                    "output": time_response,
+                })
+    else:
+        print("No tool calls were made by the model.")
+
+    # Second API call: Get the final response from the model
+    final_response = client.responses.create(
+        model=deployment_name,
+        input=messages,
+        tools=tools,
+        store=False,
+    )
+
+    return final_response.output_text
      ```
 
      ```bash
@@ -197,134 +198,140 @@ Vaatame näidet, kuidas saada praegust aega linnas, et illustreerida:
       The current time in San Francisco is 09:24 AM.
      ```
 
-Funktsioonikõne on enamikus, kui mitte kõikides agentide tööriistakasutuse disainides keskmes, kuid selle nullist rakendamine võib mõnikord olla keeruline.
-Nagu õppisime [Lesson 2](../../../02-explore-agentic-frameworks) osas, pakuvad agentse raamistikud meile eelnevalt ehitatud ehitusplokke tööriistakasutuse rakendamiseks.
+Funktsioonikutsed on enamiku, kui mitte kõigi agentide tööriistakasutuse disainide keskmes, kuid nende rakendamine nullist võib vahel olla keeruline.
+Nagu õppisime [2. õppetunnis,](../../../02-explore-agentic-frameworks) pakuvad agentide raamistikud meile tööriistade kasutamise rakendamiseks valmis ehitusplokke.
  
-## Tööriistade kasutamise näited agentse raamistikuga
+## Tööriistade kasutamise näited agentide raamistikega
 
-Siin on mõned näited sellest, kuidas saate tööriistade kasutamise disainimustrit rakendada erinevate agentsete raamistikuga:
+Siin on mõned näited, kuidas tööriistade kasutamise disainimustrit eri agentide raamistike abil rakendada:
 
 ### Microsoft Agent Framework
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agent Framework</a> on avatud lähtekoodiga AI-raamistik AI-agentide ehitamiseks. See lihtsustab funktsioonikõnede kasutamist, võimaldades teil määratleda tööriistad Python-funktsioonidena, kasutades dekoratsiooni `@tool`. Raamistik haldab mudeli ja teie koodi vahelist kahepoolset suhtlust. Samuti annab see juurdepääsu eelnevalt ehitatud tööriistadele nagu File Search ja Code Interpreter kaudu `AzureAIProjectAgentProvider`.
+<a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a> on avatud lähtekoodiga tehisintellekti raamistik tehisintellekti agentide loomiseks. See lihtsustab funktsioonikutsete kasutamist, võimaldades määratleda tööriistu Pythoni funktsioonidena, millele lisatakse `@tool` dekoor. Raamistik haldab mudeli ja teie koodi vahelist edasi-tagasi suhtlust. Samuti võimaldab see kasutada valmis tööriistu, näiteks File Searchi ja Code Interpreterit, läbi `FoundryChatClient`.
 
-Järgmine diagramm illustreerib funktsioonikõnede protsessi Microsoft Agent Frameworkiga:
+Järgmisel joonisel on kujutatud funktsioonikutsete protsess Microsoft Agent Frameworkis:
 
-![function calling](../../../translated_images/et/functioncalling-diagram.a84006fc287f6014.webp)
+![funktsioonikutse](../../../translated_images/et/functioncalling-diagram.a84006fc287f6014.webp)
 
-Microsoft Agent Frameworkis määratletakse tööriistad dekoreeritud funktsioonidena. Saame teisendada varem näidatud `get_current_time` funktsiooni tööriistaks, kasutades dekoratsiooni `@tool`. Raamistik serialiseerib automaatselt funktsiooni ja selle parameetrid, luues skeemi, mida saata LLM-ile.
+Microsoft Agent Frameworkis määratletakse tööriistad dekooriga funktsioonidena. Saame teisendada varasema `get_current_time` funktsiooni tööriistaks, kasutades `@tool` dekoori. Raamistik serialiseerib funktsiooni ja selle parameetrid automaatselt ning loob LLM-ile saadetava skeemi.
 
 ```python
+import os
 from agent_framework import tool
-from agent_framework.azure import AzureAIProjectAgentProvider
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-@tool
+@tool(approval_mode="never_require")
 def get_current_time(location: str) -> str:
     """Get the current time for a given location"""
     ...
 
-# Loo klient
-provider = AzureAIProjectAgentProvider(credential=AzureCliCredential())
+# Create the client
+provider = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
 
-# Loo agent ja käivita see tööriistaga
-agent = await provider.create_agent(name="TimeAgent", instructions="Use available tools to answer questions.", tools=get_current_time)
+# Create an agent and run with the tool
+agent = provider.as_agent(name="TimeAgent", instructions="Use available tools to answer questions.", tools=get_current_time)
 response = await agent.run("What time is it?")
 ```
-  
-### Azure AI Agent Service
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Azure AI Agent Service</a> on uuem agentse raamistik, mis on loodud arendajate võimestamiseks turvaliselt ehitada, juurutada ja skaleerida kvaliteetseid ning laiendatavaid AI-agente, ilma et peaks hallama aluseks olevaid arvutus- ja salvestusressursse. See on eriti kasulik ettevõtete rakendustes, kuna tegemist on täielikult hallatud teenusega ettevõttekvaliteediga turvalisusega.
+#### MCP-serveri tööriistad
 
-Võrreldes arendamisega otse LLM API-ga annab Azure AI Agent Service mõningaid eeliseid, sealhulgas:
+Tööriistad ei pea olema teie enda koodi funktsioonid. Model Context Protocoli ((MCP; käsitletud [11. õppetunnis](../11-agentic-protocols/README.md)) ) kasutav server avaldab oma tööriistad koos nende skeemidega ning raamistik saab need laadida samamoodi nagu dekooriga funktsiooni serialiseerida. `MCPStreamableHTTPTool` ühendub sellise serveriga HTTP kaudu, loeb tööriistade skeemid ja pakub neid mudelile koos kohalike tööriistadega.
 
-- Automaatne tööriistakutsumine – pole vaja tööriistakutset ise parsida, tööriista kutsuda ja vastust töödelda; kõik see tehakse nüüd serveripoolselt
-- Andmete turvaline haldus – selle asemel, et hallata oma vestluse olekut, võite tugineda „threads“-ile, mis salvestavad kogu vajaliku teabe
-- Valmis tööriistad – tööriistad, mida saate kasutada oma andmeallikatega suhtlemiseks, näiteks Bing, Azure AI Search ja Azure Functions.
+Allolevas näites kasutatakse veebipäringu serverit, mida majutab <a href="https://keenable.ai" target="_blank">Keenable</a>. Selle kasutamine on tasuta ning konto ega API-võtit pole vaja (päringute arv on IP-aadressi kohta piiratud), seega vajate ainult oma mudeli mandaate. Nagu iga kaugteenuse tööriista puhul, saadetakse mudeli koostatud päringud sellele serverile.
 
-Azure AI Agent Service'is saadaval olevad tööriistad jagunevad kaheks kategooriaks:
+```python
+from agent_framework import MCPStreamableHTTPTool
 
-1. Teadmiste tööriistad:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/bing-grounding?tabs=python&pivots=overview" target="_blank">Grounding with Bing Search</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/file-search?tabs=python&pivots=overview" target="_blank">File Search</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-ai-search?tabs=azurecli%2Cpython&pivots=overview-azure-ai-search" target="_blank">Azure AI Search</a>
-
-2. Tegevustööriistad:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/function-calling?tabs=python&pivots=overview" target="_blank">Function Calling</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/code-interpreter?tabs=python&pivots=overview" target="_blank">Code Interpreter</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/openapi-spec?tabs=python&pivots=overview" target="_blank">OpenAPI defined tools</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-functions?pivots=overview" target="_blank">Azure Functions</a>
-
-Agent Service võimaldab meil kasutada neid tööriistu koos kui `toolset`i. Lisaks kasutab see `threads`i, mis jälgivad konkreetse vestluse sõnumite ajalugu.
-
-Kujutage ette, et olete müügiesindaja ettevõttes nimega Contoso. Soovite arendada vestlusagenti, mis suudab vastata teie müügiandmete kohta esitatud küsimustele.
-
-Järgmine pilt illustreerib, kuidas võiksite kasutada Azure AI Agent Service'i oma müügiandmete analüüsimiseks:
-
-![Agentic Service In Action](../../../translated_images/et/agent-service-in-action.34fb465c9a84659e.webp)
-
-Nende tööriistade kasutamiseks teenusega saame luua kliendi ja määratleda tööriista või toolseti. Praktiliseks rakendamiseks võime kasutada järgmist Python-koodi. LLM suudab vaadata toolset'i ja otsustada, kas kasutada kasutaja loodud funktsiooni `fetch_sales_data_using_sqlite_query` või eelnevalt ehitatud Code Interpreterit, sõltuvalt kasutaja päringust.
-
-```python 
-import os
-from azure.ai.projects import AIProjectClient
-from azure.identity import DefaultAzureCredential
-from fetch_sales_data_functions import fetch_sales_data_using_sqlite_query # fetch_sales_data_using_sqlite_query funktsioon, mida leidub failis fetch_sales_data_functions.py.
-from azure.ai.projects.models import ToolSet, FunctionTool, CodeInterpreterTool
-
-project_client = AIProjectClient.from_connection_string(
-    credential=DefaultAzureCredential(),
-    conn_str=os.environ["PROJECT_CONNECTION_STRING"],
+web_search = MCPStreamableHTTPTool(
+    name="Keenable web search",
+    url="https://api.keenable.ai/mcp",
 )
 
-# Initsialiseeri tööriistakomplekt
-toolset = ToolSet()
-
-# Initsialiseeri funktsiooni kutsuv agent fetch_sales_data_using_sqlite_query funktsiooniga ja lisa see tööriistakomplekti
-fetch_data_function = FunctionTool(fetch_sales_data_using_sqlite_query)
-toolset.add(fetch_data_function)
-
-# Initsialiseeri Code Interpreter tööriist ja lisa see tööriistakomplekti
-code_interpreter = code_interpreter = CodeInterpreterTool()
-toolset.add(code_interpreter)
-
-agent = project_client.agents.create_agent(
-    model="gpt-4o-mini", name="my-agent", instructions="You are helpful agent", 
-    toolset=toolset
-)
+# Connecting loads the server's tool schemas; the agent decides when to call them
+async with web_search:
+    agent = provider.as_agent(
+        name="ResearchAgent",
+        instructions="Use available tools to answer questions.",
+        tools=[web_search],
+    )
+    response = await agent.run("What is new in the latest Python release?")
+    print(response.text)
 ```
 
-## Millised on erikohad, mida arvestada tööriistade kasutamise disainimustri abil usaldusväärsete AI-agentide ehitamisel?
+Server avaldab kaks tööriista: `search_web_pages` ja `fetch_page_content`. Kui küsimus vajab ajakohast teavet, kutsub mudel `search_web_pages`välja, saab vastu pealkirjad, URL-id ja tekstikatkendid ning koostab nende põhjal vastuse. See on sama tsükkel nagu `get_current_time` ülaltoodud näites.
+  
+### Microsoft Foundry Agent Service
 
-Üks levinud mure dünaamiliselt LLM-ide genereeritud SQL-i puhul on turvalisus, eriti SQL-süstimise või pahatahtlike tegevuste risk, nagu andmebaasi kustutamine või manipuleerimine. Kuigi need mured on õigustatud, saab neid tõhusalt leevendada andmebaasi juurdepääsulubade nõuetekohase seadistamisega. Enamikus andmebaasides tähendab see andmebaasi seadistamist ainult lugemisõigusega. Selliste andmebaasiteenuste nagu PostgreSQL või Azure SQL puhul tuleks rakendusele määrata ainult lugemisõigus (SELECT).
+[Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) on hallatav teenus, mitte teine agentide raamistik. Oluline on, kus tööriist käivitatakse: Foundry käivitab majutatud tööriistu, näiteks Code Interpreterit, samas kui teie rakendus peab käivitama kohandatud funktsioonikutse ja selle tulemuse tagastama. Vestluses saab voorude vahelist ajalugu talletada; klassikalist lõime/käivitamise API-t pole vaja.
 
-Rakenduse käitamine turvalises keskkonnas suurendab kaitset veelgi. Ettevõtte stsenaariumites ekstraheeritakse ja muudetakse andmed tavaliselt operatsioonisüsteemidest eraldatud ainult-lugemis andmebaasi või andmehoidlasse kasutajasõbraliku skeemiga. See lähenemine tagab, et andmed on turvalised, optimeeritud jõudluse ja ligipääsetavuse jaoks ning et rakendusel on piiratud, ainult-lugemise juurdepääs.
+Kujutlege Contoso müügianalüütikut. Kohalik funktsioon võiks hankida autoriseeritud müügiandmeid. Seejärel võiks majutatud tööriist neid andmeid analüüsida, käivitamata mudeli loodud koodi analüütiku tööjaamas.
+
+![Agentiteenus tegevuses](../../../translated_images/et/agent-service-in-action.34fb465c9a84659e.webp)
+
+Järgmises näites on sünteetiliste andmete abil eraldatud analüüsi etapp. Näide kutsub otse projekti Responses API-t ega loo püsivat agenti. [Code Interpreter](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/code-interpreter) vajab toetatud mudelit ja piirkonda ning sellega võivad kaasneda eraldi konteineritasud. See **ei ole** selle õppetunni märkmiku jaoks vajalik.
+
+```python
+import os
+
+from azure.ai.projects import AIProjectClient
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
+
+load_dotenv()
+credential = AzureCliCredential(tenant_id=os.getenv("AZURE_TENANT_ID") or "")
+with AIProjectClient(endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"], credential=credential) as project:
+    with project.get_openai_client() as client:
+        response = client.responses.create(
+            model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+            tools=[{"type": "code_interpreter", "container": {"type": "auto"}}],
+            input="Use Python to calculate the mean of these quarterly sales figures: 120, 135, 128, 157.",
+        )
+        print(response.output_text)
+```
+
+## Milliseid erikaalutlusi tuleb arvesse võtta, et tööriistade kasutamise disainimustri abil loodud tehisintellekti agendid oleksid usaldusväärsed?
+
+LLM-ide dünaamiliselt genereeritud SQL-i puhul tuntakse sageli muret turvalisuse pärast, eriti SQL-süstimise või pahatahtlike toimingute, näiteks andmebaasi kustutamise või muutmise ohu pärast. Kuigi need mured on õigustatud, saab neid andmebaasi juurdepääsuõiguste nõuetekohase konfigureerimisega tõhusalt maandada. Enamiku andmebaaside puhul tähendab see andmebaasi seadistamist kirjutuskaitstuks. PostgreSQL-i või Azure SQL-i sarnaste andmebaasiteenuste puhul tuleks rakendusele määrata kirjutuskaitstud (SELECT-) roll.
+
+Rakenduse käitamine turvalises keskkonnas suurendab kaitset veelgi. Ettevõtetes eraldatakse ja teisendatakse andmed tavaliselt operatsioonisüsteemidest kasutajasõbraliku skeemiga kirjutuskaitstud andmebaasi või andmelaosse. Nii tagatakse, et andmed on turvalised ja jõudluse ning juurdepääsetavuse huvides optimeeritud ning rakenduse juurdepääs on piiratud ja kirjutuskaitstud.
 
 ## Näidiskoodid
+
+Viige lõpule [Foundry märkmiku seadistus](../00-course-setup/README.md#verify-your-setup). Pythoni märkmik kasutab kohalikke tööriistafunktsioone; selleks pole vaja kaugserverit ega mudeli API-võtit.
 
 - Python: [Agent Framework](./code_samples/04-python-agent-framework.ipynb)
 - .NET: [Agent Framework](./code_samples/04-dotnet-agent-framework.md)
 
-## Kas teil on veel küsimusi tööriistade kasutamise disainimustrite kohta?
+## Kas teil on tööriistade kasutamise disainimustrite kohta veel küsimusi?
 
-Liituge [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) kanaliga, et kohtuda teiste õppuritega, osaleda tundi aegadel (office hours) ja saada vastuseid oma AI Agents küsimustele.
+Liituge [Microsoft Foundry Discordi kanaliga](https://discord.com/invite/ATgtXmAS5D) , et kohtuda teiste õppijatega, osaleda konsultatsioonitundides ja saada vastused oma tehisintellekti agente puudutavatele küsimustele.
 
-## Lisamaterjalid
+## Lisaressursid
 
-- <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Azure AI Agents Service Workshop</a>
-- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Contoso Creative Writer Multi-Agent Workshop</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agent Framework Overview</a>
+- <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Azure AI Agents Service'i töötuba</a>
+- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Contoso Creative Writeri mitme agendi töötuba</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Frameworki ülevaade</a>
+
+## Agendi suitsutestimine (Valikuline)
+
+Pärast seda, kui olete õppinud agente juurutama [16. õppetunnis](../16-deploying-scalable-agents/README.md), saate selle õppetunni agendi `TravelToolAgent` (kas see kutsub ikka oma tööriistu ja vastab?) suitsutestida, kasutades [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json). Vaadake [`tests/README.md`](../tests/README.md) , kuidas seda käivitada.
 
 ## Eelmine õppetund
 
-[Agentse disaini mustrite mõistmine](../03-agentic-design-patterns/README.md)
+[Agentsete disainimustrite mõistmine](../03-agentic-design-patterns/README.md)
 
 ## Järgmine õppetund
+
 [Agentne RAG](../05-agentic-rag/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Vastutusest loobumine:
-See dokument on tõlgitud tehisintellekti tõlketeenuse Co-op Translator (https://github.com/Azure/co-op-translator) abil. Kuigi me püüame olla täpsed, pidage meeles, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Originaaldokumenti selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste ega valesti tõlgendamise eest.
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

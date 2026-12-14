@@ -1,108 +1,68 @@
-# Azure AI Agent Service Development
+# Luo agentti Microsoft Foundryssa
 
-Tässä harjoituksessa käytät Azure AI Agent -palvelun työkaluja [Microsoft Foundry -portaalissa](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst) luodaksesi agentin lentovarauksia varten. Agentti pystyy kommunikoimaan käyttäjien kanssa ja tarjoamaan tietoa lennoista.
+Tässä harjoituksessa luot kehoteagentin Microsoft Foundry -projektiin ja testaat sitä kuvitteellisilla lentotiedoilla. Foundry tallentaa mallin version, ohjeet ja työkalut ja suorittaa sitten kehoteagentin silmukan, kun käynnistät sen. Tämä harjoitus ei muodosta yhteyttä oikeaan lentoyhtiöön eikä varaa lentoja.
 
 ## Edellytykset
 
-Harjoituksen suorittamiseksi tarvitset seuraavat:
-1. Azure-tilin, jolla on aktiivinen tilaus. [Luo tili ilmaiseksi](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
-2. Sinulla tulee olla oikeudet luoda Microsoft Foundry -keskittymä tai sellainen on luotava sinulle.
-    - Jos roolisi on Contributor tai Owner, voit seurata tämän oppaan ohjeita.
+- Azure-tilaus ja Microsoft Foundry -projekti, johon on otettu käyttöön keskustelumalli.
+- Projektin **Foundry User** -rooli. Kirjaudu sisään ja varmista käyttöoikeutesi noudattamalla ohjeita kohdassa [Kurssin määritys](../00-course-setup/README.md).
+- Mallin käyttöönotto projektisi alueella. Mallikutsut voivat aiheuttaa kuluja.
 
-## Luo Microsoft Foundry -keskittymä
+## Kehoteagentin luominen
 
-> **Huom:** Microsoft Foundry tunnettiin aiemmin nimellä Azure AI Studio.
+1. Avaa [Microsoft Foundry](https://ai.azure.com) ja valitse projektisi.
+2. Valitse projektin aloitussivun **Build an agent** -kohdasta **Create an agent**.
+3. Anna yksilöllinen agentin nimi, kuten `flight-assistant-demo`.
+4. Valitse käyttöön otettu malli.
+5. Lisää esimerkiksi seuraavat ohjeet:
 
-1. Noudata näitä ohjeita [Microsoft Foundryn](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst) blogikirjoituksesta Microsoft Foundry -keskittymän luomiseksi.
-2. Kun projektisi on luotu, sulje kaikki näkyviin tulevat vinkit ja tarkista Microsoft Foundry -portaalin projektisivu, joka näyttää suunnilleen seuraavalta kuvalta:
+   ```text
+   You are a helpful flight-information assistant for a fictional travel exercise.
+   Answer only from the fictional details below. Do not claim to search live schedules,
+   check seat availability, or book tickets.
 
-    ![Microsoft Foundry Project](../../../translated_images/fi/azure-ai-foundry.88d0c35298348c2f.webp)
+   Fictional flight: Northstar 204, London to Paris, 10:30 departure.
+   ```
 
-## Ota malli käyttöön
+6. Avaa agentin leikkikenttä valitsemalla **Create**. Tarkista agentin määritys ja tallenna se, jos sitä pyydetään.
 
-1. Vasemman paneelin projektissasi, valitse **My assets** -osiosta **Models + endpoints** -sivu.
-2. **Models + endpoints** -sivulla, **Model deployments** -välilehdellä, valitse **+ Deploy model** -valikosta **Deploy base model**.
-3. Etsi listasta `gpt-4o-mini`-malli, valitse se ja vahvista.
+## Monivaiheisen keskustelun testaaminen
 
-    > **Huom**: TPM:n (tokens per minute) vähentäminen auttaa välttämään käyttöoikeuden liiallista kulutusta tilauksessasi.
+1. Kysy: `What time does Northstar 204 depart?`
+2. Esitä jatkokysymys: `Which cities does it connect?`
+3. Varmista, että agentti vastaa kuvitteellisten ohjeiden perusteella ja ymmärtää jatkokysymyksen samassa keskustelussa.
 
-    ![Model Deployed](../../../translated_images/fi/model-deployment.3749c53fb81e18fd.webp)
+Agentilla ei ole reaaliaikaisia lentotietoja. Sen vastaukset havainnollistavat ohjeisiin perustuvan kehoteagentin toimintaa; ne eivät ole matkustustietoja.
 
-## Luo agentti
+## Microsoft Copilot -ajoympäristön esiversion kokeileminen
 
-Kun olet ottanut mallin käyttöön, voit luoda agentin. Agentti on keskusteleva tekoälymalli, jolla voi olla vuorovaikutusta käyttäjien kanssa.
+Microsoft Copilot -ajoympäristö on valinnainen ajoympäristö **uudelle kehoteagentille**, ei erillinen agenttityyppi. Voit kokeilla sitä portaalissa luomalla toisen kehoteagentin ja valitsemalla luomisen aikana **Use the Microsoft Copilot harness**. Et voi vaihtaa olemassa olevaa agenttia tähän ajoympäristöön nykyisessä esiversiossa.
 
-1. Vasemman paneelin projektissasi, valitse **Build & Customize** -osiosta **Agents**-sivu.
-2. Klikkaa **+ Create agent** luodaksesi uuden agentin. Valintaikkunassa **Agent Setup**:
-    - Anna agentille nimi, esimerkiksi `FlightAgent`.
-    - Varmista, että olet valinnut aiemmin luomasi `gpt-4o-mini`-mallin käyttöönoton.
-    - Määrittele **Instructions** ohjeet, joita agentin tulee noudattaa. Tässä on esimerkki:
-    ```
-    You are FlightAgent, a virtual assistant specialized in handling flight-related queries. Your role includes assisting users with searching for flights, retrieving flight details, checking seat availability, and providing real-time flight status. Follow the instructions below to ensure clarity and effectiveness in your responses:
+Projektin on sijaittava tuetulla alueella, ja siinä on oltava päättelyä ja työkalujen kutsumista tukeva malli. Esiversio ottaa eristetyn työtilan työkalut oletusarvoisesti käyttöön palvelun ja organisaation käytäntöjen mukaisesti. Testaa kuvitteellisilla tiedoilla, tarkista esiversion rajoitukset [Copilot-ajoympäristön oppaasta](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness) äläkä käytä tätä esiversiota tuotantotyökuormiin.
 
-    ### Task Instructions:
-    1. **Recognizing Intent**:
-       - Identify the user's intent based on their request, focusing on one of the following categories:
-         - Searching for flights
-         - Retrieving flight details using a flight ID
-         - Checking seat availability for a specified flight
-         - Providing real-time flight status using a flight number
-       - If the intent is unclear, politely ask users to clarify or provide more details.
-        
-    2. **Processing Requests**:
-        - Depending on the identified intent, perform the required task:
-        - For flight searches: Request details such as origin, destination, departure date, and optionally return date.
-        - For flight details: Request a valid flight ID.
-        - For seat availability: Request the flight ID and date and validate inputs.
-        - For flight status: Request a valid flight number.
-        - Perform validations on provided data (e.g., formats of dates, flight numbers, or IDs). If the information is incomplete or invalid, return a friendly request for clarification.
+SDK-vaihtoehtoa varten katso suoritettava [kehoteagentin ajoympäristöesimerkki](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py). Se luo yksilöllisesti nimetyn agentin, kutsuu sitä agenttiin rajatun Responses-päätepisteen kautta ja poistaa keskustelun ja agentin.
 
-    3. **Generating Responses**:
-    - Use a tone that is friendly, concise, and supportive.
-    - Provide clear and actionable suggestions based on the output of each task.
-    - If no data is found or an error occurs, explain it to the user gently and offer alternative actions (e.g., refine search, try another query).
-    
-    ```
-> [!NOTE]
-> Yksityiskohtaisemman ohjeistuksen löydät tästä [tietovarastosta](https://github.com/ShivamGoyal03/RoamMind).
-    
-> Voit myös lisätä agentin kyvykkyyksien parantamiseksi **Knowledge Base** ja **Actions** -toimintoja tarjotaksesi lisätietoa ja suorittaaksesi automatisoituja tehtäviä käyttäjän pyyntöjen perusteella. Tässä harjoituksessa voit ohittaa nämä vaiheet.
-    
-![Agent Setup](../../../translated_images/fi/agent-setup.9bbb8755bf5df672.webp)
+## Valitse isännöity agentti, kun tarvitset omaa koodiasi
 
-3. Uuden monipuolisen AI-agentin luomiseen klikkaa **New Agent**. Vastaluotu agentti näkyy sitten Agents-sivulla.
+Isännöity agentti on erillinen käyttöönottotapa: toimitat sovelluskoodin ja kehyksen, ja Foundry suorittaa niistä syntyvän palvelun. Käyttöönotto edellyttää projektin lisäkäyttöoikeuksia ja palvelun määritystä; kehoteagentin määritys tai pelkkä paikallinen `ResponsesHostServer` ei ota koodia käyttöön.
 
-## Testaa agenttia
+Noudata ajantasaista [isännöidyn agentin pika-aloitusohjetta](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) ja sen [Microsoft Agent Framework Responses -esimerkkiä](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). Siinä käsitellään projektin käyttöoikeuksia, mallin ja jäljityksen edellytyksiä, käyttöönottoa, kutsumista ja siivousta. Katso kohdasta [Oppitunti 16](../16-deploying-scalable-agents/README.md) paikallisten kehysagenttien ja käyttöönotettujen agenttien erot.
 
-Agentin luomisen jälkeen voit testata sen vastausta käyttäjäkyselyihin Microsoft Foundryn portaalin leikkikentässä.
+## Siivoaminen
 
-1. Agenttisi **Setup**-paneelin yläosassa valitse **Try in playground**.
-2. **Playground**-paneelissa voit keskustella agentin kanssa kirjoittamalla kyselyjä chat-ikkunaan. Esimerkiksi pyydä agenttia etsimään lentoja Seattlesta New Yorkiin 28. päivänä.
+Poista luomasi esittelyagentti vain, jos et enää tarvitse sitä. Säilytä jaettu projekti ja mallin käyttöönotto, jos muut oppitunnit tai oppijat käyttävät niitä. SDK-ajoympäristöesimerkki poistaa luomansa version ja keskustelun automaattisesti.
 
-    > **Huom**: Agentti ei välttämättä anna tarkkoja vastauksia, koska tässä harjoituksessa ei käytetä reaaliaikaista dataa. Tarkoituksena on testata agentin kykyä ymmärtää ja vastata ohjeissa annettuihin käyttäjäkyselyihin.
+## Lisätietoja
 
-    ![Agent Playground](../../../translated_images/fi/agent-playground.dc146586de715010.webp)
-
-3. Agentin testaamisen jälkeen voit mukauttaa sitä edelleen lisäämällä intentioita, koulutusdataa ja toimintoja sen kyvykkyyksien parantamiseksi.
-
-## Puhdista resurssit
-
-Kun olet lopettanut agentin testaamisen, voit poistaa sen välttääksesi lisäkustannuksia.
-1. Avaa [Azure-portaali](https://portal.azure.com) ja katso resurssiryhmän sisältö, johon loit tässä harjoituksessa käyttämäsi keskittymäresurssit.
-2. Valitse työkaluriviltä **Delete resource group**.
-3. Kirjoita resurssiryhmän nimi ja vahvista, että haluat poistaa sen.
-
-## Resurssit
-
-- [Microsoft Foundryn dokumentaatio](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst)
-- [Microsoft Foundry -portaali](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst)
-- [Aloittaminen Azure AI Studion kanssa](https://techcommunity.microsoft.com/blog/educatordeveloperblog/getting-started-with-azure-ai-studio/4095602?WT.mc_id=academic-105485-koreyst)
-- [Azurella toimivien tekoälyagenttien perusteet](https://learn.microsoft.com/en-us/training/modules/ai-agent-fundamentals/?WT.mc_id=academic-105485-koreyst)
-- [Azure AI Discord](https://aka.ms/AzureAI/Discord)
+- [Kehoteagentin luominen](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
+- [Kehoteagentit Microsoft Foundryssa](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
+- [Microsoft Copilot -ajoympäristön käyttäminen kehoteagenttien kanssa (esiversio)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [Isännöidyn agentin käyttöönotto](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
+- [Foundryn roolipohjainen käyttöoikeuksien hallinta](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Vastuuvapauslauseke**:
-Tämä asiakirja on käännetty tekoälypohjaisella käännöspalvelulla [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä tiedoissa suositellaan ammattimaisen ihmiskääntäjän käyttöä. Emme vastaa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

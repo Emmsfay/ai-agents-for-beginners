@@ -1,38 +1,38 @@
-# 🌍 Microsoft Agent Framework (.NET) を使ったAI旅行代理店
+# 🌍 Microsoft Agent Framework を使用した AI 旅行エージェント (.NET)
 
-## 📋 シナリオ概要
+## 📋 シナリオの概要
 
-この例では、Microsoft Agent Framework for .NET を使用して、知的な旅行計画エージェントを構築する方法を示します。このエージェントは、世界中のランダムな目的地に対して個別の日帰り旅行プランを自動生成することができます。
+この例では、Microsoft Agent Framework for .NET を使用して、インテリジェントな旅行計画エージェントを構築する方法を紹介します。このエージェントは、世界中のランダムな目的地への、個人に合わせた日帰り旅行の旅程を自動生成できます。
 
 ### 主な機能:
 
-- 🎲 **ランダムな目的地選択**: カスタムツールを使用して旅行先を選択
-- 🗺️ **知的な旅行計画**: 日ごとの詳細な旅程を作成
-- 🔄 **リアルタイムストリーミング**: 即時応答とストリーミング応答の両方をサポート
-- 🛠️ **カスタムツール統合**: エージェントの機能拡張方法を示す
+- 🎲 <strong>目的地のランダム選択</strong>: カスタムツールを使用して旅行先を選択
+- 🗺️ <strong>インテリジェントな旅行計画</strong>: 日ごとの詳細な旅程を作成
+- 🔄 <strong>リアルタイムのストリーミング</strong>: 即時応答とストリーミング応答の両方をサポート
+- 🛠️ <strong>カスタムツールの統合</strong>: エージェントの機能を拡張する方法を紹介
 
 ## 🔧 技術アーキテクチャ
 
-### コア技術
+### 主要なテクノロジー
 
-- **Microsoft Agent Framework**: AIエージェント開発のための最新の.NET実装
-- **GitHub Models Integration**: GitHubのAIモデル推論サービスを使用
-- **OpenAI API互換性**: カスタムエンドポイントを使用したOpenAIクライアントライブラリを活用
-- **安全な設定**: 環境ベースのAPIキー管理
+- **Microsoft Agent Framework**: AI エージェント開発向けの最新の .NET 実装
+- **Microsoft Foundry (Responses API)**: モデル推論に Microsoft Foundry Responses API を使用
+- **Azure Identity**: 安全なサインインに使用 `AzureCliCredential` (`az login`)
+- <strong>安全な構成</strong>: 環境変数に基づくエンドポイント管理
 
-### 主なコンポーネント
+### 主要コンポーネント
 
-1. **AIAgent**: 会話の流れを管理する主要なエージェントオーケストレーター
-2. **カスタムツール**: エージェントが利用可能な `GetRandomDestination()` 関数
-3. **チャットクライアント**: GitHub Modelsをバックエンドとした会話インターフェース
-4. **ストリーミングサポート**: リアルタイム応答生成機能
+1. **AIAgent**: 会話の流れを処理するメインのエージェントオーケストレーター
+2. <strong>カスタムツール</strong>: `GetRandomDestination()` エージェントで利用可能な関数
+3. **Responses クライアント**: Microsoft Foundry Responses に基づく会話インターフェイス
+4. <strong>ストリーミングのサポート</strong>: リアルタイムの応答生成機能
 
 ### 統合パターン
 
 ```mermaid
 graph LR
     A[User Request] --> B[AI Agent]
-    B --> C[GitHub Models API]
+    B --> C[Microsoft Foundry (Responses API)]
     B --> D[GetRandomDestination Tool]
     C --> E[Travel Itinerary]
     D --> E
@@ -40,25 +40,30 @@ graph LR
 
 ## 🚀 はじめに
 
-### 必要条件
+このサンプルのエージェントはプロセス内で実行されます。モデル推論にはプロジェクトの Responses API を呼び出します。Foundry にエージェントのバージョンとして登録されるわけではありません。固定された SDK パッケージでは、一部の Responses 型とツール型が試験段階として指定されています。このサンプルでは、それらの診断に明示的にオプトインしています。
+
+### 前提条件
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) 以上
-- [GitHub Models API アクセストークン](https://docs.github.com/github-models/github-models-at-scale/using-your-own-api-keys-in-github-models)
+- 次のものが必要です: [Azure サブスクリプション](https://azure.microsoft.com/free/) （Microsoft Foundry プロジェクトと Responses 対応モデルのデプロイを含む）
+- 次の [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) を使ってサインインしてください: `az login`
 
-### 必須環境変数
+### 必須の環境変数
 
 ```bash
 # zsh/bash
-export GH_TOKEN=<your_github_token>
-export GH_ENDPOINT=https://models.github.ai/inference
-export GH_MODEL_ID=openai/gpt-5-mini
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ```powershell
 # PowerShell
-$env:GH_TOKEN = "<your_github_token>"
-$env:GH_ENDPOINT = "https://models.github.ai/inference"
-$env:GH_MODEL_ID = "openai/gpt-5-mini"
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ### サンプルコード
@@ -71,118 +76,31 @@ chmod +x ./01-dotnet-agent-framework.cs
 ./01-dotnet-agent-framework.cs
 ```
 
-または dotnet CLI を使用して:
+または dotnet CLI を使用する場合:
 
 ```bash
 dotnet run ./01-dotnet-agent-framework.cs
 ```
 
-完全なコードは [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) を参照してください。
+完全なコードは [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) をご覧ください。
 
-```csharp
-#!/usr/bin/dotnet run
+## 🎓 主なポイント
 
-#:package Microsoft.Extensions.AI@9.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
+1. <strong>エージェントのアーキテクチャ</strong>: Microsoft Agent Framework は、.NET で AI エージェントを構築するための、シンプルで型安全なアプローチを提供します
+2. <strong>ツールの統合</strong>: で装飾された関数は、 `[Description]` エージェントで利用可能なツールになります
+3. <strong>構成管理</strong>: 環境変数と安全な認証情報の処理には、.NET のベストプラクティスが適用されています
+4. **Microsoft Foundry Responses API**: エージェントは Azure.AI.Projects SDK を通じて Microsoft Foundry Responses API を使用します
 
-using System.ClientModel;
-using System.ComponentModel;
+## 🔗 その他のリソース
 
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using OpenAI;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Extract configuration from environment variables
-// Retrieve the GitHub Models API endpoint, defaults to https://models.github.ai/inference if not specified
-// Retrieve the model ID, defaults to openai/gpt-5-mini if not specified
-// Retrieve the GitHub token for authentication, throws exception if not specified
-var github_endpoint = Environment.GetEnvironmentVariable("GH_ENDPOINT") ?? "https://models.github.ai/inference";
-var github_model_id = Environment.GetEnvironmentVariable("GH_MODEL_ID") ?? "openai/gpt-5-mini";
-var github_token = Environment.GetEnvironmentVariable("GH_TOKEN") ?? throw new InvalidOperationException("GH_TOKEN is not set.");
-
-// Configure OpenAI Client Options
-// Create configuration options to point to GitHub Models endpoint
-// This redirects OpenAI client calls to GitHub's model inference service
-var openAIOptions = new OpenAIClientOptions()
-{
-    Endpoint = new Uri(github_endpoint)
-};
-
-// Initialize OpenAI Client with GitHub Models Configuration
-// Create OpenAI client using GitHub token for authentication
-// Configure it to use GitHub Models endpoint instead of OpenAI directly
-var openAIClient = new OpenAIClient(new ApiKeyCredential(github_token), openAIOptions);
-
-// Create AI Agent with Travel Planning Capabilities
-// Initialize OpenAI client, get chat client for specified model, and create AI agent
-// Configure agent with travel planning instructions and random destination tool
-// The agent can now plan trips using the GetRandomDestination function
-AIAgent agent = openAIClient
-    .GetChatClient(github_model_id)
-    .CreateAIAgent(
-        instructions: "You are a helpful AI Agent that can help plan vacations for customers at random destinations",
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Execute Agent: Plan a Day Trip
-// Run the agent with streaming enabled for real-time response display
-// Shows the agent's thinking and response as it generates the content
-// Provides better user experience with immediate feedback
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip"))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
-
-## 🎓 重要なポイント
-
-1. **エージェントアーキテクチャ**: Microsoft Agent Framework は、.NETでAIエージェントを構築するためのクリーンで型安全なアプローチを提供します
-2. **ツール統合**: `[Description]` 属性で装飾された関数は、エージェントが利用可能なツールになります
-3. **設定管理**: 環境変数と安全な資格情報管理は.NETのベストプラクティスに従います
-4. **OpenAI互換性**: GitHub Modelsの統合はOpenAI互換APIを通じてシームレスに動作します
-
-## 🔗 追加リソース
-
-- [Microsoft Agent Framework ドキュメント](https://learn.microsoft.com/agent-framework)
-- [GitHub Models Marketplace](https://github.com/marketplace?type=models)
+- [Microsoft Agent Framework のドキュメント](https://learn.microsoft.com/agent-framework)
+- [Microsoft Foundry SDK](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [.NET シングルファイルアプリ](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [.NET Single File Apps](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免責事項**:  
-この文書は、AI翻訳サービス[Co-op Translator](https://github.com/Azure/co-op-translator)を使用して翻訳されています。正確性を期すよう努めておりますが、自動翻訳には誤りや不正確さが含まれる可能性があります。元の言語で記載された文書が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳をお勧めします。この翻訳の使用に起因する誤解や誤認について、当方は一切の責任を負いません。
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

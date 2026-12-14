@@ -1,33 +1,37 @@
-# 🎯 Planavimas ir dizaino šablonai su GitHub modeliais (.NET)
+# 🎯 Planavimo ir projektavimo šablonai su Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Mokymosi tikslai
 
-Šiame užrašų knygelėje pateikiami įmonės lygio planavimo ir dizaino šablonai, skirti kurti intelektualius agentus naudojant Microsoft Agent Framework .NET aplinkoje su GitHub modeliais. Išmoksite kurti agentus, kurie gali suskaidyti sudėtingas problemas, planuoti daugiapakopius sprendimus ir vykdyti sudėtingus darbo procesus, pasinaudodami .NET įmonės funkcijomis.
+Šiame bloknote pateikiami įmonės lygio planavimo ir projektavimo šablonai, skirti kurti išmaniuosius agentus naudojant Microsoft Agent Framework .NET aplinkoje su Microsoft Foundry (Responses API). Išmoksite kurti agentus, kurie gali išskaidyti sudėtingas problemas, planuoti kelių etapų sprendimus ir vykdyti sudėtingas darbo eigas, pasitelkdami .NET įmonėms skirtas funkcijas.
 
-## ⚙️ Reikalavimai ir nustatymai
+## ⚙️ Būtinosios sąlygos ir sąranka
+
+Šiame pavyzdyje pateikti agentai veikia procese. Modelio išvadoms jie iškviečia projekto Responses API; tai nėra Foundry registruotos agentų versijos. Kai kurie prisegtų SDK paketų Responses ir įrankių tipai pažymėti kaip eksperimentiniai; pavyzdžiuose aiškiai pasirenkama gauti šią diagnostinę informaciją.
 
 **Kūrimo aplinka:**
-- .NET 9.0 SDK ar naujesnė versija
-- Visual Studio 2022 arba VS Code su C# plėtiniu
-- Prieiga prie GitHub Models API
+- .NET 10 SDK arba naujesnė versija
+- Visual Studio su .NET 10 palaikymu arba VS Code su C# plėtiniu
+- Azure prenumerata su Microsoft Foundry projektu ir Responses palaikančiu modelio diegimu
+- Azure CLI — prisijunkite naudodami `az login`
 
-**Reikalingos priklausomybės:**
+**Būtinos priklausomybės:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="9.9.0" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="9.9.0-preview.1.25458.4" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
 **Aplinkos konfigūracija (.env failas):**
 ```env
-GITHUB_TOKEN=your_github_personal_access_token
-GITHUB_ENDPOINT=https://models.inference.ai.azure.com
-GITHUB_MODEL_ID=gpt-4o-mini
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-## Kodo paleidimas
+## Kodo vykdymas
 
-Ši pamoka apima .NET vieno failo programos įgyvendinimą. Norėdami ją paleisti:
+Šioje pamokoje pateikiamas .NET vieno failo programos įgyvendinimas. Norėdami ją paleisti:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -37,7 +41,7 @@ chmod +x 07-dotnet-agent-framework.cs
 ./07-dotnet-agent-framework.cs
 ```
 
-Arba naudokite komandą dotnet run:
+Arba naudokite dotnet run komandą:
 
 ```bash
 dotnet run 07-dotnet-agent-framework.cs
@@ -45,19 +49,19 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## Kodo įgyvendinimas
 
-Pilnas įgyvendinimas pateiktas `07-dotnet-agent-framework.cs` faile, kuriame demonstruojama:
+Visą įgyvendinimą rasite `07-dotnet-agent-framework.cs`; jame pateikiama:
 
 - Aplinkos konfigūracijos įkėlimas naudojant DotNetEnv
-- OpenAI kliento konfigūravimas GitHub modeliams
-- Struktūruotų duomenų modelių (Plan ir TravelPlan) apibrėžimas su JSON serializacija
-- AI agento kūrimas su struktūruotu išvestimi naudojant JSON schemą
-- Planavimo užklausų vykdymas su tipų saugiais atsakymais
+- Microsoft Foundry kliento konfigūravimas ir AI agento kūrimas naudojant `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
+- Struktūrizuotų duomenų modelių (Plan ir TravelPlan) apibrėžimas naudojant JSON serializavimą
+- AI agento su struktūrizuota išvestimi kūrimas naudojant JSON schemą
+- Planavimo užklausų vykdymas naudojant tipų saugias atsakymų reikšmes
 
 ## Pagrindinės sąvokos
 
-### Struktūruotas planavimas su tipų saugiais modeliais
+### Struktūrizuotas planavimas naudojant tipų saugius modelius
 
-Agentas naudoja C# klases, kad apibrėžtų planavimo išvesties struktūrą:
+Agentas naudoja C# klases planavimo išvesties struktūrai apibrėžti:
 
 ```csharp
 public class Plan
@@ -79,17 +83,22 @@ public class TravelPlan
 }
 ```
 
-### JSON schema struktūruotoms išvestims
+### JSON schema struktūrizuotoms išvestims
 
-Agentas sukonfigūruotas grąžinti atsakymus, atitinkančius TravelPlan schemą:
+Agentas sukonfigūruotas grąžinti TravelPlan schemą atitinkančius atsakymus:
 
 ```csharp
-ChatClientAgentOptions agentOptions = new(name: AGENT_NAME, instructions: AGENT_INSTRUCTIONS)
+ChatClientAgentOptions agentOptions = new()
 {
+    Name = AGENT_NAME,
     ChatOptions = new()
     {
+        Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
-            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
+            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan), inferenceOptions: new()
+            {
+                TransformOptions = new() { DisallowAdditionalProperties = true, RequireAllProperties = true }
+            }),
             schemaName: "TravelPlan",
             schemaDescription: "Travel Plan with main_task and subtasks")
     }
@@ -98,20 +107,22 @@ ChatClientAgentOptions agentOptions = new(name: AGENT_NAME, instructions: AGENT_
 
 ### Planavimo agento instrukcijos
 
-Agentas veikia kaip koordinatorius, deleguodamas užduotis specializuotiems subagentams:
+Planuotojas maršruto parinkimo instrukcijas gauna per `ChatOptions.Instructions` ir pagal jas priskiria papildomas užduotis toliau išvardytiems agentams.
 
-- FlightBooking: Skrydžių rezervavimui ir informacijos apie skrydžius teikimui
-- HotelBooking: Viešbučių rezervavimui ir informacijos apie viešbučius teikimui
-- CarRental: Automobilių nuomos rezervavimui ir informacijos apie nuomą teikimui
-- ActivitiesBooking: Veiklų rezervavimui ir informacijos apie veiklas teikimui
-- DestinationInfo: Informacijos apie kelionės tikslus teikimui
-- DefaultAgent: Bendrų užklausų tvarkymui
+- FlightBooking: skrydžiams užsakyti ir informacijai apie skrydžius pateikti
+- HotelBooking: viešbučiams užsakyti ir informacijai apie viešbučius pateikti
+- CarRental: automobiliams užsakyti ir informacijai apie automobilių nuomą pateikti
+- ActivitiesBooking: veikloms užsakyti ir informacijai apie veiklas pateikti
+- DestinationInfo: informacijai apie kelionių tikslus pateikti
+- DefaultAgent: bendroms užklausoms tvarkyti
 
-## Tikėtinas rezultatas
+## Numatyta išvestis
 
-Kai paleisite agentą su kelionės planavimo užklausa, jis analizuos užklausą ir sugeneruos struktūruotą planą su tinkamais užduočių paskyrimais specializuotiems agentams, suformatuotą kaip JSON, atitinkantį TravelPlan schemą.
+Paleidus agentą su kelionės planavimo užklausa, jis ją išanalizuos ir sugeneruos struktūrizuotą planą, tinkamai priskirdamas užduotis specializuotiems agentams. Planas bus suformatuotas kaip JSON ir atitiks TravelPlan schemą.
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors stengiamės užtikrinti tikslumą, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar neteisingą interpretaciją, atsiradusią dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

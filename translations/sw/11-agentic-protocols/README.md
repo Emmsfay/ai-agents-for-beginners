@@ -1,182 +1,195 @@
-# Kutumia Itifaki za Mawakala (MCP, A2A na NLWeb)
+# Kutumia Itifaki za Kiajenti (MCP, A2A na NLWeb)
 
-[![Itifaki za Mawakala](../../../translated_images/sw/lesson-11-thumbnail.b6c742949cf1ce2a.webp)](https://youtu.be/X-Dh9R3Opn8)
+[![Itifaki za Kiajenti](../../../translated_images/sw/lesson-11-thumbnail.b6c742949cf1ce2a.webp)](https://youtu.be/X-Dh9R3Opn8)
 
-> _(Bonyeza picha hapo juu kutazama video ya somo hili)_
+> _(Bofya picha iliyo hapo juu kutazama video ya somo hili)_
 
-Wakati matumizi ya mawakala wa AI yanavyoongezeka, ndivyo ilivyo haja ya itifaki zinazohakikisha upangaji wa kawaida, usalama, na kusaidia ubunifu wazi. Katika somo hili, tutashughulikia itifaki 3 zinazolenga kukidhi hitaji hili - Itifaki ya Muktadha wa Mfano (MCP), Mwakala kwa Mwakala (A2A) na Wavuti ya Lugha Asilia (NLWeb).
+Kadiri matumizi ya mawakala wa AI yanavyoongezeka, ndivyo hitaji la itifaki zinazohakikisha usanifishaji, usalama na kuunga mkono ubunifu huria linavyoongezeka. Katika somo hili, tutazungumzia itifaki 3 zinazolenga kutimiza hitaji hili - Model Context Protocol (MCP), Agent to Agent (A2A) na Natural Language Web (NLWeb).
 
 ## Utangulizi
 
-Katika somo hili, tutafunika:
+Katika somo hili, tutazungumzia:
 
-• Jinsi **MCP** inavyomruhusu Mwakala wa AI kufikia zana za nje na data ili kukamilisha kazi za mtumiaji.
+• Jinsi **MCP** inavyowezesha Mawakala wa AI kufikia zana na data za nje ili kukamilisha kazi za watumiaji.
 
-• Jinsi **A2A** inavyowezesha mawasiliano na ushirikiano kati ya mawakala tofauti wa AI.
+•  Jinsi **A2A** inavyowezesha mawasiliano na ushirikiano kati ya mawakala tofauti wa AI.
 
-• Jinsi **NLWeb** inavyoleta miunganisho ya lugha asilia kwa tovuti yoyote, ikiwawezesha Mawakala wa AI kugundua na kuingiliana na yaliyomo.
+• Jinsi **NLWeb** inavyoleta violesura vya lugha asilia kwenye tovuti yoyote, na kuwawezesha Mawakala wa AI kugundua na kuingiliana na maudhui.
 
 ## Malengo ya Kujifunza
 
-• **Tambua** kusudi msingi na faida za MCP, A2A, na NLWeb katika muktadha wa mawakala wa AI.
+• **Tambua** madhumuni makuu na manufaa ya MCP, A2A na NLWeb katika muktadha wa mawakala wa AI.
 
-• **Eleza** jinsi kila itifaki inavyorahisisha mawasiliano na mwingiliano kati ya LLMs, zana, na mawakala wengine.
+• **Eleza** jinsi kila itifaki inavyorahisisha mawasiliano na mwingiliano kati ya LLM, zana na mawakala wengine.
 
-• **Tambua** majukumu maalum ambayo kila itifaki inacheza katika kujenga mifumo tata ya mawakala.
+• **Tambua** majukumu tofauti ya kila itifaki katika kujenga mifumo changamano ya kiajenti.
 
-## Itifaki ya Muktadha wa Mfano
+## Model Context Protocol
 
-Itifaki ya Muktadha wa Mfano (**MCP**) ni kiwango wazi kinachotoa njia iliyopangwa kwa programu kutoa muktadha na zana kwa LLMs. Hii inaruhusu "kiunganishi cha ulimwengu wote" kwa vyanzo tofauti vya data na zana ambazo Mawakala wa AI wanaweza kuunganishwa nazo kwa njia thabiti.
+**Model Context Protocol (MCP)** ni kiwango huria kinachotoa njia sanifu kwa programu za kuzipa LLM muktadha na zana. Hii huwezesha adapta ya jumla ya vyanzo tofauti vya data na zana ambazo Mawakala wa AI wanaweza kuunganishwa nazo kwa njia thabiti.
 
-Tuchunguze vipengele vya MCP, faida ikilinganishwa na matumizi ya API moja kwa moja, na mfano wa jinsi mawakala wa AI wanavyoweza kutumia seva ya MCP.
+Hebu tuangalie vipengele vya MCP, manufaa yake ikilinganishwa na matumizi ya API za moja kwa moja, na mfano wa jinsi mawakala wa AI wanavyoweza kutumia seva ya MCP.
 
 ### Vipengele Vikuu vya MCP
 
-MCP inafanya kazi kwa usanifu wa **mteja-seva** na vipengele vikuu ni:
+MCP hutumia **usanifu wa mteja-seva**, na vipengele vikuu ni:
 
-• **Hosts** ni programu za LLM (kwa mfano mhariri wa msimbo kama VSCode) ambazo huanza muunganisho na Seva ya MCP.
+• **Wapangishi** ni programu za LLM (kwa mfano, kihariri cha msimbo kama VSCode) zinazoanzisha miunganisho kwenye Seva ya MCP.
 
-• **Clients** ni vipengele ndani ya programu mwenyeji vinavyodumisha muunganisho wa mmoja kwa mmoja na seva.
+• **Wateja** ni vipengele ndani ya programu pangishi vinavyodumisha miunganisho ya moja kwa moja kati yao na seva.
 
-• **Servers** ni programu nyepesi zinazofunua uwezo maalum.
+• **Seva** ni programu nyepesi zinazotoa uwezo mahususi.
 
-Imeingizwa katika itifaki ni mibobezi mitatu ya msingi ambayo ni uwezo wa Seva ya MCP:
+Itifaki hii inajumuisha vipengele vitatu vya msingi ambavyo ni uwezo wa Seva ya MCP:
 
-• **Tools**: Hizi ni vitendo au kazi maalum ambazo Mwakala wa AI anaweza kuita ili kufanya kitendo. Kwa mfano, huduma ya hali ya hewa inaweza funua zana ya "pata hali ya hewa", au seva ya biashara ya mtandaoni inaweza funua zana ya "nunua bidhaa". Seva za MCP hutangaza jina la kila zana, maelezo, na skimu ya pembejeo/pembezaji katika orodha yao ya uwezo.
+• **Zana**: Hizi ni vitendo au vitendaji mahususi ambavyo wakala wa AI anaweza kuita ili kutekeleza kitendo. Kwa mfano, huduma ya hali ya hewa inaweza kutoa zana ya "pata hali ya hewa", au seva ya biashara ya mtandaoni inaweza kutoa zana ya "nunua bidhaa". Seva za MCP hutangaza jina la kila zana, maelezo yake na muundo wa data ya ingizo/matokeo katika orodha ya uwezo wake.
 
-• **Resources**: Hizi ni vitu vya data au nyaraka zinazosomeka tu ambazo seva ya MCP inaweza kutoa, na wateja wanaweza kuzivuta wanapohitaji. Mifano ni pamoja na yaliyomo ya faili, rekodi za hifadhidata, au faili za kumbukumbu. Rasilimali zinaweza kuwa maandishi (kama msimbo au JSON) au bainari (kama picha au PDF).
+• **Rasilimali**: Hivi ni vipengee vya data au hati za kusoma tu ambazo seva ya MCP inaweza kutoa, na wateja wanaweza kuzipata wanapozihitaji. Mifano ni pamoja na maudhui ya faili, rekodi za hifadhidata au faili za kumbukumbu. Rasilimali zinaweza kuwa maandishi (kama msimbo au JSON) au data za mfumo wa jozi (kama picha au PDF).
 
-• **Prompts**: Hizi ni templeti zilizotanguliwa ambazo zinatoa mapendekezo ya maelekezo, kuruhusu mtiririko wa kazi wenye ugumu zaidi.
+• **Vidokezo**: Hivi ni violezo vilivyobainishwa awali vinavyotoa vidokezo vilivyopendekezwa, na kuruhusu mtiririko wa kazi changamano zaidi.
 
-### Faida za MCP
+### Manufaa ya MCP
 
-MCP inatoa faida kubwa kwa Mawakala wa AI:
+MCP hutoa manufaa makubwa kwa Mawakala wa AI:
 
-• **Ugunduzi wa Zana unaobadilika**: Mawakala wanaweza kwa nguvu kupokea orodha ya zana zinazopatikana kutoka seva pamoja na maelezo ya kile wanachofanya. Hii ni tofauti na API za jadi, ambazo mara nyingi zinahitaji ufungaji wa msimbo kwa miunganiko, ikimaanisha kubadilika kwa API yoyote kunahitaji masasisho ya msimbo. MCP inatoa mbinu ya "unganisha mara moja", ikileta urekebishaji mkubwa.
+• **Ugunduzi Mahiri wa Zana**: Mawakala wanaweza kupokea kwa njia mahiri orodha ya zana zinazopatikana kutoka kwa seva pamoja na maelezo ya kazi zake. Hii ni tofauti na API za kawaida, ambazo mara nyingi huhitaji uandikaji wa msimbo tuli kwa ajili ya miunganisho, kumaanisha kuwa mabadiliko yoyote ya API huhitaji masasisho ya msimbo. MCP hutoa mbinu ya "unganisha mara moja", na hivyo kuongeza uwezo wa kuzoea mabadiliko.
 
-• **Utangamano kati ya LLMs**: MCP inafanya kazi kati ya LLMs tofauti, ikitoa uharibifu wa kubadilisha modeli za msingi ili kutathmini utendaji bora.
+• **Ushirikiano kati ya LLM**: MCP hufanya kazi na LLM tofauti, ikitoa unyumbufu wa kubadilisha modeli kuu ili kutathmini na kupata utendaji bora.
 
-• **Usalama Uliopangwa**: MCP inajumuisha njia ya kawaida ya uthibitishaji, ikibonyeza upanuzi wakati wa kuongeza ufikiaji kwa seva za MCP za ziada. Hii ni rahisi kuliko kusimamia funguo na aina tofauti za uthibitishaji kwa API za jadi mbalimbali.
+• **Usalama Sanifu**: MCP inajumuisha mbinu sanifu ya uthibitishaji, inayoboresha uwezo wa kupanuka unapoongeza ufikiaji wa seva nyingine za MCP. Hii ni rahisi zaidi kuliko kusimamia funguo na aina tofauti za uthibitishaji kwa API mbalimbali za kawaida.
 
 ### Mfano wa MCP
 
 ![Mchoro wa MCP](../../../translated_images/sw/mcp-diagram.e4ca1cbd551444a1.webp)
 
-Fikiria mtumiaji anayetaka kuweka tiketi ya ndege kwa kutumia msaidizi wa AI unaotumia MCP.
+Hebu fikiria mtumiaji anataka kukata tiketi ya ndege kwa kutumia msaidizi wa AI unaotumia MCP.
 
-1. **Connection**: Msaidizi wa AI (mteja wa MCP) anajenga muunganisho na seva ya MCP inayotolewa na shirika la ndege.
+1. **Muunganisho**: Msaidizi wa AI (mteja wa MCP) huunganishwa na seva ya MCP inayotolewa na shirika la ndege.
 
-2. **Tool Discovery**: Mteja huuliza seva ya MCP ya shirika la ndege, "Mna zana gani zinazopatikana?" Seva inajibu kwa zana kama "tafuta ndege" na "weka tiketi".
+2. **Ugunduzi wa Zana**: Mteja huiuliza seva ya MCP ya shirika la ndege, "Una zana zipi zinazopatikana?" Seva hujibu kwa zana kama "tafuta safari za ndege" na "kata tiketi za ndege".
 
-3. **Tool Invocation**: Kisha unauliza msaidizi wa AI, "Tafadhali tafuta ndege kutoka Portland hadi Honolulu." Msaidizi wa AI, akitumia LLM yake, hutambua kwamba inahitaji kuita zana ya "tafuta ndege" na hupitisha vigezo vinavyofaa (asili, marudio) kwa seva ya MCP.
+3. **Kuita Zana**: Kisha unamwomba msaidizi wa AI, "Tafadhali tafuta safari ya ndege kutoka Portland hadi Honolulu." Msaidizi wa AI, akitumia LLM yake, hutambua kwamba anahitaji kuita zana ya "tafuta safari za ndege" na hupitisha vigezo husika (mwanzo, unakoenda) kwa seva ya MCP.
 
-4. **Execution and Response**: Seva ya MCP, ikitenda kama kiambatisho, inafanya wito halisi kwa API ya ndani ya uhifadhi ya shirika la ndege. Kisha inapokea taarifa za ndege (mfano, data ya JSON) na kuzirudisha kwa msaidizi wa AI.
+4. **Utekelezaji na Jibu**: Seva ya MCP, ikifanya kazi kama kifungashio, hupiga simu halisi kwa API ya ndani ya shirika la ndege ya kukata tiketi. Kisha hupokea taarifa za safari ya ndege (kwa mfano, data ya JSON) na kuzituma kwa msaidizi wa AI.
 
-5. **Further Interaction**: Msaidizi wa AI huwasilisha chaguzi za ndege. Mara ukichagua ndege, msaidizi anaweza kuitisha zana ya "weka tiketi" kwenye seva moja hiyo ya MCP, kukamilisha uhifadhi.
+5. **Mwingiliano Zaidi**: Msaidizi wa AI huwasilisha chaguo za safari za ndege. Ukishachagua safari ya ndege, msaidizi anaweza kuita zana ya "kata tiketi ya ndege" kwenye seva ileile ya MCP, na hivyo kukamilisha ukataji wa tiketi.
 
-## Itifaki ya Mwakala kwa Mwakala (A2A)
+## Itifaki ya Wakala-kwa-Wakala (A2A)
 
-Wakati MCP inazingatia kuunganisha LLMs na zana, itifaki ya **Mwakala kwa Mwakala (A2A)** inaenda hatua zaidi kwa kuwezesha mawasiliano na ushirikiano kati ya mawakala tofauti wa AI. A2A inaunganisha mawakala wa AI kutoka taasisi, mazingira na mifumo tofauti ya kiteknolojia ili kukamilisha kazi iliyo gawanywa.
+Ingawa MCP inalenga kuunganisha LLM na zana, **itifaki ya Wakala-kwa-Wakala (A2A)** inakwenda hatua moja zaidi kwa kuwezesha mawasiliano na ushirikiano kati ya mawakala tofauti wa AI. A2A huunganisha mawakala wa AI katika mashirika, mazingira na mifumo ya kiteknolojia tofauti ili kukamilisha kazi ya pamoja.
 
-Tutachunguza vipengele na faida za A2A, pamoja na mfano wa jinsi ingeweza kutumika katika programu yetu ya usafiri.
+Tutachunguza vipengele na manufaa ya A2A, pamoja na mfano wa jinsi inavyoweza kutumika katika programu yetu ya usafiri.
+
+[Daftari la wakala wa usafiri](./code_samples/11-a2a-agent-framework.ipynb) hupitisha ujumbe kati ya mawakala katika mchakato mmoja wa Python. Linatumia [usanidi wa kawaida wa kozi](../00-course-setup/README.md), si mteja au seva ya A2A.
+
+Ili kuunganisha na wakala wa mbali wa A2A badala yake, sakinisha [mahitaji ya hiari ya A2A](../../../11-agentic-protocols/code_samples/requirements-a2a.txt) katika mazingira yaleyale. Kutoka kwenye mzizi wa hifadhi ya msimbo, endesha `python -m pip install -r 11-agentic-protocols/code_samples/requirements-a2a.txt`. Hii husakinisha adapta ya Microsoft ya `agent-framework-a2a` ya toleo la onyesho la awali na maktaba ya itifaki ya `a2a-sdk` inayooana nayo. Tazama [Unganisha na wakala wa A2A](https://learn.microsoft.com/agent-framework/integrations/by-component/agent-services/a2a?pivots=programming-language-python) kwa mfano wa mteja.
 
 ### Vipengele Vikuu vya A2A
 
-A2A inalenga kuwaruhusu mawakala kuwasiliana na kufanya kazi pamoja kukamilisha sehemu ya kazi ya mtumiaji. Kila kipengele cha itifaki huchangia hili:
+A2A inalenga kuwezesha mawasiliano kati ya mawakala na kuwafanya washirikiane kukamilisha sehemu ya kazi ya mtumiaji. Kila kipengele cha itifaki huchangia katika hili:
 
-#### Agent Card
+#### Kadi ya Wakala
 
-Sawa na jinsi seva ya MCP inavyoshare orodha ya zana, Kadi ya Mwakala ina:
-- Jina la Mwakala .  
-- Maelezo ya **kazi za jumla** anayofanya.
-- **orodha ya ujuzi maalum** na maelezo ili kusaidia mawakala wengine (au hata watumiaji wa kibinadamu) kuelewa wakati na kwanini wangependa kumuita wakala huyo.
-- **URL ya Endpoint ya sasa** ya wakala
-- **toleo** na **uwezo** wa wakala kama vile majibu ya kutiririka na arifa za push.
+Kama vile seva ya MCP inavyoshiriki orodha ya zana, Kadi ya Wakala ina:
+- Jina la Wakala .
+- **Maelezo ya kazi za jumla** unazokamilisha.
+- **Orodha ya ujuzi mahususi** pamoja na maelezo ya kusaidia mawakala wengine (au hata watumiaji binadamu) kuelewa ni lini na kwa nini wangependa kumwita wakala huyo.
+- **URL ya sasa ya Mwisho-unganisho** ya wakala
+- **Toleo** na **uwezo** wa wakala, kama vile majibu yanayotiririka na arifa za kusukuma.
 
-#### Agent Executor
+#### Mtekelezaji wa Wakala
 
-Mtekelezaji wa Mwakala anawajibika kwa **kupitisha muktadha wa mazungumzo ya mtumiaji kwa wakala wa mbali**, wakala wa mbali anahitaji hili ili kuelewa kazi inayopaswa kukamilishwa. Katika seva ya A2A, wakala hutumia Mfano Wake Mkubwa wa Lugha (LLM) kutafsiri ombi zinazokuja na kutekeleza kazi kwa kutumia zana zake za ndani.
+Mtekelezaji wa Wakala anawajibika kwa **kupitisha muktadha wa mazungumzo ya mtumiaji kwa wakala wa mbali**; wakala wa mbali anahitaji muktadha huu ili kuelewa kazi inayopaswa kukamilishwa. Katika seva ya A2A, wakala hutumia Modeli yake kubwa ya lugha (LLM) kuchanganua maombi yanayoingia na kutekeleza kazi kwa kutumia zana zake za ndani.
 
-#### Artefakti
+#### Kifaa
 
-Mara wakala wa mbali anapokamilisha kazi iliyotakiwa, bidhaa yake ya kazi huundwa kama artefakti. Artefakti **ina matokeo ya kazi ya wakala**, **maelezo ya kile kilichokamilishwa**, na **muktadha wa maandishi** ambao unatumwa kupitia itifaki. Baada artefakti itakapotumwa, muunganisho na wakala wa mbali unafungwa hadi itakapohitajika tena.
+Mara tu wakala wa mbali anapokamilisha kazi iliyoombwa, matokeo ya kazi yake huundwa kama kifaa. Kifaa **kina matokeo ya kazi ya wakala**, **maelezo ya yaliyokamilishwa**, na **muktadha wa maandishi** unaotumwa kupitia itifaki. Baada ya kifaa kutumwa, muunganisho na wakala wa mbali hufungwa hadi kitakapohitajika tena.
 
 #### Foleni ya Matukio
 
-Kipengele hiki kinatumika kwa **kusimamia masasisho na kupitisha ujumbe**. Ni muhimu hasa katika uzalishaji kwa mifumo ya mawakala ili kuzuia muunganisho kati ya mawakala kufunguliwa kabla ya kazi kukamilika, hasa wakati muda wa kukamilisha kazi unaweza kuchukua muda mrefu.
+Kipengele hiki hutumika **kushughulikia masasisho na kupitisha ujumbe**. Ni muhimu hasa katika mifumo ya kiajenti ya uzalishaji ili kuzuia muunganisho kati ya mawakala kufungwa kabla kazi haijakamilika, hasa pale ambapo kukamilisha kazi kunaweza kuchukua muda mrefu.
 
-### Faida za A2A
+### Manufaa ya A2A
 
-• **Ushirikiano Ulioimarishwa**: Inawawezesha mawakala kutoka kwa wauzaji na majukwaa tofauti kuingiliana, kushirikiana muktadha, na kufanya kazi pamoja, ikirahisisha automatisering bila mshono kati ya mifumo iliyokuwa imegawanywa.
+• **Ushirikiano Ulioimarishwa**: Huwawezesha mawakala kutoka kwa wauzaji na mifumo mbalimbali kuingiliana, kushiriki muktadha na kufanya kazi pamoja, na kurahisisha uendeshaji otomatiki usio na mshono katika mifumo ambayo kwa kawaida haijaunganishwa.
 
-• **Ubunifu wa Uchaguzi wa Mfano**: Kila wakala wa A2A anaweza kuamua ni LLM gani atakayoiweka kwa huduma za ombi lake, ikiruhusu modeli zilizoboreshwa au zilizofanyiwa faini kwa kila wakala, tofauti na muunganisho wa LLM moja katika baadhi ya matukio ya MCP.
+• **Unyumbufu wa Kuchagua Modeli**: Kila wakala wa A2A anaweza kuamua ni LLM ipi atakayotumia kushughulikia maombi yake, na hivyo kuruhusu matumizi ya modeli zilizoboreshwa au zilizotayarishwa mahususi kwa kila wakala, tofauti na muunganisho mmoja wa LLM katika baadhi ya hali za MCP.
 
-• **Uthibitishaji Umejumuishwa**: Uthibitishaji umejengwa moja kwa moja ndani ya itifaki ya A2A, ukitoa mfumo thabiti wa usalama kwa mwingiliano wa mawakala.
+• **Uthibitishaji Uliojengewa Ndani**: Uthibitishaji umejumuishwa moja kwa moja katika itifaki ya A2A, na kutoa mfumo thabiti wa usalama kwa mwingiliano wa mawakala.
 
 ### Mfano wa A2A
 
 ![Mchoro wa A2A](../../../translated_images/sw/A2A-Diagram.8666928d648acc26.webp)
 
-Tuchambue zaidi katika hadithi yetu ya uhifadhi wa safari, lakini mara hii tukitumia A2A.
+Hebu tupanue mfano wetu wa kukata tiketi za safari, lakini safari hii tutumie A2A.
 
-1. **User Request to Multi-Agent**: Mtumiaji anaingiliana na "Mwakala wa Safari" mteja/mwakala wa A2A, labda kwa kusema, "Tafadhali andaa safari nzima kwenda Honolulu kwa wiki ijayo, ikijumuisha ndege, hoteli, na gari la kukodisha".
+1. **Ombi la Mtumiaji kwa Mawakala Wengi**: Mtumiaji huwasiliana na mteja/wakala wa A2A wa "Wakala wa Usafiri", labda kwa kusema, "Tafadhali nipangie safari nzima ya kwenda Honolulu wiki ijayo, ikijumuisha safari za ndege, hoteli na gari la kukodi".
 
-2. **Orchestration by Travel Agent**: Mwakala wa Safari anapokea ombi hili tata. Anatumia LLM yake kutafakari juu ya kazi na kuamua kwamba anahitaji kuwasiliana na mawakala maalum wengine.
+2. **Uratibu na Wakala wa Usafiri**: Wakala wa Usafiri hupokea ombi hili changamano. Hutumia LLM yake kufikiri kuhusu kazi hiyo na kubaini kwamba anahitaji kuwasiliana na mawakala wengine waliobobea.
 
-3. **Inter-Agent Communication**: Mwakala wa Safari kisha anatumia itifaki ya A2A kuungana na mawakala wa chini, kama "Mwakala wa Shirika la Ndege," "Mwakala wa Hoteli," na "Mwakala wa Kukodisha Gari" ambazo zimeundwa na kampuni tofauti.
+3. **Mawasiliano kati ya Mawakala**: Kisha Wakala wa Usafiri hutumia itifaki ya A2A kuungana na mawakala wa chini yake, kama vile "Wakala wa Shirika la Ndege," "Wakala wa Hoteli," na "Wakala wa Kukodisha Magari," ambao wameundwa na kampuni tofauti.
 
-4. **Delegated Task Execution**: Mwakala wa Safari anatuma kazi maalum kwa mawakala maalum hayo (mfano, "Tafuta ndege kwenda Honolulu," "Weka hoteli," "Kodia gari"). Kila mmoja wa mawakala maalum, wakiruninga LLM zao wenyewe na kutumia zana zao za ndani (ambazo zinaweza kuwa seva za MCP wenyewe), hufanya sehemu yake ya uhifadhi.
+4. **Utekelezaji wa Kazi Zilizokabidhiwa**: Wakala wa Usafiri hutuma kazi mahususi kwa mawakala hawa waliobobea (kwa mfano, "Tafuta safari za ndege kwenda Honolulu," "Weka nafasi ya hoteli," "Kodisha gari"). Kila mmoja wa mawakala hawa waliobobea, anayeendesha LLM zake na kutumia zana zake (ambazo zenyewe zinaweza kuwa seva za MCP), hutekeleza sehemu yake mahususi ya ukataji nafasi.
 
-5. **Consolidated Response**: Mara mawakala wote wa chini wanapokamilisha kazi zao, Mwakala wa Safari anakusanya matokeo (maelezo ya ndege, uthibitisho wa hoteli, uhifadhi wa gari la kukodisha) na kutuma jibu kamili, la mtindo wa mazungumzo, kwa mtumiaji.
+5. **Jibu Lililounganishwa**: Mara tu mawakala wote wa chini wanapokamilisha kazi zao, Wakala wa Usafiri hukusanya matokeo (maelezo ya safari za ndege, uthibitisho wa hoteli, nafasi ya gari la kukodi) na kumtumia mtumiaji jibu la kina katika mtindo wa mazungumzo.
 
 ## Wavuti ya Lugha Asilia (NLWeb)
 
-Tovuti zimekuwa kwa muda mrefu njia kuu kwa watumiaji kupata habari na data kupitia intaneti.
+Kwa muda mrefu tovuti zimekuwa njia kuu ambayo watumiaji hutumia kufikia taarifa na data kwenye intaneti.
 
-Tuchunguze vipengele tofauti vya NLWeb, faida za NLWeb na mfano jinsi NLWeb inavyofanya kazi kwa kuangalia programu yetu ya usafiri.
+Hebu tuangalie vipengele mbalimbali vya NLWeb, manufaa ya NLWeb na mfano wa jinsi NLWeb yetu inavyofanya kazi kwa kuangalia programu yetu ya usafiri.
 
 ### Vipengele vya NLWeb
 
-- **NLWeb Application (Core Service Code)**: Mfumo unaoshughulikia maswali ya lugha asilia. Unaunganisha sehemu tofauti za jukwaa ili kuunda majibu. Unaweza kuifikiria kama **mashine inayoiendesha vipengele vya lugha asilia** vya tovuti.
+- **Programu ya NLWeb (Msimbo wa Huduma Kuu)**: Mfumo unaochakata maswali ya lugha asilia. Huunganisha sehemu mbalimbali za mfumo ili kuunda majibu. Unaweza kuifikiria kama **injini inayoendesha vipengele vya lugha asilia** vya tovuti.
 
-- **NLWeb Protocol**: Hii ni **seti ya msingi ya sheria za mwingiliano wa lugha asilia** na tovuti. Inarudisha majibu kwa muundo wa JSON (mara nyingi ikitumia Schema.org). Kusudi lake ni kuunda msingi rahisi kwa "Wavuti ya AI," kwa njia ile ile HTML ilivyofanya iwezekane kushiriki nyaraka mtandaoni.
+- **Itifaki ya NLWeb**: Hii ni **seti ya msingi ya kanuni za mwingiliano wa lugha asilia** na tovuti. Hutuma majibu katika umbizo la JSON (mara nyingi ikitumia Schema.org). Madhumuni yake ni kuunda msingi rahisi wa “Wavuti ya AI,” kama vile HTML ilivyowezesha kushiriki hati mtandaoni.
 
-- **MCP Server (Model Context Protocol Endpoint)**: Kila usanidi wa NLWeb pia hufanya kazi kama **seva ya MCP**. Hii inamaanisha inaweza **kushare zana (kama njia ya “ask”) na data** na mifumo mingine ya AI. Kwa vitendo, hili hufanya yaliyomo na uwezo wa tovuti kutumika na mawakala wa AI, kuruhusu tovuti kuwa sehemu ya "ekosistimu ya mawakala" pana.
+- **Seva ya MCP (Mwisho-unganisho wa Model Context Protocol)**: Kila usanidi wa NLWeb pia hufanya kazi kama **seva ya MCP**. Hii inamaanisha inaweza **kushiriki zana (kama mbinu ya “uliza”) na data** na mifumo mingine ya AI. Kwa vitendo, hii hufanya maudhui na uwezo wa tovuti uweze kutumiwa na mawakala wa AI, na kuiwezesha tovuti kuwa sehemu ya “mfumo mpana wa mawakala.”
 
-- **Embedding Models**: Mifano hii hutumiwa **kugeuza yaliyomo ya tovuti kuwa uwakilishi nambari unaoitwa vekta (embeddings)**. Vekta hizi zinakamata maana kwa njia ambayo kompyuta zinaweza kulinganisha na kutafuta. Zinahifadhiwa katika hifadhidata maalum, na watumiaji wanaweza kuchagua ni mfano gani wa embedding wanayotaka kutumia.
+- **Modeli za Upachikaji**: Modeli hizi hutumika **kubadilisha maudhui ya tovuti kuwa uwakilishaji wa nambari unaoitwa vekta** (upachikaji). Vekta hizi hunasa maana kwa njia ambayo kompyuta zinaweza kulinganisha na kutafuta. Huhifadhiwa katika hifadhidata maalumu, na watumiaji wanaweza kuchagua modeli ya upachikaji wanayotaka kutumia.
 
-- **Vector Database (Retrieval Mechanism)**: Hifadhidata hii **inahifadhi embeddings za yaliyomo ya tovuti**. Wakati mtu anauliza swali, NLWeb hutafuta katika hifadhidata ya vektor ili haraka kupata taarifa muhimu zaidi. Inatoa orodha ya majibu yanayowezekana, yaliyopangwa kwa kulingana na ufananisho. NLWeb inafanya kazi na mifumo tofauti ya uhifadhi wa vektor kama Qdrant, Snowflake, Milvus, Azure AI Search, na Elasticsearch.
+- **Hifadhidata ya Vekta (Mbinu ya Urejeshaji)**: Hifadhidata hii **huhifadhi upachikaji wa maudhui ya tovuti**. Mtu anapouliza swali, NLWeb hukagua hifadhidata ya vekta ili kupata haraka taarifa muhimu zaidi. Hutoa orodha ya haraka ya majibu yanayowezekana, yaliyopangwa kulingana na ufanano. NLWeb hufanya kazi na mifumo mbalimbali ya kuhifadhi vekta kama vile Qdrant, Snowflake, Milvus, Azure AI Search na Elasticsearch.
 
 ### NLWeb kwa Mfano
 
 ![NLWeb](../../../translated_images/sw/nlweb-diagram.c1e2390b310e5fe4.webp)
 
-Fikiria tena tovuti yetu ya uhifadhi wa safari, lakini mara hii, inafanywa na NLWeb.
+Hebu fikiria tena tovuti yetu ya kukata nafasi za safari, lakini safari hii inaendeshwa na NLWeb.
 
-1. **Data Ingestion**: Katalogi za bidhaa za tovuti ya usafiri zilizopo (mfano, orodha za ndege, maelezo ya hoteli, vifurushi vya ziara) zimepangwa kwa kutumia Schema.org au kupakiwa kupitia vyanzo vya RSS. Zana za NLWeb huzalisha data hii iliyopangwa, kuunda embeddings, na kuzihifadhi katika hifadhidata ya vektor ya ndani au ya mbali.
+1. **Uingizaji wa Data**: Katalogi zilizopo za bidhaa za tovuti ya usafiri (kwa mfano, orodha za safari za ndege, maelezo ya hoteli, vifurushi vya matembezi) huumbizwa kwa kutumia Schema.org au hupakiwa kupitia milisho ya RSS. Zana za NLWeb huingiza data hii iliyopangwa, huunda upachikaji na kuihifadhi katika hifadhidata ya vekta ya ndani au ya mbali.
 
-2. **Natural Language Query (Human)**: Mtumiaji anatembelea tovuti na, badala ya kuvinjari menyu, anaandika kwenye kiolesura cha gumzo: "Nitafutie hoteli rafiki kwa familia huko Honolulu yenye bwawa kwa wiki ijayo".
+2. **Hoja ya Lugha Asilia (Binadamu)**: Mtumiaji hutembelea tovuti na, badala ya kupitia menyu, huandika kwenye kiolesura cha mazungumzo: "Nitafutie hoteli inayofaa familia huko Honolulu yenye bwawa la kuogelea kwa wiki ijayo".
 
-3. **NLWeb Processing**: Programu ya NLWeb inapokea swali hili. Inatuma swali kwa LLM kwa kuelewa na kwa wakati mmoja inatafuta katika hifadhidata yake ya vektor kwa orodha za hoteli zinazofaa.
+3. **Uchakataji wa NLWeb**: Programu ya NLWeb hupokea hoja hii. Hutuma hoja hiyo kwa LLM ili ielewe, na wakati huohuo hutafuta orodha za hoteli husika katika hifadhidata yake ya vekta.
 
-4. **Accurate Results**: LLM husaidia kutafsiri matokeo ya utafutaji kutoka kwenye hifadhidata, kutambua mechi bora kulingana na vigezo vya "rafiki kwa familia," "bwawa," na "Honolulu", kisha kuunda jibu la lugha asilia. Muhimu, jibu linahusu hoteli halisi kutoka kwa katalogi ya tovuti, likiepuka habari za kubuniwa.
+4. **Matokeo Sahihi**: LLM husaidia kutafsiri matokeo ya utafutaji kutoka kwenye hifadhidata, kutambua yanayolingana vyema zaidi kwa kuzingatia vigezo vya "inafaa familia," "bwawa la kuogelea," na "Honolulu," kisha kupanga jibu katika lugha asilia. Muhimu zaidi, jibu hurejelea hoteli halisi kutoka kwenye katalogi ya tovuti, na hivyo kuepuka taarifa zilizobuniwa.
 
-5. **AI Agent Interaction**: Kwa sababu NLWeb inatumikia kama seva ya MCP, wakala wa AI wa usafiri wa nje pia angeweza kuungana na mfano wa NLWeb wa tovuti hii. Wakala wa AI angeweza kisha kutumia njia ya MCP ya `ask` kuhoji tovuti moja kwa moja: `ask("Are there any vegan-friendly restaurants in the Honolulu area recommended by the hotel?")`. Mfano wa NLWeb ungechakata hili, akitumia hifadhidata yake ya taarifa za mikahawa (ikiwa imepakiwa), na kurudisha jibu lililopangwa kwa muundo wa JSON.
+5. **Mwingiliano na Wakala wa AI**: Kwa kuwa NLWeb hufanya kazi kama seva ya MCP, wakala wa nje wa AI wa usafiri anaweza pia kuunganishwa na mfano huu wa NLWeb wa tovuti. Kisha wakala wa AI anaweza kutumia mbinu ya MCP ya `ask` kuuliza moja kwa moja kwenye tovuti: `ask("Are there any vegan-friendly restaurants in the Honolulu area recommended by the hotel?")`. Mfano wa NLWeb utachakata ombi hili, ukitumia hifadhidata yake ya taarifa za mikahawa (ikiwa imepakiwa), na kurejesha jibu la JSON lililopangwa.
 
-### Je, Una Maswali Zaidi kuhusu MCP/A2A/NLWeb?
+### Una Maswali Zaidi kuhusu MCP/A2A/NLWeb?
 
-Jiunge na [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) kukutana na wanafunzi wengine, kuhudhuria saa za ofisi na kupata majibu kwa maswali yako kuhusu Mawakala wa AI.
+Jiunge na [Discord ya Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) ili kukutana na wanafunzi wengine, kuhudhuria saa za ushauri na kupata majibu ya maswali yako kuhusu Mawakala wa AI.
 
 ## Rasilimali
 
-- [MCP kwa Waanzilishi](https://aka.ms/mcp-for-beginners)  
-- [MCP Documentation](https://learn.microsoft.com/python/api/overview/azure/ai-projects-readme)
+- [MCP kwa Wanaoanza](https://aka.ms/mcp-for-beginners)  
+- [Zana za MCP za Mfumo wa Wakala](https://learn.microsoft.com/agent-framework/agents/tools/local-mcp-tools?pivots=programming-language-python)
+- [Hamia kwa MCP SDK 2.x](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x)
 - [Repo ya NLWeb](https://github.com/nlweb-ai/NLWeb)
-- [Mfumo wa Mawakala wa Microsoft](https://aka.ms/ai-agents-beginners/agent-framewrok)
+- [Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python)
+
+## Somo Lililotangulia
+
+[Mawakala wa AI katika Uzalishaji](../10-ai-agents-production/README.md)
+
+## Somo Linalofuata
+
+[Uhandisi wa Muktadha kwa Mawakala wa AI](../12-context-engineering/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Kauli ya kutokuwa na dhamana:
-Dokumenti hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kwamba tafsiri za kiautomatiki zinaweza kuwa na makosa au upotofu. Nakala ya awali katika lugha yake ya asili inapaswa kuchukuliwa kama chanzo chenye mamlaka. Kwa taarifa muhimu, inashauriwa kutumia tafsiri ya mtaalamu wa kibinadamu. Hatutawajibika kwa uelewa mbaya au tafsiri isiyo sahihi inayotokana na matumizi ya tafsiri hii.
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

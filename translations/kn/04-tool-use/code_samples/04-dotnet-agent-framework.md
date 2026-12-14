@@ -1,100 +1,106 @@
-# 🛠️ GitHub ಮಾದರಿಗಳೊಂದಿಗೆ (.NET) ಉನ್ನತ ಸಾಧನ ಬಳಕೆ
+# 🛠️ Microsoft Foundry (Responses API) ಜೊತೆಗೆ ಸುಧಾರಿತ ಟೂಲ್ ಬಳಕೆ (.NET)
 
 ## 📋 ಕಲಿಕೆಯ ಉದ್ದೇಶಗಳು
 
-ಈ ನೋಟ್ಬುಕ್ Microsoft Agent Framework ಅನ್ನು .NET ನಲ್ಲಿ GitHub ಮಾದರಿಗಳೊಂದಿಗೆ ಬಳಸುವ ಎಂಟರ್‌ಪ್ರೈಸ್-ಗ್ರೇಡ್ ಸಾಧನ ಏಕೀಕರಣ ಮಾದರಿಗಳನ್ನು ತೋರಿಸುತ್ತದೆ. ನೀವು ಬಹು ವಿಶೇಷ ಸಾಧನಗಳೊಂದಿಗೆ ಸುಧಾರಿತ ಏಜೆಂಟ್‌ಗಳನ್ನು ನಿರ್ಮಿಸಲು, C# ನ ಬಲವಾದ ಟೈಪಿಂಗ್ ಮತ್ತು .NET ನ ಎಂಟರ್‌ಪ್ರೈಸ್ ವೈಶಿಷ್ಟ್ಯಗಳನ್ನು ಬಳಸಲು ಕಲಿಯುತ್ತೀರಿ.
+ಈ ನೋಟ್‌ಬುಕ್, Microsoft Foundry (Responses API) ಜೊತೆಗೆ .NET ನಲ್ಲಿ Microsoft Agent Framework ಬಳಸಿ ಎಂಟರ್‌ಪ್ರೈಸ್-ಮಟ್ಟದ ಟೂಲ್ ಏಕೀಕರಣ ಮಾದರಿಗಳನ್ನು ಪ್ರದರ್ಶಿಸುತ್ತದೆ. C# ನ ಸ್ಟ್ರಾಂಗ್ ಟೈಪಿಂಗ್ ಮತ್ತು .NET ನ ಎಂಟರ್‌ಪ್ರೈಸ್ ವೈಶಿಷ್ಟ್ಯಗಳನ್ನು ಬಳಸಿಕೊಂಡು, ಬಹು ವಿಶೇಷಿತ ಟೂಲ್‌ಗಳಿರುವ ಅತ್ಯಾಧುನಿಕ ಏಜೆಂಟ್‌ಗಳನ್ನು ನಿರ್ಮಿಸುವುದನ್ನು ನೀವು ಕಲಿಯುವಿರಿ.
 
-### ನೀವು ಆಳವಾಗಿ ಕಲಿಯುವ ಸುಧಾರಿತ ಸಾಧನ ಸಾಮರ್ಥ್ಯಗಳು
+### ನೀವು ಕರಗತ ಮಾಡಿಕೊಳ್ಳುವ ಸುಧಾರಿತ ಟೂಲ್ ಸಾಮರ್ಥ್ಯಗಳು
 
-- 🔧 **ಬಹು-ಸಾಧನ ಆರ್ಕಿಟೆಕ್ಚರ್**: ಬಹು ವಿಶೇಷ ಸಾಮರ್ಥ್ಯಗಳೊಂದಿಗೆ ಏಜೆಂಟ್‌ಗಳನ್ನು ನಿರ್ಮಿಸುವುದು
-- 🎯 **ಟೈಪ್-ಸೇಫ್ ಸಾಧನ ಕಾರ್ಯಗತಗೊಳನೆ**: C# ನ ಕಾಂಪೈಲ್-ಟೈಮ್ ಮಾನ್ಯತೆಯನ್ನು ಬಳಸುವುದು
-- 📊 **ಎಂಟರ್‌ಪ್ರೈಸ್ ಸಾಧನ ಮಾದರಿಗಳು**: ಉತ್ಪಾದನಾ-ಸಿದ್ಧ ಸಾಧನ ವಿನ್ಯಾಸ ಮತ್ತು ದೋಷ ನಿರ್ವಹಣೆ
-- 🔗 **ಸಾಧನ ಸಂಯೋಜನೆ**: ಸಂಕೀರ್ಣ ವ್ಯವಹಾರ ಕಾರ್ಯಪ್ರವಾಹಗಳಿಗಾಗಿ ಸಾಧನಗಳನ್ನು ಸಂಯೋಜಿಸುವುದು
+- 🔧 **ಬಹು-ಟೂಲ್ ಆರ್ಕಿಟೆಕ್ಚರ್**: ಬಹು ವಿಶೇಷಿತ ಸಾಮರ್ಥ್ಯಗಳಿರುವ ಏಜೆಂಟ್‌ಗಳನ್ನು ನಿರ್ಮಿಸುವುದು
+- 🎯 **ಟೈಪ್-ಸೇಫ್ ಟೂಲ್ ಕಾರ್ಯಗತಗೊಳಿಸುವಿಕೆ**: C# ನ ಕಂಪೈಲ್-ಟೈಮ್ ಮಾನ್ಯೀಕರಣವನ್ನು ಬಳಸಿಕೊಳ್ಳುವುದು
+- 📊 **ಎಂಟರ್‌ಪ್ರೈಸ್ ಟೂಲ್ ಮಾದರಿಗಳು**: ಉತ್ಪಾದನೆಗೆ ಸಿದ್ಧವಾದ ಟೂಲ್ ವಿನ್ಯಾಸ ಮತ್ತು ದೋಷ ನಿರ್ವಹಣೆ
+- 🔗 **ಟೂಲ್ ಸಂಯೋಜನೆ**: ಸಂಕೀರ್ಣ ವ್ಯವಹಾರ ಕಾರ್ಯಪ್ರವಾಹಗಳಿಗಾಗಿ ಟೂಲ್‌ಗಳನ್ನು ಸಂಯೋಜಿಸುವುದು
 
-## 🎯 .NET ಸಾಧನ ಆರ್ಕಿಟೆಕ್ಚರ್‌ನ ಲಾಭಗಳು
+## 🎯 .NET ಟೂಲ್ ಆರ್ಕಿಟೆಕ್ಚರ್‌ನ ಪ್ರಯೋಜನಗಳು
 
-### ಎಂಟರ್‌ಪ್ರೈಸ್ ಸಾಧನ ವೈಶಿಷ್ಟ್ಯಗಳು
+### ಎಂಟರ್‌ಪ್ರೈಸ್ ಟೂಲ್ ವೈಶಿಷ್ಟ್ಯಗಳು
 
-- **ಕಾಂಪೈಲ್-ಟೈಮ್ ಮಾನ್ಯತೆ**: ಬಲವಾದ ಟೈಪಿಂಗ್ ಸಾಧನ ಪ್ಯಾರಾಮೀಟರ್ ಸರಿಯಾದತೆಯನ್ನು ಖಚಿತಪಡಿಸುತ್ತದೆ
-- **ಡಿಪೆಂಡೆನ್ಸಿ ಇಂಜೆಕ್ಷನ್**: IoC ಕಂಟೈನರ್ ಏಕೀಕರಣ ಸಾಧನ ನಿರ್ವಹಣೆಗೆ
-- **ಅಸಿಂಕ್/ಅವೇಟ್ ಮಾದರಿಗಳು**: ಸರಿಯಾದ ಸಂಪತ್ತು ನಿರ್ವಹಣೆಯೊಂದಿಗೆ ಬ್ಲಾಕ್ ಮಾಡದ ಸಾಧನ ಕಾರ್ಯಗತಗೊಳನೆ
-- **ಸಂರಚಿತ ಲಾಗಿಂಗ್**: ಸಾಧನ ಕಾರ್ಯಗತಗೊಳನೆ ಮೇಲ್ವಿಚಾರಣೆಗೆ ಲಾಗಿಂಗ್ ಏಕೀಕರಣ
+- **ಕಂಪೈಲ್-ಟೈಮ್ ಮಾನ್ಯೀಕರಣ**: ಸ್ಟ್ರಾಂಗ್ ಟೈಪಿಂಗ್ ಟೂಲ್ ಪ್ಯಾರಾಮೀಟರ್‌ಗಳ ನಿಖರತೆಯನ್ನು ಖಚಿತಪಡಿಸುತ್ತದೆ
+- **ಡೆಪೆಂಡೆನ್ಸಿ ಇಂಜೆಕ್ಷನ್**: ಟೂಲ್ ನಿರ್ವಹಣೆಗಾಗಿ IoC ಕಂಟೇನರ್ ಏಕೀಕರಣ
+- **Async/Await ಮಾದರಿಗಳು**: ಸರಿಯಾದ ಸಂಪನ್ಮೂಲ ನಿರ್ವಹಣೆಯೊಂದಿಗೆ ತಡೆಯದ ಟೂಲ್ ಕಾರ್ಯಗತಗೊಳಿಸುವಿಕೆ
+- **ರಚನಾತ್ಮಕ ಲಾಗಿಂಗ್**: ಟೂಲ್ ಕಾರ್ಯಗತಗೊಳಿಸುವಿಕೆಯ ಮೇಲ್ವಿಚಾರಣೆಗಾಗಿ ಅಂತರ್ನಿರ್ಮಿತ ಲಾಗಿಂಗ್ ಏಕೀಕರಣ
 
-### ಉತ್ಪಾದನಾ-ಸಿದ್ಧ ಮಾದರಿಗಳು
+### ಉತ್ಪಾದನೆಗೆ ಸಿದ್ಧವಾದ ಮಾದರಿಗಳು
 
-- **ಎಕ್ಸೆಪ್ಷನ್ ಹ್ಯಾಂಡ್ಲಿಂಗ್**: ಟೈಪ್ಡ್ ಎಕ್ಸೆಪ್ಷನ್‌ಗಳೊಂದಿಗೆ ಸಮಗ್ರ ದೋಷ ನಿರ್ವಹಣೆ
-- **ಸಂಪತ್ತು ನಿರ್ವಹಣೆ**: ಸರಿಯಾದ ಡಿಸ್ಪೋಸಲ್ ಮಾದರಿಗಳು ಮತ್ತು ಮೆಮೊರಿ ನಿರ್ವಹಣೆ
-- **ಪ್ರದರ್ಶನ ಮೇಲ್ವಿಚಾರಣೆ**: ಅಂತರ್ನಿಹಿತ ಮೆಟ್ರಿಕ್‌ಗಳು ಮತ್ತು ಕಾರ್ಯಕ್ಷಮತೆ ಕೌಂಟರ್‌ಗಳು
-- **ಕಾನ್ಫಿಗರೇಶನ್ ನಿರ್ವಹಣೆ**: ಮಾನ್ಯತೆಯೊಂದಿಗೆ ಟೈಪ್-ಸೇಫ್ ಕಾನ್ಫಿಗರೇಶನ್
+- **ಎಕ್ಸೆಪ್ಶನ್ ನಿರ್ವಹಣೆ**: ಟೈಪ್ ಮಾಡಿದ ಎಕ್ಸೆಪ್ಶನ್‌ಗಳೊಂದಿಗೆ ಸಮಗ್ರ ದೋಷ ನಿರ್ವಹಣೆ
+- **ಸಂಪನ್ಮೂಲ ನಿರ್ವಹಣೆ**: ಸೂಕ್ತವಾದ ಡಿಸ್ಪೋಸಲ್ ಮಾದರಿಗಳು ಮತ್ತು ಮೆಮೊರಿ ನಿರ್ವಹಣೆ
+- **ಕಾರ್ಯಕ್ಷಮತೆ ಮೇಲ್ವಿಚಾರಣೆ**: ಅಂತರ್ನಿರ್ಮಿತ ಮೆಟ್ರಿಕ್‌ಗಳು ಮತ್ತು ಕಾರ್ಯಕ್ಷಮತೆ ಕೌಂಟರ್‌ಗಳು
+- **ಕಾನ್ಫಿಗರೇಶನ್ ನಿರ್ವಹಣೆ**: ಮಾನ್ಯೀಕರಣದೊಂದಿಗೆ ಟೈಪ್-ಸೇಫ್ ಕಾನ್ಫಿಗರೇಶನ್
 
 ## 🔧 ತಾಂತ್ರಿಕ ಆರ್ಕಿಟೆಕ್ಚರ್
 
-### ಕೋರ್ .NET ಸಾಧನ ಘಟಕಗಳು
+### ಕೋರ್ .NET ಟೂಲ್ ಘಟಕಗಳು
 
-- **Microsoft.Extensions.AI**: ಏಕೀಕೃತ ಸಾಧನ ಅಬ್ಸ್ಟ್ರಾಕ್ಷನ್ ಲೇಯರ್
-- **Microsoft.Agents.AI**: ಎಂಟರ್‌ಪ್ರೈಸ್-ಗ್ರೇಡ್ ಸಾಧನ ಸಂಯೋಜನೆ
-- **GitHub ಮಾದರಿಗಳ ಏಕೀಕರಣ**: ಹೈ-ಪರ್ಫಾರ್ಮೆನ್ಸ್ API ಕ್ಲೈಂಟ್ ಸಂಪರ್ಕ ಪೂಲಿಂಗ್‌ನೊಂದಿಗೆ
+- **Microsoft.Extensions.AI**: ಏಕೀಕೃತ ಟೂಲ್ ಅಮೂರ್ತೀಕರಣ ಪದರ
+- **Microsoft.Agents.AI**: ಎಂಟರ್‌ಪ್ರೈಸ್-ಮಟ್ಟದ ಟೂಲ್ ಆರ್ಕೆಸ್ಟ್ರೇಷನ್
+- **Microsoft Foundry (Responses API)**: ಕನೆಕ್ಷನ್ ಪೂಲಿಂಗ್ ಹೊಂದಿರುವ ಉನ್ನತ-ಕಾರ್ಯಕ್ಷಮತೆಯ API ಕ್ಲೈಂಟ್
 
-### ಸಾಧನ ಕಾರ್ಯಗತಗೊಳನೆ ಪೈಪ್‌ಲೈನ್
+### ಟೂಲ್ ಕಾರ್ಯಗತಗೊಳಿಸುವಿಕೆ ಪೈಪ್‌ಲೈನ್
 
 ```mermaid
 graph LR
-    A[ಬಳಕೆದಾರ ವಿನಂತಿ] --> B[ಏಜೆಂಟ್ ವಿಶ್ಲೇಷಣೆ]
-    B --> C[ಉಪಕರಣ ಆಯ್ಕೆ]
-    C --> D[ಪ್ರಕಾರ ಮಾನ್ಯತೆ]
-    B --> E[ಪ್ಯಾರಾಮೀಟರ್ ಬೈಂಡಿಂಗ್]
-    E --> F[ಉಪಕರಣ ಕಾರ್ಯಗತಗೊಳಣೆ]
+    A[User Request] --> B[Agent Analysis]
+    B --> C[Tool Selection]
+    C --> D[Type Validation]
+    B --> E[Parameter Binding]
+    E --> F[Tool Execution]
     C --> F
-    F --> G[ಫಲಿತಾಂಶ ಪ್ರಕ್ರಿಯೆ]
+    F --> G[Result Processing]
     D --> G
-    G --> H[ಪ್ರತಿಕ್ರಿಯೆ]
+    G --> H[Response]
 ```
-## 🛠️ ಸಾಧನ ವರ್ಗಗಳು ಮತ್ತು ಮಾದರಿಗಳು
 
-### 1. **ಡೇಟಾ ಪ್ರೊಸೆಸಿಂಗ್ ಸಾಧನಗಳು**
+## 🛠️ ಟೂಲ್ ವರ್ಗಗಳು ಮತ್ತು ಮಾದರಿಗಳು
 
-- **ಇನ್‌ಪುಟ್ ಮಾನ್ಯತೆ**: ಡೇಟಾ ಅನೋಟೇಶನ್‌ಗಳೊಂದಿಗೆ ಬಲವಾದ ಟೈಪಿಂಗ್
-- **ರೂಪಾಂತರ ಕಾರ್ಯಾಚರಣೆಗಳು**: ಟೈಪ್-ಸೇಫ್ ಡೇಟಾ ಪರಿವರ್ತನೆ ಮತ್ತು ಸ್ವರೂಪೀಕರಣ
-- **ವ್ಯವಹಾರ ಲಾಜಿಕ್**: ಡೊಮೈನ್-ನಿರ್ದಿಷ್ಟ ಲೆಕ್ಕಾಚಾರ ಮತ್ತು ವಿಶ್ಲೇಷಣೆ ಸಾಧನಗಳು
-- **ಔಟ್‌ಪುಟ್ ಸ್ವರೂಪೀಕರಣ**: ಸಂರಚಿತ ಪ್ರತಿಕ್ರಿಯೆ ತಯಾರಿಕೆ
+### 1. **ಡೇಟಾ ಸಂಸ್ಕರಣಾ ಟೂಲ್‌ಗಳು**
 
-### 2. **ಏಕೀಕರಣ ಸಾಧನಗಳು**
+- **ಇನ್‌ಪುಟ್ ಮಾನ್ಯೀಕರಣ**: ಡೇಟಾ ಆನೋಟೇಶನ್‌ಗಳೊಂದಿಗೆ ಸ್ಟ್ರಾಂಗ್ ಟೈಪಿಂಗ್
+- **ರೂಪಾಂತರ ಕಾರ್ಯಾಚರಣೆಗಳು**: ಟೈಪ್-ಸೇಫ್ ಡೇಟಾ ಪರಿವರ್ತನೆ ಮತ್ತು ಫಾರ್ಮ್ಯಾಟಿಂಗ್
+- **ವ್ಯವಹಾರ ತರ್ಕ**: ಡೊಮೇನ್-ನಿರ್ದಿಷ್ಟ ಲೆಕ್ಕಾಚಾರ ಮತ್ತು ವಿಶ್ಲೇಷಣಾ ಟೂಲ್‌ಗಳು
+- **ಔಟ್‌ಪುಟ್ ಫಾರ್ಮ್ಯಾಟಿಂಗ್**: ರಚನಾತ್ಮಕ ಪ್ರತಿಕ್ರಿಯೆ ರಚನೆ
 
-- **API ಕನೆಕ್ಟರ್‌ಗಳು**: RESTful ಸೇವಾ ಏಕೀಕರಣ HttpClient ನೊಂದಿಗೆ
-- **ಡೇಟಾಬೇಸ್ ಸಾಧನಗಳು**: ಡೇಟಾ ಪ್ರವೇಶಕ್ಕಾಗಿ Entity Framework ಏಕೀಕರಣ
-- **ಫೈಲ್ ಕಾರ್ಯಾಚರಣೆಗಳು**: ಮಾನ್ಯತೆಯೊಂದಿಗೆ ಸುರಕ್ಷಿತ ಫೈಲ್ ಸಿಸ್ಟಮ್ ಕಾರ್ಯಾಚರಣೆಗಳು
-- **ಬಾಹ್ಯ ಸೇವೆಗಳು**: ತೃತೀಯ-ಪಕ್ಷ ಸೇವಾ ಏಕೀಕರಣ ಮಾದರಿಗಳು
+### 2. **ಏಕೀಕರಣ ಟೂಲ್‌ಗಳು** 
 
-### 3. **ಉಪಯುಕ್ತ ಸಾಧನಗಳು**
+- **API ಕನೆಕ್ಟರ್‌ಗಳು**: HttpClient ಬಳಸಿ RESTful ಸೇವೆಗಳ ಏಕೀಕರಣ
+- **ಡೇಟಾಬೇಸ್ ಟೂಲ್‌ಗಳು**: ಡೇಟಾ ಪ್ರವೇಶಕ್ಕಾಗಿ Entity Framework ಏಕೀಕರಣ
+- **ಫೈಲ್ ಕಾರ್ಯಾಚರಣೆಗಳು**: ಮಾನ್ಯೀಕರಣದೊಂದಿಗೆ ಸುರಕ್ಷಿತ ಫೈಲ್ ಸಿಸ್ಟಮ್ ಕಾರ್ಯಾಚರಣೆಗಳು
+- **ಬಾಹ್ಯ ಸೇವೆಗಳು**: ತೃತೀಯ-ಪಕ್ಷದ ಸೇವೆಗಳ ಏಕೀಕರಣ ಮಾದರಿಗಳು
 
-- **ಪಠ್ಯ ಪ್ರೊಸೆಸಿಂಗ್**: ಸ್ಟ್ರಿಂಗ್ ಮ್ಯಾನಿಪುಲೇಶನ್ ಮತ್ತು ಸ್ವರೂಪೀಕರಣ ಉಪಯುಕ್ತತೆಗಳು
-- **ದಿನಾಂಕ/ಸಮಯ ಕಾರ್ಯಾಚರಣೆಗಳು**: ಸಂಸ್ಕೃತಿ-ಜಾಗೃತ ದಿನಾಂಕ/ಸಮಯ ಲೆಕ್ಕಾಚಾರ
-- **ಗಣಿತ ಸಾಧನಗಳು**: ನಿಖರ ಲೆಕ್ಕಾಚಾರ ಮತ್ತು ಅಂಕಿ-ಅಂಶ ಕಾರ್ಯಾಚರಣೆಗಳು
-- **ಮಾನ್ಯತೆ ಸಾಧನಗಳು**: ವ್ಯವಹಾರ ನಿಯಮ ಮಾನ್ಯತೆ ಮತ್ತು ಡೇಟಾ ಪರಿಶೀಲನೆ
+### 3. **ಯುಟಿಲಿಟಿ ಟೂಲ್‌ಗಳು**
 
-ಎಂಟರ್‌ಪ್ರೈಸ್-ಗ್ರೇಡ್ ಏಜೆಂಟ್‌ಗಳನ್ನು ಬಲವಾದ, ಟೈಪ್-ಸೇಫ್ ಸಾಧನ ಸಾಮರ್ಥ್ಯಗಳೊಂದಿಗೆ .NET ನಲ್ಲಿ ನಿರ್ಮಿಸಲು ಸಿದ್ಧವೇ? ಬನ್ನಿ, ವೃತ್ತಿಪರ-ಗ್ರೇಡ್ ಪರಿಹಾರಗಳನ್ನು ಆರ್ಕಿಟೆಕ್ಟ್ ಮಾಡೋಣ! 🏢⚡
+- **ಪಠ್ಯ ಸಂಸ್ಕರಣೆ**: ಸ್ಟ್ರಿಂಗ್ ಬದಲಾವಣೆ ಮತ್ತು ಫಾರ್ಮ್ಯಾಟಿಂಗ್ ಯುಟಿಲಿಟಿಗಳು
+- **ದಿನಾಂಕ/ಸಮಯ ಕಾರ್ಯಾಚರಣೆಗಳು**: ಸಂಸ್ಕೃತಿ-ಸಂವೇದಿ ದಿನಾಂಕ/ಸಮಯ ಲೆಕ್ಕಾಚಾರಗಳು
+- **ಗಣಿತದ ಟೂಲ್‌ಗಳು**: ನಿಖರ ಲೆಕ್ಕಾಚಾರಗಳು ಮತ್ತು ಸಂಖ್ಯಾಶಾಸ್ತ್ರೀಯ ಕಾರ್ಯಾಚರಣೆಗಳು
+- **ಮಾನ್ಯೀಕರಣ ಟೂಲ್‌ಗಳು**: ವ್ಯವಹಾರ ನಿಯಮಗಳ ಮಾನ್ಯೀಕರಣ ಮತ್ತು ಡೇಟಾ ಪರಿಶೀಲನೆ
 
-## 🚀 ಪ್ರಾರಂಭಿಸೋಣ
+.NET ನಲ್ಲಿ ಶಕ್ತಿಯುತ, ಟೈಪ್-ಸೇಫ್ ಟೂಲ್ ಸಾಮರ್ಥ್ಯಗಳಿರುವ ಎಂಟರ್‌ಪ್ರೈಸ್-ಮಟ್ಟದ ಏಜೆಂಟ್‌ಗಳನ್ನು ನಿರ್ಮಿಸಲು ಸಿದ್ಧರಿದ್ದೀರಾ? ಕೆಲವು ವೃತ್ತಿಪರ-ಮಟ್ಟದ ಪರಿಹಾರಗಳನ್ನು ವಿನ್ಯಾಸಗೊಳಿಸೋಣ! 🏢⚡
+
+## 🚀 ಪ್ರಾರಂಭಿಸುವುದು
+
+ಈ ಮಾದರಿಯಲ್ಲಿರುವ ಏಜೆಂಟ್‌ಗಳು ಪ್ರಕ್ರಿಯೆಯೊಳಗೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತವೆ. ಮಾದರಿ ನಿರ್ಣಯಕ್ಕಾಗಿ ಅವು ಪ್ರಾಜೆಕ್ಟ್ Responses API ಅನ್ನು ಕರೆಯುತ್ತವೆ; ಅವು Foundry ನಲ್ಲಿ ನೋಂದಾಯಿತ ಏಜೆಂಟ್ ಆವೃತ್ತಿಗಳಲ್ಲ. ಪಿನ್ ಮಾಡಲಾದ SDK ಪ್ಯಾಕೇಜ್‌ಗಳು ಕೆಲವು Responses ಮತ್ತು ಟೂಲ್ ಪ್ರಕಾರಗಳನ್ನು ಪ್ರಯೋಗಾತ್ಮಕವೆಂದು ಗುರುತಿಸುತ್ತವೆ; ಉದಾಹರಣೆಗಳು ಆ ಡಯಾಗ್ನೋಸ್ಟಿಕ್‌ಗಳಿಗೆ ಸ್ಪಷ್ಟವಾಗಿ ಒಪ್ಪಿಗೆ ಸೂಚಿಸುತ್ತವೆ.
 
 ### ಪೂರ್ವಾಪೇಕ್ಷಿತಗಳು
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) ಅಥವಾ ಹೆಚ್ಚಿನದು
-- [GitHub ಮಾದರಿಗಳ API ಪ್ರವೇಶ ಟೋಕನ್](https://docs.github.com/github-models/github-models-at-scale/using-your-own-api-keys-in-github-models)
+- Microsoft Foundry ಪ್ರಾಜೆಕ್ಟ್ ಮತ್ತು Responses-ಸಾಮರ್ಥ್ಯವುಳ್ಳ ಮಾದರಿ ಡಿಪ್ಲಾಯ್‌ಮೆಂಟ್ ಹೊಂದಿರುವ [Azure ಚಂದಾದಾರಿಕೆ](https://azure.microsoft.com/free/)
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — `az login` ಬಳಸಿ ಸೈನ್ ಇನ್ ಮಾಡಿ
 
-### ಅಗತ್ಯವಿರುವ ಪರಿಸರ ವ್ಯತ್ಯಾಸಗಳು
+### ಅಗತ್ಯವಿರುವ ಪರಿಸರ ವೇರಿಯೇಬಲ್‌ಗಳು
 
 ```bash
-# ಝೆಡ್‌ಎಸ್‌ಎಚ್/ಬ್ಯಾಶ್
-export GH_TOKEN=<your_github_token>
-export GH_ENDPOINT=https://models.github.ai/inference
-export GH_MODEL_ID=openai/gpt-5-mini
+# zsh/bash
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ```powershell
-# ಪವರ್‌ಶೆಲ್
-$env:GH_TOKEN = "<your_github_token>"
-$env:GH_ENDPOINT = "https://models.github.ai/inference"
-$env:GH_MODEL_ID = "openai/gpt-5-mini"
+# PowerShell
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ### ಮಾದರಿ ಕೋಡ್
@@ -113,140 +119,11 @@ chmod +x ./04-dotnet-agent-framework.cs
 dotnet run ./04-dotnet-agent-framework.cs
 ```
 
-ಪೂರ್ಣ ಕೋಡ್‌ಗಾಗಿ [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) ನೋಡಿ.
-
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-
-using System.ClientModel;
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using OpenAI;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Extract configuration from environment variables
-// Retrieve the GitHub Models API endpoint, defaults to https://models.github.ai/inference if not specified
-// Retrieve the model ID, defaults to openai/gpt-5-mini if not specified
-// Retrieve the GitHub token for authentication, throws exception if not specified
-var github_endpoint = Environment.GetEnvironmentVariable("GH_ENDPOINT") ?? "https://models.github.ai/inference";
-var github_model_id = Environment.GetEnvironmentVariable("GH_MODEL_ID") ?? "openai/gpt-5-mini";
-var github_token = Environment.GetEnvironmentVariable("GH_TOKEN") ?? throw new InvalidOperationException("GH_TOKEN is not set.");
-
-// Configure OpenAI Client Options
-// Create configuration options to point to GitHub Models endpoint
-// This redirects OpenAI client calls to GitHub's model inference service
-var openAIOptions = new OpenAIClientOptions()
-{
-    Endpoint = new Uri(github_endpoint)
-};
-
-// Initialize OpenAI Client with GitHub Models Configuration
-// Create OpenAI client using GitHub token for authentication
-// Configure it to use GitHub Models endpoint instead of OpenAI directly
-var openAIClient = new OpenAIClient(new ApiKeyCredential(github_token), openAIOptions);
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Initialize complete agent pipeline: OpenAI client → Chat client → AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = openAIClient
-    .GetChatClient(github_model_id)
-    .CreateAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Thread for Context Management
-// Initialize a new conversation thread to maintain context across multiple interactions
-// Threads enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-AgentThread thread = agent.GetNewThread();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the thread parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation threads and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
+ಸಂಪೂರ್ಣ ಕೋಡ್‌ಗಾಗಿ [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) ನೋಡಿ.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ಅಸಮೀಕ್ಷೆ**:  
-ಈ ದಾಖಲೆ AI ಅನುವಾದ ಸೇವೆ [Co-op Translator](https://github.com/Azure/co-op-translator) ಬಳಸಿ ಅನುವಾದಿಸಲಾಗಿದೆ. ನಾವು ಖಚಿತತೆಯನ್ನು ಸಾಧಿಸಲು ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೂ, ದಯವಿಟ್ಟು ಗಮನಿಸಿ, ಸ್ವಯಂಚಾಲಿತ ಅನುವಾದಗಳಲ್ಲಿ ದೋಷಗಳು ಅಥವಾ ಅಸಮರ್ಪಕತೆಗಳು ಇರಬಹುದು. ಮೂಲ ಭಾಷೆಯಲ್ಲಿರುವ ಮೂಲ ದಾಖಲೆ ಪ್ರಾಮಾಣಿಕ ಮೂಲವೆಂದು ಪರಿಗಣಿಸಬೇಕು. ಪ್ರಮುಖ ಮಾಹಿತಿಗಾಗಿ, ವೃತ್ತಿಪರ ಮಾನವ ಅನುವಾದವನ್ನು ಶಿಫಾರಸು ಮಾಡಲಾಗುತ್ತದೆ. ಈ ಅನುವಾದದ ಬಳಕೆಯಿಂದ ಉಂಟಾಗುವ ಯಾವುದೇ ತಪ್ಪುಅರ್ಥಗಳು ಅಥವಾ ತಪ್ಪುಅನುವಾದಗಳಿಗೆ ನಾವು ಹೊಣೆಗಾರರಾಗುವುದಿಲ್ಲ.
+**ಅಸ್ವೀಕಾರ**:
+ಈ ದಸ್ತಾವೇಜು AI ಅನುವಾದ ಸೇವೆ [Co-op Translator](https://github.com/Azure/co-op-translator) ಬಳಸಿ ಅನುವಾದಿಸಲಾಗಿದೆ. ನಾವು ನಿಖರತೆಯನ್ನು ಸಾಧಿಸಲು ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೂ, ದಯವಿಟ್ಟು ಗಮನಿಸಿ, ಸ್ವಯಂಚಾಲಿತ ಅನುವಾದಗಳಲ್ಲಿ ದೋಷಗಳು ಅಥವಾ ಅಸಡ್ಡೆಗಳು ಇರಬಹುದು. ಮೂಲ ಭಾಷೆಯಲ್ಲಿರುವ ಮೂಲ ದಸ್ತಾವೇಜು ಪ್ರಾಮಾಣಿಕ ಮೂಲವೆಂದು ಪರಿಗಣಿಸಬೇಕು. ಪ್ರಮುಖ ಮಾಹಿತಿಗಾಗಿ, ವೃತ್ತಿಪರ ಮಾನವ ಅನುವಾದವನ್ನು ಶಿಫಾರಸು ಮಾಡಲಾಗುತ್ತದೆ. ಈ ಅನುವಾದವನ್ನು ಬಳಸುವ ಮೂಲಕ ಉಂಟಾಗುವ ಯಾವುದೇ ತಪ್ಪು ಅರ್ಥಗಳ ಅಥವಾ ತಪ್ಪು ವ್ಯಾಖ್ಯಾನಗಳ ಬಗ್ಗೆ ನಾವು ಹೊಣೆಗಾರರಲ್ಲ.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

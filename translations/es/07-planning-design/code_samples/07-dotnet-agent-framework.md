@@ -1,31 +1,35 @@
-# 🎯 Planificación y Patrones de Diseño con Modelos de GitHub (.NET)
+# 🎯 Patrones de planificación y diseño con Microsoft Foundry (API de respuestas) (.NET)
 
-## 📋 Objetivos de Aprendizaje
+## 📋 Objetivos de aprendizaje
 
-Este cuaderno demuestra patrones de planificación y diseño de nivel empresarial para construir agentes inteligentes utilizando el Microsoft Agent Framework en .NET con Modelos de GitHub. Aprenderás a crear agentes que puedan descomponer problemas complejos, planificar soluciones de múltiples pasos y ejecutar flujos de trabajo sofisticados con las características empresariales de .NET.
+Este cuaderno demuestra patrones de planificación y diseño de nivel empresarial para crear agentes inteligentes con Microsoft Agent Framework en .NET y Microsoft Foundry (Responses API). Aprenderás a crear agentes capaces de descomponer problemas complejos, planificar soluciones de varios pasos y ejecutar flujos de trabajo sofisticados con las características empresariales de .NET.
 
-## ⚙️ Prerrequisitos y Configuración
+## ⚙️ Requisitos previos y configuración
 
-**Entorno de Desarrollo:**
-- SDK de .NET 9.0 o superior
-- Visual Studio 2022 o VS Code con la extensión de C#
-- Acceso a la API de Modelos de GitHub
+Los agentes de esta ejecución de ejemplo se ejecutan en proceso. Llaman a la API de Responses del proyecto para la inferencia del modelo; no son versiones de agente registradas en Foundry. Los paquetes SDK fijados marcan algunos tipos de Responses y herramientas como experimentales; los ejemplos optan explícitamente por habilitar esos diagnósticos.
 
-**Dependencias Requeridas:**
+**Entorno de desarrollo:**
+- SDK de .NET 10 o superior
+- Visual Studio con compatibilidad con .NET 10 o VS Code con la extensión de C#
+- Una suscripción de Azure con un proyecto de Microsoft Foundry y una implementación de modelo compatible con Responses
+- La CLI de Azure: inicia sesión con `az login`
+
+**Dependencias requeridas:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="9.9.0" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="9.9.0-preview.1.25458.4" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Configuración del Entorno (archivo .env):**
+**Configuración del entorno (archivo .env):**
 ```env
-GITHUB_TOKEN=your_github_personal_access_token
-GITHUB_ENDPOINT=https://models.inference.ai.azure.com
-GITHUB_MODEL_ID=gpt-4o-mini
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-## Ejecución del Código
+## Ejecutar el código
 
 Esta lección incluye una implementación de aplicación de archivo único en .NET. Para ejecutarla:
 
@@ -37,27 +41,27 @@ chmod +x 07-dotnet-agent-framework.cs
 ./07-dotnet-agent-framework.cs
 ```
 
-O utiliza el comando dotnet run:
+O use el comando dotnet run:
 
 ```bash
 dotnet run 07-dotnet-agent-framework.cs
 ```
 
-## Implementación del Código
+## Implementación del código
 
 La implementación completa está disponible en `07-dotnet-agent-framework.cs`, que demuestra:
 
-- Carga de configuración del entorno con DotNetEnv
-- Configuración del cliente OpenAI para Modelos de GitHub
+- Carga de la configuración del entorno con DotNetEnv
+- Configuración del cliente de Microsoft Foundry y creación de un agente de IA usando `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
 - Definición de modelos de datos estructurados (Plan y TravelPlan) con serialización JSON
-- Creación de un agente de IA con salida estructurada utilizando un esquema JSON
-- Ejecución de solicitudes de planificación con respuestas de tipo seguro
+- Creación de un agente de IA con salida estructurada mediante un esquema JSON
+- Ejecución de solicitudes de planificación con respuestas seguras en cuanto a tipos
 
-## Conceptos Clave
+## Conceptos clave
 
-### Planificación Estructurada con Modelos de Tipo Seguro
+### Planificación estructurada con modelos seguros en tipo
 
-El agente utiliza clases de C# para definir la estructura de las salidas de planificación:
+El agente utiliza clases C# para definir la estructura de las salidas de planificación:
 
 ```csharp
 public class Plan
@@ -79,39 +83,46 @@ public class TravelPlan
 }
 ```
 
-### Esquema JSON para Salidas Estructuradas
+### Esquema JSON para salidas estructuradas
 
 El agente está configurado para devolver respuestas que coincidan con el esquema TravelPlan:
 
 ```csharp
-ChatClientAgentOptions agentOptions = new(name: AGENT_NAME, instructions: AGENT_INSTRUCTIONS)
+ChatClientAgentOptions agentOptions = new()
 {
+    Name = AGENT_NAME,
     ChatOptions = new()
     {
+        Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
-            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
+            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan), inferenceOptions: new()
+            {
+                TransformOptions = new() { DisallowAdditionalProperties = true, RequireAllProperties = true }
+            }),
             schemaName: "TravelPlan",
             schemaDescription: "Travel Plan with main_task and subtasks")
     }
 };
 ```
 
-### Instrucciones del Agente de Planificación
+### Instrucciones del agente de planificación
 
-El agente actúa como coordinador, delegando tareas a sub-agentes especializados:
+El planificador recibe sus instrucciones de enrutamiento a través de `ChatOptions.Instructions` y las usa para asignar subtareas a los agentes enumerados a continuación.
 
-- FlightBooking: Para reservar vuelos y proporcionar información sobre vuelos
-- HotelBooking: Para reservar hoteles y proporcionar información sobre hoteles
-- CarRental: Para reservar autos y proporcionar información sobre alquiler de autos
+- FlightBooking: Para reservar vuelos y proporcionar información de vuelos
+- HotelBooking: Para reservar hoteles y proporcionar información de hoteles
+- CarRental: Para reservar autos y proporcionar información de alquiler de autos
 - ActivitiesBooking: Para reservar actividades y proporcionar información sobre actividades
 - DestinationInfo: Para proporcionar información sobre destinos
 - DefaultAgent: Para manejar solicitudes generales
 
-## Salida Esperada
+## Salida esperada
 
 Cuando ejecutes el agente con una solicitud de planificación de viaje, analizará la solicitud y generará un plan estructurado con asignaciones de tareas apropiadas a agentes especializados, formateado como JSON conforme al esquema TravelPlan.
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por lograr precisión, tenga en cuenta que las traducciones automáticas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que surjan del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

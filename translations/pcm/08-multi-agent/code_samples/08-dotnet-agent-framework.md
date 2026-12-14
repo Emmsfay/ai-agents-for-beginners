@@ -2,37 +2,44 @@
 
 ## 📋 Wetin You Go Learn
 
-Dis notebook go show you how to build beta enterprise-level multi-agent systems wey dey use Microsoft Agent Framework for .NET with GitHub Models. You go sabi how to arrange many specialized agents wey dey work together through structured workflows, dey use .NET enterprise features for solutions wey fit production.
+Dis notebook dey show how to build sophisticated enterprise-grade multi-agent systems wit Microsoft Agent Framework for .NET and Microsoft Foundry (Responses API). You go learn how to coordinate plenty specialized agents wey dey work together through structured workflows, while you dey use .NET enterprise features to build solutions wey ready for production.
 
-**Enterprise Multi-Agent Things We Go Build:**
-- 👥 **Agent Collaboration**: Type-safe agent coordination wey get compile-time validation
-- 🔄 **Workflow Orchestration**: Declarative workflow definition wey dey use .NET async patterns
+**Enterprise Multi-Agent Skills Wey You Go Build:**
+- 👥 **Agent Collaboration**: Type-safe agent coordination wit compile-time validation
+- 🔄 **Workflow Orchestration**: Declarative workflow definition wit .NET async patterns
 - 🎭 **Role Specialization**: Strongly-typed agent personalities and expertise domains
-- 🏢 **Enterprise Integration**: Production-ready patterns wey get monitoring and error handling
+- 🏢 **Enterprise Integration**: Production-ready patterns wit monitoring and error handling
 
 ## ⚙️ Wetin You Need & Setup
 
-**Development Environment:**
-- .NET 9.0 SDK or higher
-- Visual Studio 2022 or VS Code wey get C# extension
-- Azure subscription (for persistent agents)
+Di agents for dis sample dey run inside di process. Dem dey call di project Responses API to run model inference; dem no be agent versions wey dem register for Foundry. Di pinned SDK packages mark some Responses and tool types as experimental; di examples explicitly opt in to those diagnostics.
 
-**NuGet Packages We You Go Need:**
+**Development Environment:**
+- .NET 10 SDK or higher
+- Visual Studio wey support .NET 10 or VS Code wit C# extension
+- Microsoft Foundry project wey get Responses-capable model deployment; sign in wit `az login`
+
+**NuGet Packages Wey You Need:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="9.9.0" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.4" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="Microsoft.Extensions.AI" Version="9.8.0" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="9.9.0-preview.1.25458.4" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
+```
+
+**Environment configuration** (shell variables or one untracked `.env`):
+
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
 ## Code Sample
 
-The full working code for dis lesson dey inside the C# file wey follow am: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+You fit find di complete working code for dis lesson for di C# file wey dey come wit am: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
 
-To run the sample:
+To run di sample:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -42,7 +49,7 @@ chmod +x 08-dotnet-agent-framework.cs
 ./08-dotnet-agent-framework.cs
 ```
 
-Or if you wan use the .NET CLI:
+Or use .NET CLI:
 
 ```bash
 dotnet run 08-dotnet-agent-framework.cs
@@ -50,29 +57,29 @@ dotnet run 08-dotnet-agent-framework.cs
 
 ## Wetin Dis Sample Dey Show
 
-Dis multi-agent workflow system dey create one hotel travel recommendation service wey get two specialized agents:
+Dis multi-agent workflow system dey create hotel travel recommendation service wit two specialized agents:
 
-1. **FrontDesk Agent**: Na travel agent wey dey give activity and location recommendations
-2. **Concierge Agent**: E dey check recommendations to make sure say dem dey authentic and no be touristy experiences
+1. **FrontDesk Agent**: Travel agent wey dey recommend activities and places
+2. **Concierge Agent**: Dey review recommendations to make sure say di experiences dey authentic and no be tourist traps
 
-How dem agents dey work together for workflow na like dis:
-- FrontDesk agent go first collect the travel request
-- Concierge agent go review and refine the recommendation
-- Workflow go dey stream responses as e dey happen
+Di agents dey work together for one workflow wey:
+- Di FrontDesk agent dey receive di first travel request
+- Di Concierge agent dey review and improve di recommendation
+- Di workflow dey send responses as dem dey happen
 
-## Key Concepts
+## Main Ideas
 
 ### Agent Coordination
-Dis sample dey show type-safe agent coordination wey dey use Microsoft Agent Framework with compile-time validation.
+Di sample dey show type-safe agent coordination wey dey use Microsoft Agent Framework wit compile-time validation.
 
 ### Workflow Orchestration
-E dey use declarative workflow definition wey dey use .NET async patterns to connect many agents for pipeline.
+E dey use declarative workflow definition wit .NET async patterns to connect plenty agents for one pipeline.
 
 ### Streaming Responses
-E dey implement real-time streaming of agent responses wey dey use async enumerables and event-driven architecture.
+E dey stream agent responses for real time wit async enumerables and event-driven architecture.
 
 ### Enterprise Integration
-E dey show production-ready patterns wey include:
+E dey show patterns wey ready for production, including:
 - Environment variable configuration
 - Secure credential management
 - Error handling
@@ -81,6 +88,6 @@ E dey show production-ready patterns wey include:
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am accurate, abeg sabi say machine translation fit get mistake or no dey correct well. Di original dokyument wey dey for im native language na di main source wey you go trust. For important information, e better make professional human translation dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

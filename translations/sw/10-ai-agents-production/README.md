@@ -1,72 +1,72 @@
-# Wakala za AI Katika Uzalishaji: Ufuatiliaji & Tathmini
+# Mawakala wa AI katika Mazingira ya Uzalishaji: Ufuatiliaji na Tathmini
 
-[![Wakala za AI Katika Uzalishaji](../../../translated_images/sw/lesson-10-thumbnail.2b79a30773db093e.webp)](https://youtu.be/l4TP6IyJxmQ?si=reGOyeqjxFevyDq9)
+[![Mawakala wa AI katika Mazingira ya Uzalishaji](../../../translated_images/sw/lesson-10-thumbnail.2b79a30773db093e.webp)](https://youtu.be/l4TP6IyJxmQ?si=reGOyeqjxFevyDq9)
 
-Wakati wakala za AI zinavyohamia kutoka mifano ya majaribio kuelekea matumizi halisi ya ulimwengu, uwezo wa kuelewa tabia zao, kufuatilia utendakazi wao, na kutathmini kwa mfumo matokeo yao unakuwa muhimu.
+Mawakala wa AI wanapohama kutoka kwenye mifano ya majaribio hadi kwenye programu za ulimwengu halisi, uwezo wa kuelewa tabia zao, kufuatilia utendaji wao na kutathmini matokeo yao kwa utaratibu huwa muhimu.
 
 ## Malengo ya Kujifunza
 
-Baada ya kukamilisha somo hili, utajua/utaelewa:
-- Misingi ya ufuatiliaji (observability) na tathmini ya wakala
-- Mbinu za kuboresha utendakazi, gharama, na ufanisi wa wakala
-- Nini na jinsi ya kutathmini wakala wako wa AI kwa mfumo
-- Jinsi ya kudhibiti gharama wakati wa kupeleka wakala wa AI uzalishaji
-- Jinsi ya kuweka vyombo vya ufuatiliaji kwa wakala uliotengenezwa kwa Microsoft Agent Framework
+Baada ya kukamilisha somo hili, utaweza/kuelewa:
+- Dhana kuu za ufuatiliaji na tathmini ya mawakala
+- Mbinu za kuboresha utendaji, gharama na ufanisi wa mawakala
+- Nini cha kutathmini kuhusu mawakala wako wa AI na jinsi ya kufanya tathmini hiyo kwa utaratibu
+- Jinsi ya kudhibiti gharama unapoweka mawakala wa AI kwenye mazingira ya uzalishaji
+- Jinsi ya kuongeza ufuatiliaji kwa mawakala walioundwa kwa Microsoft Agent Framework
 
-Lengo ni kukupa maarifa ya kubadilisha wakala wako "sanduku jeusi" kuwa mifumo iliyo wazi, inayoweza kusimamiwa, na kuaminika.
+Lengo ni kukupa maarifa ya kubadilisha mawakala wako wa “kisanduku cheusi” kuwa mifumo iliyo wazi, inayoweza kudhibitiwa na kutegemewa.
 
-_**Kumbuka:** Ni muhimu kupeleka Wakala wa AI ambao ni salama na wa kuaminika. Angalia pia somo la [Kujenga Wakala wa AI wa Kuaminika](./06-building-trustworthy-agents/README.md)._
+_**Kumbuka:** Ni muhimu kuweka Mawakala wa AI walio salama na wanaoaminika. Angalia pia somo la [Kuunda Mawakala wa AI Wanaoaminika](../06-building-trustworthy-agents/README.md) pia._
 
-## Traces and Spans
+## Mifuatano ya Ufuatiliaji na Vipindi
 
-Vifaa vya ufuatiliaji kama [Langfuse](https://langfuse.com/) au [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-azure-ai-foundry) kawaida huwakilisha utekelezaji wa wakala kama traces na spans.
+Zana za ufuatiliaji kama vile [Langfuse](https://langfuse.com/) au [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/what-is-foundry) kwa kawaida huwakilisha utekelezaji wa wakala kama mifuatano ya ufuatiliaji na vipindi.
 
-- **Trace** inawakilisha kazi kamili ya wakala kutoka mwanzo hadi mwisho (kama kushughulikia swali la mtumiaji).
-- **Spans** ni hatua binafsi ndani ya trace (kama kuita modeli ya lugha au kupata data).
+- **Mfuatano wa ufuatiliaji** huwakilisha kazi nzima ya wakala kuanzia mwanzo hadi mwisho (kama kushughulikia swali la mtumiaji).
+- **Vipindi** ni hatua mahususi ndani ya mfuatano wa ufuatiliaji (kama kuita modeli ya lugha au kupata data).
 
-![Mti wa trace kwenye Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/trace-tree.png)
+![Mti wa mfuatano wa ufuatiliaji katika Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/trace-tree.png)
 <!-- Image URL retained for illustration purposes -->
 
-Bila ufuatiliaji, wakala wa AI anaweza kuhisi kama "sanduku jeusi" - hali yake ya ndani na uamuzi wake ni hafifu, ikifanya iwe vigumu kutambua matatizo au kuboresha utendakazi. Kwa ufuatiliaji, wakala zinakuwa "sanduku za kioo," zikitangaza uwazi ambao ni muhimu kwa kujenga uaminifu na kuhakikisha zinafanya kazi kama ilivyokusudiwa. 
+Bila ufuatiliaji, wakala wa AI anaweza kuonekana kama “kisanduku cheusi” — hali yake ya ndani na namna anavyofikiri havionekani, hivyo kufanya iwe vigumu kutambua matatizo au kuboresha utendaji. Ufuatiliaji huwafanya mawakala kuwa “visanduku vya kioo” vinavyoonyesha kinachoendelea; uwazi huu ni muhimu ili kujenga uaminifu na kuhakikisha wanafanya kazi kama ilivyokusudiwa. 
 
 ## Kwa Nini Ufuatiliaji ni Muhimu katika Mazingira ya Uzalishaji
 
-Kuhamisha wakala za AI kwenye mazingira ya uzalishaji kunaleta changamoto na mahitaji mapya. Ufuatiliaji sio tena "ni vizuri kuwa nao" bali ni uwezo wa lazima:
+Kuhamishia mawakala wa AI kwenye mazingira ya uzalishaji huleta changamoto na mahitaji mapya. Ufuatiliaji si jambo la “ziada zuri kuwa nalo” tena, bali ni uwezo muhimu:
 
-*   **Urekebishaji na Uchambuzi wa Sababu za Msingi**: Wakati wakala anashindwa au kutoa matokeo yasiyotarajiwa, vifaa vya ufuatiliaji hutoa traces zinazohitajika kutambua chanzo cha kosa. Hii ni muhimu hasa kwa wakala tata ambao wanaweza kuhusisha miito kadhaa ya LLM, mwingiliano wa zana, na mantiki za masharti.
-*   **Usimamizi wa Ucheleweshaji na Gharama**: Wakala za AI mara nyingi hutegemea LLM na API zingine za nje zinazolipishwa kwa tokeni au kwa kila mwito. Ufuatiliaji unawezesha kufuatilia kwa usahihi miito hii, kusaidia kutambua operesheni zinazo chelewesha kupita kiasi au ghali. Hii inawaruhusu timu kuboresha prompts, kuchagua modeli zenye ufanisi zaidi, au kubuni tena mtiririko wa kazi ili kudhibiti gharama za uendeshaji na kuhakikisha uzoefu mzuri kwa mtumiaji.
-*   **Uaminifu, Usalama, na Uzingatiaji**: Katika programu nyingi, ni muhimu kuhakikisha wakala wanafanya kazi kwa usalama na kimaadili. Ufuatiliaji hutoa njia ya ukaguzi ya vitendo na maamuzi ya wakala. Hii inaweza kutumika kugundua na kupunguza matatizo kama utekezaji wa prompt, uzalishaji wa maudhui hatari, au kushughulikia vibaya taarifa za mtu binafsi (PII). Kwa mfano, unaweza kupitia traces kuelewa kwa nini wakala alitoa jibu fulani au kutumia zana maalum.
-*   **Mizunguko ya Kuboresha Endelevu**: Data ya ufuatiliaji ni msingi wa mchakato wa maendeleo unaoendelea. Kwa kufuatilia jinsi wakala wanavyoitikia katika ulimwengu halisi, timu zinaweza kutambua maeneo ya kuboresha, kukusanya data kwa ajili ya kuimarisha modeli, na kuthibitisha athari za mabadiliko. Hii inaunda mzunguko wa mrejesho ambapo maarifa ya uzalishaji kutoka tathmini mtandaoni yanaarifu majaribio na uboreshaji wa nje ya mtandao, ikileta utendaji bora wa wakala kadri muda unavyoendelea.
+*   **Utatuzi wa Hitilafu na Uchambuzi wa Chanzo cha Tatizo**: Wakala anaposhindwa au kutoa matokeo yasiyotarajiwa, zana za ufuatiliaji hutoa mifuatano inayohitajika kubaini chanzo cha hitilafu. Hili ni muhimu hasa kwa mawakala changamano ambao wanaweza kuhusisha miito mingi ya LLM, mwingiliano na zana na mantiki yenye masharti.
+*   **Udhibiti wa Muda wa Majibu na Gharama**: Mawakala wa AI mara nyingi hutegemea LLM na API nyingine za nje ambazo hutoza kwa kila tokeni au kila mwito. Ufuatiliaji huruhusu kufuatilia miito hii kwa usahihi, na kusaidia kutambua shughuli zinazochukua muda mwingi au kugharimu kupita kiasi. Hii huwezesha timu kuboresha vidokezo, kuchagua modeli zenye ufanisi zaidi au kubuni upya mtiririko wa kazi ili kudhibiti gharama za uendeshaji na kuhakikisha watumiaji wanapata huduma nzuri.
+*   **Uaminifu, Usalama na Uzingatiaji wa Kanuni**: Katika programu nyingi, ni muhimu kuhakikisha mawakala wanatenda kwa usalama na kwa maadili. Ufuatiliaji hutoa rekodi ya ukaguzi wa vitendo na maamuzi ya wakala. Rekodi hii inaweza kutumika kugundua na kupunguza matatizo kama vile kudungwa kwa vidokezo, kuzalishwa kwa maudhui hatari au kushughulikiwa vibaya kwa taarifa zinazomtambulisha mtu binafsi (PII). Kwa mfano, unaweza kukagua mifuatano ya ufuatiliaji ili kuelewa kwa nini wakala alitoa jibu fulani au alitumia zana mahususi.
+*   **Mizunguko ya Uboreshaji Endelevu**: Data ya ufuatiliaji ndiyo msingi wa mchakato wa maendeleo unaorudiwa. Kwa kufuatilia utendaji wa mawakala katika ulimwengu halisi, timu zinaweza kubaini maeneo ya kuboresha, kukusanya data ya kurekebisha modeli na kuthibitisha athari za mabadiliko. Hii huunda mzunguko wa mrejesho ambapo maarifa ya uzalishaji yanayotokana na tathmini ya mtandaoni huelekeza majaribio na uboreshaji wa nje ya mtandao, na hivyo kuboresha utendaji wa wakala hatua kwa hatua.
 
-## Vigezo Muhimu vya Kufuatilia
+## Vipimo Muhimu vya Kufuatilia
 
-Ili kufuatilia na kuelewa tabia ya wakala, aina mbalimbali za vigezo na ishara zinapaswa kufuatiliwa. Ingawa vigezo maalum vinaweza kutofautiana kulingana na kusudi la wakala, baadhi ni muhimu kwa ulimwengu mzima.
+Ili kufuatilia na kuelewa tabia ya wakala, vipimo na ishara mbalimbali zinapaswa kufuatiliwa. Ingawa vipimo mahususi vinaweza kutofautiana kulingana na madhumuni ya wakala, vingine ni muhimu kwa wote.
 
-Hapa kuna baadhi ya vigezo vinavyofuatiliwa mara kwa mara na zana za ufuatiliaji:
+Hivi ni baadhi ya vipimo vya kawaida ambavyo zana za ufuatiliaji hufuatilia:
 
-**Ucheleweshaji:** Je, wakala anajibu haraka kiasi gani? Muda mrefu wa kusubiri unaathiri vibaya uzoefu wa mtumiaji. Unapaswa kupima ucheleweshaji kwa kazi na hatua binafsi kwa kufuatilia utekelezaji wa wakala. Kwa mfano, wakala anayechukua sekunde 20 kwa miito yote ya modeli anaweza kuharakishwa kwa kutumia modeli ya kasi zaidi au kwa kufanya miito ya modeli kwa wakati mmoja.
+**Muda wa Majibu:** Wakala anajibu kwa haraka kiasi gani? Muda mrefu wa kusubiri huathiri vibaya uzoefu wa mtumiaji. Unapaswa kupima muda wa majibu wa kazi na hatua mahususi kwa kufuatilia utekelezaji wa wakala. Kwa mfano, wakala anayechukua sekunde 20 kufanya miito yote ya modeli anaweza kuharakishwa kwa kutumia modeli ya kasi zaidi au kwa kufanya miito ya modeli kwa wakati mmoja.
 
-**Gharama:** Ni gharama kiasi gani kwa kila utekelezaji wa wakala? Wakala wa AI hutegemea miito ya LLM inayolipishwa kwa tokeni au API za nje. Matumizi ya zana mara kwa mara au prompts nyingi yanaweza kuongeza gharama kwa haraka. Kwa mfano, kama wakala anaita LLM mara tano kwa kuboresha ubora wa kidogo, ni lazima kutathmini kama gharama inafaa au kama unaweza kupunguza idadi ya miito au kutumia modeli ya gharama nafuu. Ufuatiliaji wa wakati halisi pia unaweza kusaidia kugundua mabadiliko yasiyotarajiwa (mfano, hitilafu zinazosababisha mizunguko ya API kupita kiasi).
+**Gharama:** Gharama ya kila utekelezaji wa wakala ni kiasi gani? Mawakala wa AI hutegemea miito ya LLM inayotozwa kwa kila tokeni au API za nje. Matumizi ya mara kwa mara ya zana au vidokezo vingi yanaweza kuongeza gharama haraka. Kwa mfano, ikiwa wakala anaita LLM mara tano ili kuboresha ubora kwa kiasi kidogo, unapaswa kutathmini kama gharama hiyo ina thamani au kama unaweza kupunguza idadi ya miito au kutumia modeli ya gharama nafuu. Ufuatiliaji wa wakati halisi pia unaweza kusaidia kutambua ongezeko lisilotarajiwa (kwa mfano, hitilafu zinazosababisha mizunguko mingi ya API isiyohitajika).
 
-**Makosa ya Maombi:** Ni maombi mangapi ambayo wakala alishindwa? Hii inaweza kujumuisha makosa ya API au miito ya zana iliyoshindwa. Ili kufanya wakala wako kuwa imara zaidi dhidi ya haya katika uzalishaji, unaweza kuweka mbinu za kukabiliana au kurudia maombi. Mfano: ikiwa mtoaji wa LLM A yuko nje ya huduma, badilisha hadi mtoaji wa LLM B kama cheo cha akiba.
+**Hitilafu za Maombi:** Wakala alishindwa kushughulikia maombi mangapi? Hii inaweza kujumuisha hitilafu za API au miito ya zana iliyoshindwa. Ili kuufanya wakala wako ustahimili zaidi hali hizi katika mazingira ya uzalishaji, unaweza kuweka njia mbadala au ujaribu tena. Kwa mfano, ikiwa mtoa huduma wa LLM A hayupo, unabadilisha na kutumia mtoa huduma wa LLM B kama mbadala.
 
-**Maoni ya Mtumiaji:** Kutekeleza tathmini za moja kwa moja kutoka kwa watumiaji kunatoa ufahamu wa thamani. Hii inaweza kujumuisha alama za wazi (👍thumbs-up/👎down, ⭐1-5 nyota) au maoni ya maandishi. Maoni hasi ya mara kwa mara yanapaswa kukutaarifu kwani ni dalili kwamba wakala haifanyi kazi kama ilivyotarajiwa. 
+**Mrejesho wa Mtumiaji:** Kukusanya tathmini za moja kwa moja kutoka kwa watumiaji hutoa maarifa muhimu. Hii inaweza kujumuisha ukadiriaji wa wazi (👍kupenda/👎kutopenda, ⭐nyota 1–5) au maoni ya maandishi. Mrejesho hasi unaojirudia unapaswa kukuarifu, kwani ni ishara kwamba wakala hafanyi kazi kama ilivyotarajiwa. 
 
-**Maoni yasiyo ya moja kwa moja ya Mtumiaji:** Tabia za mtumiaji hutoa mrejesho wa namna isiyo ya moja kwa moja hata bila alama wazi. Hii inaweza kujumuisha kubadilisha haraka swali, kuuliza tena mara nyingi au kubofya kitufe cha rudisha. Mfano: ikiwa unaona kuwa watumiaji wanauliza swali hilo mara kwa mara, hii ni dalili kwamba wakala haifanyi kazi kama ilivyotarajiwa.
+**Mrejesho Usio wa Moja kwa Moja wa Mtumiaji:** Tabia za watumiaji hutoa mrejesho usio wa moja kwa moja hata bila ukadiriaji wa wazi. Hii inaweza kujumuisha kubadilisha swali mara moja, kuuliza maswali yale yale tena au kubofya kitufe cha kujaribu tena. Kwa mfano, ukiona watumiaji wanauliza swali lilelile mara kwa mara, hiyo ni ishara kwamba wakala hafanyi kazi kama ilivyotarajiwa.
 
-**Usahihi:** Kwa mara ngapi wakala hutoa matokeo sahihi au yanayotakikana? Maana ya usahihi zinatofautiana (mfano, usahihi wa kutatua matatizo, usahihi wa kupata taarifa, kuridhika kwa mtumiaji). Hatua ya kwanza ni kufafanua jinsi mafanikio yanavyotarajiwa kwa wakala wako. Unaweza kufuatilia usahihi kupitia ukaguzi wa kiotomatiki, alama za tathmini, au lebo za kukamilika kwa kazi. Kwa mfano, kuweka traces kama "imefanikiwa" au "imeshindwa". 
+**Usahihi:** Wakala hutoa matokeo sahihi au yanayofaa mara ngapi? Ufafanuzi wa usahihi hutofautiana (kwa mfano, usahihi wa utatuzi wa matatizo, usahihi wa kupata taarifa, kuridhika kwa mtumiaji). Hatua ya kwanza ni kufafanua mafanikio ya wakala wako yanaonekanaje. Unaweza kufuatilia usahihi kupitia ukaguzi wa kiotomatiki, alama za tathmini au lebo za kukamilika kwa kazi. Kwa mfano, kuweka lebo za mifuatano ya ufuatiliaji kuwa “imefanikiwa” au “imeshindwa”. 
 
-**Vigezo vya Tathmini za Kiotomatiki:** Pia unaweza kuweka tathmini za kiotomatiki. Kwa mfano, unaweza kutumia LLM kutoa alama kwa matokeo ya wakala kama vile ikiwa ni ya msaada, sahihi, au la. Pia kuna maktaba kadhaa za chanzo huria zinazokusaidia kutoa alama kwa nyanja tofauti za wakala. Mfano: [RAGAS](https://docs.ragas.io/) kwa wakala wa RAG au [LLM Guard](https://llm-guard.com/) kugundua lugha hatari au utekezaji wa prompt. 
+**Vipimo vya Tathmini ya Kiotomatiki:** Unaweza pia kuweka tathmini za kiotomatiki. Kwa mfano, unaweza kutumia LLM kupima matokeo ya wakala, kama vile kama yana manufaa na ni sahihi au la. Pia kuna maktaba kadhaa huria zinazokusaidia kupima vipengele mbalimbali vya wakala. Kwa mfano, [RAGAS](https://docs.ragas.io/) kwa mawakala wa RAG au [LLM Guard](https://github.com/protectai/llm-guard) ili kugundua lugha hatari au kudungwa kwa vidokezo. 
 
-Katika vitendo, mchanganyiko wa vigezo hivi hutoa ufunuo bora wa afya ya wakala wa AI. Katika [daftari la mfano](./code_samples/10-expense_claim-demo.ipynb) cha sura hii, tutaonyesha jinsi vigezo hivi vinavyoonekana katika mifano halisi lakini kwanza, tutajifunza jinsi mtiririko wa tathmini kawaida unavyoonekana.
+Katika matumizi halisi, mchanganyiko wa vipimo hivi hutoa ufuatiliaji bora zaidi wa hali ya wakala wa AI. Katika sura hii [daftari la mfano](./code_samples/10-expense_claim-demo.ipynb), tutakuonyesha jinsi vipimo hivi vinavyoonekana katika mifano halisi, lakini kwanza tutajifunza mtiririko wa kawaida wa tathmini unavyokuwa.
 
-## Sanidi Ufuatiliaji kwa Wakala wako
+## Ongeza Ufuatiliaji kwa Wakala Wako
 
-Ili kukusanya data za tracing, utahitaji kuweka vyombo vya ufuatiliaji kwenye msimbo wako. Lengo ni kuingiza ufuatiliaji kwenye msimbo wa wakala ili kutoa traces na vigezo vinavyoweza kukamatwa, kuchakatwa, na kuonyeshwa na jukwaa la ufuatiliaji.
+Ili kukusanya data ya ufuatiliaji wa mifuatano, utahitaji kuongeza ufuatiliaji kwenye msimbo wako. Lengo ni kuweka msimbo wa wakala ili utoe mifuatano ya ufuatiliaji na vipimo vinavyoweza kunaswa, kuchakatwa na kuonyeshwa kwa taswira na jukwaa la ufuatiliaji.
 
-**OpenTelemetry (OTel):** [OpenTelemetry](https://opentelemetry.io/) imeibuka kama kiwango cha tasnia kwa ufuatiliaji wa LLM. Inatoa seti ya API, SDK, na zana za kuzalisha, kukusanya, na kusafirisha telemetry.
+**OpenTelemetry (OTel):** [OpenTelemetry](https://opentelemetry.io/) imekuwa kiwango cha sekta cha ufuatiliaji wa LLM. Hutoa seti ya API, SDK na zana za kuzalisha, kukusanya na kusafirisha data ya telemetry. 
 
-Kuna maktaba nyingi za uingizaji ambazo zinafunika mifumo ya wakala iliyopo na kurahisisha kusafirisha OpenTelemetry spans kwenda zana ya ufuatiliaji. Microsoft Agent Framework inaunganisha kwa asili na OpenTelemetry. Hapa chini kuna mfano wa kuweka ufuatiliaji kwa wakala wa MAF:
+Kuna maktaba nyingi za kuongeza ufuatiliaji ambazo hufunga mifumo iliyopo ya mawakala na kurahisisha kusafirisha vipindi vya OpenTelemetry kwenda kwenye zana ya ufuatiliaji. Microsoft Agent Framework ina muunganisho wa OpenTelemetry uliojengewa ndani. Hapa chini kuna mfano wa kuongeza ufuatiliaji kwa wakala wa MAF:
 
 ```python
 from agent_framework.observability import get_tracer, get_meter
@@ -75,15 +75,15 @@ tracer = get_tracer()
 meter = get_meter()
 
 with tracer.start_as_current_span("agent_run"):
-    # Utekelezaji wa wakala unafuatiliwa kiotomatiki
+    # Agent execution is traced automatically
     pass
 ```
 
-Daftari la mfano (./code_samples/10-expense_claim-demo.ipynb) katika sura hii litaonyesha jinsi ya kuweka ufuatiliaji kwa wakala wako wa MAF.
+Daftari la [mfano](./code_samples/10-expense_claim-demo.ipynb) katika sura hii litaonyesha jinsi ya kuongeza ufuatiliaji kwa wakala wako wa MAF.
 
-**Uundaji wa Spans kwa Mikono:** Wakati maktaba za uingizaji hutoa msingi mzuri, mara kwa mara kuna kesi ambapo taarifa za kina zaidi au maalum zinahitajika. Unaweza kuunda spans kwa mikono ili kuongeza mantiki maalum ya programu. Muhimu zaidi, wanaweza kuimarisha spans zilizoundwa kiotomatiki au kwa mikono kwa vigezo maalum (vinavyojulikana pia kama tags au metadata). Vigezo hivi vinaweza kujumuisha data maalum ya biashara, mahesabu ya kati, au muktadha wowote ambao unaweza kuwa wa msaada kwa urekebishaji au uchambuzi, kama `user_id`, `session_id`, au `model_version`.
+**Uundaji wa Vipindi kwa Mkono:** Ingawa maktaba za kuongeza ufuatiliaji hutoa msingi mzuri, mara nyingi kuna hali zinazohitaji maelezo zaidi au maalum. Unaweza kuunda vipindi kwa mkono ili kuongeza mantiki maalum ya programu. Muhimu zaidi, vinaweza kuongezea vipindi vilivyoundwa kiotomatiki au kwa mkono sifa maalum (zinazojulikana pia kama lebo au metadata). Sifa hizi zinaweza kujumuisha data mahususi ya biashara, hesabu za kati au muktadha wowote unaoweza kusaidia katika utatuzi wa hitilafu au uchanganuzi, kama vile `user_id`, `session_id`, au `model_version`.
 
-Mfano wa kuunda traces na spans kwa mikono kwa kutumia [Langfuse Python SDK](https://langfuse.com/docs/sdk/python/sdk-v3): 
+Mfano wa kuunda mifuatano ya ufuatiliaji na vipindi kwa mkono kwa kutumia [Langfuse Python SDK](https://langfuse.com/docs/sdk/python/sdk-v3): 
 
 ```python
 from langfuse import get_client
@@ -97,82 +97,97 @@ span.end()
 
 ## Tathmini ya Wakala
 
-Ufuatiliaji hutupa vigezo, lakini tathmini ni mchakato wa kuchambua data hiyo (na kufanya majaribio) ili kubaini jinsi wakala wa AI anavyoenda vizuri na jinsi ya kuuboresha. Kwa maneno mengine, mara tu unapokuwa na traces na vigezo hivyo, jinsi unavyovitumia kuhukumu wakala na kufanya maamuzi?
+Ufuatiliaji hutupatia vipimo, lakini tathmini ni mchakato wa kuchanganua data hiyo (na kufanya majaribio) ili kubaini utendaji wa wakala wa AI na jinsi unavyoweza kuboreshwa. Kwa maneno mengine, baada ya kuwa na mifuatano ya ufuatiliaji na vipimo hivyo, unavitumiaje kutathmini wakala na kufanya maamuzi? 
 
-Tathmini ya mara kwa mara ni muhimu kwa sababu wakala za AI mara nyingi si za lazima kutoa matokeo ya kila mara na zinaweza kubadilika (kupitia masasisho au mabadiliko ya tabia ya modeli) – bila tathmini, usingejua kama "wakala mwerevu" wako anaifanya kazi vizuri au ameanguka.
+Tathmini ya mara kwa mara ni muhimu kwa sababu mawakala wa AI mara nyingi hawatoi matokeo yale yale kila wakati na wanaweza kubadilika (kutokana na masasisho au mabadiliko ya tabia ya modeli) — bila tathmini, hutajua kama “wakala wako mahiri” anafanya kazi yake vizuri au kama utendaji wake umerudi nyuma.
 
-Kuna aina mbili za tathmini kwa wakaala za AI: **tathmini za mtandaoni (online)** na **tathmini za nje ya mtandao (offline)**. Zote zina thamani, na zina maletana. Kawaida tunaanza na tathmini ya nje ya mtandao, kwani hii ndiyo hatua ya lazima kabla ya kupeleka wakala wowote.
+Kuna makundi mawili ya tathmini za mawakala wa AI: **tathmini ya mtandaoni** na **tathmini ya nje ya mtandao**. Yote yana thamani na yanakamilishana. Kwa kawaida tunaanza na tathmini ya nje ya mtandao, kwa kuwa hii ndiyo hatua ya chini kabisa inayohitajika kabla ya kuweka wakala wowote kwenye mazingira ya uzalishaji.
 
-### Tathmini Nje ya Mtandao (Offline)
+### Tathmini ya Nje ya Mtandao
 
-![Vitu vya seti ya data kwenye Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/example-dataset.png)
+![Vipengee vya seti ya data katika Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/example-dataset.png)
 
-Hii inahusisha kutathmini wakala kwenye mazingira yaliyodhibitiwa, kawaida kutumia seti za majaribio, si maswali ya watumiaji hai. Unatumia seti zilizochaguliwa ambapo unajua matokeo yanayotarajiwa au tabia sahihi, kisha unaendesha wakala wako juu yao.
+Hii inahusisha kutathmini wakala katika mazingira yanayodhibitiwa, kwa kawaida kwa kutumia seti za data za majaribio badala ya maswali halisi ya watumiaji. Unatumia seti za data zilizochaguliwa ambapo unajua matokeo yanayotarajiwa au tabia sahihi, kisha unaendesha wakala wako kwa kutumia data hizo. 
 
-Kwa mfano, ikiwa umeunda wakala wa kutatua matatizo ya maneno ya hesabu, unaweza kuwa na [seti ya majaribio](https://huggingface.co/datasets/gsm8k) ya matatizo 100 yenye majibu yanayojulikana. Tathmini ya nje ya mtandao mara nyingi hufanywa wakati wa maendeleo (na inaweza kuwa sehemu ya mizunguko ya CI/CD) ili kukagua maboresho au kuzuia kuanguka kwa ubora. Faida yake ni kwamba ni **inarudiwa na unaweza kupata vigezo wazi vya usahihi tangu una ukweli wa ardhi (ground truth)**. Pia unaweza kuiga maswali ya watumiaji na kupima majibu ya wakala dhidi ya majibu bora au kutumia vigezo vya kiotomatiki kama ilivyoelezwa hapo juu.
+Kwa mfano, ikiwa umeunda wakala wa kutatua matatizo ya hesabu yaliyoelezwa kwa maneno, unaweza kuwa na [seti ya data ya majaribio](https://huggingface.co/datasets/openai/gsm8k) yenye matatizo 100 yenye majibu yanayojulikana. Tathmini ya nje ya mtandao mara nyingi hufanywa wakati wa uendelezaji (na inaweza kuwa sehemu ya/mifumo ya CI/CD) ili kukagua maboresho au kuzuia kurudi nyuma kwa utendaji. Faida yake ni kwamba **inaweza kurudiwa na unaweza kupata vipimo wazi vya usahihi kwa kuwa una majibu sahihi ya marejeo**. Unaweza pia kuiga maswali ya watumiaji na kupima majibu ya wakala dhidi ya majibu bora, au kutumia vipimo vya kiotomatiki vilivyoelezwa hapo juu. 
 
-Changamoto kuu na tathmini ya nje ya mtandao ni kuhakikisha seti yako ya majaribio ni jumuishi na inabaki muhimu – wakala anaweza kufanya vizuri kwenye seti ya majaribio iliyowekwa lakini kukutana na maswali tofauti kabisa katika uzalishaji. Kwa hivyo, unapaswa kuweka seti za majaribio zikisasishwa na kesi mpya za pembezoni na mifano inayoakisi hali za ulimwengu halisi​. Mchanganyiko wa kesi ndogo za "smoke test" na seti kubwa za tathmini ni wa maana: seti ndogo kwa ukaguzi wa haraka na kubwa kwa vigezo vya utendaji kwa ujumla​.
+Changamoto kuu ya tathmini ya nje ya mtandao ni kuhakikisha seti yako ya data ya majaribio inajumuisha hali mbalimbali na inaendelea kuwa muhimu — wakala anaweza kufanya vizuri kwenye seti maalum ya majaribio lakini akakutana na maswali tofauti kabisa katika mazingira ya uzalishaji. Kwa hiyo, unapaswa kusasisha seti za majaribio kwa mifano mipya ya hali za kipekee na mifano inayoakisi hali halisi. Ni muhimu kuchanganya visa vichache vya “jaribio la haraka” na seti kubwa zaidi za tathmini: seti ndogo kwa ukaguzi wa haraka na kubwa zaidi kwa vipimo vipana vya utendaji.
 
-### Tathmini Mtandaoni (Online)
+### Tathmini ya Mtandaoni 
 
-![Muhtasari wa vigezo vya ufuatiliaji](https://langfuse.com/images/cookbook/example-autogen-evaluation/dashboard.png)
+![Muhtasari wa vipimo vya ufuatiliaji](https://langfuse.com/images/cookbook/example-autogen-evaluation/dashboard.png)
 
-Hii inahusu kutathmini wakala katika mazingira ya moja kwa moja, ya ulimwengu halisi, yaani wakati wa matumizi halisi katika uzalishaji. Tathmini ya mtandaoni inajumuisha kufuatilia utendakazi wa wakala kwenye mwingiliano wa watumiaji wa kweli na kuchambua matokeo kwa kuendelea.
+Hii ni tathmini ya wakala katika mazingira halisi ya matumizi, yaani, wakati wa matumizi halisi katika mazingira ya uzalishaji. Tathmini ya mtandaoni inahusisha kufuatilia utendaji wa wakala katika mwingiliano halisi wa watumiaji na kuchanganua matokeo mfululizo. 
 
-Kwa mfano, unaweza kufuatilia viwango vya mafanikio, alama za kuridhika kwa watumiaji, au vigezo vingine kwenye trafiki ya moja kwa moja. Faida ya tathmini mtandaoni ni kwamba **inakamata vitu ambavyo huenda hukutegemea kwenye maabara** – unaweza kuona mabadiliko ya modeli kwa muda (ikiwa ufanisi wa wakala unapungua wakati muundo wa pembejeo unabadilika) na kugundua maswali yasiyotarajiwa au hali ambazo hazikuwa kwenye data yako ya mtihani​. Inatoa picha halisi ya jinsi wakala anavyofanya kazi katika mazingira ya kweli.
+Kwa mfano, unaweza kufuatilia viwango vya mafanikio, alama za kuridhika kwa watumiaji au vipimo vingine kwenye trafiki ya moja kwa moja. Faida ya tathmini ya mtandaoni ni kwamba **hubaini mambo ambayo huenda hukuyatarajia katika mazingira ya maabara** — unaweza kuona mabadiliko ya modeli kadiri muda unavyopita (ikiwa ufanisi wa wakala unapungua kadiri mifumo ya ingizo inavyobadilika) na kugundua maswali au hali zisizotarajiwa ambazo hazikuwapo kwenye data yako ya majaribio. Hutoa picha halisi ya jinsi wakala anavyotenda katika matumizi ya ulimwengu halisi. 
 
-Tathmini mtandaoni mara nyingi inahusisha kukusanya maoni ya wazi na yasiyo ya moja kwa moja kutoka kwa watumiaji, kama ilivyojadiliwa, na huenda kuendesha majaribio ya kivuli au majaribio ya A/B (ambapo toleo jipya la wakala linaendeshwa sambamba ili kulinganisha na toleo la zamani). Changamoto ni kwamba inaweza kuwa ngumu kupata lebo au alama za kuaminika kwa mwingiliano wa moja kwa moja – unaweza kutegemea maoni ya watumiaji au vigezo vinavyofuata (kama mtumiaji alibonyeza matokeo).
+Tathmini ya mtandaoni mara nyingi huhusisha kukusanya mrejesho wa moja kwa moja na usio wa moja kwa moja kutoka kwa watumiaji, kama ilivyojadiliwa, na huenda pia kuendesha majaribio ya kivuli au majaribio ya/A/B (ambapo toleo jipya la wakala huendeshwa sambamba na la zamani ili kulinganisha matokeo). Changamoto ni kwamba kupata lebo au alama za kuaminika kwa mwingiliano wa moja kwa moja kunaweza kuwa kugumu — huenda ukategemea mrejesho wa watumiaji au vipimo vya hatua zinazofuata (kama vile iwapo mtumiaji alibofya matokeo). 
 
-### Kuunganisha zote mbili
+### Kuchanganya Tathmini Hizi Mbili
 
-Tathmini mtandaoni na nje ya mtandao sio za kutenganishwa; zinaendana vizuri. Maarifa kutoka kwa ufuatiliaji mtandaoni (mfano, aina mpya za maswali ya watumiaji ambapo wakala anafanya vibaya) yanaweza kutumika kuongeza na kuboresha seti za majaribio za nje ya mtandao. Kinyume chake, wakala wanaofanya vizuri katika majaribio ya nje ya mtandao wanaweza kupelekwa kwa uhakika zaidi na kufuatiliwa mtandaoni.
+Tathmini za mtandaoni na nje ya mtandao hazitengani; zinakamilishana sana. Maarifa yanayotokana na ufuatiliaji wa mtandaoni (kwa mfano, aina mpya za maswali ya watumiaji ambayo wakala anayashughulikia vibaya) yanaweza kutumiwa kuongeza na kuboresha seti za data za majaribio ya nje ya mtandao. Kinyume chake, mawakala wanaofanya vizuri kwenye majaribio ya nje ya mtandao wanaweza kuwekwa kwenye uzalishaji na kufuatiliwa mtandaoni kwa uhakika zaidi. 
 
-Kwa kweli, timu nyingi zinachukua mzunguko:
+Kwa kweli, timu nyingi huanzisha mzunguko huu: 
 
-_tathmini nje ya mtandao -> tuma uzalishaji -> fuatilia mtandaoni -> kusanya kesi mpya za kushindwa -> ongeza kwenye seti ya nje ya mtandao -> boresha wakala -> rudia_.
+_tathmini nje ya mtandao -> weka kwenye uzalishaji -> fuatilia mtandaoni -> kusanya visa vipya vya kushindwa -> ongeza kwenye seti ya data ya nje ya mtandao -> boresha wakala -> rudia_.
 
-## Masuala ya Kawaida
+## Matatizo ya Kawaida
 
-Unapopeleka wakala za AI uzalishaji, unaweza kukutana na changamoto mbalimbali. Hapa kuna baadhi ya masuala ya kawaida na suluhisho zao zinazowezekana:
+Unapoweka mawakala wa AI kwenye mazingira ya uzalishaji, unaweza kukutana na changamoto mbalimbali. Haya ni baadhi ya matatizo ya kawaida na suluhisho zinazoweza kutumika:
 
-| **Tatizo**    | **Suluhisho Linawezekana**   |
+| **Tatizo**    | **Suluhisho Linalowezekana**   |
 | ------------- | ------------------ |
-| Wakala wa AI hauendeshi kazi kwa uthabiti | - Fanyia marekebisho maelekezo yaliyotolewa kwa Wakala wa AI; kuwa wazi kuhusu malengo.<br>- Tambua sehemu ambapo kugawa kazi kuwa madogo na kuzishughulikia na wakala wengi kunaweza kusaidia. |
-| Wakala wa AI unaingia katika mizunguko ya kuendelea  | - Hakikisha una vigezo vya kusitisha vya wazi ili Wakala ajue lini kusitisha mchakato.<br>- Kwa kazi ngumu zinazohitaji fikra na upangaji, tumia modeli kubwa ambayo imeabadilishwa kwa kazi za msingi wa fikra. |
-| Miito ya zana za Wakala haifanyi vizuri   | - Jaribu na thibitisha matokeo ya zana nje ya mfumo wa wakala.<br>- Fanyia marekebisho vigezo vilivyofafanuliwa, prompts, na majina ya zana.  |
-| Mfumo wa Wakala Wengi hauendeshi kwa uthabiti | - Fanyia marekebisho prompts zinazotolewa kwa kila wakala kuhakikisha zinaeleweka na kutofautiana kati yao.<br>- Jenga mfumo wa ngazi kwa kutumia wakala wa "routing" au mtawala kuamua ni wakala gani anayefaa. |
+| Wakala wa AI hafanyi kazi kwa uthabiti | - Boresha kidokezo kinachotolewa kwa Wakala wa AI; fafanua malengo kwa uwazi.<br>- Tambua maeneo ambayo kugawa kazi katika vijukumu na kuvishughulikia kwa kutumia mawakala wengi kunaweza kusaidia. |
+| Wakala wa AI anaingia kwenye mizunguko isiyoisha  | - Hakikisha unaweka masharti yaliyo wazi ya kusitisha ili Wakala ajue wakati wa kusimamisha mchakato.<br>- Kwa kazi changamano zinazohitaji kufikiri na kupanga, tumia modeli kubwa zaidi iliyobobea katika kazi za kufikiri. |
+| Miito ya zana ya Wakala wa AI haifanyi kazi vizuri   | - Jaribu na uthibitishe matokeo ya zana nje ya mfumo wa wakala.<br>- Boresha vigezo vilivyofafanuliwa, vidokezo na majina ya zana.  |
+| Mfumo wa Mawakala Wengi haufanyi kazi kwa uthabiti | - Boresha vidokezo vinavyopewa kila wakala ili kuhakikisha ni mahususi na vinatofautiana kati ya mawakala.<br>- Jenga mfumo wa ngazi kwa kutumia wakala wa “uelekezaji” au mdhibiti ili kubaini ni wakala yupi anayefaa. |
 
-Mengi ya masuala haya yanaweza kutambulika kwa ufanisi zaidi ikiwa ufuatiliaji uko mahali. Traces na vigezo tulivyoyajadili hapo juu husaidia kubainisha hasa wapi katika mtiririko wa kazi za wakala matatizo yanatokea, na kufanya urekebishaji na uboreshaji kuwa wa ufanisi zaidi.
+Mengi ya matatizo haya yanaweza kutambuliwa kwa ufanisi zaidi ikiwa ufuatiliaji umewekwa. Mifuatano ya ufuatiliaji na vipimo tulivyojadili awali husaidia kubaini mahali hasa matatizo yanapotokea katika mtiririko wa kazi wa wakala, na kufanya utatuzi wa hitilafu na uboreshaji kuwa na ufanisi zaidi.
 
-## Kusimamia Gharama
-Hapa kuna baadhi ya mikakati ya kupunguza gharama za kupeleka mawakala wa AI ndani ya uzalishaji:
+## Kudhibiti Gharama
 
-**Using Smaller Models:** Modeli Ndogo za Lugha (SLMs) zinaweza kufanya vizuri kwa baadhi ya matukio ya matumizi ya wakala na zitapunguza gharama kwa kiasi kikubwa. Kama ilivyoelezwa awali, kujenga mfumo wa tathmini ili kubaini na kulinganisha utendaji dhidi ya modeli kubwa ni njia bora ya kuelewa jinsi SLM itakavyofanya kazi katika kesi yako ya matumizi. Fikiria kutumia SLMs kwa kazi rahisi kama vile upangaji wa nia au uchimbaji wa vigezo, wakati ukihifadhi modeli kubwa kwa mantiki ngumu.
+Hizi ni baadhi ya mbinu za kudhibiti gharama za kuweka mawakala wa AI kwenye mazingira ya uzalishaji:
 
-**Using a Router Model:** Mkakati sawa ni kutumia utofauti wa modeli na ukubwa. Unaweza kutumia LLM/SLM au serverless function kupitisha maombi kulingana na ugumu kwa modeli zinazofaa zaidi. Hii pia itasaidia kupunguza gharama sambamba na kuhakikisha utendaji kwa kazi zinazofaa. Kwa mfano, panga maswali rahisi kwa modeli ndogo, za haraka, na tumia modeli kubwa, za gharama kubwa, tu kwa kazi za kufikiri kwa kiwango cha juu.
+**Kutumia Miundo Midogo:** Miundo Midogo ya Lugha (SLMs) zinaweza kufanya vizuri katika baadhi ya matumizi ya mawakala na zitapunguza gharama kwa kiasi kikubwa. Kama ilivyotajwa awali, kujenga mfumo wa tathmini ili kubaini na kulinganisha utendaji dhidi ya miundo mikubwa ndiyo njia bora ya kuelewa jinsi SLM itakavyofanya kazi katika matumizi yako. Fikiria kutumia SLM kwa kazi rahisi zaidi kama vile uainishaji wa nia au utoaji wa vigezo, huku ukihifadhi miundo mikubwa kwa ajili ya hoja changamano.
 
-**Caching Responses:** Kutambua maombi na kazi zinazojirudia na kutoa majibu kabla hayajakupitia mfumo wako wa wakala ni njia nzuri ya kupunguza wingi wa maombi yanayofanana. Unaweza hata kutekeleza mchakato wa kutambua jinsi ombi linavyofanana na maombi yako yaliyohifadhiwa katika cache kwa kutumia modeli za AI za msingi. Mkakati huu unaweza kupunguza gharama kwa kiasi kikubwa kwa maswali yanayoulizwa mara kwa mara au mtiririko wa kazi wa kawaida.
+**Kutumia Muundo wa Kielekezaji:** Mkakati unaofanana ni kutumia miundo ya aina na ukubwa mbalimbali. Unaweza kutumia LLM/SLM au function isiyo na seva kuelekeza maombi kulingana na ugumu wake kwa miundo inayofaa zaidi. Hii pia itasaidia kupunguza gharama huku ikihakikisha utendaji mzuri katika kazi zinazofaa. Kwa mfano, elekeza maswali rahisi kwa miundo midogo na ya haraka, na utumie miundo mikubwa ya gharama kubwa kwa kazi za hoja changamano pekee.
 
-## Hebu tuone jinsi hii inavyofanya kazi kwa vitendo
+**Kuweka Majibu kwenye Akiba:** Kubaini maombi na kazi zinazojirudia na kutoa majibu kabla hayajapitia mfumo wako wa mawakala ni njia nzuri ya kupunguza idadi ya maombi yanayofanana. Unaweza hata kutekeleza mtiririko wa kazi ili kubaini jinsi ombi linavyofanana na maombi yaliyohifadhiwa kwenye akiba yako kwa kutumia miundo msingi zaidi ya AI. Mkakati huu unaweza kupunguza gharama kwa kiasi kikubwa kwa maswali yanayoulizwa mara kwa mara au mitiririko ya kawaida ya kazi.
 
-Katika [daftari la mfano la sehemu hii](./code_samples/10-expense_claim-demo.ipynb), tutaona mifano ya jinsi tunavyoweza kutumia zana za ufuatiliaji (observability tools) kufuatilia na kutathmini wakala wetu.
+## Hebu tuone jinsi hili linavyofanya kazi kwa vitendo
+
+Ili kuendesha [daftari la tathmini la Foundry](./code_samples/10-python-agent-framework.ipynb), kamilisha [usanidi wa kozi](../00-course-setup/README.md#verify-your-setup). Kifaa chake cha tathmini hutumia uwekaji wa modeli uleule na hakihitaji huduma ya nje ya telemetry.
+
+Katika [daftari la mfano la sehemu hii](./code_samples/10-expense_claim-demo.ipynb), tutaona mifano ya jinsi tunavyoweza kutumia zana za uangalizi kufuatilia na kutathmini wakala wetu.
 
 
-### Una Maswali Zaidi kuhusu Mawakala wa AI katika Uzalishaji?
+### Una Maswali Zaidi kuhusu Mawakala wa AI Katika Mazingira ya Uzalishaji?
 
-Jiunge na [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) ili kukutana na wanafunzi wengine, kuhudhuria saa za ofisi na kupata majibu kwa maswali yako kuhusu Mawakala wa AI.
+Jiunge na [Discord ya Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) ili kukutana na wanafunzi wengine, kuhudhuria vipindi vya ushauri na kupata majibu ya maswali yako kuhusu Mawakala wa AI.
 
-## Somo Lililopita
+## Uko Tayari Kuzindua?
 
-[Mfano wa Ubunifu wa Metacognition](../09-metacognition/README.md)
+Sasa unajua jinsi ya kufuatilia wakala kwa kutumia traces, spans na metrics, na jinsi ya kumtathmini nje ya mtandao na mtandaoni. Mawazo haya yanajengana katika masomo yanayofuata, ikiwemo Somo la 16 kuhusu deployment kwa kiwango kikubwa. Kwa kozi tofauti ya kuanzia mwanzo hadi mwisho inayoweka pamoja mbinu za uzalishaji kwa wakala mmoja, angalia:
+
+**[Building AI Agents From Zero To Production](https://github.com/microsoft/Building-AI-Agents-From-Zero-To-Production)** imeundwa kufuatwa kwa mpangilio, kwa kutumia mfano mmoja: wakala wa **Developer Onboarding**. Inampitisha wakala huyo katika mzunguko wake wote wa maisha:
+
+- **Ubunifu**, kisha **ujenzi** kwa kutumia Microsoft Agent Framework.
+- **Tathmini** katika Microsoft Foundry, kwa kutumia mawazo ya tathmini ya nje ya mtandao na mtandaoni kutoka katika somo hili.
+- **Peleka** kama wakala mwenyeji na umtayarishe kwa uzalishaji: utawala, kumbukumbu, kisanduku cha zana kupitia MCP, na A2A.
+
+Ingawa kozi hii inatambulisha dhana za uzalishaji katika masomo mengi, Zero To Production huzikusanya pamoja katika safari ya kuanzia mwanzo hadi mwisho kwa kutumia wakala mmoja.
+
+## Somo Lililotangulia
+
+[Muundo wa Ubunifu wa Metacognition](../09-metacognition/README.md)
 
 ## Somo Linalofuata
 
-[Itifaki za Wakala](../11-agentic-protocols/README.md)
+[Itifaki za Mawakala](../11-agentic-protocols/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Taarifa ya kutolea dhamana:
-Nyaraka hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kufikia usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au ukosefu wa usahihi. Nyaraka ya asili katika lugha yake inapaswa kuchukuliwa kama chanzo cha kuaminika. Kwa taarifa muhimu, inapendekezwa kutumia tafsiri iliyofanywa na mtaalamu wa lugha. Hatuwajibiki kwa kutokuelewana au tafsiri potofu zitokanazo na matumizi ya tafsiri hii.
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

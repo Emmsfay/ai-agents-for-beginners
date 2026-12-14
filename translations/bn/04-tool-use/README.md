@@ -1,146 +1,144 @@
-[![কিভাবে ভালো AI এজেন্ট ডিজাইন করবেন](../../../translated_images/bn/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
+[![ভালো AI এজেন্ট কীভাবে ডিজাইন করবেন](../../../translated_images/bn/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
 
-> _(এই পাঠের ভিডিও দেখার জন্য উপরের ছবিতে ক্লিক করুন)_
+> _(এই পাঠের ভিডিও দেখতে উপরের ছবিতে ক্লিক করুন)_
 
-# টুল ব্যবহার ডিজাইন প্যাটার্ন
+# টুল ব্যবহারের ডিজাইন প্যাটার্ন
 
-টুলগুলো আকর্ষণীয় কারণ এগুলো AI এজেন্টদের একটি বৃহত্তর দক্ষতার পরিধি দেয়। এজেন্টের কাছে সীমিত সংখ্যক কার্যকলাপ করার ক্ষমতা থাকার পরিবর্তে, একটি টুল যুক্ত করার মাধ্যমে এজেন্ট এখন বিস্তৃত রকমের কাজ করতে পারে। এই অধ্যায়ে, আমরা টুল ব্যবহার ডিজাইন প্যাটার্ন নিয়ে আলোচনা করব, যা বর্ণনা করে কিভাবে AI এজেন্ট নির্দিষ্ট টুল ব্যবহার করে তাদের লক্ষ্যমাত্রা অর্জন করতে পারে।
+টুল গুরুত্বপূর্ণ, কারণ এগুলো AI এজেন্টকে আরও বিস্তৃত সক্ষমতা দেয়। এজেন্টের কাজ করার ক্ষমতা সীমিত না রেখে, টুল যোগ করে তাকে বিভিন্ন ধরনের কাজ করতে সক্ষম করা যায়। এই অধ্যায়ে আমরা টুল ব্যবহারের ডিজাইন প্যাটার্ন দেখব, যা ব্যাখ্যা করে কীভাবে AI এজেন্ট নির্দিষ্ট টুল ব্যবহার করে তাদের লক্ষ্য অর্জন করতে পারে।
 
-## পরিচিতি
+## ভূমিকা
 
-এই পাঠে, আমরা নিম্নলিখিত প্রশ্নগুলোর উত্তর দিতে চাই:
+এই পাঠে আমরা নিচের প্রশ্নগুলোর উত্তর খুঁজব:
 
-- টুল ব্যবহার ডিজাইন প্যাটার্ন কী?
-- কোন ব্যবহারের ক্ষেত্রে এটি প্রয়োগ করা যায়?
-- ডিজাইন প্যাটার্ন বাস্তবায়নের জন্য দরকারী উপাদান/নির্মাণ ব্লক কী কী?
-- বিশ্বাসযোগ্য AI এজেন্ট তৈরি করতে টুল ব্যবহার ডিজাইন প্যাটার্ন ব্যবহার করার বিশেষ বিবেচ্য বিষয় কী কী?
+- টুল ব্যবহারের ডিজাইন প্যাটার্ন কী?
+- এটি কোন কোন ক্ষেত্রে প্রয়োগ করা যায়?
+- ডিজাইন প্যাটার্নটি বাস্তবায়নের জন্য প্রয়োজনীয় উপাদানগুলো/মৌলিক অংশগুলো কী কী?
+- বিশ্বস্ত AI এজেন্ট তৈরি করতে টুল ব্যবহারের ডিজাইন প্যাটার্ন ব্যবহার করার সময় কোন বিশেষ বিষয়গুলো বিবেচনা করতে হবে?
 
-## শেখার লক্ষ্য
+## শিক্ষার লক্ষ্য
 
-এই পাঠ সম্পন্ন করার পর, আপনি সক্ষম হবেন:
+এই পাঠ শেষ করার পর আপনি যা করতে পারবেন:
 
-- টুল ব্যবহার ডিজাইন প্যাটার্ন এবং এর উদ্দেশ্য সংজ্ঞায়িত করতে।
-- কোন ব্যবহারের ক্ষেত্রে টুল ব্যবহার ডিজাইন প্যাটার্ন প্রযোজ্য তা চিনতে।
-- ডিজাইন প্যাটার্ন বাস্তবায়নে প্রয়োজনীয় মূল উপাদান বুঝতে।
-- এই ডিজাইন প্যাটার্ন ব্যবহার করে AI এজেন্টদের বিশ্বাসযোগ্যতা নিশ্চিত করার বিবেচনা চিনতে।
+- টুল ব্যবহারের ডিজাইন প্যাটার্ন ও এর উদ্দেশ্য সংজ্ঞায়িত করা।
+- কোন কোন ক্ষেত্রে টুল ব্যবহারের ডিজাইন প্যাটার্ন প্রযোজ্য তা শনাক্ত করা।
+- ডিজাইন প্যাটার্নটি বাস্তবায়নের জন্য প্রয়োজনীয় মূল উপাদানগুলো বোঝা।
+- এই ডিজাইন প্যাটার্ন ব্যবহারকারী AI এজেন্টের বিশ্বস্ততা নিশ্চিত করার বিবেচ্য বিষয়গুলো চিহ্নিত করা।
 
-## টুল ব্যবহার ডিজাইন প্যাটার্ন কী?
+## টুল ব্যবহারের ডিজাইন প্যাটার্ন কী?
 
-**টুল ব্যবহার ডিজাইন প্যাটার্ন** LLM গুলোকে নির্দিষ্ট লক্ষ্য অর্জনের জন্য বাইরের টুলগুলোর সাথে ইন্টারঅ্যাক্ট করার ক্ষমতা দেয়ার ওপর গুরুত্ব দেয়। টুল হলো এমন কোড যা কোনো এজেন্ট দ্বারা কার্যকর করা যেতে পারে কোনো কাজ সম্পন্ন করার জন্য। একটি টুল হতে পারে সহজ ফাংশন যেমন ক্যালকুলেটর, অথবা তৃতীয় পক্ষের সেবার API কল যেমন শেয়ার বাজারের মূল্য অনুসন্ধান বা আবহাওয়ার পূর্বাভাস। AI এজেন্টদের প্রেক্ষিতে, টুলগুলো মডেল-জেনারেটেড ফাংশন কল এর প্রতিক্রিয়ায় এজেন্ট দ্বারা কার্যকর করার জন্য ডিজাইন করা হয়।
+এই **টুল ব্যবহারের ডিজাইন প্যাটার্ন** নির্দিষ্ট লক্ষ্য অর্জনের জন্য LLM-কে বাহ্যিক টুলের সঙ্গে যোগাযোগের ক্ষমতা দেওয়ার ওপর গুরুত্ব দেয়। টুল হলো এমন কোড, যা এজেন্ট কাজ সম্পাদনের জন্য চালাতে পারে। টুল একটি ক্যালকুলেটরের মতো সাধারণ ফাংশন হতে পারে, অথবা শেয়ারের মূল্য অনুসন্ধান বা আবহাওয়ার পূর্বাভাসের মতো তৃতীয় পক্ষের পরিষেবায় API কল হতে পারে। AI এজেন্টের ক্ষেত্রে, এজেন্টরা টুল চালায় এর প্রতিক্রিয়ায়: **মডেলের তৈরি ফাংশন কল**.
 
-## কোন ব্যবহারের ক্ষেত্রে এটি প্রয়োগ করা যায়?
+## এটি কোন কোন ক্ষেত্রে প্রয়োগ করা যায়?
 
-AI এজেন্ট টুল ব্যবহার করে জটিল কাজ সম্পন্ন করতে, তথ্য অনুসন্ধান করতে, বা সিদ্ধান্ত নিতে পারে। টুল ব্যবহার ডিজাইন প্যাটার্ন সাধারণত এমন পরিস্থিতিতে ব্যবহৃত হয় যেখানে বাইরের সিস্টেম যেমন ডাটাবেস, ওয়েব সার্ভিস, বা কোড ইন্টারপ্রেটারের সাথে গতিশীল ইন্টারঅ্যাকশন প্রয়োজন। এর কিছু গুরুত্বপূর্ণ ব্যবহারের ক্ষেত্রে হল:
+AI এজেন্ট জটিল কাজ সম্পন্ন করতে, তথ্য সংগ্রহ করতে বা সিদ্ধান্ত নিতে টুল ব্যবহার করতে পারে। ডেটাবেস, ওয়েব পরিষেবা বা কোড ইন্টারপ্রেটারের মতো বাহ্যিক সিস্টেমের সঙ্গে গতিশীল যোগাযোগ প্রয়োজন এমন পরিস্থিতিতে টুল ব্যবহারের ডিজাইন প্যাটার্ন প্রায়ই ব্যবহৃত হয়। এই সক্ষমতা বিভিন্ন ক্ষেত্রে কার্যকর, যেমন:
 
-- **গতিশীল তথ্য অনুসন্ধান:** এজেন্টরা বাইরের API বা ডাটাবেস থেকে আপ-টু-ডেট তথ্য অনুসন্ধান করতে পারে (যেমন, SQLite ডাটাবেসে ডেটা বিশ্লেষণের জন্য প্রশ্ন করা, শেয়ার বাজারের দাম বা আবহাওয়া তথ্য আনা)।
-- **কোড কার্যকর ও ব্যাখ্যা:** এজেন্টরা কোড বা স্ক্রিপ্ট চালিয়ে গাণিতিক সমস্যা সমাধান, প্রতিবেদন তৈরি, বা সিমুলেশন করতে পারে।
-- **ওয়ার্কফ্লো স্বয়ংক্রিয়করণ:** পুনরাবৃত্তিমূলক বা বহু-ধাপের কাজ স্বয়ংক্রিয় করতে টুল যেমন টাস্ক স্কেজুলার, ইমেইল সার্ভিস, বা ডেটা পাইপলাইন ব্যবহার করা।
-- **গ্রাহক সহায়তা:** এজেন্টরা CRM সিস্টেম, টিকিটিং প্ল্যাটফর্ম, বা জ্ঞানভাণ্ডারের সাথে ইন্টারঅ্যাক্ট করেও ব্যবহারকারীর প্রশ্নের সমাধান দিতে পারে।
-- **বিষয়বস্তু সৃষ্টি ও সম্পাদনা:** গ্রামার চেকার, টেক্সট সারাংশকারী, বা বিষয়বস্তু সুরক্ষা মূল্যায়নকারী টুল ব্যবহার করে বিষয়বস্তু তৈরিতে সহায়তা।
+- **গতিশীল তথ্য সংগ্রহ:** এজেন্ট হালনাগাদ ডেটা সংগ্রহ করতে বাহ্যিক API বা ডেটাবেসে কোয়েরি করতে পারে (যেমন, ডেটা বিশ্লেষণের জন্য SQLite ডেটাবেসে কোয়েরি করা, শেয়ারের মূল্য বা আবহাওয়ার তথ্য সংগ্রহ করা).
+- **কোড চালানো ও ব্যাখ্যা করা:** এজেন্ট গাণিতিক সমস্যা সমাধান, প্রতিবেদন তৈরি বা সিমুলেশন চালানোর জন্য কোড বা স্ক্রিপ্ট চালাতে পারে।
+- **ওয়ার্কফ্লো স্বয়ংক্রিয়করণ:** টাস্ক শিডিউলার, ইমেইল পরিষেবা বা ডেটা পাইপলাইনের মতো টুল সমন্বয় করে পুনরাবৃত্তিমূলক বা একাধিক ধাপের ওয়ার্কফ্লো স্বয়ংক্রিয় করা।
+- **গ্রাহক সহায়তা:** ব্যবহারকারীর প্রশ্নের সমাধান করতে এজেন্ট CRM সিস্টেম, টিকিটিং প্ল্যাটফর্ম বা নলেজ বেসের সঙ্গে যোগাযোগ করতে পারে।
+- **কনটেন্ট তৈরি ও সম্পাদনা:** কনটেন্ট তৈরিতে সহায়তার জন্য এজেন্ট ব্যাকরণ পরীক্ষক, পাঠ্য সংক্ষিপ্তকারী বা কনটেন্ট নিরাপত্তা মূল্যায়কের মতো টুল ব্যবহার করতে পারে।
 
-## টুল ব্যবহার ডিজাইন প্যাটার্ন বাস্তবায়নের জন্য কী উপাদান/নির্মাণ ব্লক দরকার?
+## উপাদানগুলো/টুল ব্যবহারের ডিজাইন প্যাটার্ন বাস্তবায়নের জন্য প্রয়োজনীয় মৌলিক অংশগুলো কী কী?
 
-এই নির্মাণ ব্লকগুলো AI এজেন্টকে বিস্তৃত কাজ করতে সহায়তা করে। আসুন টুল ব্যবহার ডিজাইন প্যাটার্ন বাস্তবায়নের জন্য প্রধান উপাদানগুলো দেখি:
+এই মৌলিক অংশগুলো AI এজেন্টকে নানা ধরনের কাজ করতে সক্ষম করে। টুল ব্যবহারের ডিজাইন প্যাটার্ন বাস্তবায়নের জন্য প্রয়োজনীয় মূল উপাদানগুলো দেখা যাক:
 
-- **ফাংশন/টুল স্কিমা:** উপলব্ধ টুলের বিস্তারিত সংজ্ঞা, যেমন ফাংশনের নাম, উদ্দেশ্য, প্রয়োজনীয় প্যারামিটার এবং প্রত্যাশিত আউটপুট। এই স্কিমাগুলো LLM কে উপলব্ধ টুলগুলো বুঝতে এবং সঠিক অনুরোধ গঠন করতে সাহায্য করে।
+- **ফাংশন/টুল স্কিমা**: ফাংশনের নাম, উদ্দেশ্য, প্রয়োজনীয় প্যারামিটার ও প্রত্যাশিত আউটপুটসহ উপলব্ধ টুলগুলোর বিস্তারিত সংজ্ঞা। এই স্কিমাগুলো LLM-কে উপলব্ধ টুল এবং বৈধ অনুরোধ তৈরির উপায় বুঝতে সাহায্য করে।
 
-- **ফাংশন কার্যকরকরণের লজিক:** ব্যবহারকারীর উদ্দেশ্য ও কথোপকথনের প্রসঙ্গ অনুসারে কখন ও কিভাবে টুল ব্যবহার হবে নির্ধারণ করে। এতে পরিকল্পক মডিউল, রাউটিং ব্যবস্থাপনা, বা শর্তাধীন প্রবাহ থাকতে পারে যা গতিশীলভাবে টুল ব্যবহারের সিদ্ধান্ত নেয়।
+- **ফাংশন চালানোর লজিক**: ব্যবহারকারীর উদ্দেশ্য ও কথোপকথনের প্রেক্ষাপটের ভিত্তিতে কীভাবে এবং কখন টুল চালানো হবে তা নিয়ন্ত্রণ করে। এতে প্ল্যানার মডিউল, রাউটিং ব্যবস্থা বা শর্তভিত্তিক প্রবাহ থাকতে পারে, যা গতিশীলভাবে টুলের ব্যবহার নির্ধারণ করে।
 
-- **বার্তা হ্যান্ডলিং সিস্টেম:** ব্যবহারকারী ইনপুট, LLM-এর প্রতিক্রিয়া, টুল কল ও টুল আউটপুটের মধ্যে কথোপকথনের প্রবাহ পরিচালনা করে।
+- **বার্তা ব্যবস্থাপনা সিস্টেম**: ব্যবহারকারীর ইনপুট, LLM-এর উত্তর, টুল কল এবং টুলের আউটপুটের মধ্যকার কথোপকথনের প্রবাহ পরিচালনাকারী উপাদান।
 
-- **টুল ইন্টিগ্রেশন ফ্রেমওয়ার্ক:** এজেন্টকে বিভিন্ন টুলের সঙ্গে সংযোগ করানোর অবকাঠামো, হোক তা সহজ ফাংশন কিংবা জটিল বাইরের সার্ভিস।
+- **টুল সমন্বয় ফ্রেমওয়ার্ক**: এজেন্টকে সাধারণ ফাংশন বা জটিল বাহ্যিক পরিষেবাসহ বিভিন্ন টুলের সঙ্গে সংযুক্ত করে এমন অবকাঠামো।
 
-- **ত্রুটি পরিচালনা ও যাচাই:** টুল কার্যকরকরণের ব্যর্থতা পরিচালনা, প্যারামিটার যাচাই এবং অপ্রত্যাশিত প্রতিক্রিয়া পরিচালনার ব্যবস্থা।
+- **ত্রুটি ব্যবস্থাপনা ও যাচাই**: টুল চালানোর ব্যর্থতা সামলানো, প্যারামিটার যাচাই করা এবং অপ্রত্যাশিত প্রতিক্রিয়া পরিচালনার ব্যবস্থা।
 
-- **স্টেট ব্যবস্থাপনা:** কথোপকথনের প্রসঙ্গ, পূর্বের টুল সহযোগিতা এবং ধ্রুপদী ডেটা ট্র্যাক করে একাধিক ধাপে ধারাবাহিকতা নিশ্চিত করে।
+- **স্টেট ব্যবস্থাপনা**: একাধিক পর্বের কথোপকথনে সামঞ্জস্য বজায় রাখতে কথোপকথনের প্রেক্ষাপট, পূর্ববর্তী টুল ব্যবহার এবং স্থায়ী ডেটা অনুসরণ করে।
 
-এরপর, আসুন ফাংশন/টুল কলিং সম্পর্কে বিস্তারিত জানি।
-
+এবার ফাংশন/টুল কলিং আরও বিস্তারিতভাবে দেখা যাক।
+ 
 ### ফাংশন/টুল কলিং
 
-ফাংশন কলিং হলো LLM গুলোকে টুলের সাথে ইন্টারঅ্যাক্ট করার প্রধান উপায়। 'ফাংশন' এবং 'টুল' এই দুটি শব্দ প্রায়শই বিনিময়যোগ্য হিসেবে ব্যবহৃত হয় কারণ 'ফাংশন' (পুনঃব্যবহারযোগ্য কোড ব্লক) হলো সেই 'টুল' যেগুলো এজেন্ট কাজ সম্পন্নে ব্যবহার করে। একটি ফাংশনের কোড কল করার জন্য LLM কে ব্যবহারকারীর অনুরোধের সঙ্গে ফাংশনের বর্ণনা তুলনা করতে হয়। এজন্য একটি স্কিমা যা সব উপলব্ধ ফাংশনের বর্ণনা থাকে, তা LLM-কে পাঠানো হয়। LLM তারপর সবচেয়ে উপযুক্ত ফাংশন নির্বাচন করে তার নাম ও আর্গুমেন্ট ফেরত দেয়। নির্বাচিত ফাংশন কল করা হয়, প্রতিক্রিয়া LLM-কে পাঠানো হয়, যা ব্যবহারকারীর অনুরোধের উত্তর দিতে তথ্য হিসেবে ব্যবহার করে।
+ফাংশন কলিং হলো লার্জ ল্যাঙ্গুয়েজ মডেলকে (LLM) টুলের সঙ্গে যোগাযোগ করতে সক্ষম করার প্রধান উপায়। আপনি প্রায়ই ‘ফাংশন’ ও ‘টুল’ শব্দ দুটি পরস্পরের বিকল্প হিসেবে ব্যবহৃত হতে দেখবেন, কারণ ‘ফাংশন’ (পুনর্ব্যবহারযোগ্য কোডের অংশ) হলো সেই ‘টুল’, যা এজেন্ট কাজ সম্পাদনে ব্যবহার করে। কোনো ফাংশনের কোড চালানোর জন্য LLM-কে ব্যবহারকারীর অনুরোধের সঙ্গে ফাংশনের বর্ণনা তুলনা করতে হয়। এ জন্য উপলব্ধ সব ফাংশনের বর্ণনাসহ একটি স্কিমা LLM-এ পাঠানো হয়। এরপর LLM কাজের জন্য সবচেয়ে উপযুক্ত ফাংশন বেছে নিয়ে তার নাম ও আর্গুমেন্ট ফিরিয়ে দেয়। নির্বাচিত ফাংশনটি চালানো হয় এবং তার প্রতিক্রিয়া LLM-এ ফেরত পাঠানো হয়; LLM সেই তথ্য ব্যবহার করে ব্যবহারকারীর অনুরোধের উত্তর দেয়।
 
-ডেভেলপারদের জন্য এজেন্টদের ফাংশন কলিং বাস্তবায়নের জন্য লাগবে:
+ডেভেলপারদের এজেন্টের জন্য ফাংশন কলিং বাস্তবায়ন করতে যা প্রয়োজন:
 
 1. ফাংশন কলিং সমর্থন করে এমন একটি LLM মডেল
-2. ফাংশন বর্ণনা সম্বলিত স্কিমা
-3. প্রতিটি বর্ণিত ফাংশনের কোড
+2. ফাংশনের বর্ণনাসহ একটি স্কিমা
+3. বর্ণিত প্রতিটি ফাংশনের কোড
 
-চলুন একটি উদাহরণ দেখাই—কোন শহরের বর্তমান সময় নেওয়া:
+বিষয়টি বোঝাতে কোনো শহরের বর্তমান সময় জানার উদাহরণ ব্যবহার করা যাক:
 
-1. **ফাংশন কলিং সমর্থন করে এমন একটি LLM ইনিশিয়ালাইজ করা:**
+1. **ফাংশন কলিং সমর্থন করে এমন একটি LLM ইনিশিয়ালাইজ করুন:**
 
-    সব মডেল ফাংশন কলিং সমর্থন করে না, তাই ব্যবহৃত LLM এ এটি আছে কিনা তা যাচাই করা জরুরি। <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> ফাংশন কলিং সমর্থন করে। আমরা Azure OpenAI ক্লায়েন্ট শুরু করতে পারি।
+    সব মডেল ফাংশন কলিং সমর্থন করে না, তাই আপনি যে LLM ব্যবহার করছেন সেটি সমর্থন করে কি না যাচাই করা গুরুত্বপূর্ণ।     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> ফাংশন কলিং সমর্থন করে। আমরা Azure OpenAI-এর জন্য OpenAI ক্লায়েন্ট ইনিশিয়ালাইজ করে শুরু করতে পারি, ব্যবহার করে **Responses API** (স্থিতিশীল `/openai/v1/` এন্ডপয়েন্ট — কোনো `api_version` প্রয়োজন নেই). 
 
     ```python
-    # Azure OpenAI ক্লায়েন্ট শুরু করুন
-    client = AzureOpenAI(
-        azure_endpoint = os.getenv("AZURE_AI_PROJECT_ENDPOINT"), 
-        api_key=os.getenv("AZURE_OPENAI_API_KEY"),  
-        api_version="2024-05-01-preview"
+    # Initialize the OpenAI client for Azure OpenAI (Responses API, v1 endpoint)
+    client = OpenAI(
+        base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/",
+        api_key=os.environ["AZURE_OPENAI_API_KEY"],
     )
+    deployment_name = os.environ["AZURE_OPENAI_DEPLOYMENT"]
     ```
 
-2. **একটি ফাংশন স্কিমা তৈরি করুন:**
+1. **একটি ফাংশন স্কিমা তৈরি করুন**:
 
-    এরপর একটি JSON স্কিমা সংজ্ঞায়িত করব যা ফাংশনের নাম, ফাংশন কী কাজ করে তার বর্ণনা, এবং প্যারামিটার নাম ও বর্ণনা থাকবে। 
-    তারপর এই স্কিমাটি পূর্বে তৈরি ক্লায়েন্টকে এবং ব্যবহারকারীর অনুরোধ 'San Francisco তে সময় জানতে' পাঠানো হবে। গুরুত্বপূর্ণ হলো, ফলাফল সরাসরি নয় বরং একটি **টুল কল** ফেরত দেয়া হয়। যেমন পূর্বে বলা হয়েছে, LLM কাজের জন্য নির্বাচিত ফাংশনের নাম এবং আর্গুমেন্ট দেয়।
+    এরপর আমরা একটি JSON স্কিমা নির্ধারণ করব, যাতে ফাংশনের নাম, ফাংশনটি কী করে তার বর্ণনা এবং ফাংশনের প্যারামিটারগুলোর নাম ও বর্ণনা থাকবে।
+    তারপর San Francisco-এর সময় জানার জন্য ব্যবহারকারীর অনুরোধের সঙ্গে এই স্কিমা আগের তৈরি ক্লায়েন্টে পাঠাব। গুরুত্বপূর্ণ বিষয় হলো, ফেরত আসে একটি **টুল কল** এটি **নয়** প্রশ্নের চূড়ান্ত উত্তর। আগেই বলা হয়েছে, LLM কাজের জন্য নির্বাচিত ফাংশনের নাম এবং তাতে পাঠানোর আর্গুমেন্টগুলো ফিরিয়ে দেয়।
 
     ```python
-    # মডেল পড়ার জন্য ফাংশনের বর্ণনা
+    # Function description for the model to read (Responses API flat tool format)
     tools = [
         {
             "type": "function",
-            "function": {
-                "name": "get_current_time",
-                "description": "Get the current time in a given location",
-                "parameters": {
-                    "type": "object",
-                    "properties": {
-                        "location": {
-                            "type": "string",
-                            "description": "The city name, e.g. San Francisco",
-                        },
+            "name": "get_current_time",
+            "description": "Get the current time in a given location",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "location": {
+                        "type": "string",
+                        "description": "The city name, e.g. San Francisco",
                     },
-                    "required": ["location"],
                 },
-            }
+                "required": ["location"],
+            },
         }
     ]
     ```
    
     ```python
   
-    # প্রাথমিক ব্যবহারকারী বার্তা
-    messages = [{"role": "user", "content": "What's the current time in San Francisco"}] 
-  
-    # প্রথম API কল: মডেলকে ফাংশন ব্যবহার করতে বলুন
-      response = client.chat.completions.create(
-          model=deployment_name,
-          messages=messages,
-          tools=tools,
-          tool_choice="auto",
-      )
-  
-      # মডেলের প্রতিক্রিয়া প্রক্রিয়াকরণ করুন
-      response_message = response.choices[0].message
-      messages.append(response_message)
-  
-      print("Model's response:")  
+    # Initial user message
+    messages = [{"role": "user", "content": "What's the current time in San Francisco"}]
 
-      print(response_message)
+    # First API call: Ask the model to use the function
+    response = client.responses.create(
+        model=deployment_name,
+        input=messages,
+        tools=tools,
+        tool_choice="auto",
+        store=False,
+    )
+
+    # The Responses API returns tool calls as function_call items in response.output.
+    # Append them to the conversation so the model has full context on the next turn.
+    messages += response.output
+
+    print("Model's response:")
+    print(response.output)
   
     ```
 
     ```bash
     Model's response:
-    ChatCompletionMessage(content=None, role='assistant', function_call=None, tool_calls=[ChatCompletionMessageToolCall(id='call_pOsKdUlqvdyttYB67MOj434b', function=Function(arguments='{"location":"San Francisco"}', name='get_current_time'), type='function')])
+    [ResponseFunctionToolCall(arguments='{"location":"San Francisco"}', call_id='call_pOsKdUlqvdyttYB67MOj434b', name='get_current_time', type='function_call')]
     ```
   
-3. **কাজটি সম্পন্ন করার জন্য ফাংশনের কোড:**
+1. **কাজ সম্পাদনের জন্য প্রয়োজনীয় ফাংশনের কোড:**
 
-    এখন যখন LLM কোন ফাংশন চালানো দরকার নির্বাচিত করেছে, কাজটি সম্পন্ন করার কোড বাস্তবায়ন ও চালাতে হবে। 
-    আমরা পাইথনে বর্তমান সময় পাওয়ার কোড লিখব। পাশাপাশি response_message থেকে নাম ও আর্গুমেন্ট বের করার কোডও লিখতে হবে।
+    এখন LLM কোন ফাংশন চালাতে হবে তা বেছে নিয়েছে; কাজ সম্পাদনের কোডটি বাস্তবায়ন করে চালাতে হবে।
+    আমরা Python-এ বর্তমান সময় পাওয়ার কোড লিখতে পারি। চূড়ান্ত ফলাফল পেতে আমাদের ফাংশনের নাম ও আর্গুমেন্ট বের করার কোডও লিখতে হবে, উৎস হবে response_message ।
 
     ```python
       def get_current_time(location):
@@ -162,33 +160,36 @@ AI এজেন্ট টুল ব্যবহার করে জটিল ক
     ```
 
      ```python
-     # ফাংশন কলগুলি পরিচালনা করুন
-      if response_message.tool_calls:
-          for tool_call in response_message.tool_calls:
-              if tool_call.function.name == "get_current_time":
-     
-                  function_args = json.loads(tool_call.function.arguments)
-     
-                  time_response = get_current_time(
-                      location=function_args.get("location")
-                  )
-     
-                  messages.append({
-                      "tool_call_id": tool_call.id,
-                      "role": "tool",
-                      "name": "get_current_time",
-                      "content": time_response,
-                  })
-      else:
-          print("No tool calls were made by the model.")  
-  
-      # দ্বিতীয় API কল: মডেল থেকে চূড়ান্ত প্রতিক্রিয়া পান
-      final_response = client.chat.completions.create(
-          model=deployment_name,
-          messages=messages,
-      )
-  
-      return final_response.choices[0].message.content
+    # Handle function calls
+    tool_calls = [item for item in response.output if item.type == "function_call"]
+    if tool_calls:
+        for tool_call in tool_calls:
+            if tool_call.name == "get_current_time":
+
+                function_args = json.loads(tool_call.arguments)
+
+                time_response = get_current_time(
+                    location=function_args.get("location")
+                )
+
+                # Return the tool result as a function_call_output item
+                messages.append({
+                    "type": "function_call_output",
+                    "call_id": tool_call.call_id,
+                    "output": time_response,
+                })
+    else:
+        print("No tool calls were made by the model.")
+
+    # Second API call: Get the final response from the model
+    final_response = client.responses.create(
+        model=deployment_name,
+        input=messages,
+        tools=tools,
+        store=False,
+    )
+
+    return final_response.output_text
      ```
 
      ```bash
@@ -197,134 +198,140 @@ AI এজেন্ট টুল ব্যবহার করে জটিল ক
       The current time in San Francisco is 09:24 AM.
      ```
 
-ফাংশন কলিং প্রায় সবাই—যদি না সব— এজেন্ট টুল ব্যবহার ডিজাইন প্যাটার্নের হৃদয়স্থল হলেও, সেটি শুরু থেকে তৈরি করা কিছু সময় জটিল হতে পারে। 
-যেমনটি শিখেছি [Lesson 2](../../../02-explore-agentic-frameworks) এজেন্টিক ফ্রেমওয়ার্ক আগে থেকেই তৈরি নির্মাণ ব্লক সরবরাহ করে টুল ব্যবহার সহজ করতে।
+সব না হলেও বেশিরভাগ এজেন্টের টুল ব্যবহারের ডিজাইনের কেন্দ্রে রয়েছে ফাংশন কলিং; তবে শুরু থেকে এটি বাস্তবায়ন করা কখনো কখনো কঠিন হতে পারে।
+আমরা যেমন শিখেছি [পাঠ ২-এ](../../../02-explore-agentic-frameworks) এজেন্টিক ফ্রেমওয়ার্ক টুল ব্যবহার বাস্তবায়নের জন্য পূর্বনির্মিত মৌলিক উপাদান সরবরাহ করে।
+ 
+## এজেন্টিক ফ্রেমওয়ার্কে টুল ব্যবহারের উদাহরণ
 
-## Agentic Frameworks দিয়ে টুল ব্যবহারের উদাহরণ
-
-নিম্নলিখিত কিছু agentic ফ্রেমওয়ার্ক ব্যবহার করে টুল ব্যবহার ডিজাইন প্যাটার্ন কিভাবে বাস্তবায়ন করা যায় তার উদাহরণ:
+বিভিন্ন এজেন্টিক ফ্রেমওয়ার্ক ব্যবহার করে টুল ব্যবহারের ডিজাইন প্যাটার্ন বাস্তবায়নের কয়েকটি উদাহরণ এখানে দেওয়া হলো:
 
 ### Microsoft Agent Framework
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agent Framework</a> হলো AI এজেন্ট তৈরি করার জন্য একটি ওপেন-সোর্স ফ্রেমওয়ার্ক। এটি ফাংশন কলিং ব্যবহারের প্রক্রিয়া সরল করে, যেখানে আপনি `@tool` ডেকোরেটর ব্যবহার করে টুলগুলোকে পাইথন ফাংশন হিসেবে সংজ্ঞায়িত করতে পারেন। ফ্রেমওয়ার্ক মডেল ও কোডের মধ্যে বার্তা বিনিময় পরিচালনা করে। এটি আগেই তৈরি ফাইল সার্চ ও কোড ইন্টারপ্রেটার টুলেও অ্যাক্সেস দেয় `AzureAIProjectAgentProvider` এর মাধ্যমে।
+<a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a> হলো AI এজেন্ট তৈরির জন্য একটি ওপেন-সোর্স AI ফ্রেমওয়ার্ক। এটি Python ফাংশন হিসেবে টুল নির্ধারণ করতে দিয়ে ফাংশন কলিং ব্যবহার সহজ করে, এর সাহায্যে `@tool` ডেকোরেটর। ফ্রেমওয়ার্ক মডেল ও আপনার কোডের মধ্যে দ্বিমুখী যোগাযোগ পরিচালনা করে। এটি File Search ও Code Interpreter-এর মতো পূর্বনির্মিত টুলেও প্রবেশাধিকার দেয়, এর মাধ্যমে `FoundryChatClient`.
 
-নীচের ডায়াগ্রামটি Microsoft Agent Framework এ ফাংশন কলিংয়ের প্রক্রিয়া তুলে ধরে:
+নিচের চিত্রে Microsoft Agent Framework দিয়ে ফাংশন কলিংয়ের প্রক্রিয়া দেখানো হয়েছে:
 
-![function calling](../../../translated_images/bn/functioncalling-diagram.a84006fc287f6014.webp)
+![ফাংশন কলিং](../../../translated_images/bn/functioncalling-diagram.a84006fc287f6014.webp)
 
-Microsoft Agent Framework এ, টুলগুলোকে ডেকোরেটেড ফাংশন হিসেবে সংজ্ঞায়িত করা হয়। আগের 'get_current_time' ফাংশনটিকে `@tool` ডেকোরেটর দিয়ে টুলে রূপান্তর করা যায়। ফ্রেমওয়ার্ক স্বয়ংক্রিয়ভাবে ফাংশন ও তার প্যারামিটার সিরিয়ালাইজ করে, যা LLM কে পাঠানো স্কিমা তৈরি করে।
+Microsoft Agent Framework-এ টুলকে ডেকোরেটরযুক্ত ফাংশন হিসেবে নির্ধারণ করা হয়। আমরা আগের দেখা `get_current_time` ফাংশনটিকে টুলে রূপান্তর করতে পারি, ব্যবহার করে `@tool` ডেকোরেটর। ফ্রেমওয়ার্ক স্বয়ংক্রিয়ভাবে ফাংশন ও তার প্যারামিটার সিরিয়ালাইজ করে LLM-এ পাঠানোর জন্য স্কিমা তৈরি করবে।
 
 ```python
+import os
 from agent_framework import tool
-from agent_framework.azure import AzureAIProjectAgentProvider
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-@tool
+@tool(approval_mode="never_require")
 def get_current_time(location: str) -> str:
     """Get the current time for a given location"""
     ...
 
-# ক্লায়েন্ট তৈরি করুন
-provider = AzureAIProjectAgentProvider(credential=AzureCliCredential())
+# Create the client
+provider = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
 
-# একটি এজেন্ট তৈরি করুন এবং টুলের সাথে চালান
-agent = await provider.create_agent(name="TimeAgent", instructions="Use available tools to answer questions.", tools=get_current_time)
+# Create an agent and run with the tool
+agent = provider.as_agent(name="TimeAgent", instructions="Use available tools to answer questions.", tools=get_current_time)
 response = await agent.run("What time is it?")
 ```
-  
-### Azure AI Agent Service
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Azure AI Agent Service</a> হলো একটি নতুন এজেন্টিক ফ্রেমওয়ার্ক যা ডেভেলপারদেরকে নিরাপদে, সহজে, এবং স্কেলযোগ্য উচ্চমানের AI এজেন্ট তৈরি, ডিপ্লয় ও পরিচালনার সুযোগ দেয়, নীচের কম্পিউট ও স্টোরেজ রিসোর্স ব্যবস্থাপনা ছাড়াই। বিশেষত এন্টারপ্রাইজ ব্যবহারের জন্য এটি গুরুত্বপূর্ণ কারণ এটি পূর্ণ জনপ্রিয় সার্ভিস যা এন্টারপ্রাইজ গ্রেড সিকিউরিটি প্রদান করে।
+#### MCP সার্ভারের টুল
 
-LLM API এর সঙ্গেও সরাসরি ডেভেলপমেন্টের তুলনায় Azure AI Agent Service কিছু সুবিধা দেয়, যেমন:
+টুলগুলো আপনার নিজের কোডের ফাংশনই হতে হবে এমন নয়। Model Context Protocol সমর্থনকারী একটি সার্ভার (MCP, যা আলোচনা করা হয়েছে [পাঠ ১১-এ](../11-agentic-protocols/README.md)) তার টুলগুলো তাদের স্কিমাসহ প্রকাশ করে, এবং ফ্রেমওয়ার্ক ডেকোরেটরযুক্ত ফাংশন সিরিয়ালাইজ করার মতোই সেগুলো লোড করতে পারে। `MCPStreamableHTTPTool` HTTP-এর মাধ্যমে এমন একটি সার্ভারের সঙ্গে সংযোগ করে, টুল স্কিমাগুলো পড়ে এবং স্থানীয় টুলগুলোর পাশাপাশি সেগুলো মডেলকে দেয়।
 
-- স্বয়ংক্রিয় টুল কলিং – টুল কল পার্স করার, চালানোর ও প্রতিক্রিয়া ব্যবস্থাপনা করার প্রয়োজন নেই; সব কিছু এখন সার্ভার-সাইডে হয়
-- নিরাপদভাবে পরিচালিত ডেটা – আপনার কথোপকথনের সকল তথ্য সংরক্ষণে থ্রেডের উপর নির্ভর করা যায়
-- প্রস্তুত টুল – Bing, Azure AI Search, ও Azure Functions-এর মতো উৎসের সাথে ইন্টারঅ্যাকট করতে টুল
+নিচের উদাহরণে এই প্রতিষ্ঠানের হোস্ট করা ওয়েব সার্চ সার্ভার ব্যবহার করা হয়েছে: <a href="https://keenable.ai" target="_blank">Keenable</a>। এটি অ্যাকাউন্ট বা API key ছাড়াই বিনামূল্যে ব্যবহার করা যায় (প্রতি IP-তে অনুরোধের হার সীমিত), তাই আপনার শুধু মডেলের ক্রেডেনশিয়াল প্রয়োজন। যেকোনো রিমোট টুলের মতোই মডেলের লেখা কোয়েরিগুলো ওই সার্ভারে পাঠানো হয়।
 
-Azure AI Agent Service এ উপলব্ধ টুল দুই ভাগে বিভক্ত:
+```python
+from agent_framework import MCPStreamableHTTPTool
 
-1. জ্ঞানভিত্তিক টুল:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/bing-grounding?tabs=python&pivots=overview" target="_blank">Bing Search দিয়ে Grounding</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/file-search?tabs=python&pivots=overview" target="_blank">File Search</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-ai-search?tabs=azurecli%2Cpython&pivots=overview-azure-ai-search" target="_blank">Azure AI Search</a>
-
-2. কর্মসাধনের টুল:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/function-calling?tabs=python&pivots=overview" target="_blank">Function Calling</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/code-interpreter?tabs=python&pivots=overview" target="_blank">Code Interpreter</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/openapi-spec?tabs=python&pivots=overview" target="_blank">OpenAPI নির্ধারিত টুল</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-functions?pivots=overview" target="_blank">Azure Functions</a>
-
-Agent Service এইসব টুলকে একটি `toolset` হিসেবে ব্যবহারের সুযোগ দেয়। এছাড়াও এটি `threads` ব্যবহার করে নির্দিষ্ট কথোপকথনের বার্তা ইতিহাস ট্র্যাক করে।
-
-ভাবুন আপনি একটি কোম্পানি Contoso-তে সেলস এজেন্ট। আপনি একটি কথোপকথন ভিত্তিক এজেন্ট তৈরি করতে চান যা সেলস ডেটা সম্পর্কিত প্রশ্নের উত্তর দিতে পারবে।
-
-নিম্নলিখিত ছবি দেখায় কীভাবে Azure AI Agent Service ব্যবহার করে আপনার সেলস ডেটা বিশ্লেষণ করতে পারেন:
-
-![Agentic Service In Action](../../../translated_images/bn/agent-service-in-action.34fb465c9a84659e.webp)
-
-সার্ভিসের সঙ্গে কোনো টুল ব্যবহার করতে আমরা ক্লায়েন্ট তৈরি করে একটি টুল বা টুলসেট সংজ্ঞায়িত করতে পারি। ব্যবহারকারীর অনুরোধের ওপর ভিত্তি করে LLM টুলসেট দেখে নির্বাচন করবে—ব্যবহারকারী তৈরি 'fetch_sales_data_using_sqlite_query' ফাংশন ব্যবহার করবে নাকি পূর্বনির্মিত কোড ইন্টারপ্রেটার।
-
-```python 
-import os
-from azure.ai.projects import AIProjectClient
-from azure.identity import DefaultAzureCredential
-from fetch_sales_data_functions import fetch_sales_data_using_sqlite_query # fetch_sales_data_using_sqlite_query ফাংশন যা fetch_sales_data_functions.py ফাইলে পাওয়া যাবে।
-from azure.ai.projects.models import ToolSet, FunctionTool, CodeInterpreterTool
-
-project_client = AIProjectClient.from_connection_string(
-    credential=DefaultAzureCredential(),
-    conn_str=os.environ["PROJECT_CONNECTION_STRING"],
+web_search = MCPStreamableHTTPTool(
+    name="Keenable web search",
+    url="https://api.keenable.ai/mcp",
 )
 
-# টুলসেট ইনিশিয়ালাইজ করুন
-toolset = ToolSet()
-
-# fetch_sales_data_using_sqlite_query ফাংশন সহ ফাংশন কলিং এজেন্ট ইনিশিয়ালাইজ করুন এবং এটি টুলসেটে যোগ করুন
-fetch_data_function = FunctionTool(fetch_sales_data_using_sqlite_query)
-toolset.add(fetch_data_function)
-
-# কোড ইন্টারপ্রিটার টুল ইনিশিয়ালাইজ করুন এবং এটি টুলসেটে যোগ করুন।
-code_interpreter = code_interpreter = CodeInterpreterTool()
-toolset.add(code_interpreter)
-
-agent = project_client.agents.create_agent(
-    model="gpt-4o-mini", name="my-agent", instructions="You are helpful agent", 
-    toolset=toolset
-)
+# Connecting loads the server's tool schemas; the agent decides when to call them
+async with web_search:
+    agent = provider.as_agent(
+        name="ResearchAgent",
+        instructions="Use available tools to answer questions.",
+        tools=[web_search],
+    )
+    response = await agent.run("What is new in the latest Python release?")
+    print(response.text)
 ```
 
-## বিশ্বাসযোগ্য AI এজেন্ট তৈরিতে টুল ব্যবহার ডিজাইন প্যাটার্ন ব্যবহারের বিশেষ বিবেচনা কী?
+সার্ভার দুটি টুল প্রকাশ করে, `search_web_pages` এবং `fetch_page_content`। কোনো প্রশ্নে বর্তমান তথ্যের প্রয়োজন হলে মডেল কল করে `search_web_pages`, শিরোনাম, URL ও পাঠ্যের অংশ পায় এবং সেগুলো থেকে উত্তর লেখে; এটি একই চক্র যা দেখা গেছে `get_current_time` উপরের উদাহরণে।
+  
+### Microsoft Foundry Agent Service
 
-LLM দ্বারা গতিশীলভাবে তৈরি SQL নিয়ে নিরাপত্তার উদ্বেগ সাধারণ, বিশেষত SQL ইনজেকশন বা ক্ষতিকারক কাজের ঝুঁকি যেমন ডাটাবেস ড্রপ বা টেম্পারিং। এই উদ্বেগগুলি হলেও সঠিকভাবে ডাটাবেস এক্সেস পারমিশন কনফিগার করে কার্যকরভাবে নিয়ন্ত্রণ করা যেতে পারে। অধিকাংশ ডাটাবেসের জন্য এটি রিড-অনলি কনফিগারেশন অন্তর্ভুক্ত। PostgreSQL অথবা Azure SQL মত সার্ভিসের জন্য অ্যাপকে রিড-অনলি (SELECT) রোল প্রদান করা উচিত।
+[Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) একটি পরিচালিত পরিষেবা, দ্বিতীয় কোনো এজেন্ট ফ্রেমওয়ার্ক নয়। টুল কোথায় চলে তা গুরুত্বপূর্ণ: Foundry Code Interpreter-এর মতো হোস্ট করা টুল চালায়, অন্যদিকে আপনার অ্যাপ্লিকেশনকে কাস্টম ফাংশন কল চালিয়ে তার ফলাফল ফেরত দিতে হয়। একটি কথোপকথন বিভিন্ন পর্বের ইতিহাস সংরক্ষণ করতে পারে; প্রচলিত thread/run API প্রয়োজন হয় না।
 
-নিরাপদ পরিবেশে অ্যাপ চালানো সুরক্ষা বৃদ্ধি করে। এন্টারপ্রাইজ ক্ষেত্রে, তথ্য অপারেশনাল সিস্টেম থেকে বের করে রিড-অনলি ডাটাবেস অথবা ডেটা ওয়্যারহাউসে রূপান্তরিত করা হয় যেখানে ব্যবহারকারী-বান্ধব স্কিমা থাকে। এতে ডেটা সুরক্ষিত, কর্মক্ষমতা ও অ্যাক্সেসযোগ্যতা উন্নত হয় এবং অ্যাপের অ্যাক্সেস সীমিত ও রিড-অনলি হয়।
+Contoso-র একজন বিক্রয় বিশ্লেষকের কথা ভাবুন। একটি স্থানীয় ফাংশন অনুমোদিত বিক্রয় পরিসংখ্যান সংগ্রহ করতে পারে। এরপর একটি হোস্ট করা টুল বিশ্লেষকের ওয়ার্কস্টেশনে মডেলের তৈরি কোড না চালিয়েই সেই পরিসংখ্যান বিশ্লেষণ করতে পারে।
+
+![এজেন্টিক পরিষেবার কার্যক্রম](../../../translated_images/bn/agent-service-in-action.34fb465c9a84659e.webp)
+
+নিচের উদাহরণে কৃত্রিম পরিসংখ্যান ব্যবহার করে বিশ্লেষণের ধাপটি আলাদাভাবে দেখানো হয়েছে। এটি স্থায়ী এজেন্ট তৈরি না করে সরাসরি প্রকল্পের Responses API কল করে। [Code Interpreter](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/code-interpreter) ব্যবহারের জন্য সমর্থিত মডেল ও অঞ্চল প্রয়োজন এবং আলাদা কনটেইনার খরচ হতে পারে। এটি **নয়** পাঠের নোটবুকের জন্য প্রয়োজনীয়।
+
+```python
+import os
+
+from azure.ai.projects import AIProjectClient
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
+
+load_dotenv()
+credential = AzureCliCredential(tenant_id=os.getenv("AZURE_TENANT_ID") or "")
+with AIProjectClient(endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"], credential=credential) as project:
+    with project.get_openai_client() as client:
+        response = client.responses.create(
+            model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+            tools=[{"type": "code_interpreter", "container": {"type": "auto"}}],
+            input="Use Python to calculate the mean of these quarterly sales figures: 120, 135, 128, 157.",
+        )
+        print(response.output_text)
+```
+
+## বিশ্বস্ত AI এজেন্ট তৈরি করতে টুল ব্যবহারের ডিজাইন প্যাটার্ন ব্যবহার করার সময় কোন বিশেষ বিষয়গুলো বিবেচনা করতে হবে?
+
+LLM দিয়ে গতিশীলভাবে তৈরি SQL-এর একটি সাধারণ উদ্বেগ হলো নিরাপত্তা, বিশেষ করে SQL injection বা ডেটাবেস মুছে ফেলা কিংবা তাতে অননুমোদিত পরিবর্তনের মতো ক্ষতিকর কাজের ঝুঁকি। এসব উদ্বেগ যথার্থ হলেও ডেটাবেসে প্রবেশের অনুমতি সঠিকভাবে কনফিগার করে কার্যকরভাবে ঝুঁকি কমানো যায়। বেশিরভাগ ডেটাবেসের ক্ষেত্রে এর অর্থ ডেটাবেসকে শুধু পড়ার উপযোগী করা। PostgreSQL বা Azure SQL-এর মতো ডেটাবেস পরিষেবায় অ্যাপকে শুধু পড়ার অনুমতিসম্পন্ন (SELECT) ভূমিকা দেওয়া উচিত।
+
+নিরাপদ পরিবেশে অ্যাপ চালালে সুরক্ষা আরও বাড়ে। এন্টারপ্রাইজ পরিস্থিতিতে সাধারণত অপারেশনাল সিস্টেম থেকে ডেটা সংগ্রহ ও রূপান্তর করে ব্যবহারবান্ধব স্কিমাসহ শুধু পড়ার উপযোগী ডেটাবেস বা ডেটা ওয়্যারহাউসে রাখা হয়। এই পদ্ধতি নিশ্চিত করে যে ডেটা নিরাপদ, কর্মক্ষমতা ও প্রবেশযোগ্যতার জন্য অপ্টিমাইজ করা এবং অ্যাপের প্রবেশাধিকার সীমিত ও শুধু পড়ার উপযোগী।
 
 ## নমুনা কোড
 
-- পাইথন: [Agent Framework](./code_samples/04-python-agent-framework.ipynb)
+সম্পন্ন করুন [Foundry নোটবুক সেটআপ](../00-course-setup/README.md#verify-your-setup)। Python নোটবুক স্থানীয় টুল ফাংশন ব্যবহার করে; এর জন্য রিমোট টুল সার্ভার বা মডেলের API key প্রয়োজন নেই।
+
+- Python: [Agent Framework](./code_samples/04-python-agent-framework.ipynb)
 - .NET: [Agent Framework](./code_samples/04-dotnet-agent-framework.md)
 
-## টুল ব্যবহার ডিজাইন প্যাটার্ন সম্পর্কিত আরো প্রশ্ন?
+## টুল ব্যবহারের ডিজাইন প্যাটার্ন নিয়ে আরও প্রশ্ন আছে?
 
-[Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) এ যোগ দিন অন্য শিক্ষার্থীদের সাথে দেখা করতে, অফিস আওয়ারে অংশ নিতে এবং আপনার AI এজেন্ট প্রশ্নের উত্তর পেতে।
+যোগ দিন [Microsoft Foundry Discord-এ](https://discord.com/invite/ATgtXmAS5D) অন্য শিক্ষার্থীদের সঙ্গে দেখা করতে, অফিস আওয়ারে অংশ নিতে এবং AI এজেন্ট সম্পর্কিত প্রশ্নের উত্তর পেতে।
 
-## অতিরিক্ত সম্পদ
+## অতিরিক্ত রিসোর্স
 
-- <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Azure AI Agents Service ওয়ার্কশপ</a>
-- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Contoso Creative Writer Multi-Agent ওয়ার্কশপ</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agent Framework ওভারভিউ</a>
+- <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Azure AI Agents Service কর্মশালা</a>
+- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Contoso Creative Writer মাল্টি-এজেন্ট কর্মশালা</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework-এর সংক্ষিপ্ত পরিচিতি</a>
 
-## আগের পাঠ
+## এই এজেন্টের স্মোক টেস্ট (ঐচ্ছিক)
 
-[Agentic Design Patterns সম্পর্কে ধারণা](../03-agentic-design-patterns/README.md)
+এজেন্ট ডিপ্লয় করতে শেখার পর [পাঠ ১৬-এ](../16-deploying-scalable-agents/README.md), আপনি এই পাঠের স্মোক টেস্ট করতে পারেন `TravelToolAgent` (এটি কি এখনো তার টুলগুলো কল করে উত্তর দেয়?) ব্যবহার করে [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json)। দেখুন [`tests/README.md`](../tests/README.md) কীভাবে এটি চালাতে হয় জানতে।
+
+## পূর্ববর্তী পাঠ
+
+[এজেন্টিক ডিজাইন প্যাটার্ন বোঝা](../03-agentic-design-patterns/README.md)
 
 ## পরবর্তী পাঠ
-[Agentic RAG](../05-agentic-rag/README.md)
+
+[এজেন্টিক RAG](../05-agentic-rag/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**দায়ভারবিহীন ঘোষণা**:
-এই নথিটি AI অনুবাদ পরিষেবা [Co-op Translator](https://github.com/Azure/co-op-translator) ব্যবহার করে অনূদিত হয়েছে। আমরা যথাসাধ্য সঠিকতার চেষ্টা করি, তবে স্বয়ংক্রিয় অনুবাদে ভুল বা অসম্পূর্ণতা থাকতে পারে বলে অনুগ্রহ করে সচেতন থাকুন। মূল নথি তার আদিম ভাষায়ই কর্তৃত্বপূর্ণ উৎস হিসেবে বিবেচিত হওয়া উচিত। গুরুত্বপূর্ণ তথ্যের জন্য পেশাদার মানুষের দ্বারা অনুবাদ করানো উচিৎ। এই অনুবাদের ব্যবহারে সৃষ্ট কোনও ভুল বোঝাবুঝি বা তাৎপর্যেমিশ্রণের জন্য আমরা দায়ী নই।
+**অস্বীকৃতি**:
+এই নথিটি AI অনুবাদ পরিষেবা [Co-op Translator](https://github.com/Azure/co-op-translator) ব্যবহার করে অনূদিত হয়েছে। যদিও আমরা শুদ্ধতার জন্য চেষ্টা করি, অনুগ্রহ করে মনে রাখবেন যে স্বয়ংক্রিয় অনুবাদে ত্রুটি বা অসঙ্গতি থাকতে পারে। মূল নথিটি তার স্বভাষায় কর্তৃত্বপূর্ণ উৎস হিসেবে বিবেচিত হওয়া উচিত। গুরুত্বপূর্ণ তথ্যের জন্য পেশাদার মানব অনুবাদ সুপারিশ করা হয়। এই অনুবাদের ব্যবহারে প্রয়োজনীয় ভুল বোঝাবুঝি বা ভুল ব্যাখ্যার জন্য আমরা দায়বদ্ধ নই।
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

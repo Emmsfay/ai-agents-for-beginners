@@ -1,91 +1,98 @@
 [![Meneroka Rangka Kerja Ejen AI](../../../translated_images/ms/lesson-2-thumbnail.c65f44c93b8558df.webp)](https://youtu.be/ODwF-EZo_O8?si=1xoy_B9RNQfrYdF7)
 
-> _(Klik imej di atas untuk menonton video bagi pelajaran ini)_
+> _(Klik imej di atas untuk menonton video pelajaran ini)_
 
 # Terokai Rangka Kerja Ejen AI
 
-Rangka kerja ejen AI adalah platform perisian yang direka untuk mempermudah penciptaan, penyebaran, dan pengurusan ejen AI. Rangka kerja ini menyediakan komponen siap pakai, abstraksi, dan alat yang memudahkan pembangunan sistem AI yang kompleks.
+Rangka kerja ejen AI ialah platform perisian yang direka untuk memudahkan penciptaan, penggunaan dan pengurusan ejen AI. Rangka kerja ini menyediakan komponen, abstraksi dan alat sedia bina kepada pembangun bagi memperkemas pembangunan sistem AI yang kompleks.
 
-Rangka kerja ini membantu pembangun memberi tumpuan kepada aspek unik aplikasi mereka dengan menyediakan pendekatan standard terhadap cabaran biasa dalam pembangunan ejen AI. Ia meningkatkan skala, kebolehcapaian, dan kecekapan dalam membina sistem AI.
+Rangka kerja ini membantu pembangun menumpukan perhatian pada aspek unik aplikasi mereka dengan menyediakan pendekatan piawai untuk cabaran lazim dalam pembangunan ejen AI. Rangka kerja ini meningkatkan kebolehskalaan, kebolehcapaian dan kecekapan dalam membina sistem AI.
 
 ## Pengenalan 
 
-Pelajaran ini akan merangkumi:
+Pelajaran ini akan membincangkan:
 
-- Apa itu Rangka Kerja Ejen AI dan apa yang membolehkan pembangun capai?
-- Bagaimana pasukan boleh menggunakan ini untuk prototaip dengan cepat, iterasi, dan memperbaiki keupayaan ejen mereka?
-- Apakah perbezaan antara rangka kerja dan alat yang dibina oleh Microsoft (<a href="https://aka.ms/ai-agents-beginners/ai-agent-service" target="_blank">Perkhidmatan Ejen AI Azure</a> dan <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/responses" target="_blank">Rangka Kerja Ejen Microsoft</a>)?
-- Bolehkah saya mengintegrasikan alat ekosistem Azure saya sedia ada secara langsung, atau adakah saya memerlukan penyelesaian berdiri sendiri?
-- Apakah Perkhidmatan Ejen AI Azure dan bagaimana ia membantu saya?
+- Apakah Rangka Kerja Ejen AI dan apakah yang membolehkannya dicapai oleh pembangun?
+- Bagaimanakah pasukan boleh menggunakannya untuk membuat prototaip dengan pantas, melakukan lelaran dan meningkatkan keupayaan ejen mereka?
+- Apakah perbezaan antara rangka kerja dan alat yang dicipta oleh Microsoft (<a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service</a> dan <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a>)?
+- Bolehkah saya menyepadukan alat ekosistem Azure sedia ada saya secara langsung, atau adakah saya memerlukan penyelesaian kendiri?
+- Apakah Microsoft Foundry Agent Service dan bagaimanakah perkhidmatan ini membantu saya?
+- Jenis ejen Microsoft yang manakah sesuai dengan keperluan anda, dan bagaimanakah rangka kerja Microsoft Copilot (pratonton) mengubah masa jalan?
 
-## Matlamat Pembelajaran
+## Matlamat pembelajaran
 
 Matlamat pelajaran ini adalah untuk membantu anda memahami:
 
 - Peranan Rangka Kerja Ejen AI dalam pembangunan AI.
 - Cara memanfaatkan Rangka Kerja Ejen AI untuk membina ejen pintar.
 - Keupayaan utama yang dibolehkan oleh Rangka Kerja Ejen AI.
-- Perbezaan antara Rangka Kerja Ejen Microsoft dan Perkhidmatan Ejen AI Azure.
+- Perbezaan antara Microsoft Agent Framework dengan Microsoft Foundry Agent Service.
+- Cara memilih jenis ejen Microsoft berdasarkan pihak yang memiliki orkestrasi dan masa jalan, serta membezakan jenis ejen daripada rangka kerja Microsoft Copilot (pratonton).
 
-## Apa itu Rangka Kerja Ejen AI dan apa yang mereka benarkan pembangun lakukan?
+## Apakah Rangka Kerja Ejen AI dan apakah yang membolehkannya dilakukan oleh pembangun?
 
-Rangka Kerja AI tradisional boleh membantu anda mengintegrasikan AI ke dalam aplikasi anda dan menjadikan aplikasi ini lebih baik dengan cara berikut:
+Rangka Kerja AI tradisional boleh membantu anda menyepadukan AI ke dalam aplikasi anda dan menjadikan aplikasi ini lebih baik dengan cara berikut:
 
-- **Personalisasi**: AI boleh menganalisis tingkah laku dan keutamaan pengguna untuk menyediakan cadangan, kandungan, dan pengalaman yang diperibadikan.
-Contoh: Perkhidmatan penstriman seperti Netflix menggunakan AI untuk mencadangkan filem dan rancangan berdasarkan sejarah tontonan, meningkatkan penglibatan dan kepuasan pengguna.
-- **Automasi dan Kecekapan**: AI boleh mengautomasi tugas berulang, melancarkan aliran kerja, dan meningkatkan kecekapan operasi.
-Contoh: Aplikasi perkhidmatan pelanggan menggunakan chatbot bertenaga AI untuk mengendalikan pertanyaan biasa, mengurangkan masa tindak balas dan membebaskan ejen manusia untuk isu yang lebih kompleks.
-- **Pengalaman Pengguna yang Ditingkatkan**: AI boleh memperbaiki pengalaman pengguna keseluruhan dengan menyediakan ciri pintar seperti pengecaman suara, pemprosesan bahasa semula jadi, dan teks ramalan.
-Contoh: Pembantu maya seperti Siri dan Google Assistant menggunakan AI untuk memahami dan memberi respons kepada arahan suara, memudahkan pengguna berinteraksi dengan peranti mereka.
+- **Pemperibadian**: AI boleh menganalisis tingkah laku dan keutamaan pengguna untuk memberikan cadangan, kandungan dan pengalaman yang diperibadikan.
+Contoh: Perkhidmatan penstriman seperti Netflix menggunakan AI untuk mencadangkan filem dan rancangan berdasarkan sejarah tontonan, sekali gus meningkatkan penglibatan dan kepuasan pengguna.
+- **Automasi dan Kecekapan**: AI boleh mengautomatikkan tugas berulang, memperkemas aliran kerja dan meningkatkan kecekapan operasi.
+Contoh: Aplikasi khidmat pelanggan menggunakan chatbot berasaskan AI untuk mengendalikan pertanyaan lazim, mengurangkan masa respons dan membolehkan ejen manusia menumpukan perhatian pada isu yang lebih kompleks.
+- **Pengalaman Pengguna yang Dipertingkat**: AI boleh meningkatkan pengalaman pengguna secara keseluruhan dengan menyediakan ciri pintar seperti pengecaman suara, pemprosesan bahasa semula jadi dan teks ramalan.
+Contoh: Pembantu maya seperti Siri dan Google Assistant menggunakan AI untuk memahami dan membalas arahan suara, sekali gus memudahkan pengguna berinteraksi dengan peranti mereka.
 
-### Semua itu kedengaran hebat, jadi mengapa kita perlukan Rangka Kerja Ejen AI?
+### Semua itu kedengaran hebat, bukan? Jadi, mengapa kita memerlukan Rangka Kerja Ejen AI?
 
-Rangka kerja Ejen AI mewakili sesuatu yang lebih daripada hanya rangka kerja AI. Ia direka untuk membolehkan penciptaan ejen pintar yang boleh berinteraksi dengan pengguna, ejen lain, dan persekitaran untuk mencapai matlamat khusus. Ejen ini boleh menunjukkan tingkah laku autonomi, membuat keputusan, dan menyesuaikan diri dengan keadaan yang berubah. Mari kita lihat beberapa keupayaan utama yang dibolehkan oleh Rangka Kerja Ejen AI:
+Rangka kerja Ejen AI menawarkan lebih daripada sekadar rangka kerja AI. Rangka kerja ini direka untuk membolehkan penciptaan ejen pintar yang boleh berinteraksi dengan pengguna, ejen lain dan persekitaran untuk mencapai matlamat tertentu. Ejen ini boleh menunjukkan tingkah laku autonomi, membuat keputusan dan menyesuaikan diri dengan keadaan yang berubah-ubah. Mari kita lihat beberapa keupayaan utama yang dibolehkan oleh Rangka Kerja Ejen AI:
 
-- **Kerjasama dan Penyelarasan Ejen**: Membolehkan penciptaan pelbagai ejen AI yang boleh bekerja bersama, berkomunikasi, dan bekerjasama menyelesaikan tugasan kompleks.
-- **Automasi dan Pengurusan Tugasan**: Menyediakan mekanisme untuk mengautomasi aliran kerja berbilang langkah, delegasi tugasan, dan pengurusan tugasan dinamik di kalangan ejen.
-- **Pemahaman Kontekstual dan Penyesuaian**: Melengkapkan ejen dengan keupayaan untuk memahami konteks, menyesuaikan diri dengan persekitaran yang berubah, dan membuat keputusan berdasarkan maklumat masa nyata.
+- **Kerjasama dan Penyelarasan Ejen**: Membolehkan penciptaan berbilang ejen AI yang boleh bekerjasama, berkomunikasi dan menyelaras untuk menyelesaikan tugas yang kompleks.
+- **Automasi dan Pengurusan Tugas**: Menyediakan mekanisme untuk mengautomatikkan aliran kerja berbilang langkah, pengagihan tugas dan pengurusan tugas dinamik antara ejen.
+- **Pemahaman dan Penyesuaian Kontekstual**: Melengkapkan ejen dengan keupayaan untuk memahami konteks, menyesuaikan diri dengan persekitaran yang berubah-ubah dan membuat keputusan berdasarkan maklumat masa nyata.
 
-Jadi kesimpulannya, ejen membolehkan anda melakukan lebih banyak, membawa automasi ke tahap seterusnya, dan mencipta sistem yang lebih pintar yang boleh menyesuaikan diri dan belajar dari persekitaran mereka.
+Ringkasnya, ejen membolehkan anda melakukan lebih banyak perkara, membawa automasi ke tahap seterusnya dan mencipta sistem yang lebih pintar yang boleh menyesuaikan diri serta belajar daripada persekitarannya.
 
-## Bagaimana untuk prototaip dengan cepat, iterasi, dan memperbaiki keupayaan ejen?
+## Bagaimanakah cara membuat prototaip dengan pantas, melakukan lelaran dan meningkatkan keupayaan ejen?
 
-Ini adalah landskap yang bergerak pantas, tetapi terdapat beberapa perkara yang biasa dalam kebanyakan Rangka Kerja Ejen AI yang boleh membantu anda prototaip dan iterasi dengan pantas iaitu komponen modul, alat kolaboratif, dan pembelajaran masa nyata. Mari kita selami ini:
+Landskap ini berubah dengan pantas, tetapi terdapat beberapa perkara yang lazim dalam kebanyakan Rangka Kerja Ejen AI yang boleh membantu anda membuat prototaip dan melakukan lelaran dengan pantas, iaitu komponen modular, alat kolaboratif dan pembelajaran masa nyata. Mari kita terokai perkara ini:
 
-- **Gunakan Komponen Modular**: SDK AI menawarkan komponen siap pakai seperti penyambung AI dan Memori, pemanggilan fungsi menggunakan bahasa semula jadi atau plugin kod, templat prompt, dan lain-lain.
-- **Manfaatkan Alat Kolaboratif**: Reka ejen dengan peranan dan tugasan tertentu, membolehkan mereka menguji dan memperbaiki aliran kerja kolaboratif.
-- **Belajar Secara Masa Nyata**: Laksanakan gelung maklum balas di mana ejen belajar daripada interaksi dan melaraskan tingkah laku mereka secara dinamik.
+- **Gunakan Komponen Modular**: SDK AI menawarkan komponen sedia bina seperti penyambung AI dan Memori, panggilan fungsi menggunakan bahasa semula jadi atau pemalam kod, templat gesaan dan banyak lagi.
+- **Manfaatkan Alat Kolaboratif**: Reka bentuk ejen dengan peranan dan tugas tertentu supaya ejen dapat menguji dan memperhalus aliran kerja kolaboratif.
+- **Belajar dalam Masa Nyata**: Laksanakan gelung maklum balas yang membolehkan ejen belajar daripada interaksi dan melaraskan tingkah laku mereka secara dinamik.
 
 ### Gunakan Komponen Modular
 
-SDK seperti Rangka Kerja Ejen Microsoft menawarkan komponen siap pakai seperti penyambung AI, definisi alat, dan pengurusan ejen.
+SDK seperti Microsoft Agent Framework menawarkan komponen sedia bina seperti penyambung AI, takrifan alat dan pengurusan ejen.
 
-**Bagaimana pasukan boleh menggunakan ini**: Pasukan boleh menggabungkan komponen ini dengan cepat untuk mencipta prototaip berfungsi tanpa perlu bermula dari awal, membolehkan eksperimen dan iterasi yang pantas.
+**Cara pasukan boleh menggunakannya**: Pasukan boleh menggabungkan komponen ini dengan pantas untuk mencipta prototaip berfungsi tanpa perlu bermula dari awal, sekali gus membolehkan percubaan dan lelaran dilakukan dengan pantas.
 
-**Bagaimana ia berfungsi dalam praktik**: Anda boleh menggunakan parser siap pakai untuk mengekstrak maklumat daripada input pengguna, modul memori untuk menyimpan dan mendapatkan data, dan penjana prompt untuk berinteraksi dengan pengguna, semuanya tanpa perlu membina komponen ini dari awal.
+**Cara ia berfungsi dalam amalan**: Anda boleh menggunakan penghurai sedia bina untuk mengekstrak maklumat daripada input pengguna, modul memori untuk menyimpan dan mendapatkan semula data, serta penjana gesaan untuk berinteraksi dengan pengguna, semuanya tanpa perlu membina komponen ini dari awal.
 
-**Contoh kod**. Mari lihat contoh bagaimana anda boleh menggunakan Rangka Kerja Ejen Microsoft dengan `AzureAIProjectAgentProvider` untuk membuat model memberi respons kepada input pengguna dengan pemanggilan alat:
+**Kod contoh**. Mari kita lihat contoh cara menggunakan Microsoft Agent Framework dengan `FoundryChatClient` supaya model membalas input pengguna dengan panggilan alat:
 
 ``` python
-# Contoh Microsoft Agent Framework Python
+# Microsoft Agent Framework Python Example
 
 import asyncio
 import os
-from typing import Annotated
 
-from agent_framework.azure import AzureAIProjectAgentProvider
+from agent_framework import tool
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
 
-# Definisikan fungsi alat contoh untuk menempah perjalanan
+# Define a sample tool function to book travel
+@tool(approval_mode="never_require")
 def book_flight(date: str, location: str) -> str:
     """Book travel given location and date."""
     return f"Travel was booked to {location} on {date}"
 
 
 async def main():
-    provider = AzureAIProjectAgentProvider(credential=AzureCliCredential())
-    agent = await provider.create_agent(
+    provider = FoundryChatClient(
+        project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+        model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+        credential=AzureCliCredential(),
+    )
+    agent = provider.as_agent(
         name="travel_agent",
         instructions="Help the user book travel. Use the book_flight tool when ready.",
         tools=[book_flight],
@@ -93,121 +100,133 @@ async def main():
 
     response = await agent.run("I'd like to go to New York on January 1, 2025")
     print(response)
-    # Contoh keluaran: Penerbangan anda ke New York pada 1 Januari 2025 telah berjaya ditempah. Selamat melancong! ✈️🗽
+    # Example output: Your flight to New York on January 1, 2025, has been successfully booked. Safe travels! ✈️🗽
 
 
 if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-Apa yang anda lihat dari contoh ini adalah bagaimana anda boleh memanfaatkan parser siap pakai untuk mengekstrak maklumat utama daripada input pengguna, seperti asal, destinasi, dan tarikh permintaan tempahan penerbangan. Pendekatan modular ini membolehkan anda memberi tumpuan kepada logik aras tinggi.
+Contoh ini menunjukkan cara anda boleh memanfaatkan penghurai sedia bina untuk mengekstrak maklumat penting daripada input pengguna, seperti tempat asal, destinasi dan tarikh bagi permintaan tempahan penerbangan. Pendekatan modular ini membolehkan anda menumpukan perhatian pada logik peringkat tinggi.
 
 ### Manfaatkan Alat Kolaboratif
 
-Rangka kerja seperti Rangka Kerja Ejen Microsoft memudahkan penciptaan pelbagai ejen yang boleh bekerjasama.
+Rangka kerja seperti Microsoft Agent Framework memudahkan penciptaan berbilang ejen yang boleh bekerjasama.
 
-**Bagaimana pasukan boleh menggunakan ini**: Pasukan boleh mereka ejen dengan peranan dan tugasan tertentu, membolehkan mereka menguji dan memperbaiki aliran kerja kolaboratif serta meningkatkan kecekapan sistem keseluruhan.
+**Cara pasukan boleh menggunakannya**: Pasukan boleh mereka bentuk ejen dengan peranan dan tugas tertentu supaya mereka dapat menguji dan memperhalus aliran kerja kolaboratif serta meningkatkan kecekapan sistem secara keseluruhan.
 
-**Bagaimana ia berfungsi dalam praktik**: Anda boleh mencipta satu pasukan ejen di mana setiap ejen mempunyai fungsi khusus, seperti pengambilan data, analisis, atau membuat keputusan. Ejen ini boleh berkomunikasi dan berkongsi maklumat untuk mencapai matlamat bersama, seperti menjawab pertanyaan pengguna atau menyelesaikan tugasan.
+**Cara ia berfungsi dalam amalan**: Anda boleh mencipta sekumpulan ejen yang setiap satunya mempunyai fungsi khusus, seperti mendapatkan data, menganalisis atau membuat keputusan. Ejen ini boleh berkomunikasi dan berkongsi maklumat untuk mencapai matlamat bersama, seperti menjawab pertanyaan pengguna atau menyelesaikan tugas.
 
-**Contoh kod (Rangka Kerja Ejen Microsoft)**:
+**Kod contoh (Microsoft Agent Framework)**:
 
 ```python
-# Mewujudkan pelbagai ejen yang bekerjasama menggunakan Rangka Kerja Ejen Microsoft
+# Creating multiple agents that work together using the Microsoft Agent Framework
 
 import os
-from agent_framework.azure import AzureAIProjectAgentProvider
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-provider = AzureAIProjectAgentProvider(credential=AzureCliCredential())
+provider = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
 
-# Ejen Pengambilan Data
-agent_retrieve = await provider.create_agent(
+# Data Retrieval Agent
+agent_retrieve = provider.as_agent(
     name="dataretrieval",
     instructions="Retrieve relevant data using available tools.",
     tools=[retrieve_tool],
 )
 
-# Ejen Analisis Data
-agent_analyze = await provider.create_agent(
+# Data Analysis Agent
+agent_analyze = provider.as_agent(
     name="dataanalysis",
     instructions="Analyze the retrieved data and provide insights.",
     tools=[analyze_tool],
 )
 
-# Jalankan ejen secara berurutan pada tugas
+# Run agents in sequence on a task
 retrieval_result = await agent_retrieve.run("Retrieve sales data for Q4")
 analysis_result = await agent_analyze.run(f"Analyze this data: {retrieval_result}")
 print(analysis_result)
 ```
 
-Apa yang anda lihat dalam kod sebelumnya adalah bagaimana anda boleh mencipta tugasan yang melibatkan pelbagai ejen yang bekerjasama untuk menganalisis data. Setiap ejen melaksanakan fungsi khusus, dan tugasan dijalankan dengan menyelaraskan ejen untuk mencapai hasil yang dikehendaki. Dengan mencipta ejen khas dengan peranan khusus, anda boleh meningkatkan kecekapan dan prestasi tugasan.
+Kod sebelumnya menunjukkan cara anda boleh mencipta tugas yang melibatkan berbilang ejen yang bekerjasama untuk menganalisis data. Setiap ejen melaksanakan fungsi tertentu, dan tugas itu dijalankan dengan menyelaraskan ejen untuk mencapai hasil yang dikehendaki. Dengan mencipta ejen khusus yang mempunyai peranan tertentu, anda boleh meningkatkan kecekapan dan prestasi tugas.
 
-### Belajar Secara Masa Nyata
+### Belajar dalam Masa Nyata
 
-Rangka kerja canggih menyediakan keupayaan untuk memahami dan menyesuaikan konteks masa nyata.
+Rangka kerja lanjutan menyediakan keupayaan untuk memahami dan menyesuaikan konteks dalam masa nyata.
 
-**Bagaimana pasukan boleh menggunakan ini**: Pasukan boleh melaksanakan gelung maklum balas di mana ejen belajar daripada interaksi dan melaraskan tingkah laku mereka secara dinamik, membawa kepada peningkatan berterusan dan penyempurnaan keupayaan.
+**Cara pasukan boleh menggunakannya**: Pasukan boleh melaksanakan gelung maklum balas yang membolehkan ejen belajar daripada interaksi dan melaraskan tingkah laku mereka secara dinamik, sekali gus membawa kepada penambahbaikan berterusan dan pemurnian keupayaan.
 
-**Bagaimana ia berfungsi dalam praktik**: Ejen boleh menganalisis maklum balas pengguna, data persekitaran, dan hasil tugasan untuk mengemas kini asas pengetahuan mereka, melaraskan algoritma membuat keputusan, dan meningkatkan prestasi dari masa ke masa. Proses pembelajaran iteratif ini membolehkan ejen menyesuaikan diri dengan keadaan dan keutamaan pengguna yang berubah, meningkatkan keberkesanan sistem secara keseluruhan.
+**Cara ia berfungsi dalam amalan**: Ejen boleh menganalisis maklum balas pengguna, data persekitaran dan hasil tugas untuk mengemas kini pangkalan pengetahuan mereka, melaraskan algoritma membuat keputusan dan meningkatkan prestasi dari semasa ke semasa. Proses pembelajaran berlelaran ini membolehkan ejen menyesuaikan diri dengan keadaan dan keutamaan pengguna yang berubah-ubah, sekali gus meningkatkan keberkesanan sistem secara keseluruhan.
 
-## Apakah perbezaan antara Rangka Kerja Ejen Microsoft dan Perkhidmatan Ejen AI Azure?
+## Apakah perbezaan antara Microsoft Agent Framework dengan Microsoft Foundry Agent Service?
 
-Terdapat banyak cara untuk membandingkan pendekatan ini, tetapi mari kita lihat beberapa perbezaan utama dari segi reka bentuk, keupayaan, dan kes penggunaan sasaran:
+Terdapat banyak cara untuk membandingkan pendekatan ini, tetapi mari kita lihat beberapa perbezaan utama dari segi reka bentuk, keupayaan dan kes penggunaan sasarannya:
 
-## Rangka Kerja Ejen Microsoft (MAF)
+## Microsoft Agent Framework (MAF)
 
-Rangka Kerja Ejen Microsoft menyediakan SDK yang dipermudahkan untuk membina ejen AI menggunakan `AzureAIProjectAgentProvider`. Ia membolehkan pembangun mencipta ejen yang memanfaatkan model Azure OpenAI dengan pemanggilan alat terbina dalam, pengurusan perbualan, dan keselamatan setaraf perusahaan melalui identiti Azure.
+Microsoft Agent Framework menyediakan SDK untuk membina ejen dan aliran kerja berbilang ejen. `FoundryChatClient` menyambungkan aplikasi anda kepada penggunaan model dalam projek Foundry; ia tidak mencipta atau menerbitkan ejen yang diuruskan Foundry. Kod dan alat dijalankan dalam proses yang memanggilnya, manakala identiti Azure menyediakan akses tanpa kunci.
 
-**Kes Penggunaan**: Membina ejen AI sedia untuk pengeluaran dengan penggunaan alat, aliran kerja berbilang langkah, dan senario integrasi perusahaan.
+**Kes Penggunaan**: Membina ejen AI yang sedia untuk pengeluaran dengan penggunaan alat, aliran kerja berbilang langkah dan senario penyepaduan perusahaan.
 
-Berikut adalah beberapa konsep teras penting dalam Rangka Kerja Ejen Microsoft:
+Berikut ialah beberapa konsep teras penting Microsoft Agent Framework:
 
-- **Ejen**. Ejen dicipta melalui `AzureAIProjectAgentProvider` dan dikonfigurasikan dengan nama, arahan, dan alat. Ejen boleh:
-  - **Memproses mesej pengguna** dan menjana respons menggunakan model Azure OpenAI.
+- **Ejen**. `FoundryChatClient` ialah klien model. Memanggil `provider.as_agent()` mencipta ejen Agent Framework dalam aplikasi anda, yang dikonfigurasikan dengan nama, arahan dan alat. Ejen boleh:
+  - **Memproses mesej pengguna** dan menjana respons menggunakan penggunaan model dalam projek Foundry anda.
   - **Memanggil alat** secara automatik berdasarkan konteks perbualan.
-  - **Mengekalkan keadaan perbualan** merentasi berbilang interaksi.
+  - **Meneruskan perbualan** apabila aplikasi anda menggunakan semula urutan yang sama.
 
-  Berikut adalah petikan kod yang menunjukkan cara mencipta ejen:
+Berikut ialah coretan kod yang menunjukkan cara mencipta ejen:
 
     ```python
     import os
-    from agent_framework.azure import AzureAIProjectAgentProvider
+    from agent_framework.foundry import FoundryChatClient
     from azure.identity import AzureCliCredential
 
-    provider = AzureAIProjectAgentProvider(credential=AzureCliCredential())
-    agent = await provider.create_agent(
+    provider = FoundryChatClient(
+        project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+        model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+        credential=AzureCliCredential(),
+    )
+    agent = provider.as_agent(
         name="my_agent",
         instructions="You are a helpful assistant.",
     )
 
-    response = await agent.run("Hello, World!")
-    print(response)
+    thread = agent.get_new_thread()
+    response = await agent.run("Hello, World!", thread=thread)
+    print(response.text)
+
+    follow_up = await agent.run("Can you expand on that?", thread=thread)
+    print(follow_up.text)
     ```
 
-- **Alat**. Rangka kerja menyokong definisi alat sebagai fungsi Python yang boleh dipanggil ejen secara automatik. Alat didaftarkan semasa mencipta ejen:
+- **Alat**. Rangka kerja ini menyokong takrifan alat sebagai fungsi Python yang boleh dipanggil secara automatik oleh ejen. Alat didaftarkan semasa ejen dicipta:
 
     ```python
     def get_weather(location: str) -> str:
         """Get the current weather for a location."""
         return f"The weather in {location} is sunny, 72\u00b0F."
 
-    agent = await provider.create_agent(
+    agent = provider.as_agent(
         name="weather_agent",
         instructions="Help users check the weather.",
         tools=[get_weather],
     )
     ```
 
-- **Penyelarasan Pelbagai Ejen**. Anda boleh mencipta pelbagai ejen dengan kepakaran berbeza dan menyelaras kerja mereka:
+- **Penyelarasan Berbilang Ejen**. Anda boleh mencipta berbilang ejen dengan pengkhususan yang berbeza dan menyelaraskan kerja mereka:
 
     ```python
-    planner = await provider.create_agent(
+    planner = provider.as_agent(
         name="planner",
         instructions="Break down complex tasks into steps.",
     )
 
-    executor = await provider.create_agent(
+    executor = provider.as_agent(
         name="executor",
         instructions="Execute the planned steps using available tools.",
         tools=[execute_tool],
@@ -217,186 +236,250 @@ Berikut adalah beberapa konsep teras penting dalam Rangka Kerja Ejen Microsoft:
     result = await executor.run(f"Execute this plan: {plan}")
     ```
 
-- **Integrasi Identiti Azure**. Rangka kerja menggunakan `AzureCliCredential` (atau `DefaultAzureCredential`) untuk pengesahan selamat tanpa kunci, menghapuskan keperluan mengurus kunci API secara langsung.
+- **Penyepaduan Identiti Azure**. Rangka kerja ini menggunakan `AzureCliCredential` (atau `DefaultAzureCredential`) untuk pengesahan yang selamat dan tanpa kunci, sekali gus menghapuskan keperluan mengurus kunci API secara langsung.
 
-## Perkhidmatan Ejen AI Azure
+## Microsoft Foundry Agent Service
 
-Perkhidmatan Ejen AI Azure adalah tambahan yang lebih baharu, diperkenalkan di Microsoft Ignite 2024. Ia membolehkan pembangunan dan penyebaran ejen AI dengan model yang lebih fleksibel, seperti memanggil terus LLM sumber terbuka seperti Llama 3, Mistral, dan Cohere.
+Microsoft Foundry Agent Service (dahulunya Azure AI Agent Service) ialah platform terurus untuk membina, menggunakan dan menskalakan ejen. Perkhidmatan ini menyokong ejen gesaan, ejen gesaan berasaskan suara dan ejen dihoskan, dengan model dan alat yang disokong daripada Microsoft Foundry.
 
-Perkhidmatan Ejen AI Azure menyediakan mekanisme keselamatan perusahaan yang lebih kukuh dan kaedah penyimpanan data, menjadikannya sesuai untuk aplikasi perusahaan.
+Foundry menyediakan identiti, penskalaan dan kebolehcerapan. Pilihan jenis ejen anda menentukan sama ada Foundry mengurus orkestrasi atau menjalankan kod ejen anda sendiri.
 
-Ia berfungsi terus dengan Rangka Kerja Ejen Microsoft untuk membina dan menyebarkan ejen.
+Buku nota Python utama menjalankan ejen dalam kernel anda dan menghantar permintaan kepada Responses API projek. Untuk menjalankan ejen dalam Foundry, cipta ejen gesaan terurus atau gunakan kod rangka kerja anda sebagai ejen dihoskan.
 
-Perkhidmatan ini kini berada dalam Pratonton Awam dan menyokong Python serta C# untuk membina ejen.
+### Cipta ejen gesaan terurus
 
-Menggunakan SDK Python Perkhidmatan Ejen AI Azure, kita boleh mencipta ejen dengan alat yang ditakrifkan pengguna:
+Tidak seperti `provider.as_agent()`, `project.agents.create_version()` menyimpan takrifan berversi dalam projek anda. Contoh ini menggunakan konfigurasi daripada [Persediaan Kursus](../00-course-setup/README.md). Contoh ini mengajukan dua soalan kepada pembantu menu dalam perbualan yang sama, kemudian mengalih keluar perbualan dan versi yang diciptanya.
 
 ```python
-import asyncio
-from azure.identity import DefaultAzureCredential
+import os
+from uuid import uuid4
+
 from azure.ai.projects import AIProjectClient
+from azure.ai.projects.models import PromptAgentDefinition
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
 
-# Definisikan fungsi alat
-def get_specials() -> str:
-    """Provides a list of specials from the menu."""
-    return """
-    Special Soup: Clam Chowder
-    Special Salad: Cobb Salad
-    Special Drink: Chai Tea
-    """
-
-def get_item_price(menu_item: str) -> str:
-    """Provides the price of the requested menu item."""
-    return "$9.99"
-
-
-async def main() -> None:
-    credential = DefaultAzureCredential()
-    project_client = AIProjectClient.from_connection_string(
-        credential=credential,
-        conn_str="your-connection-string",
+load_dotenv()
+tenant_id = os.getenv("AZURE_TENANT_ID", "").strip()
+credential = AzureCliCredential(tenant_id=tenant_id) if tenant_id else AzureCliCredential()
+with AIProjectClient(endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"], credential=credential) as project:
+    agent = project.agents.create_version(
+        agent_name=f"menu-host-{uuid4().hex[:8]}",
+        definition=PromptAgentDefinition(
+            model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+            instructions="Answer questions about today's menu: clam chowder, Cobb salad and chai tea.",
+        ),
     )
-
-    agent = project_client.agents.create_agent(
-        model="gpt-4o-mini",
-        name="Host",
-        instructions="Answer questions about the menu.",
-        tools=[get_specials, get_item_price],
-    )
-
-    thread = project_client.agents.create_thread()
-
-    user_inputs = [
-        "Hello",
-        "What is the special soup?",
-        "How much does that cost?",
-        "Thank you",
-    ]
-
-    for user_input in user_inputs:
-        print(f"# User: '{user_input}'")
-        message = project_client.agents.create_message(
-            thread_id=thread.id,
-            role="user",
-            content=user_input,
-        )
-        run = project_client.agents.create_and_process_run(
-            thread_id=thread.id, agent_id=agent.id
-        )
-        messages = project_client.agents.list_messages(thread_id=thread.id)
-        print(f"# Agent: {messages.data[0].content[0].text.value}")
-
-
-if __name__ == "__main__":
-    asyncio.run(main())
+    try:
+        with project.get_openai_client(agent_name=agent.name) as client:
+            conversation = client.conversations.create()
+            try:
+                for question in ("What is today's soup?", "Which drink goes with it?"):
+                    reply = client.responses.create(
+                        input=question,
+                        conversation=conversation.id,
+                    )
+                    print(reply.output_text)
+            finally:
+                client.conversations.delete(conversation.id)
+    finally:
+        project.agents.delete(agent_name=agent.name)
 ```
+
+### Cipta ejen gesaan dengan rangka kerja Microsoft Copilot (pratonton)
+
+Rangka kerja ini ialah masa jalan pilihan untuk **ejen gesaan baharu**, bukannya jenis ejen yang lain. Jalankan [sampel penciptaan dan panggilan rangka kerja](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py) dari akar repositori selepas melengkapkan [Persediaan Kursus](../00-course-setup/README.md). Sampel ini menggunakan titik akhir projek dan penggunaan model dalam `.env`, mencipta ejen gesaan dengan nama unik, memanggilnya melalui klien Responses yang khusus kepada ejen, kemudian memadamkan perbualan dan ejen.
+
+Sampel ini meminta rangka kerja mencipta dan membaca jadual perjalanan rekaan dalam ruang kerja terpencilnya. Alat ruang kerja terbina dalam diaktifkan secara lalai, tetapi ketersediaan model dan alat bergantung pada rantau projek dan dasar perkhidmatan. Projek memerlukan peranan **Foundry User**, dan model tersebut mestilah menyokong penaakulan serta panggilan alat di rantau yang menyokong rangka kerja ini. Ciri pratonton boleh berubah, dan Microsoft tidak mengesyorkan pratonton rangka kerja Foundry untuk pengeluaran. Rangka kerja ini memerlukan perbualan yang dinyatakan secara jelas dan titik akhir khusus kepada ejen; jangan gantikannya dengan titik akhir Responses peringkat projek atau `previous_response_id`.
+
+### Gunakan ejen dihoskan
+
+Ejen dihoskan menjalankan kod rangka kerja anda dalam Foundry. Tidak seperti contoh ejen gesaan di atas, laluan ini membungkus dan menggunakan kod aplikasi serta memerlukan peranan **Foundry Project Manager**, projek/model yang serasi dan prasyarat ejen dihoskan seperti Application Insights. Ikuti [panduan mula pantas ejen dihoskan](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) dan [sampel Microsoft Agent Framework Responses](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic) untuk aliran kerja penciptaan, penggunaan, panggilan dan pembersihan hujung ke hujung yang terkini.
+
+[Hos LangGraph Responses Pelajaran 14](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py) yang sedia ada menunjukkan cara kod rangka kerja boleh menyediakan protokol Responses secara setempat; dengan sendirinya, kod ini bukanlah penggunaan Foundry. Lihat [Pelajaran 16](../16-deploying-scalable-agents/README.md) untuk corak penggunaan pengeluaran.
 
 ### Konsep teras
 
-Perkhidmatan Ejen AI Azure mempunyai konsep teras berikut:
+- **Versi ejen**: model, arahan dan alat yang disimpan dalam Foundry. Merujuk ejen menggunakan nama membolehkan perkhidmatan menggunakan takrifan tersebut pada setiap giliran.
+- **Perbualan**: sejarah di pihak perkhidmatan yang dikongsi oleh kedua-dua panggilan. Menggunakan semula ID-nya membolehkan pembantu menu memahami perkara yang dirujuk oleh “ia”.
+- **Respons**: hasil bagi satu giliran, yang boleh merangkumi teks dan panggilan alat. Baca `output_text` untuk mendapatkan jawapan teks.
 
-- **Ejen**. Perkhidmatan Ejen AI Azure berintegrasi dengan Microsoft Foundry. Dalam AI Foundry, Ejen AI bertindak sebagai "mikroservis pintar" yang boleh digunakan untuk menjawab soalan (RAG), melaksanakan tindakan, atau mengautomasikan aliran kerja sepenuhnya. Ia mencapai ini dengan menggabungkan kuasa model AI generatif dengan alat yang membolehkannya mengakses dan berinteraksi dengan sumber data dunia nyata. Berikut adalah contoh ejen:
+Lihat [panduan mula pantas ejen gesaan Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent) untuk kitar hayat perkhidmatan dan contoh dalam bahasa lain.
 
-    ```python
-    agent = project_client.agents.create_agent(
-        model="gpt-4o-mini",
-        name="my-agent",
-        instructions="You are helpful agent",
-        tools=code_interpreter.definitions,
-        tool_resources=code_interpreter.resources,
-    )
-    ```
-
-    Dalam contoh ini, ejen dicipta dengan model `gpt-4o-mini`, nama `my-agent`, dan arahan `You are helpful agent`. Ejen dilengkapi dengan alat dan sumber untuk melaksanakan tugas interpretasi kod.
-
-- **Benang dan mesej**. Benang adalah konsep penting lain. Ia mewakili perbualan atau interaksi antara ejen dan pengguna. Benang boleh digunakan untuk menjejak kemajuan perbualan, menyimpan maklumat konteks, dan mengurus keadaan interaksi. Berikut adalah contoh benang:
-
-    ```python
-    thread = project_client.agents.create_thread()
-    message = project_client.agents.create_message(
-        thread_id=thread.id,
-        role="user",
-        content="Could you please create a bar chart for the operating profit using the following data and provide the file to me? Company A: $1.2 million, Company B: $2.5 million, Company C: $3.0 million, Company D: $1.8 million",
-    )
-    
-    # Ask the agent to perform work on the thread
-    run = project_client.agents.create_and_process_run(thread_id=thread.id, agent_id=agent.id)
-    
-    # Fetch and log all messages to see the agent's response
-    messages = project_client.agents.list_messages(thread_id=thread.id)
-    print(f"Messages: {messages}")
-    ```
-
-    Dalam kod sebelumnya, benang dicipta. Selepas itu, mesej dihantar ke benang. Dengan memanggil `create_and_process_run`, ejen diminta melaksanakan kerja pada benang tersebut. Akhir sekali, mesej diambil dan dicatat untuk melihat respons ejen. Mesej menunjukkan kemajuan perbualan antara pengguna dan ejen. Penting juga untuk difahami bahawa mesej boleh mempunyai jenis berbeza seperti teks, imej, atau fail, iaitu kerja ejen telah menghasilkan contohnya imej atau respons teks. Sebagai pembangun, anda kemudian boleh menggunakan maklumat ini untuk memproses respons lebih lanjut atau menyampaikannya kepada pengguna.
-
-- **Berintegrasi dengan Rangka Kerja Ejen Microsoft**. Perkhidmatan Ejen AI Azure berfungsi lancar dengan Rangka Kerja Ejen Microsoft, bermakna anda boleh membina ejen menggunakan `AzureAIProjectAgentProvider` dan menyebarkannya melalui Perkhidmatan Ejen untuk senario pengeluaran.
-
-**Kes Penggunaan**: Perkhidmatan Ejen AI Azure direka untuk aplikasi perusahaan yang memerlukan penyebaran ejen AI yang selamat, berskala, dan fleksibel.
+**Kes Penggunaan**: Microsoft Foundry Agent Service direka untuk aplikasi perusahaan yang memerlukan penggunaan ejen AI yang selamat, boleh diskala dan fleksibel.
 
 ## Apakah perbezaan antara pendekatan ini?
-
-Nampak macam ada persilangan, tetapi terdapat beberapa perbezaan utama dari segi reka bentuk, keupayaan, dan kes penggunaan sasaran:
-
-- **Rangka Kerja Ejen Microsoft (MAF)**: Adalah SDK sedia untuk pengeluaran bagi membina ejen AI. Ia menyediakan API yang dipermudahkan untuk mencipta ejen dengan pemanggilan alat, pengurusan perbualan, dan integrasi identiti Azure.
-- **Perkhidmatan Ejen AI Azure**: Adalah platform dan perkhidmatan penyebaran dalam Azure Foundry untuk ejen. Ia menawarkan sambungan terbina kepada perkhidmatan seperti Azure OpenAI, Azure AI Search, Bing Search dan pelaksanaan kod.
-
-Masih tak pasti mana satu hendak pilih?
+ 
+Memang kelihatan seperti terdapat pertindihan, tetapi terdapat beberapa perbezaan utama dari segi reka bentuk, keupayaan dan kes penggunaan sasarannya:
+ 
+- **Microsoft Agent Framework (MAF)**: SDK sedia untuk pengeluaran bagi membina ejen AI. SDK ini menyediakan API yang ringkas untuk mencipta ejen dengan panggilan alat, pengurusan perbualan dan penyepaduan identiti Azure.
+- **Microsoft Foundry Agent Service**: Platform dan perkhidmatan penggunaan ejen dalam Microsoft Foundry. Perkhidmatan ini menawarkan kesambungan terbina dalam kepada perkhidmatan seperti Azure OpenAI, Azure AI Search, Bing Search dan pelaksanaan kod.
+ 
+Masih tidak pasti yang mana satu hendak dipilih?
 
 ### Kes Penggunaan
-
-Mari kita lihat jika kami boleh membantu anda dengan melalui beberapa kes penggunaan biasa:
-
-> S: Saya membina aplikasi ejen AI pengeluaran dan mahu bermula dengan cepat  
+ 
+Mari kita lihat sama ada kami boleh membantu anda dengan meneliti beberapa kes penggunaan lazim:
+ 
+> S: Saya sedang membina aplikasi ejen AI untuk pengeluaran dan mahu bermula dengan pantas
 >
 
->J: Rangka Kerja Ejen Microsoft adalah pilihan terbaik. Ia menyediakan API yang ringkas dan Pythonic melalui `AzureAIProjectAgentProvider` yang membolehkan anda mentakrifkan ejen dengan alat dan arahan dalam beberapa baris kod sahaja.
+>J: Microsoft Agent Framework ialah pilihan yang bagus. Rangka kerja ini menyediakan API gaya Python yang ringkas melalui `FoundryChatClient`, yang membolehkan anda mentakrifkan ejen dengan alat dan arahan hanya dengan beberapa baris kod.
 
->S: Saya perlukan penyebaran setaraf perusahaan dengan integrasi Azure seperti Search dan pelaksanaan kod  
+>S: Saya memerlukan penggunaan gred perusahaan dengan penyepaduan Azure seperti Search dan pelaksanaan kod
 >
-> J: Perkhidmatan Ejen AI Azure adalah pilihan terbaik. Ia adalah perkhidmatan platform yang menyediakan keupayaan terbina untuk pelbagai model, Azure AI Search, Bing Search dan Fungsi Azure. Ia memudahkan pembinaan ejen dalam Portal Foundry dan penyebaran mereka secara berskala.
-
-> S: Saya masih keliru, beri saya satu pilihan sahaja  
+> J: Microsoft Foundry Agent Service paling sesuai. Ia ialah perkhidmatan platform yang menyediakan keupayaan terbina dalam untuk berbilang model, Azure AI Search, Bing Search dan Azure Functions. Ia memudahkan anda membina ejen dalam Foundry Portal dan menggunakan ejen tersebut secara berskala.
+ 
+> S: Saya masih keliru, berikan saya satu pilihan sahaja
 >
-> J: Mulakan dengan Rangka Kerja Ejen Microsoft untuk membina ejen anda, dan kemudian gunakan Perkhidmatan Ejen AI Azure apabila anda perlu menyebar dan menskala mereka dalam pengeluaran. Pendekatan ini membolehkan anda iterasi dengan cepat pada logik ejen sambil mempunyai laluan jelas ke penyebaran perusahaan.
+> J: Mulakan dengan Microsoft Agent Framework untuk membina ejen anda, kemudian gunakan Microsoft Foundry Agent Service apabila anda perlu menggunakan dan menskalakannya dalam persekitaran pengeluaran. Pendekatan ini membolehkan anda mengulangi logik ejen anda dengan pantas sambil mempunyai laluan yang jelas untuk penggunaan perusahaan.
+ 
+Mari kita ringkaskan perbezaan utama dalam jadual:
 
-Mari ringkaskan perbezaan utama dalam jadual:
-
-| Rangka Kerja | Tumpuan | Konsep Teras | Kes Penggunaan |
+| Rangka kerja | Fokus | Konsep teras | Kes penggunaan |
 | --- | --- | --- | --- |
-| Rangka Kerja Ejen Microsoft | SDK ejen yang dipermudahkan dengan pemanggilan alat | Ejen, Alat, Identiti Azure | Membina ejen AI, penggunaan alat, aliran kerja berbilang langkah |
-| Perkhidmatan Ejen AI Azure | Model fleksibel, keselamatan perusahaan, Penjanaan Kod, Pemanggilan Alat | Modulariti, Kolaborasi, Orkestrasi Proses | Penyebaran ejen AI yang selamat, berskala, dan fleksibel |
+| Microsoft Agent Framework | SDK ejen yang dipermudah dengan panggilan alat | Ejen, Alat, Azure Identity | Membina ejen AI, penggunaan alat, aliran kerja berbilang langkah |
+| Microsoft Foundry Agent Service | Model fleksibel, keselamatan perusahaan, penjanaan kod, panggilan alat | Modulariti, Kerjasama, Pengorkestrasian Proses | Penggunaan ejen AI yang selamat, boleh diskalakan dan fleksibel |
 
-## Bolehkah saya mengintegrasikan alat ekosistem Azure saya sedia ada secara langsung, atau adakah saya memerlukan penyelesaian berdiri sendiri?
-Jawapannya ialah ya, anda boleh mengintegrasikan alat ekosistem Azure sedia ada anda terus dengan Perkhidmatan Ejen AI Azure terutamanya, kerana ia telah dibina untuk berfungsi dengan lancar bersama perkhidmatan Azure yang lain. Anda boleh contohnya mengintegrasikan Bing, Azure AI Search, dan Azure Functions. Terdapat juga integrasi mendalam dengan Microsoft Foundry.
+## Jenis ejen Microsoft secara ringkas
 
-Rangka Kerja Ejen Microsoft juga mengintegrasikan dengan perkhidmatan Azure melalui `AzureAIProjectAgentProvider` dan identiti Azure, membolehkan anda memanggil perkhidmatan Azure terus dari alat ejen anda.
+Microsoft mengelaskan ejen mengikut platform, jadi perkataan yang sama boleh merujuk kepada pilihan yang berbeza. Mulakan dengan satu soalan: **siapa yang mengurus pengorkestrasian dan masa jalan — Microsoft atau anda?** Pengorkestrasian bermaksud menentukan tindakan seterusnya: memanggil model, menggunakan alat atau mewakilkan kerja. Masa jalan ialah persekitaran yang melaksanakan langkah-langkah tersebut.
 
-## Kod Contoh
+Asingkan soalan itu daripada jenis ejen berasaskan tingkah laku dalam Lesson 01. Pembantu perjalanan berasaskan matlamat mungkin menggunakan beberapa platform Microsoft yang berbeza. Di sini, anda memilih cara membina dan menjalankannya, bukannya mengubah matlamatnya. Mula-mula tentukan sejauh mana pelaksanaan ejen perlu anda urus sendiri, kemudian bandingkan pilihan platform.
 
-- Python: [Agent Framework](./code_samples/02-python-agent-framework.ipynb)
+### Microsoft 365 Copilot
+
+Jika pengguna anda bekerja dalam Microsoft 365 Copilot, pilih sama ada untuk melanjutkan enjin Copilot sendiri atau menyambungkan ejen dengan enjin sendiri. Kedua-dua pendekatan boleh meletakkan ejen di tempat orang bekerja; perbezaan pentingnya ialah siapa yang mengawal model dan pengorkestrasian ejen.
+
+| Jenis | Apakah jenisnya | Siapa yang menjalankannya | Bina dengan |
+| --- | --- | --- | --- |
+| Ejen deklaratif | Menambahkan arahan, pengetahuan dan tindakan anda pada pengorkestra dan model Copilot. Mewarisi keperluan keselamatan, pematuhan dan Responsible AI Microsoft 365. | Microsoft menjalankan enjin dalam Microsoft 365. Tiada pengehosan ejen tambahan. | Agent Builder atau Copilot Studio; Work IQ Dev Tools ialah cadangan semasa untuk senario pro-kod yang disokong. |
+| Ejen enjin tersuai | Membolehkan anda memilih model, pengorkestrasian, pengetahuan dan kemahiran untuk senario yang kompleks, autonomi atau antara ejen. | Enjin pilihan anda berjalan di luar pengorkestrasian terbina dalam Copilot. Penyelesaian tersuai memerlukan pengehosan di luar Microsoft 365; Copilot Studio menyediakan pilihan terurus. | Copilot Studio, Microsoft 365 Agents SDK/Toolkit, Microsoft Agent Framework. |
+
+Jangan memilih berdasarkan aplikasi tempat ejen muncul sahaja. Pengalaman Teams atau Outlook tidak semestinya bermaksud ejen deklaratif. Jika anda memerlukan model dan pengorkestrasian sendiri di sebalik pengalaman itu, pertimbangkan ejen enjin tersuai. Dengan enjin tersuai, anda juga bertanggungjawab untuk memastikan penyelesaian anda memenuhi keperluan keselamatan, pematuhan dan Responsible AI.
+
+### Microsoft Foundry Agent Service
+
+Dalam Azure, Foundry Agent Service menawarkan pilihan serupa antara konfigurasi dengan kod. Pilih ejen gesaan apabila arahan, model dan alat memenuhi keperluan anda. Pilih ejen terhos apabila aplikasi anda perlu menyediakan rangka kerja dan pengorkestrasian.
+
+| Jenis | Apakah jenisnya | Siapa yang menjalankannya | Pilih jenis ini apabila |
+| --- | --- | --- | --- |
+| Ejen gesaan | Konfigurasi model, arahan dan alat yang berversi, digunakan melalui Responses API. | Foundry menjalankan pengorkestrasian dan masa jalan. | Anda mahukan laluan terpantas tanpa menggunakan kod pengorkestrasian. |
+| Ejen gesaan dengan Microsoft Copilot harness (pratonton) | Jenis ejen gesaan yang sama, dengan masa jalan harness terurus pilihan. | Foundry menjalankan harness dan ruang kerja terasingnya. | Anda memerlukan kerja berbilang langkah yang disokong dengan fail, alat atau kemahiran dan menerima batasan pratonton. |
+| Ejen gesaan berasaskan suara | Ejen suara masa nyata yang disambungkan melalui Voice Live. | Foundry mengurus pengorkestrasian suara. | Anda memerlukan interaksi lisan tanpa mengehoskan pengorkestrasian suara. |
+| Ejen terhos | Kod dan rangka kerja anda, seperti Microsoft Agent Framework atau LangGraph, yang dijalankan dalam kontena. | Anda mengurus logik ejen; Foundry menyediakan titik akhir, identiti, penskalaan dan kebolehcerapan. | Anda memerlukan rangka kerja, keadaan, perisian tengah atau pengorkestrasian berbilang ejen sendiri. Ini ialah laluan penggunaan untuk kod Agent Framework dalam kursus ini. |
+
+Memanggil Foundry tidak memerlukan ejen yang disimpan. Panggil Responses API secara langsung jika aplikasi anda menyediakan model, arahan dan alat pada setiap permintaan. Bezakan pilihan ini daripada ejen gesaan yang disimpan: definisi ejen berada dalam aplikasi anda dan bukannya dalam sumber ejen Foundry yang berversi.
+
+> [!NOTE]
+> Aliran kerja deklaratif Foundry (pratonton) ditamatkan pada 1 Disember 2026. Sebaliknya, gunakan pengorkestrasian berasaskan kod dengan Microsoft Agent Framework. Penamatan ini tidak menjejaskan pengorkestrasian berasaskan kod dalam ejen terhos. Lihat [panduan migrasi aliran kerja](https://learn.microsoft.com/azure/foundry/how-to/develop/vs-code-agents-workflow-low-code).
+
+### Microsoft Copilot harness — masa jalan, bukan jenis ejen baharu
+
+Harness ialah enjin di sekeliling model yang menjalankan gelung ejen. **Microsoft Copilot harness (pratonton)** menentukan langkah seterusnya semasa masa jalan, memanggil alat, menggunakan kemahiran, bekerja dengan fail dalam kotak pasir dan mewakilkan tugas kepada subejen. Microsoft menjalankan gelung dan kotak pasir itu; anda membekalkan pengetahuan, kemahiran dan alat.
+
+**Dalam Foundry (pratonton awam)**, yang diumumkan pada 28 Oktober 2026, harness ialah masa jalan pilihan untuk ejen gesaan. Sumber anda kekal sebagai ejen gesaan dan anda masih menggunakannya melalui Responses API. Memilih masa jalan ini tidak menukarkan ejen anda menjadi ejen terhos.
+
+Ia menambahkan alat sistem fail, shell, pengambilan web dan subejen terbina dalam, bersama alat MCP yang disokong dan kemahiran boleh guna semula yang dibungkus sebagai folder dengan `SKILL.md`. Setiap perbualan mendapat ruang kerja berkotak pasir yang berasingan. Hubungkan idea ini dengan [kejuruteraan konteks dalam Lesson 12](../12-context-engineering/README.md): kemahiran memberikan ejen prosedur boleh guna semula dan konteks sokongan untuk kerjanya.
+
+**Dalam Copilot Studio (pratonton)**, harness ialah alternatif kepada harness standard. Huraikan ejen dalam bahasa semula jadi dan bukannya mengarang topik perbualan yang jelas. Kemahiran menggantikan alat gesaan, hook menggantikan topik dan penterjemah kod tersedia terbina dalam. Memori (pratonton) menambahkan konteks daripada interaksi terdahulu; semak [Lesson 13](../13-agent-memory/README.md) untuk konsep memori yang mendasarinya. Pembinaan, pengujian, penilaian dan penggunaan ejen ini boleh menggunakan Copilot Credits melalui pengebilan berasaskan penggunaan.
+
+Semak batasan pratonton sebelum memilihnya. Dalam Foundry, pilih harness hanya semasa mencipta ejen; anda tidak boleh menukar ejen sedia ada, dan penggunaan model anda sendiri tidak disokong. Dalam Copilot Studio, anda juga membuat pilihan semasa penciptaan, tetapi dokumentasi semasa menyokong penciptaan ejen berkuasa harness daripada ejen dengan harness standard; pemindahan kembali tidak disokong. Jangan anggap kedua-dua platform mempunyai pilihan migrasi yang serupa. Microsoft tidak mengesyorkan pratonton harness Foundry untuk beban kerja pengeluaran.
+
+### Yang manakah patut saya pilih?
+
+> S: Ejen saya berada dalam Teams atau Outlook, dan saya mahu Microsoft menjalankan semuanya.
+>
+> J: Pilih ejen deklaratif yang menggunakan enjin Microsoft 365 Copilot.
+
+> S: Saya mahukan ejen terkawal yang paling pantas dalam Azure.
+>
+> J: Mulakan dengan ejen gesaan Foundry.
+
+> S: Ejen gesaan saya memerlukan kerja berbilang langkah dengan fail, alat dan kemahiran, dan pratonton boleh diterima.
+>
+> J: Pertimbangkan ejen gesaan dengan Microsoft Copilot harness (pratonton).
+
+> S: Saya memerlukan rangka kerja, keadaan, perisian tengah atau pengorkestrasian berbilang ejen sendiri.
+>
+> J: Pilih ejen terhos Foundry.
+
+> S: Saya memerlukan model dan pengorkestrasian sendiri, tetapi pengguna berinteraksi dengan ejen dalam Microsoft 365 Copilot.
+>
+> J: Pilih ejen enjin tersuai.
+
+Petua ringkas: **Mahu Microsoft menjalankan otak ejen? Pilih ejen deklaratif atau ejen gesaan. Perlu mengurus otak ejen sendiri? Pilih ejen enjin tersuai atau ejen terhos.** Di sini, "otak" bermaksud pengorkestrasian, bukan sekadar pemilihan model.
+
+### Ujian pengetahuan
+
+**1. Adakah Microsoft Copilot harness jenis ejen baharu?**
+
+<details>
+<summary>Jawapan</summary>
+
+Tidak. Ia ialah pilihan masa jalan; ejen gesaan Foundry kekal sebagai ejen gesaan.
+</details>
+
+**2. Jenis ejen Foundry yang manakah menggunakan kod Microsoft Agent Framework?**
+
+<details>
+<summary>Jawapan</summary>
+
+Ejen terhos.
+</details>
+
+**3. Jenis ejen Microsoft 365 yang manakah menggunakan pengorkestra Copilot sendiri?**
+
+<details>
+<summary>Jawapan</summary>
+
+Ejen deklaratif.
+</details>
+
+## Bolehkah saya mengintegrasikan alat ekosistem Azure sedia ada secara langsung, atau adakah saya memerlukan penyelesaian kendiri?
+
+Jawapannya ya, anda boleh mengintegrasikan alat ekosistem Azure sedia ada secara langsung terutamanya dengan Microsoft Foundry Agent Service, kerana perkhidmatan ini dibina untuk berfungsi dengan lancar bersama perkhidmatan Azure yang lain. Contohnya, anda boleh mengintegrasikan Bing, Azure AI Search dan Azure Functions. Perkhidmatan ini juga mempunyai integrasi mendalam dengan Microsoft Foundry.
+
+Microsoft Agent Framework juga berintegrasi dengan perkhidmatan Azure melalui `FoundryChatClient` dan identiti Azure, yang membolehkan anda memanggil perkhidmatan Azure secara langsung daripada alat ejen anda.
+
+## Contoh Kod
+
+Untuk buku nota Foundry, lengkapkan [persediaan kursus dan semakan log masuk](../00-course-setup/README.md#verify-your-setup). Buku nota Azure OpenAI yang berasingan memanggil model secara langsung; pelaksanaan yang berjaya di situ tidak menyemak akses kepada projek Foundry anda.
+
+- Latihan portal: [Cipta ejen dalam Microsoft Foundry](./azure-ai-foundry-agent-creation.md)
+- Python: [Agent Framework (Microsoft Foundry)](./code_samples/02-python-agent-framework.ipynb)
+- Python: [Cipta dan panggil ejen gesaan Foundry dengan Copilot harness (pratonton)](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py)
+- Python: [Gunakan ejen Agent Framework terhos](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic)
+- Python: [Agent Framework (Azure OpenAI Responses API)](./code_samples/02-python-agent-framework-azure-openai.ipynb)
 - .NET: [Agent Framework](./code_samples/02-dotnet-agent-framework.md)
 
-## Ada Soalan Lagi tentang Rangka Kerja Ejen AI?
+## Ada Lagi Soalan tentang Rangka Kerja Ejen AI?
 
-Sertai [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) untuk berjumpa dengan pelajar lain, menghadiri waktu pejabat dan dapatkan jawapan bagi soalan Ejen AI anda.
+Sertai [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) untuk berkenalan dengan pelajar lain, menghadiri waktu konsultasi dan mendapatkan jawapan kepada soalan anda tentang Ejen AI.
 
 ## Rujukan
 
-- <a href="https://techcommunity.microsoft.com/blog/azure-ai-services-blog/introducing-azure-ai-agent-service/4298357" target="_blank">Perkhidmatan Ejen Azure</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/responses" target="_blank">Rangka Kerja Ejen Microsoft - Maklum Balas Azure OpenAI</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Perkhidmatan Ejen AI Azure</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Gambaran keseluruhan Microsoft Agent Framework</a>
+- <a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agents-overview" target="_blank">Bandingkan ejen deklaratif Microsoft 365 Copilot dengan ejen enjin tersuai</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Gambaran keseluruhan Microsoft Foundry Agent Service</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents" target="_blank">Ejen gesaan dalam Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent" target="_blank">Gunakan ejen terhos</a>
+- <a href="https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic" target="_blank">Contoh ejen terhos Microsoft Agent Framework</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness" target="_blank">Gunakan Microsoft Copilot harness dengan ejen gesaan (pratonton)</a>
+- <a href="https://devblogs.microsoft.com/foundry/microsoft-copilot-harness-in-foundry/" target="_blank">Pengumuman Microsoft Copilot harness dalam Foundry (28 Oktober 2026)</a>
+- <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview" target="_blank">Microsoft Copilot harness dalam Copilot Studio (pratonton)</a>
 
 ## Pelajaran Sebelumnya
 
-[Pengantar kepada Ejen AI dan Kes Penggunaan Ejen](../01-intro-to-ai-agents/README.md)
+[Pengenalan kepada Ejen AI dan Kes Penggunaan Ejen](../01-intro-to-ai-agents/README.md)
 
 ## Pelajaran Seterusnya
 
-[Memahami Corak Reka Bentuk Ejen](../03-agentic-design-patterns/README.md)
+[Memahami Corak Reka Bentuk Agentik](../03-agentic-design-patterns/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sah dan utama. Untuk maklumat penting, terjemahan profesional oleh manusia adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau tafsiran yang salah yang timbul daripada penggunaan terjemahan ini.
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,125 +1,157 @@
-[![AI ఏజెంట్లు ఏమిటి?](../../../translated_images/te/lesson-1-thumbnail.d21b2c34b32d35bb.webp)](https://youtu.be/3zgm60bXmQk?si=QA4CW2-cmul5kk3D)
+[![AI ఏజెంట్ల పరిచయం](../../../translated_images/te/lesson-1-thumbnail.d21b2c34b32d35bb.webp)](https://youtu.be/3zgm60bXmQk?si=QA4CW2-cmul5kk3D)
 
-> _(ఈ పాఠంలోని వీడియోను చూడటానికి పై చిత్రం క్లిక్ చేయండి)_
-
+> _(ఈ పాఠం వీడియోను చూడటానికి పై చిత్రంపై క్లిక్ చేయండి)_
 
 # AI ఏజెంట్లు మరియు ఏజెంట్ వినియోగ సందర్భాల పరిచయం
 
-Welcome to the "AI Agents for Beginners" course! This course provides fundamental knowledge and applied samples for building AI Agents.
+**ప్రారంభకుల కోసం AI ఏజెంట్లు** కోర్సుకు స్వాగతం! మొదటి నుంచీ AI ఏజెంట్లను నిర్మించడం ప్రారంభించడానికి అవసరమైన ప్రాథమిక జ్ఞానాన్ని — అలాగే నిజంగా పనిచేసే కోడ్‌ను — ఈ కోర్సు అందిస్తుంది.
 
-Join the <a href="https://discord.gg/kzRShWzttr" target="_blank">Azure AI Discord కమ్యూనిటీ</a> to meet other learners and AI Agent Builders and ask any questions you have about this course.
+<a href="https://discord.gg/kzRShWzttr" target="_blank">Azure AI Discord కమ్యూనిటీ</a>లో మాతో పలకరించండి — ప్రశ్నలకు సమాధానమివ్వడానికి సంతోషించే అభ్యాసకులు, AI బిల్డర్లతో ఈ కమ్యూనిటీ నిండుగా ఉంటుంది.
 
-To start this course, we begin by getting a better understanding of what AI Agents are and how we can use them in the applications and workflows we build.
+నిర్మించడం ప్రారంభించే ముందు, AI ఏజెంట్ *అంటే ఏమిటి*, దాన్ని ఎప్పుడు ఉపయోగించడం సమంజసమో మనకు నిజంగా అర్థమైందో లేదో నిర్ధారించుకుందాం.
 
-## Introduction
+---
 
-This lesson covers:
+## పరిచయం
 
-- AI ఏజెంట్లు ఏమిటి మరియు ఏవే వేరు రకాల ఏజెంట్లు ఉన్నాయో?
-- ఏ వినియోగ సందర్భాలు AI ఏజెంట్లకు ఉత్తమంగా అనుకూలమవుతాయి మరియు అవి మనకు ఎలా సహాయపడతాయి?
-- ఏజెంటిక్ పరిష్కారాలను డిజైన్ చేసినప్పుడు కొన్ని ప్రాథమిక నిర్మాణ భాగాలు ఏమిటి?
+ఈ పాఠంలో చర్చించేవి:
 
-## Learning Goals
-After completing this lesson, you should be able to:
+- AI ఏజెంట్లు అంటే ఏమిటి, వాటిలో ఉన్న వివిధ రకాలు
+- AI ఏజెంట్లు ఏ రకమైన పనులకు అత్యంత అనుకూలం
+- ఏజెంటిక్ పరిష్కారాన్ని రూపొందించేటప్పుడు మీరు ఉపయోగించే ప్రాథమిక నిర్మాణ భాగాలు
 
-- AI ఏజెంట్ సంకల్పనలను మరియు అవి ఇతర AI పరిష్కారాల నుండి ఎలా భిన్నమవుతాయో అర్థం చేసుకోవడం.
-- AI ఏజెంట్లను అత్యంత సమర్థవంతంగా అప్లై చేయడం.
-- వినియోగదారులకు మరియు ఖాతాదారులకు ఉత్పాదకంగా ఏజెంటిక్ పరిష్కారాలను డిజైన్ చేయడం.
+## అభ్యాస లక్ష్యాలు
 
-## Defining AI Agents and Types of AI Agents
+ఈ పాఠం చివరికి, మీరు చేయగలిగేవి:
 
-### What are AI Agents?
+- AI ఏజెంట్ అంటే ఏమిటో, అది సాధారణ AI పరిష్కారానికి ఎలా భిన్నంగా ఉంటుందో వివరించడం
+- AI ఏజెంట్‌ను ఎప్పుడు ఉపయోగించాలో (ఎప్పుడు ఉపయోగించకూడదో) తెలుసుకోవడం
+- వాస్తవ ప్రపంచ సమస్య కోసం ప్రాథమిక ఏజెంటిక్ పరిష్కార రూపకల్పనను రూపొందించడం
 
-AI Agents are **systems** that enable **Large Language Models(LLMs)** to **perform actions** by extending their capabilities by giving LLMs **access to tools** and **knowledge**.
+---
 
-Let's break this definition into smaller parts:
+## AI ఏజెంట్లు మరియు AI ఏజెంట్ల రకాలను నిర్వచించడం
 
-- **System** - It's important to think about agents not as just a single component but as a system of many components. At the basic level, the components of an AI Agent are:
-  - **Environment** - The defined space where the AI Agent is operating. For example, if we had a travel booking AI Agent, the environment could be the travel booking system that the AI Agent uses to complete tasks.
-  - **Sensors** - Environments have information and provide feedback. AI Agents use sensors to gather and interpret this information about the current state of the environment. In the Travel Booking Agent example, the travel booking system can provide information such as hotel availability or flight prices.
-  - **Actuators** - Once the AI Agent receives the current state of the environment, for the current task the agent determines what action to perform to change the environment. For the travel booking agent, it might be to book an available room for the user.
+### AI ఏజెంట్లు అంటే ఏమిటి?
 
-![AI ఏజెంట్లు ఏమిటి?](../../../translated_images/te/what-are-ai-agents.1ec8c4d548af601a.webp)
+దీన్ని సులభంగా ఇలా అర్థం చేసుకోవచ్చు:
 
-**Large Language Models** - The concept of agents existed before the creation of LLMs. The advantage of building AI Agents with LLMs is their ability to interpret human language and data. This ability enables LLMs to interpret environmental information and define a plan to change the environment.
+> **Large Language Models (LLMలు) ప్రపంచంపై చర్యలు తీసుకునేలా సాధనాలు, జ్ఞానాన్ని అందించి, వాటితో నిజంగా *పనులు చేయించే* వ్యవస్థలే AI ఏజెంట్లు — కేవలం ప్రాంప్ట్‌లకు సమాధానాలు ఇవ్వడమే కాదు.**
 
-**Perform Actions** - Outside of AI Agent systems, LLMs are limited to situations where the action is generating content or information based on a user's prompt. Inside AI Agent systems, LLMs can accomplish tasks by interpreting the user's request and using tools that are available in their environment.
+దీన్ని కొంచెం వివరంగా చూద్దాం:
 
-**Access To Tools** - What tools the LLM has access to is defined by 1) the environment it's operating in and 2) the developer of the AI Agent. For our travel agent example, the agent's tools are limited by the operations available in the booking system, and/or the developer can limit the agent's tool access to flights.
+- **వ్యవస్థ** — AI ఏజెంట్ అనేది ఒకే అంశం కాదు. ఇది కలిసి పనిచేసే భాగాల సమాహారం. ప్రతి ఏజెంట్‌లో ప్రధానంగా మూడు భాగాలు ఉంటాయి:
+  - **పరిసరాలు** — ఏజెంట్ పనిచేసే స్థలం. ప్రయాణ బుకింగ్ ఏజెంట్‌కు, ఇది బుకింగ్ ప్లాట్‌ఫారమ్ అవుతుంది.
+  - **సెన్సర్లు** — ఏజెంట్ తన పరిసరాల ప్రస్తుత స్థితిని ఎలా చదువుతుందో ఇది తెలియజేస్తుంది. మన ప్రయాణ ఏజెంట్ హోటల్ లభ్యతను లేదా విమాన టికెట్ ధరలను పరిశీలించవచ్చు.
+  - **యాక్చుయేటర్లు** — ఏజెంట్ ఎలా చర్య తీసుకుంటుందో ఇది తెలియజేస్తుంది. ప్రయాణ ఏజెంట్ గదిని బుక్ చేయవచ్చు, నిర్ధారణ సందేశం పంపవచ్చు లేదా రిజర్వేషన్‌ను రద్దు చేయవచ్చు.
 
-**Memory+Knowledge** - Memory can be short-term in the context of the conversation between the user and the agent. Long-term, outside of the information provided by the environment, AI Agents can also retrieve knowledge from other systems, services, tools, and even other agents. In the travel agent example, this knowledge could be the information on the user's travel preferences located in a customer database.
+![AI ఏజెంట్లు అంటే ఏమిటి?](../../../translated_images/te/what-are-ai-agents.1ec8c4d548af601a.webp)
 
-### The different types of agents
+- **Large Language Models** — LLMలు రాకముందే ఏజెంట్లు ఉండేవి, కానీ ఆధునిక ఏజెంట్లను ఇంత శక్తివంతం చేసేవి LLMలే. అవి సహజ భాషను అర్థం చేసుకోగలవు, సందర్భాన్ని బట్టి తర్కించగలవు, అస్పష్టమైన వినియోగదారు అభ్యర్థనను స్పష్టమైన కార్యాచరణ ప్రణాళికగా మార్చగలవు.
 
-Now that we have a general definition of AI Agents, let us look at some specific agent types and how they would be applied to a travel booking AI agent.
+- **చర్యలను అమలు చేయడం** — ఏజెంట్ వ్యవస్థ లేకపోతే, LLM కేవలం వచనాన్ని రూపొందిస్తుంది. ఏజెంట్ వ్యవస్థలో, LLM దశలను నిజంగా *అమలు* చేయగలదు — డేటాబేస్‌లో శోధించడం, APIని పిలవడం, సందేశం పంపడం వంటివి.
 
-| **ఏజెంట్ రకం**                | **వివరణ**                                                                                                                       | **ఉదాహరణ**                                                                                                                                                                                                                   |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **సింపుల రిఫ్లెక్స్ ఏజెంట్లు**      | పూర్వనిర్ధారిత నియమాల ఆధారంగా తక్షణ చర్యలు చేపడతాయి.                                                                                  | ప్రయాణ ఏజెంట్ ఇమెయిల్ సందర్భాన్ని అర్థం చేసుకుని ప్రయాణ సంబంధిత ఫిర్యాదులను కస్టమర్ సర్వీస్‌కి ఫార్వర్డ్ చేస్తుంది.                                                                                                                          |
-| **మోడల్-ఆధారిత రిఫ్లెక్స్ ఏజెంట్లు** | ప్రపంచ మోడల్ మరియు ఆ మోడల్‌లో మార్పుల ఆధారంగా చర్యలు చేపడతాయి.                                                              | చరిత్రాత్మక ధర డేటాకు ప్రాప్తి ఆధారంగా గణనీయ ధర మార్పులున్న రూట్లకు ప్రయాణ ఏజెంట్ ప్రాధాన్యత ఇస్తుంది.                                                                                                             |
-| **లక్ష్య-ఆధారిత ఏజెంట్లు**         | లక్ష్యాన్ని అర్థం చేసుకొని దానిని చేరుకోవడానికి అవసరమైన చర్యలను నిర్ణయించి ప్రణాళికలు తయారు చేస్తాయి.                                  | ప్రస్తుత స్థలం నుంచి గమ్యస్థానం చేరేందుకు అవసరమైన ప్రయాణ ఏర్పాట్లు (కారు, ప్రజా రవాణా, విమానాలు) నిర్ణయించి ప్రయాణం బుక్ చేస్తుంది.                                                                                |
-| **యుటిలిటీ-ఆధారిత ఏజెంట్లు**      | ప్రాధాన్యాలను పరిగణలోకి తీసుకుని ట్రేడ్-ఆఫ్లను లెక్కలుగా మూల్యాంకనం చేసి లక్ష్యాలను ఎలా సాధించాలో నిర్ణయిస్తాయి.                                               | ప్రయాణ బుకింగ్ సమయంలో సౌకర్యం మరియు ఖర్చు మధ్య తులన చేసి ప్రయోజనాన్ని గరిష్ట పరిమితికి తీసుకెళ్తుంది.                                                                                                                                          |
-| **లెర్నింగ్ ఏజెంట్లు**           | ఫీడ్‌బ్యాక్‌కు స్పందించి చర్యలను సర్దుబాటు చేయడం ద్వారా సమయానికొచ్చే మెరుగుదల చూపుతాయి.                                                        | పోస్ట్‑ట్రిప్ సర్వేల నుండి వచ్చిన కస్టమర్ ఫీడ్‌బ్యాక్‌ను ఉపయోగించి భవిష్యత్తు బుకింగ్‌లలో సవరణలు చేయడం ద్వారా ప్రయాణ ఏజెంట్ మెరుగవుతుంది.                                                                                                               |
-| **హైరార్కికల్ ఏజెంట్లు**       | పటములో అనేక ఏజెంట్లు ఉండి, ఉన్నత-స్థాయి ఏజెంట్లు పనులను ఉప‑పనులుగా విభజించి తక్కువ-స్థాయి ఏజెంట్లు పూర్తి చేస్తాయి. | ప్రయాణ ఏజెంట్ ఒక ప్రయాణాన్ని రద్దు చేయడానికి పనిని ఉప‑పనులుగా విభజించి (ఉదాహరణకు, నిర్దిష్ట బుకింగ్‌లను రద్దు చేయడం) తక్కువ‑స్థాయి ఏజెంట్లు వాటిని పూర్తి చేసి ఉన్నత‑స్థాయి ఏజెంట్‌కు నివేదిక ఇస్తాయి.                                     |
-| **బహుళ ఏజెంట్ సిస్టమ్స్ (MAS)** | ఏజెంట్లు స్వతంత్రంగా, సహకారంగా లేదా పోటీగా పనులను పూర్తి చేస్తాయి.                                                           | సహకారాత్మక: అనేక ఏజెంట్లు హోటల్లు, విమానాలు, వినోదం వంటి నిర్దిష్ట ప్రయాణ సేవలను బుక్ చేస్తాయి. పోటీదారుల: అనేక ఏజెంట్లు భాగస్వామ్య హోటల్ బుకింగ్ కాలెండర్‌పై నిర్వహణ చేసి కస్టమర్లను బుక్ చేయడంలో పోటీ పడతాయి. |
+- **సాధనాలకు ప్రాప్యత** — ఏజెంట్ ఏ సాధనాలను ఉపయోగించగలదనేది (1) అది పనిచేస్తున్న పరిసరాలపై, (2) డెవలపర్ దానికి ఏవి అందించాలనుకున్నారనే దానిపై ఆధారపడి ఉంటుంది. ప్రయాణ ఏజెంట్ విమానాల కోసం శోధించగలదేమో కానీ కస్టమర్ రికార్డులను సవరించలేకపోవచ్చు — మీరు దానికి అనుసంధానించిన వాటిపైనే అంతా ఆధారపడి ఉంటుంది.
 
-## When to Use AI Agents
+- **జ్ఞాపకశక్తి + జ్ఞానం** — ఏజెంట్లకు స్వల్పకాలిక జ్ఞాపకశక్తి (ప్రస్తుత సంభాషణ), దీర్ఘకాలిక జ్ఞాపకశక్తి (కస్టమర్ డేటాబేస్, గత పరస్పర చర్యలు) ఉండవచ్చు. మీకు కిటికీ పక్క సీట్లు ఇష్టమని ప్రయాణ ఏజెంట్ "గుర్తుంచుకోవచ్చు".
 
-In the earlier section, we used the Travel Agent use-case to explain how the different types of agents can be used in different scenarios of travel booking. We will continue to use this application throughout the course.
+---
 
-Let's look at the types of use cases that AI Agents are best used for:
+### వివిధ రకాల AI ఏజెంట్లు
 
-![ఎప్పుడు AI ఏజెంట్లను ఉపయోగించాలి?](../../../translated_images/te/when-to-use-ai-agents.54becb3bed74a479.webp)
+అన్ని ఏజెంట్లూ ఒకేలా నిర్మించబడవు. ప్రయాణ బుకింగ్ ఏజెంట్‌ను ఉదాహరణగా తీసుకొని, ప్రధాన రకాల వివరాలు ఇక్కడ ఉన్నాయి:
+
+| **ఏజెంట్ రకం** | **ఇది ఏమి చేస్తుంది** | **ప్రయాణ ఏజెంట్ ఉదాహరణ** |
+|---|---|---|
+| **సాధారణ రిఫ్లెక్స్ ఏజెంట్లు** | ముందే కోడ్ చేసిన నియమాలను అనుసరిస్తాయి — జ్ఞాపకశక్తి ఉండదు, ప్రణాళిక ఉండదు. | ఫిర్యాదు ఇమెయిల్‌ను చూసి → కస్టమర్ సేవా విభాగానికి ఫార్వార్డ్ చేస్తుంది. అంతే. |
+| **మోడల్-ఆధారిత రిఫ్లెక్స్ ఏజెంట్లు** | ప్రపంచానికి సంబంధించిన అంతర్గత నమూనాను ఉంచుకొని, మార్పులకు అనుగుణంగా దాన్ని నవీకరిస్తాయి. | గత విమాన ధరలను ట్రాక్ చేసి, అకస్మాత్తుగా ఖరీదైన మార్గాలను గుర్తిస్తుంది. |
+| **లక్ష్య-ఆధారిత ఏజెంట్లు** | ఒక లక్ష్యాన్ని దృష్టిలో ఉంచుకొని, దాన్ని దశలవారీగా ఎలా చేరుకోవాలో నిర్ణయిస్తాయి. | మీ ప్రస్తుత స్థానం నుంచి గమ్యస్థానానికి చేరేలా పూర్తి ప్రయాణాన్ని (విమానాలు, కారు, హోటల్) బుక్ చేస్తుంది. |
+| **యుటిలిటీ-ఆధారిత ఏజెంట్లు** | ఒక పరిష్కారాన్ని మాత్రమే కనుగొనవు — లాభనష్టాలను బేరీజు వేసి *అత్యుత్తమ* పరిష్కారాన్ని కనుగొంటాయి. | మీ అభిరుచులకు అత్యధికంగా సరిపోయే ప్రయాణాన్ని కనుగొనడానికి ఖర్చు, సౌకర్యాల మధ్య సమతుల్యతను సాధిస్తుంది. |
+| **నేర్చుకునే ఏజెంట్లు** | అభిప్రాయాల నుంచి నేర్చుకుంటూ, కాలక్రమేణా మెరుగుపడతాయి. | ప్రయాణానంతర సర్వే ఫలితాల ఆధారంగా భవిష్యత్తు బుకింగ్ సిఫార్సులను సర్దుబాటు చేస్తుంది. |
+| **శ్రేణీకృత ఏజెంట్లు** | ఉన్నత స్థాయి ఏజెంట్ పనిని ఉపపనులుగా విభజించి, తక్కువ స్థాయి ఏజెంట్లకు అప్పగిస్తుంది. | "ప్రయాణం రద్దు చేయండి" అనే అభ్యర్థనను విమాన రద్దు, హోటల్ రద్దు, కారు అద్దె రద్దు అని విభజిస్తుంది — ప్రతి పనిని ఒక ఉప-ఏజెంట్ నిర్వహిస్తుంది. |
+| **బహుళ-ఏజెంట్ వ్యవస్థలు (MAS)** | అనేక స్వతంత్ర ఏజెంట్లు కలిసి పనిచేస్తాయి (లేదా పోటీపడతాయి). | సహకార విధానం: వేర్వేరు ఏజెంట్లు హోటళ్లు, విమానాలు, వినోదాన్ని నిర్వహిస్తాయి. పోటీ విధానం: హోటల్ గదులను ఉత్తమ ధరకు నింపేందుకు అనేక ఏజెంట్లు పోటీపడతాయి. |
+
+ఆర్కెస్ట్రేషన్‌ను ఎవరు నిర్వహిస్తారనే దాని ఆధారంగా కూడా Microsoft ప్లాట్‌ఫారమ్‌లు ఏజెంట్లను వర్గీకరిస్తాయి — అంటే తదుపరి ఏ దశ జరగాలో నిర్ణయించే తర్కం. ఈ ప్లాట్‌ఫారమ్ ఎంపికలు పైన పేర్కొన్న ప్రవర్తన-ఆధారిత రకాల నుంచి వేరు: మీ ప్రయాణ సహాయకుడు Microsoft ఆర్కెస్ట్రేషన్‌ను లేదా మీ స్వంత కోడ్‌ను ఉపయోగించవచ్చు. [పాఠం 02లో Microsoft ఏజెంట్ రకాల సంక్షిప్త పరిచయం](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance)లో ఎంపికలను పోల్చండి.
+
+---
+
+## AI ఏజెంట్లను ఎప్పుడు ఉపయోగించాలి
+
+మీరు AI ఏజెంట్‌ను ఉపయోగించగలరని, ఎల్లప్పుడూ ఉపయోగించాలనే అర్థం కాదు. ఏజెంట్లు నిజంగా రాణించే సందర్భాలు ఇవి:
+
+![AI ఏజెంట్లను ఎప్పుడు ఉపయోగించాలి?](../../../translated_images/te/when-to-use-ai-agents.54becb3bed74a479.webp)
+
+- **స్పష్టంగా నిర్వచించని సమస్యలు** — సమస్యను పరిష్కరించే దశలను ముందుగానే ప్రోగ్రామ్ చేయలేని సందర్భాలు. LLM మార్గాన్ని సందర్భానుసారం నిర్ణయించాల్సి ఉంటుంది.
+- **బహుళ-దశల ప్రక్రియలు** — ఒకే సారి సమాచారాన్ని వెతకడం లేదా రూపొందించడం కాకుండా, అనేక దశల్లో సాధనాలను ఉపయోగించాల్సిన పనులు.
+- **కాలక్రమేణా మెరుగుదల** — వినియోగదారు అభిప్రాయం లేదా పర్యావరణ సంకేతాల ఆధారంగా వ్యవస్థ మరింత తెలివిగా మారాలని మీరు కోరుకునే సందర్భాలు.
+
+**నమ్మదగిన AI ఏజెంట్లను నిర్మించడం** అనే కోర్సులోని పాఠంలో AI ఏజెంట్లను ఎప్పుడు ఉపయోగించాలి (మరియు *ఎప్పుడు ఉపయోగించకూడదు*) అనే విషయాన్ని మరింత లోతుగా పరిశీలిస్తాం.
+
+---
+
+## ఏజెంటిక్ పరిష్కారాల ప్రాథమికాంశాలు
+
+### ఏజెంట్ అభివృద్ధి
+
+ఏజెంట్‌ను నిర్మించేటప్పుడు మీరు మొదట చేయాల్సింది, అది *ఏమి చేయగలదో* — దాని సాధనాలు, చర్యలు, ప్రవర్తనలను — నిర్వచించడం.
+
+ఈ కోర్సులో, మేము **Microsoft Foundry Agent Service**ను ప్రధాన ప్లాట్‌ఫారమ్‌గా ఉపయోగిస్తాము. ఇది మద్దతు ఇచ్చేవి:
+
+- OpenAI, Mistral, Meta (Llama) వంటి ప్రొవైడర్ల నమూనాలు
+- Tripadvisor వంటి ప్రొవైడర్ల లైసెన్స్ పొందిన డేటా
+- ప్రామాణిక OpenAPI 3.0 సాధన నిర్వచనాలు
+
+### ఏజెంటిక్ నమూనాలు
+
+మీరు ప్రాంప్ట్‌ల ద్వారా LLMలతో సంభాషిస్తారు. ఏజెంట్లతో, ప్రతి ప్రాంప్ట్‌ను ఎల్లప్పుడూ మీరే చేతితో రూపొందించలేరు — అనేక దశల్లో చర్యలు తీసుకోవాల్సిన అవసరం ఏజెంట్‌కు ఉంటుంది. ఇక్కడే **ఏజెంటిక్ నమూనాలు** ఉపయోగపడతాయి. LLMలకు మరింత విస్తరించగలిగే, విశ్వసనీయమైన రీతిలో ప్రాంప్ట్‌లు ఇవ్వడానికి, వాటి ఆర్కెస్ట్రేషన్ చేయడానికి ఇవి మళ్లీ ఉపయోగించగల వ్యూహాలు.
+
+ఈ కోర్సు అత్యంత సాధారణమైన, ఉపయోగకరమైన ఏజెంటిక్ నమూనాల చుట్టూ నిర్మించబడింది.
+
+### ఏజెంటిక్ ఫ్రేమ్‌వర్క్‌లు
+
+ఏజెంటిక్ ఫ్రేమ్‌వర్క్‌లు ఏజెంట్లను నిర్మించడానికి డెవలపర్లకు సిద్ధంగా ఉన్న టెంప్లేట్‌లు, సాధనాలు, మౌలిక సదుపాయాలను అందిస్తాయి. ఇవి కింది పనులను సులభతరం చేస్తాయి:
+
+- సాధనాలు, సామర్థ్యాలను అనుసంధానించడం
+- ఏజెంట్ ఏమి చేస్తుందో గమనించడం (ఏదైనా తప్పు జరిగితే డీబగ్ చేయడం)
+- బహుళ ఏజెంట్ల మధ్య సహకారం
+
+ఈ కోర్సులో, ఉత్పత్తికి సిద్ధంగా ఉన్న ఏజెంట్లను నిర్మించడానికి **Microsoft Agent Framework (MAF)**పై దృష్టి పెడతాం.
+
+---
+
+## కోడ్ నమూనాలు
+
+Python నోట్‌బుక్‌ను అమలు చేయడానికి ముందు, [కోర్సు సెటప్, సైన్-ఇన్ తనిఖీలను](../00-course-setup/README.md#verify-your-setup) పూర్తి చేయండి. Foundry ప్రాజెక్ట్‌కు ప్రాప్యత ఉన్న వ్యక్తిగత Microsoft ఖాతా సరిపోతుంది.
+
+- 🐍 Python: [Agent Framework](./code_samples/01-python-agent-framework.ipynb)
+- 🔷 .NET: [Agent Framework](./code_samples/01-dotnet-agent-framework.md)
+
+---
+
+## ప్రశ్నలు ఉన్నాయా?
+
+ఇతర అభ్యాసకులతో కలవడానికి, ఆఫీస్ అవర్స్‌లో పాల్గొనడానికి, మీ AI ఏజెంట్ ప్రశ్నలకు కమ్యూనిటీ నుంచి సమాధానాలు పొందడానికి [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D)లో చేరండి.
 
 
-- **Open-Ended Problems** - LLM కు టాస్క్ పూర్తి చేయడానికి అవసరమైన దశలను నిర్ణయించేందుకు అనుమతించడం, ఎందుకంటే అవి ఎప్పుడూ వర్క్‌ఫ్లోలో హార్డ్‑కోడ్ చేయలేవు.
-- **Multi-Step Processes** - పలు దశల్లో టూల్స్ లేదా సమాచారాన్ని ఉపయోగించడం అవసరమయ్యే స్థాయి సంక్లిష్టత ఉన్న పనులు, ఒకే సారి పొందే రిట్రీవల్ కు బదులు పలుకు మార్గాల్లో పనిచేసే అవసరం ఉంటుంది.  
-- **Improvement Over Time** - ఏజెంట్ తన పరిసరంనుండి లేదా వినియోగదారుల నుండి ఫీడ్‌బ్యాక్ పొందుతూ కాలక్రమేణా మెరుగుపడే విధంగా ఉండే పనులు, తద్వారా మెరుగైన ప్రయోజనాన్ని అందించగలవు.
+---
 
-We cover more considerations of using AI Agents in the Building Trustworthy AI Agents lesson.
+## ఈ ఏజెంట్‌ను స్మోక్-టెస్ట్ చేయడం (ఐచ్ఛికం)
 
-## Basics of Agentic Solutions
+[పాఠం 16](../16-deploying-scalable-agents/README.md)లో ఏజెంట్లను డిప్లాయ్ చేయడం నేర్చుకున్న తర్వాత, ఈ పాఠంలోని `TravelAgent` కోసం సిద్ధంగా ఉన్న కేటలాగ్ [`tests/lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json)తో డిప్లాయ్ చేసిన తర్వాత త్వరిత ఆరోగ్య తనిఖీని జోడించవచ్చు. దీన్ని ఎలా అమలు చేయాలో తెలుసుకోవడానికి [`tests/README.md`](../tests/README.md) చూడండి.
 
-### Agent Development
+---
 
-The first step in designing an AI Agent system is to define the tools, actions, and behaviors. In this course, we focus on using the **Azure AI Agent Service** to define our Agents. It offers features like:
-
-- Selection of Open Models such as OpenAI, Mistral, and Llama
-- Use of Licensed Data through providers such as Tripadvisor
-- Use of standardized OpenAPI 3.0 tools
-
-### Agentic Patterns
-
-Communication with LLMs is through prompts. Given the semi-autonomous nature of AI Agents, it isn't always possible or required to manually reprompt the LLM after a change in the environment. We use **Agentic Patterns** that allow us to prompt the LLM over multiple steps in a more scalable way.
-
-This course is divided into some of the current popular Agentic patterns.
-
-### Agentic Frameworks
-
-Agentic Frameworks allow developers to implement agentic patterns through code. These frameworks offer templates, plugins, and tools for better AI Agent collaboration. These benefits provide abilities for better observability and troubleshooting of AI Agent systems.
-
-In this course, we will explore the Microsoft Agent Framework (MAF) for building production-ready AI agents.
-
-## Sample Codes
-
-- Python: [ఏజెంట్ ఫ్రేమ్‌వర్క్](./code_samples/01-python-agent-framework.ipynb)
-- .NET: [ఏజెంట్ ఫ్రేమ్‌వర్క్](./code_samples/01-dotnet-agent-framework.md)
-
-## Got More Questions about AI Agents?
-
-Join the [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) to meet with other learners, attend office hours and get your AI Agents questions answered.
-
-## Previous Lesson
+## మునుపటి పాఠం
 
 [కోర్సు సెటప్](../00-course-setup/README.md)
 
-## Next Lesson
+## తదుపరి పాఠం
 
-[Agentic ఫ్రేమ్‌వర్క్‌లను అన్వేషించడం](../02-explore-agentic-frameworks/README.md)
+[ఏజెంటిక్ ఫ్రేమ్‌వర్క్‌లను అన్వేషించడం](../02-explore-agentic-frameworks/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-నిరాకరణ:
-ఈ పత్రాన్ని AI అనువాద సేవ Co-op Translator (https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి యత్నించినప్పటికీ, ఆటోమేటెడ్ అనువాదాలలో తప్పులు లేదా లోపాలు ఉండవచ్చు. మూల భాషలో ఉన్న అసలు పత్రాన్ని ప్రామాణిక మూలంగా పరిగణించండి. కీలకమైన సమాచారానికి వృత్తిపరమైన మానవ అనువాదాన్ని సూచిస్తాము. ఈ అనువాదాన్ని ఉపయోగించడం వలన ఏర్పడే ఏవైనా అపార్థాలు లేదా తప్పుగా అర్థం చేసుకోవడాల‌కు మేము బాధ్యులు కాదని దయచేసి గమనించండి.
+**అస్వీకరణ**:
+ఈ పత్రం AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నిస్తున్నప్పటికీ, ఆటోమేటెడ్ అనువాదాలు తప్పులు లేదా అసమగ్రతలను కలిగి ఉండవచ్చు. దాని స్వదేశ భాషలో ఉన్న అసలు పత్రాన్ని అధికారం కలిగిన మూలంగా పరిగణించాలి. కీలకమైన సమాచారం కోసం, ప్రొఫెషనల్ మానవ అనువాదాన్ని సిఫారసు చేస్తాము. ఈ అనువాదం ఉపయోగం వల్ల కలిగే ఏవైనా అపార్థాలు లేదా తప్పుదారులు కోసం మేము బాధ్యత వహించము.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

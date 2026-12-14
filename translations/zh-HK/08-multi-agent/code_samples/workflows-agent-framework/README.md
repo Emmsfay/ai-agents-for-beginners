@@ -1,61 +1,65 @@
-# 使用 Microsoft Agent Framework Workflow 建構多代理應用程式
+# 使用 Microsoft Agent Framework 工作流程建立多代理應用程式
 
-本教程將引導您了解並使用 Microsoft Agent Framework 建構多代理應用程式。我們將探討多代理系統的核心概念，深入了解框架 Workflow 元件的架構，並通過 Python 和 .NET 的實際範例展示不同的工作流程模式。
+本教學將引導你了解如何使用 Microsoft Agent Framework 建立多代理應用程式。我們會探索多代理系統的核心概念，深入了解框架 Workflow 元件的架構，並透過 Python 和 .NET 的實用範例，逐步介紹不同的工作流程模式。
+
+### 條件式工作流程的 Microsoft Foundry 先決條件
+
+Lesson 8 的條件式工作流程需要一個已部署支援 Responses API、結構化輸出及範例內建工具之模型的 Foundry 專案。亦需要連接至該專案的付費 **Grounding with Bing Search** 資源。已登入的身分需要在專案上具有 **Foundry User** 角色，並有權使用 Bing 連線。請聯絡具有 **Foundry Project Manager** 角色的專案管理員，以建立或變更連線。請按照 [課程設定](../../../00-course-setup/README.md) 進行 Azure 登入和連線設定。
 
 ## 1\. 了解多代理系統
 
-AI 代理是一種超越標準大型語言模型 (LLM) 的系統。它能感知環境、做出決策並採取行動以達成特定目標。多代理系統則涉及多個代理合作解決單一代理難以處理的問題。
+AI 代理是一種超越標準大型語言模型 (LLM) 能力的系統。它可以感知周遭環境、作出決策，並採取行動以達成特定目標。多代理系統由多個代理組成，這些代理會協作解決單一代理難以或無法獨自處理的問題。
 
-### 常見應用場景
+### 常見應用情境
 
-  * **複雜問題解決**：將大型任務（例如策劃公司活動）分解為由專業代理處理的小型子任務（例如預算代理、物流代理、行銷代理）。
-  * **虛擬助理**：主要助理代理將任務（如排程、研究和預訂）分派給其他專業代理。
-  * **自動內容創作**：工作流程中，一個代理撰寫內容，另一個代理審核準確性和語氣，第三個代理負責發布。
+  * <strong>複雜問題解決</strong>：將大型任務（例如規劃全公司活動）拆分為較小的子任務，並交由專門代理處理（例如預算代理、物流代理、市場推廣代理）。
+  * <strong>虛擬助理</strong>：主要助理代理將排程、研究和預訂等工作委派給其他專門代理。
+  * <strong>自動化內容建立</strong>：一個工作流程由某代理撰寫內容、另一代理檢查內容的準確性和語氣，並由第三個代理發佈內容。
 
 ### 多代理模式
 
-多代理系統可以按照不同模式組織，決定它們如何互動：
+多代理系統可以按多種模式組織，這些模式會決定代理之間的互動方式：
 
-  * **順序模式**：代理按照預定順序工作，類似流水線。一個代理的輸出成為下一個代理的輸入。
-  * **並行模式**：代理同時處理任務的不同部分，最後匯總結果。
-  * **條件模式**：工作流程根據代理的輸出採取不同路徑，類似於 if-then-else 語句。
+  * <strong>循序</strong>：代理按預先定義的順序工作，如同生產線。一個代理的輸出會成為下一個代理的輸入。
+  * <strong>並行</strong>：代理同時處理任務的不同部分，並在最後彙總結果。
+  * <strong>條件式</strong>：工作流程會根據代理的輸出採取不同路徑，類似 if-then-else 陳述式。
 
-## 2\. Microsoft Agent Framework Workflow 架構
+## 2\. Microsoft Agent Framework 工作流程架構
 
-Agent Framework 的工作流程系統是一個先進的編排引擎，專為管理多代理之間的複雜交互而設計。它基於圖形架構，使用 [Pregel-style 執行模型](https://kowshik.github.io/JPregel/pregel_paper.pdf)，其中處理在同步步驟（稱為 "supersteps"）中進行。
+Agent Framework 的工作流程系統是一個進階協調引擎，專為管理多個代理之間的複雜互動而設計。它採用以圖形為基礎的架構，並使用 [Pregel 式執行模型](https://kowshik.github.io/JPregel/pregel_paper.pdf)，在稱為「超步」的同步步驟中進行處理。
 
 ### 核心元件
 
-架構由三個主要部分組成：
+此架構由三個主要部分組成：
 
-1.  **Executors**：這些是基本的處理單元。在我們的範例中，`Agent` 是一種 executor。每個 executor 可以有多個消息處理器，根據接收到的消息類型自動調用。
-2.  **Edges**：定義消息在 executors 之間的路徑。Edges 可以設置條件，允許信息通過工作流程圖進行動態路由。
-3.  **Workflow**：負責編排整個過程，管理 executors、edges 和整體執行流程。它確保消息按正確順序處理並流式傳輸事件以供觀察。
+1.  <strong>執行器</strong>：這些是基本的處理單位。在我們的範例中，`Agent` 是一種執行器。每個執行器可以有多個訊息處理常式，系統會根據收到的訊息類型自動呼叫相應的處理常式。
+2.  <strong>邊</strong>：這些定義訊息在執行器之間傳遞的路徑。邊可以包含條件，讓資訊能在工作流程圖中動態路由。
+3.  <strong>工作流程</strong>：此元件負責協調整個程序，管理執行器、邊和整體執行流程。它確保訊息按正確次序處理，並串流傳送事件以便觀察。
 
-*一個展示工作流程系統核心元件的圖表。*
+*工作流程系統核心元件示意圖。*
 
-此結構允許使用基本模式（如順序鏈、並行處理的 fan-out/fan-in 和條件流的 switch-case 邏輯）構建穩健且可擴展的應用程式。
+這種結構可運用循序鏈、用於平行處理的扇出／扇入，以及用於條件流程的 switch-case 邏輯等基本模式，建立穩健且可擴展的應用程式。
 
-## 3\. 實際範例與程式碼分析
+## 3\. 實用範例和程式碼分析
 
-接下來，我們將探討如何使用框架實現不同的工作流程模式。我們將針對每個範例展示 Python 和 .NET 的程式碼。
+現在，讓我們探索如何使用此框架實作不同的工作流程模式。以下會逐一查看每個範例的 Python 和 .NET 程式碼。
 
-### 範例 1：基本順序工作流程
+### 案例 1：基本循序工作流程
 
-這是最簡單的模式，其中一個代理的輸出直接傳遞給另一個代理。我們的場景涉及一個酒店 `FrontDesk` 代理提供旅行建議，然後由 `Concierge` 代理進行審核。
+這是最簡單的模式，一個代理的輸出會直接傳遞給另一個代理。在這個情境中，酒店 `FrontDesk` 代理會提供旅遊建議，然後由 `Concierge` 代理審核。
 
-*基本 FrontDesk -\> Concierge 工作流程的圖表。*
+*基本 FrontDesk -\> Concierge 工作流程示意圖。*
 
-#### 場景背景
+#### 情境背景
 
-一位旅客詢問巴黎的推薦。
+一位旅客要求推薦巴黎的景點。
 
-1.  `FrontDesk` 代理（設計簡潔）建議參觀羅浮宮。
-2.  `Concierge` 代理（重視真實體驗）接收此建議，審核後提供回饋，推薦更本地化、非旅遊化的選擇。
+1.  `FrontDesk` 代理以簡潔為設計原則，建議遊覽羅浮宮博物館。
+2.  `Concierge` 代理重視真實地道的體驗，因此收到這項建議後會進行審核並提供意見，建議改選較具本地特色、遊客較少的景點。
 
-#### Python 實現分析
+#### Python 實作分析
 
-在 Python 範例中，我們首先定義並創建兩個代理，每個代理都有特定指令。
+在 Python 範例中，我們先定義並建立兩個代理，並為每個代理指定指示。
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
@@ -63,7 +67,7 @@ Agent Framework 的工作流程系統是一個先進的編排引擎，專為管�
 # Define agent roles and instructions
 REVIEWER_NAME = "Concierge"
 REVIEWER_INSTRUCTIONS = """
-    You are an are hotel concierge who has opinions about providing the most local and authentic experiences for travelers...
+    You are a hotel concierge who has opinions about providing the most local and authentic experiences for travelers...
     """
 
 FRONTDESK_NAME = "FrontDesk"
@@ -72,62 +76,63 @@ FRONTDESK_INSTRUCTIONS = """
     """
 
 # Create agent instances
-reviewer_agent = chat_client.create_agent(
+reviewer_agent = chat_client.as_agent(
     instructions=(REVIEWER_INSTRUCTIONS),
     name=REVIEWER_NAME,
 )
 
-front_desk_agent = chat_client.create_agent(
+front_desk_agent = chat_client.as_agent(
     instructions=(FRONTDESK_INSTRUCTIONS),
     name=FRONTDESK_NAME,
 )
 ```
 
-接著使用 `WorkflowBuilder` 構建圖形。將 `front_desk_agent` 設為起點，並創建一條 edge 將其輸出連接到 `reviewer_agent`。
+接下來，使用 `WorkflowBuilder` 建構圖形。將 `front_desk_agent` 設為起點，並建立一條邊，將其輸出連接至 `reviewer_agent`。
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
-workflow = WorkflowBuilder().set_start_executor(front_desk_agent).add_edge(front_desk_agent, reviewer_agent).build()
+workflow = WorkflowBuilder(start_executor=front_desk_agent).add_edge(front_desk_agent, reviewer_agent).build()
 ```
 
-最後，使用初始用戶提示執行工作流程。
+最後，使用初始使用者提示執行工作流程。
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
 result =''
-# The run_stream method executes the workflow and streams events.
-async for event in workflow.run_stream('I would like to go to Paris.'):
-    if isinstance(event, WorkflowEvent):
-        result += str(event.data)
+# run executes the workflow; get_outputs() returns the output executor's result.
+events = await workflow.run('I would like to go to Paris.')
+outputs = events.get_outputs()
+result = outputs[0].text if outputs else ''
 ```
 
-#### .NET (C\#) 實現分析
+#### .NET (C\#) 實作分析
 
-.NET 實現遵循非常相似的邏輯。首先，定義代理名稱和指令的常數。
+.NET 實作採用非常相似的邏輯。首先，為代理名稱和指示定義常數。
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
 
 const string ReviewerAgentName = "Concierge";
 const string ReviewerAgentInstructions = @"
-    You are an are hotel concierge who has opinions about providing the most local and authentic experiences for travelers...";
+    You are a hotel concierge who has opinions about providing the most local and authentic experiences for travelers...";
 
 const string FrontDeskAgentName = "FrontDesk";
-const string FrontDeskAgentInstructions = @"""
+const string FrontDeskAgentInstructions = @"
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...";
 ```
 
-使用 `OpenAIClient` 創建代理，然後使用 `WorkflowBuilder` 定義順序流程，通過添加 edge 將 `frontDeskAgent` 連接到 `reviewerAgent`。
+.NET 代理共用一個由 Microsoft Foundry 專案提供模型支援的 Responses 用戶端。`WorkflowBuilder` 會將前台的建議傳送給審核者。
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
 
 // Create AIAgent instances
-AIAgent reviewerAgent = openAIClient.GetChatClient(github_model_id).CreateAIAgent(
+var chatClient = project.ProjectOpenAIClient.GetProjectResponsesClientForModel(deployment).AsIChatClient(deployment);
+AIAgent reviewerAgent = chatClient.AsAIAgent(
     name:ReviewerAgentName,instructions:ReviewerAgentInstructions);
-AIAgent frontDeskAgent  = openAIClient.GetChatClient(github_model_id).CreateAIAgent(
+AIAgent frontDeskAgent = chatClient.AsAIAgent(
     name:FrontDeskAgentName,instructions:FrontDeskAgentInstructions);
 
 // Build the workflow
@@ -136,39 +141,39 @@ var workflow = new WorkflowBuilder(frontDeskAgent)
             .Build();
 ```
 
-工作流程隨用戶消息運行，結果以流方式返回。
+然後使用使用者的訊息執行工作流程，並串流傳回結果。
 
-### 範例 2：多步順序工作流程
+### 案例 2：多步驟循序工作流程
 
-此模式擴展基本順序模式，包含更多代理。適合需要多階段精煉或轉換的流程。
+此模式在基本循序流程中加入更多代理，適用於需要多個階段進行修整或轉換的程序。
 
-#### 場景背景
+#### 情境背景
 
-用戶提供一張客廳的圖片並要求家具報價。
+使用者提供客廳圖片，並要求提供家具報價。
 
-1.  **Sales-Agent**：識別圖片中的家具項目並創建清單。
-2.  **Price-Agent**：根據清單提供詳細的價格分解，包括預算、中檔和高端選項。
-3.  **Quote-Agent**：接收定價清單並將其格式化為 Markdown 格式的正式報價文件。
+1.  **Sales-Agent**：辨識圖片中的家具項目，並建立清單。
+2.  **Price-Agent**：根據項目清單提供詳細價格明細，包括經濟型、中價位和高級選項。
+3.  **Quote-Agent**：接收已列出價格的項目清單，並將其格式化為正式的 Markdown 報價文件。
 
-*Sales -\> Price -\> Quote 工作流程的圖表。*
+*Sales -\> Price -\> Quote 工作流程示意圖。*
 
-#### Python 實現分析
+#### Python 實作分析
 
-定義三個代理，每個代理都有專業角色。使用 `add_edge` 構建工作流程鏈：`sales_agent` -\> `price_agent` -\> `quote_agent`。
+此處定義了三個代理，每個代理都有專門的角色。使用 `add_edge` 建構工作流程，建立一條鏈：`sales_agent` -\> `price_agent` -\> `quote_agent`。
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
 # Create three specialized agents
-sales_agent = chat_client.create_agent(...)
-price_agent = chat_client.create_agent(...)
-quote_agent = chat_client.create_agent(...)
+sales_agent = chat_client.as_agent(...)
+price_agent = chat_client.as_agent(...)
+quote_agent = chat_client.as_agent(...)
 
 # Build the sequential workflow
-workflow = WorkflowBuilder().set_start_executor(sales_agent).add_edge(sales_agent, price_agent).add_edge(price_agent, quote_agent).build()
+workflow = WorkflowBuilder(start_executor=sales_agent).add_edge(sales_agent, price_agent).add_edge(price_agent, quote_agent).build()
 ```
 
-輸入是一個包含文字和圖片 URI 的 `ChatMessage`。框架負責將每個代理的輸出傳遞給下一個代理，直到生成最終報價。
+輸入是一個 `ChatMessage`，同時包含文字和圖片 URI。框架會依序將每個代理的輸出傳遞給下一個代理，直至產生最終報價。
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
@@ -183,68 +188,89 @@ message = ChatMessage(
 )
 
 # Run the workflow
-async for event in workflow.run_stream(message):
-    ...
+events = await workflow.run(message)
 ```
 
-#### .NET (C\#) 實現分析
+#### .NET (C\#) 實作分析
 
-.NET 範例與 Python 版本相似。創建三個代理（`salesagent`、`priceagent`、`quoteagent`）。使用 `WorkflowBuilder` 順序連接它們。
+.NET 範例與 Python 版本相似。它會建立三個代理（`salesAgent`、`priceAgent`、`quoteAgent`）。`WorkflowBuilder` 會按順序將它們連接起來。
 
 ```csharp
 // 02.dotnet-agent-framework-workflow-ghmodel-sequential.ipynb
 
 // Create agent instances
-AIAgent salesagent = openAIClient.GetChatClient(github_model_id).CreateAIAgent(...);
-AIAgent priceagent  = openAIClient.GetChatClient(github_model_id).CreateAIAgent(...);
-AIAgent quoteagent = openAIClient.GetChatClient(github_model_id).CreateAIAgent(...);
+AIAgent salesAgent = chatClient.AsAIAgent(name: SalesAgentName, instructions: SalesAgentInstructions);
+AIAgent priceAgent = chatClient.AsAIAgent(name: PriceAgentName, instructions: PriceAgentInstructions);
+AIAgent quoteAgent = chatClient.AsAIAgent(name: QuoteAgentName, instructions: QuoteAgentInstructions);
 
 // Build the workflow by adding edges sequentially
-var workflow = new WorkflowBuilder(salesagent)
-            .AddEdge(salesagent,priceagent)
-            .AddEdge(priceagent, quoteagent)
+var workflow = new WorkflowBuilder(salesAgent)
+            .AddEdge(salesAgent, priceAgent)
+            .AddEdge(priceAgent, quoteAgent)
             .Build();
 ```
 
-用戶消息包含圖片數據（以字節形式）和文字提示。使用 `InProcessExecution.StreamAsync` 方法啟動工作流程，最終輸出從流中捕獲。
+使用者訊息會同時包含圖片資料（以位元組形式）和文字提示。`InProcessExecution.RunStreamingAsync` 方法會啟動工作流程，並從串流中擷取最終輸出。
 
-### 範例 3：並行工作流程
+### 案例 3：並行工作流程
 
-此模式適用於任務可同時執行以節省時間的情況。它包括 "fan-out" 到多個代理和 "fan-in" 聚合結果。
+當任務可以同時執行以節省時間時，就會使用此模式。它會將工作「扇出」至多個代理，再透過「扇入」彙總結果。
 
-#### 場景背景
+#### 情境背景
 
-用戶要求規劃西雅圖旅行。
+使用者要求規劃西雅圖之旅。
 
-1.  **Dispatcher (Fan-Out)**：用戶請求同時發送給兩個代理。
-2.  **Researcher-Agent**：研究西雅圖十二月的景點、天氣和關鍵考量。
-3.  **Plan-Agent**：獨立創建詳細的每日旅行行程。
-4.  **Aggregator (Fan-In)**：收集研究者和規劃者的輸出，並將其作為最終結果呈現。
+1.  **Dispatcher（扇出）**：同時將使用者的要求傳送給兩個代理。
+2.  **Researcher-Agent**：研究西雅圖 12 月的景點、天氣和旅遊注意事項。
+3.  **Plan-Agent**：獨立建立詳細的逐日行程。
+4.  **Aggregator（扇入）**：收集研究者和規劃者的輸出，並將兩者一併呈現為最終結果。
 
-*並行 Researcher 和 Planner 工作流程的圖表。*
+*Researcher 和 Planner 並行工作流程示意圖。*
 
-#### Python 實現分析
+#### Python 實作分析
 
-`ConcurrentBuilder` 簡化了此模式的創建。只需列出參與的代理，builder 自動創建必要的 fan-out 和 fan-in 邏輯。
+筆記本會使用 `InputDispatcher` 執行器，將相同的要求傳送給兩個代理。接著，`WorkflowBuilder` 會將該訊息扇出，並將兩個代理指定為輸出執行器：
 
 ```python
 # 03.python-agent-framework-workflow-ghmodel-concurrent.ipynb
 
-research_agent = chat_client.create_agent(name="Researcher-Agent", ...)
-plan_agent = chat_client.create_agent(name="Plan-Agent", ...)
+class InputDispatcher(Executor):
+    @handler
+    async def forward(self, text: str, ctx: WorkflowContext[str]) -> None:
+        await ctx.send_message(text)
 
-# ConcurrentBuilder handles the fan-out/fan-in logic
-workflow = ConcurrentBuilder().participants([research_agent, plan_agent]).build()
-
-# Run the workflow
-events = await workflow.run("Plan a trip to Seattle in December")
+dispatcher = InputDispatcher(id="dispatcher")
+agents = [research_agent, plan_agent]
+workflow = (
+    WorkflowBuilder(start_executor=dispatcher, output_executors=agents)
+    .add_fan_out_edges(dispatcher, agents)
+    .build()
+)
 ```
 
-框架確保 `research_agent` 和 `plan_agent` 並行執行，最終輸出匯集到列表中。
+兩個代理會各自獨立收到原始要求。規劃者會根據該要求建立行程；在此圖形中，它無法使用研究者的回覆。將工作流程的輸出事件串流出來，並以各自的 `event.executor_id` 標示答案；完成次序可能不同，因此不要根據回應的位置判斷其含義。
 
-#### .NET (C\#) 實現分析
+```python
+async for event in workflow.run("Plan a trip to Seattle in December", stream=True):
+    if event.type == "output":
+        print(f"{event.executor_id}: {event.data.text}")
+```
 
-在 .NET 中，此模式需要更明確的定義。創建自定義 executors（`ConcurrentStartExecutor` 和 `ConcurrentAggregationExecutor`）以處理 fan-out 和 fan-in 邏輯。
+如果規劃者必須使用研究者的調查結果，請改用循序邊，而非扇出：
+
+```python
+workflow = (
+    WorkflowBuilder(start_executor=research_agent, output_executors=[plan_agent])
+    .add_edge(research_agent, plan_agent)
+    .build()
+)
+```
+
+循序圖形會先將研究者的輸出傳遞給規劃者，再執行規劃者。模式請參閱[循序工作流程範例](#case-2-multi-step-sequential-workflow)。
+
+#### .NET (C\#) 實作分析
+
+在 .NET 中，此模式需要更明確的定義。系統會建立自訂執行器（`ConcurrentStartExecutor` 和 `ConcurrentAggregationExecutor`），以處理扇出和扇入邏輯。
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -252,7 +278,7 @@ events = await workflow.run("Plan a trip to Seattle in December")
 // Custom executor to broadcast the message to all agents
 public class ConcurrentStartExecutor() : ...
 {
-    public async ValueTask HandleAsync(string message, IWorkflowContext context)
+    public override async ValueTask HandleAsync(string message, IWorkflowContext context, CancellationToken cancellationToken = default)
     {
         // Send message to all connected agents
         await context.SendMessageAsync(new ChatMessage(ChatRole.User, message));
@@ -265,7 +291,7 @@ public class ConcurrentStartExecutor() : ...
 public class ConcurrentAggregationExecutor() : ...
 {
     private readonly List<ChatMessage> _messages = [];
-    public async ValueTask HandleAsync(ChatMessage message, IWorkflowContext context)
+    public override async ValueTask HandleAsync(ChatMessage message, IWorkflowContext context, CancellationToken cancellationToken = default)
     {
         this._messages.Add(message);
         // Once both agents have responded, yield the final output
@@ -278,36 +304,36 @@ public class ConcurrentAggregationExecutor() : ...
 }
 ```
 
-使用 `WorkflowBuilder` 的 `AddFanOutEdge` 和 `AddFanInEdge` 方法構建圖形，包含這些自定義 executors 和代理。
+然後，`WorkflowBuilder` 會使用 `AddFanOutEdge` 和 `AddFanInBarrierEdge`，以這些自訂執行器和代理建構圖形。
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
 
 var workflow = new WorkflowBuilder(startExecutor)
             .AddFanOutEdge(startExecutor, targets: [researcherAgent, plannerAgent])
-            .AddFanInEdge(aggregationExecutor, sources: [researcherAgent, plannerAgent])
+            .AddFanInBarrierEdge(sources: [researcherAgent, plannerAgent], target: aggregationExecutor)
             .WithOutputFrom(aggregationExecutor)
             .Build();
 ```
 
-### 範例 4：條件工作流程
+### 案例 4：條件式工作流程
 
-條件工作流程引入分支邏輯，允許系統根據中間結果採取不同路徑。
+條件式工作流程會加入分支邏輯，讓系統根據中間結果採取不同路徑。
 
-#### 場景背景
+#### 情境背景
 
-此工作流程自動化技術教程的創作和發布。
+此工作流程會自動建立並發佈技術教學。
 
-1.  **Evangelist-Agent**：根據提供的大綱和 URL 撰寫教程草稿。
-2.  **ContentReviewer-Agent**：審核草稿，檢查字數是否超過 200 字。
-3.  **條件分支**：
-      * **若通過審核 (`Yes`)**：工作流程進入 `Publisher-Agent`。
-      * **若未通過 (`No`)**：工作流程停止並輸出拒絕原因。
-4.  **Publisher-Agent**：若草稿通過審核，此代理將內容保存為 Markdown 文件。
+1.  **Evangelist-Agent**：根據指定的大綱和 URL 撰寫教學初稿。
+2.  **ContentReviewer-Agent**：審核初稿，並檢查字數是否超過 200 字。
+3.  <strong>條件式分支</strong>：
+      * **如獲批准 (`Yes`)**：工作流程會繼續執行 `Publisher-Agent`。
+      * **如遭拒絕 (`No`)**：工作流程會停止，並輸出拒絕原因。
+4.  **Publisher-Agent**：如果初稿獲批准，此代理會將內容儲存至 Markdown 檔案。
 
-#### Python 實現分析
+#### Python 實作分析
 
-此範例使用自定義函數 `select_targets` 實現條件邏輯。該函數傳遞給 `add_multi_selection_edge_group`，根據 reviewer 的輸出中的 `review_result` 字段指導工作流程。
+此範例使用自訂函式 `select_targets` 實作條件邏輯。此函式會傳遞給 `add_multi_selection_edge_group`，並根據審核者輸出中的 `review_result` 欄位來引導工作流程。
 
 ```python
 # 04.python-agent-framework-workflow-aifoundry-condition.ipynb
@@ -339,36 +365,35 @@ workflow = (
 )
 ```
 
-使用自定義 executors（如 `to_reviewer_result`）解析代理的 JSON 輸出並轉換為強類型對象，供選擇函數檢查。
+此類自訂執行器（例如 `to_reviewer_result`）會用來剖析代理輸出的 JSON，並將其轉換為強型別物件，以便選取函式進行檢查。
 
-#### .NET (C\#) 實現分析
+#### .NET (C\#) 實作分析
 
-.NET 版本使用類似方法，定義條件函數。`Func<object?, bool>` 用於檢查 `ReviewResult` 對象的 `Result` 屬性。
+在 .NET 中，起草者會使用專案的 Grounding with Bing Search 連線。審核者的結構化回應會成為 `ReviewResult`；具型別的邊條件會選擇 Code Interpreter 發佈者或修訂通知。
 
 ```csharp
 // 04.dotnet-agent-framework-workflow-aifoundry-condition.ipynb
-
-// This function creates a lambda for the condition check
-public Func<object?, bool> GetCondition(string expectedResult) =>
-        reviewResult => reviewResult is ReviewResult review && review.Result == expectedResult;
 
 // The workflow is built with conditional edges
 var workflow = new WorkflowBuilder(draftExecutor)
             .AddEdge(draftExecutor, contentReviewerExecutor)
             // Add an edge to the publisher only if the review result is "Yes"
-            .AddEdge(contentReviewerExecutor, publishExecutor, condition: GetCondition(expectedResult: "Yes"))
+            .AddEdge<ReviewResult>(contentReviewerExecutor, publishExecutor, review => review?.Result == "Yes")
             // Add an edge to the reviewer feedback executor if the result is "No"
-            .AddEdge(contentReviewerExecutor, sendReviewerExecutor, condition: GetCondition(expectedResult: "No"))
+            .AddEdge<ReviewResult>(contentReviewerExecutor, sendReviewerExecutor, review => review?.Result == "No")
+            .WithOutputFrom(publishExecutor, sendReviewerExecutor)
             .Build();
 ```
 
-`AddEdge` 方法的 `condition` 參數允許 `WorkflowBuilder` 創建分支路徑。工作流程僅在條件 `GetCondition(expectedResult: "Yes")` 返回 true 時遵循到 `publishExecutor` 的 edge，否則遵循到 `sendReviewerExecutor` 的路徑。
+只有 `Yes` 會到達 `publishExecutor`；`No` 會將原因和初稿傳回以供修訂。審核執行器會拒絕任何其他值。
 
 ## 結論
 
-Microsoft Agent Framework Workflow 提供了一個穩健且靈活的基礎，用於編排複雜的多代理系統。通過利用其基於圖形的架構和核心元件，開發者可以在 Python 和 .NET 中設計並實現精密的工作流程。無論您的應用程式需要簡單的順序處理、並行執行還是動態條件邏輯，該框架都提供了構建強大、可擴展且類型安全的 AI 驅動解決方案的工具。
+Microsoft Agent Framework Workflow 為協調複雜的多代理系統提供穩健而靈活的基礎。開發人員可運用其以圖形為基礎的架構和核心元件，在 Python 和 .NET 中設計及實作複雜的工作流程。無論你的應用程式需要簡單的循序處理、平行執行，還是動態條件邏輯，此框架都能提供所需工具，建構功能強大、可擴展且具型別安全的 AI 解決方案。
 
 ---
 
-**免責聲明**：  
-本文件已使用人工智能翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要信息，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋概不負責。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

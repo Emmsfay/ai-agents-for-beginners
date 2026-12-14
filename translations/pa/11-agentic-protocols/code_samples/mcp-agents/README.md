@@ -1,46 +1,48 @@
 # MCP ਨਾਲ ਏਜੰਟ-ਤੋਂ-ਏਜੰਟ ਸੰਚਾਰ ਪ੍ਰਣਾਲੀਆਂ ਬਣਾਉਣਾ
 
-> TL;DR - ਕੀ ਤੁਸੀਂ MCP 'ਤੇ Agent2Agent ਸੰਚਾਰ ਬਣਾਉਣ ਲਈ ਯੋਗ ਹੋ? ਹਾਂ!
+> ਇਹ ਉਦਾਹਰਨ Streamable HTTP, ਪ੍ਰਗਤੀ ਅੱਪਡੇਟਾਂ, ਮਨੁੱਖੀ ਜਾਣਕਾਰੀ ਮੰਗਣ ਅਤੇ ਇਨ-ਮੈਮੋਰੀ ਇਵੈਂਟ ਸਟੋਰ ਦਾ ਪ੍ਰਦਰਸ਼ਨ ਕਰਨ ਲਈ MCP Python SDK 2.3.0 ਦੀ ਵਰਤੋਂ ਕਰਦੀ ਹੈ। ਇਹ ਪ੍ਰਕਿਰਿਆ ਮੁੜ ਸ਼ੁਰੂ ਹੋਣ ਤੋਂ ਬਾਅਦ ਕਲਾਇੰਟ ਸੈਸ਼ਨਾਂ ਨੂੰ ਸੰਭਾਲ ਕੇ ਨਹੀਂ ਰੱਖਦੀ। ਸਰਵਰ ਵੱਲੋਂ ਸ਼ੁਰੂ ਕੀਤੀ ਸੈਂਪਲਿੰਗ ਦੀ ਵਰਤੋਂ ਨਹੀਂ ਕੀਤੀ ਜਾਂਦੀ; ਜਦੋਂ ਸਰਵਰ ਨੂੰ ਮਾਡਲ ਦੁਆਰਾ ਤਿਆਰ ਕੀਤੀ ਸਮੱਗਰੀ ਦੀ ਲੋੜ ਹੋਵੇ ਤਾਂ ਕਿਸੇ ਮਾਡਲ ਪ੍ਰਦਾਤਾ ਨਾਲ ਸਿੱਧਾ ਜੁੜੋ।
 
-MCP ਆਪਣੇ ਮੂਲ ਉਦੇਸ਼ "LLMs ਨੂੰ ਸੰਦਰਭ ਪ੍ਰਦਾਨ ਕਰਨਾ" ਤੋਂ ਕਾਫ਼ੀ ਅੱਗੇ ਵਧ ਚੁੱਕਾ ਹੈ। ਹਾਲ ਹੀ ਵਿੱਚ ਕੀਤੀਆਂ ਵਧੀਆਂ, ਜਿਵੇਂ ਕਿ [resumable streams](https://modelcontextprotocol.io/docs/concepts/transports#resumability-and-redelivery), [elicitation](https://modelcontextprotocol.io/specification/2025-06-18/client/elicitation), [sampling](https://modelcontextprotocol.io/specification/2025-06-18/client/sampling), ਅਤੇ ਸੂਚਨਾਵਾਂ ([progress](https://modelcontextprotocol.io/specification/2025-06-18/basic/utilities/progress) ਅਤੇ [resources](https://modelcontextprotocol.io/specification/2025-06-18/schema#resourceupdatednotification)), MCP ਹੁਣ ਜਟਿਲ ਏਜੰਟ-ਤੋਂ-ਏਜੰਟ ਸੰਚਾਰ ਪ੍ਰਣਾਲੀਆਂ ਬਣਾਉਣ ਲਈ ਇੱਕ ਮਜ਼ਬੂਤ ਬੁਨਿਆਦ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ।
+MCP ਹੋਸਟਾਂ ਨੂੰ ਟੂਲਾਂ ਅਤੇ ਡਾਟਾ ਨਾਲ ਜੁੜਨ ਦਾ ਇੱਕ ਮਿਆਰੀ ਤਰੀਕਾ ਦਿੰਦਾ ਹੈ। ਇਹ ਨਮੂਨਾ Streamable HTTP, ਪ੍ਰਗਤੀ ਸੂਚਨਾਵਾਂ ਅਤੇ ਜਾਣਕਾਰੀ ਮੰਗਣ ਲਈ ਮੌਜੂਦਾ SDK ਪੈਟਰਨਾਂ 'ਤੇ ਕੇਂਦ੍ਰਿਤ ਹੈ। Agent Framework ਏਕੀਕਰਨ ਬਾਰੇ ਮੌਜੂਦਾ ਮਾਰਗਦਰਸ਼ਨ ਲਈ, [MCP SDK 2.x ਮਾਈਗ੍ਰੇਸ਼ਨ ਗਾਈਡ](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x) ਵੇਖੋ।
 
-## ਏਜੰਟ/ਟੂਲ ਬਾਰੇ ਗਲਤਫਹਿਮੀ
+ਇਕੱਲਾ ਕਲਾਇੰਟ ਪ੍ਰੋਟੋਕੋਲ-ਪੱਧਰੀ ਪ੍ਰਗਤੀ ਅਤੇ ਜਾਣਕਾਰੀ ਮੰਗਣ ਵਾਲੇ ਕਾਲਬੈਕਾਂ ਦਾ ਸਿੱਧਾ ਪ੍ਰਦਰਸ਼ਨ ਕਰਨ ਲਈ `ClientSession` ਦੀ ਵਰਤੋਂ ਕਰਦਾ ਹੈ। ਇਹ Agent Framework MCP ਟੂਲ ਵਿੱਚ ਹੇਠਲੇ-ਪੱਧਰ ਦਾ ਸੈਸ਼ਨ ਸ਼ਾਮਲ ਕਰਨ ਤੋਂ ਵੱਖਰਾ ਹੈ; ਫਰੇਮਵਰਕ ਦੁਆਰਾ ਪ੍ਰਬੰਧਿਤ MCP ਟੂਲਾਂ ਲਈ, ਮਾਈਗ੍ਰੇਸ਼ਨ ਗਾਈਡ ਵਿੱਚ ਦੱਸੇ ਉੱਚ-ਪੱਧਰੀ `mcp.Client` ਜੀਵਨ-ਚੱਕਰ ਦੀ ਵਰਤੋਂ ਕਰੋ।
 
-ਜਿਵੇਂ ਕਿ ਹੋਰ ਵਿਕਾਸਕਾਰ agentic ਵਿਹਾਰ ਵਾਲੇ ਟੂਲਾਂ ਦੀ ਖੋਜ ਕਰਦੇ ਹਨ (ਲੰਬੇ ਸਮੇਂ ਲਈ ਚਲਦੇ ਹਨ, ਮੱਧ-ਕ੍ਰਿਆਵਿਧੀ ਦੌਰਾਨ ਵਾਧੂ ਇਨਪੁਟ ਦੀ ਲੋੜ ਹੋ ਸਕਦੀ ਹੈ, ਆਦਿ), ਇੱਕ ਆਮ ਗਲਤਫਹਿਮੀ ਇਹ ਹੈ ਕਿ MCP ਅਣੁਕੂਲ ਨਹੀਂ ਹੈ, ਮੁੱਖ ਤੌਰ 'ਤੇ ਕਿਉਂਕਿ ਇਸਦੇ ਟੂਲ primitive ਦੇ ਸ਼ੁਰੂਆਤੀ ਉਦਾਹਰਨ ਸਧਾਰਨ request-response ਪੈਟਰਨ 'ਤੇ ਕੇਂਦ੍ਰਿਤ ਸਨ।
+## ਏਜੰਟ/ਟੂਲ ਬਾਰੇ ਗਲਤਫ਼ਹਿਮੀ
 
-ਇਹ ਧਾਰਨਾ ਹੁਣ ਪੁਰਾਣੀ ਹੋ ਚੁੱਕੀ ਹੈ। MCP ਵਿਸ਼ੇਸ਼ਤਾ ਨੂੰ ਪਿਛਲੇ ਕੁਝ ਮਹੀਨਿਆਂ ਵਿੱਚ ਕਾਫ਼ੀ ਵਧਾਇਆ ਗਿਆ ਹੈ, ਜਿਸ ਨਾਲ ਲੰਬੇ ਸਮੇਂ ਚੱਲਣ ਵਾਲੇ agentic ਵਿਹਾਰ ਬਣਾਉਣ ਲਈ ਖਾਲੀਪਣ ਨੂੰ ਪੂਰਾ ਕੀਤਾ ਗਿਆ ਹੈ:
+ਜਿਵੇਂ-ਜਿਵੇਂ ਵੱਧ ਡਿਵੈਲਪਰ ਏਜੰਟ-ਵਰਗੇ ਵਿਹਾਰ ਵਾਲੇ ਟੂਲਾਂ (ਲੰਬੇ ਸਮੇਂ ਤੱਕ ਚੱਲਣਾ, ਚੱਲਦੇ ਸਮੇਂ ਵਾਧੂ ਜਾਣਕਾਰੀ ਦੀ ਲੋੜ ਪੈ ਸਕਣਾ ਆਦਿ) ਦੀ ਪੜਚੋਲ ਕਰ ਰਹੇ ਹਨ, ਇੱਕ ਆਮ ਗਲਤਫ਼ਹਿਮੀ ਇਹ ਹੈ ਕਿ MCP ਮੁੱਖ ਤੌਰ 'ਤੇ ਇਸ ਲਈ ਅਣਉਚਿਤ ਹੈ ਕਿਉਂਕਿ ਇਸਦੇ ਟੂਲ ਪ੍ਰਿਮਿਟਿਵ ਦੀਆਂ ਸ਼ੁਰੂਆਤੀ ਉਦਾਹਰਨਾਂ ਸਧਾਰਨ ਬੇਨਤੀ-ਜਵਾਬ ਪੈਟਰਨਾਂ 'ਤੇ ਕੇਂਦ੍ਰਿਤ ਸਨ।
 
-- **Streaming & Partial Results**: ਕ੍ਰਿਆਵਿਧੀ ਦੌਰਾਨ ਰੀਅਲ-ਟਾਈਮ ਪ੍ਰਗਤੀ ਅੱਪਡੇਟ
-- **Resumability**: ਕਲਾਇੰਟ ਡਿਸਕਨੈਕਸ਼ਨ ਤੋਂ ਬਾਅਦ ਮੁੜ ਜੁੜ ਸਕਦੇ ਹਨ ਅਤੇ ਜਿੱਥੇ ਛੱਡਿਆ ਸੀ ਉਥੇ ਤੋਂ ਜਾਰੀ ਰੱਖ ਸਕਦੇ ਹਨ
-- **Durability**: ਨਤੀਜੇ ਸਰਵਰ ਰੀਸਟਾਰਟ ਤੋਂ ਬਾਅਦ ਵੀ ਬਚੇ ਰਹਿੰਦੇ ਹਨ (ਜਿਵੇਂ ਕਿ resource links ਰਾਹੀਂ)
-- **Multi-turn**: ਕ੍ਰਿਆਵਿਧੀ ਦੌਰਾਨ ਇਨਪੁਟ ਲਈ ਇੰਟਰੈਕਟਿਵ ਸੰਚਾਰ
+MCP ਟੂਲ ਲੰਬੇ ਸਮੇਂ ਤੱਕ ਚੱਲਣ ਵਾਲੇ ਏਜੰਟ ਵਿਹਾਰ ਦਾ ਸਮਰਥਨ ਕਰ ਸਕਦੇ ਹਨ, ਜਦੋਂ ਹੋਸਟ ਅਤੇ ਸਰਵਰ ਸੰਬੰਧਿਤ ਪ੍ਰੋਟੋਕੋਲ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਲਾਗੂ ਕਰਦੇ ਹੋਣ:
 
-ਇਹ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਨੂੰ ਜਟਿਲ agentic ਅਤੇ multi-agent ਐਪਲੀਕੇਸ਼ਨਾਂ ਨੂੰ ਯੋਗ ਬਣਾਉਣ ਲਈ ਜੋੜਿਆ ਜਾ ਸਕਦਾ ਹੈ, ਸਾਰੇ MCP ਪ੍ਰੋਟੋਕੋਲ 'ਤੇ ਤੈਨਾਤ ਕੀਤੇ ਗਏ।
+- **ਸਟ੍ਰੀਮਿੰਗ ਅਤੇ ਅੰਸ਼ਕ ਨਤੀਜੇ**: ਕਾਰਵਾਈ ਦੌਰਾਨ ਰੀਅਲ-ਟਾਈਮ ਪ੍ਰਗਤੀ ਅੱਪਡੇਟ
+- **ਇਵੈਂਟ ਮੁੜ ਚਲਾਉਣਾ**: ਸਰਵਰ ਸਮਰਥਿਤ ਮੁੜ-ਕਨੈਕਸ਼ਨ ਪ੍ਰਵਾਹਾਂ ਲਈ ਇਵੈਂਟ ਸਟੋਰ ਮੁਹੱਈਆ ਕਰ ਸਕਦਾ ਹੈ; ਇਸ ਨਮੂਨੇ ਦਾ ਸਟੋਰ ਇਨ-ਮੈਮੋਰੀ ਹੈ ਅਤੇ ਸਥਾਈ ਨਹੀਂ ਹੈ।
+- **ਸਥਿਰਤਾ**: ਸਥਾਈ ਸਰੋਤ, ਟਿਕਾਊ ਸਟੋਰੇਜ ਨਾਲ ਜੋੜੇ ਹੋਣ 'ਤੇ, ਸਰਵਰ ਮੁੜ ਚਾਲੂ ਹੋਣ ਦੇ ਬਾਵਜੂਦ ਟਾਸਕ ਦੀ ਸਥਿਤੀ ਸੰਭਾਲ ਕੇ ਰੱਖ ਸਕਦੇ ਹਨ।
+- **ਬਹੁ-ਵਾਰੀ**: ਜਾਣਕਾਰੀ ਮੰਗਣ ਦੀ ਵਿਸ਼ੇਸ਼ਤਾ ਸਰਵਰ ਨੂੰ ਮਨੁੱਖੀ ਇਨਪੁੱਟ ਮੰਗਣ ਦਿੰਦੀ ਹੈ। ਮਾਡਲ ਦੁਆਰਾ ਤਿਆਰ ਕੀਤੀ ਸਮੱਗਰੀ ਲਈ, ਸਰਵਰ ਵੱਲੋਂ ਸ਼ੁਰੂ ਕੀਤੇ ਨਵੇਂ ਸੈਂਪਲਿੰਗ ਏਕੀਕਰਨ ਸ਼ੁਰੂ ਕਰਨ ਦੀ ਬਜਾਏ ਕਿਸੇ ਪ੍ਰਦਾਤਾ ਨੂੰ ਸਿੱਧਾ ਕਾਲ ਕਰੋ।
 
-ਸੰਬੰਧਿਤ ਸੰਦਰਭ ਲਈ, ਅਸੀਂ ਇੱਕ agent ਨੂੰ "ਟੂਲ" ਵਜੋਂ ਦਰਸਾਉਂਦੇ ਹਾਂ ਜੋ MCP ਸਰਵਰ 'ਤੇ ਉਪਲਬਧ ਹੈ। ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ ਇੱਕ ਹੋਸਟ ਐਪਲੀਕੇਸ਼ਨ ਮੌਜੂਦ ਹੈ ਜੋ ਇੱਕ MCP ਕਲਾਇੰਟ ਨੂੰ ਲਾਗੂ ਕਰਦਾ ਹੈ ਜੋ MCP ਸਰਵਰ ਨਾਲ ਸੈਸ਼ਨ ਸਥਾਪਿਤ ਕਰਦਾ ਹੈ ਅਤੇ agent ਨੂੰ ਕਾਲ ਕਰ ਸਕਦਾ ਹੈ।
+ਇਨ੍ਹਾਂ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਨੂੰ ਜੋੜ ਕੇ ਜਟਿਲ ਏਜੰਟ-ਅਧਾਰਿਤ ਅਤੇ ਬਹੁ-ਏਜੰਟ ਐਪਲੀਕੇਸ਼ਨਾਂ ਬਣਾਈਆਂ ਜਾ ਸਕਦੀਆਂ ਹਨ, ਜੋ ਸਾਰੀਆਂ MCP ਪ੍ਰੋਟੋਕੋਲ 'ਤੇ ਤੈਨਾਤ ਹੁੰਦੀਆਂ ਹਨ।
 
-## ਕੀ MCP ਟੂਲ ਨੂੰ "Agentic" ਬਣਾਉਂਦਾ ਹੈ?
+ਸੰਦਰਭ ਲਈ, ਅਸੀਂ MCP ਸਰਵਰ 'ਤੇ ਉਪਲਬਧ "ਟੂਲ" ਨੂੰ ਏਜੰਟ ਕਹਾਂਗੇ। ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ ਇੱਕ ਹੋਸਟ ਐਪਲੀਕੇਸ਼ਨ ਮੌਜੂਦ ਹੈ, ਜੋ ਇੱਕ MCP ਕਲਾਇੰਟ ਲਾਗੂ ਕਰਦੀ ਹੈ, MCP ਸਰਵਰ ਨਾਲ ਸੈਸ਼ਨ ਸਥਾਪਤ ਕਰਦੀ ਹੈ ਅਤੇ ਏਜੰਟ ਨੂੰ ਕਾਲ ਕਰ ਸਕਦੀ ਹੈ।
 
-ਲਾਗੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ, ਆਓ ਇਹ ਸਥਾਪਿਤ ਕਰੀਏ ਕਿ ਲੰਬੇ ਸਮੇਂ ਚੱਲਣ ਵਾਲੇ agents ਨੂੰ ਸਹਾਇਤਾ ਕਰਨ ਲਈ ਕਿਹੜੀਆਂ infrastructure ਯੋਗਤਾਵਾਂ ਦੀ ਲੋੜ ਹੈ।
+## MCP ਟੂਲ ਨੂੰ "ਏਜੰਟਿਕ" ਕੀ ਬਣਾਉਂਦਾ ਹੈ?
 
-> ਅਸੀਂ ਇੱਕ agent ਨੂੰ ਇੱਕ ਐਨਟੀਟੀ ਵਜੋਂ ਪਰਿਭਾਸ਼ਿਤ ਕਰਾਂਗੇ ਜੋ ਲੰਬੇ ਸਮੇਂ ਤੱਕ ਸਵੈ-ਚਾਲਤ ਤਰੀਕੇ ਨਾਲ ਕੰਮ ਕਰ ਸਕਦੀ ਹੈ, ਜਟਿਲ ਕੰਮਾਂ ਨੂੰ ਸੰਭਾਲ ਸਕਦੀ ਹੈ ਜਿਨ੍ਹਾਂ ਨੂੰ ਕਈ ਸੰਚਾਰ ਜਾਂ ਰੀਅਲ-ਟਾਈਮ ਫੀਡਬੈਕ ਦੇ ਆਧਾਰ 'ਤੇ ਸਮਾਧਾਨ ਦੀ ਲੋੜ ਹੋ ਸਕਦੀ ਹੈ।
+ਲਾਗੂਕਰਨ ਵਿੱਚ ਡੂੰਘਾਈ ਨਾਲ ਜਾਣ ਤੋਂ ਪਹਿਲਾਂ, ਆਓ ਲੰਬੇ ਸਮੇਂ ਤੱਕ ਚੱਲਣ ਵਾਲੇ ਏਜੰਟਾਂ ਦਾ ਸਮਰਥਨ ਕਰਨ ਲਈ ਲੋੜੀਂਦੀਆਂ ਬੁਨਿਆਦੀ ਢਾਂਚੇ ਦੀਆਂ ਸਮਰੱਥਾਵਾਂ ਨਿਰਧਾਰਤ ਕਰੀਏ।
 
-### 1. Streaming & Partial Results
+> ਅਸੀਂ ਏਜੰਟ ਨੂੰ ਅਜਿਹੀ ਇਕਾਈ ਵਜੋਂ ਪਰਿਭਾਸ਼ਿਤ ਕਰਾਂਗੇ ਜੋ ਲੰਬੇ ਸਮੇਂ ਤੱਕ ਖੁਦਮੁਖਤਿਆਰੀ ਨਾਲ ਕੰਮ ਕਰ ਸਕਦੀ ਹੈ ਅਤੇ ਜਟਿਲ ਟਾਸਕਾਂ ਨੂੰ ਸੰਭਾਲ ਸਕਦੀ ਹੈ, ਜਿਨ੍ਹਾਂ ਲਈ ਕਈ ਵਾਰਤਾਲਾਪਾਂ ਜਾਂ ਰੀਅਲ-ਟਾਈਮ ਫੀਡਬੈਕ ਦੇ ਆਧਾਰ 'ਤੇ ਤਬਦੀਲੀਆਂ ਦੀ ਲੋੜ ਪੈ ਸਕਦੀ ਹੈ।
 
-ਪ੍ਰੰਪਰਾਗਤ request-response ਪੈਟਰਨ ਲੰਬੇ ਸਮੇਂ ਚੱਲਣ ਵਾਲੇ ਕੰਮਾਂ ਲਈ ਕੰਮ ਨਹੀਂ ਕਰਦੇ। Agents ਨੂੰ ਇਹ ਪ੍ਰਦਾਨ ਕਰਨ ਦੀ ਲੋੜ ਹੈ:
+### 1. ਸਟ੍ਰੀਮਿੰਗ ਅਤੇ ਅੰਸ਼ਕ ਨਤੀਜੇ
+
+ਰਵਾਇਤੀ ਬੇਨਤੀ-ਜਵਾਬ ਪੈਟਰਨ ਲੰਬੇ ਸਮੇਂ ਤੱਕ ਚੱਲਣ ਵਾਲੇ ਟਾਸਕਾਂ ਲਈ ਕੰਮ ਨਹੀਂ ਕਰਦੇ। ਏਜੰਟਾਂ ਨੂੰ ਇਹ ਮੁਹੱਈਆ ਕਰਨ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ:
 
 - ਰੀਅਲ-ਟਾਈਮ ਪ੍ਰਗਤੀ ਅੱਪਡੇਟ
-- ਅੰਤਰਿਮ ਨਤੀਜੇ
+- ਵਿਚਕਾਰਲੇ ਨਤੀਜੇ
 
-**MCP ਸਹਾਇਤਾ**: Resource update notifications streaming partial results ਨੂੰ ਯੋਗ ਬਣਾਉਂਦੇ ਹਨ, ਹਾਲਾਂਕਿ ਇਹ JSON-RPC ਦੇ 1:1 request/response ਮਾਡਲ ਨਾਲ ਟਕਰਾਅ ਤੋਂ ਬਚਣ ਲਈ ਸਾਵਧਾਨੀ ਨਾਲ ਡਿਜ਼ਾਈਨ ਕਰਨ ਦੀ ਲੋੜ ਹੈ।
+**MCP ਸਮਰਥਨ**: ਸਰੋਤ ਅੱਪਡੇਟ ਸੂਚਨਾਵਾਂ ਅੰਸ਼ਕ ਨਤੀਜਿਆਂ ਦੀ ਸਟ੍ਰੀਮਿੰਗ ਯੋਗ ਬਣਾਉਂਦੀਆਂ ਹਨ, ਹਾਲਾਂਕਿ JSON-RPC ਦੇ 1:1 ਬੇਨਤੀ/ਜਵਾਬ ਮਾਡਲ ਨਾਲ ਟਕਰਾਅ ਤੋਂ ਬਚਣ ਲਈ ਇਸਦੀ ਸਾਵਧਾਨੀ ਨਾਲ ਰਚਨਾ ਕਰਨੀ ਲੋੜੀਂਦੀ ਹੈ।
 
-| ਵਿਸ਼ੇਸ਼ਤਾ                    | Use Case                                                                                                                                                                       | MCP ਸਹਾਇਤਾ                                                                                |
+| ਵਿਸ਼ੇਸ਼ਤਾ                    | ਵਰਤੋਂ ਦਾ ਮਾਮਲਾ                                                                                                                                                                       | MCP ਸਮਰਥਨ                                                                                |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| ਰੀਅਲ-ਟਾਈਮ ਪ੍ਰਗਤੀ ਅੱਪਡੇਟ | ਯੂਜ਼ਰ ਇੱਕ codebase migration ਟਾਸਕ ਦੀ ਬੇਨਤੀ ਕਰਦਾ ਹੈ। Agent ਪ੍ਰਗਤੀ stream ਕਰਦਾ ਹੈ: "10% - Dependencies ਦਾ ਵਿਸ਼ਲੇਸ਼ਣ ਕਰ ਰਿਹਾ ਹੈ... 25% - TypeScript ਫਾਈਲਾਂ ਨੂੰ ਰੂਪਾਂਤਰਿਤ ਕਰ ਰਿਹਾ ਹੈ... 50% - Imports ਨੂੰ ਅਪਡੇਟ ਕਰ ਰਿਹਾ ਹੈ..."          | ✅ Progress notifications                                                                  |
-| ਅੰਤਰਿਮ ਨਤੀਜੇ            | "Generate a book" ਟਾਸਕ ਅੰਤਰਿਮ ਨਤੀਜੇ stream ਕਰਦਾ ਹੈ, ਜਿਵੇਂ ਕਿ 1) ਕਹਾਣੀ ਦਾ ਰੂਪ-ਰੇਖਾ, 2) ਅਧਿਆਇ ਸੂਚੀ, 3) ਹਰ ਅਧਿਆਇ ਜਿਵੇਂ ਪੂਰਾ ਹੁੰਦਾ ਹੈ। Host ਕਿਸੇ ਵੀ ਮੰਚ 'ਤੇ ਜਾਂਚ, ਰੱਦ, ਜਾਂ redirect ਕਰ ਸਕਦਾ ਹੈ। | ✅ Notifications ਨੂੰ "extended" ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ ਅੰਤਰਿਮ ਨਤੀਜੇ ਸ਼ਾਮਲ ਕਰਨ ਲਈ PR 383, 776 ਦੇ ਪ੍ਰਸਤਾਵਾਂ ਦੇਖੋ |
+| ਰੀਅਲ-ਟਾਈਮ ਪ੍ਰਗਤੀ ਅੱਪਡੇਟ | ਵਰਤੋਂਕਾਰ ਕੋਡਬੇਸ ਮਾਈਗ੍ਰੇਸ਼ਨ ਟਾਸਕ ਦੀ ਬੇਨਤੀ ਕਰਦਾ ਹੈ। ਏਜੰਟ ਪ੍ਰਗਤੀ ਸਟ੍ਰੀਮ ਕਰਦਾ ਹੈ: "10% - ਨਿਰਭਰਤਾਵਾਂ ਦਾ ਵਿਸ਼ਲੇਸ਼ਣ ਕਰ ਰਿਹਾ ਹੈ... 25% - TypeScript ਫ਼ਾਈਲਾਂ ਬਦਲ ਰਿਹਾ ਹੈ... 50% - ਇੰਪੋਰਟ ਅੱਪਡੇਟ ਕਰ ਰਿਹਾ ਹੈ..."          | ✅ ਪ੍ਰਗਤੀ ਸੂਚਨਾਵਾਂ                                                                  |
+| ਅੰਸ਼ਕ ਨਤੀਜੇ            | "ਕਿਤਾਬ ਬਣਾਓ" ਟਾਸਕ ਅੰਸ਼ਕ ਨਤੀਜੇ ਸਟ੍ਰੀਮ ਕਰਦਾ ਹੈ, ਜਿਵੇਂ ਕਿ 1) ਕਹਾਣੀ ਦੀ ਰੂਪਰੇਖਾ, 2) ਅਧਿਆਇਆਂ ਦੀ ਸੂਚੀ, 3) ਹਰ ਅਧਿਆਇ ਮੁਕੰਮਲ ਹੋਣ 'ਤੇ। ਹੋਸਟ ਕਿਸੇ ਵੀ ਪੜਾਅ 'ਤੇ ਜਾਂਚ, ਰੱਦ ਜਾਂ ਦਿਸ਼ਾ ਬਦਲ ਸਕਦਾ ਹੈ। | ✅ ਸੂਚਨਾਵਾਂ ਨੂੰ ਅੰਸ਼ਕ ਨਤੀਜੇ ਸ਼ਾਮਲ ਕਰਨ ਲਈ "ਵਧਾਇਆ" ਜਾ ਸਕਦਾ ਹੈ; PR 383, 776 'ਤੇ ਪ੍ਰਸਤਾਵ ਵੇਖੋ |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>ਚਿੱਤਰ 1:</strong> ਇਹ ਡਾਇਗ੍ਰਾਮ ਦਰਸਾਉਂਦਾ ਹੈ ਕਿ ਕਿਵੇਂ ਇੱਕ MCP agent ਲੰਬੇ ਸਮੇਂ ਚੱਲਣ ਵਾਲੇ ਟਾਸਕ ਦੌਰਾਨ host ਐਪਲੀਕੇਸ਼ਨ ਨੂੰ ਰੀਅਲ-ਟਾਈਮ ਪ੍ਰਗਤੀ ਅੱਪਡੇਟ ਅਤੇ ਅੰਤਰਿਮ ਨਤੀਜੇ stream ਕਰਦਾ ਹੈ, ਯੂਜ਼ਰ ਨੂੰ ਕ੍ਰਿਆਵਿਧੀ ਨੂੰ ਰੀਅਲ-ਟਾਈਮ ਵਿੱਚ ਮਾਨਟਰ ਕਰਨ ਦੀ ਯੋਗਤਾ ਦਿੰਦਾ ਹੈ।
+<strong>ਚਿੱਤਰ 1:</strong> ਇਹ ਚਿੱਤਰ ਦਿਖਾਉਂਦਾ ਹੈ ਕਿ ਲੰਬੇ ਸਮੇਂ ਤੱਕ ਚੱਲਣ ਵਾਲੇ ਟਾਸਕ ਦੌਰਾਨ MCP ਏਜੰਟ ਹੋਸਟ ਐਪਲੀਕੇਸ਼ਨ ਨੂੰ ਰੀਅਲ-ਟਾਈਮ ਪ੍ਰਗਤੀ ਅੱਪਡੇਟ ਅਤੇ ਅੰਸ਼ਕ ਨਤੀਜੇ ਕਿਵੇਂ ਸਟ੍ਰੀਮ ਕਰਦਾ ਹੈ, ਜਿਸ ਨਾਲ ਵਰਤੋਂਕਾਰ ਕਾਰਵਾਈ ਦੀ ਰੀਅਲ-ਟਾਈਮ ਨਿਗਰਾਨੀ ਕਰ ਸਕਦਾ ਹੈ।
 </div>
 
 ```mermaid
@@ -61,22 +63,21 @@ sequenceDiagram
     Host-->>User: Complete
 ```
 
-### 2. Resumability
+### 2. ਮੁੜ-ਸ਼ੁਰੂ ਕਰਨ ਦੀ ਸਮਰੱਥਾ
 
-Agents ਨੂੰ ਨੈਟਵਰਕ ਰੁਕਾਵਟਾਂ ਨੂੰ ਸਹਿਣਸ਼ੀਲ ਤਰੀਕੇ ਨਾਲ ਸੰਭਾਲਣ ਦੀ ਲੋੜ ਹੈ:
+ਏਜੰਟਾਂ ਨੂੰ ਨੈੱਟਵਰਕ ਵਿੱਚ ਆਉਣ ਵਾਲੀਆਂ ਰੁਕਾਵਟਾਂ ਨੂੰ ਸੁਚੱਜੇ ਢੰਗ ਨਾਲ ਸੰਭਾਲਣਾ ਚਾਹੀਦਾ ਹੈ:
 
-- ਡਿਸਕਨੈਕਸ਼ਨ ਤੋਂ ਬਾਅਦ ਮੁੜ ਜੁੜਨਾ
-- ਜਿੱਥੇ ਛੱਡਿਆ ਸੀ ਉਥੇ ਤੋਂ ਜਾਰੀ ਰੱਖਣਾ (message redelivery)
+- (ਕਲਾਇੰਟ ਦੇ) ਡਿਸਕਨੈਕਟ ਹੋਣ ਤੋਂ ਬਾਅਦ ਮੁੜ-ਕਨੈਕਟ ਕਰਨਾ
+- ਜਿੱਥੇ ਕੰਮ ਛੱਡਿਆ ਸੀ ਉੱਥੋਂ ਜਾਰੀ ਰੱਖਣਾ (ਸੁਨੇਹਾ ਮੁੜ-ਡਿਲੀਵਰੀ)
 
-**MCP ਸਹਾਇਤਾ**: MCP StreamableHTTP transport ਅੱਜ session resumption ਅਤੇ message redelivery ਨੂੰ session IDs ਅਤੇ last event IDs ਨਾਲ ਸਹਾਇਤਾ ਕਰਦਾ ਹੈ। ਇੱਥੇ ਮਹੱਤਵਪੂਰਨ ਗੱਲ ਇਹ ਹੈ ਕਿ ਸਰਵਰ ਨੂੰ ਇੱਕ EventStore ਲਾਗੂ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ ਜੋ client reconnection 'ਤੇ event replays ਯੋਗ ਬਣਾਉਂਦਾ ਹੈ।  
-ਇੱਥੇ ਇੱਕ community proposal (PR #975) ਹੈ ਜੋ transport-agnostic resumable streams ਦੀ ਖੋਜ ਕਰਦਾ ਹੈ।
+**MCP ਸਮਰਥਨ**: ਜਦੋਂ ਸਰਵਰ ਇਵੈਂਟ ਸਟੋਰ ਮੁਹੱਈਆ ਕਰਦਾ ਹੈ, Streamable HTTP ਸਟੋਰ ਕੀਤੇ ਇਵੈਂਟ ਮੁੜ ਚਲਾ ਸਕਦਾ ਹੈ। ਇਸ ਰਿਪੋਜ਼ਟਰੀ ਦਾ `SimpleEventStore` ਇਨ-ਮੈਮੋਰੀ ਹੈ, ਇਸ ਲਈ ਸਰਵਰ ਬੰਦ ਹੋਣ 'ਤੇ ਇਸਦੀ ਸਮੱਗਰੀ ਮਿਟ ਜਾਂਦੀ ਹੈ। ਇੱਥੇ SDK 2.x ਕਲਾਇੰਟ ਉਦਾਹਰਨਾਂ ਸਰਗਰਮ ਕਨੈਕਸ਼ਨਾਂ ਨੂੰ ਕਵਰ ਕਰਦੀਆਂ ਹਨ; ਇਹ ਕਲਾਇੰਟ ਸੈਸ਼ਨ ID ਸੰਭਾਲ ਕੇ ਨਹੀਂ ਰੱਖਦੀਆਂ ਅਤੇ ਨਾ ਹੀ ਮੁੜ ਚਾਲੂ ਹੋਣ ਤੋਂ ਬਾਅਦ ਕਲਾਇੰਟ ਪ੍ਰਕਿਰਿਆ ਮੁੜ ਸ਼ੁਰੂ ਕਰਦੀਆਂ ਹਨ।
 
-| ਵਿਸ਼ੇਸ਼ਤਾ      | Use Case                                                                                                                                                   | MCP ਸਹਾਇਤਾ                                                                |
+| ਵਿਸ਼ੇਸ਼ਤਾ      | ਵਰਤੋਂ ਦਾ ਮਾਮਲਾ                                                                                                                                                   | MCP ਸਮਰਥਨ                                                                |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| Resumability | Client ਲੰਬੇ ਸਮੇਂ ਚੱਲਣ ਵਾਲੇ ਟਾਸਕ ਦੌਰਾਨ ਡਿਸਕਨੈਕਟ ਕਰਦਾ ਹੈ। ਮੁੜ ਜੁੜਨ 'ਤੇ, session missed events replay ਕਰਦਾ ਹੈ, ਜਿੱਥੇ ਛੱਡਿਆ ਸੀ ਉਥੇ ਤੋਂ ਬਿਨਾਂ ਕਿਸੇ ਰੁਕਾਵਟ ਦੇ ਜਾਰੀ ਰੱਖਦਾ ਹੈ। | ✅ StreamableHTTP transport session IDs, event replay, ਅਤੇ EventStore ਨਾਲ |
+| ਇਵੈਂਟ ਮੁੜ ਚਲਾਉਣਾ | ਇੱਕ ਕਲਾਇੰਟ ਉਸ ਵੇਲੇ ਮੁੜ-ਕਨੈਕਟ ਕਰਦਾ ਹੈ ਜਦੋਂ ਸਰਵਰ ਅਜੇ ਵੀ ਚੱਲ ਰਿਹਾ ਹੋਵੇ ਅਤੇ ਸਟੋਰ ਕੀਤੀ ਇਵੈਂਟ ID ਤੋਂ ਬਾਅਦ ਦੇ ਇਵੈਂਟ ਮੰਗਦਾ ਹੈ। | ✅ ਇਵੈਂਟ ਸਟੋਰ ਕੌਂਫਿਗਰ ਹੋਣ 'ਤੇ Streamable HTTP ਇਵੈਂਟ ਮੁੜ ਚਲਾ ਸਕਦਾ ਹੈ; ਇਹ ਨਮੂਨਾ ਇਨ-ਮੈਮੋਰੀ ਸਟੋਰੇਜ ਵਰਤਦਾ ਹੈ। |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>ਚਿੱਤਰ 2:</strong> ਇਹ ਡਾਇਗ੍ਰਾਮ ਦਰਸਾਉਂਦਾ ਹੈ ਕਿ ਕਿਵੇਂ MCP ਦਾ StreamableHTTP transport ਅਤੇ event store seamless session resumption ਯੋਗ ਬਣਾਉਂਦਾ ਹੈ: ਜੇ client ਡਿਸਕਨੈਕਟ ਕਰਦਾ ਹੈ, ਤਾਂ ਇਹ missed events replay ਕਰਕੇ ਮੁੜ ਜੁੜ ਸਕਦਾ ਹੈ, ਟਾਸਕ ਨੂੰ ਬਿਨਾਂ ਕਿਸੇ ਪ੍ਰਗਤੀ ਦੇ ਨੁਕਸਾਨ ਤੋਂ ਜਾਰੀ ਰੱਖਦਾ ਹੈ।
+<strong>ਚਿੱਤਰ 2:</strong> ਇਹ ਚਿੱਤਰ ਸਰਵਰ-ਪਾਸੇ ਦੇ ਇਵੈਂਟ ਮੁੜ-ਚਲਾਉਣ ਪੈਟਰਨ ਨੂੰ ਦਿਖਾਉਂਦਾ ਹੈ। ਨਮੂਨੇ ਦਾ ਇਨ-ਮੈਮੋਰੀ ਸਟੋਰ ਸਰਵਰ ਮੁੜ ਚਾਲੂ ਹੋਣ 'ਤੇ ਕਾਇਮ ਨਹੀਂ ਰਹਿੰਦਾ, ਅਤੇ ਇਸਦਾ ਕਲਾਇੰਟ ਸੈਸ਼ਨ ਦੀ ਸਥਿਤੀ ਸੰਭਾਲ ਕੇ ਨਹੀਂ ਰੱਖਦਾ।
 </div>
 
 ```mermaid
@@ -98,26 +99,26 @@ sequenceDiagram
     Host-->>User: ✅ Complete
 ```
 
-### 3. Durability
+### 3. ਸਥਿਰਤਾ
 
-ਲੰਬੇ ਸਮੇਂ ਚੱਲਣ ਵਾਲੇ agents ਨੂੰ persistent state ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ:
+ਲੰਬੇ ਸਮੇਂ ਤੱਕ ਚੱਲਣ ਵਾਲੇ ਏਜੰਟਾਂ ਨੂੰ ਸਥਾਈ ਸਥਿਤੀ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ:
 
-- ਨਤੀਜੇ ਸਰਵਰ ਰੀਸਟਾਰਟ ਤੋਂ ਬਾਅਦ ਵੀ ਬਚੇ ਰਹਿੰਦੇ ਹਨ
-- ਸਥਿਤੀ ਨੂੰ out-of-band ਰਾਹੀਂ ਪ੍ਰਾਪਤ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ
-- ਸੈਸ਼ਨ ਦੇ ਪਾਰ ਪ੍ਰਗਤੀ ਟ੍ਰੈਕਿੰਗ
+- ਨਤੀਜੇ ਸਰਵਰ ਮੁੜ ਚਾਲੂ ਹੋਣ ਤੋਂ ਬਾਅਦ ਵੀ ਕਾਇਮ ਰਹਿੰਦੇ ਹਨ
+- ਸਥਿਤੀ ਨੂੰ ਵੱਖਰੇ ਤੌਰ 'ਤੇ ਪ੍ਰਾਪਤ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ
+- ਸੈਸ਼ਨਾਂ ਦੌਰਾਨ ਪ੍ਰਗਤੀ ਦੀ ਨਿਗਰਾਨੀ
 
-**MCP ਸਹਾਇਤਾ**: MCP ਹੁਣ tool calls ਲਈ Resource link return type ਨੂੰ ਸਹਾਇਤਾ ਕਰਦਾ ਹੈ। ਅੱਜ, ਇੱਕ ਸੰਭਾਵਿਤ ਪੈਟਰਨ ਇਹ ਹੈ ਕਿ ਇੱਕ tool ਨੂੰ ਡਿਜ਼ਾਈਨ ਕੀਤਾ ਜਾਵੇ ਜੋ ਇੱਕ resource ਬਣਾਉਂਦਾ ਹੈ ਅਤੇ ਤੁਰੰਤ ਇੱਕ resource link ਵਾਪਸ ਕਰਦਾ ਹੈ। Tool ਪਿਛਲੇ ਪਾਸੇ ਟਾਸਕ ਨੂੰ ਸੰਬੋਧਨ ਕਰ ਸਕਦਾ ਹੈ ਅਤੇ resource ਨੂੰ ਅਪਡੇਟ ਕਰ ਸਕਦਾ ਹੈ। ਇਸਦੇ ਬਦਲੇ ਵਿੱਚ, client resource ਦੀ ਸਥਿਤੀ ਨੂੰ poll ਕਰਨ ਲਈ ਚੁਣ ਸਕਦਾ ਹੈ ਤਾਂ ਜੋ ਅੰਤਰਿਮ ਜਾਂ ਪੂਰੇ ਨਤੀਜੇ ਪ੍ਰਾਪਤ ਕੀਤੇ ਜਾ ਸਕਣ (ਜੋ resource updates ਸਰਵਰ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ) ਜਾਂ resource ਲਈ update notifications ਨੂੰ subscribe ਕਰ ਸਕਦਾ ਹੈ।
+**MCP ਸਮਰਥਨ**: MCP ਹੁਣ ਟੂਲ ਕਾਲਾਂ ਲਈ ਸਰੋਤ ਲਿੰਕ ਵਾਪਸੀ ਕਿਸਮ ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ। ਅੱਜਕੱਲ੍ਹ ਇੱਕ ਸੰਭਵ ਪੈਟਰਨ ਇਹ ਹੈ ਕਿ ਅਜਿਹਾ ਟੂਲ ਬਣਾਇਆ ਜਾਵੇ ਜੋ ਸਰੋਤ ਬਣਾਏ ਅਤੇ ਤੁਰੰਤ ਸਰੋਤ ਲਿੰਕ ਵਾਪਸ ਕਰੇ। ਟੂਲ ਪਿਛੋਕੜ ਵਿੱਚ ਟਾਸਕ 'ਤੇ ਕੰਮ ਜਾਰੀ ਰੱਖ ਸਕਦਾ ਹੈ ਅਤੇ ਸਰੋਤ ਨੂੰ ਅੱਪਡੇਟ ਕਰ ਸਕਦਾ ਹੈ। ਇਸਦੇ ਨਾਲ ਹੀ, ਕਲਾਇੰਟ ਅੰਸ਼ਕ ਜਾਂ ਪੂਰੇ ਨਤੀਜੇ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ ਇਸ ਸਰੋਤ ਦੀ ਸਥਿਤੀ ਪੋਲ ਕਰ ਸਕਦਾ ਹੈ (ਸਰਵਰ ਵੱਲੋਂ ਦਿੱਤੇ ਸਰੋਤ ਅੱਪਡੇਟਾਂ ਦੇ ਆਧਾਰ 'ਤੇ), ਜਾਂ ਅੱਪਡੇਟ ਸੂਚਨਾਵਾਂ ਲਈ ਸਰੋਤ ਨੂੰ ਸਬਸਕ੍ਰਾਈਬ ਕਰ ਸਕਦਾ ਹੈ।
 
-ਇੱਥੇ ਇੱਕ ਸੀਮਿਤਤਾ ਹੈ ਕਿ resources ਨੂੰ poll ਕਰਨਾ ਜਾਂ updates ਲਈ subscribe ਕਰਨਾ resources ਨੂੰ ਖਪਤ ਕਰ ਸਕਦਾ ਹੈ ਜਿਸਦਾ implications at scale 'ਤੇ ਪ੍ਰਭਾਵ ਪੈਂਦਾ ਹੈ। ਇੱਥੇ ਇੱਕ community proposal (ਜਿਸ ਵਿੱਚ #992 ਸ਼ਾਮਲ ਹੈ) ਹੈ ਜੋ webhooks ਜਾਂ triggers ਸ਼ਾਮਲ ਕਰਨ ਦੀ ਸੰਭਾਵਨਾ ਦੀ ਖੋਜ ਕਰਦਾ ਹੈ ਜੋ updates ਦੀ ਸੂਚਨਾ ਦੇਣ ਲਈ server client/host ਐਪਲੀਕੇਸ਼ਨ ਨੂੰ ਕਾਲ ਕਰ ਸਕਦਾ ਹੈ।
+ਇੱਥੇ ਇੱਕ ਸੀਮਾ ਇਹ ਹੈ ਕਿ ਸਰੋਤਾਂ ਨੂੰ ਪੋਲ ਕਰਨਾ ਜਾਂ ਅੱਪਡੇਟਾਂ ਲਈ ਸਬਸਕ੍ਰਾਈਬ ਕਰਨਾ ਸਰੋਤਾਂ ਦੀ ਖਪਤ ਕਰ ਸਕਦਾ ਹੈ, ਜਿਸਦਾ ਵੱਡੇ ਪੈਮਾਨੇ 'ਤੇ ਪ੍ਰਭਾਵ ਪੈਂਦਾ ਹੈ। ਇੱਕ ਖੁੱਲ੍ਹਾ ਕਮਿਊਨਿਟੀ ਪ੍ਰਸਤਾਵ (ਜਿਸ ਵਿੱਚ #992 ਵੀ ਸ਼ਾਮਲ ਹੈ) ਵੈੱਬਹੁੱਕ ਜਾਂ ਟ੍ਰਿਗਰ ਸ਼ਾਮਲ ਕਰਨ ਦੀ ਸੰਭਾਵਨਾ ਦੀ ਪੜਚੋਲ ਕਰ ਰਿਹਾ ਹੈ, ਜਿਨ੍ਹਾਂ ਨੂੰ ਸਰਵਰ ਅੱਪਡੇਟਾਂ ਬਾਰੇ ਕਲਾਇੰਟ/ਹੋਸਟ ਐਪਲੀਕੇਸ਼ਨ ਨੂੰ ਸੂਚਿਤ ਕਰਨ ਲਈ ਕਾਲ ਕਰ ਸਕਦਾ ਹੈ।
 
-| ਵਿਸ਼ੇਸ਼ਤਾ    | Use Case                                                                                                                                        | MCP ਸਹਾਇਤਾ                                                        |
+| ਵਿਸ਼ੇਸ਼ਤਾ    | ਵਰਤੋਂ ਦਾ ਮਾਮਲਾ                                                                                                                                        | MCP ਸਮਰਥਨ                                                        |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| Durability | Server data migration ਟਾਸਕ ਦੌਰਾਨ crash ਕਰਦਾ ਹੈ। ਨਤੀਜੇ ਅਤੇ ਪ੍ਰਗਤੀ ਰੀਸਟਾਰਟ ਤੋਂ ਬਾਅਦ ਬਚੇ ਰਹਿੰਦੇ ਹਨ, client ਸਥਿਤੀ ਦੀ ਜਾਂਚ ਕਰ ਸਕਦਾ ਹੈ ਅਤੇ persistent resource ਤੋਂ ਜਾਰੀ ਰੱਖ ਸਕਦਾ ਹੈ। | ✅ Resource links persistent storage ਅਤੇ status notifications ਨਾਲ |
+| ਸਥਿਰਤਾ | ਡਾਟਾ ਮਾਈਗ੍ਰੇਸ਼ਨ ਟਾਸਕ ਦੌਰਾਨ ਸਰਵਰ ਕਰੈਸ਼ ਹੋ ਜਾਂਦਾ ਹੈ। ਨਤੀਜੇ ਅਤੇ ਪ੍ਰਗਤੀ ਮੁੜ ਚਾਲੂ ਹੋਣ ਤੋਂ ਬਾਅਦ ਵੀ ਕਾਇਮ ਰਹਿੰਦੇ ਹਨ; ਕਲਾਇੰਟ ਸਥਿਤੀ ਦੀ ਜਾਂਚ ਕਰ ਸਕਦਾ ਹੈ ਅਤੇ ਸਥਾਈ ਸਰੋਤ ਤੋਂ ਕੰਮ ਜਾਰੀ ਰੱਖ ਸਕਦਾ ਹੈ। | ✅ ਸਥਾਈ ਸਟੋਰੇਜ ਅਤੇ ਸਥਿਤੀ ਸੂਚਨਾਵਾਂ ਵਾਲੇ ਸਰੋਤ ਲਿੰਕ |
 
-ਅੱਜ, ਇੱਕ ਆਮ ਪੈਟਰਨ ਇਹ ਹੈ ਕਿ ਇੱਕ tool ਨੂੰ ਡਿਜ਼ਾਈਨ ਕੀਤਾ ਜਾਵੇ ਜੋ ਇੱਕ resource ਬਣਾਉਂਦਾ ਹੈ ਅਤੇ ਤੁਰੰਤ ਇੱਕ resource link ਵਾਪਸ ਕਰਦਾ ਹੈ। Tool ਪਿਛਲੇ ਪਾਸੇ ਟਾਸਕ ਨੂੰ ਸੰਬੋਧਨ ਕਰ ਸਕਦਾ ਹੈ, resource notifications ਜਾਰੀ ਕਰ ਸਕਦਾ ਹੈ ਜੋ progress updates ਵਜੋਂ ਕੰਮ ਕਰਦੇ ਹਨ ਜਾਂ ਅੰਤਰਿਮ ਨਤੀਜੇ ਸ਼ਾਮਲ ਕਰਦੇ ਹਨ, ਅਤੇ resource ਵਿੱਚ ਸਮੱਗਰੀ ਨੂੰ ਜ਼ਰੂਰਤ ਅਨੁਸਾਰ ਅਪਡੇਟ ਕਰ ਸਕਦਾ ਹੈ।
+ਅੱਜਕੱਲ੍ਹ ਇੱਕ ਆਮ ਪੈਟਰਨ ਇਹ ਹੈ ਕਿ ਅਜਿਹਾ ਟੂਲ ਬਣਾਇਆ ਜਾਵੇ ਜੋ ਸਰੋਤ ਬਣਾਏ ਅਤੇ ਤੁਰੰਤ ਸਰੋਤ ਲਿੰਕ ਵਾਪਸ ਕਰੇ। ਟੂਲ ਪਿਛੋਕੜ ਵਿੱਚ ਟਾਸਕ 'ਤੇ ਕੰਮ ਕਰ ਸਕਦਾ ਹੈ, ਪ੍ਰਗਤੀ ਅੱਪਡੇਟ ਵਜੋਂ ਕੰਮ ਆਉਣ ਵਾਲੀਆਂ ਸਰੋਤ ਸੂਚਨਾਵਾਂ ਭੇਜ ਸਕਦਾ ਹੈ ਜਾਂ ਅੰਸ਼ਕ ਨਤੀਜੇ ਸ਼ਾਮਲ ਕਰ ਸਕਦਾ ਹੈ, ਅਤੇ ਲੋੜ ਅਨੁਸਾਰ ਸਰੋਤ ਵਿੱਚ ਸਮੱਗਰੀ ਅੱਪਡੇਟ ਕਰ ਸਕਦਾ ਹੈ।
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>ਚਿੱਤਰ 3:</strong> ਇਹ ਡਾਇਗ੍ਰਾਮ ਦਰਸਾਉਂਦਾ ਹੈ ਕਿ ਕਿਵੇਂ MCP agents persistent resources ਅਤੇ status notifications ਦੀ ਵਰਤੋਂ ਕਰਦੇ ਹਨ ਇਹ ਯਕੀਨੀ ਬਣਾਉਣ ਲਈ ਕਿ ਲੰਬੇ ਸਮੇਂ ਚੱਲਣ ਵਾਲੇ ਟਾਸਕ ਸਰਵਰ ਰੀਸਟਾਰਟ ਤੋਂ ਬਾਅਦ ਬਚੇ ਰਹਿੰਦੇ ਹਨ, clients ਨੂੰ progress ਦੀ ਜਾਂਚ ਕਰਨ ਅਤੇ ਨਤੀਜੇ ਪ੍ਰਾਪਤ ਕਰਨ ਦੀ ਯੋਗਤਾ ਦਿੰਦੇ ਹਨ।
+<strong>ਚਿੱਤਰ 3:</strong> ਇਹ ਚਿੱਤਰ ਦਿਖਾਉਂਦਾ ਹੈ ਕਿ MCP ਏਜੰਟ ਲੰਬੇ ਸਮੇਂ ਤੱਕ ਚੱਲਣ ਵਾਲੇ ਟਾਸਕਾਂ ਨੂੰ ਸਰਵਰ ਮੁੜ ਚਾਲੂ ਹੋਣ ਤੋਂ ਬਾਅਦ ਵੀ ਕਾਇਮ ਰੱਖਣ ਲਈ ਸਥਾਈ ਸਰੋਤਾਂ ਅਤੇ ਸਥਿਤੀ ਸੂਚਨਾਵਾਂ ਦੀ ਵਰਤੋਂ ਕਿਵੇਂ ਕਰਦੇ ਹਨ, ਜਿਸ ਨਾਲ ਕਲਾਇੰਟ ਨਾਕਾਮੀਆਂ ਤੋਂ ਬਾਅਦ ਵੀ ਪ੍ਰਗਤੀ ਦੀ ਜਾਂਚ ਅਤੇ ਨਤੀਜੇ ਪ੍ਰਾਪਤ ਕਰ ਸਕਦੇ ਹਨ।
 </div>
 
 ```mermaid
@@ -142,22 +143,22 @@ sequenceDiagram
     Host-->>User: ✅ Complete
 ```
 
-### 4. Multi-Turn Interactions
+### 4. ਬਹੁ-ਵਾਰੀ ਪਰਸਪਰ ਕਿਰਿਆਵਾਂ
 
-Agents ਨੂੰ ਕ੍ਰਿਆਵਿਧੀ ਦੌਰਾਨ ਵਾਧੂ ਇਨਪੁਟ ਦੀ ਲੋੜ ਹੋ ਸਕਦੀ ਹੈ:
+ਏਜੰਟਾਂ ਨੂੰ ਅਕਸਰ ਕਾਰਵਾਈ ਦੌਰਾਨ ਵਾਧੂ ਜਾਣਕਾਰੀ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ:
 
-- Human clarification ਜਾਂ approval
-- AI ਸਹਾਇਤਾ ਜਟਿਲ ਫੈਸਲਿਆਂ ਲਈ
-- Dynamic parameter adjustment
+- ਮਨੁੱਖੀ ਸਪਸ਼ਟੀਕਰਨ ਜਾਂ ਮਨਜ਼ੂਰੀ
+- ਜਟਿਲ ਫ਼ੈਸਲਿਆਂ ਲਈ AI ਦੀ ਸਹਾਇਤਾ
+- ਪੈਰਾਮੀਟਰਾਂ ਨੂੰ ਗਤੀਸ਼ੀਲ ਤੌਰ 'ਤੇ ਢਾਲਣਾ
 
-**MCP ਸਹਾਇਤਾ**: Sampling (AI input ਲਈ) ਅਤੇ elicitation (human input ਲਈ) ਰਾਹੀਂ ਪੂਰੀ ਤਰ੍ਹਾਂ ਸਹਾਇਤਾ ਕੀਤੀ ਗਈ।
+**MCP ਸਮਰਥਨ**: ਜਾਣਕਾਰੀ ਮੰਗਣ ਦੀ ਵਿਸ਼ੇਸ਼ਤਾ ਮਨੁੱਖੀ ਇਨਪੁੱਟ ਦਾ ਸਮਰਥਨ ਕਰਦੀ ਹੈ। Agent Framework ਮਾਈਗ੍ਰੇਸ਼ਨ ਗਾਈਡ ਸਰਵਰ ਵੱਲੋਂ ਸ਼ੁਰੂ ਕੀਤੇ ਨਵੇਂ ਸੈਂਪਲਿੰਗ ਏਕੀਕਰਨਾਂ ਨੂੰ ਅਪ੍ਰਚਲਿਤ ਕਰਦੀ ਹੈ; ਜਦੋਂ AI ਦੁਆਰਾ ਤਿਆਰ ਕੀਤੀ ਸਮੱਗਰੀ ਦੀ ਲੋੜ ਹੋਵੇ ਤਾਂ ਸਰਵਰ ਤੋਂ ਮਾਡਲ ਪ੍ਰਦਾਤਾ ਨੂੰ ਸਿੱਧਾ ਕਾਲ ਕਰੋ।
 
-| ਵਿਸ਼ੇਸ਼ਤਾ                 | Use Case                                                                                                                                     | MCP ਸਹਾਇਤਾ                                           |
+| ਵਿਸ਼ੇਸ਼ਤਾ                 | ਵਰਤੋਂ ਦਾ ਮਾਮਲਾ                                                                                                                                     | MCP ਸਮਰਥਨ                                           |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| Multi-Turn Interactions | Travel booking agent ਯੂਜ਼ਰ ਤੋਂ price confirmation ਦੀ ਬੇਨਤੀ ਕਰਦਾ ਹੈ, ਫਿਰ booking transaction ਪੂਰਾ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ travel data ਨੂੰ summarize ਕਰਨ ਲਈ AI ਨੂੰ ਬੇਨਤੀ ਕਰਦਾ ਹੈ। | ✅ Elicitation human input ਲਈ, sampling AI input ਲਈ |
+| ਬਹੁ-ਵਾਰੀ ਪਰਸਪਰ ਕਿਰਿਆਵਾਂ | ਯਾਤਰਾ ਬੁਕਿੰਗ ਏਜੰਟ ਬੁਕਿੰਗ ਲੈਣ-ਦੇਣ ਪੂਰਾ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਵਰਤੋਂਕਾਰ ਤੋਂ ਕੀਮਤ ਦੀ ਪੁਸ਼ਟੀ ਮੰਗਦਾ ਹੈ। | ✅ ਮਨੁੱਖੀ ਇਨਪੁੱਟ ਲਈ ਜਾਣਕਾਰੀ ਮੰਗਣਾ |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>ਚਿੱਤਰ 4:</strong> ਇਹ ਡਾਇਗ੍ਰਾਮ ਦਰਸਾਉਂਦਾ ਹੈ ਕਿ ਕਿਵੇਂ MCP agents ਇੰਟਰੈਕਟਿਵ ਤਰੀਕੇ ਨਾਲ human input ਨੂੰ elicitation ਰਾਹੀਂ ਜਾਂ AI ਸਹਾਇਤਾ ਨੂੰ sampling ਰਾਹੀਂ ਕ੍ਰਿਆਵਿਧੀ ਦੌਰਾਨ ਬੇਨਤੀ ਕਰ ਸਕਦੇ ਹਨ, ਜਟਿਲ, multi-turn workflows ਨੂੰ ਯੋਗ ਬਣਾਉਂਦੇ ਹਨ ਜਿਵੇਂ ਕਿ confirmations ਅਤੇ dynamic decision-making।
+<strong>ਚਿੱਤਰ 4:</strong> ਇਹ ਚਿੱਤਰ ਦਰਸਾਉਂਦਾ ਹੈ ਕਿ MCP ਸਰਵਰ ਕਾਰਵਾਈ ਦੌਰਾਨ ਮਨੁੱਖੀ ਇਨਪੁੱਟ ਕਿਵੇਂ ਮੰਗ ਸਕਦਾ ਹੈ; ਮਾਡਲ ਕਾਲਾਂ ਐਪਲੀਕੇਸ਼ਨ/ਪ੍ਰਦਾਤਾ ਦੀ ਜ਼ਿੰਮੇਵਾਰੀ ਰਹਿੰਦੀਆਂ ਹਨ।
 </div>
 
 ```mermaid
@@ -175,97 +176,71 @@ sequenceDiagram
     User->>Host: "Yes"
     Host->>Server: Confirmed
 
-    Server->>Host: Sampling: "Summarize data"
-    Note over Host: AI callback (if available)
-    Host->>Server: Report summary
-
     Server->>Host: ✅ Flight booked
 ```
 
-## MCP 'ਤੇ ਲੰਬੇ ਸਮੇਂ ਚੱਲਣ ਵਾਲੇ Agents ਨੂੰ ਲਾਗੂ ਕਰਨਾ - ਕੋਡ ਝਲਕ
+## MCP 'ਤੇ ਲੰਬੇ ਸਮੇਂ ਤੱਕ ਚੱਲਣ ਵਾਲੇ ਏਜੰਟ ਲਾਗੂ ਕਰਨਾ - ਕੋਡ ਦੀ ਝਲਕ
 
-ਇਸ ਲੇਖ ਦੇ ਹਿੱਸੇ ਵਜੋਂ, ਅਸੀਂ ਇੱਕ [code repository](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents) ਪ੍ਰਦਾਨ ਕਰਦੇ ਹਾਂ ਜੋ MCP Python SDK ਨਾਲ StreamableHTTP transport ਦੀ ਵਰਤੋਂ ਕਰਕੇ session resumption ਅਤੇ message redelivery ਲਈ ਲੰਬੇ ਸਮੇਂ ਚੱਲਣ ਵਾਲੇ agents ਦੀ ਪੂਰੀ ਲਾਗੂ ਕਰਨ ਦੀ ਵਰਣਨਾ ਕਰਦਾ ਹੈ। ਲਾਗੂ ਕਰਨ ਵਿੱਚ ਦਰਸਾਇਆ ਗਿਆ ਹੈ ਕਿ ਕਿਵੇਂ MCP ਯੋਗਤਾਵਾਂ ਨੂੰ agent-like ਵਿਹਾਰ ਯੋਗ ਬਣਾਉਣ ਲਈ ਜੋੜਿਆ ਜਾ ਸਕਦਾ ਹੈ।
+ਇਹ ਨਮੂਨਾ Streamable HTTP ਨਾਲ MCP Python SDK 2.3.0 ਵਰਤਦਾ ਹੈ। ਇਹ ਪ੍ਰਗਤੀ ਸੂਚਨਾਵਾਂ ਅਤੇ ਜਾਣਕਾਰੀ ਮੰਗਣ ਦਾ ਪ੍ਰਦਰਸ਼ਨ ਕਰਦਾ ਹੈ; ਇਵੈਂਟ ਮੁੜ ਚਲਾਉਣ ਦੀ ਮਿਸਾਲ ਦੇਣ ਲਈ ਸਰਵਰ ਵਿੱਚ ਇਨ-ਮੈਮੋਰੀ ਇਵੈਂਟ ਸਟੋਰ ਵੀ ਸ਼ਾਮਲ ਹੈ। ਇੰਟਰਐਕਟਿਵ ਕਲਾਇੰਟ ਸੈਸ਼ਨ ID ਸੰਭਾਲ ਕੇ ਨਹੀਂ ਰੱਖਦਾ ਅਤੇ ਪ੍ਰਕਿਰਿਆ ਮੁੜ ਚਾਲੂ ਹੋਣ ਤੋਂ ਬਾਅਦ ਮੁੜ ਸ਼ੁਰੂ ਨਹੀਂ ਹੁੰਦਾ।
 
-ਖਾਸ ਤੌਰ 'ਤੇ, ਅਸੀਂ ਇੱਕ ਸਰਵਰ ਨੂੰ ਲਾਗੂ ਕਰਦੇ ਹਾਂ ਜਿਸ ਵਿੱਚ ਦੋ ਮੁੱਖ agent tools ਹਨ:
+ਖ਼ਾਸ ਤੌਰ 'ਤੇ, ਅਸੀਂ ਦੋ ਮੁੱਖ ਏਜੰਟ ਟੂਲਾਂ ਵਾਲਾ ਇੱਕ ਸਰਵਰ ਲਾਗੂ ਕਰਦੇ ਹਾਂ:
 
-- **Travel Agent** - elicitation ਰਾਹੀਂ price confirmation ਦੇ ਨਾਲ travel booking ਸੇਵਾ ਨੂੰ simulate ਕਰਦਾ ਹੈ
-- **Research Agent** - sampling ਰਾਹੀਂ AI-assisted summaries ਦੇ ਨਾਲ research tasks ਕਰਦਾ ਹੈ
+- **ਯਾਤਰਾ ਏਜੰਟ** - ਜਾਣਕਾਰੀ ਮੰਗਣ ਰਾਹੀਂ ਕੀਮਤ ਦੀ ਪੁਸ਼ਟੀ ਕਰਨ ਵਾਲੀ ਯਾਤਰਾ ਬੁਕਿੰਗ ਸੇਵਾ ਦੀ ਨਕਲ ਕਰਦਾ ਹੈ
+- **ਖੋਜ ਏਜੰਟ** - ਖੋਜ ਕਾਰਜ-ਪ੍ਰਵਾਹ ਦੀ ਨਕਲ ਕਰਦਾ ਹੈ ਅਤੇ ਦੱਸਦਾ ਹੈ ਕਿ ਇਹ ਸਰੋਤਾਂ ਜਾਂ ਮਾਡਲ ਤੋਂ ਜਾਣਕਾਰੀ ਨਹੀਂ ਲੈਂਦਾ
 
-ਦੋਵੇਂ agents ਰੀਅਲ-ਟਾਈਮ progress updates, ਇੰਟਰੈਕਟਿਵ confirmations, ਅਤੇ ਪੂਰੀ session resumption ਯੋਗਤਾਵਾਂ ਨੂੰ ਦਰਸਾਉਂਦੇ ਹਨ।
+ਦੋਵੇਂ ਟੂਲ ਪ੍ਰਗਤੀ ਅੱਪਡੇਟ ਦਿਖਾਉਂਦੇ ਹਨ। ਯਾਤਰਾ ਟੂਲ ਜਾਣਕਾਰੀ ਮੰਗਣ ਰਾਹੀਂ ਮਨੁੱਖੀ ਪੁਸ਼ਟੀ ਵੀ ਮੰਗਦਾ ਹੈ। ਖੋਜ ਟੂਲ ਜਾਣਬੁੱਝ ਕੇ ਸਰਵਰ ਵੱਲੋਂ ਸ਼ੁਰੂ ਕੀਤੀ ਸੈਂਪਲਿੰਗ ਤੋਂ ਬਚਦਾ ਹੈ; ਉਤਪਾਦਨ ਸਰਵਰਾਂ ਨੂੰ ਆਪਣੇ ਮਾਡਲ ਪ੍ਰਦਾਤਾ ਨੂੰ ਸਿੱਧਾ ਕਾਲ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ।
 
-### ਮੁੱਖ ਲਾਗੂ ਕਰਨ ਦੇ ਸੰਕਲਪ
+### ਲਾਗੂਕਰਨ ਦੇ ਮੁੱਖ ਸੰਕਲਪ
 
-ਹੇਠਾਂ ਦਿੱਤੇ ਸੈਕਸ਼ਨ ਹਰ ਯੋਗਤਾ ਲਈ server-side agent ਲਾਗੂ ਕਰਨ ਅਤੇ client-side host handling ਨੂੰ ਦਰਸਾਉਂਦੇ ਹਨ:
+ਹੇਠਾਂ ਦਿੱਤੇ ਭਾਗ ਹਰ ਸਮਰੱਥਾ ਲਈ ਸਰਵਰ-ਪਾਸੇ ਏਜੰਟ ਲਾਗੂਕਰਨ ਅਤੇ ਕਲਾਇੰਟ-ਪਾਸੇ ਹੋਸਟ ਹੈਂਡਲਿੰਗ ਦਿਖਾਉਂਦੇ ਹਨ:
 
-#### Streaming & Progress Updates - ਰੀਅਲ-ਟਾਈਮ ਟਾਸਕ ਸਥਿਤੀ
+#### ਸਟ੍ਰੀਮਿੰਗ ਅਤੇ ਪ੍ਰਗਤੀ ਅੱਪਡੇਟ - ਰੀਅਲ-ਟਾਈਮ ਟਾਸਕ ਸਥਿਤੀ
 
-Streaming agents ਨੂੰ ਲੰਬੇ ਸਮੇਂ ਚੱਲਣ ਵਾਲੇ ਟਾਸਕ ਦੌਰਾਨ ਰੀਅਲ-ਟਾਈਮ progress updates ਪ੍ਰਦਾਨ ਕਰਨ ਦੀ ਯੋਗਤਾ ਦਿੰਦਾ ਹੈ, ਯੂਜ਼ਰ ਨੂੰ ਟਾਸਕ ਸਥਿਤੀ ਅਤੇ ਅੰਤਰਿਮ ਨਤੀਜਿਆਂ ਬਾਰੇ ਜਾਣਕਾਰੀ ਦਿੰਦਾ ਹੈ।
+ਸਟ੍ਰੀਮਿੰਗ ਏਜੰਟਾਂ ਨੂੰ ਲੰਬੇ ਸਮੇਂ ਤੱਕ ਚੱਲਣ ਵਾਲੇ ਟਾਸਕਾਂ ਦੌਰਾਨ ਰੀਅਲ-ਟਾਈਮ ਪ੍ਰਗਤੀ ਅੱਪਡੇਟ ਦੇਣ ਯੋਗ ਬਣਾਉਂਦੀ ਹੈ, ਜਿਸ ਨਾਲ ਵਰਤੋਂਕਾਰਾਂ ਨੂੰ ਟਾਸਕ ਦੀ ਸਥਿਤੀ ਅਤੇ ਵਿਚਕਾਰਲੇ ਨਤੀਜਿਆਂ ਬਾਰੇ ਜਾਣਕਾਰੀ ਮਿਲਦੀ ਰਹਿੰਦੀ ਹੈ।
 
-**Server Implementation (agent progress notifications ਭੇਜਦਾ ਹੈ):**
+**ਸਰਵਰ ਲਾਗੂਕਰਨ (ਏਜੰਟ ਪ੍ਰਗਤੀ ਸੂਚਨਾਵਾਂ ਭੇਜਦਾ ਹੈ):**
 
 ```python
 # From server/server.py - Travel agent sending progress updates
 for i, step in enumerate(steps):
-    await ctx.session.send_progress_notification(
-        progress_token=ctx.request_id,
-        progress=i * 25,
-        total=100,
-        message=step,
-        related_request_id=str(ctx.request_id)
-    )
+    await ctx.report_progress(i * 25, 100, step)
     await anyio.sleep(2)  # Simulate work
+```
 
-# Alternative: Log messages for detailed step-by-step updates
-await ctx.session.send_log_message(
-    level="info",
-    data=f"Processing step {current_step}/{steps} ({progress_percent}%)",
-    logger="long_running_agent",
-    related_request_id=ctx.request_id,
+**ਕਲਾਇੰਟ ਲਾਗੂਕਰਨ (ਹੋਸਟ ਪ੍ਰਗਤੀ ਅੱਪਡੇਟ ਪ੍ਰਾਪਤ ਕਰਦਾ ਹੈ):**
+
+```python
+async def progress_callback(progress, total, message):
+    print(f"{progress}/{total}: {message}")
+
+result = await session.call_tool(
+    "long_running_agent",
+    progress_callback=progress_callback,
 )
 ```
 
-**Client Implementation (host progress updates ਪ੍ਰਾਪਤ ਕਰਦਾ ਹੈ):**
+#### ਜਾਣਕਾਰੀ ਮੰਗਣਾ - ਵਰਤੋਂਕਾਰ ਇਨਪੁੱਟ ਦੀ ਬੇਨਤੀ
 
-```python
-# From client/client.py - Client handling real-time notifications
-async def message_handler(message) -> None:
-    if isinstance(message, types.ServerNotification):
-        if isinstance(message.root, types.LoggingMessageNotification):
-            console.print(f"📡 [dim]{message.root.params.data}[/dim]")
-        elif isinstance(message.root, types.ProgressNotification):
-            progress = message.root.params
-            console.print(f"🔄 [yellow]{progress.message} ({progress.progress}/{progress.total})[/yellow]")
+ਜਾਣਕਾਰੀ ਮੰਗਣ ਦੀ ਵਿਸ਼ੇਸ਼ਤਾ ਏਜੰਟਾਂ ਨੂੰ ਕਾਰਵਾਈ ਦੌਰਾਨ ਵਰਤੋਂਕਾਰ ਤੋਂ ਇਨਪੁੱਟ ਮੰਗਣ ਦੇ ਯੋਗ ਬਣਾਉਂਦੀ ਹੈ। ਲੰਬੇ ਸਮੇਂ ਤੱਕ ਚੱਲਣ ਵਾਲੇ ਟਾਸਕਾਂ ਦੌਰਾਨ ਪੁਸ਼ਟੀਆਂ, ਸਪਸ਼ਟੀਕਰਨਾਂ ਜਾਂ ਮਨਜ਼ੂਰੀਆਂ ਲਈ ਇਹ ਲਾਜ਼ਮੀ ਹੈ।
 
-# Register message handler when creating session
-async with ClientSession(
-    read_stream, write_stream,
-    message_handler=message_handler
-) as session:
-```
-
-#### Elicitation - ਯੂਜ਼ਰ ਇਨਪੁਟ ਦੀ ਬੇਨਤੀ ਕਰਨਾ
-
-Elicitation agents ਨੂੰ ਲੰਬੇ ਸਮੇਂ ਚੱਲਣ ਵਾਲੇ ਟਾਸਕ ਦੌਰਾਨ ਯੂਜ਼ਰ ਇਨਪੁਟ ਦੀ ਬੇਨਤੀ ਕਰਨ ਦੀ ਯੋਗਤਾ ਦਿੰਦਾ ਹੈ। ਇਹ confirmations, clarifications, ਜਾਂ approvals ਲਈ ਜ਼ਰੂਰੀ ਹੈ।
-
-**Server Implementation (agent confirmation ਦੀ ਬੇਨਤੀ ਕਰਦਾ ਹੈ):**
+**ਸਰਵਰ ਲਾਗੂਕਰਨ (ਏਜੰਟ ਪੁਸ਼ਟੀ ਮੰਗਦਾ ਹੈ):**
 
 ```python
 # From server/server.py - Travel agent requesting price confirmation
-elicit_result = await ctx.session.elicit(
+elicit_result = await ctx.elicit(
     message=f"Please confirm the estimated price of $1200 for your trip to {destination}",
-    requestedSchema=PriceConfirmationSchema.model_json_schema(),
-    related_request_id=ctx.request_id,
+    schema=PriceConfirmationSchema,
 )
 
-if elicit_result and elicit_result.action == "accept":
+if elicit_result.action == "accept":
     # Continue with booking
-    logger.info(f"User confirmed price: {elicit_result.content}")
-elif elicit_result and elicit_result.action == "decline":
+    logger.info("User confirmed price: %s", elicit_result.data)
+elif elicit_result.action == "decline":
     # Cancel the booking
     booking_cancelled = True
 ```
 
-**Client Implementation (host elicitation callback ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ):**
+**ਕਲਾਇੰਟ ਲਾਗੂਕਰਨ (ਹੋਸਟ ਜਾਣਕਾਰੀ ਮੰਗਣ ਵਾਲਾ ਕਾਲਬੈਕ ਮੁਹੱਈਆ ਕਰਦਾ ਹੈ):**
 
 ```python
 # From client/client.py - Client handling elicitation requests
@@ -281,10 +256,7 @@ async def elicitation_callback(context, params):
             content={"confirm": True, "notes": "Confirmed by user"}
         )
     else:
-        return types.ElicitResult(
-            action="decline",
-            content={"confirm": False, "notes": "Declined by user"}
-        )
+        return types.ElicitResult(action="decline")
 
 # Register the callback when creating the session
 async with ClientSession(
@@ -293,63 +265,155 @@ async with ClientSession(
 ) as session:
 ```
 
-#### Sampling - AI ਸਹਾਇਤਾ ਦੀ ਬੇਨਤੀ ਕਰਨਾ
+#### ਮਾਡਲ ਕਾਲਾਂ
 
-Sampling agents ਨੂੰ execution ਦੌਰਾਨ ਜਟਿਲ ਫੈਸਲਿਆਂ ਜਾਂ ਸਮੱਗਰੀ ਜਨਰੇਸ਼ਨ ਲਈ LLM ਸਹਾਇਤਾ ਦੀ ਬੇਨਤੀ ਕਰਨ ਦੀ ਯੋਗਤਾ ਦਿੰਦਾ ਹੈ। ਇਹ human-AI workflows ਨੂੰ ਯੋਗ ਬਣਾਉਂਦਾ ਹੈ।
+ਇਸ ਨਮੂਨੇ ਵਿੱਚ ਖੋਜ ਟੂਲ ਇੱਕ ਪ੍ਰੋਟੋਕੋਲ ਡੈਮੋ ਹੈ, AI ਖੋਜਕਰਤਾ ਨਹੀਂ: ਇਹ ਪ੍ਰਗਤੀ ਦੀ ਨਕਲ ਕਰਦਾ ਹੈ ਅਤੇ ਸਪਸ਼ਟ ਤੌਰ 'ਤੇ ਦੱਸਦਾ ਹੈ ਕਿ ਇਸਨੇ ਸਰੋਤਾਂ ਜਾਂ ਮਾਡਲ ਤੋਂ ਜਾਣਕਾਰੀ ਨਹੀਂ ਲਈ। ਜਦੋਂ ਸਰਵਰ ਨੂੰ ਮਾਡਲ ਦੁਆਰਾ ਤਿਆਰ ਕੀਤੀ ਸਮੱਗਰੀ ਦੀ ਲੋੜ ਹੋਵੇ, ਤਾਂ ਇਸਦੇ ਕੌਂਫਿਗਰ ਕੀਤੇ ਪ੍ਰਦਾਤਾ ਨੂੰ ਸਿੱਧਾ ਕਾਲ ਕਰੋ। ਮੌਜੂਦਾ Agent Framework ਮਾਈਗ੍ਰੇਸ਼ਨ ਗਾਈਡ ਸਰਵਰ ਵੱਲੋਂ ਸ਼ੁਰੂ ਕੀਤੇ ਨਵੇਂ MCP ਸੈਂਪਲਿੰਗ ਏਕੀਕਰਨਾਂ ਨੂੰ ਅਪ੍ਰਚਲਿਤ ਕਰਦੀ ਹੈ।
 
-**Server Implementation (agent AI ਸਹਾਇਤਾ ਦੀ ਬੇਨਤੀ ਕਰਦਾ ਹੈ):**
+#### ਇਵੈਂਟ ਸਟੋਰ ਨਾਲ ਇਵੈਂਟ ਮੁੜ ਚਲਾਉਣਾ
 
-```python
-# From server/server.py - Research agent requesting AI summary
-sampling_result = await ctx.session.create_message(
-    messages=[
-        SamplingMessage(
-            role="user",
-            content=TextContent(type="text", text=f"Please summarize the key findings for research on: {topic}")
-        )
-    ],
-    max_tokens=100,
-    related_request_id=ctx.request_id,
-)
+ਸਰਵਰ ਇੱਕ `EventStore` ਨੂੰ `MCPServer.streamable_http_app` ਵਿੱਚ ਭੇਜਦਾ ਹੈ ਤਾਂ ਜੋ ਟ੍ਰਾਂਸਪੋਰਟ ਸਟੋਰ ਕੀਤੇ ਇਵੈਂਟ ਮੁੜ ਚਲਾ ਸਕੇ। `SimpleEventStore` ਇਨ-ਮੈਮੋਰੀ ਹੈ ਅਤੇ ਸਿਰਫ਼ ਸਰਵਰ ਪ੍ਰਕਿਰਿਆ ਦੇ ਜੀਵਨ-ਕਾਲ ਤੱਕ ਹੀ ਰਹਿੰਦਾ ਹੈ। ਇਸ ਨਮੂਨੇ ਦੇ SDK 2.x ਕਲਾਇੰਟ ਸੈਸ਼ਨ ID ਸੰਭਾਲ ਕੇ ਨਹੀਂ ਰੱਖਦੇ ਅਤੇ ਕਲਾਇੰਟ ਪ੍ਰਕਿਰਿਆ ਮੁੜ ਚਾਲੂ ਹੋਣ ਤੋਂ ਬਾਅਦ ਮੁੜ ਸ਼ੁਰੂ ਨਹੀਂ ਹੁੰਦੇ।
 
-if sampling_result and sampling_result.content:
-    if sampling_result.content.type == "text":
-        sampling_summary = sampling_result.content.text
-        logger.info(f"Received sampling summary: {sampling_summary}")
-```
-
-**Client Implementation (host sampling callback ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ):**
+**ਇਵੈਂਟ ਸਟੋਰ ਲਾਗੂਕਰਨ (ਸਰਵਰ ਸੈਸ਼ਨ ਦੀ ਸਥਿਤੀ ਸੰਭਾਲਦਾ ਹੈ):**
 
 ```python
-# From client/client.py - Client handling sampling requests
-async def sampling_callback(context, params):
-    message_text = params.messages[0].content.text if params.messages else 'No message'
-    console.print(f"🧠 Server requested sampling: {message_text}")
+# From server/event_store.py - Simple in-memory event store
+class SimpleEventStore(EventStore):
+    def __init__(self):
+        self._events: list[tuple[StreamId, EventId, JSONRPCMessage]] = []
+        self._event_id_counter = 0
 
-    # In a real application, this could call an LLM API
-    # For demo purposes, we provide a mock response
-    mock_response = "Based on current research, MCP has evolved significantly..."
+    async def store_event(self, stream_id: StreamId, message: JSONRPCMessage) -> EventId:
+        """Store an event and return its ID."""
+        self._event_id_counter += 1
+        event_id = str(self._event_id_counter)
+        self._events.append((stream_id, event_id, message))
+        return event_id
 
-    return types.CreateMessageResult(
-        role="assistant",
-        content=types.TextContent(type="text", text=mock_response),
-        model="interactive-client",
-        stopReason="endTurn"
+    async def replay_events_after(self, last_event_id: EventId, send_callback: EventCallback) -> StreamId | None:
+        """Replay events after the specified ID for resumption."""
+        start_index = None
+        stream_id = None
+        for index, (event_stream_id, event_id, _) in enumerate(self._events):
+            if event_id == last_event_id:
+                start_index = index + 1
+                stream_id = event_stream_id
+                break
+
+        if start_index is None:
+            return None
+
+        # Replay only later events from the session's original stream.
+        for event_stream_id, event_id, message in self._events[start_index:]:
+            if event_stream_id != stream_id:
+                continue
+            await send_callback(EventMessage(message, event_id))
+
+        return stream_id
+
+# From server/server.py - Passing the event store to MCPServer
+def create_server_app(event_store: EventStore | None = None) -> Starlette:
+    server = ResumableServer()
+    return server.streamable_http_app(
+        event_store=event_store,
+        json_response=False,
+        transport_security=security_settings,
     )
 
-# Register the callback when creating the session
-async with ClientSession(
-    read_stream, write_stream,
-    sampling_callback=sampling_callback,
-    elicitation_callback=elicitation_callback
-) as session:
+# Usage: Initialize with event store
+event_store = SimpleEventStore()
+app = create_server_app(event_store)
 ```
 
-#### Resumability - ਡਿਸਕਨੈਕਸ਼ਨ ਦੇ ਪਾਰ ਸੈਸ਼ਨ continuity
+ਜੇ ਹੋਸਟ ਐਪਲੀਕੇਸ਼ਨ ਲੋੜੀਂਦੀ ਟ੍ਰਾਂਸਪੋਰਟ ਸਥਿਤੀ ਸੰਭਾਲ ਕੇ ਰੱਖੇ, ਤਾਂ ਇਹ ਮੁੜ-ਕਨੈਕਟ ਕਰਕੇ ਮੁੜ ਚਲਾਉਣ ਦੀ ਬੇਨਤੀ ਕਰ ਸਕਦੀ ਹੈ। ਇਹ ਨਮੂਨਾ ਜਾਣਬੁੱਝ ਕੇ ਕਲਾਇੰਟ-ਪਾਸੇ ਸਥਿਤੀ ਦੀ ਸਥਿਰਤਾ ਲਾਗੂ ਨਹੀਂ ਕਰਦਾ; ਉਤਪਾਦਨ ਐਪਲੀਕੇਸ਼ਨਾਂ ਨੂੰ ਪੁਰਾਣੇ ਟੋਕਨ-ਫ਼ਾਈਲ ਪੈਟਰਨ ਦੀ ਨਕਲ ਕਰਨ ਦੀ ਬਜਾਏ ਮੌਜੂਦਾ SDK ਜੀਵਨ-ਚੱਕਰ ਅਤੇ ਟਿਕਾਊ ਟਾਸਕ ਸਟੋਰ ਦੀ ਵਰਤੋਂ ਕਰਨੀ ਚਾਹੀਦੀ ਹੈ।
 
-Resumability ਇਹ ਯਕੀਨੀ ਬਣਾਉਂਦਾ ਹੈ ਕਿ ਲੰਬੇ ਸਮੇਂ ਚੱਲਣ ਵਾਲੇ agent ਟਾਸਕ client ਡਿਸਕਨੈਕਸ਼ਨ ਨੂੰ ਸਹਿਣਸ਼ੀਲ ਤਰੀਕੇ ਨਾਲ ਸੰਭਾਲ ਸਕਦੇ ਹਨ ਅਤੇ ਮੁੜ ਜੁੜਨ 'ਤੇ ਬਿਨਾਂ ਕਿਸੇ ਰੁਕਾਵਟ ਦੇ ਜਾਰੀ ਰੱਖ ਸਕਦੇ ਹਨ। ਇਹ event stores ਅਤੇ resumption
+### ਕੋਡ ਦਾ ਸੰਗਠਨ
+
+<div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
+<strong>ਚਿੱਤਰ 5:</strong> MCP-ਅਧਾਰਿਤ ਏਜੰਟ ਸਿਸਟਮ ਆਰਕੀਟੈਕਚਰ
+</div>
+
+```mermaid
+graph LR
+    User([User]) -->|"Task"| Host["Host<br/>(MCP Client)"]
+    Host -->|list tools| Server[MCP Server]
+    Server -->|Exposes| AgentsTools[Agents as Tools]
+    AgentsTools -->|Task| AgentA[Travel Agent]
+    AgentsTools -->|Task| AgentB[Research Agent]
+
+    Host -->|Monitors| StateUpdates[Progress & State Updates]
+    Server -->|Publishes| StateUpdates
+
+    class User user;
+    class AgentA,AgentB agent;
+    class Host,Server,StateUpdates core;
+```
+
+**ਮੁੱਖ ਫ਼ਾਈਲਾਂ:**
+
+- **`server/server.py`** - ਯਾਤਰਾ ਪੁਸ਼ਟੀ, ਨਕਲੀ ਖੋਜ, ਪ੍ਰਗਤੀ ਅੱਪਡੇਟਾਂ ਅਤੇ ਵਿਕਲਪਿਕ ਇਵੈਂਟ ਸਟੋਰੇਜ ਵਾਲਾ MCP ਸਰਵਰ
+- **`client/client.py`** - ਮੌਜੂਦਾ Streamable HTTP, ਪ੍ਰਗਤੀ ਅਤੇ ਜਾਣਕਾਰੀ ਮੰਗਣ ਵਾਲੇ API ਵਾਲਾ ਇੰਟਰਐਕਟਿਵ MCP SDK 2.x ਕਲਾਇੰਟ
+- **`client/long_running_client.py`** - ਗੈਰ-ਇੰਟਰਐਕਟਿਵ ਪ੍ਰਗਤੀ-ਸੂਚਨਾ ਡੈਮੋ
+- **`server/event_store.py`** - ਇਨ-ਮੈਮੋਰੀ ਅਤੇ SQLite ਇਵੈਂਟ-ਸਟੋਰ ਲਾਗੂਕਰਨ
+
+## MCP 'ਤੇ ਬਹੁ-ਏਜੰਟ ਸੰਚਾਰ ਤੱਕ ਵਿਸਤਾਰ
+
+ਉਪਰੋਕਤ ਲਾਗੂਕਰਨ ਨੂੰ ਹੋਸਟ ਐਪਲੀਕੇਸ਼ਨ ਦੀ ਬੁੱਧੀਮਤਾ ਅਤੇ ਦਾਇਰਾ ਵਧਾ ਕੇ ਬਹੁ-ਏਜੰਟ ਪ੍ਰਣਾਲੀਆਂ ਵਿੱਚ ਵਿਸਤਾਰਿਆ ਜਾ ਸਕਦਾ ਹੈ:
+
+- **ਬੁੱਧੀਮਾਨ ਟਾਸਕ ਵੰਡ**: ਹੋਸਟ ਜਟਿਲ ਵਰਤੋਂਕਾਰ ਬੇਨਤੀਆਂ ਦਾ ਵਿਸ਼ਲੇਸ਼ਣ ਕਰਦਾ ਹੈ ਅਤੇ ਉਨ੍ਹਾਂ ਨੂੰ ਵੱਖ-ਵੱਖ ਵਿਸ਼ੇਸ਼ ਏਜੰਟਾਂ ਲਈ ਉਪ-ਟਾਸਕਾਂ ਵਿੱਚ ਵੰਡਦਾ ਹੈ
+- **ਬਹੁ-ਸਰਵਰ ਤਾਲਮੇਲ**: ਹੋਸਟ ਕਈ MCP ਸਰਵਰਾਂ ਨਾਲ ਕਨੈਕਸ਼ਨ ਕਾਇਮ ਰੱਖਦਾ ਹੈ, ਜਿਨ੍ਹਾਂ ਵਿੱਚੋਂ ਹਰ ਇੱਕ ਵੱਖਰੀਆਂ ਏਜੰਟ ਸਮਰੱਥਾਵਾਂ ਉਪਲਬਧ ਕਰਵਾਉਂਦਾ ਹੈ
+- **ਟਾਸਕ ਸਥਿਤੀ ਪ੍ਰਬੰਧਨ**: ਹੋਸਟ ਕਈ ਸਮਕਾਲੀ ਏਜੰਟ ਟਾਸਕਾਂ ਦੀ ਪ੍ਰਗਤੀ 'ਤੇ ਨਜ਼ਰ ਰੱਖਦਾ ਹੈ ਅਤੇ ਨਿਰਭਰਤਾਵਾਂ ਤੇ ਕ੍ਰਮ ਨੂੰ ਸੰਭਾਲਦਾ ਹੈ
+- **ਲਚਕੀਲਾਪਣ ਅਤੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ਾਂ**: ਹੋਸਟ ਨਾਕਾਮੀਆਂ ਸੰਭਾਲਦਾ ਹੈ, ਮੁੜ ਕੋਸ਼ਿਸ਼ ਦੀ ਤਰਕ-ਪ੍ਰਣਾਲੀ ਲਾਗੂ ਕਰਦਾ ਹੈ ਅਤੇ ਏਜੰਟ ਉਪਲਬਧ ਨਾ ਹੋਣ 'ਤੇ ਟਾਸਕਾਂ ਨੂੰ ਹੋਰ ਥਾਂ ਭੇਜਦਾ ਹੈ
+- **ਨਤੀਜਿਆਂ ਦਾ ਸੰਸ਼ਲੇਸ਼ਣ**: ਹੋਸਟ ਕਈ ਏਜੰਟਾਂ ਦੇ ਆਉਟਪੁੱਟਾਂ ਨੂੰ ਜੋੜ ਕੇ ਇਕਸਾਰ ਅੰਤਿਮ ਨਤੀਜੇ ਤਿਆਰ ਕਰਦਾ ਹੈ
+
+ਹੋਸਟ ਇੱਕ ਸਧਾਰਨ ਕਲਾਇੰਟ ਤੋਂ ਬੁੱਧੀਮਾਨ ਆਰਕੇਸਟ੍ਰੇਟਰ ਵਜੋਂ ਵਿਕਸਤ ਹੁੰਦਾ ਹੈ, ਜੋ ਉਸੇ MCP ਪ੍ਰੋਟੋਕੋਲ ਬੁਨਿਆਦ ਨੂੰ ਕਾਇਮ ਰੱਖਦਿਆਂ ਵੰਡੀਆਂ ਹੋਈਆਂ ਏਜੰਟ ਸਮਰੱਥਾਵਾਂ ਦਾ ਤਾਲਮੇਲ ਕਰਦਾ ਹੈ।
+
+## ਸਿੱਟਾ
+
+MCP ਟੂਲ ਹੋਸਟ ਦੀ ਮਾਡਲ-ਪ੍ਰਦਾਤਾ ਸੰਬੰਧੀ ਜ਼ਿੰਮੇਵਾਰੀਆਂ ਆਪਣੇ ਸਿਰ ਲਏ ਬਿਨਾਂ ਪ੍ਰਗਤੀ ਦਿਖਾ ਸਕਦੇ ਹਨ ਅਤੇ ਵਰਤੋਂਕਾਰ ਤੋਂ ਇਨਪੁੱਟ ਮੰਗ ਸਕਦੇ ਹਨ। ਕਲਾਇੰਟ/ਸਰਵਰ ਦੀ ਸਥਿਤੀ ਸਪਸ਼ਟ ਰੱਖੋ ਅਤੇ ਜਦੋਂ ਕੋਈ ਟਾਸਕ ਪ੍ਰਕਿਰਿਆ ਮੁੜ ਚਾਲੂ ਹੋਣ ਤੋਂ ਬਾਅਦ ਵੀ ਕਾਇਮ ਰਹਿਣਾ ਲਾਜ਼ਮੀ ਹੋਵੇ ਤਾਂ ਟਿਕਾਊ ਸਟੋਰੇਜ ਵਰਤੋ।
+
+## ਸ਼ੁਰੂਆਤ ਕਰੋ
+
+ਆਪਣਾ agent2agent ਸਿਸਟਮ ਬਣਾਉਣ ਲਈ ਤਿਆਰ ਹੋ? ਇਹ ਕਦਮ ਅਪਣਾਓ:
+
+### 1. ਡੈਮੋ ਚਲਾਓ
+
+```bash
+# Start the server with an in-memory event store
+python -m server.server --port 8006
+
+# In another terminal, run the interactive client
+python -m client.client --url http://127.0.0.1:8006/mcp
+```
+
+**ਇੰਟਰਐਕਟਿਵ ਮੋਡ ਵਿੱਚ ਉਪਲਬਧ ਕਮਾਂਡਾਂ:**
+
+- `travel_agent` - ਜਾਣਕਾਰੀ ਮੰਗਣ ਰਾਹੀਂ ਕੀਮਤ ਦੀ ਪੁਸ਼ਟੀ ਕਰਕੇ ਯਾਤਰਾ ਬੁੱਕ ਕਰੋ
+- `research_agent` - ਖੋਜ ਕਾਰਜ-ਪ੍ਰਵਾਹ ਦੀ ਨਕਲ ਕਰੋ (ਕੋਈ ਸਰੋਤ ਜਾਂ ਮਾਡਲ ਨਹੀਂ ਪੁੱਛਿਆ ਜਾਂਦਾ)
+- `list` - ਸਾਰੇ ਉਪਲਬਧ ਟੂਲ ਦਿਖਾਓ
+- `help` - ਕਮਾਂਡ ਬਾਰੇ ਵਿਸਤ੍ਰਿਤ ਮਦਦ ਦਿਖਾਓ
+- `quit` - ਕਲਾਇੰਟ ਬੰਦ ਕਰੋ
+
+ਛੋਟਾ ਪ੍ਰਗਤੀ ਡੈਮੋ ਕਿਸੇ ਹੋਰ ਟਰਮੀਨਲ ਵਿੱਚ ਇਸ ਤਰ੍ਹਾਂ ਚਲਾਓ:
+
+```bash
+python -m client.long_running_client --url http://127.0.0.1:8006/mcp
+```
+
+ਸਰਵਰ ਬੰਦ ਹੋਣ 'ਤੇ ਇਨ-ਮੈਮੋਰੀ ਇਵੈਂਟ ਸਟੋਰ ਮਿਟ ਜਾਂਦਾ ਹੈ। ਇਹ ਨਮੂਨਾ ਪ੍ਰਕਿਰਿਆ ਮੁੜ ਚਾਲੂ ਹੋਣ ਤੋਂ ਬਾਅਦ ਕਲਾਇੰਟ ਨੂੰ ਮੁੜ ਸ਼ੁਰੂ ਨਹੀਂ ਕਰਦਾ।
+
+### 2. ਪੜਚੋਲ ਕਰੋ ਅਤੇ ਵਿਸਤਾਰ ਕਰੋ
+
+- **ਉਦਾਹਰਨਾਂ ਦੀ ਪੜਚੋਲ ਕਰੋ**: ਇਹ [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents) ਵੇਖੋ
+- **ਕਮਿਊਨਿਟੀ ਨਾਲ ਜੁੜੋ**: GitHub 'ਤੇ MCP ਬਾਰੇ ਚਰਚਾਵਾਂ ਵਿੱਚ ਹਿੱਸਾ ਲਓ
+- **ਪ੍ਰਯੋਗ ਕਰੋ**: ਇੱਕ ਸਧਾਰਨ ਟੂਲ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ ਅਤੇ ਪ੍ਰਗਤੀ ਸੂਚਨਾਵਾਂ, ਜਾਣਕਾਰੀ ਮੰਗਣ ਅਤੇ ਬਹੁ-ਏਜੰਟ ਤਾਲਮੇਲ ਨੂੰ ਸ਼ਾਮਲ ਕਰੋ
+
+ਇਹ ਦਰਸਾਉਂਦਾ ਹੈ ਕਿ MCP ਟੂਲ-ਅਧਾਰਿਤ ਸਾਦਗੀ ਕਾਇਮ ਰੱਖਦਿਆਂ ਬੁੱਧੀਮਾਨ ਏਜੰਟ ਵਿਹਾਰਾਂ ਨੂੰ ਕਿਵੇਂ ਸਮਰੱਥ ਬਣਾਉਂਦਾ ਹੈ।
+
+ਕੁੱਲ ਮਿਲਾ ਕੇ, MCP ਪ੍ਰੋਟੋਕੋਲ ਦੀ ਵਿਸ਼ੇਸ਼ਤਾ ਤੇਜ਼ੀ ਨਾਲ ਵਿਕਸਤ ਹੋ ਰਹੀ ਹੈ; ਪਾਠਕ ਨੂੰ ਸਭ ਤੋਂ ਨਵੇਂ ਅੱਪਡੇਟਾਂ ਲਈ ਅਧਿਕਾਰਤ ਦਸਤਾਵੇਜ਼ੀਕਰਨ ਵੈੱਬਸਾਈਟ ਵੇਖਣ ਦੀ ਸਲਾਹ ਦਿੱਤੀ ਜਾਂਦੀ ਹੈ - https://modelcontextprotocol.io/introduction
 
 ---
 
-**ਅਸਵੀਕਰਤੀ**:  
-ਇਹ ਦਸਤਾਵੇਜ਼ AI ਅਨੁਵਾਦ ਸੇਵਾ [Co-op Translator](https://github.com/Azure/co-op-translator) ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਅਨੁਵਾਦ ਕੀਤਾ ਗਿਆ ਹੈ। ਜਦੋਂ ਕਿ ਅਸੀਂ ਸਹੀ ਹੋਣ ਦਾ ਯਤਨ ਕਰਦੇ ਹਾਂ, ਕਿਰਪਾ ਕਰਕੇ ਧਿਆਨ ਦਿਓ ਕਿ ਸਵੈਚਾਲਿਤ ਅਨੁਵਾਦਾਂ ਵਿੱਚ ਗਲਤੀਆਂ ਜਾਂ ਅਸੁੱਤੀਆਂ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਇਸ ਦੀ ਮੂਲ ਭਾਸ਼ਾ ਵਿੱਚ ਮੌਜੂਦ ਮੂਲ ਦਸਤਾਵੇਜ਼ ਨੂੰ ਪ੍ਰਮਾਣਿਕ ਸਰੋਤ ਮੰਨਿਆ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ। ਮਹੱਤਵਪੂਰਨ ਜਾਣਕਾਰੀ ਲਈ, ਪੇਸ਼ੇਵਰ ਮਨੁੱਖੀ ਅਨੁਵਾਦ ਦੀ ਸਿਫਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ। ਇਸ ਅਨੁਵਾਦ ਦੀ ਵਰਤੋਂ ਤੋਂ ਪੈਦਾ ਹੋਣ ਵਾਲੇ ਕਿਸੇ ਵੀ ਗਲਤਫਹਿਮੀ ਜਾਂ ਗਲਤ ਵਿਆਖਿਆ ਲਈ ਅਸੀਂ ਜ਼ਿੰਮੇਵਾਰ ਨਹੀਂ ਹਾਂ।  
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ਅਸਵੀਕਾਰੋਪਣ**:
+ਇਸ ਦਸਤਾਵੇਜ਼ ਦਾ ਅਨੁਵਾਦ ਏਆਈ ਅਨੁਵਾਦ ਸੇਵਾ [Co-op Translator](https://github.com/Azure/co-op-translator) ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਕੀਤਾ ਗਿਆ ਹੈ। ਜਦੋਂ ਕਿ ਅਸੀਂ ਸਹੀਤਾਵਾਂ ਲਈ ਯਤਨਸ਼ੀਲ ਹਾਂ, ਕਿਰਪਾ ਕਰਕੇ ਧਿਆਨ ਰੱਖੋ ਕਿ ਸਵੈਚਾਲਿਤ ਅਨੁਵਾਦਾਂ ਵਿੱਚ ਗਲਤੀਆਂ ਜਾਂ ਅਸਮੱਤਿਆਵਾਂ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਮੂਲ ਦਸਤਾਵੇਜ਼ ਆਪਣੀ ਮੂਲ ਭਾਸ਼ਾ ਵਿੱਚ ਅਧਿਕਾਰਕ ਸਰੋਤ ਮੰਨਿਆ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ। ਜਰੂਰੀ ਜਾਣਕਾਰੀ ਲਈ, ਪੇਸ਼ੇਵਰ ਮਨੁੱਖੀ ਅਨੁਵਾਦ ਦੀ ਸਿਫ਼ਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ। ਅਸੀਂ ਇਸ ਅਨੁਵਾਦ ਦੇ ਉਪਯੋਗ ਤੋਂ ਪੈਦਾ ਹੋਣ ਵਾਲੀਆਂ ਕਿਸੇ ਵੀ ਗਲਤਫਹਿਮੀਆਂ ਜਾਂ ਗਲਤ ਵਿਆਖਿਆਵਾਂ ਲਈ ਜਵਾਬਦੇਹ ਨਹੀਂ ਹਾਂ।
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

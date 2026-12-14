@@ -1,69 +1,74 @@
-# 🌍 মাইক্রোসফট এজেন্ট ফ্রেমওয়ার্ক (.NET) দিয়ে এআই ট্রাভেল এজেন্ট
+# 🌍 Microsoft Agent Framework দিয়ে AI ট্রাভেল এজেন্ট (.NET)
 
 ## 📋 পরিস্থিতির সংক্ষিপ্ত বিবরণ
 
-এই উদাহরণটি দেখায় কীভাবে মাইক্রোসফট এজেন্ট ফ্রেমওয়ার্ক ব্যবহার করে একটি বুদ্ধিমান ভ্রমণ পরিকল্পনা এজেন্ট তৈরি করা যায়। এজেন্টটি স্বয়ংক্রিয়ভাবে বিশ্বের বিভিন্ন স্থানের জন্য ব্যক্তিগতকৃত দিনভিত্তিক ভ্রমণ পরিকল্পনা তৈরি করতে পারে।
+এই উদাহরণে দেখানো হয়েছে কীভাবে .NET-এর জন্য Microsoft Agent Framework ব্যবহার করে একটি বুদ্ধিমান ভ্রমণ পরিকল্পনা এজেন্ট তৈরি করা যায়। এজেন্টটি বিশ্বের বিভিন্ন এলোমেলো গন্তব্যের জন্য স্বয়ংক্রিয়ভাবে ব্যক্তিগতকৃত দৈনিক ভ্রমণসূচি তৈরি করতে পারে।
 
-### প্রধান বৈশিষ্ট্যসমূহ:
+### প্রধান সক্ষমতা:
 
-- 🎲 **এলোমেলো গন্তব্য নির্বাচন**: ছুটির স্থান বাছাই করার জন্য একটি কাস্টম টুল ব্যবহার করে
-- 🗺️ **বুদ্ধিমান ভ্রমণ পরিকল্পনা**: বিস্তারিত দিনভিত্তিক ভ্রমণসূচি তৈরি করে
-- 🔄 **রিয়েল-টাইম স্ট্রিমিং**: তাৎক্ষণিক এবং স্ট্রিমিং উভয় ধরনের প্রতিক্রিয়া সমর্থন করে
-- 🛠️ **কাস্টম টুল ইন্টিগ্রেশন**: এজেন্টের ক্ষমতা বাড়ানোর পদ্ধতি প্রদর্শন করে
+- 🎲 **এলোমেলো গন্তব্য নির্বাচন**: ছুটি কাটানোর স্থান বেছে নিতে একটি কাস্টম টুল ব্যবহার করে
+- 🗺️ **বুদ্ধিমান ভ্রমণ পরিকল্পনা**: দিনভিত্তিক বিস্তারিত ভ্রমণসূচি তৈরি করে
+- 🔄 **রিয়েল-টাইম স্ট্রিমিং**: তাৎক্ষণিক ও স্ট্রিমিং উভয় ধরনের প্রতিক্রিয়া সমর্থন করে
+- 🛠️ **কাস্টম টুল ইন্টিগ্রেশন**: এজেন্টের সক্ষমতা কীভাবে বাড়ানো যায় তা দেখায়
 
-## 🔧 প্রযুক্তিগত স্থাপত্য
+## 🔧 প্রযুক্তিগত আর্কিটেকচার
 
 ### মূল প্রযুক্তি
 
-- **মাইক্রোসফট এজেন্ট ফ্রেমওয়ার্ক**: এআই এজেন্ট ডেভেলপমেন্টের জন্য সর্বশেষ .NET ইমপ্লিমেন্টেশন
-- **GitHub মডেল ইন্টিগ্রেশন**: GitHub-এর এআই মডেল ইনফারেন্স সার্ভিস ব্যবহার করে
-- **OpenAI API সামঞ্জস্যতা**: কাস্টম এন্ডপয়েন্ট সহ OpenAI ক্লায়েন্ট লাইব্রেরি ব্যবহার করে
-- **নিরাপদ কনফিগারেশন**: পরিবেশ-ভিত্তিক API কী ব্যবস্থাপনা
+- **Microsoft Agent Framework**: AI এজেন্ট তৈরির জন্য সর্বশেষ .NET বাস্তবায়ন
+- **Microsoft Foundry (Responses API)**: মডেল ইনফারেন্সের জন্য Microsoft Foundry Responses API ব্যবহার করে
+- **Azure Identity**: নিরাপদ সাইন-ইনের জন্য ব্যবহার করা হয় `AzureCliCredential` (`az login`)
+- **নিরাপদ কনফিগারেশন**: এনভায়রনমেন্টভিত্তিক এন্ডপয়েন্ট ব্যবস্থাপনা
 
 ### প্রধান উপাদান
 
-1. **AIAgent**: প্রধান এজেন্ট অর্কেস্ট্রেটর যা কথোপকথনের প্রবাহ পরিচালনা করে
-2. **কাস্টম টুলস**: এজেন্টের জন্য উপলব্ধ `GetRandomDestination()` ফাংশন
-3. **চ্যাট ক্লায়েন্ট**: GitHub মডেল-সমর্থিত কথোপকথন ইন্টারফেস
-4. **স্ট্রিমিং সাপোর্ট**: রিয়েল-টাইম প্রতিক্রিয়া তৈরির ক্ষমতা
+1. **AIAgent**: মূল এজেন্ট অর্কেস্ট্রেটর, যা কথোপকথনের প্রবাহ পরিচালনা করে
+2. **কাস্টম টুল**: `GetRandomDestination()` এজেন্টের জন্য উপলব্ধ ফাংশন
+3. **Responses Client**: Microsoft Foundry Responses-ভিত্তিক কথোপকথন ইন্টারফেস
+4. **স্ট্রিমিং সমর্থন**: রিয়েল-টাইমে প্রতিক্রিয়া তৈরির সক্ষমতা
 
 ### ইন্টিগ্রেশন প্যাটার্ন
 
 ```mermaid
 graph LR
     A[User Request] --> B[AI Agent]
-    B --> C[GitHub Models API]
+    B --> C[Microsoft Foundry (Responses API)]
     B --> D[GetRandomDestination Tool]
     C --> E[Travel Itinerary]
     D --> E
 ```
 
-## 🚀 শুরু করার উপায়
+## 🚀 শুরু করা
 
-### প্রয়োজনীয়তা
+এই নমুনার এজেন্টগুলো প্রক্রিয়ার মধ্যেই চলে। মডেল ইনফারেন্সের জন্য তারা প্রজেক্টের Responses API কল করে; এগুলো Foundry-তে নিবন্ধিত এজেন্ট সংস্করণ নয়। নির্দিষ্ট সংস্করণে পিন করা SDK প্যাকেজগুলো কিছু Responses ও টুল টাইপকে পরীক্ষামূলক হিসেবে চিহ্নিত করে; উদাহরণগুলোতে স্পষ্টভাবে সেই ডায়াগনস্টিকগুলো সক্রিয় করা হয়েছে।
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) বা তার উপরে
-- [GitHub মডেল API অ্যাক্সেস টোকেন](https://docs.github.com/github-models/github-models-at-scale/using-your-own-api-keys-in-github-models)
+### পূর্বশর্ত
 
-### প্রয়োজনীয় পরিবেশ ভেরিয়েবল
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) বা তার পরবর্তী সংস্করণ
+- একটি [Azure সাবস্ক্রিপশন](https://azure.microsoft.com/free/) যাতে একটি Microsoft Foundry প্রজেক্ট ও Responses-সমর্থিত মডেল ডিপ্লয়মেন্ট রয়েছে
+- এই [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — সাইন ইন করুন এই কমান্ড দিয়ে: `az login`
+
+### প্রয়োজনীয় এনভায়রনমেন্ট ভেরিয়েবল
 
 ```bash
 # zsh/bash
-export GH_TOKEN=<your_github_token>
-export GH_ENDPOINT=https://models.github.ai/inference
-export GH_MODEL_ID=openai/gpt-5-mini
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ```powershell
 # PowerShell
-$env:GH_TOKEN = "<your_github_token>"
-$env:GH_ENDPOINT = "https://models.github.ai/inference"
-$env:GH_MODEL_ID = "openai/gpt-5-mini"
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ### নমুনা কোড
 
-কোড উদাহরণ চালানোর জন্য,
+কোডের উদাহরণটি চালাতে,
 
 ```bash
 # zsh/bash
@@ -77,112 +82,25 @@ chmod +x ./01-dotnet-agent-framework.cs
 dotnet run ./01-dotnet-agent-framework.cs
 ```
 
-সম্পূর্ণ কোডের জন্য দেখুন [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs)।
+দেখুন [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) সম্পূর্ণ কোডের জন্য।
 
-```csharp
-#!/usr/bin/dotnet run
+## 🎓 মূল শিক্ষণীয় বিষয়
 
-#:package Microsoft.Extensions.AI@9.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
+1. **এজেন্ট আর্কিটেকচার**: Microsoft Agent Framework .NET-এ AI এজেন্ট তৈরির জন্য একটি পরিচ্ছন্ন, টাইপ-সুরক্ষিত পদ্ধতি প্রদান করে
+2. **টুল ইন্টিগ্রেশন**: যেসব ফাংশনে `[Description]` অ্যাট্রিবিউট যুক্ত করা হয়, সেগুলো এজেন্টের জন্য উপলব্ধ টুল হয়ে ওঠে
+3. **কনফিগারেশন ব্যবস্থাপনা**: এনভায়রনমেন্ট ভেরিয়েবল ও নিরাপদ ক্রেডেনশিয়াল ব্যবস্থাপনায় .NET-এর সর্বোত্তম অনুশীলন অনুসরণ করা হয়
+4. **Microsoft Foundry Responses API**: এজেন্টটি Azure.AI.Projects SDK-এর মাধ্যমে Microsoft Foundry Responses API ব্যবহার করে
 
-using System.ClientModel;
-using System.ComponentModel;
+## 🔗 অতিরিক্ত রিসোর্স
 
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using OpenAI;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Extract configuration from environment variables
-// Retrieve the GitHub Models API endpoint, defaults to https://models.github.ai/inference if not specified
-// Retrieve the model ID, defaults to openai/gpt-5-mini if not specified
-// Retrieve the GitHub token for authentication, throws exception if not specified
-var github_endpoint = Environment.GetEnvironmentVariable("GH_ENDPOINT") ?? "https://models.github.ai/inference";
-var github_model_id = Environment.GetEnvironmentVariable("GH_MODEL_ID") ?? "openai/gpt-5-mini";
-var github_token = Environment.GetEnvironmentVariable("GH_TOKEN") ?? throw new InvalidOperationException("GH_TOKEN is not set.");
-
-// Configure OpenAI Client Options
-// Create configuration options to point to GitHub Models endpoint
-// This redirects OpenAI client calls to GitHub's model inference service
-var openAIOptions = new OpenAIClientOptions()
-{
-    Endpoint = new Uri(github_endpoint)
-};
-
-// Initialize OpenAI Client with GitHub Models Configuration
-// Create OpenAI client using GitHub token for authentication
-// Configure it to use GitHub Models endpoint instead of OpenAI directly
-var openAIClient = new OpenAIClient(new ApiKeyCredential(github_token), openAIOptions);
-
-// Create AI Agent with Travel Planning Capabilities
-// Initialize OpenAI client, get chat client for specified model, and create AI agent
-// Configure agent with travel planning instructions and random destination tool
-// The agent can now plan trips using the GetRandomDestination function
-AIAgent agent = openAIClient
-    .GetChatClient(github_model_id)
-    .CreateAIAgent(
-        instructions: "You are a helpful AI Agent that can help plan vacations for customers at random destinations",
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Execute Agent: Plan a Day Trip
-// Run the agent with streaming enabled for real-time response display
-// Shows the agent's thinking and response as it generates the content
-// Provides better user experience with immediate feedback
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip"))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
-
-## 🎓 মূল শিক্ষা
-
-1. **এজেন্ট স্থাপত্য**: মাইক্রোসফট এজেন্ট ফ্রেমওয়ার্ক .NET-এ এআই এজেন্ট তৈরি করার জন্য একটি পরিষ্কার, টাইপ-সেফ পদ্ধতি প্রদান করে
-2. **টুল ইন্টিগ্রেশন**: `[Description]` অ্যাট্রিবিউট দিয়ে সজ্জিত ফাংশনগুলি এজেন্টের জন্য উপলব্ধ টুল হয়ে যায়
-3. **কনফিগারেশন ব্যবস্থাপনা**: পরিবেশ ভেরিয়েবল এবং নিরাপদ শংসাপত্র পরিচালনা .NET-এর সেরা অনুশীলন অনুসরণ করে
-4. **OpenAI সামঞ্জস্যতা**: GitHub মডেল ইন্টিগ্রেশন OpenAI-সামঞ্জস্যপূর্ণ API-এর মাধ্যমে নির্বিঘ্নে কাজ করে
-
-## 🔗 অতিরিক্ত সম্পদ
-
-- [মাইক্রোসফট এজেন্ট ফ্রেমওয়ার্ক ডকুমেন্টেশন](https://learn.microsoft.com/agent-framework)
-- [GitHub মডেল মার্কেটপ্লেস](https://github.com/marketplace?type=models)
+- [Microsoft Agent Framework ডকুমেন্টেশন](https://learn.microsoft.com/agent-framework)
+- [Microsoft Foundry SDK](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [.NET সিঙ্গেল ফাইল অ্যাপস](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [.NET একক ফাইল অ্যাপ](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**অস্বীকৃতি**:  
-এই নথিটি AI অনুবাদ পরিষেবা [Co-op Translator](https://github.com/Azure/co-op-translator) ব্যবহার করে অনুবাদ করা হয়েছে। আমরা যথাসম্ভব সঠিক অনুবাদের চেষ্টা করি, তবে অনুগ্রহ করে মনে রাখবেন যে স্বয়ংক্রিয় অনুবাদে ত্রুটি বা অসঙ্গতি থাকতে পারে। নথিটির মূল ভাষায় থাকা সংস্করণটিকে প্রামাণিক উৎস হিসেবে বিবেচনা করা উচিত। গুরুত্বপূর্ণ তথ্যের জন্য, পেশাদার মানব অনুবাদ সুপারিশ করা হয়। এই অনুবাদ ব্যবহারের ফলে সৃষ্ট কোনো ভুল বোঝাবুঝি বা ভুল ব্যাখ্যার জন্য আমরা দায়ী নই।
+**অস্বীকৃতি**:
+এই নথিটি AI অনুবাদ পরিষেবা [Co-op Translator](https://github.com/Azure/co-op-translator) ব্যবহার করে অনূদিত হয়েছে। যদিও আমরা শুদ্ধতার জন্য চেষ্টা করি, অনুগ্রহ করে মনে রাখবেন যে স্বয়ংক্রিয় অনুবাদে ত্রুটি বা অসঙ্গতি থাকতে পারে। মূল নথিটি তার স্বভাষায় কর্তৃত্বপূর্ণ উৎস হিসেবে বিবেচিত হওয়া উচিত। গুরুত্বপূর্ণ তথ্যের জন্য পেশাদার মানব অনুবাদ সুপারিশ করা হয়। এই অনুবাদের ব্যবহারে প্রয়োজনীয় ভুল বোঝাবুঝি বা ভুল ব্যাখ্যার জন্য আমরা দায়বদ্ধ নই।
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

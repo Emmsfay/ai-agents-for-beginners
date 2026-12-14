@@ -1,61 +1,65 @@
-# Microsoft Agent Framework Workflow ကို အသုံးပြု၍ Multi-Agent Applications တည်ဆောက်ခြင်း
+# Microsoft Agent Framework Workflow ဖြင့် Multi-Agent အက်ပလီကေးရှင်းများ တည်ဆောက်ခြင်း
 
-ဒီလမ်းညွှန်စာတမ်းက Microsoft Agent Framework ကို အသုံးပြုပြီး Multi-Agent Applications ကို နားလည်ရန်နှင့် တည်ဆောက်ရန်အတွက် လမ်းညွှန်ပေးပါမည်။ Multi-Agent Systems ရဲ့ အဓိကအကြောင်းအရာများကို လေ့လာပြီး Framework ရဲ့ Workflow component ရဲ့ Architecture ကို ဆန်းစစ်ကြည့်မည်။ Python နှင့် .NET တို့တွင် Workflow Patterns များအတွက် လက်တွေ့နမူနာများကိုလည်း လေ့လာမည်။
+ဤသင်ခန်းစာတွင် Microsoft Agent Framework ကို အသုံးပြု၍ multi-agent အက်ပလီကေးရှင်းများကို နားလည်ပြီး တည်ဆောက်ပုံကို လမ်းညွှန်ပေးပါမည်။ multi-agent စနစ်များ၏ အဓိကသဘောတရားများကို လေ့လာပြီး၊ framework ၏ Workflow အစိတ်အပိုင်း၏ ဗိသုကာဒီဇိုင်းကို နက်နက်ရှိုင်းရှိုင်း ကြည့်ရှုကာ၊ workflow ပုံစံအမျိုးမျိုးအတွက် Python နှင့် .NET နှစ်မျိုးလုံးမှ လက်တွေ့ဥပမာများကို လေ့လာသွားပါမည်။
 
-## 1\. Multi-Agent Systems ကို နားလည်ခြင်း
+### conditional workflow အတွက် Microsoft Foundry ကြိုတင်လိုအပ်ချက်များ
 
-AI Agent ဆိုတာ သာမန် Large Language Model (LLM) ရဲ့ စွမ်းရည်ထက် ကျော်လွန်သော စနစ်တစ်ခုဖြစ်သည်။ ၎င်းသည် ပတ်ဝန်းကျင်ကို သိမြင်နိုင်ပြီး ဆုံးဖြတ်ချက်များကို ချမှတ်နိုင်သည်။ ထို့နောက် သတ်မှတ်ထားသော ရည်မှန်းချက်များကို ရောက်ရှိရန် လုပ်ဆောင်နိုင်သည်။ Multi-Agent System ဆိုတာ အများအပြား Agent များ ပေါင်းစည်းပြီး တစ်ဦးတည်းဖြင့် ဖြေရှင်းရန် ခက်ခဲသော ပြဿနာကို ဖြေရှင်းရန် ပူးပေါင်းလုပ်ဆောင်ခြင်းဖြစ်သည်။
+Lesson 8 conditional workflow အတွက် Responses API၊ structured output နှင့် နမူနာ၏ built-in tools များကို ပံ့ပိုးသည့် deployment ပါဝင်သော Foundry project တစ်ခု လိုအပ်ပါသည်။ ထို့အပြင် project နှင့် ချိတ်ဆက်ထားသော အခပေး **Grounding with Bing Search** အရင်းအမြစ်တစ်ခုလည်း လိုအပ်ပါသည်။ လက်မှတ်ထိုးဝင်ထားသော identity တွင် project အတွက် **Foundry User** အခွင့်အရေးနှင့် Bing connection ကို အသုံးပြုခွင့်ရှိရပါမည်။ connection ကို ဖန်တီးရန် သို့မဟုတ် ပြောင်းလဲရန် **Foundry Project Manager** ရှိသော project administrator ကို တောင်းဆိုပါ။ Azure တွင် sign-in ဝင်ခြင်းနှင့် connection စနစ်ထည့်သွင်းခြင်းအတွက် [Course Setup](../../../00-course-setup/README.md) ကို လိုက်နာပါ။
 
-### အသုံးချနိုင်သော လျှောက်လွှာအခြေအနေများ
+## 1\. Multi-Agent စနစ်များကို နားလည်ခြင်း
 
-  * **ပြဿနာများကို အဆင့်ဆင့် ဖြေရှင်းခြင်း**: အကြီးမားသော တာဝန်တစ်ခု (ဥပမာ- ကုမ္ပဏီအတွင်း အခမ်းအနားတစ်ခု စီစဉ်ခြင်း) ကို အထူးပြု Agent များ (ဥပမာ- Budget Agent, Logistics Agent, Marketing Agent) မှ အပိုင်းပိုင်းအလိုက် လုပ်ဆောင်ခြင်း။
-  * **Virtual Assistants**: အဓိက Assistant Agent တစ်ဦးက Scheduling, Research, Booking စသည်တို့ကို အထူးပြု Agent များထံ ပေးအပ်ခြင်း။
-  * **အလိုအလျောက် အကြောင်းအရာ ဖန်တီးခြင်း**: Agent တစ်ဦးက အကြောင်းအရာကို ရေးသားပြီး၊ တစ်ဦးက ၎င်းကို တိကျမှုနှင့် စတိုင်အတွက် ပြန်လည်သုံးသပ်ပြီး၊ တစ်ဦးက ထုတ်ဝေခြင်း။
+AI Agent ဆိုသည်မှာ စံ Large Language Model (LLM) တစ်ခု၏ စွမ်းဆောင်ရည်ထက် ကျော်လွန်သော စနစ်တစ်ခုဖြစ်သည်။ ၎င်းသည် ပတ်ဝန်းကျင်ကို သိမြင်နိုင်ပြီး၊ ဆုံးဖြတ်ချက်များချကာ၊ သတ်မှတ်ထားသော ပန်းတိုင်များကို ရရှိရန် လုပ်ဆောင်ချက်များကို လုပ်ဆောင်နိုင်သည်။ multi-agent စနစ်တစ်ခုတွင် အေးဂျင့်အများအပြားက ပူးပေါင်းဆောင်ရွက်ခြင်းဖြင့် အေးဂျင့်တစ်ခုတည်းက ကိုယ်တိုင်ဖြေရှင်းရန် ခက်ခဲမည့် သို့မဟုတ် မဖြစ်နိုင်မည့် ပြဿနာတစ်ခုကို ဖြေရှင်းကြသည်။
 
-### Multi-Agent Patterns
+### အသုံးများသော အက်ပလီကေးရှင်းအခြေအနေများ
 
-Multi-Agent Systems များကို အချို့သော Patterns များအတိုင်း စီမံနိုင်ပြီး ၎င်းတို့၏ အပြန်အလှန် ဆက်သွယ်မှုကို သတ်မှတ်ပေးသည်။
+  * **ရှုပ်ထွေးသော ပြဿနာဖြေရှင်းခြင်း**: ကြီးမားသောလုပ်ငန်းတာဝန်တစ်ခု (ဥပမာ၊ ကုမ္ပဏီတစ်ခုလုံးအတွက် ပွဲတစ်ခု စီစဉ်ခြင်း) ကို အထူးပြုထားသော အေးဂျင့်များ (ဥပမာ၊ ဘတ်ဂျက်အေးဂျင့်၊ ထောက်ပံ့ပို့ဆောင်ရေးအေးဂျင့်၊ စျေးကွက်ရှာဖွေရေးအေးဂျင့်) က ကိုင်တွယ်သည့် လုပ်ငန်းငယ်များအဖြစ် ခွဲခြမ်းခြင်း။
+  * **Virtual Assistant များ**: အဓိက assistant အေးဂျင့်တစ်ခုက အချိန်ဇယားဆွဲခြင်း၊ သုတေသနပြုခြင်းနှင့် ကြိုတင်မှာယူခြင်းကဲ့သို့သော အလုပ်များကို အခြားအထူးပြုအေးဂျင့်များထံ လွှဲအပ်ခြင်း။
+  * **အလိုအလျောက် အကြောင်းအရာဖန်တီးခြင်း**: အေးဂျင့်တစ်ခုက အကြောင်းအရာမူကြမ်းရေးသားပြီး၊ နောက်တစ်ခုက တိကျမှုနှင့် လေသံကို စစ်ဆေးကာ၊ တတိယတစ်ခုက ထုတ်ဝေသည့် workflow တစ်ခု။
 
-  * **Sequential**: Agents များသည် သတ်မှတ်ထားသော အစီအစဉ်အတိုင်း အဆင့်ဆင့် လုပ်ဆောင်သည်။ Agent တစ်ဦး၏ output သည် နောက်တစ်ဦး၏ input ဖြစ်သည်။
-  * **Concurrent**: Agents များသည် တစ်ချိန်တည်းတွင် တာဝန်အပိုင်းအခြားများကို လုပ်ဆောင်ပြီး၊ ၎င်းတို့၏ ရလဒ်များကို နောက်ဆုံးတွင် စုပေါင်းသည်။
-  * **Conditional**: Workflow သည် Agent တစ်ဦး၏ output အပေါ် မူတည်၍ အခြားလမ်းကြောင်းများကို လိုက်နာသည်။ ဥပမာ- if-then-else statement ကဲ့သို့။
+### Multi-Agent ပုံစံများ
 
-## 2\. Microsoft Agent Framework Workflow Architecture
+multi-agent စနစ်များကို အပြန်အလှန်လုပ်ဆောင်ပုံကို သတ်မှတ်ပေးသော ပုံစံအမျိုးမျိုးဖြင့် ဖွဲ့စည်းနိုင်သည်-
 
-Agent Framework ရဲ့ Workflow System သည် Multi-Agent များအကြား အဆင့်မြင့် ဆက်သွယ်မှုများကို စီမံရန် ရည်ရွယ်ထားသော Orchestration Engine တစ်ခုဖြစ်သည်။ ၎င်းသည် [Pregel-style execution model](https://kowshik.github.io/JPregel/pregel_paper.pdf) ကို အခြေခံထားသော graph-based architecture တစ်ခုဖြစ်ပြီး၊ "supersteps" ဟုခေါ်သော Synchronization အဆင့်များတွင် လုပ်ဆောင်မှုများကို ပြုလုပ်သည်။
+  * **အစဉ်လိုက်**: အေးဂျင့်များသည် ထုတ်လုပ်ရေးလိုင်းတစ်ခုကဲ့သို့ ကြိုတင်သတ်မှတ်ထားသော အစီအစဉ်အတိုင်း အလုပ်လုပ်ကြသည်။ အေးဂျင့်တစ်ခု၏ အထွက်သည် နောက်တစ်ခု၏ အဝင်ဖြစ်လာသည်။
+  * **တစ်ပြိုင်နက်တည်း**: အေးဂျင့်များသည် လုပ်ငန်းတစ်ခု၏ မတူညီသော အပိုင်းများကို အပြိုင်လုပ်ဆောင်ကြပြီး၊ အဆုံးတွင် ရလဒ်များကို စုစည်းကြသည်။
+  * **အခြေအနေအလိုက်**: အေးဂျင့်တစ်ခု၏ အထွက်အပေါ်မူတည်၍ workflow သည် မတူညီသော လမ်းကြောင်းများအတိုင်း လုပ်ဆောင်သည်။ if-then-else ကြေညာချက်နှင့် ဆင်တူသည်။
 
-### အဓိက Components
+## 2\. Microsoft Agent Framework Workflow ဗိသုကာဒီဇိုင်း
 
-Architecture သည် အဓိကအစိတ်အပိုင်း သုံးခုဖြင့် ဖွဲ့စည်းထားသည်-
+Agent Framework ၏ workflow စနစ်သည် အေးဂျင့်အများအပြားအကြား ရှုပ်ထွေးသော အပြန်အလှန်လုပ်ဆောင်မှုများကို စီမံခန့်ခွဲရန် ဒီဇိုင်းထုတ်ထားသော အဆင့်မြင့် orchestration engine တစ်ခုဖြစ်သည်။ ၎င်းကို [Pregel ပုံစံ execution model](https://kowshik.github.io/JPregel/pregel_paper.pdf) ကို အသုံးပြုသည့် ဂရပ်အခြေပြု ဗိသုကာဒီဇိုင်းပေါ်တွင် တည်ဆောက်ထားပြီး၊ လုပ်ဆောင်မှုများကို "superstep" ဟုခေါ်သော ထပ်တူညီစေထားသည့် အဆင့်များအလိုက် ဆောင်ရွက်သည်။
 
-1.  **Executors**: ၎င်းတို့သည် အခြေခံ လုပ်ဆောင်မှုယူနစ်များဖြစ်သည်။ ဥပမာ- `Agent` သည် Executor အမျိုးအစားတစ်ခုဖြစ်သည်။ Executor တစ်ခုစီတွင် Message Type အပေါ်မူတည်၍ အလိုအလျောက် ခေါ်ဆောင်သော Message Handlers များ ရှိနိုင်သည်။
-2.  **Edges**: Message များသည် Executors အကြား သွားလာသော လမ်းကြောင်းကို သတ်မှတ်ပေးသည်။ Edges တွင် အခြေအနေများပါဝင်နိုင်ပြီး၊ Workflow Graph အတွင်း သတင်းအချက်အလက်များကို Dynamic Routing ပြုလုပ်နိုင်သည်။
-3.  **Workflow**: ၎င်းသည် တစ်ခုလုံးကို စီမံခန့်ခွဲပြီး Executors, Edges, Execution Flow တို့ကို စီမံသည်။ Messages များကို သတ်မှတ်ထားသော အစီအစဉ်အတိုင်း လုပ်ဆောင်ရန်နှင့် Observability အတွက် Events များကို Streaming ပြုလုပ်သည်။
+### အဓိကအစိတ်အပိုင်းများ
 
-*Workflow System ရဲ့ အဓိက Components များကို ဖော်ပြသော အကြမ်းဖျင်းပုံစံ*
+ဗိသုကာဒီဇိုင်းတွင် အဓိကအစိတ်အပိုင်း သုံးခု ပါဝင်သည်-
 
-ဒီဖွဲ့စည်းပုံက Sequential Chains, Parallel Processing အတွက် Fan-Out/Fan-In, Conditional Flows အတွက် Switch-Case Logic ကဲ့သို့သော အခြေခံ Patterns များကို အသုံးပြု၍ ခိုင်ခံ့ပြီး အတိုင်းအတာကြီးမားသော Applications များကို တည်ဆောက်ရန် ခွင့်ပြုသည်။
+1.  **Executors**: ၎င်းတို့သည် အခြေခံလုပ်ဆောင်မှုယူနစ်များဖြစ်သည်။ ကျွန်ုပ်တို့၏ဥပမာများတွင် `Agent` သည် executor အမျိုးအစားတစ်ခုဖြစ်သည်။ executor တစ်ခုစီတွင် လက်ခံရရှိသော မက်ဆေ့ချ်အမျိုးအစားအပေါ်မူတည်၍ အလိုအလျောက်ခေါ်ယူသည့် message handler အများအပြား ရှိနိုင်သည်။
+2.  **Edges**: ၎င်းတို့သည် executor များအကြား မက်ဆေ့ချ်များသွားလာသည့် လမ်းကြောင်းကို သတ်မှတ်ပေးသည်။ Edge များတွင် အခြေအနေများ ပါဝင်နိုင်သောကြောင့် workflow ဂရပ်တစ်လျှောက် အချက်အလက်များကို အဆင့်အလိုက် လမ်းကြောင်းပြောင်းပို့နိုင်သည်။
+3.  **Workflow**: ဤအစိတ်အပိုင်းသည် လုပ်ငန်းစဉ်တစ်ခုလုံးကို orchestration လုပ်ပြီး executor များ၊ edge များနှင့် အကောင်အထည်ဖော်မှု၏ စီးဆင်းပုံတစ်ခုလုံးကို စီမံခန့်ခွဲသည်။ မက်ဆေ့ချ်များကို မှန်ကန်သောအစီအစဉ်အတိုင်း လုပ်ဆောင်ကြောင်း သေချာစေပြီး၊ စောင့်ကြည့်လေ့လာနိုင်ရန် event များကို ထုတ်လွှင့်ပေးသည်။
 
-## 3\. လက်တွေ့နမူနာများနှင့် Code Analysis
+*workflow စနစ်၏ အဓိကအစိတ်အပိုင်းများကို ဖော်ပြသည့် ပုံကြမ်း။*
 
-အခု Framework ကို အသုံးပြု၍ Workflow Patterns များကို အကောင်အထည်ဖော်ပုံကို လေ့လာကြမည်။ Python နှင့် .NET တို့တွင် နမူနာများကို ကြည့်ရှုမည်။
+ဤဖွဲ့စည်းပုံသည် အစဉ်လိုက်ချိတ်ဆက်မှု၊ အပြိုင်လုပ်ဆောင်မှုအတွက် fan-out/fan-in နှင့် အခြေအနေအလိုက် စီးဆင်းမှုများအတွက် switch-case logic ကဲ့သို့သော အခြေခံပုံစံများကို အသုံးပြု၍ ခိုင်မာပြီး တိုးချဲ့နိုင်သော အက်ပလီကေးရှင်းများကို တည်ဆောက်နိုင်စေသည်။
 
-### Case 1: အခြေခံ Sequential Workflow
+## 3\. လက်တွေ့ဥပမာများနှင့် ကုဒ်ခွဲခြမ်းစိတ်ဖြာခြင်း
 
-ဒီ Pattern သည် Agent တစ်ဦး၏ output ကို တိုက်ရိုက် နောက်တစ်ဦးထံ ပေးပို့သော အလွယ်ဆုံး Pattern ဖြစ်သည်။ ကျွန်ုပ်တို့၏ Scenario တွင် `FrontDesk` Agent က ခရီးသွားအကြံပေးချက်ကို ပြုလုပ်ပြီး၊ `Concierge` Agent က ၎င်းကို ပြန်လည်သုံးသပ်သည်။
+ယခု framework ကို အသုံးပြု၍ workflow ပုံစံအမျိုးမျိုးကို အကောင်အထည်ဖော်ပုံကို လေ့လာကြပါစို့။ ဥပမာတစ်ခုစီအတွက် Python နှင့် .NET ကုဒ်နှစ်မျိုးလုံးကို ကြည့်ရှုပါမည်။
 
-*FrontDesk -\> Concierge Workflow ကို ဖော်ပြသော Diagram*
+### Case 1: အခြေခံ အစဉ်လိုက် Workflow
 
-#### Scenario Background
+ဤသည်မှာ အရိုးရှင်းဆုံးပုံစံဖြစ်ပြီး၊ အေးဂျင့်တစ်ခု၏ အထွက်ကို နောက်အေးဂျင့်တစ်ခုထံ တိုက်ရိုက်ပေးပို့သည်။ ကျွန်ုပ်တို့၏အခြေအနေတွင် ခရီးသွားအကြံပြုချက်ပေးသည့် ဟိုတယ် `FrontDesk` အေးဂျင့်တစ်ခု ပါဝင်ပြီး၊ ထိုအကြံပြုချက်ကို `Concierge` အေးဂျင့်က ပြန်လည်သုံးသပ်သည်။
 
-ခရီးသွားတစ်ဦးက ပဲရစ်တွင် အကြံပေးချက်တစ်ခုကို မေးမြန်းသည်။
+*အခြေခံ FrontDesk -\> Concierge workflow ၏ ပုံကြမ်း။*
 
-1.  `FrontDesk` Agent သည် အတိုချုံးအကြံပေးချက်များကို ရေးဆွဲရန် ရည်ရွယ်ထားပြီး Louvre ပြတိုက်သို့ သွားရန် အကြံပေးသည်။
-2.  `Concierge` Agent သည် Authentic Experiences ကို ဦးစားပေးပြီး၊ အကြံပေးချက်ကို ပြန်လည်သုံးသပ်သည်။ ၎င်းသည် ပိုမိုဒေသဆိုင်ရာနှင့် ခရီးသွားများနည်းသော အစားထိုးအကြံပေးချက်ကို ပေးသည်။
+#### အခြေအနေနောက်ခံ
 
-#### Python Implementation Analysis
+ခရီးသွားတစ်ဦးက ပါရီမြို့ရှိ နေရာတစ်ခုကို အကြံပြုပေးရန် တောင်းဆိုသည်။
 
-Python နမူနာတွင် အရင်ဆုံး Agent နှစ်ဦးကို သတ်မှတ်ပြီး ဖန်တီးသည်။
+1.  အတိုချုံးဖြေဆိုရန် ဒီဇိုင်းထုတ်ထားသော `FrontDesk` အေးဂျင့်က Louvre Museum သို့ သွားရောက်လည်ပတ်ရန် အကြံပြုသည်။
+2.  စစ်မှန်သော အတွေ့အကြုံများကို ဦးစားပေးသော `Concierge` အေးဂျင့်သည် ဤအကြံပြုချက်ကို လက်ခံရရှိသည်။ ၎င်းက အကြံပြုချက်ကို ပြန်လည်သုံးသပ်ပြီး ဒေသခံများပိုမိုသွားလာသည့်၊ ခရီးသွားများသိပ်မများသော အခြားရွေးချယ်စရာတစ်ခုကို အကြံပြုကာ အကြံပြုချက်ပေးသည်။
+
+#### Python အကောင်အထည်ဖော်မှုကို ခွဲခြမ်းစိတ်ဖြာခြင်း
+
+Python ဥပမာတွင် အရင်ဆုံး သတ်မှတ်ညွှန်ကြားချက်များပါဝင်သော အေးဂျင့်နှစ်ခုကို သတ်မှတ်ပြီး ဖန်တီးပါသည်။
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
@@ -63,7 +67,7 @@ Python နမူနာတွင် အရင်ဆုံး Agent နှစ်�
 # Define agent roles and instructions
 REVIEWER_NAME = "Concierge"
 REVIEWER_INSTRUCTIONS = """
-    You are an are hotel concierge who has opinions about providing the most local and authentic experiences for travelers...
+    You are a hotel concierge who has opinions about providing the most local and authentic experiences for travelers...
     """
 
 FRONTDESK_NAME = "FrontDesk"
@@ -72,62 +76,63 @@ FRONTDESK_INSTRUCTIONS = """
     """
 
 # Create agent instances
-reviewer_agent = chat_client.create_agent(
+reviewer_agent = chat_client.as_agent(
     instructions=(REVIEWER_INSTRUCTIONS),
     name=REVIEWER_NAME,
 )
 
-front_desk_agent = chat_client.create_agent(
+front_desk_agent = chat_client.as_agent(
     instructions=(FRONTDESK_INSTRUCTIONS),
     name=FRONTDESK_NAME,
 )
 ```
 
-ထို့နောက် `WorkflowBuilder` ကို အသုံးပြု၍ Graph ကို တည်ဆောက်သည်။ `front_desk_agent` ကို Starting Point အဖြစ် သတ်မှတ်ပြီး၊ ၎င်း၏ output ကို `reviewer_agent` ထံ ချိတ်ဆက်ရန် Edge တစ်ခုကို ဖန်တီးသည်။
+ထို့နောက် ဂရပ်တည်ဆောက်ရန် `WorkflowBuilder` ကို အသုံးပြုသည်။ `front_desk_agent` ကို စတင်ရာနေရာအဖြစ် သတ်မှတ်ပြီး၊ ၎င်း၏အထွက်ကို `reviewer_agent` နှင့် ချိတ်ဆက်ရန် edge တစ်ခု ဖန်တီးသည်။
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
-workflow = WorkflowBuilder().set_start_executor(front_desk_agent).add_edge(front_desk_agent, reviewer_agent).build()
+workflow = WorkflowBuilder(start_executor=front_desk_agent).add_edge(front_desk_agent, reviewer_agent).build()
 ```
 
-နောက်ဆုံးတွင် Workflow ကို Initial User Prompt ဖြင့် အကောင်အထည်ဖော်သည်။
+နောက်ဆုံးတွင် ကနဦးအသုံးပြုသူ prompt ဖြင့် workflow ကို အကောင်အထည်ဖော်သည်။
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
 result =''
-# The run_stream method executes the workflow and streams events.
-async for event in workflow.run_stream('I would like to go to Paris.'):
-    if isinstance(event, WorkflowEvent):
-        result += str(event.data)
+# run executes the workflow; get_outputs() returns the output executor's result.
+events = await workflow.run('I would like to go to Paris.')
+outputs = events.get_outputs()
+result = outputs[0].text if outputs else ''
 ```
 
-#### .NET (C\#) Implementation Analysis
+#### .NET (C\#) အကောင်အထည်ဖော်မှုကို ခွဲခြမ်းစိတ်ဖြာခြင်း
 
-.NET Implementation သည် အလားတူ Logic ကို လိုက်နာသည်။ အရင်ဆုံး Agent များ၏ နာမည်နှင့် Instruction များအတွက် Constants များကို သတ်မှတ်သည်။
+.NET အကောင်အထည်ဖော်မှုသည် အလွန်ဆင်တူသော ယုတ္တိဗေဒကို လိုက်နာသည်။ ပထမဦးစွာ အေးဂျင့်များ၏ အမည်များနှင့် ညွှန်ကြားချက်များအတွက် constant များကို သတ်မှတ်သည်။
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
 
 const string ReviewerAgentName = "Concierge";
 const string ReviewerAgentInstructions = @"
-    You are an are hotel concierge who has opinions about providing the most local and authentic experiences for travelers...";
+    You are a hotel concierge who has opinions about providing the most local and authentic experiences for travelers...";
 
 const string FrontDeskAgentName = "FrontDesk";
-const string FrontDeskAgentInstructions = @"""
+const string FrontDeskAgentInstructions = @"
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...";
 ```
 
-Agents များကို `OpenAIClient` ကို အသုံးပြု၍ ဖန်တီးပြီး၊ `WorkflowBuilder` သည် Sequential Flow ကို သတ်မှတ်ရန် `frontDeskAgent` နှင့် `reviewerAgent` အကြား Edge ကို ထည့်သွင်းသည်။
+.NET အေးဂျင့်များသည် Microsoft Foundry project မှ model-backed Responses client တစ်ခုကို မျှဝေသုံးစွဲသည်။ `WorkflowBuilder` သည် front desk ၏ အကြံပြုချက်ကို reviewer ထံ လမ်းကြောင်းပြောင်းပို့သည်။
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
 
 // Create AIAgent instances
-AIAgent reviewerAgent = openAIClient.GetChatClient(github_model_id).CreateAIAgent(
+var chatClient = project.ProjectOpenAIClient.GetProjectResponsesClientForModel(deployment).AsIChatClient(deployment);
+AIAgent reviewerAgent = chatClient.AsAIAgent(
     name:ReviewerAgentName,instructions:ReviewerAgentInstructions);
-AIAgent frontDeskAgent  = openAIClient.GetChatClient(github_model_id).CreateAIAgent(
+AIAgent frontDeskAgent = chatClient.AsAIAgent(
     name:FrontDeskAgentName,instructions:FrontDeskAgentInstructions);
 
 // Build the workflow
@@ -136,39 +141,39 @@ var workflow = new WorkflowBuilder(frontDeskAgent)
             .Build();
 ```
 
-Workflow ကို User Message ဖြင့် စတင်ပြီး၊ ရလဒ်များကို Streaming ပြုလုပ်သည်။
+ထို့နောက် အသုံးပြုသူ၏ မက်ဆေ့ချ်ဖြင့် workflow ကို လုပ်ဆောင်ပြီး ရလဒ်များကို stream အဖြစ် ပြန်ပို့သည်။
 
-### Case 2: Multi-Step Sequential Workflow
+### Case 2: အဆင့်များစွာပါ အစဉ်လိုက် Workflow
 
-ဒီ Pattern သည် အခြေခံ Sequence ကို တိုးချဲ့ပြီး Agent များပိုမိုပါဝင်သည်။ ၎င်းသည် အဆင့်ဆင့် ပြုပြင်ခြင်း သို့မဟုတ် Transformation လိုအပ်သော လုပ်ငန်းစဉ်များအတွက် အထူးသင့်လျော်သည်။
+ဤပုံစံသည် အေးဂျင့်များ ပိုမိုပါဝင်စေရန် အခြေခံအစဉ်လိုက်လုပ်ဆောင်မှုကို တိုးချဲ့ထားသည်။ အဆင့်များစွာဖြင့် ပြုပြင်မွမ်းမံခြင်း သို့မဟုတ် ပြောင်းလဲခြင်း လိုအပ်သော လုပ်ငန်းစဉ်များအတွက် သင့်တော်သည်။
 
-#### Scenario Background
+#### အခြေအနေနောက်ခံ
 
-User တစ်ဦးက Living Room ရဲ့ ပုံတစ်ပုံကို ပေးပြီး Furniture Quote တစ်ခုကို မေးမြန်းသည်။
+အသုံးပြုသူတစ်ဦးက ဧည့်ခန်းပုံတစ်ပုံ ပေးပို့ပြီး ပရိဘောဂဈေးနှုန်းကို တောင်းဆိုသည်။
 
-1.  **Sales-Agent**: ပုံထဲမှ Furniture Items များကို ရှာဖွေပြီး စာရင်းတစ်ခုကို ဖန်တီးသည်။
-2.  **Price-Agent**: Items စာရင်းကို ယူပြီး Budget, Mid-Range, Premium Options များပါဝင်သော Price Breakdown ကို ပေးသည်။
-3.  **Quote-Agent**: Price List ကို Formal Quote Document (Markdown) အဖြစ် Format ပြုလုပ်သည်။
+1.  **Sales-Agent**: ပုံထဲရှိ ပရိဘောဂပစ္စည်းများကို ခွဲခြားသတ်မှတ်ပြီး စာရင်းတစ်ခု ဖန်တီးသည်။
+2.  **Price-Agent**: ပစ္စည်းစာရင်းကို လက်ခံပြီး ဘတ်ဂျက်၊ အလယ်အလတ်နှင့် ပရီမီယံ ရွေးချယ်စရာများအပါအဝင် အသေးစိတ်ဈေးနှုန်းခွဲခြမ်းချက်ကို ပေးသည်။
+3.  **Quote-Agent**: ဈေးနှုန်းများထည့်သွင်းထားသော စာရင်းကို လက်ခံပြီး Markdown ဖြင့် တရားဝင်ဈေးနှုန်းကမ်းလှမ်းလွှာစာတမ်းအဖြစ် ပုံစံချသည်။
 
-*Sales -\> Price -\> Quote Workflow ကို ဖော်ပြသော Diagram*
+*Sales -\> Price -\> Quote workflow ၏ ပုံကြမ်း။*
 
-#### Python Implementation Analysis
+#### Python အကောင်အထည်ဖော်မှုကို ခွဲခြမ်းစိတ်ဖြာခြင်း
 
-Agents သုံးဦးကို သတ်မှတ်ပြီး၊ ၎င်းတို့၏ အထူးပြုလုပ်ငန်းများကို ဖော်ပြသည်။ Workflow ကို `add_edge` ကို အသုံးပြု၍ Chain တစ်ခုကို ဖန်တီးသည်- `sales_agent` -\> `price_agent` -\> `quote_agent`။
+အထူးပြုအခန်းကဏ္ဍတစ်ခုစီရှိသော အေးဂျင့်သုံးခုကို သတ်မှတ်ထားသည်။ ကွင်းဆက်တစ်ခု ဖန်တီးရန် `add_edge` ကို အသုံးပြုပြီး workflow ကို တည်ဆောက်သည်- `sales_agent` -\> `price_agent` -\> `quote_agent`။
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
 # Create three specialized agents
-sales_agent = chat_client.create_agent(...)
-price_agent = chat_client.create_agent(...)
-quote_agent = chat_client.create_agent(...)
+sales_agent = chat_client.as_agent(...)
+price_agent = chat_client.as_agent(...)
+quote_agent = chat_client.as_agent(...)
 
 # Build the sequential workflow
-workflow = WorkflowBuilder().set_start_executor(sales_agent).add_edge(sales_agent, price_agent).add_edge(price_agent, quote_agent).build()
+workflow = WorkflowBuilder(start_executor=sales_agent).add_edge(sales_agent, price_agent).add_edge(price_agent, quote_agent).build()
 ```
 
-Input သည် Text နှင့် Image URI ပါဝင်သော `ChatMessage` ဖြစ်သည်။ Framework သည် Agent တစ်ဦး၏ output ကို နောက်တစ်ဦးထံ ပေးပို့ပြီး နောက်ဆုံး Quote ကို ဖန်တီးသည်။
+အဝင်သည် စာသားနှင့် ပုံ URI နှစ်ခုလုံး ပါဝင်သော `ChatMessage` ဖြစ်သည်။ နောက်ဆုံးဈေးနှုန်းကမ်းလှမ်းလွှာကို ထုတ်ပေးသည်အထိ အေးဂျင့်တစ်ခုစီ၏ အထွက်ကို အစဉ်လိုက် နောက်အေးဂျင့်ထံ ပေးပို့ခြင်းကို framework က ကိုင်တွယ်ပေးသည်။
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
@@ -183,68 +188,89 @@ message = ChatMessage(
 )
 
 # Run the workflow
-async for event in workflow.run_stream(message):
-    ...
+events = await workflow.run(message)
 ```
 
-#### .NET (C\#) Implementation Analysis
+#### .NET (C\#) အကောင်အထည်ဖော်မှုကို ခွဲခြမ်းစိတ်ဖြာခြင်း
 
-.NET နမူနာသည် Python Version ကို အလားတူလိုက်နာသည်။ Agents သုံးဦး (`salesagent`, `priceagent`, `quoteagent`) ကို ဖန်တီးသည်။ `WorkflowBuilder` သည် Sequential Flow ကို ချိတ်ဆက်သည်။
+.NET ဥပမာသည် Python ဗားရှင်းနှင့် ဆင်တူသည်။ အေးဂျင့်သုံးခု (`salesAgent`, `priceAgent`, `quoteAgent`) ကို ဖန်တီးထားသည်။ `WorkflowBuilder` က ၎င်းတို့ကို အစဉ်လိုက် ချိတ်ဆက်ပေးသည်။
 
 ```csharp
 // 02.dotnet-agent-framework-workflow-ghmodel-sequential.ipynb
 
 // Create agent instances
-AIAgent salesagent = openAIClient.GetChatClient(github_model_id).CreateAIAgent(...);
-AIAgent priceagent  = openAIClient.GetChatClient(github_model_id).CreateAIAgent(...);
-AIAgent quoteagent = openAIClient.GetChatClient(github_model_id).CreateAIAgent(...);
+AIAgent salesAgent = chatClient.AsAIAgent(name: SalesAgentName, instructions: SalesAgentInstructions);
+AIAgent priceAgent = chatClient.AsAIAgent(name: PriceAgentName, instructions: PriceAgentInstructions);
+AIAgent quoteAgent = chatClient.AsAIAgent(name: QuoteAgentName, instructions: QuoteAgentInstructions);
 
 // Build the workflow by adding edges sequentially
-var workflow = new WorkflowBuilder(salesagent)
-            .AddEdge(salesagent,priceagent)
-            .AddEdge(priceagent, quoteagent)
+var workflow = new WorkflowBuilder(salesAgent)
+            .AddEdge(salesAgent, priceAgent)
+            .AddEdge(priceAgent, quoteAgent)
             .Build();
 ```
 
-User Message ကို Image Data (bytes) နှင့် Text Prompt ပါဝင်သော Message အဖြစ် ဖန်တီးသည်။ `InProcessExecution.StreamAsync` Method သည် Workflow ကို စတင်ပြီး၊ နောက်ဆုံး output ကို Stream မှာ ရယူသည်။
+အသုံးပြုသူ၏ မက်ဆေ့ချ်ကို ပုံဒေတာ (bytes အဖြစ်) နှင့် စာသား prompt နှစ်မျိုးလုံးဖြင့် တည်ဆောက်ထားသည်။ `InProcessExecution.RunStreamingAsync` method က workflow ကို စတင်လုပ်ဆောင်စေပြီး၊ နောက်ဆုံးအထွက်ကို stream မှ ရယူသည်။
 
-### Case 3: Concurrent Workflow
+### Case 3: တစ်ပြိုင်နက်တည်း Workflow
 
-ဒီ Pattern သည် တာဝန်များကို တစ်ချိန်တည်းတွင် လုပ်ဆောင်နိုင်သောအခါ အချိန်ကို ချွေတာရန် အသုံးပြုသည်။ ၎င်းသည် "Fan-Out" ကို Multiple Agents များထံ ပေးပို့ပြီး၊ "Fan-In" ကို Aggregation ပြုလုပ်ရန် အသုံးပြုသည်။
+အချိန်ကုန်သက်သာစေရန် လုပ်ငန်းများကို တစ်ပြိုင်နက်လုပ်ဆောင်နိုင်သည့်အခါ ဤပုံစံကို အသုံးပြုသည်။ ၎င်းတွင် အေးဂျင့်များစွာထံ "fan-out" လုပ်ပို့ခြင်းနှင့် ရလဒ်များကို စုစည်းရန် "fan-in" လုပ်ခြင်း ပါဝင်သည်။
 
-#### Scenario Background
+#### အခြေအနေနောက်ခံ
 
-User တစ်ဦးက Seattle ခရီးစဉ်ကို စီစဉ်ရန် မေးမြန်းသည်။
+အသုံးပြုသူတစ်ဦးက Seattle သို့ ခရီးစဉ်တစ်ခု စီစဉ်ပေးရန် တောင်းဆိုသည်။
 
-1.  **Dispatcher (Fan-Out)**: User ရဲ့ Request ကို Agents နှစ်ဦးထံ တစ်ချိန်တည်း ပေးပို့သည်။
-2.  **Researcher-Agent**: Seattle ရဲ့ Attractions, Weather, December ခရီးစဉ်အတွက် Key Considerations များကို သုတေသနပြုသည်။
-3.  **Plan-Agent**: ခရီးစဉ်ရဲ့ Day-by-Day Itinerary ကို တစ်ဦးတည်း လွတ်လပ်စွာ ဖန်တီးသည်။
-4.  **Aggregator (Fan-In)**: Researcher နှင့် Planner ရဲ့ output များကို စုပေါင်းပြီး နောက်ဆုံးရလဒ်အဖြစ် တင်ပြသည်။
+1.  **Dispatcher (Fan-Out)**: အသုံးပြုသူ၏ တောင်းဆိုချက်ကို အေးဂျင့်နှစ်ခုထံ တစ်ချိန်တည်း ပေးပို့သည်။
+2.  **Researcher-Agent**: ဒီဇင်ဘာလအတွင်း Seattle သို့ ခရီးသွားရန်အတွက် ဆွဲဆောင်မှုရှိသောနေရာများ၊ ရာသီဥတုနှင့် အဓိကစဉ်းစားရမည့်အချက်များကို သုတေသနပြုသည်။
+3.  **Plan-Agent**: နေ့ရက်အလိုက် အသေးစိတ်ခရီးစဉ်အစီအစဉ်တစ်ခုကို သီးခြားဖန်တီးသည်။
+4.  **Aggregator (Fan-In)**: သုတေသီနှင့် ခရီးစဉ်စီစဉ်သူတို့၏ အထွက်များကို စုစည်းကာ နောက်ဆုံးရလဒ်အဖြစ် အတူတကွ တင်ပြသည်။
 
-*Concurrent Researcher နှင့် Planner Workflow ကို ဖော်ပြသော Diagram*
+*Researcher နှင့် Planner တို့၏ တစ်ပြိုင်နက်တည်း workflow ပုံကြမ်း။*
 
-#### Python Implementation Analysis
+#### Python အကောင်အထည်ဖော်မှုကို ခွဲခြမ်းစိတ်ဖြာခြင်း
 
-`ConcurrentBuilder` သည် ဒီ Pattern ကို ဖန်တီးရန် လွယ်ကူစေသည်။ Participating Agents များကို ရေးသားပြီး၊ Builder သည် Fan-Out နှင့် Fan-In Logic ကို အလိုအလျောက် ဖန်တီးသည်။
+notebook သည် တူညီသောတောင်းဆိုချက်ကို အေးဂျင့်နှစ်ခုလုံးထံ ပေးပို့ရန် `InputDispatcher` executor ကို အသုံးပြုသည်။ ထို့နောက် `WorkflowBuilder` သည် ထိုမက်ဆေ့ချ်ကို fan-out လုပ်ပို့ပြီး အေးဂျင့်နှစ်ခုလုံးကို output executor များအဖြစ် သတ်မှတ်သည်-
 
 ```python
 # 03.python-agent-framework-workflow-ghmodel-concurrent.ipynb
 
-research_agent = chat_client.create_agent(name="Researcher-Agent", ...)
-plan_agent = chat_client.create_agent(name="Plan-Agent", ...)
+class InputDispatcher(Executor):
+    @handler
+    async def forward(self, text: str, ctx: WorkflowContext[str]) -> None:
+        await ctx.send_message(text)
 
-# ConcurrentBuilder handles the fan-out/fan-in logic
-workflow = ConcurrentBuilder().participants([research_agent, plan_agent]).build()
-
-# Run the workflow
-events = await workflow.run("Plan a trip to Seattle in December")
+dispatcher = InputDispatcher(id="dispatcher")
+agents = [research_agent, plan_agent]
+workflow = (
+    WorkflowBuilder(start_executor=dispatcher, output_executors=agents)
+    .add_fan_out_edges(dispatcher, agents)
+    .build()
+)
 ```
 
-Framework သည် `research_agent` နှင့် `plan_agent` ကို တစ်ချိန်တည်းတွင် လုပ်ဆောင်စေပြီး၊ ၎င်းတို့၏ Final Outputs ကို List အဖြစ် စုပေါင်းသည်။
+အေးဂျင့်နှစ်ခုလုံးသည် မူရင်းတောင်းဆိုချက်ကို သီးခြားလက်ခံရရှိကြသည်။ planner သည် ထိုတောင်းဆိုချက်မှ ခရီးစဉ်အစီအစဉ်ကို ဖန်တီးသည်၊ ဤဂရပ်တွင် သုတေသီ၏ တုံ့ပြန်ချက်ကို အသုံးမပြုနိုင်ပါ။ အဖြေတစ်ခုစီကို ၎င်း၏ `event.executor_id` ဖြင့် အညွှန်းတပ်နိုင်ရန် workflow ၏ output event များကို stream လုပ်ပါ။ ပြီးဆုံးသည့်အစီအစဉ်သည် ကွဲပြားနိုင်သောကြောင့် တုံ့ပြန်ချက်၏ နေရာအထားအပေါ်မူတည်၍ အဓိပ္ပာယ်မသတ်မှတ်ပါနှင့်။
 
-#### .NET (C\#) Implementation Analysis
+```python
+async for event in workflow.run("Plan a trip to Seattle in December", stream=True):
+    if event.type == "output":
+        print(f"{event.executor_id}: {event.data.text}")
+```
 
-.NET တွင် ဒီ Pattern ကို ပိုမိုရှင်းလင်းစွာ သတ်မှတ်ရန် လိုအပ်သည်။ Custom Executors (`ConcurrentStartExecutor` နှင့် `ConcurrentAggregationExecutor`) များကို Fan-Out နှင့် Fan-In Logic ကို စီမံရန် ဖန်တီးသည်။
+planner က သုတေသီ၏ တွေ့ရှိချက်များကို အသုံးပြုရမည်ဆိုပါက fan-out အစား အစဉ်လိုက် edge ကို အသုံးပြုပါ-
+
+```python
+workflow = (
+    WorkflowBuilder(start_executor=research_agent, output_executors=[plan_agent])
+    .add_edge(research_agent, plan_agent)
+    .build()
+)
+```
+
+အစဉ်လိုက်ဂရပ်သည် planner မလုပ်ဆောင်မီ သုတေသီ၏ အထွက်ကို planner ထံ ပေးပို့သည်။ ဤပုံစံအတွက် [အစဉ်လိုက် workflow ဥပမာ](#case-2-multi-step-sequential-workflow) ကို ကြည့်ပါ။
+
+#### .NET (C\#) အကောင်အထည်ဖော်မှုကို ခွဲခြမ်းစိတ်ဖြာခြင်း
+
+.NET တွင် ဤပုံစံကို ပိုမိုရှင်းလင်းစွာ သတ်မှတ်ရန် လိုအပ်သည်။ fan-out နှင့် fan-in ယုတ္တိဗေဒကို ကိုင်တွယ်ရန် custom executor များ (`ConcurrentStartExecutor` နှင့် `ConcurrentAggregationExecutor`) ကို ဖန်တီးသည်။
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -252,7 +278,7 @@ Framework သည် `research_agent` နှင့် `plan_agent` ကို တ�
 // Custom executor to broadcast the message to all agents
 public class ConcurrentStartExecutor() : ...
 {
-    public async ValueTask HandleAsync(string message, IWorkflowContext context)
+    public override async ValueTask HandleAsync(string message, IWorkflowContext context, CancellationToken cancellationToken = default)
     {
         // Send message to all connected agents
         await context.SendMessageAsync(new ChatMessage(ChatRole.User, message));
@@ -265,7 +291,7 @@ public class ConcurrentStartExecutor() : ...
 public class ConcurrentAggregationExecutor() : ...
 {
     private readonly List<ChatMessage> _messages = [];
-    public async ValueTask HandleAsync(ChatMessage message, IWorkflowContext context)
+    public override async ValueTask HandleAsync(ChatMessage message, IWorkflowContext context, CancellationToken cancellationToken = default)
     {
         this._messages.Add(message);
         // Once both agents have responded, yield the final output
@@ -278,36 +304,36 @@ public class ConcurrentAggregationExecutor() : ...
 }
 ```
 
-`WorkflowBuilder` သည် `AddFanOutEdge` နှင့် `AddFanInEdge` ကို အသုံးပြု၍ Custom Executors နှင့် Agents များကို Graph အဖြစ် တည်ဆောက်သည်။
+ထို့နောက် `WorkflowBuilder` သည် ဤ custom executor များနှင့် အေးဂျင့်များပါဝင်သော ဂရပ်ကို တည်ဆောက်ရန် `AddFanOutEdge` နှင့် `AddFanInBarrierEdge` ကို အသုံးပြုသည်။
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
 
 var workflow = new WorkflowBuilder(startExecutor)
             .AddFanOutEdge(startExecutor, targets: [researcherAgent, plannerAgent])
-            .AddFanInEdge(aggregationExecutor, sources: [researcherAgent, plannerAgent])
+            .AddFanInBarrierEdge(sources: [researcherAgent, plannerAgent], target: aggregationExecutor)
             .WithOutputFrom(aggregationExecutor)
             .Build();
 ```
 
-### Case 4: Conditional Workflow
+### Case 4: အခြေအနေအလိုက် Workflow
 
-Conditional Workflows သည် Branching Logic ကို ထည့်သွင်းပြီး၊ Intermediate Results အပေါ်မူတည်၍ အခြားလမ်းကြောင်းများကို လိုက်နာစေသည်။
+အခြေအနေအလိုက် workflow များတွင် branching logic ကို ထည့်သွင်းထားပြီး၊ အလယ်အလတ်ရလဒ်များအပေါ်မူတည်၍ စနစ်က မတူညီသော လမ်းကြောင်းများကို လိုက်နိုင်စေသည်။
 
-#### Scenario Background
+#### အခြေအနေနောက်ခံ
 
-ဒီ Workflow သည် Technical Tutorial တစ်ခုကို ဖန်တီးပြီး ထုတ်ဝေခြင်းကို အလိုအလျောက် ပြုလုပ်သည်။
+ဤ workflow သည် နည်းပညာသင်ခန်းစာတစ်ခု ဖန်တီးခြင်းနှင့် ထုတ်ဝေခြင်းကို အလိုအလျောက် လုပ်ဆောင်ပေးသည်။
 
-1.  **Evangelist-Agent**: Outline နှင့် URLs ကို အခြေခံ၍ Tutorial Draft ကို ရေးသားသည်။
-2.  **ContentReviewer-Agent**: Draft ကို ပြန်လည်သုံးသပ်သည်။ Word Count သည် 200 စကားလုံးထက် ကျော်လွန်ကြောင်း စစ်ဆေးသည်။
-3.  **Conditional Branch**:
-      * **If Approved (`Yes`)**: Workflow သည် `Publisher-Agent` ထံ ဆက်လက်လုပ်ဆောင်သည်။
-      * **If Rejected (`No`)**: Workflow သည် ရုပ်သိမ်းပြီး Reject Reason ကို Output အဖြစ် ပေးသည်။
-4.  **Publisher-Agent**: Draft ကို အတည်ပြုလျှင် Content ကို Markdown File အဖြစ် သိမ်းဆည်းသည်။
+1.  **Evangelist-Agent**: ပေးထားသော အကြမ်းဖျဉ်းအစီအစဉ်နှင့် URL များအပေါ် အခြေခံ၍ သင်ခန်းစာမူကြမ်းတစ်ခု ရေးသားသည်။
+2.  **ContentReviewer-Agent**: မူကြမ်းကို ပြန်လည်သုံးသပ်သည်။ စကားလုံးအရေအတွက်သည် စကားလုံး 200 ကျော်မကျော် စစ်ဆေးသည်။
+3.  **အခြေအနေအလိုက် ခွဲထွက်မှု**:
+      * **အတည်ပြုလျှင် (`Yes`)**: workflow သည် `Publisher-Agent` သို့ ဆက်လက်လုပ်ဆောင်သည်။
+      * **ပယ်ချလျှင် (`No`)**: workflow ရပ်တန့်ပြီး ပယ်ချရသည့်အကြောင်းရင်းကို အထွက်ပေးသည်။
+4.  **Publisher-Agent**: မူကြမ်းကို အတည်ပြုပါက ဤအေးဂျင့်သည် အကြောင်းအရာကို Markdown ဖိုင်တစ်ခုတွင် သိမ်းဆည်းသည်။
 
-#### Python Implementation Analysis
+#### Python အကောင်အထည်ဖော်မှုကို ခွဲခြမ်းစိတ်ဖြာခြင်း
 
-ဒီနမူနာတွင် Conditional Logic ကို အကောင်အထည်ဖော်ရန် `select_targets` ဟုခေါ်သော Custom Function ကို အသုံးပြုသည်။ ဒီ Function ကို `add_multi_selection_edge_group` ထဲသို့ ပေးပြီး၊ `review_result` Field အပေါ်မူတည်၍ Workflow ကို ဦးတည်စေသည်။
+ဤဥပမာတွင် အခြေအနေအလိုက် ယုတ္တိဗေဒကို အကောင်အထည်ဖော်ရန် custom function တစ်ခုဖြစ်သော `select_targets` ကို အသုံးပြုသည်။ ဤ function ကို `add_multi_selection_edge_group` ထံ ပေးပို့ပြီး၊ reviewer ၏ အထွက်မှ `review_result` field ကို အခြေခံ၍ workflow ကို လမ်းညွှန်သည်။
 
 ```python
 # 04.python-agent-framework-workflow-aifoundry-condition.ipynb
@@ -339,36 +365,35 @@ workflow = (
 )
 ```
 
-Custom Executors များဖြစ်သော `to_reviewer_result` ကို အသုံးပြု၍ Agents output JSON ကို Strongly-Typed Objects အဖြစ် ပြောင်းလဲသည်။
+`to_reviewer_result` ကဲ့သို့သော custom executor များကို အေးဂျင့်များထံမှ JSON အထွက်ကို ခွဲခြမ်းဖတ်ရှုပြီး selection function က စစ်ဆေးနိုင်သော strongly-typed object များအဖြစ် ပြောင်းလဲရန် အသုံးပြုသည်။
 
-#### .NET (C\#) Implementation Analysis
+#### .NET (C\#) အကောင်အထည်ဖော်မှုကို ခွဲခြမ်းစိတ်ဖြာခြင်း
 
-.NET Version သည် အလားတူ Approach ကို အသုံးပြုသည်။ Condition Function ကို `Func<object?, bool>` အဖြစ် သတ်မှတ်ပြီး၊ `ReviewResult` Object ရဲ့ `Result` Property ကို စစ်ဆေးသည်။
+.NET တွင် မူကြမ်းရေးသူသည် project ၏ Grounding with Bing Search connection ကို အသုံးပြုသည်။ reviewer ၏ structured response သည် `ReviewResult` ဖြစ်လာပြီး၊ typed edge condition များက Code Interpreter publisher သို့မဟုတ် ပြင်ဆင်ရန်အကြောင်းကြားချက်ကို ရွေးချယ်သည်။
 
 ```csharp
 // 04.dotnet-agent-framework-workflow-aifoundry-condition.ipynb
-
-// This function creates a lambda for the condition check
-public Func<object?, bool> GetCondition(string expectedResult) =>
-        reviewResult => reviewResult is ReviewResult review && review.Result == expectedResult;
 
 // The workflow is built with conditional edges
 var workflow = new WorkflowBuilder(draftExecutor)
             .AddEdge(draftExecutor, contentReviewerExecutor)
             // Add an edge to the publisher only if the review result is "Yes"
-            .AddEdge(contentReviewerExecutor, publishExecutor, condition: GetCondition(expectedResult: "Yes"))
+            .AddEdge<ReviewResult>(contentReviewerExecutor, publishExecutor, review => review?.Result == "Yes")
             // Add an edge to the reviewer feedback executor if the result is "No"
-            .AddEdge(contentReviewerExecutor, sendReviewerExecutor, condition: GetCondition(expectedResult: "No"))
+            .AddEdge<ReviewResult>(contentReviewerExecutor, sendReviewerExecutor, review => review?.Result == "No")
+            .WithOutputFrom(publishExecutor, sendReviewerExecutor)
             .Build();
 ```
 
-`AddEdge` Method ရဲ့ `condition` Parameter သည် `WorkflowBuilder` ကို Branching Path တစ်ခု ဖန်တီးရန် ခွင့်ပြုသည်။ Workflow သည် `GetCondition(expectedResult: "Yes")` က True ပြုလုပ်လျှင်သာ `publishExecutor` ထံ Edge ကို လိုက်နာသည်။ မဟုတ်လျှင် `sendReviewerExecutor` Path ကို လိုက်နာသည်။
+`Yes` တစ်ခုတည်းသာ `publishExecutor` သို့ ရောက်ရှိသည်။ `No` သည် ပြင်ဆင်ရန်အတွက် အကြောင်းရင်းနှင့် မူကြမ်းကို ပြန်ပို့သည်။ review executor သည် အခြားမည်သည့်တန်ဖိုးကိုမဆို ပယ်ချသည်။
 
-## နိဂုံး
+## နိဂုံးချုပ်
 
-Microsoft Agent Framework Workflow သည် Multi-Agent Systems များကို စီမံရန် ခိုင်ခံ့ပြီး Flexible ဖြစ်သော အခြေခံကို ပေးသည်။ ၎င်း၏ Graph-Based Architecture နှင့် Core Components များကို အသုံးပြု၍ Developer များသည် Python နှင့် .NET တို့တွင် အဆင့်မြင့် Workflow များကို Design နှင့် Implement ပြုလုပ်နိုင်သည်။ သင့် Application သည် Simple Sequential Processing, Parallel Execution, Dynamic Conditional Logic တို့လိုအပ်ပါက Framework သည် အစွမ်းထက်၊ Scalable, Type-Safe AI-Powered Solutions များကို တည်ဆောက်ရန် လိုအပ်သော Tools များကို ပေးသည်။
+Microsoft Agent Framework Workflow သည် ရှုပ်ထွေးသော multi-agent စနစ်များကို orchestration လုပ်ရန် ခိုင်မာပြီး လိုက်လျောညီထွေရှိသော အခြေခံအုတ်မြစ်ကို ပံ့ပိုးပေးသည်။ ၎င်း၏ ဂရပ်အခြေပြု ဗိသုကာဒီဇိုင်းနှင့် အဓိကအစိတ်အပိုင်းများကို အသုံးချခြင်းဖြင့် developer များသည် Python နှင့် .NET နှစ်မျိုးလုံးတွင် ရှုပ်ထွေးသော workflow များကို ဒီဇိုင်းရေးဆွဲပြီး အကောင်အထည်ဖော်နိုင်သည်။ သင့်အက်ပလီကေးရှင်းတွင် ရိုးရှင်းသော အစဉ်လိုက်လုပ်ဆောင်မှု၊ အပြိုင်လုပ်ဆောင်မှု သို့မဟုတ် အခြေအနေအလိုက် ပြောင်းလဲနိုင်သော ယုတ္တိဗေဒတို့အနက် မည်သည့်အရာ လိုအပ်သည်ဖြစ်စေ framework သည် အစွမ်းထက်ပြီး တိုးချဲ့နိုင်ကာ type-safe ဖြစ်သော AI-powered ဖြေရှင်းနည်းများကို တည်ဆောက်ရန် ကိရိယာများကို ပံ့ပိုးပေးသည်။
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း အလိုအလျောက် ဘာသာပြန်ခြင်းတွင် အမှားများ သို့မဟုတ် မတိကျမှုများ ပါဝင်နိုင်သည်ကို သတိပြုပါ။ မူရင်းဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာရှိသော ရင်းမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူ့ဘာသာပြန်ပညာရှင်များမှ ပရော်ဖက်ရှင်နယ် ဘာသာပြန်ခြင်းကို အကြံပြုပါသည်။ ဤဘာသာပြန်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအမှားများ သို့မဟုတ် အနားယူမှုမှားများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

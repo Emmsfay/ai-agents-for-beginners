@@ -1,44 +1,44 @@
-[![Trustworthy AI Agents](../../../translated_images/da/lesson-6-thumbnail.a58ab36c099038d4.webp)](https://youtu.be/iZKkMEGBCUQ?si=Q-kEbcyHUMPoHp8L)
+[![Pålidelige AI-agenter](../../../translated_images/da/lesson-6-thumbnail.a58ab36c099038d4.webp)](https://youtu.be/iZKkMEGBCUQ?si=Q-kEbcyHUMPoHp8L)
 
-> _(Klik på billedet ovenfor for at se videoen af denne lektion)_
+> _(Klik på billedet ovenfor for at se videoen til denne lektion)_
 
-# Bygning af Pålidelige AI-Agenter
+# Sådan bygger du pålidelige AI-agenter
 
 ## Introduktion
 
-Denne lektion vil dække:
+Denne lektion dækker:
 
-- Hvordan man bygger og implementerer sikre og effektive AI-agenter
-- Vigtige sikkerhedsovervejelser ved udvikling af AI-agenter.
-- Hvordan man opretholder data- og brugerprivatliv ved udvikling af AI-agenter.
+- Sådan bygger og udruller du sikre og effektive AI-agenter
+- Vigtige sikkerhedshensyn ved udvikling af AI-agenter.
+- Sådan beskytter du data og brugernes privatliv, når du udvikler AI-agenter.
 
 ## Læringsmål
 
-Efter at have gennemført denne lektion vil du vide, hvordan du:
+Når du har gennemført denne lektion, ved du, hvordan du:
 
-- Identificerer og mindsker risici ved oprettelse af AI-agenter.
-- Implementerer sikkerhedsforanstaltninger for at sikre korrekt håndtering af data og adgang.
-- Skaber AI-agenter, der opretholder dataprivatliv og giver en god brugeroplevelse.
+- Identificerer og afbøder risici, når du opretter AI-agenter.
+- Implementerer sikkerhedsforanstaltninger for at sikre, at data og adgang administreres korrekt.
+- Opretter AI-agenter, der beskytter databeskyttelsen og giver en god brugeroplevelse.
 
 ## Sikkerhed
 
-Lad os først se på at bygge sikre agent-baserede applikationer. Sikkerhed betyder, at AI-agenten fungerer som designet. Som bygherrer af agent-baserede applikationer har vi metoder og værktøjer til at maksimere sikkerheden:
+Lad os først se på, hvordan man bygger sikre agentbaserede applikationer. Sikkerhed betyder, at AI-agenten fungerer efter hensigten. Som udviklere af agentbaserede applikationer har vi metoder og værktøjer til at maksimere sikkerheden:
 
-### Bygning af et Systembeskedsframework
+### Oprettelse af en ramme for systemmeddelelser
 
-Hvis du nogensinde har bygget en AI-applikation ved hjælp af store sprogmodeller (LLMs), kender du vigtigheden af at designe en robust systemprompt eller systembesked. Disse prompts fastlægger de overordnede regler, instruktioner og retningslinjer for, hvordan LLM’en vil interagere med brugeren og data.
+Hvis du nogensinde har bygget en AI-applikation med store sprogmodeller (LLM'er), kender du betydningen af at udforme en robust systemprompt eller systemmeddelelse. Disse prompts fastlægger metaregler, instruktioner og retningslinjer for, hvordan LLM'en interagerer med brugeren og dataene.
 
-For AI-agenter er systemprompten endnu vigtigere, da AI-agenterne vil have brug for meget specifikke instruktioner for at udføre de opgaver, vi har designet til dem.
+For AI-agenter er systemprompten endnu vigtigere, da AI-agenterne har brug for meget specifikke instruktioner for at udføre de opgaver, vi har designet dem til.
 
-For at skabe skalerbare systemprompter kan vi bruge et systembeskedsframework til at bygge en eller flere agenter i vores applikation:
+For at oprette skalerbare systemprompts kan vi bruge en ramme for systemmeddelelser til at bygge en eller flere agenter i vores applikation:
 
-![Building a System Message Framework](../../../translated_images/da/system-message-framework.3a97368c92d11d68.webp)
+![Oprettelse af en ramme for systemmeddelelser](../../../translated_images/da/system-message-framework.3a97368c92d11d68.webp)
 
-#### Trin 1: Opret en Meta Systembesked
+#### Trin 1: Opret en metasystemmeddelelse 
 
-Meta-prompten bruges af en LLM til at generere systemprompter for de agenter, vi opretter. Vi designer den som en skabelon, så vi effektivt kan oprette flere agenter, hvis det er nødvendigt.
+Metaprompten bruges af en LLM til at generere systemprompts til de agenter, vi opretter. Vi designer den som en skabelon, så vi effektivt kan oprette flere agenter efter behov.
 
-Her er et eksempel på en meta systembesked, vi ville give til LLM’en:
+Her er et eksempel på en metasystemmeddelelse, vi ville give til LLM'en:
 
 ```plaintext
 You are an expert at creating AI agent assistants. 
@@ -49,7 +49,7 @@ To create the system prompt, be descriptive as possible and provide a structure 
 
 #### Trin 2: Opret en grundlæggende prompt
 
-Næste trin er at oprette en grundlæggende prompt til at beskrive AI-agenten. Du bør inkludere agentens rolle, de opgaver agenten skal udføre, og eventuelle andre ansvarsområder agenten har.
+Næste trin er at oprette en grundlæggende prompt, der beskriver AI-agenten. Du bør angive agentens rolle, de opgaver, agenten skal udføre, samt eventuelle andre ansvarsområder for agenten.
 
 Her er et eksempel:
 
@@ -57,11 +57,11 @@ Her er et eksempel:
 You are a travel agent for Contoso Travel that is great at booking flights for customers. To help customers you can perform the following tasks: lookup available flights, book flights, ask for preferences in seating and times for flights, cancel any previously booked flights and alert customers on any delays or cancellations of flights.  
 ```
 
-#### Trin 3: Giv grundlæggende systembesked til LLM
+#### Trin 3: Giv LLM'en en grundlæggende systemmeddelelse
 
-Nu kan vi optimere denne systembesked ved at give meta systembeskeden som systembesked sammen med vores grundlæggende systembesked.
+Nu kan vi optimere denne systemmeddelelse ved at angive metasystemmeddelelsen som systemmeddelelse sammen med vores grundlæggende systemmeddelelse.
 
-Dette vil producere en systembesked, der er bedre designet til at lede vores AI-agenter:
+Dette giver en systemmeddelelse, der er bedre udformet til at vejlede vores AI-agenter:
 
 ```markdown
 **Company Name:** Contoso Travel  
@@ -113,71 +113,73 @@ This AI assistant is designed to streamline the flight booking process for custo
 
 ```
 
-#### Trin 4: Iterer og forbedr
+#### Trin 4: Gentag, og forbedr
 
-Værdien af dette systembeskedsframework er, at det gør det nemmere at skalere oprettelsen af systembeskeder fra flere agenter samt forbedre dine systembeskeder over tid. Det er sjældent, at du får en systembesked, der fungerer perfekt første gang for dit komplette brugsscenarie. At kunne lave små justeringer og forbedringer ved at ændre den grundlæggende systembesked og køre den igennem systemet giver dig mulighed for at sammenligne og evaluere resultater.
+Værdien af denne ramme for systemmeddelelser er, at det bliver nemmere at skalere oprettelsen af systemmeddelelser til flere agenter, samtidig med at du kan forbedre dine systemmeddelelser over tid. Det er sjældent, at du har en systemmeddelelse, der fungerer første gang til hele dit anvendelsestilfælde. Muligheden for at foretage små justeringer og forbedringer ved at ændre den grundlæggende systemmeddelelse og køre den gennem systemet gør det muligt for dig at sammenligne og evaluere resultaterne.
 
-## Forstå Trusler
+## Forstå trusler
 
-For at opbygge pålidelige AI-agenter er det vigtigt at forstå og mindske risici og trusler mod din AI-agent. Lad os se på nogle af de forskellige trusler mod AI-agenter og hvordan du bedre kan planlægge og forberede dig på dem.
+For at bygge pålidelige AI-agenter er det vigtigt at forstå og afbøde de risici og trusler, som din AI-agent står over for. Lad os se på nogle af de forskellige trusler mod AI-agenter, og hvordan du bedre kan planlægge og forberede dig på dem.
 
-![Understanding Threats](../../../translated_images/da/understanding-threats.89edeada8a97fc0f.webp)
+![Forstå trusler](../../../translated_images/da/understanding-threats.89edeada8a97fc0f.webp)
 
-### Opgave og Instruktion
+### Opgaver og instruktioner
 
-**Beskrivelse:** Angribere forsøger at ændre instruktionerne eller målene for AI-agenten gennem prompting eller manipulation af input.
+**Beskrivelse:** Angribere forsøger at ændre AI-agentens instruktioner eller mål ved hjælp af prompts eller ved at manipulere input.
 
-**Forebyggelse**: Udfør valideringstjek og inputfiltre for at opdage potentielt farlige prompts, før de behandles af AI-agenten. Da disse angreb typisk kræver hyppig interaktion med agenten, er det også en måde at forhindre disse angreb ved at begrænse antallet af udvekslinger i en samtale.
+**Afbødning**: Udfør valideringstjek, og brug inputfiltre til at registrere potentielt farlige prompts, før AI-agenten behandler dem. Da disse angreb typisk kræver hyppig interaktion med agenten, er det også en måde at forhindre sådanne angreb på at begrænse antallet af ture i en samtale.
 
-### Adgang til Kritiske Systemer
+### Adgang til kritiske systemer
 
-**Beskrivelse:** Hvis en AI-agent har adgang til systemer og tjenester, der gemmer følsomme data, kan angribere kompromittere kommunikationen mellem agenten og disse tjenester. Det kan være direkte angreb eller indirekte forsøg på at få oplysninger om disse systemer gennem agenten.
+**Beskrivelse**: Hvis en AI-agent har adgang til systemer og tjenester, der lagrer følsomme data, kan angribere kompromittere kommunikationen mellem agenten og disse tjenester. Det kan være direkte angreb eller indirekte forsøg på at få oplysninger om disse systemer via agenten.
 
-**Forebyggelse:** AI-agenter bør kun have adgang til systemer efter behov for at forhindre denne type angreb. Kommunikation mellem agenten og systemet skal også være sikker. Implementering af autentificering og adgangskontrol er en anden måde at beskytte disse oplysninger på.
+**Afbødning**: AI-agenter bør kun have adgang til de systemer, de har brug for, for at forhindre denne type angreb. Kommunikationen mellem agenten og systemet bør også være sikker. Implementering af godkendelse og adgangskontrol er en anden måde at beskytte disse oplysninger på.
 
-### Ressource- og Serviceoverbelastning
+### Overbelastning af ressourcer og tjenester
 
-**Beskrivelse:** AI-agenter kan få adgang til forskellige værktøjer og tjenester for at udføre opgaver. Angribere kan udnytte denne evne til at angribe tjenesterne ved at sende et højt volumen af forespørgsler gennem AI-agenten, hvilket kan resultere i systemfejl eller høje omkostninger.
+**Beskrivelse:** AI-agenter kan få adgang til forskellige værktøjer og tjenester for at udføre opgaver. Angribere kan udnytte denne evne til at angribe disse tjenester ved at sende et stort antal anmodninger via AI-agenten, hvilket kan føre til systemfejl eller høje omkostninger.
 
-**Forebyggelse:** Implementer politikker, der begrænser antallet af forespørgsler, en AI-agent kan sende til en service. At begrænse antallet af samtaleudvekslinger og forespørgsler til din AI-agent er en anden måde at forhindre denne type angreb på.
+**Afbødning:** Implementer politikker, der begrænser antallet af anmodninger, en AI-agent kan sende til en tjeneste. Det er også en måde at forhindre denne type angreb på at begrænse antallet af samtaleture og anmodninger til din AI-agent.
 
-### Forgiftning af Vidensbase
+### Forgiftning af vidensbasen
 
-**Beskrivelse:** Denne type angreb retter sig ikke direkte mod AI-agenten, men mod vidensbasen og andre tjenester, som AI-agenten vil bruge. Det kan involvere at korrumpere data eller information, som AI-agenten bruger til at udføre en opgave, hvilket fører til partiske eller utilsigtede svar til brugeren.
+**Beskrivelse:** Denne type angreb er ikke rettet direkte mod AI-agenten, men mod vidensbasen og andre tjenester, som AI-agenten bruger. Det kan indebære, at de data eller oplysninger, som AI-agenten bruger til at udføre en opgave, bliver forvansket, hvilket fører til forudindtagede eller utilsigtede svar til brugeren.
 
-**Forebyggelse:** Udfør regelmæssig verifikation af de data, AI-agenten vil bruge i sine arbejdsprocesser. Sikr, at adgangen til disse data er sikker og kun kan ændres af betroede personer for at undgå denne type angreb.
+**Afbødning:** Verificer regelmæssigt de data, som AI-agenten bruger i sine arbejdsgange. Sørg for, at adgangen til disse data er sikker, og at de kun ændres af betroede personer for at undgå denne type angreb.
 
-### Kaskaderende Fejl
+### Kaskadefejl
 
-**Beskrivelse:** AI-agenter benytter forskellige værktøjer og tjenester for at udføre opgaver. Fejl forårsaget af angribere kan føre til fejl på andre systemer, som AI-agenten er forbundet med, hvilket gør angrebet mere udbredt og sværere at fejlfinde.
+**Beskrivelse:** AI-agenter får adgang til forskellige værktøjer og tjenester for at udføre opgaver. Fejl forårsaget af angribere kan føre til nedbrud i andre systemer, som AI-agenten er forbundet med, så angrebet bliver mere udbredt og sværere at fejlfinde.
 
-**Forebyggelse:** En metode til at undgå dette er at lade AI-agenten operere i et begrænset miljø, for eksempel ved at udføre opgaver i en Docker-container, for at forhindre direkte systemangreb. At oprette fallback-mekanismer og genforsøg- logik, når visse systemer svarer med fejl, er en anden måde at forhindre større systemfejl.
+**Afbødning**: En måde at undgå dette på er at lade AI-agenten arbejde i et afgrænset miljø, f.eks. ved at udføre opgaver i en Docker-container, så direkte systemangreb forhindres. Oprettelse af reservemekanismer og logik til nye forsøg, når visse systemer svarer med en fejl, er en anden måde at forhindre større systemnedbrud på.
 
-## Human-in-the-Loop
+## Menneske-i-løkken
 
-En anden effektiv måde at bygge pålidelige AI-agent systemer på er ved at anvende en Human-in-the-loop-tilgang. Dette skaber et flow, hvor brugere kan give feedback til agenterne under kørslen. Brugere fungerer i praksis som agenter i et multi-agent system ved at give godkendelse eller stoppe den kørende proces.
+En anden effektiv måde at bygge pålidelige AI-agentsystemer på er at bruge et menneske-i-løkken. Det skaber et forløb, hvor brugerne kan give feedback til agenterne under kørslen. Brugerne fungerer i praksis som agenter i et multiagentsystem ved at godkende eller afslutte den kørende proces.
 
-![Human in The Loop](../../../translated_images/da/human-in-the-loop.5f0068a678f62f4f.webp)
+![Menneske i løkken](../../../translated_images/da/human-in-the-loop.5f0068a678f62f4f.webp)
 
-Her er et kodeeksempel ved hjælp af Microsoft Agent Framework, der viser, hvordan dette koncept implementeres:
+Her er et kodestykke, der bruger Microsoft Agent Framework til at vise, hvordan dette koncept implementeres:
 
 ```python
 import os
-from agent_framework.azure import AzureAIProjectAgentProvider
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-# Opret udbyderen med menneskelig-godkendelse
-provider = AzureAIProjectAgentProvider(
+# Create the provider with human-in-the-loop approval
+provider = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
     credential=AzureCliCredential(),
 )
 
-# Opret agenten med et menneskeligt godkendelsestrin
+# Create the agent with a human approval step
 response = provider.create_response(
     input="Write a 4-line poem about the ocean.",
     instructions="You are a helpful assistant. Ask for user approval before finalizing.",
 )
 
-# Brugeren kan gennemgå og godkende svaret
+# The user can review and approve the response
 print(response.output_text)
 user_input = input("Do you approve? (APPROVE/REJECT): ")
 if user_input == "APPROVE":
@@ -188,30 +190,35 @@ else:
 
 ## Konklusion
 
-At bygge pålidelige AI-agenter kræver omhyggeligt design, robuste sikkerhedsforanstaltninger og løbende iteration. Ved at implementere strukturerede meta-promptsystemer, forstå potentielle trusler og anvende forebyggelsesstrategier kan udviklere skabe AI-agenter, der både er sikre og effektive. Derudover sikrer inddragelsen af en human-in-the-loop tilgang, at AI-agenter forbliver tilpasset brugerbehov, samtidig med at risici minimeres. Efterhånden som AI udvikler sig, vil en proaktiv tilgang til sikkerhed, privatliv og etiske overvejelser være nøglen til at skabe tillid og pålidelighed i AI-drevne systemer.
+Det kræver omhyggeligt design, robuste sikkerhedsforanstaltninger og løbende iteration at bygge pålidelige AI-agenter. Ved at implementere strukturerede systemer til metaprompting, forstå potentielle trusler og anvende afbødningsstrategier kan udviklere skabe AI-agenter, der både er sikre og effektive. Desuden sikrer en tilgang med et menneske-i-løkken, at AI-agenterne fortsat er tilpasset brugernes behov, samtidig med at risiciene minimeres. Efterhånden som AI udvikler sig, bliver det afgørende at have en proaktiv tilgang til sikkerhed, databeskyttelse og etiske overvejelser for at fremme tillid til og pålidelighed af AI-drevne systemer.
 
-### Har du flere spørgsmål om at bygge pålidelige AI-agenter?
+## Kodeeksempler
 
-Deltag i [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) for at møde andre elever, deltage i office-timer og få svar på dine spørgsmål om AI-agenter.
+- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): Trinvis demonstration af metasystemet til systemmeddelelser.
+- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): Godkendelsestrin før handlinger, risikokategorisering og revisionslogning for pålidelige agenter.
 
-## Yderligere Ressourcer
+### Har du flere spørgsmål om, hvordan man bygger pålidelige AI-agenter?
 
-- <a href="https://learn.microsoft.com/azure/ai-studio/responsible-use-of-ai-overview" target="_blank">Oversigt over Ansvarlig AI</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/concepts/evaluation-approach-gen-ai" target="_blank">Evaluering af generative AI-modeller og AI-applikationer</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/system-message?context=%2Fazure%2Fai-studio%2Fcontext%2Fcontext&tabs=top-techniques" target="_blank">Sikkerhedssystembeskeder</a>
-- <a href="https://blogs.microsoft.com/wp-content/uploads/prod/sites/5/2022/06/Microsoft-RAI-Impact-Assessment-Template.pdf?culture=en-us&country=us" target="_blank">Risikovurderingsskabelon</a>
+Deltag i [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), hvor du kan møde andre kursister, deltage i åbent kontor og få svar på dine spørgsmål om AI-agenter.
 
-## Forrige Lektion
+## Yderligere ressourcer
 
-[Agentic RAG](../05-agentic-rag/README.md)
+- <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">Ansvarlig AI til Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Evaluering og observerbarhed i Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/system-message?context=%2Fazure%2Fai-studio%2Fcontext%2Fcontext&tabs=top-techniques" target="_blank">Sikkerheds-systemmeddelelser</a>
+- <a href="https://blogs.microsoft.com/wp-content/uploads/prod/sites/5/2022/06/Microsoft-RAI-Impact-Assessment-Template.pdf?culture=en-us&country=us" target="_blank">Skabelon til risikovurdering</a>
 
-## Næste Lektion
+## Forrige lektion
 
-[Planlægningsdesignmønster](../07-planning-design/README.md)
+[Agentisk RAG](../05-agentic-rag/README.md)
+
+## Næste lektion
+
+[Designmønster for planlægning](../07-planning-design/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Ansvarsfraskrivelse**:
-Dette dokument er oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, bedes du være opmærksom på, at automatiske oversættelser kan indeholde fejl eller unøjagtigheder. Det oprindelige dokument på dets oprindelige sprog bør anses for at være den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for eventuelle misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

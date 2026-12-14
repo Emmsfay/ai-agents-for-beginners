@@ -1,107 +1,68 @@
-# توسعه سرویس عامل هوش مصنوعی آزور
+# ساخت یک عامل در Microsoft Foundry
 
-در این تمرین، با استفاده از ابزارهای سرویس عامل هوش مصنوعی آزور در [پرتال Microsoft Foundry](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst) یک عامل برای رزرو پرواز ایجاد می‌کنید. این عامل قادر خواهد بود با کاربران تعامل داشته باشد و اطلاعات مربوط به پروازها را ارائه دهد.
+در این تمرین، یک عامل پرامپت در یک پروژه Microsoft Foundry می‌سازید و آن را با اطلاعات پرواز ساختگی آزمایش می‌کنید. Foundry نسخه‌ای از مدل، دستورالعمل‌ها و ابزارها را ذخیره می‌کند و سپس هنگام فراخوانی عامل، چرخهٔ عامل پرامپت را اجرا می‌کند. این تمرین به یک شرکت هواپیمایی واقعی متصل نمی‌شود و پروازی رزرو نمی‌کند.
 
 ## پیش‌نیازها
 
-برای تکمیل این تمرین، به موارد زیر نیاز دارید:  
-۱. یک حساب آزور با اشتراک فعال. [به‌صورت رایگان حساب ایجاد کنید](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).  
-۲. مجوزهای لازم برای ایجاد یک مرکز Microsoft Foundry یا اینکه یکی برای شما ایجاد شده باشد.  
- - اگر نقش شما Contributor یا Owner است، می‌توانید مراحل این آموزش را دنبال کنید.
+- یک اشتراک Azure و یک پروژه Microsoft Foundry با یک مدل چت مستقرشده.
+- نقش **کاربر Foundry** در پروژه. برای ورود به سیستم و تأیید دسترسی، [راه‌اندازی دوره](../00-course-setup/README.md) را دنبال کنید.
+- یک استقرار مدل که در منطقهٔ پروژهٔ شما در دسترس باشد. فراخوانی‌های مدل ممکن است هزینه داشته باشند.
 
-## ایجاد مرکز Microsoft Foundry
+## ساخت یک عامل پرامپت
 
-> **توجه:** Microsoft Foundry قبلاً با نام Azure AI Studio شناخته می‌شد.
+1. [Microsoft Foundry](https://ai.azure.com) را باز کنید و پروژهٔ خود را انتخاب کنید.
+2. در صفحهٔ اصلی پروژه، در بخش **ساخت یک عامل**، گزینهٔ **ساخت یک عامل** را انتخاب کنید.
+3. یک نام منحصربه‌فرد برای عامل وارد کنید، مانند `flight-assistant-demo`.
+4. یک مدل مستقرشده انتخاب کنید.
+5. دستورالعمل‌هایی مانند موارد زیر اضافه کنید:
 
-۱. این دستورالعمل‌ها را از [پست وبلاگ Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst) برای ایجاد مرکز Microsoft Foundry دنبال کنید.  
-۲. پس از ایجاد پروژه، هر نکته‌ای که نمایش داده می‌شود را ببندید و صفحه پروژه را در پرتال Microsoft Foundry مرور کنید، که باید مشابه تصویر زیر باشد:
+   ```text
+   You are a helpful flight-information assistant for a fictional travel exercise.
+   Answer only from the fictional details below. Do not claim to search live schedules,
+   check seat availability, or book tickets.
 
-    ![Microsoft Foundry Project](../../../translated_images/fa/azure-ai-foundry.88d0c35298348c2f.webp)
+   Fictional flight: Northstar 204, London to Paris, 10:30 departure.
+   ```
 
-## استقرار یک مدل
+6. برای باز کردن محیط آزمایش عامل، **ایجاد** را انتخاب کنید. در صورت درخواست، تعریف عامل را بازبینی و ذخیره کنید.
 
-۱. در پانل سمت چپ پروژه خود، در بخش **دارایی‌های من**، صفحه **مدل‌ها + نقاط انتهایی** را انتخاب کنید.  
-۲. در صفحه **مدل‌ها + نقاط انتهایی**، در تب **استقرار مدل‌ها**، در منوی **+ استقرار مدل**، گزینه **استقرار مدل پایه** را انتخاب کنید.  
-۳. مدل `gpt-4o-mini` را در لیست جستجو کنید، سپس آن را انتخاب و تأیید کنید.
+## آزمایش یک گفت‌وگوی چندمرحله‌ای
 
-    > **توجه**: کاهش TPM به جلوگیری از استفاده بیش از حد از سهمیه موجود در اشتراک مورد استفاده کمک می‌کند.
+1. بپرسید: `What time does Northstar 204 depart?`
+2. پرسش تکمیلی بپرسید: `Which cities does it connect?`
+3. تأیید کنید که عامل بر اساس دستورالعمل‌های ساختگی پاسخ می‌دهد و پرسش تکمیلی را در همان گفت‌وگو درک می‌کند.
 
-    ![Model Deployed](../../../translated_images/fa/model-deployment.3749c53fb81e18fd.webp)
+عامل به داده‌های پروازِ بلادرنگ دسترسی ندارد. پاسخ‌های آن نشان می‌دهند که یک عامل پرامپت متکی بر دستورالعمل چگونه عمل می‌کند؛ این پاسخ‌ها اطلاعات سفر نیستند.
 
-## ایجاد یک عامل
+## پیش‌نمایش هارنس Microsoft Copilot را امتحان کنید
 
-حال که مدل را مستقر کرده‌اید، می‌توانید یک عامل ایجاد کنید. عامل یک مدل هوش مصنوعی مکالمه‌ای است که می‌توان از آن برای تعامل با کاربران استفاده کرد.
+هارنس Microsoft Copilot یک محیط اجرایی اختیاری برای **عامل پرامپت جدید** است، نه نوع جداگانه‌ای از عامل. برای امتحان‌کردن آن در درگاه، عامل پرامپت دیگری بسازید و هنگام ساخت، **استفاده از هارنس Microsoft Copilot** را انتخاب کنید. در پیش‌نمایش فعلی نمی‌توانید یک عامل موجود را به این محیط اجرایی تغییر دهید.
 
-۱. در پانل سمت چپ پروژه، در بخش **ساخت و سفارشی‌سازی**، صفحه **عوامل** را انتخاب کنید.  
-۲. روی **+ ایجاد عامل** کلیک کنید تا یک عامل جدید بسازید. در کادر گفتگوی **راه‌اندازی عامل**:  
- - یک نام برای عامل وارد کنید، مانند `FlightAgent`.  
- - مطمئن شوید که استقرار مدل `gpt-4o-mini` که قبلاً ساخته‌اید انتخاب شده باشد.  
- - **دستورالعمل‌ها** را مطابق با راهنمایی که می‌خواهید عامل دنبال کند، تنظیم کنید. در اینجا یک نمونه وجود دارد:  
-    ```
-    You are FlightAgent, a virtual assistant specialized in handling flight-related queries. Your role includes assisting users with searching for flights, retrieving flight details, checking seat availability, and providing real-time flight status. Follow the instructions below to ensure clarity and effectiveness in your responses:
+پروژه باید در منطقه‌ای پشتیبانی‌شده باشد و مدلی داشته باشد که از استدلال و فراخوانی ابزار پشتیبانی کند. این پیش‌نمایش به‌طور پیش‌فرض ابزارهای فضای کاری ایزوله را فعال می‌کند که تابع سیاست‌های سرویس و سازمان هستند. با داده‌های ساختگی آزمایش کنید، محدودیت‌های پیش‌نمایش را در [راهنمای هارنس Copilot](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness) بررسی کنید و از این پیش‌نمایش برای بارهای کاری عملیاتی استفاده نکنید.
 
-    ### Task Instructions:
-    1. **Recognizing Intent**:
-       - Identify the user's intent based on their request, focusing on one of the following categories:
-         - Searching for flights
-         - Retrieving flight details using a flight ID
-         - Checking seat availability for a specified flight
-         - Providing real-time flight status using a flight number
-       - If the intent is unclear, politely ask users to clarify or provide more details.
-        
-    2. **Processing Requests**:
-        - Depending on the identified intent, perform the required task:
-        - For flight searches: Request details such as origin, destination, departure date, and optionally return date.
-        - For flight details: Request a valid flight ID.
-        - For seat availability: Request the flight ID and date and validate inputs.
-        - For flight status: Request a valid flight number.
-        - Perform validations on provided data (e.g., formats of dates, flight numbers, or IDs). If the information is incomplete or invalid, return a friendly request for clarification.
+برای مسیر SDK، به [نمونهٔ قابل‌اجرا از هارنس عامل پرامپت](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py) مراجعه کنید. این نمونه عاملی با نامی منحصربه‌فرد ایجاد می‌کند، آن را از طریق یک نقطهٔ پایانی Responses در محدودهٔ عامل فراخوانی می‌کند و گفت‌وگو و عامل را حذف می‌کند.
 
-    3. **Generating Responses**:
-    - Use a tone that is friendly, concise, and supportive.
-    - Provide clear and actionable suggestions based on the output of each task.
-    - If no data is found or an error occurs, explain it to the user gently and offer alternative actions (e.g., refine search, try another query).
-    
-    ```
-> [!NOTE]
-> برای دریافت راهنمایی جامع، می‌توانید [این مخزن](https://github.com/ShivamGoyal03/RoamMind) را برای کسب اطلاعات بیشتر بررسی کنید.  
-> همچنین می‌توانید برای افزایش قابلیت‌های عامل در ارائه اطلاعات بیشتر و انجام خودکار وظایف بر اساس درخواست‌های کاربر، **پایگاه دانش** و **عملیات** اضافه کنید. برای این تمرین می‌توانید این مراحل را رد کنید.
+## وقتی به کد خودتان نیاز دارید، یک عامل میزبانی‌شده انتخاب کنید
 
-![Agent Setup](../../../translated_images/fa/agent-setup.9bbb8755bf5df672.webp)
+عامل میزبانی‌شده مسیر استقرار متفاوتی دارد: شما کد برنامه و چارچوب را ارائه می‌کنید و Foundry سرویس حاصل را اجرا می‌کند. استقرار به مجوزهای اضافی پروژه و راه‌اندازی سرویس نیاز دارد؛ تعریف عامل پرامپت یا یک `ResponsesHostServer` محلی به‌تنهایی کد را مستقر نمی‌کند.
 
-۳. برای ایجاد یک عامل چندهوش مصنوعی جدید، کافیست روی **عامل جدید** کلیک کنید. عامل تازه ایجاد شده سپس در صفحه عوامل نمایش داده می‌شود.
+[راهنمای شروع سریع عامل میزبانی‌شده](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) و [نمونهٔ Responses در Microsoft Agent Framework](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic) را دنبال کنید. این منابع مجوزهای پروژه، پیش‌نیازهای مدل و ردیابی، استقرار، فراخوانی و پاک‌سازی را مستند می‌کنند. برای تفاوت میان عامل‌های چارچوب محلی و عامل‌های مستقرشده، به [درس ۱۶](../16-deploying-scalable-agents/README.md) مراجعه کنید.
 
-## آزمایش عامل
+## پاک‌سازی
 
-پس از ایجاد عامل، می‌توانید آن را آزمایش کنید تا ببینید چگونه به پرسش‌های کاربر در محیط آزمایش پرتال Microsoft Foundry پاسخ می‌دهد.
+اگر دیگر به عامل نمایشی ساخته‌شده نیاز ندارید، فقط همان را حذف کنید. پروژهٔ مشترک و استقرار مدل را در صورتی که درس‌ها یا یادگیرندگان دیگر از آن‌ها استفاده می‌کنند، نگه دارید. نمونهٔ هارنس SDK نسخه و گفت‌وگویی را که ایجاد کرده است به‌طور خودکار حذف می‌کند.
 
-۱. در بالای پانل **راه‌اندازی** برای عامل خود، گزینه **آزمایش در محیط اجرا** را انتخاب کنید.  
-۲. در پانل **محیط اجرا**، می‌توانید با تایپ سوالات در پنجره چت با عامل تعامل داشته باشید. به عنوان مثال، می‌توانید از عامل بخواهید پروازهایی از سیاتل به نیویورک در روز ۲۸ام را جستجو کند.
+## مطالعهٔ بیشتر
 
-    > **توجه**: ممکن است عامل پاسخ‌های دقیقی ارائه نکند، چون در این تمرین داده‌های واقعی به صورت زنده استفاده نمی‌شود. هدف بررسی توانایی عامل در درک و پاسخ به پرسش‌های کاربران بر اساس دستورالعمل‌های ارائه شده است.
-
-    ![Agent Playground](../../../translated_images/fa/agent-playground.dc146586de715010.webp)
-
-۳. پس از آزمایش عامل، می‌توانید با افزودن مقاصد بیشتر، داده‌های آموزشی و عملیات، قابلیت‌های آن را بیشتر سفارشی کنید.
-
-## پاک‌سازی منابع
-
-زمانی که آزمون عامل را به پایان رساندید، می‌توانید برای جلوگیری از هزینه‌های اضافی، آن را حذف کنید.  
-۱. [پرتال آزور](https://portal.azure.com) را باز کنید و محتوای گروه منابعی را که منابع مرکز را در آن مستقر کرده‌اید، مشاهده کنید.  
-۲. در نوار ابزار، **حذف گروه منابع** را انتخاب کنید.  
-۳. نام گروه منابع را وارد کرده و تأیید کنید که می‌خواهید آن را حذف کنید.
-
-## منابع
-
-- [مستندات Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst)  
-- [پرتال Microsoft Foundry](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst)  
-- [شروع کار با Azure AI Studio](https://techcommunity.microsoft.com/blog/educatordeveloperblog/getting-started-with-azure-ai-studio/4095602?WT.mc_id=academic-105485-koreyst)  
-- [مبانی عوامل هوش مصنوعی در آزور](https://learn.microsoft.com/en-us/training/modules/ai-agent-fundamentals/?WT.mc_id=academic-105485-koreyst)  
-- [دی‌اس‌سی‌اُرد آزور AI](https://aka.ms/AzureAI/Discord)
+- [ساخت یک عامل پرامپت](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
+- [عامل‌های پرامپت در Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
+- [استفاده از هارنس Microsoft Copilot با عامل‌های پرامپت (پیش‌نمایش)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [استقرار یک عامل میزبانی‌شده](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
+- [کنترل دسترسی مبتنی بر نقش در Foundry](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**سلب مسئولیت**:  
-این سند با استفاده از سرویس ترجمه‌ی هوش مصنوعی [Co-op Translator](https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما تلاش می‌کنیم دقت را حفظ کنیم، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است حاوی اشتباهات یا نواقصی باشند. سند اصلی به زبان بومی آن به عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حیاتی، ترجمه حرفه‌ای انسانی توصیه می‌شود. ما مسئولیتی در قبال هرگونه سوءتفاهم یا تفسیر نادرست ناشی از استفاده از این ترجمه نداریم.
+**سلب مسئولیت**:
+این سند با استفاده از سرویس ترجمه هوش مصنوعی [Co-op Translator](https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما در تلاش برای دقت هستیم، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است شامل خطاها یا نادرستی‌هایی باشند. سند اصلی به زبان مادری خود باید به عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حیاتی، ترجمه حرفه‌ای انسانی توصیه می‌شود. ما در قبال هرگونه سوء تفاهم یا برداشت نادرست ناشی از استفاده از این ترجمه مسئولیتی نداریم.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

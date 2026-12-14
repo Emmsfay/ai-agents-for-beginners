@@ -1,16 +1,17 @@
 #!/usr/bin/dotnet run
+#:package Azure.AI.Projects@3.0.0
+#:package Azure.Identity@1.21.0
+#:package Microsoft.Extensions.AI.OpenAI@10.11.0
+#:package Microsoft.Agents.AI@1.28.0
+#:property PublishAot=false
 
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Extensions.AI.OpenAI@10.*-*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-
-using System.ClientModel;
 using System.ComponentModel;
 
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
 
-using OpenAI;
+using Azure.AI.Projects;
+using Azure.Identity;
 
 // ============================================================================
 // AGENTIC DESIGN PRINCIPLES DEMONSTRATION
@@ -57,18 +58,17 @@ static string SaveUserPreference(
     return $"Preference saved: {preferenceType} is now set to '{preferenceValue}'. I will remember this for future suggestions.";
 }
 
-// Extract configuration from environment variables
-var github_endpoint = Environment.GetEnvironmentVariable("GH_ENDPOINT") ?? "https://models.github.ai/inference";
-var github_model_id = Environment.GetEnvironmentVariable("GH_MODEL_ID") ?? "openai/gpt-5-mini";
-var github_token = Environment.GetEnvironmentVariable("GH_TOKEN") ?? throw new InvalidOperationException("GH_TOKEN is not set.");
+// Use the Microsoft Foundry project endpoint, not the resource or deployment URL.
+var projectEndpoint = Environment.GetEnvironmentVariable("AZURE_AI_PROJECT_ENDPOINT")
+    ?? throw new InvalidOperationException("AZURE_AI_PROJECT_ENDPOINT is not set.");
+var deployment = Environment.GetEnvironmentVariable("AZURE_AI_MODEL_DEPLOYMENT_NAME")
+    ?? throw new InvalidOperationException("AZURE_AI_MODEL_DEPLOYMENT_NAME is not set.");
 
-// Configure OpenAI Client Options
-var openAIOptions = new OpenAIClientOptions()
-{
-    Endpoint = new Uri(github_endpoint)
-};
-
-var openAIClient = new OpenAIClient(new ApiKeyCredential(github_token), openAIOptions);
+var project = new AIProjectClient(new Uri(projectEndpoint), new AzureCliCredential());
+// The pinned SDKs mark the Responses adapters experimental.
+#pragma warning disable AAIP002, OPENAI001
+var chatClient = project.ProjectOpenAIClient.GetProjectResponsesClientForModel(deployment).AsIChatClient(deployment);
+#pragma warning restore AAIP002, OPENAI001
 
 // Agent Identity
 var AGENT_NAME = "TravelAgent";
@@ -115,10 +115,8 @@ What kind of trip would you like me to help you plan today?"
 """;
 
 // Create AI Agent with Design Principles
-AIAgent agent = openAIClient
-    .GetChatClient(github_model_id)
-    .AsIChatClient()
-    .CreateAIAgent(
+AIAgent agent = chatClient
+    .AsAIAgent(
         name: AGENT_NAME,
         instructions: AGENT_INSTRUCTIONS,
         tools: [
@@ -127,8 +125,8 @@ AIAgent agent = openAIClient
         ]
     );
 
-// Create Conversation Thread for Context Management
-AgentThread thread = agent.GetNewThread();
+// Create Conversation Session for Context Management
+var session = await agent.CreateSessionAsync();
 
 // ============================================================================
 // DEMONSTRATION: Start with "Hello" to trigger the greeting (Issue #402 fix)
@@ -137,7 +135,7 @@ Console.WriteLine("=== Demonstrating Agentic Design Principles ===\n");
 Console.WriteLine("User: Hello\n");
 Console.WriteLine("Agent Response:");
 
-await foreach (var update in agent.RunStreamingAsync("Hello", thread))
+await foreach (var update in agent.RunStreamingAsync("Hello", session))
 {
     await Task.Delay(10);
     Console.Write(update);
@@ -152,7 +150,7 @@ Console.WriteLine("---");
 Console.WriteLine("User: I prefer luxury travel and cultural experiences.\n");
 Console.WriteLine("Agent Response:");
 
-await foreach (var update in agent.RunStreamingAsync("I prefer luxury travel and cultural experiences.", thread))
+await foreach (var update in agent.RunStreamingAsync("I prefer luxury travel and cultural experiences.", session))
 {
     await Task.Delay(10);
     Console.Write(update);
@@ -167,7 +165,7 @@ Console.WriteLine("---");
 Console.WriteLine("User: Suggest a destination for me.\n");
 Console.WriteLine("Agent Response:");
 
-await foreach (var update in agent.RunStreamingAsync("Suggest a destination for me.", thread))
+await foreach (var update in agent.RunStreamingAsync("Suggest a destination for me.", session))
 {
     await Task.Delay(10);
     Console.Write(update);

@@ -1,146 +1,144 @@
-[![Ako navrhnúť dobrých AI agentov](../../../translated_images/sk/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
+[![Ako navrhovať dobrých AI agentov](../../../translated_images/sk/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
 
-> _(Kliknite na obrázok vyššie pre zobrazenie videa tejto lekcie)_
+> _(Kliknutím na obrázok vyššie si pozriete video k tejto lekcii)_
 
-# Dizajnový vzor používania nástrojov
+# Návrhový vzor používania nástrojov
 
-Nástroje sú zaujímavé, pretože umožňujú AI agentom mať širší rozsah schopností. Namiesto toho, aby mal agent obmedzený súbor akcií, ktoré môže vykonať, pridaním nástroja môže agent teraz vykonávať širokú škálu akcií. V tejto kapitole sa pozrieme na dizajnový vzor používania nástrojov, ktorý popisuje, ako môžu AI agenti používať konkrétne nástroje na dosiahnutie svojich cieľov.
+Nástroje sú zaujímavé tým, že rozširujú schopnosti AI agentov. Namiesto obmedzenej množiny akcií môže agent po pridaní nástroja vykonávať širokú škálu činností. V tejto kapitole sa pozrieme na návrhový vzor používania nástrojov, ktorý opisuje, ako môžu AI agenti používať konkrétne nástroje na dosiahnutie svojich cieľov.
 
 ## Úvod
 
 V tejto lekcii sa pokúsime odpovedať na nasledujúce otázky:
 
-- Čo je dizajnový vzor používania nástrojov?
-- Na aké prípady použitia ho možno aplikovať?
-- Aké prvky/stavebné bloky sú potrebné na implementáciu tohto dizajnového vzoru?
-- Aké sú špeciálne úvahy pri používaní dizajnového vzoru používania nástrojov na vytváranie dôveryhodných AI agentov?
+- Čo je návrhový vzor používania nástrojov?
+- Na aké prípady použitia ho možno uplatniť?
+- Aké prvky/stavebné bloky sú potrebné na implementáciu návrhového vzoru?
+- Čo treba osobitne zohľadniť pri používaní návrhového vzoru používania nástrojov na tvorbu dôveryhodných AI agentov?
 
-## Ciele učenia
+## Vzdelávacie ciele
 
-Po dokončení tejto lekcie budete schopní:
+Po dokončení tejto lekcie budete vedieť:
 
-- Definovať dizajnový vzor používania nástrojov a jeho účel.
-- Identifikovať prípady použitia, kde je dizajnový vzor používania nástrojov aplikovateľný.
-- Pochopiť kľúčové prvky potrebné na implementáciu vzoru.
-- Uvedomiť si úvahy na zabezpečenie dôveryhodnosti AI agentov používajúcich tento dizajnový vzor.
+- Definovať návrhový vzor používania nástrojov a jeho účel.
+- Identifikovať prípady použitia, v ktorých možno návrhový vzor používania nástrojov uplatniť.
+- Porozumieť kľúčovým prvkom potrebným na implementáciu návrhového vzoru.
+- Rozpoznať, čo treba zohľadniť pri zabezpečovaní dôveryhodnosti AI agentov používajúcich tento návrhový vzor.
 
-## Čo je dizajnový vzor používania nástrojov?
+## Čo je návrhový vzor používania nástrojov?
 
-**Dizajnový vzor používania nástrojov** sa zameriava na to, aby LLM mali schopnosť interagovať s externými nástrojmi na dosiahnutie konkrétnych cieľov. Nástroje sú kód, ktorý môže agent spustiť na vykonanie akcií. Nástroj môže byť jednoduchá funkcia, ako napríklad kalkulačka, alebo volanie API na službu tretej strany, napríklad vyhľadávanie cien akcií alebo predpoveď počasia. V kontexte AI agentov sú nástroje navrhnuté tak, aby ich agenti vykonávali v reakcii na **funkčné volania generované modelom**.
+Návrhový vzor **používania nástrojov** sa zameriava na to, aby veľké jazykové modely mohli interagovať s externými nástrojmi a dosahovať konkrétne ciele. Nástroje sú kód, ktorý agent môže spustiť na vykonanie akcií. Nástrojom môže byť jednoduchá funkcia, napríklad kalkulačka, alebo volanie API služby tretej strany, napríklad na zistenie ceny akcií či predpovede počasia. V kontexte AI agentov sú nástroje navrhnuté tak, aby ich agenti spúšťali v reakcii na **volania funkcií vytvorené modelom**.
 
-## Na aké prípady použitia ho možno aplikovať?
+## Na aké prípady použitia ho možno uplatniť?
 
-AI agenti môžu využiť nástroje na dokončenie zložitých úloh, získavanie informácií alebo prijímanie rozhodnutí. Dizajnový vzor používania nástrojov sa často používa v scenároch vyžadujúcich dynamickú interakciu s externými systémami, ako napríklad databázy, webové služby alebo interpretery kódu. Táto schopnosť je užitočná pri rôznych prípadoch použitia vrátane:
+AI agenti môžu využívať nástroje na vykonávanie zložitých úloh, získavanie informácií alebo rozhodovanie. Návrhový vzor používania nástrojov sa často používa v scenároch vyžadujúcich dynamickú interakciu s externými systémami, ako sú databázy, webové služby alebo interpretery kódu. Táto schopnosť je užitočná pri rôznych prípadoch použitia vrátane:
 
-- **Dynamické získavanie informácií:** Agent môže dotazovať externé API alebo databázy na získanie aktuálnych údajov (napr. dotazovanie SQLite databázy na analýzu dát, získavanie cien akcií alebo informácií o počasí).
-- **Spúšťanie a interpretácia kódu:** Agent môže spustiť kód alebo skripty na riešenie matematických problémov, generovanie reportov alebo vykonávanie simulácií.
-- **Automatizácia pracovných tokov:** Automatizácia opakujúcich sa alebo viacstupňových pracovných tokov integráciou nástrojov ako plánovače úloh, e-mailové služby alebo dátové pipeline.
-- **Zákaznícka podpora:** Agent môže interagovať so systémami CRM, platformami na spravovanie lístkov alebo znalosťovými databázami na riešenie požiadaviek používateľov.
-- **Generovanie a úprava obsahu:** Agent môže využiť nástroje ako kontrolóri gramatiky, zhrňovače textov alebo hodnotiace nástroje bezpečnosti obsahu na pomoc pri tvorbe obsahu.
+- **Dynamické získavanie informácií:** Agenti sa môžu dotazovať externých API alebo databáz a získavať aktuálne údaje (napr. získavanie údajov z databázy SQLite na analýzu alebo získavanie cien akcií či informácií o počasí).
+- **Vykonávanie a interpretácia kódu:** Agenti môžu spúšťať kód alebo skripty na riešenie matematických problémov, vytváranie správ alebo vykonávanie simulácií.
+- **Automatizácia pracovných postupov:** Automatizácia opakovaných alebo viackrokových pracovných postupov integráciou nástrojov, ako sú plánovače úloh, e-mailové služby alebo dátové kanály.
+- **Zákaznícka podpora:** Agenti môžu interagovať so systémami CRM, platformami na správu požiadaviek alebo znalostnými bázami a riešiť otázky používateľov.
+- **Tvorba a úprava obsahu:** Agenti môžu pri tvorbe obsahu využívať nástroje, ako sú kontrolátory gramatiky, nástroje na sumarizáciu textu alebo nástroje na hodnotenie bezpečnosti obsahu.
 
-## Aké prvky/stavebné bloky sú potrebné na implementáciu dizajnového vzoru používania nástrojov?
+## Aké prvky/stavebné bloky sú potrebné na implementáciu návrhového vzoru používania nástrojov?
 
-Tieto stavebné bloky umožňujú AI agentovi vykonávať širokú škálu úloh. Pozrime sa na kľúčové prvky potrebné na implementáciu dizajnového vzoru používania nástrojov:
+Tieto stavebné bloky umožňujú AI agentovi vykonávať širokú škálu úloh. Pozrime sa na kľúčové prvky potrebné na implementáciu návrhového vzoru používania nástrojov:
 
-- **Schémy funkcií/nástrojov**: Detailné definície dostupných nástrojov vrátane názvu funkcie, účelu, požadovaných parametrov a očakávaných výstupov. Tieto schémy umožňujú LLM pochopiť, aké nástroje sú dostupné a ako zostaviť platné požiadavky.
+- **Schémy funkcií/nástrojov**: Podrobné definície dostupných nástrojov vrátane názvu funkcie, účelu, požadovaných parametrov a očakávaných výstupov. Tieto schémy umožňujú modelu LLM pochopiť, aké nástroje sú dostupné a ako vytvárať platné požiadavky.
 
-- **Logika vykonávania funkcií**: Určuje, ako a kedy sa nástroje volajú na základe zámeru používateľa a kontextu konverzácie. Toto môže zahŕňať moduly plánovača, mechanizmy smerovania alebo podmienené toky, ktoré dynamicky určujú použitie nástrojov.
+- **Logika vykonávania funkcií**: Určuje, ako a kedy sa nástroje volajú na základe zámeru používateľa a kontextu konverzácie. Môže zahŕňať plánovacie moduly, smerovacie mechanizmy alebo podmienené postupy, ktoré dynamicky určujú použitie nástrojov.
 
-- **Systém spracovania správ**: Komponenty spravujúce konverzačný tok medzi vstupmi používateľa, odpoveďami LLM, volaniami nástrojov a výstupmi nástrojov.
+- **Systém spracovania správ**: Komponenty, ktoré riadia tok konverzácie medzi vstupmi používateľa, odpoveďami modelu LLM, volaniami nástrojov a ich výstupmi.
 
-- **Rámec integrácie nástrojov**: Infraštuktúra, ktorá prepája agenta s rôznymi nástrojmi, či už ide o jednoduché funkcie alebo komplexné externé služby.
+- **Rámec na integráciu nástrojov**: Infraštruktúra, ktorá prepája agenta s rôznymi nástrojmi, či už ide o jednoduché funkcie alebo zložité externé služby.
 
-- **Spracovanie chýb a validácia**: Mechanizmy na spracovanie zlyhaní pri vykonávaní nástroja, validáciu parametrov a riadenie neočakávaných odpovedí.
+- **Spracovanie chýb a validácia**: Mechanizmy na spracovanie zlyhaní pri vykonávaní nástrojov, overovanie parametrov a spracovanie neočakávaných odpovedí.
 
-- **Správa stavu**: Sleduje kontext konverzácie, predchádzajúce interakcie s nástrojmi a perzistentné dáta, aby bola zabezpečená konzistencia počas viackrokových interakcií.
+- **Správa stavu**: Sleduje kontext konverzácie, predchádzajúce interakcie s nástrojmi a trvalé údaje, aby zabezpečila konzistentnosť vo viackolových interakciách.
 
-Ďalej sa pozrieme podrobnejšie na volanie funkcií/nástrojov.
+Ďalej sa podrobnejšie pozrieme na volanie funkcií/nástrojov.
  
-### Volanie funkcie/nástroja
+### Volanie funkcií/nástrojov
 
-Volanie funkcie je primárny spôsob, ako umožniť veľkým jazykovým modelom (LLM) interagovať s nástrojmi. Často uvidíte, že 'Funkcia' a 'Nástroj' sa používajú zameniteľne, pretože 'funkcie' (bloky opakovane použiteľného kódu) sú 'nástroje', ktoré agenti používajú na vykonanie úloh. Aby mohol byť kód funkcie spustený, LLM musí porovnať požiadavku používateľa s popisom funkcie. Na to sa odošle schéma obsahujúca popisy všetkých dostupných funkcií do LLM. LLM následne vyberie najvhodnejšiu funkciu pre úlohu a vráti jej názov a argumenty. Vybraná funkcia sa zavolá, jej odpoveď sa pošle späť do LLM, ktoré použije informácie na odpoveď na požiadavku používateľa.
+Volanie funkcií je hlavný spôsob, akým umožňujeme veľkým jazykovým modelom (LLM) interagovať s nástrojmi. Pojmy „funkcia“ a „nástroj“ sa často používajú zameniteľne, pretože „funkcie“ (bloky opakovane použiteľného kódu) sú „nástroje“, ktoré agenti používajú na vykonávanie úloh. Aby bolo možné spustiť kód funkcie, model LLM musí porovnať požiadavku používateľa s opisom funkcie. Na tento účel sa modelu LLM odošle schéma obsahujúca opisy všetkých dostupných funkcií. Model LLM potom vyberie najvhodnejšiu funkciu pre danú úlohu a vráti jej názov a argumenty. Vybraná funkcia sa zavolá a jej odpoveď sa odošle späť modelu LLM, ktorý tieto informácie použije na odpoveď na požiadavku používateľa.
 
-Pre vývojárov, ktorí chcú implementovať volanie funkcií pre agentov, budete potrebovať:
+Na implementáciu volania funkcií pre agentov budú vývojári potrebovať:
 
-1. LLM model, ktorý podporuje volanie funkcií
-2. Schému obsahujúcu popisy funkcií
-3. Kód pre každú opísanú funkciu
+1. Model LLM, ktorý podporuje volanie funkcií
+2. Schému obsahujúcu opisy funkcií
+3. Kód každej opísanej funkcie
 
-Použime príklad získania aktuálneho času v meste na ilustráciu:
+Ako príklad použijeme zistenie aktuálneho času v meste:
 
-1. **Inicializujte LLM, ktorý podporuje volanie funkcií:**
+1. **Inicializujte model LLM, ktorý podporuje volanie funkcií:**
 
-    Nie všetky modely podporujú volanie funkcií, preto je dôležité overiť, že LLM, ktorý používate, to podporuje. <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> podporuje volanie funkcií. Môžeme začať inicializáciou Azure OpenAI klienta. 
+    Nie všetky modely podporujú volanie funkcií, preto je dôležité overiť, či ho váš model LLM podporuje.     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> podporuje volanie funkcií. Začneme inicializáciou klienta OpenAI pre rozhranie **Responses API** (stabilný koncový bod `/openai/v1/` — bez potreby `api_version` parametra). 
 
     ```python
-    # Inicializujte klienta Azure OpenAI
-    client = AzureOpenAI(
-        azure_endpoint = os.getenv("AZURE_AI_PROJECT_ENDPOINT"), 
-        api_key=os.getenv("AZURE_OPENAI_API_KEY"),  
-        api_version="2024-05-01-preview"
+    # Initialize the OpenAI client for Azure OpenAI (Responses API, v1 endpoint)
+    client = OpenAI(
+        base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/",
+        api_key=os.environ["AZURE_OPENAI_API_KEY"],
     )
+    deployment_name = os.environ["AZURE_OPENAI_DEPLOYMENT"]
     ```
 
 1. **Vytvorte schému funkcie**:
 
-    Ďalej definujeme JSON schému, ktorá obsahuje názov funkcie, popis toho, čo funkcia robí, a názvy a popisy parametrov funkcie.
-    Následne túto schému odovzdáme klientovi vytvorenému vyššie spolu s požiadavkou používateľa na získanie času v San Franciscu. Dôležité je poznamenať, že sa vracia **volanie nástroja**, **nie** konečná odpoveď na otázku. Ako bolo spomenuté vyššie, LLM vráti názov funkcie, ktorú si vybral pre úlohu, a argumenty, ktoré do nej budú predané.
+    Ďalej definujeme schému JSON, ktorá obsahuje názov funkcie, opis jej činnosti a názvy a opisy jej parametrov.
+    Túto schému potom odovzdáme predtým vytvorenému klientovi spolu s požiadavkou používateľa na zistenie času v San Franciscu. Dôležité je, že sa vráti **volanie nástroja** a **nie** konečná odpoveď na otázku. Ako už bolo spomenuté, model LLM vráti názov funkcie, ktorú vybral pre danú úlohu, a argumenty, ktoré sa jej odovzdajú.
 
     ```python
-    # Popis funkcie pre model na prečítanie
+    # Function description for the model to read (Responses API flat tool format)
     tools = [
         {
             "type": "function",
-            "function": {
-                "name": "get_current_time",
-                "description": "Get the current time in a given location",
-                "parameters": {
-                    "type": "object",
-                    "properties": {
-                        "location": {
-                            "type": "string",
-                            "description": "The city name, e.g. San Francisco",
-                        },
+            "name": "get_current_time",
+            "description": "Get the current time in a given location",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "location": {
+                        "type": "string",
+                        "description": "The city name, e.g. San Francisco",
                     },
-                    "required": ["location"],
                 },
-            }
+                "required": ["location"],
+            },
         }
     ]
     ```
    
     ```python
   
-    # Počiatočná správa používateľa
-    messages = [{"role": "user", "content": "What's the current time in San Francisco"}] 
-  
-    # Prvý volanie API: Požiadajte model, aby použil funkciu
-      response = client.chat.completions.create(
-          model=deployment_name,
-          messages=messages,
-          tools=tools,
-          tool_choice="auto",
-      )
-  
-      # Spracovanie odpovede modelu
-      response_message = response.choices[0].message
-      messages.append(response_message)
-  
-      print("Model's response:")  
+    # Initial user message
+    messages = [{"role": "user", "content": "What's the current time in San Francisco"}]
 
-      print(response_message)
+    # First API call: Ask the model to use the function
+    response = client.responses.create(
+        model=deployment_name,
+        input=messages,
+        tools=tools,
+        tool_choice="auto",
+        store=False,
+    )
+
+    # The Responses API returns tool calls as function_call items in response.output.
+    # Append them to the conversation so the model has full context on the next turn.
+    messages += response.output
+
+    print("Model's response:")
+    print(response.output)
   
     ```
 
     ```bash
     Model's response:
-    ChatCompletionMessage(content=None, role='assistant', function_call=None, tool_calls=[ChatCompletionMessageToolCall(id='call_pOsKdUlqvdyttYB67MOj434b', function=Function(arguments='{"location":"San Francisco"}', name='get_current_time'), type='function')])
+    [ResponseFunctionToolCall(arguments='{"location":"San Francisco"}', call_id='call_pOsKdUlqvdyttYB67MOj434b', name='get_current_time', type='function_call')]
     ```
   
 1. **Kód funkcie potrebný na vykonanie úlohy:**
 
-    Teraz, keď LLM vybral funkciu, ktorá má byť spustená, musí byť implementovaný a vykonaný kód, ktorý úlohu vykoná.
-    Môžeme implementovať kód na získanie aktuálneho času v Pythone. Tiež budeme potrebovať napísať kód, ktorý z výstupu `response_message` extrahuje názov a argumenty na získanie konečného výsledku.
+    Keď model LLM vybral funkciu, ktorú treba spustiť, je potrebné implementovať a vykonať kód, ktorý úlohu realizuje.
+    Kód na získanie aktuálneho času môžeme implementovať v jazyku Python. Budeme tiež potrebovať kód na extrahovanie názvu a argumentov z response_message na získanie konečného výsledku.
 
     ```python
       def get_current_time(location):
@@ -162,33 +160,36 @@ Použime príklad získania aktuálneho času v meste na ilustráciu:
     ```
 
      ```python
-     # Spracovať volania funkcií
-      if response_message.tool_calls:
-          for tool_call in response_message.tool_calls:
-              if tool_call.function.name == "get_current_time":
-     
-                  function_args = json.loads(tool_call.function.arguments)
-     
-                  time_response = get_current_time(
-                      location=function_args.get("location")
-                  )
-     
-                  messages.append({
-                      "tool_call_id": tool_call.id,
-                      "role": "tool",
-                      "name": "get_current_time",
-                      "content": time_response,
-                  })
-      else:
-          print("No tool calls were made by the model.")  
-  
-      # Druhý volanie API: Získať konečnú odpoveď od modelu
-      final_response = client.chat.completions.create(
-          model=deployment_name,
-          messages=messages,
-      )
-  
-      return final_response.choices[0].message.content
+    # Handle function calls
+    tool_calls = [item for item in response.output if item.type == "function_call"]
+    if tool_calls:
+        for tool_call in tool_calls:
+            if tool_call.name == "get_current_time":
+
+                function_args = json.loads(tool_call.arguments)
+
+                time_response = get_current_time(
+                    location=function_args.get("location")
+                )
+
+                # Return the tool result as a function_call_output item
+                messages.append({
+                    "type": "function_call_output",
+                    "call_id": tool_call.call_id,
+                    "output": time_response,
+                })
+    else:
+        print("No tool calls were made by the model.")
+
+    # Second API call: Get the final response from the model
+    final_response = client.responses.create(
+        model=deployment_name,
+        input=messages,
+        tools=tools,
+        store=False,
+    )
+
+    return final_response.output_text
      ```
 
      ```bash
@@ -197,134 +198,140 @@ Použime príklad získania aktuálneho času v meste na ilustráciu:
       The current time in San Francisco is 09:24 AM.
      ```
 
-Volanie funkcie je jadrom väčšiny, ak nie všetkých, dizajnov používania nástrojov agentov, avšak jeho implementácia od nuly môže byť niekedy náročná.
-Ako sme sa naučili v [Lekcii 2](../../../02-explore-agentic-frameworks), agentné rámce nám poskytujú predpripravené stavebné bloky na implementáciu používania nástrojov.
+Volanie funkcií je základom väčšiny, ak nie všetkých návrhov používania nástrojov agentmi, jeho implementácia od základov však môže byť náročná.
+Ako sme sa dozvedeli v [lekcii 2](../../../02-explore-agentic-frameworks) rámce pre agentov nám poskytujú vopred pripravené stavebné bloky na implementáciu používania nástrojov.
  
-## Príklady používania nástrojov s agentnými rámcami
+## Príklady používania nástrojov s rámcami pre agentov
 
-Tu je niekoľko príkladov, ako môžete implementovať dizajnový vzor používania nástrojov pomocou rôznych agentných rámcov:
+Tu je niekoľko príkladov implementácie návrhového vzoru používania nástrojov pomocou rôznych rámcov pre agentov:
 
 ### Microsoft Agent Framework
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agent Framework</a> je open-source AI rámec na tvorbu AI agentov. Zjednodušuje proces používania volania funkcií umožnením definovať nástroje ako Python funkcie s dekorátorom `@tool`. Rámec rieši komunikáciu medzi modelom a vašim kódom. Tiež poskytuje prístup k predpripraveným nástrojom, ako File Search a Code Interpreter, cez `AzureAIProjectAgentProvider`.
+<a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a> je open-source rámec AI na tvorbu AI agentov. Zjednodušuje používanie volania funkcií tým, že umožňuje definovať nástroje ako funkcie v jazyku Python s dekorátorom `@tool` Rámec zabezpečuje obojsmernú komunikáciu medzi modelom a vaším kódom. Poskytuje tiež prístup k vopred pripraveným nástrojom, ako sú File Search a Code Interpreter, prostredníctvom `FoundryChatClient`.
 
-Nasledujúci diagram ilustruje proces volania funkcie s Microsoft Agent Framework:
+Nasledujúci diagram znázorňuje proces volania funkcií v rámci Microsoft Agent Framework:
 
-![function calling](../../../translated_images/sk/functioncalling-diagram.a84006fc287f6014.webp)
+![volanie funkcií](../../../translated_images/sk/functioncalling-diagram.a84006fc287f6014.webp)
 
-V Microsoft Agent Framework sú nástroje definované ako dekorované funkcie. Môžeme previesť funkciu `get_current_time`, ktorú sme videli skôr, na nástroj použitím dekorátora `@tool`. Rámec automaticky serializuje funkciu a jej parametre, čím vytvorí schému na odoslanie do LLM.
+V rámci Microsoft Agent Framework sú nástroje definované ako funkcie s dekorátorom. Funkciu `get_current_time` ktorú sme videli skôr, môžeme zmeniť na nástroj pomocou dekorátora `@tool` Rámec automaticky serializuje funkciu a jej parametre a vytvorí schému na odoslanie modelu LLM.
 
 ```python
+import os
 from agent_framework import tool
-from agent_framework.azure import AzureAIProjectAgentProvider
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-@tool
+@tool(approval_mode="never_require")
 def get_current_time(location: str) -> str:
     """Get the current time for a given location"""
     ...
 
-# Vytvorte klienta
-provider = AzureAIProjectAgentProvider(credential=AzureCliCredential())
+# Create the client
+provider = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
 
-# Vytvorte agenta a spustite nástroj
-agent = await provider.create_agent(name="TimeAgent", instructions="Use available tools to answer questions.", tools=get_current_time)
+# Create an agent and run with the tool
+agent = provider.as_agent(name="TimeAgent", instructions="Use available tools to answer questions.", tools=get_current_time)
 response = await agent.run("What time is it?")
 ```
-  
-### Azure AI Agent Service
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Azure AI Agent Service</a> je novší agentný rámec navrhnutý tak, aby umožnil vývojárom bezpečne vytvárať, nasadzovať a škálovať kvalitných a rozšíriteľných AI agentov bez potreby spravovať základné výpočtové a úložné zdroje. Je obzvlášť užitočný pre podnikové aplikácie, pretože je to plne spravovaná služba s podnikovej úrovne zabezpečením.
+#### Nástroje zo servera MCP
 
-V porovnaní s vývojom priamo cez LLM API poskytuje Azure AI Agent Service niekoľko výhod, vrátane:
+Nástroje nemusia byť funkciami vo vašom vlastnom kóde. Server podporujúci Model Context Protocol (MCP, ktorému sa venuje [lekcia 11](../11-agentic-protocols/README.md)) publikuje svoje nástroje spolu s ich schémami a rámec ich dokáže načítať rovnakým spôsobom, akým serializuje funkciu s dekorátorom. `MCPStreamableHTTPTool` sa k takémuto serveru pripája cez HTTP, načíta schémy nástrojov a ponúkne ich modelu spolu s lokálnymi nástrojmi.
 
-- Automatické volanie nástrojov – nie je potrebné parsovať volanie nástroja, spúšťať nástroj a spracovávať odpoveď; toto je všetko teraz riešené na strane servera
-- Bezpečne spravované dáta – namiesto správy vlastného stavu konverzácie môžete spoľahnúť na vlákna (threads) na ukladanie všetkých potrebných informácií
-- Nástroje pripravené na použitie – nástroje, ktoré môžete použiť na interakciu s vašimi dátovými zdrojmi, ako sú Bing, Azure AI Search a Azure Functions.
+Príklad nižšie používa server na vyhľadávanie na webe, ktorý prevádzkuje <a href="https://keenable.ai" target="_blank">Keenable</a>. Možno ho používať bezplatne bez účtu alebo kľúča API (počet požiadaviek je obmedzený podľa IP adresy), takže potrebujete len prihlasovacie údaje pre svoj model. Rovnako ako pri každom vzdialenom nástroji sa dotazy vytvorené modelom odosielajú tomuto serveru.
 
-Nástroje dostupné v Azure AI Agent Service možno rozdeliť do dvoch kategórií:
+```python
+from agent_framework import MCPStreamableHTTPTool
 
-1. Nástroje poznatkov:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/bing-grounding?tabs=python&pivots=overview" target="_blank">Zakotvenie cez Bing Search</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/file-search?tabs=python&pivots=overview" target="_blank">File Search</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-ai-search?tabs=azurecli%2Cpython&pivots=overview-azure-ai-search" target="_blank">Azure AI Search</a>
-
-2. Akčné nástroje:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/function-calling?tabs=python&pivots=overview" target="_blank">Volanie funkcií</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/code-interpreter?tabs=python&pivots=overview" target="_blank">Code Interpreter</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/openapi-spec?tabs=python&pivots=overview" target="_blank">Nástroje definované OpenAPI</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-functions?pivots=overview" target="_blank">Azure Functions</a>
-
-Agent Service nám umožňuje používať tieto nástroje spoločne ako `toolset`. Tiež využíva `threads`, ktoré sledujú históriu správ zo špecifickej konverzácie.
-
-Predstavte si, že ste predajný agent v spoločnosti Contoso. Chcete vyvinúť konverzačného agenta, ktorý bude odpovedať na otázky o vašich predajných dátach.
-
-Nasledujúci obrázok ilustruje, ako by ste mohli použiť Azure AI Agent Service na analýzu vašich predajných dát:
-
-![Agentic Service In Action](../../../translated_images/sk/agent-service-in-action.34fb465c9a84659e.webp)
-
-Na použitie ktoréhokoľvek z týchto nástrojov so službou môžeme vytvoriť klienta a definovať nástroj alebo sadu nástrojov. Na praktickú implementáciu môžeme použiť nasledujúci Python kód. LLM bude schopný pozrieť sa na sadu nástrojov a rozhodnúť, či použiť používateľom vytvorenú funkciu `fetch_sales_data_using_sqlite_query` alebo predpripravený Code Interpreter v závislosti od požiadavky používateľa.
-
-```python 
-import os
-from azure.ai.projects import AIProjectClient
-from azure.identity import DefaultAzureCredential
-from fetch_sales_data_functions import fetch_sales_data_using_sqlite_query # funkcia fetch_sales_data_using_sqlite_query, ktorú možno nájsť v súbore fetch_sales_data_functions.py.
-from azure.ai.projects.models import ToolSet, FunctionTool, CodeInterpreterTool
-
-project_client = AIProjectClient.from_connection_string(
-    credential=DefaultAzureCredential(),
-    conn_str=os.environ["PROJECT_CONNECTION_STRING"],
+web_search = MCPStreamableHTTPTool(
+    name="Keenable web search",
+    url="https://api.keenable.ai/mcp",
 )
 
-# Inicializovať súpravu nástrojov
-toolset = ToolSet()
-
-# Inicializovať agenta na volanie funkcií s funkciou fetch_sales_data_using_sqlite_query a pridať ju do súpravy nástrojov
-fetch_data_function = FunctionTool(fetch_sales_data_using_sqlite_query)
-toolset.add(fetch_data_function)
-
-# Inicializovať nástroj Kódový interpret a pridať ho do súpravy nástrojov.
-code_interpreter = code_interpreter = CodeInterpreterTool()
-toolset.add(code_interpreter)
-
-agent = project_client.agents.create_agent(
-    model="gpt-4o-mini", name="my-agent", instructions="You are helpful agent", 
-    toolset=toolset
-)
+# Connecting loads the server's tool schemas; the agent decides when to call them
+async with web_search:
+    agent = provider.as_agent(
+        name="ResearchAgent",
+        instructions="Use available tools to answer questions.",
+        tools=[web_search],
+    )
+    response = await agent.run("What is new in the latest Python release?")
+    print(response.text)
 ```
 
-## Aké sú špeciálne úvahy pri používaní dizajnového vzoru používania nástrojov na vytváranie dôveryhodných AI agentov?
+Server publikuje dva nástroje, `search_web_pages` a `fetch_page_content`. Keď otázka vyžaduje aktuálne informácie, model zavolá `search_web_pages`, získa názvy, URL adresy a úryvky textu a na ich základe vytvorí odpoveď. Ide o rovnaký cyklus ako v príklade `get_current_time` uvedenom vyššie.
+  
+### Microsoft Foundry Agent Service
 
-Bežnou obavou pri dynamicky generovanom SQL od LLM je bezpečnosť, najmä riziko SQL injection alebo škodlivých akcií, ako je zmazanie alebo manipulácia s databázou. Aj keď sú tieto obavy oprávnené, dajú sa efektívne zmierniť správnym nastavením prístupových oprávnení do databázy. Pre väčšinu databáz to znamená nastavenie databázy ako len na čítanie. Pre databázové služby ako PostgreSQL alebo Azure SQL by mala byť aplikácii pridelená rola s právami na čítanie (SELECT).
+[Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) je spravovaná služba, nie ďalší rámec pre agentov. Záleží na tom, kde sa nástroj vykonáva: Foundry vykonáva hostované nástroje, ako je Code Interpreter, zatiaľ čo vlastné volanie funkcie musí vykonať vaša aplikácia a vrátiť jeho výsledok. Konverzácia môže uchovávať históriu jednotlivých interakcií; klasické API thread/run nie je potrebné.
 
-Spustenie aplikácie v bezpečnom prostredí ešte viac zvyšuje ochranu. V podnikových scenároch sa zvyčajne extrahujú a transformujú dáta z operačných systémov do databázy alebo dátového skladu len na čítanie s používateľsky priateľskou schémou. Tento prístup zabezpečuje, že dáta sú bezpečné, optimalizované pre výkon a dostupnosť a aplikácia má obmedzený prístup len na čítanie.
+Predstavte si obchodného analytika v spoločnosti Contoso. Lokálna funkcia by mohla získať schválené údaje o predaji. Hostovaný nástroj by ich následne mohol analyzovať bez spúšťania kódu vytvoreného modelom na pracovnej stanici analytika.
 
-## Ukážkové kódy
+![Agentická služba v praxi](../../../translated_images/sk/agent-service-in-action.34fb465c9a84659e.webp)
+
+Nasledujúci príklad izoluje krok analýzy pomocou syntetických údajov. Volá projektové Responses API priamo, bez vytvorenia trvalého agenta. [Code Interpreter](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/code-interpreter) vyžaduje podporovaný model a región a môže byť spoplatnený samostatným poplatkom za kontajner. Pre notebook k tejto lekcii **nie je** potrebný.
+
+```python
+import os
+
+from azure.ai.projects import AIProjectClient
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
+
+load_dotenv()
+credential = AzureCliCredential(tenant_id=os.getenv("AZURE_TENANT_ID") or "")
+with AIProjectClient(endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"], credential=credential) as project:
+    with project.get_openai_client() as client:
+        response = client.responses.create(
+            model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+            tools=[{"type": "code_interpreter", "container": {"type": "auto"}}],
+            input="Use Python to calculate the mean of these quarterly sales figures: 120, 135, 128, 157.",
+        )
+        print(response.output_text)
+```
+
+## Čo treba osobitne zohľadniť pri používaní návrhového vzoru používania nástrojov na tvorbu dôveryhodných AI agentov?
+
+Častou obavou pri SQL dynamicky generovanom modelmi LLM je bezpečnosť, najmä riziko útoku SQL injection alebo škodlivých činností, ako je odstránenie databázy alebo neoprávnená manipulácia s ňou. Hoci sú tieto obavy oprávnené, možno ich účinne zmierniť správnym nastavením prístupových oprávnení k databáze. Vo väčšine databáz to znamená nastaviť prístup iba na čítanie. V databázových službách, ako sú PostgreSQL alebo Azure SQL, by sa mala aplikácii priradiť rola iba na čítanie (SELECT) s príslušným oprávnením.
+
+Spustenie aplikácie v bezpečnom prostredí ďalej zvyšuje ochranu. V podnikových scenároch sa údaje zvyčajne extrahujú a transformujú z prevádzkových systémov do databázy alebo dátového skladu iba na čítanie s používateľsky prívetivou schémou. Tento prístup zabezpečuje, že údaje sú chránené a optimalizované z hľadiska výkonu a dostupnosti a že aplikácia má obmedzený prístup iba na čítanie.
+
+## Ukážkový kód
+
+Dokončite [nastavenie notebooku Foundry](../00-course-setup/README.md#verify-your-setup). Notebook v jazyku Python používa lokálne funkcie nástrojov; nepotrebuje vzdialený server nástrojov ani kľúč API modelu.
 
 - Python: [Agent Framework](./code_samples/04-python-agent-framework.ipynb)
 - .NET: [Agent Framework](./code_samples/04-dotnet-agent-framework.md)
 
-## Máte ďalšie otázky o dizajnových vzoroch používania nástrojov?
+## Máte ďalšie otázky o návrhových vzoroch používania nástrojov?
 
-Pridajte sa do [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord), kde sa stretnete s inými študentmi, zúčastníte sa kancelárskych hodín a získate odpovede na vaše otázky o AI agentech.
+Pripojte sa ku komunite [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) kde sa môžete stretnúť s ďalšími študentmi, zúčastniť sa konzultačných hodín a získať odpovede na otázky o AI agentoch.
 
-## Dodatočné zdroje
+## Ďalšie zdroje
 
 - <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Workshop Azure AI Agents Service</a>
-- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Workshop Multi-Agent Contoso Creative Writer</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Prehľad Microsoft Agent Framework</a>
+- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Workshop Contoso Creative Writer Multi-Agent</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Prehľad Microsoft Agent Framework</a>
+
+## Základné overenie funkčnosti tohto agenta (Voliteľné)
+
+Keď sa naučíte nasadzovať agentov v [lekcii 16](../16-deploying-scalable-agents/README.md), môžete základným testom overiť agenta z tejto lekcie `TravelToolAgent` (stále volá svoje nástroje a odpovedá?) pomocou [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json). Pozrite si [`tests/README.md`](../tests/README.md) kde nájdete postup spustenia.
 
 ## Predchádzajúca lekcia
 
-[Porozumenie agentným dizajnovým vzorom](../03-agentic-design-patterns/README.md)
+[Pochopenie návrhových vzorov pre agentov](../03-agentic-design-patterns/README.md)
 
 ## Nasledujúca lekcia
-[Agentic RAG](../05-agentic-rag/README.md)
+
+[Agentické RAG](../05-agentic-rag/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Upozornenie**:
-Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, berte, prosím, na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Originálny dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre dôležité informácie sa odporúča profesionálny ľudský preklad. Neručíme za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

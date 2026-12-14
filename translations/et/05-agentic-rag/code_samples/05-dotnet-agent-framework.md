@@ -1,135 +1,124 @@
-# 🔍 Ettevõtte RAG Azure AI Foundryga (.NET)
+# 🔍 Ettevõtte RAG Microsoft Foundryga (.NET)
 
 ## 📋 Õpieesmärgid
 
-See märkmik näitab, kuidas luua ettevõtte tasemel Retrieval-Augmented Generation (RAG) süsteeme, kasutades Microsoft Agent Frameworki .NET-is koos Azure AI Foundryga. Õpid looma tootmisvalmis agente, kes suudavad dokumente otsida ja pakkuda täpseid, kontekstitundlikke vastuseid koos ettevõtte turvalisuse ja skaleeritavusega.
+Kasutage Microsoft Agent Frameworki ja versioonitud Microsoft Foundry agenti, et vastata reisikindlustuse küsimusele kaasasoleva `document.md`.
 
-**Ettevõtte RAG võimekused, mida ehitad:**
-- 📚 **Dokumendiluure**: Täiustatud dokumenditöötlus Azure AI teenustega
-- 🔍 **Semantiline otsing**: Kõrge jõudlusega vektorotsing koos ettevõtte funktsioonidega
-- 🛡️ **Turvalisuse integreerimine**: Rollipõhine juurdepääs ja andmekaitse mustrid
-- 🏢 **Skaleeritav arhitektuur**: Tootmisvalmis RAG süsteemid koos jälgimisega
+- Laadige dokument üles ja oodake, kuni selle indekseerimine vektorisalves lõpeb.
+- Andke agendile File Searchi tööriist, mille ulatus on piiratud selle salvega.
+- Küsige viidetega vastust. Proovige esitada teemaväline küsimus ja vaadake, kas agent järgib juhist sellest keelduda.
+- Pärast harjutust eemaldage üleslaaditud fail, salv ja agendi versioon.
 
-## 🎯 Ettevõtte RAG arhitektuur
+## 🎯 Ettevõtte RAG-arhitektuur
 
-### Põhilised ettevõtte komponendid
-- **Azure AI Foundry**: Hallatud ettevõtte AI platvorm turvalisuse ja vastavusega
-- **Püsivad agendid**: Oleku säilitamisega agendid, kes haldavad vestluste ajalugu ja konteksti
-- **Vektorite haldamine**: Ettevõtte tasemel dokumentide indekseerimine ja otsing
-- **Identiteedi integreerimine**: Azure AD autentimine ja rollipõhine juurdepääsukontroll
+### Ettevõtte põhilised komponendid
+- **Microsoft Foundry**: Hallatud ettevõtte tehisintellekti platvorm turvalisuse ja vastavusnõuetega
+- **Versioonitud agendid**: Deklaratiivne Foundry agendi määratlus seob File Searchi selle käivituse vektorisalvega
+- **Vektorisalve haldus**: Ettevõttetasemel dokumentide indekseerimine ja otsing
+- **Identiteediintegratsioon**: Microsoft Entra ID autentimine ja rollipõhine juurdepääsukontroll
 
-### .NET-i ettevõtte eelised
-- **Tüübi turvalisus**: Kompileerimise ajal valideerimine RAG operatsioonide ja andmestruktuuride jaoks
-- **Asünkroonne jõudlus**: Mitteblokeeriv dokumenditöötlus ja otsinguprotsessid
-- **Mälu haldamine**: Tõhus ressursside kasutamine suurte dokumendikogude jaoks
-- **Integreerimismustrid**: Natiivne Azure teenuste integreerimine sõltuvuste süstimisega
+### .NETi eelised ettevõtetele
+- **Tüübikindlus**: RAG-toimingute ja andmestruktuuride kompileerimisaegne valideerimine
+- **Asünkroonne jõudlus**: Mitteblokeeriv dokumentide töötlemine ja otsing
+- **Mäluhaldus**: Suurte dokumendikogude ressursside tõhus kasutamine
+- **Integratsioonimustrid**: Azure’i teenuste natiivne integreerimine sõltuvussüstiga
 
 ## 🏗️ Tehniline arhitektuur
 
-### Ettevõtte RAG torujuhe
+### Ettevõtte RAG-konveier
 ```
-Document Upload → Security Validation → Vector Processing → Index Creation
-                      ↓                    ↓                  ↓
-User Query → Authentication → Semantic Search → Context Ranking → AI Response
+Upload document → Index in vector store → Bind store to agent version
+User question → Project Responses API → File Search → Grounded answer
 ```
 
-### Põhilised .NET komponendid
-- **Azure.AI.Agents.Persistent**: Ettevõtte agentide haldamine oleku säilitamisega
-- **Azure.Identity**: Integreeritud autentimine turvaliseks Azure teenuste kasutamiseks
-- **Microsoft.Agents.AI.AzureAI**: Azure'ile optimeeritud agentide raamistik
-- **System.Linq.Async**: Kõrge jõudlusega asünkroonsed LINQ operatsioonid
+### Põhilised .NETi komponendid
+- **Azure.AI.Projects**: Looge versioonitud agent ning hankige projektipõhised failide, vektorisalve ja Responsesi kliendid.
+- **Azure.Identity**: Kasutage `AzureCliCredential` pärast `az login`.
+- **Microsoft Agent Framework**: Kohandage versiooniga seotud Responsesi klient `AIAgent` ja esitage küsimus `AgentSession`.
 
 ## 🔧 Ettevõtte funktsioonid ja eelised
 
-### Turvalisus ja vastavus
-- **Azure AD integreerimine**: Ettevõtte identiteedihaldus ja autentimine
-- **Rollipõhine juurdepääs**: Täpne õiguste haldamine dokumentide ja operatsioonide jaoks
-- **Andmekaitse**: Krüpteerimine nii salvestamisel kui edastamisel tundlike dokumentide jaoks
-- **Auditilogid**: Ulatuslik tegevuste jälgimine vastavusnõuete täitmiseks
+Turvalisuse, skaleerimise ja juurutamise jaotistes kirjeldatakse selle näidise laiendamisega seotud kaalutlusi, mitte demo rakendatud turvameetmeid.
+
+### Turvalisus ja vastavusnõuded
+- **Microsoft Entra ID integratsioon**: Ettevõtte identiteedihaldus ja autentimine
+- **Rollipõhine juurdepääs**: Dokumentidele ja toimingutele juurdepääsu üksikasjalikud õigused
+- **Andmekaitse**: Tundlike dokumentide krüptimine salvestamisel ja edastamisel
+- **Auditilogimine**: Vastavusnõuete täitmiseks vajalik põhjalik tegevuste jälgimine
 
 ### Jõudlus ja skaleeritavus
-- **Ühenduste haldamine**: Tõhus Azure teenuste ühenduste haldamine
-- **Asünkroonne töötlemine**: Mitteblokeerivad operatsioonid suure läbilaskevõimega stsenaariumide jaoks
-- **Vahemälu strateegiad**: Nutikas vahemälu sageli kasutatavate dokumentide jaoks
-- **Koormuse tasakaalustamine**: Hajutatud töötlemine suurte juurutuste jaoks
+- **Ühenduste ühendamine**: Azure’i teenuste ühenduste tõhus haldamine
+- **Asünkroonne töötlemine**: Mitteblokeerivad toimingud suure läbilaskevõimega stsenaariumide jaoks
+- **Vahemällu salvestamise strateegiad**: Sageli kasutatavate dokumentide nutikas vahemällu salvestamine
+- **Koormuse tasakaalustamine**: Suurte juurutuste hajus töötlemine
 
-### Haldamine ja jälgimine
-- **Tervisekontrollid**: Sisseehitatud jälgimine RAG süsteemi komponentide jaoks
-- **Jõudlusmõõdikud**: Üksikasjalik analüüs otsingukvaliteedi ja vastuseaegade kohta
-- **Vigade käsitlemine**: Ulatuslik erandite haldamine koos korduspoliitikatega
-- **Konfiguratsiooni haldamine**: Keskkonnaspetsiifilised seaded valideerimisega
+### Haldus ja jälgimine
+- **Seisundikontrollid**: RAG-süsteemi komponentide sisseehitatud jälgimine
+- **Jõudlusmõõdikud**: Üksikasjalik analüütika otsingu kvaliteedi ja vastamisaegade kohta
+- **Tõrgete käsitlemine**: Põhjalik erandihaldus korduskatsete reeglitega
+- **Konfiguratsiooni haldus**: Keskkonnapõhised valideerimisega sätted
 
-## ⚙️ Eeltingimused ja seadistamine
+## ⚙️ Eeltingimused ja seadistus
+
+Käivitage asukohast `05-agentic-rag/code_samples` nii et `document.md` laheneks. Kasutage C# (.NET Interactive) tuuma märkmikus. Kinnitatud SDK paketid märgivad osa Responsesi ja tööriistade tüüpe eksperimentaalseteks; näidetes lubatakse vastavad diagnostikateated selgesõnaliselt.
 
 **Arenduskeskkond:**
-- .NET 9.0 SDK või uuem
-- Visual Studio 2022 või VS Code koos C# laiendusega
-- Azure tellimus koos AI Foundry juurdepääsuga
+- .NET 10 SDK või uuem
+- Visual Studio .NET 10 toega või VS Code koos C# laiendiga
+- Azure’i tellimus, millel on juurdepääs Microsoft Foundryle
 
-**Nõutavad NuGet paketid:**
+**Vajalikud NuGeti paketid:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="9.9.0" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.5" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Azure autentimise seadistamine:**
-```bash
-# Install Azure CLI and authenticate
-az login
-az account set --subscription "your-subscription-id"
+**Keskkond ja õigused:** Logige sisse käsuga `az login`. Teie identiteedil peab olema projektis roll **Foundry User** agendi versiooni loomiseks ja File Searchi kasutamiseks. Järgige juhiseid jaotises [Kursuse seadistamine](../../00-course-setup/README.md) projekti juurdepääsu kontrollimiseks. Määrake need shelli muutujad või lisage need jälgimata faili `.env`:
+
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-**Keskkonna konfiguratsioon:**
-* Azure AI Foundry konfiguratsioon (automaatselt hallatud Azure CLI kaudu)
-* Veendu, et oled autentitud õige Azure tellimusega
+Juurutus peab toetama Responsesi ja File Searchi. Rakendus laadib üles ainult kaasasoleva `document.md`, ootab indekseerimise lõppu ja esitab seejärel päringu loodud versioonile. Rakendus püüab selles kustutada agendi versiooni, vektorisalve ja üleslaaditud faili `finally`. Kui käivitus katkeb, kontrollige, kas projekti jäi kustutamata üksusi.
 
-## 📊 Ettevõtte RAG mustrid
+## 📊 Ettevõtte RAG-mustrid
 
 ### Dokumendihalduse mustrid
-- **Massiline üleslaadimine**: Tõhus suurte dokumendikogude töötlemine
-- **Järkjärguline uuendamine**: Reaalajas dokumentide lisamine ja muutmine
+- **Hulgüleslaadimine**: Suurte dokumendikogude tõhus töötlemine
+- **Järk-järguline uuendamine**: Dokumentide lisamine ja muutmine reaalajas
 - **Versioonihaldus**: Dokumentide versioonimine ja muudatuste jälgimine
-- **Metaandmete haldamine**: Rikkalikud dokumendi atribuudid ja taksonoomia
+- **Metaandmete haldus**: Rikkalikud dokumendiatribuudid ja taksonoomia
 
-### Otsingu ja leidmise mustrid
-- **Hübriidotsing**: Semantilise ja märksõnaotsingu kombineerimine parimate tulemuste saavutamiseks
-- **Faktoriotsing**: Mitmemõõtmeline filtreerimine ja kategoriseerimine
-- **Asjakohasuse häälestamine**: Kohandatud skoorimisalgoritmid valdkonnapõhiste vajaduste jaoks
+### Otsingu- ja päringumustrid
+- **Hübriidotsing**: Semantilise ja märksõnaotsingu ühendamine parimate tulemuste saavutamiseks
+- **Tahkotsing**: Mitmemõõtmeline filtreerimine ja kategoriseerimine
+- **Asjakohasuse häälestamine**: Domeenipõhiste vajaduste jaoks kohandatud hindamisalgoritmid
 - **Tulemuste järjestamine**: Täiustatud järjestamine äriloogika integreerimisega
 
-### Turvalisuse mustrid
-- **Dokumenditasandi turvalisus**: Täpne juurdepääsukontroll iga dokumendi jaoks
-- **Andmete klassifitseerimine**: Automaatne tundlikkuse märgistamine ja kaitse
-- **Auditilogid**: Kõigi RAG operatsioonide ulatuslik logimine
-- **Privaatsuse kaitse**: PII tuvastamine ja eemaldamine
+### Turvamustrid
+- **Dokumendipõhine turvalisus**: Iga dokumendi üksikasjalik juurdepääsukontroll
+- **Andmete klassifitseerimine**: Tundlikkuse automaatne märgistamine ja kaitsmine
+- **Auditijäljed**: Kõigi RAG-toimingute põhjalik logimine
+- **Privaatsuse kaitse**: Isikuandmete tuvastamise ja eemaldamise võimalused
 
-## 🔒 Ettevõtte turvafunktsioonid
+## 🔒 Ettevõtte turbefunktsioonid
 
 ### Autentimine ja autoriseerimine
-```csharp
-// Azure AD integrated authentication
-var credential = new AzureCliCredential();
-var agentsClient = new PersistentAgentsClient(endpoint, credential);
-
-// Role-based access validation
-if (!await ValidateUserPermissions(user, documentId))
-{
-    throw new UnauthorizedAccessException("Insufficient permissions");
-}
-```
+`AIProjectClient` kasutab teie Azure CLI identiteeti. Õigused agentide loomiseks ja üleslaaditud failide lugemiseks määratakse projekti rollidega, mitte viipas olevate juhistega.
 
 ### Andmekaitse
-- **Krüpteerimine**: Lõpuni krüpteerimine dokumentide ja otsinguindeksite jaoks
-- **Juurdepääsukontrollid**: Integreerimine Azure AD-ga kasutaja- ja grupilubade jaoks
-- **Andmete asukoht**: Geograafiline andmete asukoha kontroll vastavuse jaoks
-- **Varundamine ja taastamine**: Automaatne varundamine ja katastroofide taastamise võimalused
+- **Krüptimine**: Dokumentide ja otsinguindeksite täielik krüptimine
+- **Juurdepääsukontrollid**: Microsoft Entra ID integratsioon kasutajate ja rühmade õiguste haldamiseks
+- **Andmete asukoht**: Andmete geograafilise asukoha kontroll vastavusnõuete täitmiseks
+- **Varundamine ja taaste**: Automaatse varundamise ja avariitaaste võimalused
 
 ## 📈 Jõudluse optimeerimine
 
-### Asünkroonsed töötlemismustrid
+### Asünkroonse töötlemise mustrid
 ```csharp
 // Efficient async document processing
 await foreach (var document in documentStream.AsAsyncEnumerable())
@@ -138,57 +127,57 @@ await foreach (var document in documentStream.AsAsyncEnumerable())
 }
 ```
 
-### Mälu haldamine
-- **Voogtöötlus**: Suurte dokumentide töötlemine ilma mäluprobleemideta
-- **Ressursside jagamine**: Kallite ressursside tõhus taaskasutus
-- **Prügikoristus**: Optimeeritud mälukasutuse mustrid
-- **Ühenduste haldamine**: Õige Azure teenuste ühenduste elutsükkel
+### Mäluhaldus
+- **Voogedastusega töötlemine**: Töödelge suuri dokumente mäluprobleemideta
+- **Ressursside ühendamine**: Kulukate ressursside tõhus korduskasutus
+- **Prügikoristus**: Optimeeritud mälujaotuse mustrid
+- **Ühenduste haldamine**: Azure’i teenuste ühenduste elutsükli korrektne haldamine
 
-### Vahemälu strateegiad
-- **Päringute vahemälu**: Sageli teostatavate otsingute vahemällu salvestamine
-- **Dokumentide vahemälu**: Kuumade dokumentide vahemällu salvestamine
-- **Indeksi vahemälu**: Optimeeritud vektorindeksi vahemällu salvestamine
-- **Tulemuste vahemälu**: Nutikas genereeritud vastuste vahemällu salvestamine
+### Vahemällu salvestamise strateegiad
+- **Päringute vahemällu salvestamine**: Salvestage sageli käivitatavad otsingud vahemällu
+- **Dokumentide vahemällu salvestamine**: Sageli kasutatavate dokumentide mälus vahemällu salvestamine
+- **Indeksite vahemällu salvestamine**: Optimeeritud vektorindeksi vahemällu salvestamine
+- **Tulemuste vahemällu salvestamine**: Genereeritud vastuste nutikas vahemällu salvestamine
 
 ## 📊 Ettevõtte kasutusjuhtumid
 
-### Teadmiste haldamine
-- **Ettevõtte Wiki**: Intelligentsed otsingud ettevõtte teadmistebaasides
-- **Poliitikad ja protseduurid**: Automaatne vastavus ja protseduuride juhendamine
-- **Koolitusmaterjalid**: Intelligentsed õppimise ja arendamise abivahendid
-- **Uurimisandmebaasid**: Akadeemiliste ja teaduslike artiklite analüüsi süsteemid
+### Teadmushaldus
+- **Ettevõtte wiki**: Nutikas otsing ettevõtte teadmistebaasides
+- **Poliitikad ja protseduurid**: Automatiseeritud juhised vastavusnõuete ja protseduuride kohta
+- **Koolitusmaterjalid**: Nutikas abi õppimiseks ja arenguks
+- **Teadusuuringute andmebaasid**: Akadeemiliste ja teadusartiklite analüüsi süsteemid
 
 ### Klienditugi
-- **Tugiteenuste teadmistebaas**: Automaatne klienditeeninduse vastamine
-- **Tootedokumentatsioon**: Intelligentsed tooteteabe otsingud
-- **Tõrkeotsingu juhendid**: Kontekstipõhine probleemide lahendamise abi
-- **KKK süsteemid**: Dünaamiline KKK genereerimine dokumendikogudest
+- **Klienditoe teadmistebaas**: Klienditeeninduse automatiseeritud vastused
+- **Tootedokumentatsioon**: Nutikas tooteteabe otsing
+- **Tõrkeotsingu juhendid**: Kontekstipõhine probleemide lahendamise tugi
+- **KKK-süsteemid**: KKK dünaamiline koostamine dokumendikogudest
 
 ### Regulatiivne vastavus
-- **Õigusdokumentide analüüs**: Lepingute ja õigusdokumentide intelligentsus
-- **Vastavuse jälgimine**: Automaatne regulatiivse vastavuse kontroll
-- **Riskihindamine**: Dokumentide põhine riskianalüüs ja aruandlus
-- **Auditi tugi**: Intelligentsed dokumentide avastamise võimalused auditite jaoks
+- **Õigusdokumentide analüüs**: Lepingute ja õigusdokumentide analüüs
+- **Vastavuse jälgimine**: Regulatiivsete nõuete automaatne kontrollimine
+- **Riskihindamine**: Dokumendipõhine riskianalüüs ja aruandlus
+- **Auditi tugi**: Nutikas dokumentide leidmine auditite jaoks
 
-## 🚀 Tootmise juurutamine
+## 🚀 Tootmiskeskkonda juurutamine
 
-### Jälgimine ja nähtavus
+### Jälgimine ja vaadeldavus
 - **Application Insights**: Üksikasjalik telemeetria ja jõudluse jälgimine
-- **Kohandatud mõõdikud**: Äri-spetsiifiliste KPI-de jälgimine ja hoiatused
-- **Hajutatud jälgimine**: Päringute jälgimine teenuste vahel
-- **Tervise juhtpaneelid**: Reaalajas süsteemi tervise ja jõudluse visualiseerimine
+- **Kohandatud mõõdikud**: Ärivaldkonnapõhiste KPI-de jälgimine ja hoiatused
+- **Hajus jälitus**: Taotluste jälgimine teenusteüleselt algusest lõpuni
+- **Seisundi armatuurlauad**: Süsteemi seisundi ja jõudluse reaalajas visualiseerimine
 
 ### Skaleeritavus ja töökindlus
 - **Automaatne skaleerimine**: Automaatne skaleerimine koormuse ja jõudlusmõõdikute alusel
-- **Kõrge kättesaadavus**: Mitme piirkonna juurutamine koos tõrkesiirde võimalustega
-- **Koormustestimine**: Jõudluse valideerimine ettevõtte koormustingimustes
-- **Katastroofide taastamine**: Automaatne varundamine ja taastamisprotseduurid
+- **Kõrge käideldavus**: Mitme regiooniga juurutus tõrkesiirde võimalustega
+- **Koormustestimine**: Jõudluse valideerimine ettevõttetasemel koormuse korral
+- **Avariitaaste**: Automatiseeritud varundus- ja taasteprotseduurid
 
-Valmis looma ettevõtte tasemel RAG süsteeme, mis suudavad hallata tundlikke dokumente suurel skaalal? Kujundame intelligentsed teadmiste süsteemid ettevõtetele! 🏢📖✨
+Kas olete valmis looma ettevõttetasemel RAG-süsteeme, mis suudavad tundlikke dokumente ulatuslikult töödelda? Projekteerime ettevõtetele nutikaid teadmussüsteeme! 🏢📖✨
 
-## Koodi rakendamine
+## Koodi teostus
 
-Selle õppetunni täielik töötav koodinäide on saadaval failis `05-dotnet-agent-framework.cs`. 
+[Märkmikuversioon](./05-dotnet-agent-framework.ipynb) · [Failipõhine rakendus](../../../../05-agentic-rag/code_samples/05-dotnet-agent-framework.cs)
 
 Näite käivitamiseks:
 
@@ -200,22 +189,24 @@ chmod +x 05-dotnet-agent-framework.cs
 ./05-dotnet-agent-framework.cs
 ```
 
-Või kasuta otse `dotnet run`:
+Või kasutage otse `dotnet run` :
 
 ```bash
 dotnet run 05-dotnet-agent-framework.cs
 ```
 
-Kood näitab:
+Kood demonstreerib järgmist:
 
-1. **Pakettide paigaldamine**: Nõutavate NuGet pakettide paigaldamine Azure AI agentide jaoks
-2. **Keskkonna konfiguratsioon**: Azure AI Foundry lõpp-punkti ja mudeli seadete laadimine
-3. **Dokumendi üleslaadimine**: Dokumendi üleslaadimine RAG töötlemiseks
-4. **Vektorite loomine**: Vektorite loomine semantilise otsingu jaoks
-5. **Agendi konfiguratsioon**: AI agendi seadistamine failide otsinguvõimekusega
-6. **Päringute täitmine**: Päringute käivitamine üleslaetud dokumendi vastu
+1. **Pakettide installimine**: Azure AI Agentsi jaoks vajalike NuGeti pakettide installimine
+2. **Keskkonna konfigureerimine**: Microsoft Foundry lõpp-punkti ja mudeli sätete laadimine
+3. **Dokumendi üleslaadimine**: Dokumendi üleslaadimine RAG-töötluseks
+4. **Vektorisalve loomine**: Vektorisalve loomine semantiliseks otsinguks
+5. **Agendi konfigureerimine**: Failiotsingu võimalustega tehisintellekti agendi seadistamine
+6. **Päringu käivitamine**: Üleslaaditud dokumendi kohta päringute tegemine
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palun arvestage, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta arusaamatuste või valesti tõlgenduste eest, mis võivad tekkida selle tõlke kasutamisest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

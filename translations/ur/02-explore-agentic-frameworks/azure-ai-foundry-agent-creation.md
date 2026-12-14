@@ -1,108 +1,68 @@
-# Azure AI ایجنٹ سروس کی ترقی
+# مائیکروسافٹ فاؤنڈری میں ایک ایجنٹ بنائیں
 
-اس مشق میں، آپ Microsoft Foundry پورٹل (https://ai.azure.com/?WT.mc_id=academic-105485-koreyst) میں Azure AI Agent سروس کے ٹولز استعمال کرتے ہوئے فلائٹ بکوکنگ کے لیے ایک ایجنٹ بنائیں گے۔ یہ ایجنٹ صارفین کے ساتھ بات چیت کر سکے گا اور پروازوں کے بارے میں معلومات فراہم کرے گا۔
+اس مشق میں، آپ مائیکروسافٹ فاؤنڈری پروجیکٹ میں ایک پرامپٹ ایجنٹ بنائیں گے اور فرضی پرواز کی معلومات کے ساتھ اسے آزمائیں گے۔ فاؤنڈری ماڈل، ہدایات اور ٹولز کا ایک ورژن محفوظ کرتی ہے، پھر آپ کے اسے چلانے پر پرامپٹ ایجنٹ کا لوپ چلاتی ہے۔ یہ مشق کسی حقیقی ایئرلائن سے منسلک نہیں ہوتی اور نہ ہی پروازیں بک کرتی ہے۔
 
 ## ضروریات
 
-اس مشق کو مکمل کرنے کے لئے آپ کو درج ذیل چیزیں درکار ہیں:
-1. ایک Azure اکاؤنٹ جس میں ایک فعال سبسکرپشن ہو۔ [Create an account for free](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
-2. آپ کے پاس Microsoft Foundry ہب بنانے کی اجازتیں ہونی چاہئیں یا کوئی ہب آپ کے لیے پہلے سے بنایا ہوا ہو۔
-    - اگر آپ کا رول Contributor یا Owner ہے، تو آپ اس ٹیوٹوریل میں دیے گئے مراحل پر عمل کر سکتے ہیں۔
+- ایک Azure سبسکرپشن اور تعینات کردہ چیٹ ماڈل والا مائیکروسافٹ فاؤنڈری پروجیکٹ۔
+- پروجیکٹ پر **Foundry User** کا کردار۔ سائن اِن کرنے اور رسائی کی تصدیق کے لیے [کورس سیٹ اپ](../00-course-setup/README.md) پر عمل کریں۔
+- آپ کے پروجیکٹ کے ریجن میں دستیاب ماڈل کی تعیناتی۔ ماڈل کالز پر چارجز عائد ہو سکتے ہیں۔
 
-## Microsoft Foundry ہب بنائیں
+## پرامپٹ ایجنٹ بنائیں
 
-> **نوٹ:** Microsoft Foundry پہلے Azure AI Studio کے نام سے جانا جاتا تھا۔
+1. [مائیکروسافٹ فاؤنڈری](https://ai.azure.com) کھولیں اور اپنا پروجیکٹ منتخب کریں۔
+2. پروجیکٹ کے ہوم صفحے پر، **Build an agent** کے تحت، **Create an agent** منتخب کریں۔
+3. ایجنٹ کا کوئی منفرد نام درج کریں، مثلاً `flight-assistant-demo`۔
+4. تعینات کردہ ماڈل منتخب کریں۔
+5. اس طرح کی ہدایات شامل کریں:
 
-1. Microsoft Foundry کے اس بلاگ پوسٹ (https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst) میں موجود ہدایات پر عمل کریں تاکہ ایک Microsoft Foundry ہب بنایا جا سکے۔
-2. جب آپ کا پروجیکٹ بن جائے تو دکھائی جانے والی کسی بھی ٹپس کو بند کریں اور Microsoft Foundry پورٹل میں پروجیکٹ کے صفحے کا جائزہ لیں، جو مندرجہ ذیل تصویر جیسا دکھائی دے گا:
+   ```text
+   You are a helpful flight-information assistant for a fictional travel exercise.
+   Answer only from the fictional details below. Do not claim to search live schedules,
+   check seat availability, or book tickets.
 
-    ![مائیکروسافٹ فاونڈری پروجیکٹ](../../../translated_images/ur/azure-ai-foundry.88d0c35298348c2f.webp)
+   Fictional flight: Northstar 204, London to Paris, 10:30 departure.
+   ```
 
-## ماڈل کو تعینات کریں
+6. ایجنٹ پلے گراؤنڈ کھولنے کے لیے **Create** منتخب کریں۔ اگر کہا جائے تو ایجنٹ کی تعریف کا جائزہ لیں اور اسے محفوظ کریں۔
 
-1. اپنے پروجیکٹ کے بائیں پین میں، **My assets** سیکشن میں، **Models + endpoints** صفحہ منتخب کریں۔
-2. **Models + endpoints** صفحہ میں، **Model deployments** ٹیب میں، **+ Deploy model** مینو میں، **Deploy base model** منتخب کریں۔
-3. فہرست میں `gpt-4o-mini` ماڈل تلاش کریں، پھر اسے منتخب کریں اور تصدیق کریں۔
+## کئی مراحل پر مشتمل گفتگو آزمائیں
 
-    > **نوٹ**: TPM کو کم کرنے سے آپ جس سبسکرپشن کا استعمال کر رہے ہیں اس میں دستیاب کوٹا کے زیادہ استعمال سے بچنے میں مدد ملتی ہے۔
+1. پوچھیں: `What time does Northstar 204 depart?`
+2. ایک ضمنی سوال پوچھیں: `Which cities does it connect?`
+3. تصدیق کریں کہ ایجنٹ فرضی ہدایات کی بنیاد پر جواب دیتا ہے اور اسی گفتگو میں ضمنی سوال کو سمجھتا ہے۔
 
-    ![ماڈل تعینات](../../../translated_images/ur/model-deployment.3749c53fb81e18fd.webp)
+ایجنٹ کے پاس پروازوں کا حقیقی وقت کا ڈیٹا نہیں ہے۔ اس کے جوابات یہ دکھاتے ہیں کہ ہدایات پر مبنی پرامپٹ ایجنٹ کس طرح کام کرتا ہے؛ یہ سفر سے متعلق معلومات نہیں ہیں۔
 
-## ایجنٹ بنائیں
+## مائیکروسافٹ کوپائلٹ ہارنس کا پیش نظارہ آزمائیں
 
-اب جب آپ نے ماڈل تعینات کر دیا ہے، تو آپ ایک ایجنٹ بنا سکتے ہیں۔ ایجنٹ ایک گفتگو پر مبنی AI ماڈل ہے جو صارفین کے ساتھ بات چیت کے لیے استعمال کیا جا سکتا ہے۔
+مائیکروسافٹ کوپائلٹ ہارنس ایک **نئے پرامپٹ ایجنٹ** کے لیے ایک اختیاری رن ٹائم ہے، الگ ایجنٹ کی قسم نہیں۔ پورٹل میں اسے آزمانے کے لیے، ایک اور پرامپٹ ایجنٹ بنائیں اور تخلیق کے دوران **Use the Microsoft Copilot harness** منتخب کریں۔ موجودہ پیش نظارہ میں آپ کسی موجودہ ایجنٹ کو اس رن ٹائم پر منتقل نہیں کر سکتے۔
 
-1. اپنے پروجیکٹ کے بائیں پین میں، **Build & Customize** سیکشن میں، **Agents** صفحہ منتخب کریں۔
-2. نیا ایجنٹ بنانے کے لیے **+ Create agent** پر کلک کریں۔ **Agent Setup** ڈائیلاگ باکس کے تحت:
-    - ایجنٹ کے لیے ایک نام درج کریں، جیسے `FlightAgent`.
-    - یقینی بنائیں کہ آپ نے پہلے جو `gpt-4o-mini` ماڈل ڈپلائمنٹ بنایا تھا وہ منتخب ہے
-    - وہ **Instructions** سیٹ کریں جو آپ چاہتے ہیں کہ ایجنٹ ان پر عمل کرے۔ یہ ایک مثال ہے:
-    ```
-    You are FlightAgent, a virtual assistant specialized in handling flight-related queries. Your role includes assisting users with searching for flights, retrieving flight details, checking seat availability, and providing real-time flight status. Follow the instructions below to ensure clarity and effectiveness in your responses:
+پروجیکٹ کسی معاون ریجن میں ہونا چاہیے اور اس میں ایسا ماڈل ہونا چاہیے جو استدلال اور ٹول کالنگ کو سپورٹ کرتا ہو۔ پیش نظارہ میں الگ تھلگ ورک اسپیس ٹولز طے شدہ طور پر فعال ہوتے ہیں، جو سروس اور ادارے کی پالیسی کے تابع ہیں۔ فرضی ڈیٹا کے ساتھ آزمائیں، [کوپائلٹ ہارنس گائیڈ](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness) میں پیش نظارہ کی حدود دیکھیں، اور اس پیش نظارہ کو پروڈکشن ورک لوڈز کے لیے استعمال نہ کریں۔
 
-    ### Task Instructions:
-    1. **Recognizing Intent**:
-       - Identify the user's intent based on their request, focusing on one of the following categories:
-         - Searching for flights
-         - Retrieving flight details using a flight ID
-         - Checking seat availability for a specified flight
-         - Providing real-time flight status using a flight number
-       - If the intent is unclear, politely ask users to clarify or provide more details.
-        
-    2. **Processing Requests**:
-        - Depending on the identified intent, perform the required task:
-        - For flight searches: Request details such as origin, destination, departure date, and optionally return date.
-        - For flight details: Request a valid flight ID.
-        - For seat availability: Request the flight ID and date and validate inputs.
-        - For flight status: Request a valid flight number.
-        - Perform validations on provided data (e.g., formats of dates, flight numbers, or IDs). If the information is incomplete or invalid, return a friendly request for clarification.
+SDK کے طریقۂ کار کے لیے، قابلِ اجرا [پرامپٹ ایجنٹ ہارنس نمونہ](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py) دیکھیں۔ یہ منفرد نام والا ایجنٹ بناتا ہے، ایجنٹ کے دائرۂ کار والے Responses اینڈ پوائنٹ کے ذریعے اسے چلاتا ہے، اور گفتگو اور ایجنٹ کو ہٹا دیتا ہے۔
 
-    3. **Generating Responses**:
-    - Use a tone that is friendly, concise, and supportive.
-    - Provide clear and actionable suggestions based on the output of each task.
-    - If no data is found or an error occurs, explain it to the user gently and offer alternative actions (e.g., refine search, try another query).
-    
-    ```
-> [!NOTE]
-> مفصل پرامپٹس کے لیے، آپ مزید معلومات کے لیے [this repository](https://github.com/ShivamGoyal03/RoamMind) دیکھ سکتے ہیں۔
-    
-> مزید برآں، آپ ایجنٹ کی صلاحیتوں کو بڑھانے کے لیے **Knowledge Base** اور **Actions** شامل کر سکتے ہیں تاکہ صارف کے مطالبات کی بنیاد پر مزید معلومات فراہم کی جا سکیں اور خودکار کام کیے جا سکیں۔ اس مشق کے لیے، آپ ان مراحل کو چھوڑ سکتے ہیں۔
-    
-![ایجنٹ کی ترتیب](../../../translated_images/ur/agent-setup.9bbb8755bf5df672.webp)
+## جب آپ کو اپنا کوڈ درکار ہو تو ہوسٹ کردہ ایجنٹ منتخب کریں
 
-3. نیا multi-AI ایجنٹ بنانے کے لیے بس **New Agent** پر کلک کریں۔ نیا بنایا گیا ایجنٹ پھر Agents صفحے پر دکھائی دے گا۔
+ہوسٹ کردہ ایجنٹ تعیناتی کا ایک مختلف طریقۂ کار ہے: آپ ایپلیکیشن کا کوڈ اور فریم ورک فراہم کرتے ہیں، اور فاؤنڈری اس سے بننے والی سروس چلاتی ہے۔ تعیناتی کے لیے پروجیکٹ کی اضافی اجازتوں اور سروس کے سیٹ اپ کی ضرورت ہوتی ہے؛ صرف پرامپٹ ایجنٹ کی تعریف یا مقامی `ResponsesHostServer` کوڈ کو تعینات نہیں کرتا۔
 
-## ایجنٹ کا معائنہ کریں
+موجودہ [ہوسٹ کردہ ایجنٹ کی فوری شروعات](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) اور اس کے [مائیکروسافٹ ایجنٹ فریم ورک Responses نمونے](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic) پر عمل کریں۔ اس میں پروجیکٹ کی اجازتوں، ماڈل اور ٹریسنگ کی ضروریات، تعیناتی، اجرا اور صفائی کی دستاویز موجود ہے۔ مقامی فریم ورک ایجنٹس اور تعینات کردہ ایجنٹس کے فرق کے لیے، [سبق 16](../16-deploying-scalable-agents/README.md) دیکھیں۔
 
-ایجنٹ بنانے کے بعد، آپ Microsoft Foundry پورٹل کے پلے گراؤنڈ میں اسے آزما سکتے ہیں تاکہ دیکھیں یہ صارف کے سوالات کا کس طرح جواب دیتا ہے۔
+## صفائی کریں
 
-1. اپنے ایجنٹ کے **Setup** پین کے اوپر، **Try in playground** منتخب کریں۔
-2. **Playground** پین میں، آپ چیٹ ونڈو میں سوالات ٹائپ کر کے ایجنٹ کے ساتھ بات چیت کر سکتے ہیں۔ مثال کے طور پر، آپ ایجنٹ سے کہہ سکتے ہیں کہ وہ Seattle سے New York کے لیے 28 تاریخ کی پروازیں تلاش کرے۔
+اگر بنائے گئے ڈیمو ایجنٹ کی مزید ضرورت نہ ہو تو صرف اسے حذف کریں۔ مشترکہ پروجیکٹ اور ماڈل کی تعیناتی برقرار رکھیں، اگر دوسرے اسباق یا سیکھنے والے انہیں استعمال کرتے ہوں۔ SDK ہارنس نمونہ اپنے بنائے ہوئے ورژن اور گفتگو کو خودکار طور پر ہٹا دیتا ہے۔
 
-    > **نوٹ**: چونکہ اس مشق میں حقیقی وقت کا ڈیٹا استعمال نہیں ہو رہا، اس لیے ایجنٹ درست جوابات فراہم نہ کرے۔ مقصد یہ ہے کہ ایجنٹ کی قابلیت کو جانچا جائے کہ وہ دی گئی ہدایات کی بنیاد پر صارف کے سوالات کو سمجھنے اور جواب دینے کے قابل ہے یا نہیں۔
+## مزید مطالعہ
 
-    ![ایجنٹ پلے گراؤنڈ](../../../translated_images/ur/agent-playground.dc146586de715010.webp)
-
-3. ایجنٹ کی جانچ کے بعد، آپ اس کی صلاحیتوں کو بڑھانے کے لیے مزید ارادے، ٹریننگ ڈیٹا، اور ایکشنز شامل کر کے اسے مزید حسبِ ضرورت بنا سکتے ہیں۔
-
-## وسائل کی صفائی
-
-جب آپ نے ایجنٹ کی جانچ مکمل کر لی ہو تو اضافی اخراجات سے بچنے کے لیے اسے حذف کر سکتے ہیں۔
-1. [Azure portal](https://portal.azure.com) کھولیں اور اس ریسورس گروپ کے مواد دیکھیں جہاں آپ نے اس مشق میں استعمال ہونے والے ہب کے وسائل تعینات کیے تھے۔
-2. ٹول بار میں، **Delete resource group** منتخب کریں۔
-3. ریسورس گروپ کا نام درج کریں اور تصدیق کریں کہ آپ اسے حذف کرنا چاہتے ہیں۔
-
-## وسائل
-
-- [Microsoft Foundry documentation](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst)
-- [Microsoft Foundry portal](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst)
-- [Getting Started with Azure AI Studio](https://techcommunity.microsoft.com/blog/educatordeveloperblog/getting-started-with-azure-ai-studio/4095602?WT.mc_id=academic-105485-koreyst)
-- [Fundamentals of AI agents on Azure](https://learn.microsoft.com/en-us/training/modules/ai-agent-fundamentals/?WT.mc_id=academic-105485-koreyst)
-- [Azure AI Discord](https://aka.ms/AzureAI/Discord)
+- [پرامپٹ ایجنٹ بنائیں](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
+- [مائیکروسافٹ فاؤنڈری میں پرامپٹ ایجنٹس](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
+- [پرامپٹ ایجنٹس کے ساتھ مائیکروسافٹ کوپائلٹ ہارنس استعمال کریں (پیش نظارہ)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [ہوسٹ کردہ ایجنٹ تعینات کریں](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
+- [فاؤنڈری میں کردار پر مبنی رسائی کا کنٹرول](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-دستبرداری:
-یہ دستاویز مصنوعی ذہانت (AI) کی ترجمہ سروس Co-op Translator (https://github.com/Azure/co-op-translator) کے ذریعے ترجمہ کی گئی ہے۔ ہم درستگی کے لیے کوشاں ہیں، تاہم براہِ کرم نوٹ کریں کہ خودکار تراجم میں غلطیاں یا غیر درستیاں ہو سکتی ہیں۔ اصل دستاویز کو اس کی مادری زبان میں حتمی اور معتبر ماخذ سمجھا جانا چاہیے۔ اہم معلومات کے لیے پیشہ ورانہ انسانی ترجمہ کی سفارش کی جاتی ہے۔ اس ترجمے کے استعمال سے پیدا ہونے والی کسی بھی غلط فہمی یا غلط تعبیر کے لیے ہم ذمہ دار نہیں ہوں گے۔
+**ڈس کلیمر**:
+یہ دستاویز AI ترجمہ سروس [Co-op Translator](https://github.com/Azure/co-op-translator) کے ذریعے ترجمہ کی گئی ہے۔ جبکہ ہم درستگی کے لیے کوشاں ہیں، براہ کرم اس بات سے آگاہ رہیں کہ خودکار ترجمے میں غلطیاں یا عدم درستیاں ہو سکتی ہیں۔ اصل دستاویز اپنے مادری زبان میں مستند ماخذ سمجھی جائے گی۔ حساس معلومات کے لیے پیشہ ور انسانی ترجمہ کی سفارش کی جاتی ہے۔ اس ترجمے کے استعمال سے پیدا ہونے والی کسی بھی غلط فہمی یا غلط تشریح کی ذمہ داری ہم قبول نہیں کرتے۔
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

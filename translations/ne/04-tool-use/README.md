@@ -1,144 +1,144 @@
-[![कसरी राम्रो AI एजेन्ट डिजाइन गर्ने](../../../translated_images/ne/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
+[![राम्रो AI एजेन्टहरू कसरी डिजाइन गर्ने](../../../translated_images/ne/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
 
-> _(यो पाठको भिडियो हेर्न माथि रहेको छवि क्लिक गर्नुहोस्)_
+> _(यो पाठको भिडियो हेर्न माथिको तस्बिरमा क्लिक गर्नुहोस्)_
 
 # उपकरण प्रयोग डिजाइन ढाँचा
 
-उपकरणहरू रोचक छन् किनभने तिनीहरूले AI एजेन्टहरूलाई व्यापक प्रकारका क्षमताहरू प्रदान गर्छन्। एजेन्टसँग सीमित क्रियाहरूको सेट हुनुपर्ने सट्टा, उपकरण थप्दा एजेन्टले धेरै किसिमका क्रियाहरू गर्न सक्छ। यस अध्यायमा, हामी उपकरण प्रयोग डिजाइन ढाँचा हेरिरहेका छौं, जसले AI एजेन्टहरूले तिनीहरूको लक्ष्य प्राप्त गर्न कसरी विशिष्ट उपकरणहरू प्रयोग गर्न सक्छन् भन्ने वर्णन गर्दछ।
+उपकरणहरू रोचक छन्, किनकि तिनले AI एजेन्टहरूलाई अझ व्यापक क्षमता प्रदान गर्छन्। एजेन्टले गर्न सक्ने सीमित कार्यहरूको सट्टा, उपकरण थपेपछि एजेन्टले विभिन्न प्रकारका कार्य गर्न सक्छ। यस अध्यायमा हामी उपकरण प्रयोग डिजाइन ढाँचाबारे हेर्नेछौँ, जसले AI एजेन्टहरूले आफ्ना लक्ष्य हासिल गर्न विशिष्ट उपकरण कसरी प्रयोग गर्न सक्छन् भन्ने वर्णन गर्छ।
 
 ## परिचय
 
-यस पाठमा, हामी तलका प्रश्नहरूको उत्तर खोज्नेछौं:
+यस पाठमा हामी निम्न प्रश्नहरूको जवाफ खोज्नेछौँ:
 
 - उपकरण प्रयोग डिजाइन ढाँचा के हो?
-- यसलाई कुन प्रयोग केसहरूमा लागू गर्न सकिन्छ?
-- डिजाइन ढाँचा लागू गर्न आवश्यक तत्वहरू/निर्माण खण्डहरू के के हुन्?
-- विश्वसनीय AI एजेन्ट बनाउन उपकरण प्रयोग डिजाइन ढाँचाको प्रयोग गर्दा कुन विशेष विचारहरू ध्यानमा राख्नुपर्छ?
+- यसलाई कुन-कुन प्रयोगका लागि लागू गर्न सकिन्छ?
+- डिजाइन ढाँचा कार्यान्वयन गर्न आवश्यक/तत्त्वहरू र आधारभूत संरचनाहरू के-के हुन्?
+- विश्वसनीय AI एजेन्टहरू निर्माण गर्न उपकरण प्रयोग डिजाइन ढाँचा प्रयोग गर्दा कुन विशेष कुराहरूमा ध्यान दिनुपर्छ?
 
-## सिकाइ लक्ष्यहरू
+## सिकाइका लक्ष्यहरू
 
-यस पाठ पूरा गरेपछि, तपाईं सक्षम हुनुभयो:
+यो पाठ पूरा गरेपछि, तपाईंले:
 
-- उपकरण प्रयोग डिजाइन ढाँचा र यसको उद्देश्य परिभाषित गर्न।
-- उपकरण प्रयोग डिजाइन ढाँचा लागू हुने प्रयोग केसहरू पहिचान गर्न।
-- डिजाइन ढाँचा लागू गर्न आवश्यक मुख्य तत्वहरू बुझ्न।
-- यस डिजाइन ढाँचाको प्रयोग गर्ने AI एजेन्टहरूमा विश्वसनीयता सुनिश्चित गर्न विचार गर्नुपर्ने कुराहरू चिन्न।
+- उपकरण प्रयोग डिजाइन ढाँचा र यसको उद्देश्य परिभाषित गर्न सक्नुहुनेछ।
+- उपकरण प्रयोग डिजाइन ढाँचा लागू गर्न सकिने प्रयोगहरू पहिचान गर्न सक्नुहुनेछ।
+- डिजाइन ढाँचा कार्यान्वयन गर्न आवश्यक मुख्य तत्त्वहरू बुझ्न सक्नुहुनेछ।
+- यो डिजाइन ढाँचा प्रयोग गर्ने AI एजेन्टहरूको विश्वसनीयता सुनिश्चित गर्ने विचारहरू पहिचान गर्न सक्नुहुनेछ।
 
 ## उपकरण प्रयोग डिजाइन ढाँचा के हो?
 
-**उपकरण प्रयोग डिजाइन ढाँचा** LLM हरूलाई बाह्य उपकरणहरूसँग अन्तरक्रिया गर्न सक्ने क्षमता दिन केन्द्रित छ जसले विशिष्ट लक्ष्यहरू प्राप्त गर्न सहयोग गर्छ। उपकरणहरू एजेन्टले कार्यहरू गर्न सक्छ भनेर कोडहरू हुन्। एउटा उपकरण सामान्य गणक (calculator) जस्तो साधारण फङ्क्शन हुन सक्छ, वा तेस्रो-पाटी सेवाको API जस्तै स्टक मूल्य हेर्न वा मौसम पूर्वानुमान लिनको लागि कल हुन सक्छ। AI एजेन्टहरूको सन्दर्भमा, उपकरणहरू **मोडेल-द्वारा उत्पन्न फङ्क्शन कलहरू** को जवाफमा एजेन्टहरूले चलाउने गरी डिजाइन गरिएका हुन्छन्।
+यो **उपकरण प्रयोग डिजाइन ढाँचा** ले LLM लाई निश्चित लक्ष्य हासिल गर्न बाह्य उपकरणहरूसँग अन्तरक्रिया गर्ने क्षमता प्रदान गर्छ। उपकरण भनेको एजेन्टले कार्य गर्न चलाउन सक्ने कोड हो। उपकरण क्याल्कुलेटरजस्तो सामान्य प्रकार्य हुन सक्छ, वा सेयर मूल्य खोज्ने अथवा मौसमको पूर्वानुमान दिने तेस्रो-पक्ष सेवाको API कल हुन सक्छ। AI एजेन्टको सन्दर्भमा, उपकरणहरू एजेन्टले प्रतिक्रिया स्वरूप चलाउने गरी डिजाइन गरिएका हुन्छन् **मोडेलद्वारा उत्पन्न प्रकार्य कलहरू**.
 
-## यसलाई कुन प्रयोग केसहरूमा लागू गर्न सकिन्छ?
+## यसलाई कुन-कुन प्रयोगका लागि लागू गर्न सकिन्छ?
 
-AI एजेन्टहरूले जटिल कार्यहरू पूरा गर्न, जानकारी प्राप्त गर्न, वा निर्णय लिन उपकरणहरूको उपयोग गर्न सक्छन्। उपकरण प्रयोग डिजाइन ढाँचा प्रायः डायनामिक अन्तरक्रिया आवश्यक पर्ने परिस्थितिहरूमा प्रयोग गरिन्छ, जस्तै डेटाबेस, वेब सेवा, वा कोड व्याख्याता संग अन्तरक्रिया। यस क्षमताले विभिन्न प्रयोग केसहरूको लागि उपयोगी छ जस्तै:
+AI एजेन्टहरूले जटिल कार्य पूरा गर्न, जानकारी प्राप्त गर्न वा निर्णय गर्न उपकरणहरूको उपयोग गर्न सक्छन्। डेटाबेस, वेब सेवाहरू वा कोड इन्टरप्रिटरजस्ता बाह्य प्रणालीहरूसँग गतिशील अन्तरक्रिया गर्नुपर्ने अवस्थामा उपकरण प्रयोग डिजाइन ढाँचा प्रायः प्रयोग गरिन्छ। यो क्षमता विभिन्न प्रयोगहरूमा उपयोगी हुन्छ, जस्तै:
 
-- **डायनामिक जानकारी प्राप्ति:** एजेन्टहरूले बाह्य API वा डेटाबेसहरूलाई सोध्न सक्छन् र ताजा डेटा ल्याउन सक्छन् (जस्तै SQLite डेटाबेसमा प्रश्न सोधेर डेटा विश्लेषण, स्टक मूल्य वा मौसम जानकारी प्राप्त गर्न)।
-- **कोड निष्पादन र व्याख्या:** एजेन्टहरूले गणितीय समस्याहरू समाधान गर्न, रिपोर्ट तयार गर्न, वा सिमुलेशन गर्ने कोड वा स्क्रिप्ट चलाउन सक्छन्।
-- **कार्यप्रवाह स्वचालन:** उपकरणहरू जस्तै कार्य तालिका, इमेल सेवा, वा डेटा पाइपलाइनहरूलाई एकीकृत गरेर दोहोरिने वा बहु-चरण कार्यहरू स्वचालित बनाउन।
-- **ग्राहक सहायता:** एजेन्टहरूले CRM प्रणालीहरू, टिकटिंग प्लेटफर्महरू वा ज्ञान आधारहरू सँग अन्तरक्रिया गरी प्रयोगकर्ताका प्रश्नहरूको समाधान गर्न सक्छन्।
-- **सामग्री सिर्जना र सम्पादन:** एजेन्टहरूले वाक्य-विन्यास जाँचकर्ताहरू, पाठ सारांशकर्ता, वा सामग्री सुरक्षा मूल्यांकन गर्ने उपकरणहरू प्रयोग गरी सामग्री सिर्जाना कार्यमा सहायता पुर्‍याउन सक्छन्।
+- **गतिशील जानकारी प्राप्ति:** एजेन्टहरूले अद्यावधिक डेटा प्राप्त गर्न बाह्य API वा डेटाबेसमा क्वेरी गर्न सक्छन् (उदाहरणका लागि, डेटा विश्लेषणका लागि SQLite डेटाबेसमा क्वेरी गर्ने, सेयर मूल्य वा मौसमसम्बन्धी जानकारी प्राप्त गर्ने).
+- **कोड कार्यान्वयन र व्याख्या:** एजेन्टहरूले गणितीय समस्या समाधान गर्न, प्रतिवेदन बनाउन वा सिमुलेसन चलाउन कोड वा स्क्रिप्ट कार्यान्वयन गर्न सक्छन्।
+- **कार्यप्रवाह स्वचालन:** कार्यतालिका बनाउने उपकरण, इमेल सेवा वा डेटा पाइपलाइनजस्ता उपकरण एकीकृत गरेर दोहोरिने वा बहु-चरणीय कार्यप्रवाह स्वचालित बनाउने।
+- **ग्राहक सहायता:** एजेन्टहरूले प्रयोगकर्ताका प्रश्नहरू समाधान गर्न CRM प्रणाली, टिकटिङ प्लेटफर्म वा ज्ञान आधारसँग अन्तरक्रिया गर्न सक्छन्।
+- **सामग्री सिर्जना र सम्पादन:** एजेन्टहरूले सामग्री सिर्जना गर्न मद्दतका लागि व्याकरण जाँच्ने, पाठको सारांश बनाउने वा सामग्री सुरक्षाको मूल्याङ्कन गर्ने उपकरण उपयोग गर्न सक्छन्।
 
-## उपकरण प्रयोग डिजाइन ढाँचा लागू गर्न चाहिने तत्वहरू/निर्माण खण्डहरू के हुन्?
+## तत्त्वहरू/उपकरण प्रयोग डिजाइन ढाँचा कार्यान्वयन गर्न आवश्यक आधारभूत संरचनाहरू के-के हुन्?
 
-यी निर्माण खण्डहरूले AI एजेन्टलाई व्यापक कार्यहरू गर्न अनुमति दिन्छ। उपकरण प्रयोग डिजाइन ढाँचा लागू गर्न आवश्यक मुख्य तत्वहरू यसप्रकार छन्:
+यी आधारभूत संरचनाहरूले AI एजेन्टलाई विभिन्न प्रकारका कार्य गर्न सक्षम बनाउँछन्। उपकरण प्रयोग डिजाइन ढाँचा कार्यान्वयन गर्न आवश्यक मुख्य तत्त्वहरू हेरौँ:
 
-- **फङ्क्शन/उपकरण स्कीमाहरू**: उपलब्ध उपकरणहरूको विस्तृत परिभाषा, जसमा फङ्क्शन नाम, उद्देश्य, आवश्यक प्यारामीटरहरू र अपेक्षित परिणामहरू समावेश हुन्छन्। यी स्कीमाले LLM लाई उपलब्ध उपकरणहरू र वैध अनुरोध कसरी बनाउने बुझ्न मद्दत गर्छ।
+- **प्रकार्य/उपकरणका स्किमाहरू**: उपलब्ध उपकरणहरूका विस्तृत परिभाषाहरू, जसमा प्रकार्यको नाम, उद्देश्य, आवश्यक प्यारामिटरहरू र अपेक्षित आउटपुट समावेश हुन्छन्। यी स्किमाले LLM लाई उपलब्ध उपकरणहरू र मान्य अनुरोध कसरी तयार गर्ने भन्ने बुझ्न मद्दत गर्छन्।
 
-- **फङ्क्शन निष्पादन लॉजिक**: प्रयोगकर्ताको उद्देश्य र कुराकानी सन्दर्भ अनुसार उपकरणहरू कहिले र कसरी बोलाउने भन्ने नियम। यसमा योजना बनाउने मोड्युलहरू, मार्गनिर्देशन तन्त्र वा सशर्त प्रवाहहरू समावेश हुन सक्छ जसले उपकरणहरूको प्रयोग डायनामिक रूपमा निर्धारण गर्छ।
+- **प्रकार्य कार्यान्वयन तर्क**: प्रयोगकर्ताको आशय र कुराकानीको सन्दर्भका आधारमा उपकरण कहिले र कसरी आह्वान गर्ने भन्ने निर्धारण गर्छ। यसमा योजनाकार मोड्युल, राउटिङ संयन्त्र वा उपकरणको प्रयोग गतिशील रूपमा निर्धारण गर्ने ससर्त प्रवाह समावेश हुन सक्छन्।
 
-- **सन्देश व्यवस्थापन प्रणाली**: प्रयोगकर्ता इनपुट, LLM जवाफ, उपकरण कल र उपकरण आउटपुटबीचको संवाद प्रवाह व्यवस्थापन गर्ने कम्पोनेन्टहरू।
+- **सन्देश व्यवस्थापन प्रणाली**: प्रयोगकर्ताका इनपुट, LLM का जवाफ, उपकरण कल र उपकरणका आउटपुटबीचको कुराकानी प्रवाह व्यवस्थापन गर्ने अवयवहरू।
 
-- **उपकरण एकीकरण फ्रेमवर्क**: एजेन्टलाई विभिन्न उपकरणहरू (साधारण फङ्क्शन वा जटिल बाह्य सेवा) सँग जोड्ने पूर्वाधार।
+- **उपकरण एकीकरण संरचना**: एजेन्टलाई विभिन्न उपकरणसँग जोड्ने पूर्वाधार, चाहे ती सामान्य प्रकार्य हुन् वा जटिल बाह्य सेवाहरू।
 
-- **त्रुटि व्यवस्थापन र प्रमाणीकरण**: उपकरण निष्पादनमा असफलता सामना गर्ने, प्यारामीटरहरू प्रमाणीकरण गर्ने र अनपेक्षित प्रतिक्रियाहरू व्यवस्थापन गर्ने यन्त्रहरू।
+- **त्रुटि व्यवस्थापन र प्रमाणीकरण**: उपकरण कार्यान्वयनका विफलता व्यवस्थापन गर्ने, प्यारामिटर प्रमाणीकरण गर्ने र अप्रत्याशित जवाफ सम्हाल्ने संयन्त्रहरू।
 
-- **स्थिति व्यवस्थापन**: धेरै चरणको अन्तरक्रियामा निरन्तरता कायम राख्न कुराकानी सन्दर्भ, पहिलेका उपकरण अन्तरक्रिया र दिर्घकालीन डेटा ट्र्याक गर्ने।
+- **अवस्था व्यवस्थापन**: बहु-चरणीय अन्तरक्रियामा एकरूपता सुनिश्चित गर्न कुराकानीको सन्दर्भ, अघिल्ला उपकरण अन्तरक्रिया र स्थायी डेटा अभिलेख राख्छ।
 
-अब, फङ्क्शन/उपकरण कललाई विस्तृत रूपमा हेरौं।
+अब प्रकार्य/उपकरण कल गर्ने प्रक्रियालाई थप विस्तारमा हेरौँ।
+ 
+### प्रकार्य/उपकरण कल
 
-### फङ्क्शन/उपकरण कल
+ठूला भाषा मोडेलहरूलाई सक्षम बनाउने मुख्य तरिका प्रकार्य कलिङ हो (LLM हरू) उपकरणहरूसँग अन्तरक्रिया गर्न। तपाईंले प्रायः ‘प्रकार्य’ र ‘उपकरण’ शब्दहरू एकअर्काको सट्टामा प्रयोग भएको देख्नुहुनेछ, किनकि ‘प्रकार्यहरू’ (पुनः प्रयोग गर्न मिल्ने कोडका खण्डहरू) एजेन्टहरूले काम सम्पन्न गर्न प्रयोग गर्ने ‘उपकरण’ हुन्। प्रकार्यको कोड चलाउन, LLM ले प्रयोगकर्ताको अनुरोधलाई प्रकार्यको विवरणसँग तुलना गर्नुपर्छ। यसका लागि उपलब्ध सबै प्रकार्यका विवरण समेटिएको स्किमा LLM लाई पठाइन्छ। त्यसपछि LLM ले कार्यका लागि सबैभन्दा उपयुक्त प्रकार्य चयन गर्छ र त्यसको नाम तथा आर्गुमेन्ट फर्काउँछ। चयन गरिएको प्रकार्य चलाइन्छ, त्यसको जवाफ LLM लाई फिर्ता पठाइन्छ, र LLM ले त्यो जानकारी प्रयोग गरेर प्रयोगकर्ताको अनुरोधको जवाफ दिन्छ।
 
-फङ्क्शन कल ठूलो भाषा मोडेलहरू (LLMs) लाई उपकरणहरूसँग अन्तरक्रिया गर्न सक्षम पार्ने प्राथमिक विधि हो। धेरै पटक 'फङ्क्शन' र 'उपकरण' शब्दहरू एकै अर्थमा प्रयोग गरिन्छ किनभने 'फङ्क्शन' (पुन: प्रयोग गर्न मिल्ने कोड ब्लक) नै तिन उपकरण हुन् जसले एजेन्टले कार्यहरू सम्पन्न गर्छ। कुनै फङ्क्शनको कोड चलाउनको लागि, LLM ले प्रयोगकर्ताको अनुरोधलाई फङ्क्शनको विवरणसँग तुलना गर्नु पर्छ। यसको लागि उपलब्ध सबै फङ्क्शनहरूको विवरण भएको स्कीमा LLM लाई पठाइन्छ। LLM ले कामका लागि सबैभन्दा उपयुक्त फङ्क्शन छानेर यसको नाम र तर्कहरू फर्काउँछ। चयनित फङ्क्शन चलाइन्छ, यसको प्रतिक्रिया LLM मा पठाइन्छ र त्यो जानकारी प्रयोगकर्ता अनुरोधको जवाफ बनाउन प्रयोग गरिन्छ।
+एजेन्टका लागि प्रकार्य कलिङ कार्यान्वयन गर्न विकासकर्ताहरूलाई यी कुरा आवश्यक पर्छन्:
 
-एजेन्टहरूका लागि फङ्क्शन कल लागू गर्नका लागि तपाईंलाई चाहिन्छ:
+1. प्रकार्य कलिङलाई समर्थन गर्ने LLM मोडेल
+2. प्रकार्यका विवरण समेटिएको स्किमा
+3. वर्णन गरिएका प्रत्येक प्रकार्यको कोड
 
-1. फङ्क्शन कल समर्थन गर्ने LLM मोडेल
-2. फङ्क्शन विवरणयुक्त स्कीमा
-3. हरेक फङ्क्शनको कोड
+यसलाई देखाउन सहरको हालको समय प्राप्त गर्ने उदाहरण लिऔँ:
 
-सहरको हालको समय प्राप्त गर्ने उदाहरण प्रयोग गरौं:
+1. **प्रकार्य कलिङलाई समर्थन गर्ने LLM सुरु गर्नुहोस्:**
 
-1. **फङ्क्शन कल समर्थन गर्ने LLM प्रारम्भ गर्नुहोस्:**
-
-    सबै मोडेलहरूले फङ्क्शन कल समर्थन नगर्न सक्छन्, त्यसैले तपाईंकहाँ प्रयोग हुने LLM मा यो सुविधा छ कि छैन जाँच गर्नु जरुरी छ। <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> फङ्क्शन कल समर्थन गर्छ। हामी Azure OpenAI क्लायंट सुरु गरेर आरम्भ गर्न सक्छौं। 
+    सबै मोडेलले प्रकार्य कलिङलाई समर्थन गर्दैनन्, त्यसैले तपाईंले प्रयोग गरिरहेको LLM ले यसलाई समर्थन गर्छ कि गर्दैन जाँच्नु महत्त्वपूर्ण छ।     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> ले प्रकार्य कलिङलाई समर्थन गर्छ। हामी Azure OpenAI सँग OpenAI क्लाइन्ट सुरु गरेर **Responses API** (स्थिर `/openai/v1/` एन्डपोइन्ट— `api_version` आवश्यक छैन). 
 
     ```python
-    # Azure OpenAI क्लाइन्टलाई आरम्भ गर्नुहोस्
-    client = AzureOpenAI(
-        azure_endpoint = os.getenv("AZURE_AI_PROJECT_ENDPOINT"), 
-        api_key=os.getenv("AZURE_OPENAI_API_KEY"),  
-        api_version="2024-05-01-preview"
+    # Initialize the OpenAI client for Azure OpenAI (Responses API, v1 endpoint)
+    client = OpenAI(
+        base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/",
+        api_key=os.environ["AZURE_OPENAI_API_KEY"],
     )
+    deployment_name = os.environ["AZURE_OPENAI_DEPLOYMENT"]
     ```
 
-1. **फङ्क्शन स्कीमा बनाउनुहोस्:**
+1. **प्रकार्य स्किमा सिर्जना गर्नुहोस्**:
 
-    पछि हामी JSON स्कीमा परिभाषित गर्नेछौं जसमा फङ्क्शन नाम, यसको कामको विवरण, र प्यारामीटरहरूको नाम तथा विवरण समावेश हुनेछ। त्यसपछि यो स्कीमा र प्रयोगकर्ताको अनुरोधसँग क्लायंटमा पठाइनेछ जसले सान फ्रान्सिस्कोको समय पत्ता लगाउने काम गर्छ। महत्वपूर्ण कुरा हो कि **टूल कल** फर्काइन्छ, प्रश्नको अन्तिम उत्तर होइन। जस्तै पहिले भनिएको थियो, LLM ले कार्यका लागि चयन गरेको फङ्क्शनको नाम र तर्कहरू फर्काउँछ।
+    त्यसपछि हामी प्रकार्यको नाम, प्रकार्यले के गर्छ भन्ने विवरण, र प्रकार्यका प्यारामिटरका नाम तथा विवरण समेटिएको JSON स्किमा परिभाषित गर्नेछौँ।
+    त्यसपछि हामी यो स्किमा पहिले सिर्जना गरिएको क्लाइन्टलाई पठाउनेछौँ, साथै सान फ्रान्सिस्कोको समय पत्ता लगाउन प्रयोगकर्ताको अनुरोध पनि पठाउनेछौँ। ध्यान दिनुपर्ने कुरा के हो भने, फर्काइने वस्तु **उपकरण कल** हो, **होइन** प्रश्नको अन्तिम जवाफ। अघि उल्लेख गरिएझैँ, LLM ले कार्यका लागि चयन गरेको प्रकार्यको नाम र त्यसमा पठाइने आर्गुमेन्ट फर्काउँछ।
 
     ```python
-    # मोडेलले पढ्नको लागि कार्य विवरण
+    # Function description for the model to read (Responses API flat tool format)
     tools = [
         {
             "type": "function",
-            "function": {
-                "name": "get_current_time",
-                "description": "Get the current time in a given location",
-                "parameters": {
-                    "type": "object",
-                    "properties": {
-                        "location": {
-                            "type": "string",
-                            "description": "The city name, e.g. San Francisco",
-                        },
+            "name": "get_current_time",
+            "description": "Get the current time in a given location",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "location": {
+                        "type": "string",
+                        "description": "The city name, e.g. San Francisco",
                     },
-                    "required": ["location"],
                 },
-            }
+                "required": ["location"],
+            },
         }
     ]
     ```
    
     ```python
   
-    # प्रारम्भिक प्रयोगकर्ता सन्देश
-    messages = [{"role": "user", "content": "What's the current time in San Francisco"}] 
-  
-    # पहिलो API कल: मोडेललाई फंक्शन प्रयोग गर्न सोध्नुहोस्
-      response = client.chat.completions.create(
-          model=deployment_name,
-          messages=messages,
-          tools=tools,
-          tool_choice="auto",
-      )
-  
-      # मोडेलको प्रतिक्रिया प्रक्रिया गर्नुहोस्
-      response_message = response.choices[0].message
-      messages.append(response_message)
-  
-      print("Model's response:")  
+    # Initial user message
+    messages = [{"role": "user", "content": "What's the current time in San Francisco"}]
 
-      print(response_message)
+    # First API call: Ask the model to use the function
+    response = client.responses.create(
+        model=deployment_name,
+        input=messages,
+        tools=tools,
+        tool_choice="auto",
+        store=False,
+    )
+
+    # The Responses API returns tool calls as function_call items in response.output.
+    # Append them to the conversation so the model has full context on the next turn.
+    messages += response.output
+
+    print("Model's response:")
+    print(response.output)
   
     ```
 
     ```bash
     Model's response:
-    ChatCompletionMessage(content=None, role='assistant', function_call=None, tool_calls=[ChatCompletionMessageToolCall(id='call_pOsKdUlqvdyttYB67MOj434b', function=Function(arguments='{"location":"San Francisco"}', name='get_current_time'), type='function')])
+    [ResponseFunctionToolCall(arguments='{"location":"San Francisco"}', call_id='call_pOsKdUlqvdyttYB67MOj434b', name='get_current_time', type='function_call')]
     ```
   
-1. **कार्य सम्पन्न गर्न आवश्यक फङ्क्शन कोड:**
+1. **कार्य पूरा गर्न आवश्यक प्रकार्यको कोड:**
 
-    अहिले LLM ले कुन फङ्क्शन चलाउनु पर्छ चयन गरिसकेको छ, त्यस फङ्क्शनलाई लागू गर्ने कोड लेखेर कार्य सन्चालन गर्नुपर्छ। हामी Python मा हालको समय प्राप्त गर्नको लागि कोड लेख्नेछौं। साथै प्रतिक्रिया सन्देशबाट नाम र तर्कहरू निकाल्ने कोड पनि आवश्यक पर्दछ।
+    अब LLM ले चलाउनुपर्ने प्रकार्य चयन गरिसकेपछि, कार्य पूरा गर्ने कोड कार्यान्वयन गरी चलाउनुपर्छ।
+    हामी Python मा हालको समय प्राप्त गर्ने कोड कार्यान्वयन गर्न सक्छौँ। अन्तिम नतिजा प्राप्त गर्न response_message बाट नाम र आर्गुमेन्ट निकाल्ने कोड पनि लेख्नुपर्ने हुन्छ।
 
     ```python
       def get_current_time(location):
@@ -160,33 +160,36 @@ AI एजेन्टहरूले जटिल कार्यहरू प�
     ```
 
      ```python
-     # फङ्सन कलहरूलाई व्यवस्थापन गर्नुहोस्
-      if response_message.tool_calls:
-          for tool_call in response_message.tool_calls:
-              if tool_call.function.name == "get_current_time":
-     
-                  function_args = json.loads(tool_call.function.arguments)
-     
-                  time_response = get_current_time(
-                      location=function_args.get("location")
-                  )
-     
-                  messages.append({
-                      "tool_call_id": tool_call.id,
-                      "role": "tool",
-                      "name": "get_current_time",
-                      "content": time_response,
-                  })
-      else:
-          print("No tool calls were made by the model.")  
-  
-      # दोस्रो API कल: मोडेलबाट अन्तिम प्रतिक्रिया प्राप्त गर्नुहोस्
-      final_response = client.chat.completions.create(
-          model=deployment_name,
-          messages=messages,
-      )
-  
-      return final_response.choices[0].message.content
+    # Handle function calls
+    tool_calls = [item for item in response.output if item.type == "function_call"]
+    if tool_calls:
+        for tool_call in tool_calls:
+            if tool_call.name == "get_current_time":
+
+                function_args = json.loads(tool_call.arguments)
+
+                time_response = get_current_time(
+                    location=function_args.get("location")
+                )
+
+                # Return the tool result as a function_call_output item
+                messages.append({
+                    "type": "function_call_output",
+                    "call_id": tool_call.call_id,
+                    "output": time_response,
+                })
+    else:
+        print("No tool calls were made by the model.")
+
+    # Second API call: Get the final response from the model
+    final_response = client.responses.create(
+        model=deployment_name,
+        input=messages,
+        tools=tools,
+        store=False,
+    )
+
+    return final_response.output_text
      ```
 
      ```bash
@@ -195,134 +198,140 @@ AI एजेन्टहरूले जटिल कार्यहरू प�
       The current time in San Francisco is 09:24 AM.
      ```
 
-फङ्क्शन कल धेरैजसो, यदि सबै होइन भने, एजेन्ट उपकरण प्रयोग डिजाइनको मूल हो, यद्यपि यसलाई सुरुबाट लागू गर्नु कहिलेकाहीं चुनौतीपूर्ण हुन सक्छ।
-[पाठ २](../../../02-explore-agentic-frameworks) मा जस्तै, एजेन्टिक फ्रेमवर्कहरूले उपकरण प्रयोग लागू गर्न पूर्वनिर्मित निर्माण खण्डहरू प्रदान गर्छन्।
+प्रकार्य कलिङ लगभग सबै एजेन्टका उपकरण प्रयोग डिजाइनको मूलमा हुन्छ, तर यसलाई सुरुदेखि आफैँ कार्यान्वयन गर्नु कहिलेकाहीँ चुनौतीपूर्ण हुन सक्छ।
+हामीले [पाठ २](../../../02-explore-agentic-frameworks) मा सिकेझैँ, एजेन्टिक फ्रेमवर्कहरूले उपकरण प्रयोग कार्यान्वयन गर्न पहिल्यै तयार आधारभूत संरचनाहरू प्रदान गर्छन्।
+ 
+## एजेन्टिक फ्रेमवर्कहरूमार्फत उपकरण प्रयोगका उदाहरणहरू
 
-## एजेन्टिक फ्रेमवर्कहरूको साथ उपकरण प्रयोगका उदाहरणहरू
+विभिन्न एजेन्टिक फ्रेमवर्क प्रयोग गरेर उपकरण प्रयोग डिजाइन ढाँचा कसरी कार्यान्वयन गर्न सकिन्छ भन्ने केही उदाहरण यहाँ छन्:
 
-विभिन्न एजेन्टिक फ्रेमवर्कहरूको प्रयोग गरी उपकरण प्रयोग डिजाइन ढाँचा कसरी लागू गर्ने केही उदाहरणहरू:
+### Microsoft Agent Framework
 
-### माइक्रोसफ्ट एजेन्ट फ्रेमवर्क
+<a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a> AI एजेन्टहरू निर्माण गर्नका लागि खुला-स्रोत AI फ्रेमवर्क हो। यसले उपकरणलाई Python प्रकार्यका रूपमा परिभाषित गर्न दिन्छ र `@tool` डेकोरेटर प्रयोग गरेर प्रकार्य कलिङलाई सजिलो बनाउँछ। मोडेल र तपाईंको कोडबीचको दोहोरो सञ्चार फ्रेमवर्कले सम्हाल्छ। यसले File Search र Code Interpreter जस्ता पहिल्यै तयार उपकरणहरूमा पनि पहुँच दिन्छ `FoundryChatClient`.
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agent Framework</a> AI एजेन्टहरू निर्माण गर्नको लागि खुला स्रोत AI फ्रेमवर्क हो। यसले फङ्क्शन कल प्रयोग सरल बनाउँछ किनभने तपाईं उपकरणहरूलाई Python फङ्क्शनहरू `@tool` डिकोरेटर प्रयोग गरेर परिभाषित गर्न सक्नुहुन्छ। फ्रेमवर्कले मोडेल र तपाईंको कोडको बीचमा दोहोरो संवाद व्यवस्थापन गर्छ। साथै AzureAIProjectAgentProvider मार्फत तयार उपकरणहरू जस्तै File Search र Code Interpreter पहुँच उपलब्ध गराउँछ।
+निम्न चित्रले Microsoft Agent Framework मार्फत प्रकार्य कलिङको प्रक्रिया देखाउँछ:
 
-माइक्रोसफ्ट एजेन्ट फ्रेमवर्कमा फङ्क्शन कल प्रक्रिया तलको चित्रले देखाउँछ:
+![प्रकार्य कलिङ](../../../translated_images/ne/functioncalling-diagram.a84006fc287f6014.webp)
 
-![function calling](../../../translated_images/ne/functioncalling-diagram.a84006fc287f6014.webp)
-
-यस फ्रेमवर्कमा उपकरणहरू डेकोरेट गरिएको फङ्क्शनका रूपमा परिभाषित गरिन्छ। हामीले पहिले देखेको `get_current_time` फङ्क्शनलाई `@tool` डिकोरेटर प्रयोग गरेर उपकरणमा रूपान्तरण गर्न सक्छौं। फ्रेमवर्कले फङ्क्शन र त्यसका प्यारामीटरहरू स्वचालित रूपमा सिरियलाइज गरी LLM लाई पठाउन स्कीमा तयार पार्छ।
+Microsoft Agent Framework मा उपकरणहरू डेकोरेटर लगाइएका प्रकार्यका रूपमा परिभाषित गरिन्छन्। हामी पहिलेको `get_current_time` प्रकार्यलाई `@tool` डेकोरेटर प्रयोग गरेर उपकरणमा रूपान्तरण गर्न सक्छौँ। फ्रेमवर्कले प्रकार्य र यसका प्यारामिटरहरूलाई स्वचालित रूपमा सिरियलाइज गरेर LLM लाई पठाउने स्किमा तयार पार्छ।
 
 ```python
+import os
 from agent_framework import tool
-from agent_framework.azure import AzureAIProjectAgentProvider
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-@tool
+@tool(approval_mode="never_require")
 def get_current_time(location: str) -> str:
     """Get the current time for a given location"""
     ...
 
-# ग्राहक बनाउनुहोस्
-provider = AzureAIProjectAgentProvider(credential=AzureCliCredential())
+# Create the client
+provider = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
 
-# एजेन्ट बनाउनुहोस् र उपकरणसँग चलाउनुहोस्
-agent = await provider.create_agent(name="TimeAgent", instructions="Use available tools to answer questions.", tools=get_current_time)
+# Create an agent and run with the tool
+agent = provider.as_agent(name="TimeAgent", instructions="Use available tools to answer questions.", tools=get_current_time)
 response = await agent.run("What time is it?")
 ```
-  
-### Azure AI Agent सेवा
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Azure AI Agent Service</a> नयाँ एजेन्टिक फ्रेमवर्क हो जसले विकासकर्ताहरूलाई सुरक्षित, स्केलेबल र गुणस्तरिय AI एजेन्टहरू निर्माण गर्न सक्षम बनाउँछ, जसले तलका संसाधनहरू व्यवस्थापन गर्नुपर्दैन। यो व्यवसाय अनुप्रयोगहरूका लागि उपयोगी छ किनभने यो पूर्ण रूपमा प्रबन्धित सेवा हो र सुरक्षा स्तर उच्च छ।
+#### MCP सर्भरका उपकरणहरू
 
-प्रत्यक्ष LLM API विकासको सट्टा Azure AI Agent Service प्रयोग गर्दा केहि फाइदाहरू छन्:
+उपकरणहरू तपाईंको आफ्नै कोडमा भएका प्रकार्य नै हुनुपर्छ भन्ने छैन। Model Context Protocol बोल्ने सर्भरले (MCP, जसबारे [पाठ ११](../11-agentic-protocols/README.md)) मा चर्चा गरिएको छ, आफ्ना उपकरणहरू तिनका स्किमासहित उपलब्ध गराउँछ, र फ्रेमवर्कले तिनलाई डेकोरेटर लगाइएको प्रकार्यलाई सिरियलाइज गरेझैँ लोड गर्न सक्छ। `MCPStreamableHTTPTool` यस्तो सर्भरमा HTTP मार्फत जडान हुन्छ, उपकरणका स्किमा पढ्छ र स्थानीय उपकरणहरूसँगै ती मोडेललाई उपलब्ध गराउँछ।
 
-- स्वचालित उपकरण कल – उपकरण कल पार्स, उपकरण सन्चालन र प्रतिक्रिया व्यवस्थापन गर्नु पर्दैन; यो सबै सर्भर पक्षमै हुन्छ
-- सुरक्षित रूपमा व्यवस्थापन गरिएको डेटा – आफ्नै कुराकानी स्थितिलाई व्यवस्थापन गर्ने सट्टा, थ्रेड्समा सबै आवश्यक जानकारी भण्डारण गर्न सकिन्छ
-- तयार उपकरणहरू – Bing, Azure AI Search, Azure Functions जस्ता डेटा स्रोतहरूसँग अन्तरक्रिया गर्न टूलहरू उपलब्ध छन्।
+तलको उदाहरणमा होस्ट गरिएको वेब खोज सर्भर प्रयोग गरिएको छ: <a href="https://keenable.ai" target="_blank">Keenable</a>। यो खाता वा API कुञ्जीबिना निःशुल्क प्रयोग गर्न सकिन्छ (अनुरोधहरूको दर IP अनुसार सीमित हुन्छ)त्यसैले तपाईंलाई आवश्यक पर्ने प्रमाणपत्रहरू तपाईंको मोडेलका लागि चाहिने मात्र हुन्। कुनै पनि रिमोट उपकरणमा जस्तै, मोडेलले तयार पारेका क्वेरीहरू त्यस सर्भरमा पठाइन्छन्।
 
-Azure AI Agent Service मा उपलब्ध उपकरणहरू दुई वर्गमा विभाजित छन्:
+```python
+from agent_framework import MCPStreamableHTTPTool
 
-1. ज्ञान उपकरणहरू:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/bing-grounding?tabs=python&pivots=overview" target="_blank">Bing Search संग ग्राउन्डिङ</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/file-search?tabs=python&pivots=overview" target="_blank">File Search</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-ai-search?tabs=azurecli%2Cpython&pivots=overview-azure-ai-search" target="_blank">Azure AI Search</a>
-
-2. कार्य उपकरणहरू:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/function-calling?tabs=python&pivots=overview" target="_blank">Function Calling</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/code-interpreter?tabs=python&pivots=overview" target="_blank">Code Interpreter</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/openapi-spec?tabs=python&pivots=overview" target="_blank">OpenAPI परिभाषित उपकरणहरू</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-functions?pivots=overview" target="_blank">Azure Functions</a>
-
-Agent Service ले यी उपकरणहरूलाई `toolset` को रूपमा संगै प्रयोग गर्न अनुमति दिन्छ। यसले खास कुराकानीबाट सन्देशहरूको इतिहास ट्र्याक गर्न `threads` पनि प्रयोग गर्छ।
-
-कल्पना गर्नुहोस् तपाईं 'Contoso' नामक कम्पनीमा बिक्री एजेन्ट हुनुहुन्छ। तपाईं तपाईँको बिक्री डेटा सम्बन्धी प्रश्नहरूको जवाफ दिन सक्ने संवादात्मक एजेन्ट विकास गर्न चाहनुहुन्छ।
-
-तलको तस्बिरले Azure AI Agent Service को प्रयोग गरी बिक्री डेटा विश्लेषण कसरी गर्ने देखाउँछ:
-
-![Agentic Service In Action](../../../translated_images/ne/agent-service-in-action.34fb465c9a84659e.webp)
-
-यी उपकरणहरू सेवा संग प्रयोग गर्न, हामी क्लायंट सिर्जना गरी उपकरण या उपकरण समूह परिभाषित गर्न सक्छौं। व्यवहारमा लागू गर्न, तलको Python कोड प्रयोग गर्न सकिन्छ। LLM ले उपकरण समूह हेरेर प्रयोगकर्ताको अनुरोध अनुसार प्रयोगकर्ताले बनाएको `fetch_sales_data_using_sqlite_query` फङ्क्शन वा पूर्वनिर्मित Code Interpreter प्रयोग गर्ने निर्णय गर्नेछ।
-
-```python 
-import os
-from azure.ai.projects import AIProjectClient
-from azure.identity import DefaultAzureCredential
-from fetch_sales_data_functions import fetch_sales_data_using_sqlite_query # fetch_sales_data_using_sqlite_query समारोह जुन fetch_sales_data_functions.py फाइलमा फेला पार्न सकिन्छ।
-from azure.ai.projects.models import ToolSet, FunctionTool, CodeInterpreterTool
-
-project_client = AIProjectClient.from_connection_string(
-    credential=DefaultAzureCredential(),
-    conn_str=os.environ["PROJECT_CONNECTION_STRING"],
+web_search = MCPStreamableHTTPTool(
+    name="Keenable web search",
+    url="https://api.keenable.ai/mcp",
 )
 
-# उपकरण सेट सुरु गर्नुहोस्
-toolset = ToolSet()
-
-# fetch_sales_data_using_sqlite_query समारोहसँग function calling agent सुरु गर्नुहोस् र यसलाई उपकरण सेटमा थप्नुहोस्
-fetch_data_function = FunctionTool(fetch_sales_data_using_sqlite_query)
-toolset.add(fetch_data_function)
-
-# Code Interpreter उपकरण सुरु गर्नुहोस् र यसलाई उपकरण सेटमा थप्नुहोस्।
-code_interpreter = code_interpreter = CodeInterpreterTool()
-toolset.add(code_interpreter)
-
-agent = project_client.agents.create_agent(
-    model="gpt-4o-mini", name="my-agent", instructions="You are helpful agent", 
-    toolset=toolset
-)
+# Connecting loads the server's tool schemas; the agent decides when to call them
+async with web_search:
+    agent = provider.as_agent(
+        name="ResearchAgent",
+        instructions="Use available tools to answer questions.",
+        tools=[web_search],
+    )
+    response = await agent.run("What is new in the latest Python release?")
+    print(response.text)
 ```
 
-## विश्वसनीय AI एजेन्ट बनाउन उपकरण प्रयोग डिजाइन ढाँचा प्रयोग गर्दा के विशेष विचारहरू आवश्यक हुन्छ?
+सर्भरले दुईवटा उपकरण उपलब्ध गराउँछ, `search_web_pages` र `fetch_page_content`। प्रश्नको जवाफका लागि हालको जानकारी आवश्यक हुँदा, मोडेलले `search_web_pages`लाई कल गर्छ, शीर्षक, URL र पाठका अंशहरू प्राप्त गर्छ, अनि तिनैबाट जवाफ लेख्छ—यो माथिको `get_current_time` उदाहरणमा जस्तै प्रक्रिया हो।
+  
+### Microsoft Foundry Agent Service
 
-LLM द्वारा गतिशील रूपमा सिर्जित SQL सम्बन्धी सामान्य चिन्ता सुरक्षा हो, विशेष गरी SQL injection वा नकरात्मक गतिविधिहरूको जोखिम (जस्तै डेटाबेस ड्रप वा छेउछाउ) । यद्यपि यी चिन्ताहरू उचित रूपमा डेटाबेस पहुँच अनुमतिहरू सेट गरेर प्रभावकारी रूपमा न्यूनीकरण गर्न सकिन्छ। अधिकांश डेटाबेसका लागि यसमा डेटाबेसलाई केवल-पढ्न (read-only) बनाउने समावेश हुन्छ। PostgreSQL वा Azure SQL जस्ता डेटाबेस सेवा प्रयोग गर्दा एपलाई केवल-पढ्न (SELECT) भूमिका प्रदान गर्नुपर्छ।
+[Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) व्यवस्थित सेवा हो, अर्को एजेन्ट फ्रेमवर्क होइन। उपकरण कहाँ चल्छ भन्ने कुरा महत्त्वपूर्ण हुन्छ: Foundry ले Code Interpreter जस्ता होस्ट गरिएका उपकरण चलाउँछ, तर तपाईंको अनुप्रयोगले आफ्नै प्रकार्य कल चलाएर नतिजा फिर्ता दिनुपर्छ। कुराकानीले विभिन्न चरणमा इतिहास भण्डारण गर्न सक्छ; परम्परागत थ्रेड/run API आवश्यक पर्दैन।
 
-एपलाई सुरक्षित वातावरणमा चलाउनु थप सुरक्षा प्रदान गर्दछ। व्यावसायिक परिदृश्यमा, डेटा प्राय: सञ्चालन प्रणालीहरूबाट निकालेर पढ्न मात्र मिल्ने डेटाबेस वा डेटा वेयरहाउसमा रूपान्तरण गरिन्छ जसमा प्रयोगकर्तामा मैत्री स्कीमा हुन्छ। यसले सुनिश्चित गर्छ कि डेटा सुरक्षित, प्रदर्शन र पहुँचका लागि अप्टिमाइज गरिएको, र एपलाई सीमित र केवल-पढ्न अनुमति दिइएको छ।
+Contoso मा कार्यरत बिक्री विश्लेषकको कल्पना गर्नुहोस्। स्थानीय प्रकार्यले अधिकृत बिक्रीका आँकडा प्राप्त गर्न सक्छ। त्यसपछि होस्ट गरिएको उपकरणले विश्लेषकको वर्कस्टेसनमा मोडेलद्वारा उत्पन्न कोड नचलाइकन ती आँकडाको विश्लेषण गर्न सक्छ।
+
+![कार्यमा एजेन्टिक सेवा](../../../translated_images/ne/agent-service-in-action.34fb465c9a84659e.webp)
+
+निम्न उदाहरणले कृत्रिम आँकडा प्रयोग गरेर विश्लेषण चरणलाई अलग देखाउँछ। यसले स्थायी एजेन्ट नबनाई परियोजनाको Responses API लाई सिधै कल गर्छ। [Code Interpreter](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/code-interpreter) लाई समर्थित मोडेल र क्षेत्र चाहिन्छ, र यसमा छुट्टै कन्टेनर शुल्क लाग्न सक्छ। यो **आवश्यक** छैन, पाठको नोटबुकका लागि।
+
+```python
+import os
+
+from azure.ai.projects import AIProjectClient
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
+
+load_dotenv()
+credential = AzureCliCredential(tenant_id=os.getenv("AZURE_TENANT_ID") or "")
+with AIProjectClient(endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"], credential=credential) as project:
+    with project.get_openai_client() as client:
+        response = client.responses.create(
+            model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+            tools=[{"type": "code_interpreter", "container": {"type": "auto"}}],
+            input="Use Python to calculate the mean of these quarterly sales figures: 120, 135, 128, 157.",
+        )
+        print(response.output_text)
+```
+
+## विश्वसनीय AI एजेन्टहरू निर्माण गर्न उपकरण प्रयोग डिजाइन ढाँचा प्रयोग गर्दा कुन विशेष कुराहरूमा ध्यान दिनुपर्छ?
+
+LLM ले गतिशील रूपमा बनाएको SQL सम्बन्धी सामान्य चिन्ता सुरक्षा हो, विशेषगरी SQL injection वा डेटाबेस हटाउने वा छेडछाड गर्ने जस्ता दुर्भावनापूर्ण कार्यको जोखिम। यी चिन्ताहरू जायज भए पनि, डेटाबेस पहुँच अनुमति उचित रूपमा सेट गरेर प्रभावकारी रूपमा कम गर्न सकिन्छ। धेरैजसो डेटाबेसका लागि डेटाबेसलाई पढ्न-मात्र बनाउनु यसको एउटा उपाय हो। PostgreSQL वा Azure SQL जस्ता डेटाबेस सेवाहरूमा एपलाई पढ्न-मात्र (SELECT) भूमिका दिनुपर्छ।
+
+एपलाई सुरक्षित वातावरणमा चलाउँदा सुरक्षा अझ बलियो हुन्छ। उद्यमस्तरका परिदृश्यहरूमा, सामान्यतया सञ्चालन प्रणालीबाट डेटा निकालेर रूपान्तरण गरी प्रयोगमैत्री स्किमा भएको पढ्न-मात्र डेटाबेस वा डेटा वेयरहाउसमा राखिन्छ। यसले डेटा सुरक्षित, कार्यसम्पादन र पहुँचका लागि अनुकूलित भएको, र एपको पहुँच सीमित तथा पढ्न-मात्र भएको सुनिश्चित गर्छ।
 
 ## नमुना कोडहरू
+
+पूरा गर्नुहोस् [Foundry नोटबुकको सेटअप](../00-course-setup/README.md#verify-your-setup)। Python नोटबुकले स्थानीय उपकरण प्रकार्यहरू प्रयोग गर्छ; यसलाई रिमोट उपकरण सर्भर वा मोडेल API कुञ्जी आवश्यक पर्दैन।
 
 - Python: [Agent Framework](./code_samples/04-python-agent-framework.ipynb)
 - .NET: [Agent Framework](./code_samples/04-dotnet-agent-framework.md)
 
-## उपकरण प्रयोग डिजाइन ढाँचाहरू बारे थप प्रश्नहरू छन्?
+## उपकरण प्रयोग डिजाइन ढाँचाहरूबारे थप प्रश्न छन्?
 
-[Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) मा सामेल भएर अन्य सिक्नेहरूसँग भेट गर्नुहोस्, अफिस आवरहरूमा जानुहोस् र तपाईंका AI एजेन्ट सम्बन्धी प्रश्नहरू समाधान पाउनुहोस्।
+सामेल हुनुहोस् [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) अन्य सिक्नेहरूसँग भेट्न, कार्यालय समयमा सहभागी हुन र आफ्ना AI एजेन्टसम्बन्धी प्रश्नहरूको जवाफ पाउन।
 
 ## थप स्रोतहरू
 
-- <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Azure AI Agents Service कार्यशाला</a>
-- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Contoso Creative Writer मल्टि-एजेन्ट कार्यशाला</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agent Framework अवलोकन</a>
+- <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Azure AI Agents Service Workshop</a>
+- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Contoso Creative Writer Multi-Agent Workshop</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework को परिचय</a>
+
+## यो एजेन्टको स्मोक परीक्षण (ऐच्छिक)
+
+तपाईंले एजेन्टहरू डिप्लोय गर्न सिकेपछि [पाठ १६](../16-deploying-scalable-agents/README.md)यस पाठको एजेन्टको स्मोक परीक्षण गर्न सक्नुहुन्छ `TravelToolAgent` (के यसले अझै पनि आफ्ना उपकरण कल गरेर जवाफ दिन्छ?) सहित [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json)। [`tests/README.md`](../tests/README.md) यसलाई कसरी चलाउने भन्ने जानकारीका लागि हेर्नुहोस्।
 
 ## अघिल्लो पाठ
 
-[एजेन्टिक डिजाइन ढाँचाहरू बुझ्न](../03-agentic-design-patterns/README.md)
+[एजेन्टिक डिजाइन ढाँचाहरू बुझ्दै](../03-agentic-design-patterns/README.md)
 
 ## अर्को पाठ
-[एजेन्सिक RAG](../05-agentic-rag/README.md)
+
+[एजेन्टिक RAG](../05-agentic-rag/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **अस्वीकरण**:
-यस दस्तावेजलाई AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) प्रयोग गरी अनुवाद गरिएको हो। हामी शुद्धताका लागि प्रयासरत छौं भनेपनि, कृपया ध्यान दिनुहोस् कि स्वचालित अनुवादमा त्रुटि वा गलत जानकारीहरू हुन सक्दछ। मूल दस्तावेज यसको मातृ भाषामा नै अधिकारिक स्रोत मानिनु पर्छ। महत्वपूर्ण जानकारीका लागि पेशेवर मानव अनुवाद सिफारिस गरिन्छ। यस अनुवादको प्रयोगबाट उत्पन्न कुनै पनि गलतफहमी वा गलत व्याख्याको लागि हामी दायित्व स्वीकार गर्दैनौं।
+यो दस्तावेज़ AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) प्रयोग गरेर अनुवाद गरिएको हो। हामी सही हुन प्रयास गर्छौं, तर कृपया जानकार हुनुस् कि स्वचालित अनुवादमा त्रुटिहरू वा अशुद्धताहरू हुन सक्छन्। मूल दस्तावेज़ यसको मूल भाषामा आधिकारिक स्रोत मानिनुपर्छ। महत्वपूर्ण जानकारीका लागि व्यावसायिक मानव अनुवाद सिफारिस गरिन्छ। यस अनुवादको प्रयोगबाट उत्पन्न कुनै पनि गलत बुझाइ वा त्रुटिको लागि हामी जिम्मेवार छैनौं।
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

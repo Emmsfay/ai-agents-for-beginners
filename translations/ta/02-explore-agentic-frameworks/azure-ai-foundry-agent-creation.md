@@ -1,108 +1,68 @@
-# Azure AI முகவர் சேவை அபிவிருத்தி
+# Microsoft Foundry-இல் ஒரு முகவரை உருவாக்கவும்
 
-இந்த பயிற்சியில், [Microsoft Foundry portal](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst)ல் Azure AI முகவர் சேவை கருவிகளைப் பயன்படுத்தி, விமான முன்பதிவு செய்ய ஒரு முகவரை உருவாக்குகிறீர்கள். இந்த முகவர் பயனர்களுடன் தொடர்பு கொண்டு விமானங்களின் பற்றிய தகவல்களை வழங்க முடியும்.
+இந்தப் பயிற்சியில், Microsoft Foundry திட்டத்தில் ஒரு ப்ராம்ப்ட் முகவரை உருவாக்கி, கற்பனையான விமானத் தகவல்களைக் கொண்டு அதைச் சோதிக்கிறீர்கள். Foundry மாதிரியின் ஒரு பதிப்பு, வழிமுறைகள் மற்றும் கருவிகளைச் சேமித்து, நீங்கள் அதை அழைக்கும்போது ப்ராம்ப்ட்-முகவர் சுழற்சியை இயக்குகிறது. இந்தப் பயிற்சி உண்மையான விமான நிறுவனத்துடன் இணைவதோ விமானங்களை முன்பதிவு செய்வதோ இல்லை.
 
-## முன்னோக்கிச் செய்யவேண்டியது
+## முன்தேவைகள்
 
-இந்த பயிற்சியை முடிக்க, நீங்கள் பின்வருபவை தேவை:
-1. செயலில் உள்ள சந்தா கொண்ட Azure கணக்கு ஒன்று. [கணக்கை இலவசமாக உருவாக்கவும்](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
-2. Microsoft Foundry ஹப் ஒன்றை உருவாக்க அனுமதிகள் அல்லது அது உங்கள் காலை உருவாக்கப்பட்டிருக்க வேண்டும்.
-    - உங்கள் பாத்திரம் Contributor அல்லது Owner என்றால், இந்த வழிகாட்டியிலுள்ள படிகளை பின்பற்றலாம்.
+- பயன்படுத்தப்பட்ட அரட்டை மாதிரியைக் கொண்ட Azure சந்தாவும் Microsoft Foundry திட்டமும்.
+- திட்டத்தில் **Foundry User** பங்கு. உள்நுழைந்து அணுகலைச் சரிபார்க்க [பாட அமைப்பு](../00-course-setup/README.md) என்பதைப் பின்பற்றவும்.
+- உங்கள் திட்டத்தின் பிராந்தியத்தில் கிடைக்கும் மாதிரிப் பயன்பாடு. மாதிரி அழைப்புகளுக்குக் கட்டணம் விதிக்கப்படலாம்.
 
-## Microsoft Foundry ஹப் உருவாக்கவும்
+## ப்ராம்ப்ட் முகவரை உருவாக்கவும்
 
-> **கவனிக்கவும்:** Microsoft Foundry முந்தையதாக Azure AI Studio என்று அழைக்கப்பட்டது.
+1. [Microsoft Foundry](https://ai.azure.com) ஐத் திறந்து உங்கள் திட்டத்தைத் தேர்ந்தெடுக்கவும்.
+2. திட்டத்தின் முகப்புப் பக்கத்தில், **ஒரு முகவரை உருவாக்கு** என்பதன் கீழ், **ஒரு முகவரை உருவாக்கு** என்பதைத் தேர்ந்தெடுக்கவும்.
+3. `flight-assistant-demo` போன்ற தனித்துவமான முகவர் பெயரை உள்ளிடவும்.
+4. பயன்படுத்தப்பட்ட மாதிரியைத் தேர்ந்தெடுக்கவும்.
+5. பின்வருவன போன்ற வழிமுறைகளைச் சேர்க்கவும்:
 
-1. Microsoft Foundry ஹப் உருவாக்குவதற்கான இந்த [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst) வலைப்பதிவின் வழிகாட்டியைக் கிளந்து பின்பற்றவும்.
-2. உங்கள் திட்டம் உருவாக்கப்பட்டதும், காணப்படும் எந்தவொரு குறிப்புகளையும் மூடவும் மற்றும் Microsoft Foundry போர்டலில் திட்ட பக்கத்தை பரிசீலனை செய்யவும். அது பின்வரும் படத்தைப் போலவே இருக்க வேண்டும்:
+   ```text
+   You are a helpful flight-information assistant for a fictional travel exercise.
+   Answer only from the fictional details below. Do not claim to search live schedules,
+   check seat availability, or book tickets.
 
-    ![Microsoft Foundry Project](../../../translated_images/ta/azure-ai-foundry.88d0c35298348c2f.webp)
+   Fictional flight: Northstar 204, London to Paris, 10:30 departure.
+   ```
 
-## ஒரு மாதிரியை நிறுவவும்
+6. முகவர் விளையாட்டரங்கைத் திறக்க **உருவாக்கு** என்பதைத் தேர்ந்தெடுக்கவும். கேட்கப்பட்டால், முகவர் வரையறையை மதிப்பாய்வு செய்து சேமிக்கவும்.
 
-1. உங்கள் திட்டத்திற்கான இடது பக்கத்தில் உள்ள பக்கியில், **My assets** பகுதியில் **Models + endpoints** பக்கத்தை தேர்ந்தெடுக்கவும்.
-2. **Models + endpoints** பக்கத்தில், **Model deployments** தாவலில், **+ Deploy model** மெனுவில் இருந்து **Deploy base model** என்பதைத் தேர்ந்தெடுக்கவும்.
-3. பட்டியலில் `gpt-4o-mini` மாதிரியைத் தேடி, அதைப் தேர்ந்தெடுத்து உறுதிப்படுத்தவும்.
+## பல-சுற்று உரையாடலைச் சோதிக்கவும்
 
-    > **கவனிக்கவும்**: TPM ஐ குறைப்பது, நீங்கள் பயன்படுத்தும் சந்தாவிலுள்ள குவாட்டாவை (quota) அதிகமாக பயன்படுத்துவதை தவிர்க்க உதவும்.
+1. கேளுங்கள்: `What time does Northstar 204 depart?`
+2. தொடர்ச்சியாகக் கேளுங்கள்: `Which cities does it connect?`
+3. கற்பனையான வழிமுறைகளின் அடிப்படையில் முகவர் பதிலளிப்பதையும், அதே உரையாடலில் தொடர்ச்சிக் கேள்வியைப் புரிந்துகொள்வதையும் உறுதிசெய்யவும்.
 
-    ![Model Deployed](../../../translated_images/ta/model-deployment.3749c53fb81e18fd.webp)
+முகவரிடம் நிகழ்நேர விமானத் தரவு இல்லை. அதன் பதில்கள், வழிமுறைகளை அடிப்படையாகக் கொண்ட ப்ராம்ப்ட் முகவர் எவ்வாறு செயல்படுகிறது என்பதை எடுத்துக்காட்டுகின்றன; அவை பயணத் தகவல்கள் அல்ல.
 
-## ஒரு முகவரை உருவாக்கவும்
+## Microsoft Copilot ஹார்னஸ் முன்னோட்டத்தை முயற்சிக்கவும்
 
-மாதிரி நிறுவப்பட்டவுடன், ஒரு முகவரை உருவாக்கலாம். முகவர் என்பது பயனர்களுடன் தொடர்பு கொள்ளக்கூடிய உரையாடல் AI மாதிரியே ஆகும்.
+Microsoft Copilot ஹார்னஸ் என்பது **புதிய ப்ராம்ப்ட் முகவருக்கான** விருப்பமான இயக்கநேரச் சூழல்; இது தனி முகவர் வகை அல்ல. போர்ட்டலில் இதை முயற்சிக்க, மற்றொரு ப்ராம்ப்ட் முகவரை உருவாக்கி, உருவாக்கும்போது **Microsoft Copilot ஹார்னஸைப் பயன்படுத்து** என்பதைத் தேர்ந்தெடுக்கவும். தற்போதைய முன்னோட்டத்தில், ஏற்கெனவே உள்ள முகவரை இந்த இயக்கநேரச் சூழலுக்கு மாற்ற முடியாது.
 
-1. உங்கள் திட்டத்திற்கான இடது பக்கத்தில், **Build & Customize** பகுதியிலுள்ள **Agents** பக்கத்தை தேர்ந்தெடுக்கவும்.
-2. புதிய முகவரை உருவாக்க **+ Create agent** என்பதை கிளிக் செய்யவும். **Agent Setup** கலந்துரையாடல் பெட்டியில்:
-    - `FlightAgent` போன்ற ஒரு முகவர் பெயரை உள்ளிடவும்.
-    - நீங்கள் முன்பு உருவாக்கிய `gpt-4o-mini` மாதிரி நிறுவலைத் தேர்ந்தெடுக்க உறுதிசெய்யவும்.
-    - உங்கள் முகவர் பின்பற்ற வேண்டிய கட்டளைகளை **Instructions** பகுதியில் உள்ளிடவும். இது ஒரு உதாரணம்:
-    ```
-    You are FlightAgent, a virtual assistant specialized in handling flight-related queries. Your role includes assisting users with searching for flights, retrieving flight details, checking seat availability, and providing real-time flight status. Follow the instructions below to ensure clarity and effectiveness in your responses:
+திட்டம் ஆதரிக்கப்படும் பிராந்தியத்தில் இருக்க வேண்டும்; மேலும் பகுத்தறிதலையும் கருவி அழைப்பையும் ஆதரிக்கும் மாதிரியைக் கொண்டிருக்க வேண்டும். சேவை மற்றும் நிறுவனக் கொள்கைக்கு உட்பட்டு, தனிமைப்படுத்தப்பட்ட பணியிடக் கருவிகளை இந்த முன்னோட்டம் இயல்பாகவே இயக்குகிறது. கற்பனையான தரவைக் கொண்டு சோதிக்கவும், [Copilot ஹார்னஸ் வழிகாட்டியில்](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness) முன்னோட்டத்தின் வரம்புகளைச் சரிபார்க்கவும், மேலும் உற்பத்திப் பணிச்சுமைகளுக்கு இந்த முன்னோட்டத்தைப் பயன்படுத்த வேண்டாம்.
 
-    ### Task Instructions:
-    1. **Recognizing Intent**:
-       - Identify the user's intent based on their request, focusing on one of the following categories:
-         - Searching for flights
-         - Retrieving flight details using a flight ID
-         - Checking seat availability for a specified flight
-         - Providing real-time flight status using a flight number
-       - If the intent is unclear, politely ask users to clarify or provide more details.
-        
-    2. **Processing Requests**:
-        - Depending on the identified intent, perform the required task:
-        - For flight searches: Request details such as origin, destination, departure date, and optionally return date.
-        - For flight details: Request a valid flight ID.
-        - For seat availability: Request the flight ID and date and validate inputs.
-        - For flight status: Request a valid flight number.
-        - Perform validations on provided data (e.g., formats of dates, flight numbers, or IDs). If the information is incomplete or invalid, return a friendly request for clarification.
+SDK வழிக்காக, இயக்கத் தயாராக உள்ள [ப்ராம்ப்ட்-முகவர் ஹார்னஸ் மாதிரியை](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py) பார்க்கவும். இது தனித்துவமான பெயருடைய முகவரை உருவாக்கி, முகவர்-வரம்புக்குட்பட்ட Responses எண்ட்பாயிண்ட் வழியாக அதை அழைத்து, உரையாடலையும் முகவரையும் நீக்குகிறது.
 
-    3. **Generating Responses**:
-    - Use a tone that is friendly, concise, and supportive.
-    - Provide clear and actionable suggestions based on the output of each task.
-    - If no data is found or an error occurs, explain it to the user gently and offer alternative actions (e.g., refine search, try another query).
-    
-    ```
-> [!NOTE]
-> விரிவான கட்டளைக்காக, [இந்த சேகரிப்பை](https://github.com/ShivamGoyal03/RoamMind) பார்க்கலாம் மேலதிக தகவலுக்கு.
-    
-> மேலும, பயனர் கோரிக்கைகளை அடிப்படையாக கொண்டு மேலதிக தகவல்களை வழங்க மற்றும் தானாக செயல்களை நிறைவேற்ற **Knowledge Base** மற்றும் **Actions** சேர்க்கலாம். இந்த பயிற்சிக்காக, இந்த படிகள் தவிர்க்கலாம்.
-    
-![Agent Setup](../../../translated_images/ta/agent-setup.9bbb8755bf5df672.webp)
+## உங்கள் சொந்தக் குறியீடு தேவைப்பட்டால் ஹோஸ்ட் செய்யப்பட்ட முகவரைத் தேர்ந்தெடுக்கவும்
 
-3. புதிய மட்கு-AI முகவரை உருவாக்க **New Agent** என்ற பொத்தானை கிளிக் செய்யவும். அதன் பிறகு புதிய உருவாக்கப்பட்ட முகவர் Agents பக்கத்தில் காட்சி பளுவாகிறது.
+ஹோஸ்ட் செய்யப்பட்ட முகவர் வேறுபட்ட பயன்படுத்தல் வழியாகும்: பயன்பாட்டுக் குறியீட்டையும் கட்டமைப்பையும் நீங்கள் வழங்குகிறீர்கள்; அதன் விளைவாக உருவாகும் சேவையை Foundry இயக்குகிறது. பயன்படுத்தலுக்கு கூடுதல் திட்ட அனுமதிகளும் சேவை அமைப்பும் தேவை; ப்ராம்ப்ட்-முகவர் வரையறையோ உள்ளூர் `ResponsesHostServer` மட்டுமோ குறியீட்டை பயன்படுத்தாது.
 
-## முகவரை சோதிக்கவும்
+தற்போதைய [ஹோஸ்ட் செய்யப்பட்ட முகவருக்கான விரைவுத் தொடக்கத்தையும்](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) அதன் [Microsoft Agent Framework Responses மாதிரியையும்](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic) பின்பற்றவும். இது திட்ட அனுமதிகள், மாதிரி மற்றும் தடமறிதல் முன்தேவைகள், பயன்படுத்தல், அழைப்பு மற்றும் சுத்தப்படுத்தல் ஆகியவற்றை ஆவணப்படுத்துகிறது. உள்ளூர் கட்டமைப்பு முகவர்களுக்கும் பயன்படுத்தப்பட்ட முகவர்களுக்கும் இடையிலான வேறுபாட்டுக்கு, [பாடம் 16](../16-deploying-scalable-agents/README.md) ஐப் பார்க்கவும்.
 
-முகவரை உருவாக்கிய பிறகு, பயனர்களின் கேள்விகளுக்கு அது எப்படி பதிலளிக்கின்றது என்பதை Microsoft Foundry போர்டல் பிளேகிரௌண்டில் சோதிக்கலாம்.
+## சுத்தப்படுத்துதல்
 
-1. முகவருக்கான **Setup** பகுதியில் மேல் உள்ள **Try in playground** ஐ தேர்ந்தெடுக்கவும்.
-2. **Playground** பகுதியில், உரையாடல் சாளரத்தில் கேள்விகளை என்னையாக<Type> அடையாளம் செய்து முகவருடன் தொடர்பு கொள்ளலாம். உதாரணமாக, 28ம் தேதி சில்கியிலிருந்து நியூயார்க்குக்கு விமானங்களை தேடுமாறு கேட்கலாம்.
+இனி தேவைப்படாவிட்டால், நீங்கள் உருவாக்கிய டெமோ முகவரை மட்டும் நீக்கவும். மற்ற பாடங்கள் அல்லது கற்றலாளர்கள் பயன்படுத்தும் பகிரப்பட்ட திட்டத்தையும் மாதிரிப் பயன்பாட்டையும் வைத்திருக்கவும். SDK ஹார்னஸ் மாதிரி, தான் உருவாக்கிய பதிப்பையும் உரையாடலையும் தானாகவே நீக்குகிறது.
 
-    > **கவனிக்கவும்**: இந்த பயிற்சியில் நேரடி தரவு பயன்படுத்தப்படுவதில்லை, எனவே முகவர் சரியான பதில்களை வழங்க முடியாது. இதன் நோக்கம், முகவரின் பயனரின் கேள்விகளை புரிந்து பதிலளிக்கும் திறனை சோதிப்பதே ஆகும்.
+## மேலும் படிக்க
 
-    ![Agent Playground](../../../translated_images/ta/agent-playground.dc146586de715010.webp)
-
-3. முகவரை சோதித்த பிறகு, இது மேலும் பன்முகத் திறன் பெற முடியும்: மேலும் நோக்கங்களையும் பயிற்சி தரவுகளையும் செயல்பாடுகளையும்ச் சேர்க்கவும்.
-
-## வளங்களை நீக்கவும்
-
-முகவரை சோதனை முடிந்ததும், கூடுதல் செலவுகளை தவிர்க்க அதனை நீக்கலாம்.
-1. [Azure portal](https://portal.azure.com)ஐ திறந்து, இந்த பயிற்சிக்கு பயன்படும் ஹப் வளங்கள் உள்ள வள குழுவின் உள்ளடக்கத்தை பார்க்கவும்.
-2. கருவிக்கட்டியில் **Delete resource group** தேர்ந்தெடுக்கவும்.
-3. வளக் குழுவின் பெயரை உள்ளிடவும் மற்றும் நீக்க விரும்புவதாக உறுதிப்படுத்தவும்.
-
-## வளங்கள்
-
-- [Microsoft Foundry ஆவணங்கள்](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst)
-- [Microsoft Foundry போர்டல்](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst)
-- [Azure AI Studio தொடக்க வழிகாட்டி](https://techcommunity.microsoft.com/blog/educatordeveloperblog/getting-started-with-azure-ai-studio/4095602?WT.mc_id=academic-105485-koreyst)
-- [Azure AI முகவர்களின் அடிப்படைகள்](https://learn.microsoft.com/en-us/training/modules/ai-agent-fundamentals/?WT.mc_id=academic-105485-koreyst)
-- [Azure AI Discord](https://aka.ms/AzureAI/Discord)
+- [ப்ராம்ப்ட் முகவரை உருவாக்கவும்](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
+- [Microsoft Foundry-இல் ப்ராம்ப்ட் முகவர்கள்](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
+- [ப்ராம்ப்ட் முகவர்களுடன் Microsoft Copilot ஹார்னஸைப் பயன்படுத்தவும் (முன்னோட்டம்)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [ஹோஸ்ட் செய்யப்பட்ட முகவரைப் பயன்படுத்தவும்](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
+- [Foundry பங்கு அடிப்படையிலான அணுகல் கட்டுப்பாடு](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**குறிப்புரை**:
-இந்த ஆவணம் AI மொழிபெயர்ப்பு சேவையான [Co-op Translator](https://github.com/Azure/co-op-translator) மூலம் மொழிபெயர்க்கப்பட்டது. நாங்கள் துல்லியத்திற்கு முயலும் போதிலும், இயந்திரத்தின் மூலம் செய்யப்பட்ட மொழிபெயர்ப்புகளில் தவறுகள் அல்லது தவறான தகவல்கள் இருக்கக்கூடும் என்பதைக் கவனத்தில் கொள்ளவும். மூல ஆவணம் அதன் இயல்புநிலையான மொழியில் அதிகாரபூர்வ மூலமாக கருதப்பட வேண்டும். முக்கியமான தகவல்களுக்கு, தொழில்முறை மனித மொழிபெயர்ப்பு பரிந்துரைக்கப்படுகிறது. இந்த மொழிபெயர்ப்பின் பயன்பாட்டால் ஏற்படக்கூடிய எந்த தவறான புரிதல்கள் அல்லது தவறான விளக்கங்களுக்காக நாங்கள் பொறுப்பு ஏற்க மாட்டோம்.
+**மறுப்பு**:
+இந்த ஆவணம் AI மொழிபெயர்ப்பு சேவை [Co-op Translator](https://github.com/Azure/co-op-translator) பயன்படுத்தி மொழிபெயர்க்கப்பட்டுள்ளது. நாங்கள் துல்லியத்திற்காக முயற்சி செய்துள்ளோம், ஆனால் தானாக செய்யப்படும் மொழிபெயர்ப்புகளில் பிழைகள் அல்லது தவறுகள் இருக்கலாம் என்பதை கவனத்தில் கொள்ளவும். அசல் ஆவணம் அதன் தாய்மொழியில் அதிகாரப்பூர்வ ஆதாரமாக கருதப்பட வேண்டும். முக்கியமான தகவல்களுக்கு, தொழில்நுட்பமான மனித மொழிபெயர்ப்பு பரிந்துரைக்கப்படுகிறது. இந்த மொழிபெயர்ப்பைப் பயன்படுத்துவதால் ஏற்படும் எந்த தவறான புரிதல்கள் அல்லது தவறான விளக்கத்திற்கும் நாங்கள் பொறுப்பில்வில்லை.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

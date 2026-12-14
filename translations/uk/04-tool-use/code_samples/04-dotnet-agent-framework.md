@@ -1,39 +1,39 @@
-# 🛠️ Розширене використання інструментів із моделями GitHub (.NET)
+# 🛠️ Розширене використання інструментів із Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Цілі навчання
 
-Цей блокнот демонструє інтеграцію інструментів корпоративного рівня за допомогою Microsoft Agent Framework у .NET з моделями GitHub. Ви навчитеся створювати складних агентів із кількома спеціалізованими інструментами, використовуючи сильну типізацію C# та корпоративні функції .NET.
+Цей ноутбук демонструє шаблони інтеграції інструментів корпоративного рівня за допомогою Microsoft Agent Framework у .NET з Microsoft Foundry (Responses API). Ви навчитеся створювати складних агентів із кількома спеціалізованими інструментами, використовуючи сувору типізацію C# і корпоративні можливості .NET.
 
-### Розширені можливості інструментів, які ви опануєте
+### Розширені можливості інструментів, якими ви оволодієте
 
-- 🔧 **Архітектура з багатьма інструментами**: Створення агентів із кількома спеціалізованими можливостями
-- 🎯 **Безпечне виконання інструментів за типами**: Використання перевірки на етапі компіляції в C#
-- 📊 **Корпоративні шаблони інструментів**: Дизайн інструментів, готових до використання у виробництві, та обробка помилок
-- 🔗 **Композиція інструментів**: Комбінування інструментів для складних бізнес-процесів
+- 🔧 **Архітектура з кількома інструментами**: створення агентів із кількома спеціалізованими можливостями
+- 🎯 **Типобезпечне виконання інструментів**: використання перевірки під час компіляції в C#
+- 📊 **Корпоративні шаблони інструментів**: готове до виробничого середовища проєктування інструментів і обробка помилок
+- 🔗 **Композиція інструментів**: поєднання інструментів для складних бізнес-процесів
 
 ## 🎯 Переваги архітектури інструментів .NET
 
-### Особливості корпоративних інструментів
+### Можливості корпоративних інструментів
 
-- **Перевірка на етапі компіляції**: Сильна типізація забезпечує правильність параметрів інструментів
-- **Впровадження залежностей**: Інтеграція IoC-контейнера для управління інструментами
-- **Шаблони Async/Await**: Неблокуюче виконання інструментів із правильним управлінням ресурсами
-- **Структуроване логування**: Вбудована інтеграція логування для моніторингу виконання інструментів
+- **Перевірка під час компіляції**: сувора типізація забезпечує коректність параметрів інструментів
+- **Впровадження залежностей**: інтеграція з контейнером IoC для керування інструментами
+- **Шаблони Async/Await**: неблокувальне виконання інструментів із належним керуванням ресурсами
+- **Структуроване журналювання**: вбудована інтеграція журналювання для моніторингу виконання інструментів
 
-### Шаблони, готові до використання у виробництві
+### Шаблони, готові до виробничого середовища
 
-- **Обробка виключень**: Комплексне управління помилками із типізованими виключеннями
-- **Управління ресурсами**: Правильні шаблони утилізації та управління пам'яттю
-- **Моніторинг продуктивності**: Вбудовані метрики та лічильники продуктивності
-- **Управління конфігурацією**: Типізована конфігурація з перевіркою
+- **Обробка винятків**: комплексне керування помилками за допомогою типізованих винятків
+- **Керування ресурсами**: належні шаблони звільнення ресурсів і керування пам’яттю
+- **Моніторинг продуктивності**: вбудовані метрики та лічильники продуктивності
+- **Керування конфігурацією**: типобезпечна конфігурація з перевіркою
 
 ## 🔧 Технічна архітектура
 
 ### Основні компоненти інструментів .NET
 
-- **Microsoft.Extensions.AI**: Уніфікований шар абстракції інструментів
-- **Microsoft.Agents.AI**: Оркестрація інструментів корпоративного рівня
-- **Інтеграція моделей GitHub**: Високопродуктивний клієнт API із пулінгом з'єднань
+- **Microsoft.Extensions.AI**: уніфікований рівень абстракції інструментів
+- **Microsoft.Agents.AI**: оркестрація інструментів корпоративного рівня
+- **Microsoft Foundry (Responses API)**: високопродуктивний клієнт API з об’єднанням підключень
 
 ### Конвеєр виконання інструментів
 
@@ -54,48 +54,53 @@ graph LR
 
 ### 1. **Інструменти обробки даних**
 
-- **Перевірка введення**: Сильна типізація з анотаціями даних
-- **Операції трансформації**: Типізоване перетворення та форматування даних
-- **Бізнес-логіка**: Інструменти для доменних розрахунків та аналізу
-- **Форматування вихідних даних**: Генерація структурованих відповідей
+- **Перевірка вхідних даних**: сувора типізація з анотаціями даних
+- **Операції перетворення**: типобезпечне перетворення та форматування даних
+- **Бізнес-логіка**: інструменти обчислення й аналізу для конкретної предметної області
+- **Форматування вихідних даних**: формування структурованих відповідей
 
-### 2. **Інтеграційні інструменти**
+### 2. **Інструменти інтеграції** 
 
-- **API-конектори**: Інтеграція RESTful сервісів із HttpClient
-- **Інструменти баз даних**: Інтеграція Entity Framework для доступу до даних
-- **Операції з файлами**: Безпечні операції з файловою системою з перевіркою
-- **Зовнішні сервіси**: Шаблони інтеграції сторонніх сервісів
+- **З’єднувачі API**: інтеграція зі службами RESTful за допомогою HttpClient
+- **Інструменти баз даних**: інтеграція з Entity Framework для доступу до даних
+- **Операції з файлами**: безпечні операції з файловою системою з перевіркою
+- **Зовнішні служби**: шаблони інтеграції зі сторонніми службами
 
-### 3. **Утилітарні інструменти**
+### 3. **Допоміжні інструменти**
 
-- **Обробка тексту**: Утиліти для маніпуляції та форматування рядків
-- **Операції з датами/часом**: Культурно-орієнтовані розрахунки дат/часу
-- **Математичні інструменти**: Точні розрахунки та статистичні операції
-- **Інструменти перевірки**: Перевірка бізнес-правил та верифікація даних
+- **Обробка тексту**: утиліти для роботи з рядками та їх форматування
+- **Операції з датою й часом**: обчислення дати й часу з урахуванням культури
+- **Математичні інструменти**: точні обчислення та статистичні операції
+- **Інструменти перевірки**: перевірка бізнес-правил і верифікація даних
 
-Готові створювати агентів корпоративного рівня з потужними, типізованими можливостями інструментів у .NET? Давайте спроектуємо професійні рішення! 🏢⚡
+Готові створювати агентів корпоративного рівня з потужними типобезпечними можливостями інструментів у .NET? Спроєктуймо професійні рішення! 🏢⚡
 
 ## 🚀 Початок роботи
 
-### Попередні вимоги
+Агенти в цьому прикладі працюють у процесі. Вони звертаються до API проєкту Responses для інференсу моделі; це не зареєстровані версії агентів у Foundry. У закріплених пакетах SDK деякі типи Responses та інструментів позначено як експериментальні; у прикладах для цих діагностичних повідомлень явно ввімкнено відповідний режим.
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) або новіший
-- [Токен доступу до API моделей GitHub](https://docs.github.com/github-models/github-models-at-scale/using-your-own-api-keys-in-github-models)
+### Передумови
 
-### Необхідні змінні середовища
+- [Пакет SDK .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) або новішої версії
+- [Передплата Azure](https://azure.microsoft.com/free/) із проєктом Microsoft Foundry і розгортанням моделі з підтримкою Responses
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — увійдіть за допомогою `az login`
+
+### Обов’язкові змінні середовища
 
 ```bash
 # zsh/bash
-export GH_TOKEN=<your_github_token>
-export GH_ENDPOINT=https://models.github.ai/inference
-export GH_MODEL_ID=openai/gpt-5-mini
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ```powershell
 # PowerShell
-$env:GH_TOKEN = "<your_github_token>"
-$env:GH_ENDPOINT = "https://models.github.ai/inference"
-$env:GH_MODEL_ID = "openai/gpt-5-mini"
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ### Приклад коду
@@ -108,146 +113,17 @@ chmod +x ./04-dotnet-agent-framework.cs
 ./04-dotnet-agent-framework.cs
 ```
 
-Або використовуючи CLI dotnet:
+Або за допомогою dotnet CLI:
 
 ```bash
 dotnet run ./04-dotnet-agent-framework.cs
 ```
 
-Дивіться [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) для повного коду.
-
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-
-using System.ClientModel;
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using OpenAI;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Extract configuration from environment variables
-// Retrieve the GitHub Models API endpoint, defaults to https://models.github.ai/inference if not specified
-// Retrieve the model ID, defaults to openai/gpt-5-mini if not specified
-// Retrieve the GitHub token for authentication, throws exception if not specified
-var github_endpoint = Environment.GetEnvironmentVariable("GH_ENDPOINT") ?? "https://models.github.ai/inference";
-var github_model_id = Environment.GetEnvironmentVariable("GH_MODEL_ID") ?? "openai/gpt-5-mini";
-var github_token = Environment.GetEnvironmentVariable("GH_TOKEN") ?? throw new InvalidOperationException("GH_TOKEN is not set.");
-
-// Configure OpenAI Client Options
-// Create configuration options to point to GitHub Models endpoint
-// This redirects OpenAI client calls to GitHub's model inference service
-var openAIOptions = new OpenAIClientOptions()
-{
-    Endpoint = new Uri(github_endpoint)
-};
-
-// Initialize OpenAI Client with GitHub Models Configuration
-// Create OpenAI client using GitHub token for authentication
-// Configure it to use GitHub Models endpoint instead of OpenAI directly
-var openAIClient = new OpenAIClient(new ApiKeyCredential(github_token), openAIOptions);
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Initialize complete agent pipeline: OpenAI client → Chat client → AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = openAIClient
-    .GetChatClient(github_model_id)
-    .CreateAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Thread for Context Management
-// Initialize a new conversation thread to maintain context across multiple interactions
-// Threads enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-AgentThread thread = agent.GetNewThread();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the thread parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation threads and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
+Повний код див. у [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs).
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Відмова від відповідальності**:  
-Цей документ був перекладений за допомогою сервісу автоматичного перекладу [Co-op Translator](https://github.com/Azure/co-op-translator). Хоча ми прагнемо до точності, будь ласка, майте на увазі, що автоматичні переклади можуть містити помилки або неточності. Оригінальний документ на його рідній мові слід вважати авторитетним джерелом. Для критичної інформації рекомендується професійний людський переклад. Ми не несемо відповідальності за будь-які непорозуміння або неправильні тлумачення, що виникають внаслідок використання цього перекладу.
+**Відмова від відповідальності**:
+Цей документ було перекладено за допомогою сервісу штучного інтелекту для перекладу [Co-op Translator](https://github.com/Azure/co-op-translator). Хоча ми прагнемо до точності, будь ласка, майте на увазі, що автоматичні переклади можуть містити помилки або неточності. Оригінальний документ рідною мовою слід вважати авторитетним джерелом. Для критично важливої інформації рекомендується професійний людський переклад. Ми не несемо відповідальності за будь-які непорозуміння або неправильні тлумачення, що виникли внаслідок використання цього перекладу.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

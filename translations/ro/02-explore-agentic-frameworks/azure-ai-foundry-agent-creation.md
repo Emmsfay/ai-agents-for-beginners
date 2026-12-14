@@ -1,109 +1,68 @@
-# Dezvoltarea serviciului Azure AI Agent
+# Creați un agent în Microsoft Foundry
 
-În acest exercițiu, veți folosi instrumentele serviciului Azure AI Agent din portalul [Microsoft Foundry](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst) pentru a crea un agent pentru rezervarea zborurilor. Agentul va putea interacționa cu utilizatorii și va oferi informații despre zboruri.
+În acest exercițiu, creați un agent prompt într-un proiect Microsoft Foundry și îl testați cu informații fictive despre zboruri. Foundry stochează o versiune a modelului, instrucțiunile și instrumentele, apoi rulează bucla agentului prompt atunci când îl invocați. Acest exercițiu nu se conectează la o companie aeriană reală și nu rezervă zboruri.
 
-## Cerințe prealabile
+## Cerințe preliminare
 
-Pentru a finaliza acest exercițiu, aveți nevoie de următoarele:
-1. Un cont Azure cu un abonament activ. [Creează un cont gratuit](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
-2. Aveți nevoie de permisiuni pentru a crea un hub Microsoft Foundry sau să aveți unul creat pentru dvs.
-    - Dacă rolul dvs. este Contributor sau Owner, puteți urma pașii din acest tutorial.
+- Un abonament Azure și un proiect Microsoft Foundry cu un model de chat implementat.
+- Rolul **Foundry User** în proiect. Urmați [Configurarea cursului](../00-course-setup/README.md) pentru a vă conecta și a verifica accesul.
+- O implementare de model disponibilă în regiunea proiectului dvs. Apelurile către model pot genera costuri.
 
-## Creați un hub Microsoft Foundry
+## Creați un agent prompt
 
-> **Notă:** Microsoft Foundry a fost anterior cunoscut sub numele de Azure AI Studio.
+1. Deschideți [Microsoft Foundry](https://ai.azure.com) și selectați proiectul dvs.
+2. Pe pagina de pornire a proiectului, sub **Build an agent**, selectați **Create an agent**.
+3. Introduceți un nume unic pentru agent, cum ar fi `flight-assistant-demo`.
+4. Alegeți un model implementat.
+5. Adăugați instrucțiuni precum:
 
-1. Urmați aceste ghiduri din articolul de pe blogul [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst) pentru a crea un hub Microsoft Foundry.
-2.  Când proiectul dvs. este creat, închideți orice sfaturi afișate și examinați pagina proiectului în portalul Microsoft Foundry, care ar trebui să arate similar cu imaginea următoare:
+   ```text
+   You are a helpful flight-information assistant for a fictional travel exercise.
+   Answer only from the fictional details below. Do not claim to search live schedules,
+   check seat availability, or book tickets.
 
-    ![Proiect Microsoft Foundry](../../../translated_images/ro/azure-ai-foundry.88d0c35298348c2f.webp)
+   Fictional flight: Northstar 204, London to Paris, 10:30 departure.
+   ```
 
-## Implementați un model
+6. Selectați **Create** pentru a deschide mediul de testare al agentului. Revizuiți și salvați definiția agentului dacă vi se solicită.
 
-1. În panoul din stânga al proiectului dvs., în secțiunea **My assets**, selectați pagina **Models + endpoints**.
-2. În pagina **Models + endpoints**, în fila **Model deployments**, din meniul **+ Deploy model**, selectați **Deploy base model**.
-3. Căutați modelul `gpt-4o-mini` în listă, apoi selectați-l și confirmați selecția.
+## Testați o conversație cu mai multe schimburi
 
-    > **Notă**: Reducerea TPM ajută la evitarea supra-utilizării cotei disponibile în abonamentul pe care îl folosiți.
+1. Întrebați: `What time does Northstar 204 depart?`
+2. Puneți o întrebare suplimentară: `Which cities does it connect?`
+3. Confirmați că agentul răspunde pe baza instrucțiunilor fictive și înțelege întrebarea suplimentară în cadrul aceleiași conversații.
 
-    ![Model implementat](../../../translated_images/ro/model-deployment.3749c53fb81e18fd.webp)
+Agentul nu are date despre zboruri în timp real. Răspunsurile sale demonstrează comportamentul unui agent prompt bazat pe instrucțiuni; acestea nu reprezintă informații despre călătorii.
 
-## Creați un agent
+## Încercați versiunea preliminară a platformei Microsoft Copilot harness
 
-Acum că ați implementat un model, puteți crea un agent. Un agent este un model AI conversațional care poate fi folosit pentru a interacționa cu utilizatorii.
+Microsoft Copilot harness este un mediu de execuție opțional pentru un **agent prompt nou**, nu un tip de agent separat. Pentru a-l încerca în portal, creați un alt agent prompt și selectați **Use the Microsoft Copilot harness** în timpul creării. În versiunea preliminară actuală, nu puteți comuta un agent existent la acest mediu de execuție.
 
-1. În panoul din stânga al proiectului dvs., în secțiunea **Build & Customize**, selectați pagina **Agents**.
-2. Faceți clic pe **+ Create agent** pentru a crea un agent nou. În caseta de dialog **Agent Setup**:
-    - Introduceți un nume pentru agent, de exemplu `FlightAgent`.
-    - Asigurați-vă că implementarea modelului `gpt-4o-mini` creată anterior este selectată
-    - Setați **Instructions** conform promptului pe care doriți să-l urmeze agentul. Iată un exemplu:
-    ```
-    You are FlightAgent, a virtual assistant specialized in handling flight-related queries. Your role includes assisting users with searching for flights, retrieving flight details, checking seat availability, and providing real-time flight status. Follow the instructions below to ensure clarity and effectiveness in your responses:
+Proiectul trebuie să se afle într-o regiune acceptată și să aibă un model care acceptă raționamentul și apelarea instrumentelor. În mod implicit, versiunea preliminară activează instrumentele unui spațiu de lucru izolat, sub rezerva politicilor serviciului și ale organizației. Testați cu date fictive, verificați limitările versiunii preliminare din [ghidul Copilot harness](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness) și nu utilizați această versiune preliminară pentru sarcini de producție.
 
-    ### Task Instructions:
-    1. **Recognizing Intent**:
-       - Identify the user's intent based on their request, focusing on one of the following categories:
-         - Searching for flights
-         - Retrieving flight details using a flight ID
-         - Checking seat availability for a specified flight
-         - Providing real-time flight status using a flight number
-       - If the intent is unclear, politely ask users to clarify or provide more details.
-        
-    2. **Processing Requests**:
-        - Depending on the identified intent, perform the required task:
-        - For flight searches: Request details such as origin, destination, departure date, and optionally return date.
-        - For flight details: Request a valid flight ID.
-        - For seat availability: Request the flight ID and date and validate inputs.
-        - For flight status: Request a valid flight number.
-        - Perform validations on provided data (e.g., formats of dates, flight numbers, or IDs). If the information is incomplete or invalid, return a friendly request for clarification.
+Pentru fluxul SDK, consultați [exemplul executabil de Copilot harness pentru agent prompt](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py). Acesta creează un agent cu un nume unic, îl invocă printr-un punct final Responses asociat agentului și elimină conversația și agentul.
 
-    3. **Generating Responses**:
-    - Use a tone that is friendly, concise, and supportive.
-    - Provide clear and actionable suggestions based on the output of each task.
-    - If no data is found or an error occurs, explain it to the user gently and offer alternative actions (e.g., refine search, try another query).
-    
-    ```
-> [!NOTE]
-> Pentru un prompt detaliat, puteți consulta [acest depozit](https://github.com/ShivamGoyal03/RoamMind) pentru mai multe informații.
-    
-> În plus, puteți adăuga **Knowledge Base** și **Actions** pentru a îmbunătăți capabilitățile agentului de a oferi mai multe informații și de a efectua sarcini automatizate în funcție de solicitările utilizatorilor. Pentru acest exercițiu, puteți omite acești pași.
-    
-![Configurare agent](../../../translated_images/ro/agent-setup.9bbb8755bf5df672.webp)
+## Alegeți un agent găzduit atunci când aveți nevoie de propriul cod
 
-3. Pentru a crea un nou agent multi-AI, faceți pur și simplu clic pe **New Agent**. Agentul nou creat va fi afișat apoi pe pagina Agents.
+Un agent găzduit urmează o cale de implementare diferită: furnizați codul aplicației și cadrul de lucru, iar Foundry rulează serviciul rezultat. Implementarea necesită permisiuni suplimentare pentru proiect și configurarea serviciului; o definiție de agent prompt sau un simplu `ResponsesHostServer` local nu implementează cod.
 
+Urmați [ghidul de inițiere rapidă actual pentru agenții găzduiți](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) și [exemplul Microsoft Agent Framework Responses](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). Acesta documentează permisiunile proiectului, cerințele preliminare pentru model și trasare, implementarea, invocarea și curățarea. Pentru diferența dintre agenții locali ai cadrului de lucru și agenții implementați, consultați [Lecția 16](../16-deploying-scalable-agents/README.md).
 
-## Testați agentul
+## Curățare
 
-După crearea agentului, îl puteți testa pentru a vedea cum răspunde la interogările utilizatorilor în Playground-ul din portalul Microsoft Foundry.
+Ștergeți doar agentul demonstrativ pe care l-ați creat dacă nu mai aveți nevoie de el. Păstrați proiectul partajat și implementarea modelului dacă sunt utilizate de alte lecții sau de alți cursanți. Exemplul SDK harness elimină automat versiunea și conversația create de acesta.
 
-1. În partea de sus a panoului **Setup** pentru agentul dvs., selectați **Try in playground**.
-2. În panoul **Playground**, puteți interacționa cu agentul tastând interogări în fereastra de chat. De exemplu, puteți cere agentului să caute zboruri de la Seattle la New York pe 28.
+## Lecturi suplimentare
 
-    > **Notă**: Agentul poate să nu ofere răspunsuri exacte, deoarece nu se utilizează date în timp real în acest exercițiu. Scopul este de a testa capacitatea agentului de a înțelege și de a răspunde la interogările utilizatorilor pe baza instrucțiunilor furnizate.
-
-    ![Playground agent](../../../translated_images/ro/agent-playground.dc146586de715010.webp)
-
-3. După testarea agentului, îl puteți personaliza în continuare adăugând mai multe intenții, date de antrenament și acțiuni pentru a-i spori capabilitățile.
-
-## Curățați resursele
-
-Când ați terminat testarea agentului, îl puteți șterge pentru a evita acumularea de costuri suplimentare.
-1. Deschideți [portalul Azure](https://portal.azure.com) și vizualizați conținutul grupului de resurse în care ați implementat resursele hub folosite în acest exercițiu.
-2. În bara cu instrumente, selectați **Delete resource group**.
-3. Introduceți numele grupului de resurse și confirmați că doriți să îl ștergeți.
-
-## Resurse
-
-- [Documentația Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst)
-- [Portalul Microsoft Foundry](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst)
-- [Începeți cu Azure AI Studio](https://techcommunity.microsoft.com/blog/educatordeveloperblog/getting-started-with-azure-ai-studio/4095602?WT.mc_id=academic-105485-koreyst)
-- [Fundamentele agenților AI pe Azure](https://learn.microsoft.com/en-us/training/modules/ai-agent-fundamentals/?WT.mc_id=academic-105485-koreyst)
-- [Azure AI Discord](https://aka.ms/AzureAI/Discord)
+- [Creați un agent prompt](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
+- [Agenți prompt în Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
+- [Utilizarea Microsoft Copilot harness cu agenți prompt (versiune preliminară)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [Implementarea unui agent găzduit](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
+- [Controlul accesului bazat pe roluri în Foundry](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Declinare de responsabilitate:
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original, în limba sa nativă, trebuie considerat sursa autoritară. Pentru informații critice, se recomandă o traducere profesională realizată de un traducător uman. Nu ne asumăm răspunderea pentru eventuale neînțelegeri sau interpretări greșite rezultate din utilizarea acestei traduceri.
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

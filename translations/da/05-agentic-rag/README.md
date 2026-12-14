@@ -1,152 +1,159 @@
 [![Agentic RAG](../../../translated_images/da/lesson-5-thumbnail.20ba9d0c0ae64fae.webp)](https://youtu.be/WcjAARvdL7I?si=BCgwjwFb2yCkEhR9)
 
-> _(Klik på billedet ovenfor for at se videoen af denne lektion)_
+> _(Klik på billedet ovenfor for at se videoen til denne lektion)_
 
 # Agentic RAG
 
-Denne lektion giver en omfattende oversigt over Agentic Retrieval-Augmented Generation (Agentic RAG), et fremspirende AI-paradigme hvor store sprogmodeller (LLMs) selvstændigt planlægger deres næste skridt, mens de henter information fra eksterne kilder. I modsætning til statiske mønstre med hent-og-læs involverer Agentic RAG iterative kald til LLM'en, krydret med værktøjs- eller funktionskald og strukturerede outputs. Systemet evaluerer resultater, forfiner forespørgsler, kalder yderligere værktøjer om nødvendigt og fortsætter denne cyklus, indtil en tilfredsstillende løsning er opnået.
+Denne lektion giver et omfattende overblik over Agentic Retrieval-Augmented Generation (Agentic RAG), et fremvoksende AI-paradigme, hvor store sprogmodeller (LLM'er) selvstændigt planlægger deres næste trin, mens de henter information fra eksterne kilder. I modsætning til statiske mønstre med først hentning og derefter læsning indebærer Agentic RAG iterative kald til LLM'en, afbrudt af værktøjs- eller funktionskald og strukturerede output. Systemet evaluerer resultater, forfiner forespørgsler, kalder yderligere værktøjer efter behov og fortsætter denne cyklus, indtil en tilfredsstillende løsning er opnået.
 
 ## Introduktion
 
-Denne lektion vil dække
+Til [Python-notesbogen](./code_samples/05-python-agent-framework.ipynb) skal du gennemføre [opsætningen af Foundry-notesbogen](../00-course-setup/README.md#verify-your-setup). Dens vidensbase er i hukommelsen: Der kræves ingen Azure AI Search-tjeneste, intet indeks eller nogen nøgle.
 
-- **Forstå Agentic RAG:** Lær om det fremspirende paradigme i AI, hvor store sprogmodeller (LLMs) selvstændigt planlægger deres næste skridt, mens de trækker information fra eksterne datakilder.
-- **Forstå Iterativ Maker-Checker Stil:** Forstå sløjfen af iterative kald til LLM, krydret med værktøjs- eller funktionskald og strukturerede outputs, designet til at forbedre korrekthed og håndtere fejlbehæftede forespørgsler.
-- **Udforsk Praktiske Anvendelser:** Identificer scenarier hvor Agentic RAG skinner, såsom korrektheds-fokuserede miljøer, komplekse databaseinteraktioner og udvidede arbejdsgange.
+Denne lektion dækker
+
+- **Forstå Agentic RAG:**  Lær om det fremvoksende AI-paradigme, hvor store sprogmodeller (LLM'er) selvstændigt planlægger deres næste trin, mens de henter information fra eksterne datakilder.
+- **Forstå den iterative producent-kontrollør-tilgang:** Forstå løkken med iterative kald til LLM'en, afbrudt af værktøjs- eller funktionskald og strukturerede output, der er designet til at forbedre korrektheden og håndtere fejlformede forespørgsler.
+- **Udforsk praktiske anvendelser:** Identificer scenarier, hvor Agentic RAG udmærker sig, f.eks. miljøer, hvor korrekthed prioriteres, komplekse databaseinteraktioner og udvidede arbejdsgange.
 
 ## Læringsmål
 
-Efter at have gennemført denne lektion vil du vide hvordan du/forstår:
+Når du har gennemført denne lektion, ved du, hvordan du/forstår du:
 
-- **Forståelse af Agentic RAG:** Lær om det fremspirende AI-paradigme, hvor store sprogmodeller (LLMs) selvstændigt planlægger deres næste skridt, mens de trækker information fra eksterne datakilder.
-- **Iterativ Maker-Checker Stil:** Forstå konceptet med en sløjfe af iterative kald til LLM, krydret med værktøjs- eller funktionskald og strukturerede outputs, designet til at forbedre korrekthed og håndtere fejlbehæftede forespørgsler.
-- **At eje ræsonneringsprocessen:** Forstå systemets evne til at eje sin ræsonneringsproces og træffe beslutninger om, hvordan problemer skal angribes uden at være afhængig af foruddefinerede veje.
-- **Arbejdsgang:** Forstå hvordan en agentisk model selvstændigt beslutter at hente markedsrapport om tendenser, identificere konkurrentdata, korrelere interne salgsdata, syntetisere fund og evaluere strategien.
-- **Iterative Sløjfer, Værktøjsintegration og Hukommelse:** Lær om systemets afhængighed af et gentaget interaktionsmønster, der bevarer tilstand og hukommelse på tværs af skridt for at undgå gentagne sløjfer og træffe informerede beslutninger.
-- **Håndtering af Fejltilstande og Selvkorrektion:** Udforsk systemets robuste selvkorrektionsmekanismer, herunder iteration og gensøgning, brug af diagnostiske værktøjer og fald tilbage til menneskelig overvågning.
-- **Grænser for Agentur:** Forstå begrænsningerne for Agentic RAG med fokus på domænespecifik autonomi, infrastrukturafhængighed og respekt for sikkerhedsbarrierer.
-- **Praktiske Brugssager og Værdi:** Identificer situationer hvor Agentic RAG udmærker sig, såsom korrektheds-først miljøer, komplekse databaseinteraktioner og udvidede arbejdsgange.
-- **Styring, Gennemsigtighed og Tillid:** Lær om vigtigheden af styring og gennemsigtighed, inklusiv forklarbar ræsonnering, bias-kontrol og menneskelig overvågning.
+- **Forståelse af Agentic RAG:** Lær om det fremvoksende AI-paradigme, hvor store sprogmodeller (LLM'er) selvstændigt planlægger deres næste trin, mens de henter information fra eksterne datakilder.
+- **Iterativ producent-kontrollør-tilgang:** Forstå konceptet med en løkke af iterative kald til LLM'en, afbrudt af værktøjs- eller funktionskald og strukturerede output, der er designet til at forbedre korrektheden og håndtere fejlformede forespørgsler.
+- **At eje ræsonneringsprocessen:** Forstå systemets evne til at eje sin ræsonneringsproces og træffe beslutninger om, hvordan problemer skal gribes an, uden at være afhængigt af foruddefinerede veje.
+- **Arbejdsgang:** Forstå, hvordan en agentisk model selvstændigt beslutter at hente rapporter om markedstendenser, identificere konkurrentdata, sammenholde interne salgsmålinger, sammenfatte resultater og evaluere strategien.
+- **Iterative løkker, værktøjsintegration og hukommelse:** Lær om systemets afhængighed af et interaktionsmønster i løkker, der bevarer tilstand og hukommelse på tværs af trin for at undgå gentagne løkker og træffe velinformerede beslutninger.
+- **Håndtering af fejltilstande og selvkorrektion:** Udforsk systemets robuste selvkorrektionsmekanismer, herunder iteration og nye forespørgsler, brug af diagnosticeringsværktøjer og brug af menneskeligt tilsyn som reserve.
+- **Grænser for agentisk handlefrihed:** Forstå begrænsningerne ved Agentic RAG med fokus på domænespecifik autonomi, afhængighed af infrastruktur og overholdelse af sikkerhedsbegrænsninger.
+- **Praktiske anvendelsesområder og værdi:** Identificer scenarier, hvor Agentic RAG udmærker sig, f.eks. miljøer, hvor korrekthed prioriteres, komplekse databaseinteraktioner og udvidede arbejdsgange.
+- **Styring, gennemsigtighed og tillid:** Lær om betydningen af styring og gennemsigtighed, herunder forklarlig ræsonnering, bias-kontrol og menneskeligt tilsyn.
 
 ## Hvad er Agentic RAG?
 
-Agentic Retrieval-Augmented Generation (Agentic RAG) er et fremspirende AI-paradigme, hvor store sprogmodeller (LLMs) selvstændigt planlægger deres næste skridt, mens de henter information fra eksterne kilder. I modsætning til statiske hent-og-læs-mønstre indebærer Agentic RAG iterative kald til LLM, krydret med værktøjs- eller funktionskald og strukturerede outputs. Systemet evaluerer resultater, forfiner forespørgsler, kalder yderligere værktøjer om nødvendigt og fortsætter denne cyklus, indtil en tilfredsstillende løsning opnås. Denne iterative “maker-checker” stil forbedrer korrekthed, håndterer fejlagtige forespørgsler og sikrer resultater af høj kvalitet.
+Agentic Retrieval-Augmented Generation (Agentic RAG) er et fremvoksende AI-paradigme, hvor store sprogmodeller (LLM'er) selvstændigt planlægger deres næste trin, mens de henter information fra eksterne kilder. I modsætning til statiske mønstre med først hentning og derefter læsning indebærer Agentic RAG iterative kald til LLM'en, afbrudt af værktøjs- eller funktionskald og strukturerede output. Systemet evaluerer resultater, forfiner forespørgsler, kalder yderligere værktøjer efter behov og fortsætter denne cyklus, indtil en tilfredsstillende løsning er opnået. Denne iterative „producent-kontrollør“-tilgang forbedrer korrektheden, håndterer fejlformede forespørgsler og sikrer resultater af høj kvalitet.
 
-Systemet ejer aktivt sin ræsonneringsproces, omskriver fejlede forespørgsler, vælger forskellige hentemetoder og integrerer flere værktøjer — såsom vektorsøgning i Azure AI Search, SQL-databaser eller brugerdefinerede API'er — før det færdiggør sit svar. Det karakteristiske træk ved et agentisk system er dets evne til at eje sin ræsonneringsproces. Traditionelle RAG-implementeringer er afhængige af foruddefinerede veje, men et agentisk system bestemmer selvstændigt rækkefølgen af skridt baseret på kvaliteten af den fundne information.
+Systemet ejer aktivt sin ræsonneringsproces, omskriver mislykkede forespørgsler, vælger forskellige hentningsmetoder og integrerer flere værktøjer – såsom vektorsøgning i Azure AI Search, SQL-databaser eller brugerdefinerede API'er – inden det færdiggør sit svar. Det særlige kendetegn ved et agentisk system er dets evne til at eje sin ræsonneringsproces. Traditionelle RAG-implementeringer følger foruddefinerede veje, men et agentisk system fastlægger selvstændigt rækkefølgen af trin ud fra kvaliteten af den information, det finder.
 
 ## Definition af Agentic Retrieval-Augmented Generation (Agentic RAG)
 
-Agentic Retrieval-Augmented Generation (Agentic RAG) er et nyt paradigme inden for AI-udvikling, hvor LLM'er ikke blot henter information fra eksterne datakilder, men også selvstændigt planlægger deres næste skridt. I modsætning til statiske hent-og-læs-mønstre eller nøje scriptede prompt-sekvenser involverer Agentic RAG en sløjfe af iterative kald til LLM, krydret med værktøjs- eller funktionskald og strukturerede outputs. Ved hvert trin evaluerer systemet de opnåede resultater, beslutter om det skal forfine sine forespørgsler, kalder eventuelt yderligere værktøjer og fortsætter denne cyklus, indtil det når en tilfredsstillende løsning.
+Agentic Retrieval-Augmented Generation (Agentic RAG) er et fremvoksende paradigme inden for AI-udvikling, hvor LLM'er ikke kun henter information fra eksterne datakilder, men også selvstændigt planlægger deres næste trin. I modsætning til statiske mønstre med først hentning og derefter læsning eller omhyggeligt scriptede promptsekvenser indebærer Agentic RAG en løkke af iterative kald til LLM'en, afbrudt af værktøjs- eller funktionskald og strukturerede output. Ved hver omgang evaluerer systemet de resultater, det har fået, beslutter, om det skal forfine sine forespørgsler, kalder yderligere værktøjer efter behov og fortsætter denne cyklus, indtil det opnår en tilfredsstillende løsning.
 
-Denne iterative “maker-checker” driftsstil er designet til at forbedre korrekthed, håndtere dårligt formede forespørgsler til strukturerede databaser (f.eks. NL2SQL) og sikre balancerede, højkvalitetsresultater. I stedet for kun at stole på nøje designede promptkæder ejer systemet aktivt sin ræsonneringsproces. Det kan omskrive fejlede forespørgsler, vælge forskellige hentemetoder og integrere flere værktøjer — såsom vektorsøgning i Azure AI Search, SQL-databaser eller brugerdefinerede API'er — før svaret færdiggøres. Dette fjerner behovet for alt for komplekse orkestreringsrammer. I stedet kan en forholdsvis simpel sløjfe “LLM-kald → værktøjsbrug → LLM-kald → …” levere sofistikerede og velunderbyggede outputs.
+Denne iterative „producent-kontrollør“-arbejdsgang er designet til at forbedre korrektheden, håndtere fejlformede forespørgsler til strukturerede databaser (f.eks. NL2SQL) og sikre afbalancerede resultater af høj kvalitet. I stedet for udelukkende at være afhængigt af omhyggeligt udformede promptkæder ejer systemet aktivt sin ræsonneringsproces. Det kan omskrive forespørgsler, der mislykkes, vælge forskellige hentningsmetoder og integrere flere værktøjer – såsom vektorsøgning i Azure AI Search, SQL-databaser eller brugerdefinerede API'er – inden det færdiggør sit svar. Dermed fjernes behovet for alt for komplekse orkestreringsrammer. I stedet kan en forholdsvis simpel løkke med „LLM-kald → værktøjsbrug → LLM-kald → …“ give avancerede og velunderbyggede output.
 
-![Agentic RAG Core Loop](../../../translated_images/da/agentic-rag-core-loop.c8f4b85c26920f71.webp)
+![Agentic RAG's grundlæggende løkke](../../../translated_images/da/agentic-rag-core-loop.c8f4b85c26920f71.webp)
 
-## Eje Ræsonneringsprocessen
+## At eje ræsonneringsprocessen
 
-Det karakteristiske træk, der gør et system “agentisk”, er dets evne til at eje sin ræsonneringsproces. Traditionelle RAG-implementeringer afhænger ofte af, at mennesker foruddefinerer en vej for modellen: en tankekæde, der skitserer, hvad der skal hentes og hvornår.
-Men når et system er virkelig agentisk, bestemmer det internt, hvordan det vil angribe problemet. Det udfører ikke bare et script; det fastlægger selvstændigt rækkefølgen af skridt baseret på kvaliteten af den information, det finder.
-For eksempel, hvis det bliver bedt om at skabe en produktlanceringsstrategi, stoler det ikke kun på en prompt, der specificerer hele forsknings- og beslutningsprocessen. I stedet beslutter den agentiske model uafhængigt at:
+Det særlige kendetegn, der gør et system „agentisk“, er dets evne til at eje sin ræsonneringsproces. Traditionelle RAG-implementeringer er ofte afhængige af, at mennesker på forhånd definerer en vej for modellen: en tankekæde, der beskriver, hvad der skal hentes, og hvornår.
+Men når et system virkelig er agentisk, beslutter det selv, hvordan problemet skal gribes an. Det udfører ikke blot et script; det fastlægger selvstændigt rækkefølgen af trin ud fra kvaliteten af den information, det finder.
+Hvis systemet f.eks. bliver bedt om at udarbejde en produktlanceringsstrategi, er det ikke udelukkende afhængigt af en prompt, der beskriver hele arbejdsgangen for research og beslutningstagning. I stedet beslutter den agentiske model selv at:
 
-1. Hente aktuelle markedsrapport om tendenser ved brug af Bing Web Grounding
-2. Identificere relevante konkurrentdata ved brug af Azure AI Search.
-3. Korreler historiske interne salgsdata ved brug af Azure SQL Database.
-4. Syntetisere fundene til en sammenhængende strategi orkestreret via Azure OpenAI Service.
-5. Evaluere strategien for mangler eller inkonsistenser og om nødvendigt starte en ny runde hentning.
-Alle disse trin — forfining af forespørgsler, valg af kilder, iteration indtil “tilfredshed” med svaret — besluttes af modellen, ikke forudskrevet af et menneske.
+1. Hente aktuelle rapporter om markedstendenser ved hjælp af Bing Web Grounding
+2. Identificere relevante konkurrentdata ved hjælp af Azure AI Search.
+3.	Sammenholde historiske interne salgsmålinger ved hjælp af Azure SQL Database.
+4. Sammenfatte resultaterne til en sammenhængende strategi, der orkestreres via Azure OpenAI Service.
+5.	Evaluere strategien for mangler eller uoverensstemmelser og om nødvendigt indlede endnu en runde med informationssøgning.
+Alle disse trin – at forfine forespørgsler, vælge kilder og fortsætte iterationen, indtil svaret er „tilfredsstillende“ – besluttes af modellen og er ikke foruddefineret af et menneske.
 
-## Iterative Sløjfer, Værktøjsintegration og Hukommelse
+## Iterative løkker, værktøjsintegration og hukommelse
 
-![Tool Integration Architecture](../../../translated_images/da/tool-integration.0f569710b5c17c10.webp)
+![Arkitektur for værktøjsintegration](../../../translated_images/da/tool-integration.0f569710b5c17c10.webp)
 
-Et agentisk system bygger på et gentaget interaktionsmønster:
+Et agentisk system er afhængigt af et interaktionsmønster i løkker:
 
-- **Første Kald:** Brugerens mål (dvs. brugerprompt) præsenteres for LLM.
-- **Værktøjskald:** Hvis modellen identificerer manglende information eller tvetydige instruktioner, vælger den et værktøj eller en hentemetode — som en vektordatabasesspørgsmål (f.eks. Azure AI Search Hybrid-søgning over private data) eller et struktureret SQL-kald — for at indsamle mere kontekst.
-- **Vurdering & Forfining:** Efter at have gennemgået de returnerede data afgør modellen, om informationen er tilstrækkelig. Hvis ikke, forfiner den forespørgslen, prøver et andet værktøj eller justerer sin tilgang.
-- **Gentag Indtil Tilfreds:** Denne cyklus fortsætter, indtil modellen vurderer, at den har tilstrækkelig klarhed og beviser til at give et endeligt, velovervejet svar.
-- **Hukommelse & Tilstand:** Fordi systemet opretholder tilstand og hukommelse gennem trinene, kan det huske tidligere forsøg og deres resultater, undgå gentagne sløjfer og træffe mere informerede beslutninger undervejs.
+- **Indledende kald:** Brugerens mål (dvs. brugerens prompt) præsenteres for LLM'en.
+- **Værktøjsaktivering:** Hvis modellen identificerer manglende information eller tvetydige instruktioner, vælger den et værktøj eller en hentningsmetode – f.eks. en forespørgsel til en vektordatabase (f.eks. Azure AI Search Hybrid-søgning i private data) eller et struktureret SQL-kald – for at indsamle mere kontekst.
+- **Vurdering og forfining:** Efter at have gennemgået de returnerede data beslutter modellen, om informationen er tilstrækkelig. Hvis ikke, forfiner den forespørgslen, prøver et andet værktøj eller tilpasser sin tilgang.
+- **Gentag, indtil tilfreds:** Denne cyklus fortsætter, indtil modellen vurderer, at den har tilstrækkelig klarhed og dokumentation til at levere et velbegrundet endeligt svar.
+- **Hukommelse og tilstand:** Da systemet bevarer tilstand og hukommelse på tværs af trin, kan det genkalde tidligere forsøg og deres resultater, undgå gentagne løkker og træffe mere velinformerede beslutninger undervejs.
 
-Over tid skaber dette en følelse af voksende forståelse, som gør modellen i stand til at navigere komplekse, flertrinsopgaver uden behov for konstant menneskelig indblanding eller omformulering af prompten.
+Med tiden skaber dette en følelse af gradvist voksende forståelse, som gør modellen i stand til at håndtere komplekse opgaver med flere trin, uden at et menneske hele tiden skal gribe ind eller ændre prompten.
 
-## Håndtering af Fejltilstande og Selvkorrektion
+## Håndtering af fejltilstande og selvkorrektion
 
-Agentic RAG's autonomi omfatter også robuste selvkorrektionsmekanismer. Når systemet rammer blindgyder — f.eks. henter irrelevante dokumenter eller støder på fejlagtige forespørgsler — kan det:
+Agentic RAG's autonomi omfatter også robuste selvkorrektionsmekanismer. Når systemet støder på blindgyder – f.eks. ved at hente irrelevante dokumenter eller møde fejlformede forespørgsler – kan det:
 
-- **Iterere og Gensøge:** I stedet for at returnere lavværdi svar forsøger modellen nye søgestrategier, omskriver databaseforespørgsler eller undersøger alternative datasæt.
-- **Brug af Diagnostiske Værktøjer:** Systemet kan kalde yderligere funktioner, der hjælper med at fejlfinde sine ræsonneringstrin eller bekræfte korrektheden af hentede data. Værktøjer som Azure AI Tracing vil være vigtige for at muliggøre robust observerbarhed og overvågning.
-- **Fald Tilbage på Menneskelig Overvågning:** Ved højest vigtige eller gentagne gange fejlede scenarier kan modellen markere usikkerhed og anmode om menneskelig vejledning. Når mennesket giver korrektiv feedback, kan modellen inkorporere denne læring fremover.
+- **Iterere og foretage en ny forespørgsel:** I stedet for at give svar af lav værdi forsøger modellen nye søgestrategier, omskriver databaseforespørgsler eller undersøger alternative datasæt.
+- **Bruge diagnosticeringsværktøjer:** Systemet kan aktivere yderligere funktioner, der er udviklet til at hjælpe det med at fejlfinde sine ræsonneringstrin eller bekræfte korrektheden af hentede data. Værktøjer som Azure AI Tracing bliver vigtige for at muliggøre robust observerbarhed og overvågning.
+- **Gøre brug af menneskeligt tilsyn som reserve:** I situationer med store konsekvenser eller gentagne fejl kan modellen markere usikkerhed og anmode om menneskelig vejledning. Når mennesket har givet korrigerende feedback, kan modellen indarbejde den læring fremover.
 
-Denne iterative og dynamiske tilgang gør det muligt for modellen at forbedre sig løbende og sikrer, at det ikke blot er et en-gangs system, men et der lærer af sine fejltrin i en given session.
+Denne iterative og dynamiske tilgang gør det muligt for modellen løbende at forbedre sig og sikrer, at den ikke blot er et system, der kun gør ét forsøg, men et system, der lærer af sine fejltrin i løbet af en session.
 
-![Self Correction Mechanism](../../../translated_images/da/self-correction.da87f3783b7f174b.webp)
+![Selvkorrektionsmekanisme](../../../translated_images/da/self-correction.da87f3783b7f174b.webp)
 
-## Grænser for Agentur
+## Grænser for agentisk handlefrihed
 
-På trods af sin autonomi inden for en opgave er Agentic RAG ikke analog til Kunstig Generel Intelligens. Dets “agentiske” evner er begrænset til de værktøjer, datakilder og politikker, som er udstukket af menneskelige udviklere. Det kan ikke opfinde sine egne værktøjer eller træde uden for de domænegrænser, der er sat. Det excellerer i stedet i dynamisk orkestrering af de tilgængelige ressourcer.
-Nøgleforskelle fra mere avancerede AI-former omfatter:
+Trods sin autonomi inden for en opgave er Agentic RAG ikke det samme som kunstig generel intelligens. Dets „agentiske“ egenskaber er begrænset til de værktøjer, datakilder og politikker, som menneskelige udviklere stiller til rådighed. Det kan ikke opfinde sine egne værktøjer eller overskride de domænegrænser, der er fastlagt. I stedet er det særligt godt til dynamisk at orkestrere de ressourcer, der er til rådighed.
+De vigtigste forskelle fra mere avancerede AI-former omfatter:
 
-1. **Domæne-Specifik Autonomi:** Agentic RAG-systemer fokuserer på at opnå brugerdefinerede mål inden for et kendt domæne, hvor de anvender strategier som forespørgselsomskrivning eller værktøjsvalg for at forbedre resultater.
-2. **Infrastrukturafhængig:** Systemets evner afhænger af de værktøjer og data, som udviklerne har integreret. Det kan ikke overskride disse grænser uden menneskelig indgriben.
-3. **Respekt for Sikkerhedsspærrer:** Etiske retningslinjer, overholdelsesregler og forretningspolitikker er stadig meget vigtige. Agentens frihed er altid begrænset af sikkerhedsforanstaltninger og overvågningsmekanismer (forhåbentlig?)
+1. **Domænespecifik autonomi:** Agentic RAG-systemer fokuserer på at nå brugerdefinerede mål inden for et kendt domæne og anvender strategier som omskrivning af forespørgsler eller valg af værktøjer for at forbedre resultaterne.
+2. **Afhængighed af infrastruktur:** Systemets funktioner afhænger af de værktøjer og data, som udviklerne har integreret. Det kan ikke overskride disse grænser uden menneskelig indgriben.
+3. **Overholdelse af sikkerhedsbegrænsninger:** Etiske retningslinjer, regler for overholdelse og forretningspolitikker er fortsat meget vigtige. Agentens frihed er altid begrænset af sikkerhedsforanstaltninger og tilsynsmekanismer (forhåbentlig?)
 
-## Praktiske Brugssager og Værdi
+## Praktiske anvendelsesområder og værdi
 
 Agentic RAG udmærker sig i scenarier, der kræver iterativ forfining og præcision:
 
-1. **Korrektheds-Først Miljøer:** Ved compliance-kontroller, regulatorisk analyse eller juridisk forskning kan den agentiske model gentagne gange verificere fakta, konsultere flere kilder og omskrive forespørgsler, indtil der frembringes et grundigt efterprøvet svar.
-2. **Komplekse Databaseinteraktioner:** Når der arbejdes med strukturerede data, hvor forespørgsler ofte kan fejle eller kræve justering, kan systemet selvstændigt forfine sine forespørgsler ved brug af Azure SQL eller Microsoft Fabric OneLake og sikre, at den endelige hentning stemmer overens med brugerens hensigt.
-3. **Udvidede Arbejdsgange:** Længerevarende sessioner kan udvikle sig, efterhånden som nye oplysninger kommer for dagen. Agentic RAG kan kontinuerligt inkorporere nye data og justere strategier efterhånden som det lærer mere om problemstillingen.
+1. **Miljøer, hvor korrekthed prioriteres:** I forbindelse med overensstemmelseskontroller, regulatoriske analyser eller juridisk research kan den agentiske model gentagne gange verificere fakta, konsultere flere kilder og omskrive forespørgsler, indtil den giver et grundigt efterprøvet svar.
+2. **Komplekse databaseinteraktioner:** Når systemet arbejder med strukturerede data, hvor forespørgsler ofte kan mislykkes eller skal justeres, kan det selv forfine sine forespørgsler ved hjælp af Azure SQL eller Microsoft Fabric OneLake og dermed sikre, at den endelige informationshentning stemmer overens med brugerens hensigt.
+3. **Udvidede arbejdsgange:** Arbejdsgange, der strækker sig over længere tid, kan udvikle sig, efterhånden som der kommer nye oplysninger frem. Agentic RAG kan løbende indarbejde nye data og ændre strategier, efterhånden som det lærer mere om problemområdet.
 
-## Styring, Gennemsigtighed og Tillid
+## Styring, gennemsigtighed og tillid
 
-Efterhånden som disse systemer bliver mere autonome i deres ræsonnering, bliver styring og gennemsigtighed afgørende:
+Efterhånden som disse systemer bliver mere autonome i deres ræsonnering, er styring og gennemsigtighed afgørende:
 
-- **Forklarbar Ræsonnering:** Modellen kan levere en revisionssti over de forespørgsler, den har lavet, de kilder den har konsulteret, og ræsonneringstrinene, den tog for at nå sin konklusion. Værktøjer som Azure AI Content Safety og Azure AI Tracing / GenAIOps kan hjælpe med at opretholde gennemsigtighed og mindske risici.
-- **Bias-Kontrol og Balanceret Hentning:** Udviklere kan justere hentningsstrategier for at sikre, at balancerede og repræsentative datakilder bliver overvejet, og regelmæssigt revidere outputs for at opdage bias eller skæve mønstre ved brug af brugerdefinerede modeller til avancerede data-science organisationer med Azure Machine Learning.
-- **Menneskelig Overvågning og Overholdelse:** Ved følsomme opgaver forbliver menneskelig gennemgang essentiel. Agentic RAG erstatter ikke menneskelig dømmekraft ved vigtige beslutninger — det understøtter ved at levere mere grundigt efterprøvede muligheder.
+- **Forklarlig ræsonnering:** Modellen kan levere et revisionsspor over de forespørgsler, den har foretaget, de kilder, den har konsulteret, og de ræsonneringstrin, den har taget for at nå frem til sin konklusion. Værktøjer som Azure AI Content Safety og Azure AI Tracing / GenAIOps kan hjælpe med at bevare gennemsigtigheden og mindske risici.
+- **Bias-kontrol og afbalanceret informationshentning:** Udviklere kan justere hentningsstrategierne for at sikre, at der tages højde for afbalancerede og repræsentative datakilder, og regelmæssigt gennemgå output for at opdage bias eller skæve mønstre ved hjælp af brugerdefinerede modeller til avanceret datavidenskab i organisationer, der bruger Azure Machine Learning.
+- **Menneskeligt tilsyn og overholdelse:** Ved følsomme opgaver er menneskelig gennemgang fortsat afgørende. Agentic RAG erstatter ikke menneskelig dømmekraft ved beslutninger med store konsekvenser – det styrker den ved at levere muligheder, der er grundigere efterprøvet.
 
-Det er essentielt at have værktøjer, der giver en klar registrering af handlinger. Uden dem kan fejlfinding af en flertrinsproces være meget vanskelig. Se følgende eksempel fra Literal AI (firmaet bag Chainlit) for en Agent-kørsel:
+Det er vigtigt at have værktøjer, der giver en tydelig oversigt over handlinger. Uden dem kan fejlfinding af en proces med flere trin være meget vanskelig. Se følgende eksempel på en agentkørsel fra Literal AI (virksomheden bag Chainlit):
 
-![AgentRunExample](../../../translated_images/da/AgentRunExample.471a94bc40cbdc0c.webp)
+![Eksempel på en agentkørsel](../../../translated_images/da/AgentRunExample.471a94bc40cbdc0c.webp)
 
 ## Konklusion
 
-Agentic RAG repræsenterer en naturlig udvikling i, hvordan AI-systemer håndterer komplekse, dataintensive opgaver. Ved at anvende et gentaget interaktionsmønster, selvstændigt vælge værktøjer og forfine forespørgsler indtil et højkvalitetsresultat opnås, bevæger systemet sig ud over statisk prompt-efterlevelse til en mere adaptiv, kontekstbevidst beslutningstager. Selvom det stadig er begrænset af menneskedefinerede infrastrukturer og etiske retningslinjer, muliggør disse agentiske evner rigere, mere dynamiske og i sidste ende mere nyttige AI-interaktioner for både virksomheder og slutbrugere.
+Agentic RAG er et naturligt næste skridt i udviklingen af, hvordan AI-systemer håndterer komplekse, datakrævende opgaver. Ved at anvende et interaktionsmønster i løkker, vælge værktøjer selvstændigt og forfine forespørgsler, indtil der opnås et resultat af høj kvalitet, bevæger systemet sig væk fra statisk promptfølgning og bliver en mere tilpasningsdygtig og kontekstbevidst beslutningstager. Selvom disse agentiske funktioner stadig er begrænset af infrastrukturer og etiske retningslinjer fastlagt af mennesker, muliggør de rigere, mere dynamiske og i sidste ende mere nyttige AI-interaktioner for både virksomheder og slutbrugere.
 
 ### Har du flere spørgsmål om Agentic RAG?
 
-Deltag i [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) for at møde andre elever, deltage i kontortimer og få svar på dine AI-agents spørgsmål.
+Bliv en del af [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), hvor du kan møde andre kursister, deltage i spørgetimer og få svar på dine spørgsmål om AI-agenter.
 
-## Yderligere Ressourcer
-- <a href="https://learn.microsoft.com/training/modules/use-own-data-azure-openai" target="_blank">Implementér Retrieval Augmented Generation (RAG) med Azure OpenAI Service: Lær, hvordan du bruger dine egne data med Azure OpenAI Service. Dette Microsoft Learn-modul giver en omfattende guide til implementering af RAG</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/concepts/evaluation-approach-gen-ai" target="_blank">Evaluering af generative AI-applikationer med Microsoft Foundry: Denne artikel omhandler evaluering og sammenligning af modeller på offentligt tilgængelige datasæt, herunder Agentic AI-applikationer og RAG-arkitekturer</a>
+## Yderligere ressourcer
+
+- <a href="https://learn.microsoft.com/training/modules/use-own-data-azure-openai" target="_blank">Implementér Retrieval Augmented Generation (RAG) med Azure OpenAI Service: Lær, hvordan du bruger dine egne data med Azure OpenAI Service. Dette Microsoft Learn-modul indeholder en omfattende vejledning i implementering af RAG</a>
+- <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Evaluering og observerbarhed i Microsoft Foundry</a>
 - <a href="https://weaviate.io/blog/what-is-agentic-rag" target="_blank">Hvad er Agentic RAG | Weaviate</a>
 - <a href="https://ragaboutit.com/agentic-rag-a-complete-guide-to-agent-based-retrieval-augmented-generation/" target="_blank">Agentic RAG: En komplet guide til agentbaseret Retrieval Augmented Generation – Nyheder fra generation RAG</a>
-- <a href="https://huggingface.co/learn/cookbook/agent_rag" target="_blank">Agentic RAG: turbocharge din RAG med forespørgselsreformulering og selvforespørgsel! Hugging Face Open-Source AI Cookbook</a>
-- <a href="https://youtu.be/aQ4yQXeB1Ss?si=2HUqBzHoeB5tR04U" target="_blank">Tilføjelse af Agentic Lag til RAG</a>
-- <a href="https://www.youtube.com/watch?v=zeAyuLc_f3Q&t=244s" target="_blank">Fremtiden for Videnassistenter: Jerry Liu</a>
-- <a href="https://www.youtube.com/watch?v=AOSjiXP1jmQ" target="_blank">Sådan bygger du Agentic RAG-systemer</a>
+- <a href="https://huggingface.co/learn/cookbook/agent_rag" target="_blank">Agentisk RAG: Giv din RAG et turbo-boost med omformulering af forespørgsler og selvforespørgsel! Hugging Face Open-Source AI Cookbook</a>
+- <a href="https://youtu.be/aQ4yQXeB1Ss?si=2HUqBzHoeB5tR04U" target="_blank">Tilføjelse af agentiske lag til RAG</a>
+- <a href="https://www.youtube.com/watch?v=zeAyuLc_f3Q&t=244s" target="_blank">Vidensassistenternes fremtid: Jerry Liu</a>
+- <a href="https://www.youtube.com/watch?v=AOSjiXP1jmQ" target="_blank">Sådan bygger du agentiske RAG-systemer</a>
 - <a href="https://ignite.microsoft.com/sessions/BRK102?source=sessions" target="_blank">Brug af Microsoft Foundry Agent Service til at skalere dine AI-agenter</a>
 
-### Akademiske Artikler
+### Akademiske artikler
 
-- <a href="https://arxiv.org/abs/2303.17651" target="_blank">2303.17651 Self-Refine: Iterativ Forfining med Selvfeedback</a>
-- <a href="https://arxiv.org/abs/2303.11366" target="_blank">2303.11366 Reflexion: Sprogagenter med Verbal Forstærkningslæring</a>
-- <a href="https://arxiv.org/abs/2305.11738" target="_blank">2305.11738 CRITIC: Store Sprogsmodeller Kan Selv-korrigere med Værktøjs-interaktiv Kritik</a>
-- <a href="https://arxiv.org/abs/2501.09136" target="_blank">2501.09136 Agentic Retrieval-Augmented Generation: En Undersøgelse af Agentic RAG</a>
+- <a href="https://arxiv.org/abs/2303.17651" target="_blank">2303.17651 Self-Refine: Iterativ forfinelse med selvfeedback</a>
+- <a href="https://arxiv.org/abs/2303.11366" target="_blank">2303.11366 Reflexion: Sprogagenter med verbal forstærkningslæring</a>
+- <a href="https://arxiv.org/abs/2305.11738" target="_blank">2305.11738 CRITIC: Store sprogmodeller kan selvkorrigere med værktøjsinteraktiv kritik</a>
+- <a href="https://arxiv.org/abs/2501.09136" target="_blank">2501.09136 Agentisk retrieval-augmented generation: En oversigt over agentisk RAG</a>
 
-## Forrige Lektion
+## Røgs-test af denne agent (valgfrit)
 
-[Tool Use Design Pattern](../04-tool-use/README.md)
+Når du har lært at implementere agenter i [lektion 16](../16-deploying-scalable-agents/README.md), kan du røgs-teste denne lektions `TravelRAGAgent` — ved at kontrollere, at dens svar stadig er forankret i vidensbasen — med [`tests/lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json). Se [`tests/README.md`](../tests/README.md) for at finde ud af, hvordan du kører den.
 
-## Næste Lektion
+## Forrige lektion
 
-[Building Trustworthy AI Agents](../06-building-trustworthy-agents/README.md)
+[Designmønster for værktøjsbrug](../04-tool-use/README.md)
+
+## Næste lektion
+
+[Opbygning af pålidelige AI-agenter](../06-building-trustworthy-agents/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Ansvarsfraskrivelse**:
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på at være præcise, bedes du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det oprindelige dokument på dets modersmål bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for eventuelle misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

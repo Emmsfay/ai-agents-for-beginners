@@ -1,182 +1,196 @@
-[![Dizajnerski obrasci za više agenata](../../../translated_images/hr/lesson-8-thumbnail.278a3e4a59137d62.webp)](https://youtu.be/V6HpE9hZEx0?si=A7K44uMCqgvLQVCa)
+[![Dizajn s više agenata](../../../translated_images/hr/lesson-8-thumbnail.278a3e4a59137d62.webp)](https://youtu.be/V6HpE9hZEx0?si=A7K44uMCqgvLQVCa)
 
-> _(Kliknite gornju sliku za pregled videa ove lekcije)_
+> _(Kliknite gornju sliku za prikaz videozapisa ove lekcije)_
 
-# Dizajnerski obrasci za više agenata
+# Obrasci dizajna s više agenata
 
-As soon as you start working on a project that involves multiple agents, you will need to consider the multi-agent design pattern. However, it might not be immediately clear when to switch to multi-agents and what the advantages are.
+Čim počnete raditi na projektu koji uključuje više agenata, morat ćete razmotriti obrazac dizajna s više agenata. Međutim, možda neće odmah biti jasno kada prijeći na više agenata i koje su prednosti toga.
 
-## Introduction
+## Uvod
 
-In this lesson, we're looking to answer the following questions:
+[Bilježnica s više agenata](./code_samples/08-python-agent-framework.ipynb) koristi jednu implementaciju Foundryja za sve agente. Dovršite [postavljanje tečaja](../00-course-setup/README.md#verify-your-setup); za ovu bilježnicu nije potrebna veza s Bingom.
 
-- What are the scenarios where multi-agents are applicable to?
-- What are the advantages of using multi-agents over just one singular agent doing multiple tasks?
-- What are the building blocks of implementing the multi-agent design pattern?
-- How do we have visibility to how the multiple agents are interacting with each other?
+U ovoj lekciji želimo odgovoriti na sljedeća pitanja:
 
-## Learning Goals
+- U kojim su scenarijima primjenjivi sustavi s više agenata?
+- Koje su prednosti korištenja sustava s više agenata u odnosu na jednog agenta koji obavlja više zadataka?
+- Koji su osnovni elementi implementacije obrasca dizajna s više agenata?
+- Kako možemo pratiti međusobnu interakciju više agenata?
 
-After this lesson, you should be able to:
+## Ciljevi učenja
 
-- Identify scenarios where multi-agents are applicable
-- Recognize the advantages of using multi-agents over a singular agent.
-- Comprehend the building blocks of implementing the multi-agent design pattern.
+Nakon ove lekcije trebali biste moći:
 
-What's the bigger picture?
+- Prepoznati scenarije u kojima su primjenjivi sustavi s više agenata
+- Prepoznati prednosti korištenja sustava s više agenata u odnosu na jednog agenta.
+- Razumjeti osnovne elemente implementacije obrasca dizajna s više agenata.
 
-*Multi agents are a design pattern that allows multiple agents to work together to achieve a common goal*.
+Koja je šira slika?
 
-This pattern is widely used in various fields, including robotics, autonomous systems, and distributed computing.
+*Sustavi s više agenata obrazac su dizajna koji omogućuje većem broju agenata da surađuju kako bi ostvarili zajednički cilj*.
 
-## Scenarios Where Multi-Agents Are Applicable
+Ovaj se obrazac široko primjenjuje u raznim područjima, uključujući robotiku, autonomne sustave i distribuirano računalstvo.
 
-So what scenarios are a good use case for using multi-agents? The answer is that there are many scenarios where employing multiple agents is beneficial especially in the following cases:
+## Scenariji u kojima su primjenjivi sustavi s više agenata
 
-- **Large workloads**: Large workloads can be divided into smaller tasks and assigned to different agents, allowing for parallel processing and faster completion. An example of this is in the case of a large data processing task.
-- **Complex tasks**: Complex tasks, like large workloads, can be broken down into smaller subtasks and assigned to different agents, each specializing in a specific aspect of the task. A good example of this is in the case of autonomous vehicles where different agents manage navigation, obstacle detection, and communication with other vehicles.
-- **Diverse expertise**: Different agents can have diverse expertise, allowing them to handle different aspects of a task more effectively than a single agent. For this case, a good example is in the case of healthcare where agents can manage diagnostics, treatment plans, and patient monitoring.
+U kojim su scenarijima sustavi s više agenata dobar izbor? Postoji mnogo scenarija u kojima je korisno primijeniti više agenata, osobito u sljedećim slučajevima:
 
-## Advantages of Using Multi-Agents Over a Singular Agent
+- **Velika radna opterećenja**: Velika radna opterećenja mogu se podijeliti na manje zadatke i dodijeliti različitim agentima, što omogućuje paralelnu obradu i brže dovršavanje. Primjer za to je obrada velike količine podataka.
+- **Složeni zadaci**: Složeni zadaci, baš kao i velika radna opterećenja, mogu se podijeliti na manje podzadatke i dodijeliti različitim agentima, od kojih je svaki specijaliziran za određeni aspekt zadatka. Dobar primjer za to su autonomna vozila, u kojima različiti agenti upravljaju navigacijom, otkrivanjem prepreka i komunikacijom s drugim vozilima.
+- **Različita stručna znanja**: Različiti agenti mogu imati različita stručna znanja, što im omogućuje da se učinkovitije od jednog agenta bave različitim aspektima zadatka. Dobar primjer za ovaj slučaj je zdravstvo, u kojem agenti mogu upravljati dijagnostikom, planovima liječenja i praćenjem pacijenata.
 
-A single agent system could work well for simple tasks, but for more complex tasks, using multiple agents can provide several advantages:
+## Prednosti korištenja sustava s više agenata u odnosu na jednog agenta
 
-- **Specialization**: Each agent can be specialized for a specific task. Lack of specialization in a single agent means you have an agent that can do everything but might get confused on what to do when faced with a complex task. It might for example end up doing a task that it is not best suited for.
-- **Scalability**: It is easier to scale systems by adding more agents rather than overloading a single agent.
-- **Fault Tolerance**: If one agent fails, others can continue functioning, ensuring system reliability.
+Sustav s jednim agentom može dobro funkcionirati za jednostavne zadatke, ali korištenje više agenata može donijeti nekoliko prednosti kod složenijih zadataka:
 
-Let's take an example, let's book a trip for a user. A single agent system would have to handle all aspects of the trip booking process, from finding flights to booking hotels and rental cars. To achieve this with a single agent, the agent would need to have tools for handling all these tasks. This could lead to a complex and monolithic system that is difficult to maintain and scale. A multi-agent system, on the other hand, could have different agents specialized in finding flights, booking hotels, and rental cars. This would make the system more modular, easier to maintain, and scalable.
+- **Specijalizacija**: Svaki agent može biti specijaliziran za određeni zadatak. Ako jedan agent nije specijaliziran, može obavljati sve, ali se može zbuniti oko toga što treba učiniti kad se suoči sa složenim zadatkom. Primjerice, može na kraju obaviti zadatak za koji nije najprikladniji.
+- **Skalabilnost**: Lakše je povećati kapacitet sustava dodavanjem agenata nego preopterećivanjem jednog agenta.
+- **Otpornost na pogreške**: Ako jedan agent zakaže, drugi mogu nastaviti s radom, čime se osigurava pouzdanost sustava.
 
-Compare this to a travel bureau run as a mom-and-pop store versus a travel bureau run as a franchise. The mom-and-pop store would have a single agent handling all aspects of the trip booking process, while the franchise would have different agents handling different aspects of the trip booking process.
+Uzmimo za primjer rezerviranje putovanja za korisnika. Sustav s jednim agentom morao bi upravljati svim aspektima postupka rezervacije putovanja, od pronalaženja letova do rezerviranja hotela i najma automobila. Da bi to postigao, jedan bi agent morao imati alate za obavljanje svih tih zadataka. To bi moglo dovesti do složenog i monolitnog sustava koji je teško održavati i skalirati. S druge strane, sustav s više agenata mogao bi imati različite agente specijalizirane za pronalaženje letova, rezerviranje hotela i najam automobila. Time bi sustav bio modularniji, lakši za održavanje i skalabilniji.
 
-## Building Blocks of Implementing the Multi-Agent Design Pattern
+Usporedite to s turističkom agencijom koja posluje kao mala obiteljska trgovina i onom koja posluje kao franšiza. U maloj obiteljskoj agenciji jedan bi agent upravljao svim aspektima postupka rezervacije putovanja, dok bi u franšizi različiti agenti upravljali različitim aspektima tog postupka.
 
-Before you can implement the multi-agent design pattern, you need to understand the building blocks that make up the pattern.
+## Osnovni elementi implementacije obrasca dizajna s više agenata
 
-Let's make this more concrete by again looking at the example of booking a trip for a user. In this case, the building blocks would include:
+Prije nego što implementirate obrazac dizajna s više agenata, morate razumjeti osnovne elemente od kojih se taj obrazac sastoji.
 
-- **Agent Communication**: Agents for finding flights, booking hotels, and rental cars need to communicate and share information about the user's preferences and constraints. You need to decide on the protocols and methods for this communication. What this means concretely is that the agent for finding flights needs to communicate with the agent for booking hotels to ensure that the hotel is booked for the same dates as the flight. That means that the agents need to share information about the user's travel dates, meaning that you need to decide *which agents are sharing info and how they are sharing info*.
-- **Coordination Mechanisms**: Agents need to coordinate their actions to ensure that the user's preferences and constraints are met. A user preference could be that they want a hotel close to the airport whereas a constraint could be that rental cars are only available at the airport. This means that the agent for booking hotels needs to coordinate with the agent for booking rental cars to ensure that the user's preferences and constraints are met. This means that you need to decide *how the agents are coordinating their actions*.
-- **Agent Architecture**: Agents need to have the internal structure to make decisions and learn from their interactions with the user. This means that the agent for finding flights needs to have the internal structure to make decisions about which flights to recommend to the user. This means that you need to decide *how the agents are making decisions and learning from their interactions with the user*. Examples of how an agent learns and improves could be that the agent for finding flights could use a machine learning model to recommend flights to the user based on their past preferences.
-- **Visibility into Multi-Agent Interactions**: You need to have visibility into how the multiple agents are interacting with each other. This means that you need to have tools and techniques for tracking agent activities and interactions. This could be in the form of logging and monitoring tools, visualization tools, and performance metrics.
-- **Multi-Agent Patterns**: There are different patterns for implementing multi-agent systems, such as centralized, decentralized, and hybrid architectures. You need to decide on the pattern that best fits your use case.
-- **Human in the loop**: In most cases, you will have a human in the loop and you need to instruct the agents when to ask for human intervention. This could be in the form of a user asking for a specific hotel or flight that the agents have not recommended or asking for confirmation before booking a flight or hotel.
+Konkretizirajmo to ponovnim primjerom rezerviranja putovanja za korisnika. U ovom bi slučaju osnovni elementi obuhvaćali:
 
-## Visibility into Multi-Agent Interactions
+- **Komunikacija među agentima**: Agenti za pronalaženje letova, rezerviranje hotela i najam automobila moraju komunicirati i razmjenjivati informacije o korisnikovim preferencijama i ograničenjima. Morate odlučiti o protokolima i metodama te komunikacije. Konkretno, to znači da agent za pronalaženje letova mora komunicirati s agentom za rezerviranje hotela kako bi se hotel rezervirao za iste datume kao i let. To znači da agenti moraju razmijeniti informacije o datumima korisnikova putovanja, pa morate odlučiti *koji agenti dijele informacije i kako ih dijele*.
+- **Mehanizmi koordinacije**: Agenti moraju koordinirati svoje postupke kako bi se zadovoljile korisnikove preferencije i ograničenja. Korisnikova preferencija može biti da želi hotel blizu zračne luke, dok ograničenje može biti da su automobili za najam dostupni samo u zračnoj luci. To znači da agent za rezerviranje hotela mora koordinirati s agentom za najam automobila kako bi se zadovoljile korisnikove preferencije i ograničenja. To znači da morate odlučiti *kako agenti koordiniraju svoje postupke*.
+- **Arhitektura agenata**: Agenti moraju imati unutarnju strukturu koja im omogućuje donošenje odluka i učenje iz interakcija s korisnikom. To znači da agent za pronalaženje letova mora imati unutarnju strukturu koja mu omogućuje odlučivanje o tome koje letove preporučiti korisniku. Dakle, morate odlučiti *kako agenti donose odluke i uče iz svojih interakcija s korisnikom*. Primjer učenja i napretka agenta mogao bi biti da agent za pronalaženje letova koristi model strojnog učenja kako bi korisniku preporučio letove na temelju njegovih prijašnjih preferencija.
+- **Pregled interakcija među agentima**: Morate moći pratiti međusobnu interakciju više agenata. To znači da su vam potrebni alati i tehnike za praćenje aktivnosti i interakcija agenata. To mogu biti alati za bilježenje i nadzor, alati za vizualizaciju i pokazatelji uspješnosti.
+- **Obrasci sustava s više agenata**: Postoje različiti obrasci za implementaciju sustava s više agenata, kao što su centralizirana, decentralizirana i hibridna arhitektura. Morate odlučiti koji obrazac najbolje odgovara vašem slučaju upotrebe.
+- **Čovjek u petlji**: U većini će slučajeva čovjek biti uključen u proces, a agentima morate dati upute kada zatražiti ljudsku intervenciju. To se može dogoditi ako korisnik zatraži određeni hotel ili let koji agenti nisu preporučili ili ako prije rezerviranja leta ili hotela zatraži potvrdu.
 
-It's important that you have visibility into how the multiple agents are interacting with each other. This visibility is essential for debugging, optimizing, and ensuring the overall system's effectiveness. To achieve this, you need to have tools and techniques for tracking agent activities and interactions. This could be in the form of logging and monitoring tools, visualization tools, and performance metrics.
+## Pregled interakcija među agentima
 
-For example, in the case of booking a trip for a user, you could have a dashboard that shows the status of each agent, the user's preferences and constraints, and the interactions between agents. This dashboard could show the user's travel dates, the flights recommended by the flight agent, the hotels recommended by the hotel agent, and the rental cars recommended by the rental car agent. This would give you a clear view of how the agents are interacting with each other and whether the user's preferences and constraints are being met.
+Važno je moći pratiti međusobnu interakciju više agenata. Takav je pregled ključan za otklanjanje pogrešaka i optimizaciju te za osiguravanje učinkovitosti cijelog sustava. Da biste to postigli, potrebni su vam alati i tehnike za praćenje aktivnosti i interakcija agenata. To mogu biti alati za bilježenje i nadzor, alati za vizualizaciju i pokazatelji uspješnosti.
 
-Let's look at each of these aspects more in detail.
+Primjerice, pri rezerviranju putovanja za korisnika mogli biste imati nadzornu ploču koja prikazuje status svakog agenta, korisnikove preferencije i ograničenja te interakcije među agentima. Ta bi nadzorna ploča mogla prikazivati datume korisnikova putovanja, letove koje je preporučio agent za letove, hotele koje je preporučio agent za hotele i automobile za najam koje je preporučio agent za najam automobila. Tako biste jasno vidjeli kako agenti međusobno komuniciraju i zadovoljavaju li se korisnikove preferencije i ograničenja.
 
-- **Logging and Monitoring Tools**: You want to have logging done for each action taken by an agent. A log entry could store information on the agent that took the action, the action taken, the time the action was taken, and the outcome of the action. This information can then be used for debugging, optimizing and more.
+Pogledajmo svaki od ovih aspekata detaljnije.
 
-- **Visualization Tools**: Visualization tools can help you see the interactions between agents in a more intuitive way. For example, you could have a graph that shows the flow of information between agents. This could help you identify bottlenecks, inefficiencies, and other issues in the system.
+- **Alati za bilježenje i nadzor**: Trebali biste bilježiti svaku radnju koju agent poduzme. Zapisnik može sadržavati informacije o agentu koji je poduzeo radnju, samoj radnji, vremenu njezina poduzimanja i ishodu. Te se informacije zatim mogu koristiti za otklanjanje pogrešaka, optimizaciju i druge svrhe.
 
-- **Performance Metrics**: Performance metrics can help you track the effectiveness of the multi-agent system. For example, you could track the time taken to complete a task, the number of tasks completed per unit of time, and the accuracy of the recommendations made by the agents. This information can help you identify areas for improvement and optimize the system.
+- **Alati za vizualizaciju**: Alati za vizualizaciju mogu vam pomoći da na intuitivniji način vidite interakcije među agentima. Primjerice, mogli biste imati graf koji prikazuje tijek informacija među agentima. To bi vam moglo pomoći u prepoznavanju uskih grla, neučinkovitosti i drugih problema u sustavu.
 
-## Multi-Agent Patterns
+- **Pokazatelji uspješnosti**: Pokazatelji uspješnosti mogu vam pomoći pratiti učinkovitost sustava s više agenata. Primjerice, mogli biste pratiti vrijeme potrebno za dovršetak zadatka, broj zadataka dovršenih u jedinici vremena i točnost preporuka agenata. Te vam informacije mogu pomoći u prepoznavanju područja za poboljšanje i optimizaciji sustava.
 
-Let's dive into some concrete patterns we can use to create multi-agent apps. Here are some interesting patterns worth considering:
+## Obrasci sustava s više agenata
 
-### Group chat
+Pogledajmo konkretne obrasce koje možemo koristiti za izradu aplikacija s više agenata. Evo nekoliko zanimljivih obrazaca koje vrijedi razmotriti:
 
-This pattern is useful when you want to create a group chat application where multiple agents can communicate with each other. Typical use cases for this pattern include team collaboration, customer support, and social networking.
+### Grupni razgovor
 
-In this pattern, each agent represents a user in the group chat, and messages are exchanged between agents using a messaging protocol. The agents can send messages to the group chat, receive messages from the group chat, and respond to messages from other agents.
+Ovaj je obrazac koristan kada želite izraditi aplikaciju za grupni razgovor u kojoj više agenata može međusobno komunicirati. Tipični slučajevi upotrebe ovog obrasca uključuju timsku suradnju, korisničku podršku i društveno umrežavanje.
 
-This pattern can be implemented using a centralized architecture where all messages are routed through a central server, or a decentralized architecture where messages are exchanged directly.
+U ovom obrascu svaki agent predstavlja korisnika u grupnom razgovoru, a poruke se razmjenjuju među agentima pomoću protokola za razmjenu poruka. Agenti mogu slati poruke u grupni razgovor, primati poruke iz njega i odgovarati na poruke drugih agenata.
 
-![Grupni chat](../../../translated_images/hr/multi-agent-group-chat.ec10f4cde556babd.webp)
+Ovaj se obrazac može implementirati centraliziranom arhitekturom, u kojoj se sve poruke usmjeravaju putem središnjeg poslužitelja, ili decentraliziranom arhitekturom, u kojoj se poruke razmjenjuju izravno.
 
-### Hand-off
+![Grupni razgovor](../../../translated_images/hr/multi-agent-group-chat.ec10f4cde556babd.webp)
 
-This pattern is useful when you want to create an application where multiple agents can hand off tasks to each other.
+### Predaja
 
-Typical use cases for this pattern include customer support, task management, and workflow automation.
+Ovaj je obrazac koristan kada želite izraditi aplikaciju u kojoj više agenata može međusobno predavati zadatke.
 
-In this pattern, each agent represents a task or a step in a workflow, and agents can hand off tasks to other agents based on predefined rules.
+Tipični slučajevi upotrebe ovog obrasca uključuju korisničku podršku, upravljanje zadacima i automatizaciju tijeka rada.
 
-![Predaja zadatka](../../../translated_images/hr/multi-agent-hand-off.4c5fb00ba6f8750a.webp)
+U ovom obrascu svaki agent predstavlja zadatak ili korak u tijeku rada, a agenti mogu predavati zadatke drugim agentima na temelju unaprijed definiranih pravila.
 
-### Collaborative filtering
+![Predaja](../../../translated_images/hr/multi-agent-hand-off.4c5fb00ba6f8750a.webp)
 
-This pattern is useful when you want to create an application where multiple agents can collaborate to make recommendations to users.
+### Kolaborativno filtriranje
 
-Why you would want multiple agents to collaborate is because each agent can have different expertise and can contribute to the recommendation process in different ways.
+Ovaj je obrazac koristan kada želite izraditi aplikaciju u kojoj više agenata može surađivati na davanju preporuka korisnicima.
 
-Let's take an example where a user wants a recommendation on the best stock to buy on the stock market.
+Više agenata surađuje zato što svaki agent može imati različita stručna znanja i na različite načine pridonositi davanju preporuka.
 
-- **Industry expert**:. One agent could be an expert in a specific industry.
-- **Technical analysis**: Another agent could be an expert in technical analysis.
-- **Fundamental analysis**: and another agent could be an expert in fundamental analysis. By collaborating, these agents can provide a more comprehensive recommendation to the user.
+Uzmimo za primjer korisnika koji želi preporuku za najbolju dionicu za kupnju na burzi.
+
+- **Stručnjak za industriju**:. Jedan bi agent mogao biti stručnjak za određenu industriju.
+- **Tehnička analiza**: Drugi bi agent mogao biti stručnjak za tehničku analizu.
+- **Fundamentalna analiza**: a još jedan agent mogao bi biti stručnjak za fundamentalnu analizu. Surađujući, ti agenti mogu korisniku dati cjelovitiju preporuku.
 
 ![Preporuka](../../../translated_images/hr/multi-agent-filtering.d959cb129dc9f608.webp)
 
-## Scenario: Refund process
+## Scenarij: Postupak povrata novca
 
-Consider a scenario where a customer is trying to get a refund for a product, there can be quite a few agents involved in this process but let's divide it up between agents specific for this process and general agents that can be used in other processes.
+Razmotrimo scenarij u kojem kupac pokušava dobiti povrat novca za proizvod. U tom postupku može sudjelovati prilično velik broj agenata, no podijelimo ih na agente specifične za taj postupak i opće agente koji se mogu koristiti i u drugim postupcima.
 
-**Agents specific for the refund process**:
+**Agenti specifični za postupak povrata novca**:
 
-Following are some agents that could be involved in the refund process:
+U nastavku su navedeni neki agenti koji bi mogli sudjelovati u postupku povrata novca:
 
-- **Customer agent**: This agent represents the customer and is responsible for initiating the refund process.
-- **Seller agent**: This agent represents the seller and is responsible for processing the refund.
-- **Payment agent**: This agent represents the payment process and is responsible for refunding the customer's payment.
-- **Resolution agent**: This agent represents the resolution process and is responsible for resolving any issues that arise during the refund process.
-- **Compliance agent**: This agent represents the compliance process and is responsible for ensuring that the refund process complies with regulations and policies.
+- **Agent kupca**: Ovaj agent predstavlja kupca i odgovoran je za pokretanje postupka povrata novca.
+- **Agent prodavatelja**: Ovaj agent predstavlja prodavatelja i odgovoran je za obradu povrata novca.
+- **Agent za plaćanje**: Ovaj agent predstavlja postupak plaćanja i odgovoran je za povrat kupčeva novca.
+- **Agent za rješavanje problema**: Ovaj agent predstavlja postupak rješavanja problema i odgovoran je za rješavanje svih problema koji se pojave tijekom postupka povrata novca.
+- **Agent za usklađenost**: Ovaj agent predstavlja postupak usklađivanja i odgovoran je za osiguravanje da je postupak povrata novca usklađen s propisima i pravilima.
 
-**General agents**:
+**Opći agenti**:
 
-These agents can be used by other parts of your business.
+Ti se agenti mogu koristiti i u drugim dijelovima vašeg poslovanja.
 
-- **Shipping agent**: This agent represents the shipping process and is responsible for shipping the product back to the seller. This agent can be used both for the refund process and for general shipping of a product via a purchase for example.
-- **Feedback agent**: This agent represents the feedback process and is responsible for collecting feedback from the customer. Feedback could be had at any time and not just during the refund process.
-- **Escalation agent**: This agent represents the escalation process and is responsible for escalating issues to a higher level of support. You can use this type of agent for any process where you need to escalate an issue.
-- **Notification agent**: This agent represents the notification process and is responsible for sending notifications to the customer at various stages of the refund process.
-- **Analytics agent**: This agent represents the analytics process and is responsible for analyzing data related to the refund process.
-- **Audit agent**: This agent represents the audit process and is responsible for auditing the refund process to ensure that it is being carried out correctly.
-- **Reporting agent**: This agent represents the reporting process and is responsible for generating reports on the refund process.
-- **Knowledge agent**: This agent represents the knowledge process and is responsible for maintaining a knowledge base of information related to the refund process. This agent could be knowledgeable both on refunds and other parts of your business.
-- **Security agent**: This agent represents the security process and is responsible for ensuring the security of the refund process.
-- **Quality agent**: This agent represents the quality process and is responsible for ensuring the quality of the refund process.
+- **Agent za dostavu**: Ovaj agent predstavlja postupak dostave i odgovoran je za slanje proizvoda natrag prodavatelju. Taj se agent može koristiti i u postupku povrata novca i za opću dostavu proizvoda, primjerice nakon kupnje.
+- **Agent za povratne informacije**: Ovaj agent predstavlja postupak prikupljanja povratnih informacija i odgovoran je za njihovo prikupljanje od kupca. Povratne informacije mogu se prikupiti u bilo kojem trenutku, a ne samo tijekom postupka povrata novca.
+- **Agent za eskalaciju**: Ovaj agent predstavlja postupak eskalacije i odgovoran je za prosljeđivanje problema višoj razini podrške. Ovu vrstu agenta možete koristiti u svakom postupku u kojem je potrebno eskalirati problem.
+- **Agent za obavijesti**: Ovaj agent predstavlja postupak obavještavanja i odgovoran je za slanje obavijesti kupcu u različitim fazama postupka povrata novca.
+- **Analitički agent**: Ovaj agent predstavlja postupak analize i odgovoran je za analizu podataka povezanih s postupkom povrata novca.
+- **Agent za reviziju**: Ovaj agent predstavlja postupak revizije i odgovoran je za reviziju postupka povrata novca kako bi se osiguralo da se on provodi ispravno.
+- **Agent za izvješćivanje**: Ovaj agent predstavlja postupak izvješćivanja i odgovoran je za izradu izvješća o postupku povrata novca.
+- **Agent za znanje**: Ovaj agent predstavlja postupak upravljanja znanjem i odgovoran je za održavanje baze znanja s informacijama povezanima s postupkom povrata novca. Ovaj agent može biti upućen i u povrate novca i u druge dijelove vašeg poslovanja.
+- **Sigurnosni agent**: Ovaj agent predstavlja sigurnosni postupak i odgovoran je za osiguravanje sigurnosti postupka povrata novca.
+- **Agent za kvalitetu**: Ovaj agent predstavlja postupak osiguravanja kvalitete i odgovoran je za osiguravanje kvalitete postupka povrata novca.
 
-There's quite a few agents listed previously both for the specific refund process but also for the general agents that can be used in other parts of your business. Hopefully this gives you an idea on how you can decide on which agents to use in your multi-agent system.
+Ranije je navedeno prilično mnogo agenata, kako onih specifičnih za postupak povrata novca tako i općih agenata koji se mogu koristiti u drugim dijelovima vašeg poslovanja. Nadamo se da vam je ovo dalo ideju o tome kako odlučiti koje agente koristiti u svom sustavu s više agenata.
 
-## Assignment
+## Zadatak
 
-Design a multi-agent system for a customer support process. Identify the agents involved in the process, their roles and responsibilities, and how they interact with each other. Consider both agents specific to the customer support process and general agents that can be used in other parts of your business.
-> Razmislite prije nego pročitate sljedeće rješenje, možda će vam trebati više agenata nego što mislite.
-> SAVJET: Razmislite o različitim fazama procesa korisničke podrške i također razmotrite agente potrebne za bilo koji sustav.
+Osmislite sustav s više agenata za proces korisničke podrške. Utvrdite koji su agenti uključeni u proces, njihove uloge i odgovornosti te kako međusobno komuniciraju. Razmotrite agente specifične za proces korisničke podrške i opće agente koji se mogu koristiti u drugim dijelovima vašeg poslovanja.
+
+> Razmislite prije nego što pročitate sljedeće rješenje; možda će vam trebati više agenata nego što mislite.
+
+> SAVJET: Razmislite o različitim fazama procesa korisničke podrške i o agentima potrebnima za svaki sustav.
 
 ## Rješenje
 
 [Rješenje](./solution/solution.md)
 
-## Provjere znanja
+## Provjera znanja
 
-Question: Kada biste trebali razmotriti upotrebu više agenata?
+### Pitanje 1
 
-- [ ] A1: Kada imate mali opseg posla i jednostavan zadatak.
-- [ ] A2: Kada imate veliki opseg posla
-- [ ] A3: Kada imate jednostavan zadatak.
+Koji je scenarij najprikladniji za sustav s više agenata?
 
-[Kviz rješenja](./solution/solution-quiz.md)
+- [ ] A1: Bot za podršku odgovara na česta pitanja koristeći jednu bazu znanja i mali skup alata.
+- [ ] A2: Tijek rada za povrat novca zahtijeva zasebne uloge za prijevare, plaćanja i usklađenost, od kojih svaka ima vlastite alate, a njihove rezultate treba koordinirati.
+- [ ] A3: Isti jednostavan zahtjev za klasifikaciju stiže tisućama puta na sat.
+
+### Pitanje 2
+
+Kada je jedan agent obično bolji izbor?
+
+- [ ] A1: Zadatak se može obaviti pomoću jednog skupa uputa i alata, bez predaje specijalistima.
+- [ ] A2: Agent ima pristup više od jednog alata.
+- [ ] A3: Tijek rada zahtijeva zasebne uloge s različitim dozvolama i neovisnim revizijskim tragovima.
+
+[Rješenja kviza](./solution/solution-quiz.md)
 
 ## Sažetak
 
-U ovoj lekciji razmotrili smo dizajnerski obrazac s više agenata, uključujući scenarije u kojima je primjenjiv, prednosti korištenja više agenata umjesto jednog, osnovne elemente implementacije tog obrasca i načine da dobijete uvid u međusobnu interakciju agenata.
+U ovoj smo lekciji razmotrili obrazac dizajna sustava s više agenata, uključujući scenarije u kojima je prikladno koristiti više agenata, prednosti korištenja više agenata umjesto jednog agenta, osnovne elemente implementacije obrasca dizajna sustava s više agenata te načine praćenja međusobne interakcije više agenata.
 
-### Imate li još pitanja o obrascu dizajna s više agenata?
+### Imate još pitanja o obrascu dizajna sustava s više agenata?
 
-Pridružite se [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) kako biste upoznali druge polaznike, sudjelovali na konzultacijama i dobili odgovore na pitanja o AI agentima.
+Pridružite se poslužitelju [Microsoft Foundry na Discordu](https://discord.com/invite/ATgtXmAS5D) kako biste upoznali druge polaznike, sudjelovali u terminima za konzultacije i dobili odgovore na pitanja o AI agentima.
 
 ## Dodatni resursi
 
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Dokumentacija Microsoft Agent Frameworka</a>
-- <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">Dizajnerski obrasci za agente</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Dokumentacija za Microsoft Agent Framework</a>
+- <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">Obrasci agentičkog dizajna</a>
 
 
 ## Prethodna lekcija
@@ -190,6 +204,6 @@ Pridružite se [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) kak
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Odricanje odgovornosti**:
-Ovaj dokument je preveden pomoću AI usluge prevođenja [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na svom izvornom jeziku treba smatrati autoritativnim izvorom. Za kritične informacije preporučuje se profesionalni ljudski prijevod. Ne snosimo odgovornost za bilo kakve nesporazume ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

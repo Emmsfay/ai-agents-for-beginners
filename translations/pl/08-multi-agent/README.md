@@ -1,186 +1,201 @@
-[![Projekt wieloagentowy](../../../translated_images/pl/lesson-8-thumbnail.278a3e4a59137d62.webp)](https://youtu.be/V6HpE9hZEx0?si=A7K44uMCqgvLQVCa)
+[![Projektowanie systemów wieloagentowych](../../../translated_images/pl/lesson-8-thumbnail.278a3e4a59137d62.webp)](https://youtu.be/V6HpE9hZEx0?si=A7K44uMCqgvLQVCa)
 
-> _(Kliknij obraz powyżej, aby obejrzeć wideo z tej lekcji)_
+> _(Kliknij powyższy obraz, aby obejrzeć nagranie tej lekcji)_
 
 # Wzorce projektowe systemów wieloagentowych
 
-Gdy zaczniesz pracować nad projektem obejmującym wielu agentów, będziesz musiał rozważyć wzorzec projektowy dla systemów wieloagentowych. Jednak może nie być od razu jasne, kiedy przejść na rozwiązanie wieloagentowe i jakie są korzyści.
+Gdy tylko zaczniesz pracować nad projektem obejmującym wielu agentów, musisz rozważyć wzorzec projektowy systemu wieloagentowego. Może jednak nie być od razu jasne, kiedy przejść na system wieloagentowy i jakie są jego zalety.
 
 ## Wprowadzenie
 
-W tej lekcji chcemy odpowiedzieć na następujące pytania:
+[Notatnik dotyczący systemów wieloagentowych](./code_samples/08-python-agent-framework.ipynb) używa jednego wdrożenia Foundry dla wszystkich agentów. Wykonaj [konfigurację kursu](../00-course-setup/README.md#verify-your-setup); ten notatnik nie wymaga połączenia z Bing.
 
-- W jakich scenariuszach stosowanie systemów wieloagentowych ma zastosowanie?
-- Jakie są zalety używania wielu agentów w porównaniu z jednym agentem wykonującym wiele zadań?
-- Jakie są elementy składowe implementacji wzorca wieloagentowego?
-- Jak uzyskać widoczność tego, jak agenty wchodzą ze sobą w interakcje?
+W tej lekcji odpowiemy na następujące pytania:
+
+- W jakich scenariuszach można stosować systemy wieloagentowe?
+- Jakie są zalety korzystania z wielu agentów w porównaniu z jednym agentem wykonującym wiele zadań?
+- Jakie są podstawowe elementy implementacji wzorca projektowego systemu wieloagentowego?
+- Jak możemy obserwować interakcje między wieloma agentami?
 
 ## Cele nauki
 
-Po tej lekcji powinieneś być w stanie:
+Po tej lekcji będziesz umieć:
 
-- Zidentyfikować scenariusze, w których systemy wieloagentowe mają zastosowanie
-- Rozpoznać zalety używania wielu agentów zamiast pojedynczego agenta
-- Zrozumieć elementy składowe implementacji wzorca wieloagentowego
+- Rozpoznawać scenariusze, w których można stosować systemy wieloagentowe
+- Rozpoznawać zalety korzystania z wielu agentów w porównaniu z jednym agentem.
+- Rozumieć podstawowe elementy implementacji wzorca projektowego systemu wieloagentowego.
 
 Jaki jest szerszy kontekst?
 
-*Systemy wieloagentowe to wzorzec projektowy, który pozwala wielu agentom współpracować, aby osiągnąć wspólny cel*.
+*Systemy wieloagentowe to wzorzec projektowy, który umożliwia wielu agentom wspólną pracę nad osiągnięciem wspólnego celu*.
 
 Ten wzorzec jest szeroko stosowany w różnych dziedzinach, w tym w robotyce, systemach autonomicznych i przetwarzaniu rozproszonym.
 
-## Scenariusze, w których systemy wieloagentowe mają zastosowanie
+## Scenariusze zastosowania systemów wieloagentowych
 
-Jakie scenariusze są dobrym przypadkiem użycia dla systemów wieloagentowych? Odpowiedź jest taka, że istnieje wiele scenariuszy, w których zatrudnienie wielu agentów jest korzystne, zwłaszcza w następujących przypadkach:
+W jakich scenariuszach warto stosować wiele agentów? Odpowiedź brzmi: jest wiele sytuacji, w których użycie wielu agentów przynosi korzyści, zwłaszcza w następujących przypadkach:
 
-- **Duże obciążenia robocze**: Duże obciążenia robocze można podzielić na mniejsze zadania i przypisać różnym agentom, co pozwala na przetwarzanie równoległe i szybsze wykonanie. Przykładem może być duże zadanie związane z przetwarzaniem danych.
-- **Złożone zadania**: Złożone zadania, podobnie jak duże obciążenia, można rozbić na mniejsze podzadania i przypisać różnym agentom, z których każdy specjalizuje się w określonym aspekcie zadania. Dobrym przykładem są pojazdy autonomiczne, gdzie różni agenci zarządzają nawigacją, wykrywaniem przeszkód i komunikacją z innymi pojazdami.
-- **Różnorodne kompetencje**: Różni agenci mogą mieć różnorodne kompetencje, co pozwala im skuteczniej obsługiwać różne aspekty zadania niż pojedynczy agent. Dobrym przykładem jest służba zdrowia, gdzie agenci mogą zarządzać diagnostyką, planami leczenia i monitorowaniem pacjenta.
+- **Duże obciążenia**: Duże obciążenia można podzielić na mniejsze zadania i przypisać je różnym agentom, co pozwala na równoległe przetwarzanie i szybsze ukończenie pracy. Przykładem może być zadanie przetwarzania dużej ilości danych.
+- **Złożone zadania**: Złożone zadania, podobnie jak duże obciążenia, można podzielić na mniejsze podzadania i przypisać różnym agentom, z których każdy specjalizuje się w określonym aspekcie zadania. Dobrym przykładem są pojazdy autonomiczne, w których różni agenci zarządzają nawigacją, wykrywaniem przeszkód i komunikacją z innymi pojazdami.
+- **Różnorodna wiedza specjalistyczna**: Różni agenci mogą dysponować różnorodną wiedzą specjalistyczną, dzięki czemu skuteczniej niż pojedynczy agent obsługują różne aspekty zadania. Dobrym przykładem jest opieka zdrowotna, w której agenci mogą zarządzać diagnostyką, planami leczenia i monitorowaniem pacjentów.
 
-## Zalety używania wielu agentów zamiast pojedynczego agenta
+## Zalety korzystania z wielu agentów zamiast jednego
 
-System oparty na pojedynczym agencie może dobrze sprawdzić się w prostych zadaniach, ale w przypadku bardziej złożonych zadań użycie wielu agentów może przynieść kilka korzyści:
+System z jednym agentem może dobrze sprawdzać się w przypadku prostych zadań, ale przy bardziej złożonych zadaniach korzystanie z wielu agentów ma kilka zalet:
 
-- **Specjalizacja**: Każdy agent może być wyspecjalizowany w konkretnym zadaniu. Brak specjalizacji w pojedynczym agencie oznacza, że masz agenta, który potrafi robić wszystko, ale może się pogubić, gdy napotka złożone zadanie. Może na przykład wykonywać zadanie, do którego nie jest najlepiej przystosowany.
-- **Skalowalność**: Łatwiej jest skalować systemy poprzez dodawanie kolejnych agentów niż przeciążanie jednego agenta.
-- **Tolerancja błędów**: Jeśli jeden agent zawiedzie, inni mogą nadal funkcjonować, co zapewnia niezawodność systemu.
+- **Specjalizacja**: Każdy agent może specjalizować się w określonym zadaniu. Brak specjalizacji pojedynczego agenta oznacza, że jest on w stanie zrobić wszystko, ale może nie wiedzieć, co zrobić w obliczu złożonego zadania. Może na przykład podjąć się zadania, do którego nie jest najlepiej przygotowany.
+- **Skalowalność**: Łatwiej skalować systemy przez dodanie kolejnych agentów niż przez przeciążanie jednego agenta.
+- **Odporność na awarie**: Jeśli jeden agent ulegnie awarii, pozostali mogą nadal działać, zapewniając niezawodność systemu.
 
-Weźmy przykład: zarezerwujmy podróż dla użytkownika. System z jednym agentem musiałby obsłużyć wszystkie aspekty procesu rezerwacji podróży, od wyszukiwania lotów po rezerwację hoteli i samochodów. Aby osiągnąć to jednym agentem, agent musiałby mieć narzędzia do obsługi wszystkich tych zadań. Mogłoby to prowadzić do powstania skomplikowanego i monolitycznego systemu, który jest trudny w utrzymaniu i skalowaniu. System wieloagentowy mógłby natomiast mieć różnych agentów wyspecjalizowanych w wyszukiwaniu lotów, rezerwowaniu hoteli i wynajmowaniu samochodów. Sprawiłoby to, że system byłby bardziej modułowy, łatwiejszy w utrzymaniu i skalowalny.
+Rozważmy przykład: zarezerwujmy podróż dla użytkownika. System z jednym agentem musiałby obsłużyć wszystkie aspekty procesu rezerwacji podróży — od wyszukania lotów po rezerwację hoteli i samochodów na wynajem. Aby to osiągnąć, agent musiałby mieć narzędzia do obsługi wszystkich tych zadań. Mogłoby to doprowadzić do powstania złożonego, monolitycznego systemu, który trudno utrzymywać i skalować. Z kolei system wieloagentowy mógłby mieć różnych agentów wyspecjalizowanych w wyszukiwaniu lotów, rezerwacji hoteli i wynajmie samochodów. Dzięki temu system byłby bardziej modułowy, łatwiejszy w utrzymaniu i skalowalny.
 
-Porównaj to z biurem podróży prowadzonym jako małe, rodzinne biuro (mom-and-pop) w kontraście do biura podróży działającego jako franczyza. W tym pierwszym przypadku jeden agent obsługiwałby wszystkie aspekty procesu rezerwacji podróży, podczas gdy franczyza miałaby różnych agentów zajmujących się różnymi aspektami procesu rezerwacji.
+Porównajmy to z biurem podróży prowadzonym przez rodzinę z biurem podróży działającym na zasadzie franczyzy. W rodzinnym biurze podróży jeden agent obsługiwałby wszystkie aspekty procesu rezerwacji podróży, natomiast w biurze franczyzowym różni agenci zajmowaliby się poszczególnymi aspektami tego procesu.
 
-## Elementy składowe implementacji wzorca wieloagentowego
+## Podstawowe elementy implementacji wzorca projektowego systemu wieloagentowego
 
-Zanim będziesz mógł zaimplementować wzorzec wieloagentowy, musisz zrozumieć elementy składowe, które tworzą ten wzorzec.
+Zanim zaimplementujesz wzorzec projektowy systemu wieloagentowego, musisz poznać jego podstawowe elementy.
 
-Uprośćmy to, ponownie patrząc na przykład rezerwacji podróży dla użytkownika. W tym przypadku elementy składowe obejmowałyby:
+Przyjrzyjmy się ponownie przykładowi rezerwacji podróży dla użytkownika, aby lepiej to zobrazować. W tym przypadku podstawowe elementy obejmowałyby:
 
-- **Komunikacja między agentami**: Agenty wyszukujące loty, rezerwujące hotele i samochody muszą się komunikować i udostępniać informacje o preferencjach i ograniczeniach użytkownika. Musisz zdecydować o protokołach i metodach tej komunikacji. Konkretnie oznacza to, że agent wyszukujący loty musi komunikować się z agentem rezerwującym hotele, aby upewnić się, że hotel jest zarezerwowany na te same daty co lot. Oznacza to, że agenty muszą udostępniać informacje o datach podróży użytkownika, co znaczy, że musisz zdecydować *które agenty udostępniają informacje i jak je udostępniają*.
-- **Mechanizmy koordynacji**: Agenty muszą koordynować swoje działania, aby zapewnić spełnienie preferencji i ograniczeń użytkownika. Preferencją użytkownika może być na przykład hotel blisko lotniska, podczas gdy ograniczeniem może być dostępność samochodów tylko na lotnisku. Oznacza to, że agent rezerwujący hotele musi koordynować się z agentem rezerwującym samochody, aby zapewnić zgodność preferencji i ograniczeń użytkownika. Musisz zdecydować *jak agenty koordynują swoje działania*.
-- **Architektura agenta**: Agenty muszą mieć wewnętrzną strukturę do podejmowania decyzji i uczenia się na podstawie interakcji z użytkownikiem. Oznacza to, że agent wyszukujący loty musi mieć strukturę pozwalającą podejmować decyzje o tym, które loty polecić użytkownikowi. Musisz zdecydować *jak agenty podejmują decyzje i uczą się na podstawie interakcji z użytkownikiem*. Przykłady uczenia i poprawy działania agenta mogą obejmować wykorzystanie modelu uczenia maszynowego przez agenta wyszukującego loty do polecania lotów użytkownikowi na podstawie jego wcześniejszych preferencji.
-- **Widoczność interakcji między agentami**: Musisz mieć widoczność tego, jak wieloagentowe interakcje przebiegają między agentami. Oznacza to, że potrzebujesz narzędzi i technik do śledzenia aktywności i interakcji agentów. Może to mieć formę narzędzi do logowania i monitorowania, narzędzi wizualizacyjnych oraz metryk wydajności.
-- **Wzorce wieloagentowe**: Istnieją różne wzorce implementacji systemów wieloagentowych, takie jak architektury scentralizowane, zdecentralizowane i hybrydowe. Musisz zdecydować, który wzorzec najlepiej pasuje do twojego przypadku użycia.
-- **Człowiek w pętli**: W większości przypadków masz człowieka w pętli i musisz zaprojektować, kiedy agenty mają prosić o interwencję człowieka. Może to mieć formę użytkownika proszącego o konkretny hotel lub lot, którego agenty nie poleciły, lub proszenia o potwierdzenie przed dokonaniem rezerwacji lotu czy hotelu.
+- **Komunikacja między agentami**: Agenci wyszukujący loty, rezerwujący hotele i wynajmujący samochody muszą się komunikować i udostępniać informacje o preferencjach oraz ograniczeniach użytkownika. Musisz określić protokoły i metody tej komunikacji. W praktyce oznacza to, że agent wyszukujący loty musi komunikować się z agentem rezerwującym hotele, aby upewnić się, że hotel zostanie zarezerwowany na te same daty co lot. Agenci muszą więc udostępniać informacje o datach podróży użytkownika, co oznacza, że musisz zdecydować, *które agenty udostępniają informacje i w jaki sposób to robią*.
+- **Mechanizmy koordynacji**: Agenci muszą koordynować swoje działania, aby spełnić preferencje i ograniczenia użytkownika. Użytkownik może na przykład preferować hotel w pobliżu lotniska, a ograniczeniem może być dostępność samochodów na wynajem wyłącznie na lotnisku. Oznacza to, że agent rezerwujący hotel musi koordynować działania z agentem wynajmującym samochody, aby spełnić preferencje i ograniczenia użytkownika. Musisz więc zdecydować, *w jaki sposób agenci będą koordynować swoje działania*.
+- **Architektura agentów**: Agenci muszą mieć wewnętrzną strukturę umożliwiającą podejmowanie decyzji i uczenie się na podstawie interakcji z użytkownikiem. Oznacza to, że agent wyszukujący loty musi mieć wewnętrzną strukturę pozwalającą mu decydować, które loty polecić użytkownikowi. Musisz więc zdecydować, *w jaki sposób agenci będą podejmować decyzje i uczyć się na podstawie interakcji z użytkownikiem*. Przykładem uczenia się i doskonalenia agenta może być wykorzystanie przez agenta wyszukującego loty modelu uczenia maszynowego do polecania użytkownikowi lotów na podstawie jego wcześniejszych preferencji.
+- **Widoczność interakcji między agentami**: Musisz mieć wgląd w to, jak poszczególni agenci wchodzą ze sobą w interakcje. Potrzebujesz więc narzędzi i technik do śledzenia aktywności i interakcji agentów. Mogą to być narzędzia do rejestrowania i monitorowania, narzędzia wizualizacyjne oraz metryki wydajności.
+- **Wzorce systemów wieloagentowych**: Istnieją różne wzorce implementacji systemów wieloagentowych, takie jak architektura scentralizowana, zdecentralizowana i hybrydowa. Musisz wybrać wzorzec najlepiej dopasowany do swojego przypadku użycia.
+- **Udział człowieka w pętli**: W większości przypadków człowiek będzie uczestniczył w procesie i musisz poinstruować agentów, kiedy mają poprosić o jego interwencję. Może to na przykład nastąpić, gdy użytkownik poprosi o konkretny hotel lub lot, którego agenci nie polecili, albo gdy agenci będą potrzebować potwierdzenia przed zarezerwowaniem lotu lub hotelu.
 
 ## Widoczność interakcji między agentami
 
-Ważne jest, abyś miał widoczność tego, jak agenty wchodzą ze sobą w interakcje. Ta widoczność jest niezbędna do debugowania, optymalizacji i zapewnienia ogólnej skuteczności systemu. Aby to osiągnąć, potrzebujesz narzędzi i technik do śledzenia aktywności i interakcji agentów. Może to mieć formę narzędzi do logowania i monitorowania, narzędzi do wizualizacji oraz metryk wydajności.
+Ważne jest, aby mieć wgląd w to, jak poszczególni agenci wchodzą ze sobą w interakcje. Taka widoczność ma kluczowe znaczenie dla debugowania, optymalizacji i zapewnienia skutecznego działania całego systemu. Aby ją uzyskać, potrzebujesz narzędzi i technik do śledzenia aktywności i interakcji agentów. Mogą to być narzędzia do rejestrowania i monitorowania, narzędzia wizualizacyjne oraz metryki wydajności.
 
-Na przykład w przypadku rezerwacji podróży dla użytkownika możesz mieć pulpit nawigacyjny pokazujący status każdego agenta, preferencje i ograniczenia użytkownika oraz interakcje między agentami. Ten pulpit mógłby pokazywać daty podróży użytkownika, loty rekomendowane przez agenta lotów, hotele rekomendowane przez agenta hotelowego oraz samochody rekomendowane przez agenta ds. wynajmu. Dałoby to jasny obraz tego, jak agenty wchodzą ze sobą w interakcje i czy preferencje oraz ograniczenia użytkownika są spełniane.
+Na przykład w przypadku rezerwacji podróży dla użytkownika możesz mieć pulpit nawigacyjny pokazujący stan każdego agenta, preferencje i ograniczenia użytkownika oraz interakcje między agentami. Pulpit mógłby wyświetlać daty podróży użytkownika, loty polecane przez agenta lotów, hotele polecane przez agenta hoteli oraz samochody polecane przez agenta wynajmu samochodów. Zapewniłoby to jasny obraz interakcji między agentami i tego, czy preferencje oraz ograniczenia użytkownika są spełniane.
 
-Przyjrzyjmy się każdemu z tych aspektów bardziej szczegółowo.
+Przyjrzyjmy się bliżej każdemu z tych aspektów.
 
-- **Narzędzia do logowania i monitorowania**: Chcesz mieć logi każdej akcji wykonanej przez agenta. Wpis w logu może przechowywać informacje o agencie, który wykonał akcję, o wykonanej akcji, czasie jej wykonania oraz wyniku. Te informacje można następnie wykorzystać do debugowania, optymalizacji i innych celów.
-- **Narzędzia do wizualizacji**: Narzędzia wizualizacyjne mogą pomóc zobaczyć interakcje między agentami w bardziej intuicyjny sposób. Na przykład możesz mieć grafikę pokazującą przepływ informacji między agentami. To może pomóc zidentyfikować wąskie gardła, nieefektywności i inne problemy w systemie.
-- **Metryki wydajności**: Metryki wydajności mogą pomóc śledzić skuteczność systemu wieloagentowego. Na przykład możesz śledzić czas potrzebny na wykonanie zadania, liczbę zadań wykonanych na jednostkę czasu oraz dokładność rekomendacji udzielanych przez agentów. Te informacje mogą pomóc wskazać obszary do poprawy i zoptymalizować system.
+- **Narzędzia do rejestrowania i monitorowania**: Warto rejestrować każde działanie podjęte przez agenta. Wpis w dzienniku może zawierać informacje o agencie, który podjął działanie, o samym działaniu, czasie jego podjęcia i jego wyniku. Informacje te można następnie wykorzystać do debugowania, optymalizacji i nie tylko.
 
-## Wzorce wieloagentowe
+- **Narzędzia wizualizacyjne**: Narzędzia wizualizacyjne mogą pomóc w bardziej intuicyjnym przedstawieniu interakcji między agentami. Możesz na przykład utworzyć graf pokazujący przepływ informacji między agentami. Może on pomóc w identyfikowaniu wąskich gardeł, nieefektywności i innych problemów w systemie.
 
-Zanurzmy się w kilka konkretnych wzorców, które możemy wykorzystać do tworzenia aplikacji wieloagentowych. Oto kilka interesujących wzorców wartych rozważenia:
+- **Metryki wydajności**: Metryki wydajności mogą pomóc w śledzeniu skuteczności systemu wieloagentowego. Możesz na przykład śledzić czas potrzebny na wykonanie zadania, liczbę zadań wykonanych w jednostce czasu oraz trafność rekomendacji agentów. Informacje te mogą pomóc w identyfikowaniu obszarów wymagających poprawy i optymalizacji systemu.
+
+## Wzorce systemów wieloagentowych
+
+Przyjrzyjmy się konkretnym wzorcom, których możemy użyć do tworzenia aplikacji wieloagentowych. Oto kilka interesujących wzorców, które warto rozważyć:
 
 ### Czat grupowy
 
-Ten wzorzec jest przydatny, gdy chcesz stworzyć aplikację czatu grupowego, w której wielu agentów może się komunikować ze sobą. Typowe przypadki użycia tego wzorca to współpraca zespołowa, obsługa klienta i sieci społecznościowe.
+Ten wzorzec jest przydatny, gdy chcesz utworzyć aplikację czatu grupowego, w której wielu agentów może komunikować się ze sobą. Typowe zastosowania tego wzorca obejmują współpracę zespołową, obsługę klienta i sieci społecznościowe.
 
-W tym wzorcu każdy agent reprezentuje użytkownika w czacie grupowym, a wiadomości są wymieniane między agentami przy użyciu protokołu komunikatów. Agenty mogą wysyłać wiadomości na czat grupowy, otrzymywać wiadomości z czatu i odpowiadać na wiadomości od innych agentów.
+W tym wzorcu każdy agent reprezentuje użytkownika czatu grupowego, a wiadomości są wymieniane między agentami za pomocą protokołu komunikacyjnego. Agenci mogą wysyłać wiadomości na czat grupowy, odbierać wiadomości z czatu grupowego i odpowiadać na wiadomości od innych agentów.
 
-Wzorzec ten można zaimplementować przy użyciu architektury scentralizowanej, w której wszystkie wiadomości są trasowane przez serwer centralny, lub architektury zdecentralizowanej, w której wiadomości są wymieniane bezpośrednio.
+Ten wzorzec można zaimplementować za pomocą architektury scentralizowanej, w której wszystkie wiadomości są przekazywane przez serwer centralny, lub architektury zdecentralizowanej, w której wiadomości są wymieniane bezpośrednio.
 
 ![Czat grupowy](../../../translated_images/pl/multi-agent-group-chat.ec10f4cde556babd.webp)
 
-### Przekazanie zadań
+### Przekazywanie zadań
 
-Ten wzorzec jest przydatny, gdy chcesz stworzyć aplikację, w której wielu agentów może przekazywać sobie zadania.
+Ten wzorzec jest przydatny, gdy chcesz utworzyć aplikację, w której wielu agentów może przekazywać sobie zadania.
 
-Typowe przypadki użycia tego wzorca obejmują obsługę klienta, zarządzanie zadaniami i automatyzację przepływów pracy.
+Typowe zastosowania tego wzorca obejmują obsługę klienta, zarządzanie zadaniami i automatyzację przepływu pracy.
 
-W tym wzorcu każdy agent reprezentuje zadanie lub krok w przepływie pracy, a agenty mogą przekazywać zadania innym agentom na podstawie z góry określonych reguł.
+W tym wzorcu każdy agent reprezentuje zadanie lub etap przepływu pracy, a agenci mogą przekazywać zadania innym agentom na podstawie wcześniej zdefiniowanych reguł.
 
-![Przekazanie zadań](../../../translated_images/pl/multi-agent-hand-off.4c5fb00ba6f8750a.webp)
+![Przekazywanie zadań](../../../translated_images/pl/multi-agent-hand-off.4c5fb00ba6f8750a.webp)
 
 ### Filtrowanie kolaboracyjne
 
-Ten wzorzec jest przydatny, gdy chcesz stworzyć aplikację, w której wielu agentów może współpracować, aby tworzyć rekomendacje dla użytkowników.
+Ten wzorzec jest przydatny, gdy chcesz utworzyć aplikację, w której wielu agentów może współpracować przy formułowaniu rekomendacji dla użytkowników.
 
-Powód, dla którego warto, aby wielu agentów współpracowało, polega na tym, że każdy agent może mieć inną ekspertyzę i może przyczyniać się do procesu rekomendacji na różne sposoby.
+Współpraca wielu agentów jest przydatna, ponieważ każdy z nich może mieć inną wiedzę specjalistyczną i wnosić odmienny wkład w proces rekomendacji.
 
-Weźmy przykład, w którym użytkownik chce rekomendacji dotyczącej najlepszej akcji do kupienia na giełdzie.
+Rozważmy przykład użytkownika, który chce otrzymać rekomendację dotyczącą najlepszych akcji do kupienia na giełdzie.
 
-- **Ekspert branżowy**:. Jeden agent może być ekspertem w konkretnej branży.
+- **Ekspert branżowy**:. Jeden agent może być ekspertem w określonej branży.
 - **Analiza techniczna**: Inny agent może być ekspertem w analizie technicznej.
-- **Analiza fundamentalna**: A jeszcze inny agent może być ekspertem w analizie fundamentalnej. Współpracując, ci agenci mogą dostarczyć użytkownikowi bardziej kompleksową rekomendację.
+- **Analiza fundamentalna**: kolejny agent może być ekspertem w analizie fundamentalnej. Współpracując, agenci mogą przygotować dla użytkownika bardziej kompleksową rekomendację.
 
 ![Rekomendacja](../../../translated_images/pl/multi-agent-filtering.d959cb129dc9f608.webp)
 
-## Scenariusz: proces zwrotu
+## Scenariusz: Proces zwrotu pieniędzy
 
-Rozważ scenariusz, w którym klient stara się uzyskać zwrot za produkt — w tym procesie może uczestniczyć dość wiele agentów, ale podzielmy je na agentów specyficznych dla tego procesu oraz ogólnych agentów, których można używać w innych procesach.
+Rozważmy scenariusz, w którym klient chce uzyskać zwrot pieniędzy za produkt. W proces ten może być zaangażowanych kilku agentów, ale podzielmy ich na agentów przeznaczonych specjalnie do tego procesu oraz agentów ogólnego zastosowania, których można używać w innych procesach.
 
-**Agenty specyficzne dla procesu zwrotu**:
+**Agenci przeznaczeni do procesu zwrotu pieniędzy**:
 
-Poniżej znajdują się niektóre agenty, które mogłyby być zaangażowane w proces zwrotu:
+Poniżej przedstawiono przykładowych agentów, którzy mogą być zaangażowani w proces zwrotu pieniędzy:
 
-- **Agent klienta**: Ten agent reprezentuje klienta i jest odpowiedzialny za zainicjowanie procesu zwrotu.
-- **Agent sprzedawcy**: Ten agent reprezentuje sprzedawcę i jest odpowiedzialny za przetworzenie zwrotu.
-- **Agent płatności**: Ten agent reprezentuje proces płatności i jest odpowiedzialny za zwrócenie środków klientowi.
-- **Agent rozstrzygania**: Ten agent reprezentuje proces rozstrzygania i jest odpowiedzialny za rozwiązywanie wszelkich problemów, które pojawią się w trakcie procesu zwrotu.
-- **Agent zgodności**: Ten agent reprezentuje proces zgodności i jest odpowiedzialny za zapewnienie, że proces zwrotu jest zgodny z przepisami i politykami.
+- **Agent klienta**: Ten agent reprezentuje klienta i odpowiada za rozpoczęcie procesu zwrotu pieniędzy.
+- **Agent sprzedawcy**: Ten agent reprezentuje sprzedawcę i odpowiada za przetworzenie zwrotu pieniędzy.
+- **Agent płatności**: Ten agent reprezentuje proces płatności i odpowiada za zwrot środków klientowi.
+- **Agent ds. rozwiązywania problemów**: Ten agent reprezentuje proces rozwiązywania problemów i odpowiada za rozwiązywanie kwestii pojawiających się podczas procesu zwrotu pieniędzy.
+- **Agent ds. zgodności**: Ten agent reprezentuje proces zapewniania zgodności i odpowiada za dopilnowanie, aby proces zwrotu pieniędzy był zgodny z przepisami i zasadami.
 
-**Agenty ogólne**:
+**Agenci ogólnego zastosowania**:
 
-Te agenty mogą być wykorzystywane przez inne części twojego biznesu.
+Z tych agentów mogą korzystać inne obszary Twojej firmy.
 
-- **Agent wysyłki**: Ten agent reprezentuje proces wysyłki i jest odpowiedzialny za odesłanie produktu do sprzedawcy. Ten agent może być używany zarówno w procesie zwrotu, jak i przy ogólnej wysyłce produktu w ramach zakupu.
-- **Agent opinii**: Ten agent reprezentuje proces zbierania opinii i jest odpowiedzialny za zbieranie informacji zwrotnych od klienta. Opinie mogą być zbierane w dowolnym momencie, nie tylko podczas procesu zwrotu.
-- **Agent eskalacji**: Ten agent reprezentuje proces eskalacji i jest odpowiedzialny za przekazywanie problemów na wyższy poziom wsparcia. Możesz używać tego typu agenta w każdym procesie, gdzie trzeba eskalować problem.
-- **Agent powiadomień**: Ten agent reprezentuje proces powiadamiania i jest odpowiedzialny za wysyłanie powiadomień do klienta na różnych etapach procesu zwrotu.
-- **Agent analityczny**: Ten agent reprezentuje proces analizy i jest odpowiedzialny za analizowanie danych związanych z procesem zwrotu.
-- **Agent audytu**: Ten agent reprezentuje proces audytu i jest odpowiedzialny za kontrolę procesu zwrotu, aby upewnić się, że przebiega poprawnie.
-- **Agent raportowania**: Ten agent reprezentuje proces raportowania i jest odpowiedzialny za generowanie raportów dotyczących procesu zwrotu.
-- **Agent wiedzy**: Ten agent reprezentuje proces zarządzania wiedzą i jest odpowiedzialny za utrzymywanie bazy wiedzy związanej z procesem zwrotu. Ten agent może posiadać wiedzę zarówno o zwrotach, jak i o innych obszarach twojego biznesu.
-- **Agent bezpieczeństwa**: Ten agent reprezentuje proces bezpieczeństwa i jest odpowiedzialny za zapewnienie bezpieczeństwa procesu zwrotu.
-- **Agent jakości**: Ten agent reprezentuje proces kontroli jakości i jest odpowiedzialny za zapewnienie jakości procesu zwrotu.
+- **Agent ds. wysyłki**: Ten agent reprezentuje proces wysyłki i odpowiada za odesłanie produktu do sprzedawcy. Można go używać zarówno w procesie zwrotu pieniędzy, jak i do ogólnej wysyłki produktu, na przykład po jego zakupie.
+- **Agent ds. opinii**: Ten agent reprezentuje proces zbierania opinii i odpowiada za gromadzenie informacji zwrotnych od klienta. Opinie można zbierać w dowolnym momencie, nie tylko podczas procesu zwrotu pieniędzy.
+- **Agent ds. eskalacji**: Ten agent reprezentuje proces eskalacji i odpowiada za przekazywanie problemów do zespołu wsparcia wyższego poziomu. Tego typu agenta można użyć w każdym procesie, w którym trzeba eskalować problem.
+- **Agent ds. powiadomień**: Ten agent reprezentuje proces powiadamiania i odpowiada za wysyłanie klientowi powiadomień na różnych etapach procesu zwrotu pieniędzy.
+- **Agent ds. analityki**: Ten agent reprezentuje proces analityczny i odpowiada za analizowanie danych związanych z procesem zwrotu pieniędzy.
+- **Agent ds. audytu**: Ten agent reprezentuje proces audytu i odpowiada za kontrolę procesu zwrotu pieniędzy, aby upewnić się, że jest on prawidłowo realizowany.
+- **Agent ds. raportowania**: Ten agent reprezentuje proces raportowania i odpowiada za generowanie raportów dotyczących procesu zwrotu pieniędzy.
+- **Agent ds. wiedzy**: Ten agent reprezentuje proces zarządzania wiedzą i odpowiada za utrzymywanie bazy wiedzy zawierającej informacje związane z procesem zwrotu pieniędzy. Agent ten może dysponować wiedzą zarówno na temat zwrotów, jak i innych obszarów działalności firmy.
+- **Agent ds. bezpieczeństwa**: Ten agent reprezentuje proces zapewniania bezpieczeństwa i odpowiada za ochronę procesu zwrotu pieniędzy.
+- **Agent ds. jakości**: Ten agent reprezentuje proces zapewniania jakości i odpowiada za dbanie o jakość procesu zwrotu pieniędzy.
 
-Wcześniej wymieniono całkiem sporo agentów, zarówno specyficznych dla procesu zwrotu, jak i ogólnych agentów, które można wykorzystać w innych częściach twojego biznesu. Miejmy nadzieję, że daje to wyobrażenie o tym, jak możesz zdecydować, które agenty użyć w swoim systemie wieloagentowym.
+Powyżej wymieniono całkiem sporo agentów — zarówno tych przeznaczonych do procesu zwrotu pieniędzy, jak i agentów ogólnego zastosowania, których można używać w innych obszarach działalności firmy. Mamy nadzieję, że pomoże Ci to zdecydować, których agentów użyć w systemie wieloagentowym.
 
 ## Zadanie
 
-Zaprojektuj system wieloagentowy dla procesu obsługi klienta. Zidentyfikuj agenty zaangażowane w proces, ich role i obowiązki oraz sposób, w jaki wchodzą ze sobą w interakcje. Weź pod uwagę zarówno agenty specyficzne dla procesu obsługi klienta, jak i agenty ogólne, które można wykorzystać w innych częściach twojego biznesu.
-> Pomyśl zanim przeczytasz następujące rozwiązanie, możesz potrzebować więcej agentów, niż myślisz.
-> 
-> Wskazówka: Pomyśl o różnych etapach procesu obsługi klienta oraz rozważ agentów potrzebnych dla każdego systemu.
+Zaprojektuj system wieloagentowy na potrzeby procesu obsługi klienta. Określ, którzy agenci biorą udział w tym procesie, jakie pełnią role i obowiązki oraz jak współdziałają ze sobą. Weź pod uwagę zarówno agentów przeznaczonych do obsługi klienta, jak i agentów ogólnego zastosowania, których można używać w innych obszarach działalności.
+
+> Zastanów się, zanim przeczytasz poniższe rozwiązanie — może się okazać, że potrzebujesz więcej agentów, niż sądzisz.
+
+> WSKAZÓWKA: Pomyśl o różnych etapach procesu obsługi klienta i uwzględnij również agentów potrzebnych w każdym systemie.
 
 ## Rozwiązanie
 
 [Rozwiązanie](./solution/solution.md)
 
-## Sprawdzenie wiedzy
+## Sprawdź swoją wiedzę
 
-Pytanie: Kiedy należy rozważyć użycie wielu agentów?
+### Pytanie 1
 
-- [ ] A1: Gdy masz niewielkie obciążenie i proste zadanie.
-- [ ] A2: Kiedy masz duże obciążenie
-- [ ] A3: Kiedy masz proste zadanie.
+Który scenariusz najlepiej nadaje się do zastosowania systemu wieloagentowego?
 
-[Quiz rozwiązania](./solution/solution-quiz.md)
+- [ ] A1: Bot pomocy technicznej odpowiada na często zadawane pytania, korzystając z jednej bazy wiedzy i niewielkiego zestawu narzędzi.
+- [ ] A2: Proces zwrotu pieniędzy wymaga odrębnych ról związanych z wykrywaniem oszustw, płatnościami i zgodnością z przepisami. Każda z nich ma własne narzędzia, a ich wyniki trzeba skoordynować.
+- [ ] A3: Ta sama prosta prośba o klasyfikację pojawia się tysiące razy na godzinę.
+
+### Pytanie 2
+
+Kiedy pojedynczy agent jest zazwyczaj lepszym wyborem?
+
+- [ ] A1: Zadanie można wykonać, korzystając z jednego zestawu instrukcji i narzędzi, bez przekazywania go specjalistom.
+- [ ] A2: Agent ma dostęp do więcej niż jednego narzędzia.
+- [ ] A3: Proces wymaga odrębnych ról z różnymi uprawnieniami i niezależnymi ścieżkami audytu.
+
+[Rozwiązanie quizu](./solution/solution-quiz.md)
 
 ## Podsumowanie
 
-W tej lekcji omówiliśmy wzorzec projektowy wielu agentów, w tym scenariusze, w których wielu agentów jest zastosowalnych, zalety stosowania wielu agentów zamiast pojedynczego agenta, elementy składowe implementacji wzorca projektowego wielu agentów oraz sposoby uzyskania wglądu w to, jak poszczególni agenci wchodzą ze sobą w interakcje.
+W tej lekcji omówiliśmy wzorzec projektowy systemu wieloagentowego, w tym scenariusze, w których można go zastosować, zalety korzystania z wielu agentów zamiast jednego, podstawowe elementy implementacji tego wzorca oraz sposoby uzyskiwania wglądu w interakcje między agentami.
 
-### Masz więcej pytań dotyczących wzorca projektowego wielu agentów?
+### Masz więcej pytań o wzorzec projektowy systemu wieloagentowego?
 
-Dołącz do [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord), aby spotkać innych uczących się, uczestniczyć w godzinach konsultacji i uzyskać odpowiedzi na pytania dotyczące agentów AI.
+Dołącz do [serwera Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D), aby poznać innych uczestników, wziąć udział w konsultacjach i uzyskać odpowiedzi na pytania dotyczące agentów AI.
 
 ## Dodatkowe zasoby
 
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Dokumentacja Microsoft Agent Framework</a>
-- <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">Agentowe wzorce projektowe</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Dokumentacja Microsoft Agent Framework</a>
+- <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">Wzorce projektowe systemów agentowych</a>
 
 
 ## Poprzednia lekcja
 
-[Planowanie projektu](../07-planning-design/README.md)
+[Projektowanie planowania](../07-planning-design/README.md)
 
 ## Następna lekcja
 
@@ -189,6 +204,6 @@ Dołącz do [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord), aby s
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Zastrzeżenie:
-Niniejszy dokument został przetłumaczony przy użyciu usługi tłumaczenia AI Co-op Translator (https://github.com/Azure/co-op-translator). Dokładamy starań, aby tłumaczenie było jak najbardziej dokładne, jednak prosimy pamiętać, że tłumaczenia automatyczne mogą zawierać błędy lub nieścisłości. Oryginalny dokument w języku źródłowym należy uznać za źródło wiążące. Dla informacji istotnych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,69 +1,73 @@
 # Microsoft Agent Framework Workflow ಬಳಸಿ ಬಹು-ಏಜೆಂಟ್ ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು ನಿರ್ಮಿಸುವುದು
 
-ಈ ಟ್ಯುಟೋರಿಯಲ್ Microsoft Agent Framework ಬಳಸಿ ಬಹು-ಏಜೆಂಟ್ ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ಮತ್ತು ನಿರ್ಮಿಸಲು ನಿಮಗೆ ಮಾರ್ಗದರ್ಶನ ನೀಡುತ್ತದೆ. ನಾವು ಬಹು-ಏಜೆಂಟ್ ಸಿಸ್ಟಮ್‌ಗಳ ಮೂಲ ಪರಿಕಲ್ಪನೆಗಳನ್ನು ಅನ್ವೇಷಿಸುತ್ತೇವೆ, ಫ್ರೇಮ್‌ವರ್ಕ್‌ನ Workflow ಘಟಕದ ಆರ್ಕಿಟೆಕ್ಚರ್‌ನಲ್ಲಿ ತೊಡಗುತ್ತೇವೆ ಮತ್ತು Python ಮತ್ತು .NET ನಲ್ಲಿ ವಿವಿಧ ವರ್ಕ್‌ಫ್ಲೋ ಮಾದರಿಗಳ ಪ್ರಾಯೋಗಿಕ ಉದಾಹರಣೆಗಳನ್ನು ನೋಡುತ್ತೇವೆ.
+Microsoft Agent Framework ಬಳಸಿ ಬಹು-ಏಜೆಂಟ್ ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ಮತ್ತು ನಿರ್ಮಿಸಲು ಈ ಟ್ಯುಟೋರಿಯಲ್ ನಿಮಗೆ ಮಾರ್ಗದರ್ಶನ ನೀಡುತ್ತದೆ. ಬಹು-ಏಜೆಂಟ್ ವ್ಯವಸ್ಥೆಗಳ ಮೂಲ ಪರಿಕಲ್ಪನೆಗಳನ್ನು ಅನ್ವೇಷಿಸುತ್ತೇವೆ, ಫ್ರೇಮ್‌ವರ್ಕ್‌ನ Workflow ಘಟಕದ ವಾಸ್ತುಶಿಲ್ಪವನ್ನು ವಿವರವಾಗಿ ಪರಿಶೀಲಿಸುತ್ತೇವೆ ಮತ್ತು ವಿಭಿನ್ನ ವರ್ಕ್‌ಫ್ಲೋ ಮಾದರಿಗಳಿಗಾಗಿ Python ಮತ್ತು .NET ಎರಡರಲ್ಲಿಯೂ ಪ್ರಾಯೋಗಿಕ ಉದಾಹರಣೆಗಳನ್ನು ನೋಡುತ್ತೇವೆ.
 
-## 1\. ಬಹು-ಏಜೆಂಟ್ ಸಿಸ್ಟಮ್‌ಗಳನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವುದು
+### ಷರತ್ತುಬದ್ಧ ವರ್ಕ್‌ಫ್ಲೋಗಾಗಿ Microsoft Foundry ಪೂರ್ವಾಪೇಕ್ಷಿತಗಳು
 
-AI Agent ಎಂದರೆ ಸಾಮಾನ್ಯ Large Language Model (LLM) ಸಾಮರ್ಥ್ಯಗಳನ್ನು ಮೀರಿದ ವ್ಯವಸ್ಥೆ. ಇದು ತನ್ನ ಪರಿಸರವನ್ನು ಗ್ರಹಿಸಬಹುದು, ನಿರ್ಧಾರಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳಬಹುದು ಮತ್ತು ನಿರ್ದಿಷ್ಟ ಗುರಿಗಳನ್ನು ಸಾಧಿಸಲು ಕ್ರಮಗಳನ್ನು ಕೈಗೊಳ್ಳಬಹುದು. ಬಹು-ಏಜೆಂಟ್ ಸಿಸ್ಟಮ್‌ಗಳಲ್ಲಿ ಈ ಏಜೆಂಟ್‌ಗಳು ಹಲವಾರು ಸೇರಿ, ಒಂದು ಏಕ ಏಜೆಂಟ್‌ಗೆ ಕಷ್ಟಕರ ಅಥವಾ ಅಸಾಧ್ಯವಾಗುವ ಸಮಸ್ಯೆಯನ್ನು ಪರಿಹರಿಸಲು ಸಹಕರಿಸುತ್ತವೆ.
+Lesson 8 ರ ಷರತ್ತುಬದ್ಧ ವರ್ಕ್‌ಫ್ಲೋಗಾಗಿ Responses API, ರಚನಾತ್ಮಕ ಔಟ್‌ಪುಟ್ ಮತ್ತು ಮಾದರಿಯ ಅಂತರ್ನಿರ್ಮಿತ ಸಾಧನಗಳನ್ನು ಬೆಂಬಲಿಸುವ ನಿಯೋಜನೆಯುಳ್ಳ Foundry ಪ್ರಾಜೆಕ್ಟ್ ಅಗತ್ಯವಿದೆ. ಪ್ರಾಜೆಕ್ಟ್‌ಗೆ ಸಂಪರ್ಕಗೊಂಡಿರುವ ಪಾವತಿಸಿದ **Grounding with Bing Search** ಸಂಪನ್ಮೂಲವೂ ಅಗತ್ಯವಿದೆ. ಸೈನ್ ಇನ್ ಆಗಿರುವ ಗುರುತಿಗೆ ಪ್ರಾಜೆಕ್ಟ್‌ನಲ್ಲಿ **Foundry User** ಪಾತ್ರ ಮತ್ತು Bing ಸಂಪರ್ಕವನ್ನು ಬಳಸುವ ಅನುಮತಿ ಇರಬೇಕು. ಸಂಪರ್ಕವನ್ನು ರಚಿಸಲು ಅಥವಾ ಬದಲಾಯಿಸಲು **Foundry Project Manager** ಪಾತ್ರವಿರುವ ಪ್ರಾಜೆಕ್ಟ್ ನಿರ್ವಾಹಕರನ್ನು ಕೇಳಿ. Azure ಸೈನ್-ಇನ್ ಮತ್ತು ಸಂಪರ್ಕದ ಸೆಟಪ್‌ಗಾಗಿ [Course Setup](../../../00-course-setup/README.md) ಅನುಸರಿಸಿ.
+
+## 1\. ಬಹು-ಏಜೆಂಟ್ ವ್ಯವಸ್ಥೆಗಳನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವುದು
+
+AI ಏಜೆಂಟ್ ಎಂದರೆ ಸಾಮಾನ್ಯ ದೊಡ್ಡ ಭಾಷಾ ಮಾದರಿಯ (LLM) ಸಾಮರ್ಥ್ಯಗಳನ್ನು ಮೀರಿದ ವ್ಯವಸ್ಥೆ. ಇದು ತನ್ನ ಪರಿಸರವನ್ನು ಗ್ರಹಿಸಬಹುದು, ನಿರ್ಧಾರಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳಬಹುದು ಮತ್ತು ನಿರ್ದಿಷ್ಟ ಗುರಿಗಳನ್ನು ಸಾಧಿಸಲು ಕ್ರಮಗಳನ್ನು ಕೈಗೊಳ್ಳಬಹುದು. ಬಹು-ಏಜೆಂಟ್ ವ್ಯವಸ್ಥೆಯಲ್ಲಿ, ಒಬ್ಬ ಏಜೆಂಟ್‌ಗೆ ಮಾತ್ರ ನಿಭಾಯಿಸಲು ಕಷ್ಟಕರವಾದ ಅಥವಾ ಅಸಾಧ್ಯವಾದ ಸಮಸ್ಯೆಯನ್ನು ಪರಿಹರಿಸಲು ಹಲವು ಏಜೆಂಟ್‌ಗಳು ಒಟ್ಟಾಗಿ ಕೆಲಸ ಮಾಡುತ್ತವೆ.
 
 ### ಸಾಮಾನ್ಯ ಅಪ್ಲಿಕೇಶನ್ ಸನ್ನಿವೇಶಗಳು
 
-  * **ಸಂಕೀರ್ಣ ಸಮಸ್ಯೆ ಪರಿಹಾರ**: ದೊಡ್ಡ ಕಾರ್ಯವನ್ನು (ಉದಾ., ಕಂಪನಿಯ ವ್ಯಾಪಕ ಈವೆಂಟ್ ಯೋಜನೆ) ವಿಶೇಷ ಏಜೆಂಟ್‌ಗಳ ಮೂಲಕ ಚಿಕ್ಕ ಉಪ-ಕಾರ್ಯಗಳಲ್ಲಿ ವಿಭಜಿಸುವುದು (ಉದಾ., ಬಜೆಟ್ ಏಜೆಂಟ್, ಲಾಜಿಸ್ಟಿಕ್ಸ್ ಏಜೆಂಟ್, ಮಾರ್ಕೆಟಿಂಗ್ ಏಜೆಂಟ್).
-  * **ವರ್ಚುವಲ್ ಅಸಿಸ್ಟೆಂಟ್‌ಗಳು**: ಪ್ರಾಥಮಿಕ ಅಸಿಸ್ಟೆಂಟ್ ಏಜೆಂಟ್, ಶೆಡ್ಯೂಲಿಂಗ್, ಸಂಶೋಧನೆ ಮತ್ತು ಬುಕ್ಕಿಂಗ್ ಮುಂತಾದ ಕಾರ್ಯಗಳನ್ನು ಇತರ ವಿಶೇಷ ಏಜೆಂಟ್‌ಗಳಿಗೆ ಹಂಚುತ್ತದೆ.
-  * **ಸ್ವಯಂಚಾಲಿತ ವಿಷಯ ರಚನೆ**: ಒಂದು ಏಜೆಂಟ್ ವಿಷಯವನ್ನು ಡ್ರಾಫ್ಟ್ ಮಾಡುತ್ತದೆ, ಮತ್ತೊಂದು ಅದನ್ನು ಶುದ್ಧತೆ ಮತ್ತು ಶೈಲಿಗಾಗಿ ಪರಿಶೀಲಿಸುತ್ತದೆ, ಮತ್ತು ಮೂರನೆಯದು ಅದನ್ನು ಪ್ರಕಟಿಸುತ್ತದೆ.
+  * **ಸಂಕೀರ್ಣ ಸಮಸ್ಯೆ ಪರಿಹಾರ**: ದೊಡ್ಡ ಕಾರ್ಯವೊಂದನ್ನು (ಉದಾ., ಕಂಪನಿಯಾದ್ಯಂತ ನಡೆಯುವ ಕಾರ್ಯಕ್ರಮವನ್ನು ಯೋಜಿಸುವುದು) ಸಣ್ಣ ಉಪಕಾರ್ಯಗಳಾಗಿ ವಿಭಜಿಸಿ, ಅವುಗಳನ್ನು ವಿಶೇಷ ಏಜೆಂಟ್‌ಗಳಿಗೆ (ಉದಾ., ಬಜೆಟ್ ಏಜೆಂಟ್, ಲಾಜಿಸ್ಟಿಕ್ಸ್ ಏಜೆಂಟ್, ಮಾರ್ಕೆಟಿಂಗ್ ಏಜೆಂಟ್) ವಹಿಸುವುದು.
+  * **ವರ್ಚುವಲ್ ಸಹಾಯಕರು**: ವೇಳಾಪಟ್ಟಿ ರೂಪಿಸುವುದು, ಸಂಶೋಧನೆ ಮತ್ತು ಬುಕಿಂಗ್‌ನಂತಹ ಕಾರ್ಯಗಳನ್ನು ಇತರ ವಿಶೇಷ ಏಜೆಂಟ್‌ಗಳಿಗೆ ವಹಿಸುವ ಮುಖ್ಯ ಸಹಾಯಕ ಏಜೆಂಟ್.
+  * **ಸ್ವಯಂಚಾಲಿತ ವಿಷಯ ರಚನೆ**: ಒಂದು ಏಜೆಂಟ್ ವಿಷಯದ ಕರಡನ್ನು ಬರೆಯುತ್ತದೆ, ಇನ್ನೊಂದು ನಿಖರತೆ ಮತ್ತು ಧಾಟಿಗಾಗಿ ಅದನ್ನು ಪರಿಶೀಲಿಸುತ್ತದೆ, ಮತ್ತು ಮೂರನೆಯದು ಅದನ್ನು ಪ್ರಕಟಿಸುತ್ತದೆ.
 
 ### ಬಹು-ಏಜೆಂಟ್ ಮಾದರಿಗಳು
 
-ಬಹು-ಏಜೆಂಟ್ ಸಿಸ್ಟಮ್‌ಗಳನ್ನು ಹಲವಾರು ಮಾದರಿಗಳಲ್ಲಿ ಸಂಘಟಿಸಬಹುದು, ಅವುಗಳು ಹೇಗೆ ಪರಸ್ಪರ ಕ್ರಿಯೆಗೊಳ್ಳುತ್ತವೆ ಎಂಬುದನ್ನು ನಿರ್ಧರಿಸುತ್ತವೆ:
+ಬಹು-ಏಜೆಂಟ್ ವ್ಯವಸ್ಥೆಗಳನ್ನು ಹಲವು ಮಾದರಿಗಳಲ್ಲಿ ಸಂಘಟಿಸಬಹುದು; ಈ ಮಾದರಿಗಳೇ ಅವು ಪರಸ್ಪರ ಹೇಗೆ ಸಂವಹನ ನಡೆಸುತ್ತವೆ ಎಂಬುದನ್ನು ನಿರ್ಧರಿಸುತ್ತವೆ:
 
-  * **ಕ್ರಮಬದ್ಧ**: ಏಜೆಂಟ್‌ಗಳು ಪೂರ್ವನಿರ್ಧಾರಿತ ಕ್ರಮದಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತವೆ, ಅಸೆಂಬ್ಲಿ ಲೈನ್‌ನಂತೆ. ಒಂದು ಏಜೆಂಟ್‌ನ ಔಟ್‌ಪುಟ್ ಮುಂದಿನ ಏಜೆಂಟ್‌ಗೆ ಇನ್‌ಪುಟ್ ಆಗುತ್ತದೆ.
-  * **ಸಮಕಾಲೀನ**: ಏಜೆಂಟ್‌ಗಳು ಕಾರ್ಯದ ವಿಭಿನ್ನ ಭಾಗಗಳಲ್ಲಿ ಸಮಾನಾಂತರವಾಗಿ ಕೆಲಸ ಮಾಡುತ್ತವೆ, ಮತ್ತು ಅವರ ಫಲಿತಾಂಶಗಳನ್ನು ಕೊನೆಯಲ್ಲಿ ಒಗ್ಗೂಡಿಸಲಾಗುತ್ತದೆ.
-  * **ಶರ್ತಾಧಾರಿತ**: ವರ್ಕ್‌ಫ್ಲೋ ಏಜೆಂಟ್‌ನ ಔಟ್‌ಪುಟ್ ಆಧರಿಸಿ ವಿಭಿನ್ನ ಮಾರ್ಗಗಳನ್ನು ಅನುಸರಿಸುತ್ತದೆ, if-then-else ಹೇಳಿಕೆಯಂತೆ.
+  * **ಕ್ರಮಾನುಗತ**: ಅಸೆಂಬ್ಲಿ ಲೈನ್‌ನಂತೆ, ಏಜೆಂಟ್‌ಗಳು ಪೂರ್ವನಿರ್ಧರಿತ ಕ್ರಮದಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತವೆ. ಒಂದು ಏಜೆಂಟ್‌ನ ಔಟ್‌ಪುಟ್ ಮುಂದಿನ ಏಜೆಂಟ್‌ನ ಇನ್‌ಪುಟ್ ಆಗುತ್ತದೆ.
+  * **ಏಕಕಾಲೀನ**: ಕಾರ್ಯದ ವಿಭಿನ್ನ ಭಾಗಗಳ ಮೇಲೆ ಏಜೆಂಟ್‌ಗಳು ಸಮಾನಾಂತರವಾಗಿ ಕೆಲಸ ಮಾಡುತ್ತವೆ ಮತ್ತು ಕೊನೆಯಲ್ಲಿ ಅವುಗಳ ಫಲಿತಾಂಶಗಳನ್ನು ಒಟ್ಟುಗೂಡಿಸಲಾಗುತ್ತದೆ.
+  * **ಷರತ್ತುಬದ್ಧ**: ಏಜೆಂಟ್‌ನ ಔಟ್‌ಪುಟ್ ಆಧರಿಸಿ ವರ್ಕ್‌ಫ್ಲೋ ವಿಭಿನ್ನ ಮಾರ್ಗಗಳನ್ನು ಅನುಸರಿಸುತ್ತದೆ; ಇದು if-then-else ಹೇಳಿಕೆಯಂತಿರುತ್ತದೆ.
 
-## 2\. Microsoft Agent Framework Workflow ಆರ್ಕಿಟೆಕ್ಚರ್
+## 2\. Microsoft Agent Framework Workflow ವಾಸ್ತುಶಿಲ್ಪ
 
-Agent Framework‌ನ ವರ್ಕ್‌ಫ್ಲೋ ಸಿಸ್ಟಮ್ ಬಹು-ಏಜೆಂಟ್‌ಗಳ ನಡುವಿನ ಸಂಕೀರ್ಣ ಪರಸ್ಪರ ಕ್ರಿಯೆಗಳನ್ನು ನಿರ್ವಹಿಸಲು ವಿನ್ಯಾಸಗೊಳಿಸಲಾದ ಪ್ರಗತಿಶೀಲ ಆರ್ಕೆಸ್ಟ್ರೇಷನ್ ಎಂಜಿನ್ ಆಗಿದೆ. ಇದು [Pregel-ಶೈಲಿ ಕಾರ್ಯಾಚರಣೆ ಮಾದರಿ](https://kowshik.github.io/JPregel/pregel_paper.pdf) ಬಳಸಿ ಗ್ರಾಫ್-ಆಧಾರಿತ ಆರ್ಕಿಟೆಕ್ಚರ್‌ನಲ್ಲಿ ನಿರ್ಮಿಸಲಾಗಿದೆ, ಅಲ್ಲಿ ಪ್ರಕ್ರಿಯೆ "supersteps" ಎಂದು ಕರೆಯುವ ಸಮನ್ವಯಿತ ಹಂತಗಳಲ್ಲಿ ನಡೆಯುತ್ತದೆ.
+Agent Framework ನ ವರ್ಕ್‌ಫ್ಲೋ ವ್ಯವಸ್ಥೆಯು ಬಹು ಏಜೆಂಟ್‌ಗಳ ನಡುವಿನ ಸಂಕೀರ್ಣ ಸಂವಹನಗಳನ್ನು ನಿರ್ವಹಿಸಲು ವಿನ್ಯಾಸಗೊಳಿಸಲಾದ ಸುಧಾರಿತ ಆರ್ಕೆಸ್ಟ್ರೇಶನ್ ಎಂಜಿನ್ ಆಗಿದೆ. ಇದು ಗ್ರಾಫ್ ಆಧಾರಿತ ವಾಸ್ತುಶಿಲ್ಪವನ್ನು ಹೊಂದಿದ್ದು, [Pregel-ಶೈಲಿಯ ಕಾರ್ಯಗತಗೊಳಿಸುವ ಮಾದರಿ](https://kowshik.github.io/JPregel/pregel_paper.pdf)ಯನ್ನು ಬಳಸುತ್ತದೆ. ಇದರಲ್ಲಿ "ಸೂಪರ್‌ಸ್ಟೆಪ್‌ಗಳು" ಎಂದು ಕರೆಯುವ ಸಿಂಕ್ರೊನೈಸ್ ಮಾಡಿದ ಹಂತಗಳಲ್ಲಿ ಪ್ರಕ್ರಿಯೆ ನಡೆಯುತ್ತದೆ.
 
-### ಮೂಲ ಘಟಕಗಳು
+### ಪ್ರಮುಖ ಘಟಕಗಳು
 
-ಆರ್ಕಿಟೆಕ್ಚರ್ ಮೂರು ಮುಖ್ಯ ಭಾಗಗಳಿಂದ ಕೂಡಿದೆ:
+ವಾಸ್ತುಶಿಲ್ಪವು ಮೂರು ಮುಖ್ಯ ಭಾಗಗಳಿಂದ ಕೂಡಿದೆ:
 
-1.  **Executors**: ಇವು ಮೂಲ ಪ್ರಕ್ರಿಯೆ ಘಟಕಗಳು. ನಮ್ಮ ಉದಾಹರಣೆಗಳಲ್ಲಿ, `Agent` ಒಂದು ರೀತಿಯ ಎಕ್ಸಿಕ್ಯೂಟರ್ ಆಗಿದೆ. ಪ್ರತಿ ಎಕ್ಸಿಕ್ಯೂಟರ್‌ಗೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಸ್ವೀಕರಿಸಿದ ಸಂದೇಶದ ಪ್ರಕಾರ ಕರೆಯಲಾಗುವ ಹಲವಾರು ಸಂದೇಶ ಹ್ಯಾಂಡ್ಲರ್‌ಗಳು ಇರಬಹುದು.
-2.  **Edges**: ಇವು ಎಕ್ಸಿಕ್ಯೂಟರ್‌ಗಳ ನಡುವೆ ಸಂದೇಶಗಳು ತೆಗೆದುಕೊಳ್ಳುವ ಮಾರ್ಗವನ್ನು ವ್ಯಾಖ್ಯಾನಿಸುತ್ತವೆ. Edges‌ಗಳಿಗೆ ಶರ್ತಗಳು ಇರಬಹುದು, ಇದು ವರ್ಕ್‌ಫ್ಲೋ ಗ್ರಾಫ್ ಮೂಲಕ ಮಾಹಿತಿಯ ಡೈನಾಮಿಕ್ ಮಾರ್ಗವನ್ನು ಅನುಮತಿಸುತ್ತದೆ.
-3.  **Workflow**: ಈ ಘಟಕ ಸಂಪೂರ್ಣ ಪ್ರಕ್ರಿಯೆಯನ್ನು ಆರ್ಕೆಸ್ಟ್ರೇಟ್ ಮಾಡುತ್ತದೆ, ಎಕ್ಸಿಕ್ಯೂಟರ್‌ಗಳು, ಎಡ್ಜ್‌ಗಳು ಮತ್ತು ಕಾರ್ಯಾಚರಣೆಯ ಒಟ್ಟು ಹರಿವನ್ನು ನಿರ್ವಹಿಸುತ್ತದೆ. ಇದು ಸಂದೇಶಗಳನ್ನು ಸರಿಯಾದ ಕ್ರಮದಲ್ಲಿ ಪ್ರಕ್ರಿಯೆಗೊಳಿಸಲು ಮತ್ತು ವೀಕ್ಷಣಾತ್ಮಕತೆಯಿಗಾಗಿ ಈವೆಂಟ್‌ಗಳನ್ನು ಸ್ಟ್ರೀಮ್ ಮಾಡಲು ಖಾತರಿಪಡಿಸುತ್ತದೆ.
+1.  **ಎಕ್ಸಿಕ್ಯೂಟರ್‌ಗಳು**: ಇವು ಮೂಲಭೂತ ಸಂಸ್ಕರಣಾ ಘಟಕಗಳಾಗಿವೆ. ನಮ್ಮ ಉದಾಹರಣೆಗಳಲ್ಲಿ, `Agent` ಎಂಬುದು ಒಂದು ರೀತಿಯ ಎಕ್ಸಿಕ್ಯೂಟರ್ ಆಗಿದೆ. ಪ್ರತಿಯೊಂದು ಎಕ್ಸಿಕ್ಯೂಟರ್ ಅನೇಕ ಸಂದೇಶ ಹ್ಯಾಂಡ್ಲರ್‌ಗಳನ್ನು ಹೊಂದಿರಬಹುದು; ಸ್ವೀಕರಿಸಿದ ಸಂದೇಶದ ಪ್ರಕಾರವನ್ನು ಆಧರಿಸಿ ಅವು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಚಾಲನೆಯಾಗುತ್ತವೆ.
+2.  **ಎಡ್ಜ್‌ಗಳು**: ಎಕ್ಸಿಕ್ಯೂಟರ್‌ಗಳ ನಡುವೆ ಸಂದೇಶಗಳು ಸಾಗುವ ಮಾರ್ಗವನ್ನು ಇವು ನಿರ್ಧರಿಸುತ್ತವೆ. ಎಡ್ಜ್‌ಗಳಿಗೆ ಷರತ್ತುಗಳನ್ನು ಸೇರಿಸಬಹುದು; ಇದರಿಂದ ವರ್ಕ್‌ಫ್ಲೋ ಗ್ರಾಫ್ ಮೂಲಕ ಮಾಹಿತಿಯನ್ನು ಕ್ರಿಯಾತ್ಮಕವಾಗಿ ಮಾರ್ಗೀಕರಿಸಬಹುದು.
+3.  **ವರ್ಕ್‌ಫ್ಲೋ**: ಈ ಘಟಕವು ಸಂಪೂರ್ಣ ಪ್ರಕ್ರಿಯೆಯನ್ನು ಸಂಯೋಜಿಸುತ್ತದೆ; ಎಕ್ಸಿಕ್ಯೂಟರ್‌ಗಳು, ಎಡ್ಜ್‌ಗಳು ಮತ್ತು ಒಟ್ಟಾರೆ ಕಾರ್ಯಗತಗೊಳಿಸುವ ಹರಿವನ್ನು ನಿರ್ವಹಿಸುತ್ತದೆ. ಸಂದೇಶಗಳನ್ನು ಸರಿಯಾದ ಕ್ರಮದಲ್ಲಿ ಸಂಸ್ಕರಿಸುವುದನ್ನು ಖಚಿತಪಡಿಸುತ್ತದೆ ಮತ್ತು ಗಮನಿಸಬಹುದಾದ ಘಟನೆಗಳನ್ನು ಸ್ಟ್ರೀಮ್ ಮಾಡುತ್ತದೆ.
 
-*ವರ್ಕ್‌ಫ್ಲೋ ಸಿಸ್ಟಮ್‌ನ ಮೂಲ ಘಟಕಗಳನ್ನು ಚಿತ್ರಿಸುವ ಡಯಾಗ್ರಾಮ್.*
+*ವರ್ಕ್‌ಫ್ಲೋ ವ್ಯವಸ್ಥೆಯ ಪ್ರಮುಖ ಘಟಕಗಳನ್ನು ತೋರಿಸುವ ರೇಖಾಚಿತ್ರ.*
 
-ಈ ರಚನೆ ಸರಳ ಕ್ರಮಬದ್ಧ ಶ್ರೇಣಿಗಳು, ಸಮಾನಾಂತರ ಪ್ರಕ್ರಿಯೆಗಾಗಿ fan-out/fan-in, ಮತ್ತು ಶರ್ತಾಧಾರಿತ ಹರಿವಿಗೆ switch-case ಲಾಜಿಕ್ ಮುಂತಾದ ಮೂಲ ಮಾದರಿಗಳನ್ನು ಬಳಸಿಕೊಂಡು ಬಲವಾದ ಮತ್ತು ಮಿತವ್ಯಯದ ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು ನಿರ್ಮಿಸಲು ಅನುಮತಿಸುತ್ತದೆ.
+ಈ ರಚನೆಯು ಕ್ರಮಾನುಗತ ಸರಪಳಿಗಳು, ಸಮಾನಾಂತರ ಸಂಸ್ಕರಣೆಗೆ fan-out/fan-in, ಮತ್ತು ಷರತ್ತುಬದ್ಧ ಹರಿವುಗಳಿಗೆ switch-case ತರ್ಕದಂತಹ ಮೂಲಭೂತ ಮಾದರಿಗಳನ್ನು ಬಳಸಿಕೊಂಡು ದೃಢವಾದ ಮತ್ತು ವಿಸ್ತರಿಸಬಹುದಾದ ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು ನಿರ್ಮಿಸಲು ಅನುವು ಮಾಡಿಕೊಡುತ್ತದೆ.
 
 ## 3\. ಪ್ರಾಯೋಗಿಕ ಉದಾಹರಣೆಗಳು ಮತ್ತು ಕೋಡ್ ವಿಶ್ಲೇಷಣೆ
 
-ಈಗ, ಫ್ರೇಮ್‌ವರ್ಕ್ ಬಳಸಿ ವಿಭಿನ್ನ ವರ್ಕ್‌ಫ್ಲೋ ಮಾದರಿಗಳನ್ನು ಹೇಗೆ ಅನುಷ್ಠಾನಗೊಳಿಸಬಹುದು ಎಂಬುದನ್ನು ಅನ್ವೇಷಿಸೋಣ. ನಾವು ಪ್ರತಿ ಉದಾಹರಣೆಗೆ Python ಮತ್ತು .NET ಕೋಡ್ ಅನ್ನು ನೋಡುತ್ತೇವೆ.
+ಈಗ, ಫ್ರೇಮ್‌ವರ್ಕ್ ಬಳಸಿ ವಿಭಿನ್ನ ವರ್ಕ್‌ಫ್ಲೋ ಮಾದರಿಗಳನ್ನು ಹೇಗೆ ಅಳವಡಿಸಬಹುದು ಎಂದು ನೋಡೋಣ. ಪ್ರತಿ ಉದಾಹರಣೆಗಾಗಿ Python ಮತ್ತು .NET ಎರಡರ ಕೋಡ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸುತ್ತೇವೆ.
 
-### ಪ್ರಕರಣ 1: ಮೂಲ ಕ್ರಮಬದ್ಧ ವರ್ಕ್‌ಫ್ಲೋ
+### ಪ್ರಕರಣ 1: ಮೂಲಭೂತ ಕ್ರಮಾನುಗತ ವರ್ಕ್‌ಫ್ಲೋ
 
-ಇದು ಅತ್ಯಂತ ಸರಳ ಮಾದರಿ, ಅಲ್ಲಿ ಒಂದು ಏಜೆಂಟ್‌ನ ಔಟ್‌ಪುಟ್ ನೇರವಾಗಿ ಮತ್ತೊಂದಕ್ಕೆ ಪಾಸಾಗುತ್ತದೆ. ನಮ್ಮ ಸನ್ನಿವೇಶದಲ್ಲಿ, ಹೋಟೆಲ್ `FrontDesk` ಏಜೆಂಟ್ ಒಂದು ಪ್ರಯಾಣ ಶಿಫಾರಸು ಮಾಡುತ್ತದೆ, ಇದನ್ನು ನಂತರ `Concierge` ಏಜೆಂಟ್ ಪರಿಶೀಲಿಸುತ್ತದೆ.
+ಇದು ಅತ್ಯಂತ ಸರಳ ಮಾದರಿ; ಇದರಲ್ಲಿ ಒಂದು ಏಜೆಂಟ್‌ನ ಔಟ್‌ಪುಟ್ ಅನ್ನು ನೇರವಾಗಿ ಮತ್ತೊಂದಕ್ಕೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ. ನಮ್ಮ ಸನ್ನಿವೇಶದಲ್ಲಿ, ಹೋಟೆಲ್ `FrontDesk` ಏಜೆಂಟ್ ಪ್ರಯಾಣದ ಶಿಫಾರಸನ್ನು ನೀಡುತ್ತದೆ ಮತ್ತು ಅದನ್ನು `Concierge` ಏಜೆಂಟ್ ಪರಿಶೀಲಿಸುತ್ತದೆ.
 
-*ಮೂಲ FrontDesk -\> Concierge ವರ್ಕ್‌ಫ್ಲೋ ಡಯಾಗ್ರಾಮ್.*
+*ಮೂಲಭೂತ FrontDesk -\> Concierge ವರ್ಕ್‌ಫ್ಲೋದ ರೇಖಾಚಿತ್ರ.*
 
-#### ಸನ್ನಿವೇಶ ಹಿನ್ನೆಲೆ
+#### ಸನ್ನಿವೇಶದ ಹಿನ್ನೆಲೆ
 
-ಒಬ್ಬ ಪ್ರಯಾಣಿಕನು ಪ್ಯಾರಿಸ್‌ನಲ್ಲಿ ಶಿಫಾರಸನ್ನು ಕೇಳುತ್ತಾನೆ.
+ಒಬ್ಬ ಪ್ರಯಾಣಿಕ ಪ್ಯಾರಿಸ್‌ನಲ್ಲಿ ಏನನ್ನು ನೋಡಬೇಕೆಂದು ಶಿಫಾರಸು ಕೇಳುತ್ತಾನೆ.
 
-1.  `FrontDesk` ಏಜೆಂಟ್, ಸಂಕ್ಷಿಪ್ತತೆಯೊಂದಿಗೆ ವಿನ್ಯಾಸಗೊಳಿಸಲಾಗಿದೆ, ಲೂವರ್ ಮ್ಯೂಸಿಯಂಗೆ ಭೇಟಿ ನೀಡಲು ಶಿಫಾರಸು ಮಾಡುತ್ತದೆ.
-2.  `Concierge` ಏಜೆಂಟ್, ಪ್ರಾಮಾಣಿಕ ಅನುಭವಗಳನ್ನು ಆದ್ಯತೆ ನೀಡುತ್ತದೆ, ಈ ಶಿಫಾರಸನ್ನು ಸ್ವೀಕರಿಸುತ್ತದೆ. ಇದು ಶಿಫಾರಸನ್ನು ಪರಿಶೀಲಿಸುತ್ತದೆ ಮತ್ತು ಸ್ಥಳೀಯ, ಕಡಿಮೆ ಪ್ರವಾಸಿಗರ ಪರ್ಯಾಯವನ್ನು ಶಿಫಾರಸು ಮಾಡುತ್ತದೆ.
+1.  ಸಂಕ್ಷಿಪ್ತ ಉತ್ತರಗಳಿಗಾಗಿ ವಿನ್ಯಾಸಗೊಳಿಸಲಾದ `FrontDesk` ಏಜೆಂಟ್, ಲೂವ್ರ್ ಮ್ಯೂಸಿಯಂಗೆ ಭೇಟಿ ನೀಡುವಂತೆ ಶಿಫಾರಸು ಮಾಡುತ್ತದೆ.
+2.  ನೈಜ ಅನುಭವಗಳಿಗೆ ಆದ್ಯತೆ ನೀಡುವ `Concierge` ಏಜೆಂಟ್ ಈ ಶಿಫಾರಸನ್ನು ಸ್ವೀಕರಿಸುತ್ತದೆ. ಅದು ಅದನ್ನು ಪರಿಶೀಲಿಸಿ ಪ್ರತಿಕ್ರಿಯೆ ನೀಡುತ್ತದೆ ಮತ್ತು ಸ್ಥಳೀಯರಿಗೆ ಹೆಚ್ಚು ಹತ್ತಿರವಾದ, ಪ್ರವಾಸಿಗರ ದಟ್ಟಣೆ ಕಡಿಮೆ ಇರುವ ಪರ್ಯಾಯವನ್ನು ಸೂಚಿಸುತ್ತದೆ.
 
-#### Python ಅನುಷ್ಠಾನ ವಿಶ್ಲೇಷಣೆ
+#### Python ಅಳವಡಿಕೆಯ ವಿಶ್ಲೇಷಣೆ
 
-Python ಉದಾಹರಣೆಯಲ್ಲಿ, ನಾವು ಮೊದಲಿಗೆ ಎರಡು ಏಜೆಂಟ್‌ಗಳನ್ನು ವ್ಯಾಖ್ಯಾನಿಸಿ ರಚಿಸುತ್ತೇವೆ, ಪ್ರತಿ ಏಜೆಂಟ್‌ಗಳಿಗೆ ವಿಶೇಷ ಸೂಚನೆಗಳೊಂದಿಗೆ.
+Python ಉದಾಹರಣೆಯಲ್ಲಿ, ಮೊದಲು ಎರಡು ಏಜೆಂಟ್‌ಗಳನ್ನು ವ್ಯಾಖ್ಯಾನಿಸಿ ರಚಿಸುತ್ತೇವೆ; ಪ್ರತಿಯೊಂದಕ್ಕೂ ನಿರ್ದಿಷ್ಟ ಸೂಚನೆಗಳನ್ನು ನೀಡಲಾಗುತ್ತದೆ.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
-# ಏಜೆಂಟ್ ಪಾತ್ರಗಳು ಮತ್ತು ಸೂಚನೆಗಳನ್ನು ವ್ಯಾಖ್ಯಾನಿಸಿ
+# Define agent roles and instructions
 REVIEWER_NAME = "Concierge"
 REVIEWER_INSTRUCTIONS = """
-    You are an are hotel concierge who has opinions about providing the most local and authentic experiences for travelers...
+    You are a hotel concierge who has opinions about providing the most local and authentic experiences for travelers...
     """
 
 FRONTDESK_NAME = "FrontDesk"
@@ -71,63 +75,64 @@ FRONTDESK_INSTRUCTIONS = """
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...
     """
 
-# ಏಜೆಂಟ್ ಉದಾಹರಣೆಗಳನ್ನು ರಚಿಸಿ
-reviewer_agent = chat_client.create_agent(
+# Create agent instances
+reviewer_agent = chat_client.as_agent(
     instructions=(REVIEWER_INSTRUCTIONS),
     name=REVIEWER_NAME,
 )
 
-front_desk_agent = chat_client.create_agent(
+front_desk_agent = chat_client.as_agent(
     instructions=(FRONTDESK_INSTRUCTIONS),
     name=FRONTDESK_NAME,
 )
 ```
 
-ನಂತರ, `WorkflowBuilder` ಅನ್ನು ಬಳಸಿ ಗ್ರಾಫ್ ಅನ್ನು ನಿರ್ಮಿಸಲಾಗುತ್ತದೆ. `front_desk_agent` ಅನ್ನು ಪ್ರಾರಂಭ ಬಿಂದು ಎಂದು ಹೊಂದಿಸಲಾಗುತ್ತದೆ, ಮತ್ತು ಅದರ ಔಟ್‌ಪುಟ್ ಅನ್ನು `reviewer_agent` ಗೆ ಸಂಪರ್ಕಿಸಲು ಒಂದು ಎಡ್ಜ್ ರಚಿಸಲಾಗುತ್ತದೆ.
+ನಂತರ, ಗ್ರಾಫ್ ನಿರ್ಮಿಸಲು `WorkflowBuilder` ಅನ್ನು ಬಳಸಲಾಗುತ್ತದೆ. `front_desk_agent` ಅನ್ನು ಆರಂಭಿಕ ಬಿಂದುವಾಗಿ ಹೊಂದಿಸಿ, ಅದರ ಔಟ್‌ಪುಟ್ ಅನ್ನು `reviewer_agent` ಗೆ ಸಂಪರ್ಕಿಸಲು ಎಡ್ಜ್ ರಚಿಸಲಾಗುತ್ತದೆ.
 
 ```python
-# 01.python-ಏಜೆಂಟ್-ಫ್ರೇಮ್‌ವರ್ಕ್-ವರ್ಕ್‌ಫ್ಲೋ-ಘಮೋಡಲ್-ಮೂಲ.ipynb
+# 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
-workflow = WorkflowBuilder().set_start_executor(front_desk_agent).add_edge(front_desk_agent, reviewer_agent).build()
+workflow = WorkflowBuilder(start_executor=front_desk_agent).add_edge(front_desk_agent, reviewer_agent).build()
 ```
 
-ಕೊನೆಗೆ, ಪ್ರಾರಂಭಿಕ ಬಳಕೆದಾರ ಪ್ರಾಂಪ್ಟ್‌ನೊಂದಿಗೆ ವರ್ಕ್‌ಫ್ಲೋ ಕಾರ್ಯಗತಗೊಳಿಸಲಾಗುತ್ತದೆ.
+ಕೊನೆಯದಾಗಿ, ಆರಂಭಿಕ ಬಳಕೆದಾರ ಪ್ರಾಂಪ್ಟ್‌ನೊಂದಿಗೆ ವರ್ಕ್‌ಫ್ಲೋವನ್ನು ಕಾರ್ಯಗತಗೊಳಿಸಲಾಗುತ್ತದೆ.
 
 ```python
-# 01.python-ಏಜೆಂಟ್-ಫ್ರೇಮ್ವರ್ಕ್-ಕಾರ್ಯಪ್ರವಾಹ-ಘಮೋಡಲ್-ಮೂಲಭೂತ.ipynb
+# 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
 result =''
-# ರನ್_ಸ್ಟ್ರೀಮ್ ವಿಧಾನವು ಕಾರ್ಯಪ್ರವಾಹವನ್ನು ಕಾರ್ಯಗತಗೊಳಿಸುತ್ತದೆ ಮತ್ತು ಈವೆಂಟ್‌ಗಳನ್ನು ಸ್ಟ್ರೀಮ್ ಮಾಡುತ್ತದೆ.
-async for event in workflow.run_stream('I would like to go to Paris.'):
-    if isinstance(event, WorkflowEvent):
-        result += str(event.data)
+# run executes the workflow; get_outputs() returns the output executor's result.
+events = await workflow.run('I would like to go to Paris.')
+outputs = events.get_outputs()
+result = outputs[0].text if outputs else ''
 ```
 
-#### .NET (C\#) ಅನುಷ್ಠಾನ ವಿಶ್ಲೇಷಣೆ
+#### .NET (C\#) ಅಳವಡಿಕೆಯ ವಿಶ್ಲೇಷಣೆ
 
-.NET ಅನುಷ್ಠಾನವು ಬಹಳ ಸಮಾನವಾದ ತರ್ಕವನ್ನು ಅನುಸರಿಸುತ್ತದೆ. ಮೊದಲಿಗೆ, ಏಜೆಂಟ್‌ಗಳ ಹೆಸರು ಮತ್ತು ಸೂಚನೆಗಳಿಗಾಗಿ ಸ್ಥಿರಾಂಕಗಳನ್ನು ವ್ಯಾಖ್ಯಾನಿಸಲಾಗುತ್ತದೆ.
+.NET ಅಳವಡಿಕೆಯ ತರ್ಕವೂ ಬಹುತೇಕ ಇದೇ ರೀತಿಯಾಗಿದೆ. ಮೊದಲು, ಏಜೆಂಟ್‌ಗಳ ಹೆಸರುಗಳು ಮತ್ತು ಸೂಚನೆಗಳಿಗಾಗಿ ಸ್ಥಿರಾಂಕಗಳನ್ನು ವ್ಯಾಖ್ಯಾನಿಸಲಾಗುತ್ತದೆ.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
 
 const string ReviewerAgentName = "Concierge";
 const string ReviewerAgentInstructions = @"
-    You are an are hotel concierge who has opinions about providing the most local and authentic experiences for travelers...";
+    You are a hotel concierge who has opinions about providing the most local and authentic experiences for travelers...";
 
 const string FrontDeskAgentName = "FrontDesk";
-const string FrontDeskAgentInstructions = @"""
+const string FrontDeskAgentInstructions = @"
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...";
 ```
 
-`OpenAIClient` ಬಳಸಿ ಏಜೆಂಟ್‌ಗಳನ್ನು ರಚಿಸಲಾಗುತ್ತದೆ, ನಂತರ `WorkflowBuilder` ಕ್ರಮಬದ್ಧ ಹರಿವನ್ನು ವ್ಯಾಖ್ಯಾನಿಸುತ್ತದೆ, `frontDeskAgent` ನಿಂದ `reviewerAgent` ಗೆ ಒಂದು ಎಡ್ಜ್ ಸೇರಿಸುವ ಮೂಲಕ.
+.NET ಏಜೆಂಟ್‌ಗಳು Microsoft Foundry ಪ್ರಾಜೆಕ್ಟ್‌ನಿಂದ ಪಡೆದ, ಮಾದರಿ-ಆಧಾರಿತ Responses ಕ್ಲೈಂಟ್ ಅನ್ನು ಹಂಚಿಕೊಳ್ಳುತ್ತವೆ. `WorkflowBuilder` ಮುಂಭಾಗದ ಮೇಜಿನ ಶಿಫಾರಸನ್ನು ಪರಿಶೀಲಕರಿಗೆ ಕಳುಹಿಸುತ್ತದೆ.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
 
 // Create AIAgent instances
-AIAgent reviewerAgent = openAIClient.GetChatClient(github_model_id).CreateAIAgent(
+var chatClient = project.ProjectOpenAIClient.GetProjectResponsesClientForModel(deployment).AsIChatClient(deployment);
+AIAgent reviewerAgent = chatClient.AsAIAgent(
     name:ReviewerAgentName,instructions:ReviewerAgentInstructions);
-AIAgent frontDeskAgent  = openAIClient.GetChatClient(github_model_id).CreateAIAgent(
+AIAgent frontDeskAgent = chatClient.AsAIAgent(
     name:FrontDeskAgentName,instructions:FrontDeskAgentInstructions);
 
 // Build the workflow
@@ -136,44 +141,44 @@ var workflow = new WorkflowBuilder(frontDeskAgent)
             .Build();
 ```
 
-ಬಳಕೆದಾರನ ಸಂದೇಶದೊಂದಿಗೆ ವರ್ಕ್‌ಫ್ಲೋ ಕಾರ್ಯಗತಗೊಳಿಸಲಾಗುತ್ತದೆ, ಮತ್ತು ಫಲಿತಾಂಶಗಳನ್ನು ಸ್ಟ್ರೀಮ್ ಮೂಲಕ ಹಿಂದಿರುಗಿಸಲಾಗುತ್ತದೆ.
+ನಂತರ, ಬಳಕೆದಾರರ ಸಂದೇಶದೊಂದಿಗೆ ವರ್ಕ್‌ಫ್ಲೋವನ್ನು ಚಲಾಯಿಸಲಾಗುತ್ತದೆ ಮತ್ತು ಫಲಿತಾಂಶಗಳನ್ನು ಸ್ಟ್ರೀಮ್ ಆಗಿ ಹಿಂದಿರುಗಿಸಲಾಗುತ್ತದೆ.
 
-### ಪ್ರಕರಣ 2: ಬಹು-ಹಂತದ ಕ್ರಮಬದ್ಧ ವರ್ಕ್‌ಫ್ಲೋ
+### ಪ್ರಕರಣ 2: ಬಹು-ಹಂತದ ಕ್ರಮಾನುಗತ ವರ್ಕ್‌ಫ್ಲೋ
 
-ಈ ಮಾದರಿ ಮೂಲ ಕ್ರಮವನ್ನು ವಿಸ್ತರಿಸಿ ಹೆಚ್ಚು ಏಜೆಂಟ್‌ಗಳನ್ನು ಸೇರಿಸುತ್ತದೆ. ಇದು ಹಲವಾರು ಹಂತಗಳ ಶುದ್ಧೀಕರಣ ಅಥವಾ ಪರಿವರ್ತನೆ ಅಗತ್ಯವಿರುವ ಪ್ರಕ್ರಿಯೆಗಳಿಗೆ ಸೂಕ್ತವಾಗಿದೆ.
+ಈ ಮಾದರಿಯು ಮೂಲಭೂತ ಕ್ರಮಕ್ಕೆ ಇನ್ನಷ್ಟು ಏಜೆಂಟ್‌ಗಳನ್ನು ಸೇರಿಸುತ್ತದೆ. ಹಲವು ಹಂತಗಳ ಪರಿಷ್ಕರಣೆ ಅಥವಾ ರೂಪಾಂತರ ಅಗತ್ಯವಿರುವ ಪ್ರಕ್ರಿಯೆಗಳಿಗೆ ಇದು ಸೂಕ್ತವಾಗಿದೆ.
 
-#### ಸನ್ನಿವೇಶ ಹಿನ್ನೆಲೆ
+#### ಸನ್ನಿವೇಶದ ಹಿನ್ನೆಲೆ
 
-ಒಬ್ಬ ಬಳಕೆದಾರ ಲಿವಿಂಗ್ ರೂಮ್‌ನ ಚಿತ್ರವನ್ನು ಒದಗಿಸುತ್ತಾನೆ ಮತ್ತು ಫರ್ನಿಚರ್ ಕ್ವೋಟ್ ಕೇಳುತ್ತಾನೆ.
+ಬಳಕೆದಾರನು ವಾಸದ ಕೋಣೆಯ ಚಿತ್ರವನ್ನು ನೀಡಿ, ಪೀಠೋಪಕರಣಗಳ ಬೆಲೆಪಟ್ಟಿಯನ್ನು ಕೇಳುತ್ತಾನೆ.
 
-1.  **Sales-Agent**: ಚಿತ್ರದಲ್ಲಿ ಫರ್ನಿಚರ್ ಐಟಂಗಳನ್ನು ಗುರುತಿಸಿ ಪಟ್ಟಿ ರಚಿಸುತ್ತದೆ.
-2.  **Price-Agent**: ಐಟಂಗಳ ಪಟ್ಟಿಯನ್ನು ತೆಗೆದುಕೊಂಡು, ಬಜೆಟ್, ಮಧ್ಯಮ ಶ್ರೇಣಿ ಮತ್ತು ಪ್ರೀಮಿಯಂ ಆಯ್ಕೆಗಳೊಂದಿಗೆ ವಿವರವಾದ ಬೆಲೆ ವಿವರವನ್ನು ಒದಗಿಸುತ್ತದೆ.
-3.  **Quote-Agent**: ಬೆಲೆಪಟ್ಟಿಯನ್ನು ಸ್ವೀಕರಿಸಿ, Markdown ನಲ್ಲಿ ಅಧಿಕೃತ ಕ್ವೋಟ್ ಡಾಕ್ಯುಮೆಂಟ್ ಅನ್ನು ರೂಪಿಸುತ್ತದೆ.
+1.  **ಮಾರಾಟ ಏಜೆಂಟ್**: ಚಿತ್ರದಲ್ಲಿರುವ ಪೀಠೋಪಕರಣಗಳನ್ನು ಗುರುತಿಸಿ ಪಟ್ಟಿಯನ್ನು ಸಿದ್ಧಪಡಿಸುತ್ತದೆ.
+2.  **ಬೆಲೆ ಏಜೆಂಟ್**: ವಸ್ತುಗಳ ಪಟ್ಟಿಯನ್ನು ಪಡೆದು, ಬಜೆಟ್, ಮಧ್ಯಮ ಮತ್ತು ಪ್ರೀಮಿಯಂ ಆಯ್ಕೆಗಳನ್ನು ಒಳಗೊಂಡ ವಿವರವಾದ ಬೆಲೆ ವಿಭಜನೆಯನ್ನು ನೀಡುತ್ತದೆ.
+3.  **ಉಲ್ಲೇಖಪಟ್ಟಿ ಏಜೆಂಟ್**: ಬೆಲೆಗಳನ್ನು ಸೇರಿಸಿರುವ ಪಟ್ಟಿಯನ್ನು ಪಡೆದು, ಅದನ್ನು Markdown ನಲ್ಲಿ ಔಪಚಾರಿಕ ಬೆಲೆಪಟ್ಟಿ ದಾಖಲೆಯಾಗಿ ರೂಪಿಸುತ್ತದೆ.
 
-*Sales -\> Price -\> Quote ವರ್ಕ್‌ಫ್ಲೋ ಡಯಾಗ್ರಾಮ್.*
+*Sales -\> Price -\> Quote ವರ್ಕ್‌ಫ್ಲೋದ ರೇಖಾಚಿತ್ರ.*
 
-#### Python ಅನುಷ್ಠಾನ ವಿಶ್ಲೇಷಣೆ
+#### Python ಅಳವಡಿಕೆಯ ವಿಶ್ಲೇಷಣೆ
 
-ಮೂರು ಏಜೆಂಟ್‌ಗಳನ್ನು ವ್ಯಾಖ್ಯಾನಿಸಲಾಗುತ್ತದೆ, ಪ್ರತಿ ಏಜೆಂಟ್‌ಗಳಿಗೆ ವಿಶೇಷ ಪಾತ್ರವಿದೆ. `add_edge` ಬಳಸಿ ವರ್ಕ್‌ಫ್ಲೋವನ್ನು ನಿರ್ಮಿಸಲಾಗುತ್ತದೆ: `sales_agent` -\> `price_agent` -\> `quote_agent`.
+ವಿಶೇಷ ಪಾತ್ರವಿರುವ ಮೂರು ಏಜೆಂಟ್‌ಗಳನ್ನು ವ್ಯಾಖ್ಯಾನಿಸಲಾಗಿದೆ. ಸರಪಳಿಯನ್ನು ರಚಿಸಲು `add_edge` ಬಳಸಿ ವರ್ಕ್‌ಫ್ಲೋವನ್ನು ನಿರ್ಮಿಸಲಾಗುತ್ತದೆ: `sales_agent` -\> `price_agent` -\> `quote_agent`.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
-# ಮೂರು ವಿಶೇಷ ಏಜೆಂಟ್‌ಗಳನ್ನು ರಚಿಸಿ
-sales_agent = chat_client.create_agent(...)
-price_agent = chat_client.create_agent(...)
-quote_agent = chat_client.create_agent(...)
+# Create three specialized agents
+sales_agent = chat_client.as_agent(...)
+price_agent = chat_client.as_agent(...)
+quote_agent = chat_client.as_agent(...)
 
-# ಕ್ರಮಬದ್ಧ ಕಾರ್ಯಪ್ರವಾಹವನ್ನು ನಿರ್ಮಿಸಿ
-workflow = WorkflowBuilder().set_start_executor(sales_agent).add_edge(sales_agent, price_agent).add_edge(price_agent, quote_agent).build()
+# Build the sequential workflow
+workflow = WorkflowBuilder(start_executor=sales_agent).add_edge(sales_agent, price_agent).add_edge(price_agent, quote_agent).build()
 ```
 
-ಇನ್‌ಪುಟ್ ಒಂದು `ChatMessage` ಆಗಿದ್ದು, ಪಠ್ಯ ಮತ್ತು ಚಿತ್ರ URI ಅನ್ನು ಒಳಗೊಂಡಿರುತ್ತದೆ. ಫ್ರೇಮ್‌ವರ್ಕ್ ಪ್ರತಿ ಏಜೆಂಟ್‌ನ ಔಟ್‌ಪುಟ್ ಅನ್ನು ಕ್ರಮಬದ್ಧವಾಗಿ ಮುಂದಿನ ಏಜೆಂಟ್‌ಗೆ ಪಾಸಾಗುವಂತೆ ನಿರ್ವಹಿಸುತ್ತದೆ, ಕೊನೆಗೆ ಅಂತಿಮ ಕ್ವೋಟ್ ರಚಿಸಲಾಗುತ್ತದೆ.
+ಇನ್‌ಪುಟ್ ಒಂದು `ChatMessage` ಆಗಿದ್ದು, ಅದರಲ್ಲಿ ಪಠ್ಯ ಮತ್ತು ಚಿತ್ರದ URI ಎರಡೂ ಇರುತ್ತವೆ. ಅಂತಿಮ ಬೆಲೆಪಟ್ಟಿ ರಚನೆಯಾಗುವವರೆಗೆ, ಪ್ರತಿ ಏಜೆಂಟ್‌ನ ಔಟ್‌ಪುಟ್ ಅನ್ನು ಮುಂದಿನದಕ್ಕೆ ಕ್ರಮವಾಗಿ ಕಳುಹಿಸುವ ಕೆಲಸವನ್ನು ಫ್ರೇಮ್‌ವರ್ಕ್ ನಿರ್ವಹಿಸುತ್ತದೆ.
 
 ```python
-# 02.python-ಏಜೆಂಟ್-ಫ್ರೇಮ್ವರ್ಕ್-ಕಾರ್ಯಪ್ರವಾಹ-ಘಮೋಡಲ್-ಅನುಕ್ರಮಿಕ.ipynb
+# 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
-# ಬಳಕೆದಾರರ ಸಂದೇಶದಲ್ಲಿ ಪಠ್ಯ ಮತ್ತು ಚಿತ್ರ ಎರಡೂ ಒಳಗೊಂಡಿವೆ
+# The user message contains both text and an image
 message = ChatMessage(
         role=Role.USER,
         contents=[
@@ -182,69 +187,90 @@ message = ChatMessage(
         ]
 )
 
-# ಕಾರ್ಯಪ್ರವಾಹವನ್ನು ಚಲಾಯಿಸಿ
-async for event in workflow.run_stream(message):
-    ...
+# Run the workflow
+events = await workflow.run(message)
 ```
 
-#### .NET (C\#) ಅನುಷ್ಠಾನ ವಿಶ್ಲೇಷಣೆ
+#### .NET (C\#) ಅಳವಡಿಕೆಯ ವಿಶ್ಲೇಷಣೆ
 
-.NET ಉದಾಹರಣೆ Python ಆವೃತ್ತಿಯನ್ನು ಪ್ರತಿಬಿಂಬಿಸುತ್ತದೆ. ಮೂರು ಏಜೆಂಟ್‌ಗಳನ್ನು (`salesagent`, `priceagent`, `quoteagent`) ರಚಿಸಲಾಗುತ್ತದೆ. `WorkflowBuilder` ಅವುಗಳನ್ನು ಕ್ರಮಬದ್ಧವಾಗಿ ಸಂಪರ್ಕಿಸುತ್ತದೆ.
+.NET ಉದಾಹರಣೆಯು Python ಆವೃತ್ತಿಯನ್ನೇ ಹೋಲುತ್ತದೆ. ಮೂರು ಏಜೆಂಟ್‌ಗಳನ್ನು (`salesAgent`, `priceAgent`, `quoteAgent`) ರಚಿಸಲಾಗುತ್ತದೆ. `WorkflowBuilder` ಅವುಗಳನ್ನು ಕ್ರಮವಾಗಿ ಸಂಪರ್ಕಿಸುತ್ತದೆ.
 
 ```csharp
 // 02.dotnet-agent-framework-workflow-ghmodel-sequential.ipynb
 
 // Create agent instances
-AIAgent salesagent = openAIClient.GetChatClient(github_model_id).CreateAIAgent(...);
-AIAgent priceagent  = openAIClient.GetChatClient(github_model_id).CreateAIAgent(...);
-AIAgent quoteagent = openAIClient.GetChatClient(github_model_id).CreateAIAgent(...);
+AIAgent salesAgent = chatClient.AsAIAgent(name: SalesAgentName, instructions: SalesAgentInstructions);
+AIAgent priceAgent = chatClient.AsAIAgent(name: PriceAgentName, instructions: PriceAgentInstructions);
+AIAgent quoteAgent = chatClient.AsAIAgent(name: QuoteAgentName, instructions: QuoteAgentInstructions);
 
 // Build the workflow by adding edges sequentially
-var workflow = new WorkflowBuilder(salesagent)
-            .AddEdge(salesagent,priceagent)
-            .AddEdge(priceagent, quoteagent)
+var workflow = new WorkflowBuilder(salesAgent)
+            .AddEdge(salesAgent, priceAgent)
+            .AddEdge(priceAgent, quoteAgent)
             .Build();
 ```
 
-ಬಳಕೆದಾರನ ಸಂದೇಶವನ್ನು ಚಿತ್ರ ಡೇಟಾ (bytes ರೂಪದಲ್ಲಿ) ಮತ್ತು ಪಠ್ಯ ಪ್ರಾಂಪ್ಟ್‌ನೊಂದಿಗೆ ರಚಿಸಲಾಗುತ್ತದೆ. `InProcessExecution.StreamAsync` ವಿಧಾನವು ವರ್ಕ್‌ಫ್ಲೋ ಪ್ರಾರಂಭಿಸುತ್ತದೆ, ಮತ್ತು ಅಂತಿಮ ಔಟ್‌ಪುಟ್ ಸ್ಟ್ರೀಮ್‌ನಿಂದ ಹಿಡಿಯಲಾಗುತ್ತದೆ.
+ಚಿತ್ರದ ಡೇಟಾವನ್ನು (ಬೈಟ್‌ಗಳಾಗಿ) ಮತ್ತು ಪಠ್ಯ ಪ್ರಾಂಪ್ಟ್ ಅನ್ನು ಒಳಗೊಂಡಂತೆ ಬಳಕೆದಾರರ ಸಂದೇಶವನ್ನು ರಚಿಸಲಾಗುತ್ತದೆ. `InProcessExecution.RunStreamingAsync` ವಿಧಾನವು ವರ್ಕ್‌ಫ್ಲೋವನ್ನು ಪ್ರಾರಂಭಿಸುತ್ತದೆ ಮತ್ತು ಸ್ಟ್ರೀಮ್‌ನಿಂದ ಅಂತಿಮ ಔಟ್‌ಪುಟ್ ಅನ್ನು ಪಡೆಯಲಾಗುತ್ತದೆ.
 
-### ಪ್ರಕರಣ 3: ಸಮಕಾಲೀನ ವರ್ಕ್‌ಫ್ಲೋ
+### ಪ್ರಕರಣ 3: ಏಕಕಾಲೀನ ವರ್ಕ್‌ಫ್ಲೋ
 
-ಈ ಮಾದರಿ ಕಾರ್ಯಗಳನ್ನು ಒಂದೇ ಸಮಯದಲ್ಲಿ ನಿರ್ವಹಿಸಲು ಬಳಸಲಾಗುತ್ತದೆ, ಸಮಯವನ್ನು ಉಳಿಸಲು. ಇದು "fan-out" ಅನ್ನು ಹಲವಾರು ಏಜೆಂಟ್‌ಗಳಿಗೆ ಮತ್ತು "fan-in" ಅನ್ನು ಫಲಿತಾಂಶಗಳನ್ನು ಒಗ್ಗೂಡಿಸಲು ಒಳಗೊಂಡಿರುತ್ತದೆ.
+ಸಮಯ ಉಳಿಸಲು ಕಾರ್ಯಗಳನ್ನು ಏಕಕಾಲದಲ್ಲಿ ಮಾಡಬಹುದಾದಾಗ ಈ ಮಾದರಿಯನ್ನು ಬಳಸಲಾಗುತ್ತದೆ. ಇದರಲ್ಲಿ ಹಲವು ಏಜೆಂಟ್‌ಗಳಿಗೆ "fan-out" ಮಾಡುವುದು ಮತ್ತು ಫಲಿತಾಂಶಗಳನ್ನು ಒಟ್ಟುಗೂಡಿಸಲು "fan-in" ಮಾಡುವುದು ಸೇರಿದೆ.
 
-#### ಸನ್ನಿವೇಶ ಹಿನ್ನೆಲೆ
+#### ಸನ್ನಿವೇಶದ ಹಿನ್ನೆಲೆ
 
-ಒಬ್ಬ ಬಳಕೆದಾರ ಸಿಯಾಟಲ್‌ಗೆ ಪ್ರಯಾಣವನ್ನು ಯೋಜಿಸಲು ಕೇಳುತ್ತಾನೆ.
+ಬಳಕೆದಾರನು ಸಿಯಾಟಲ್ ಪ್ರವಾಸವನ್ನು ಯೋಜಿಸಲು ಕೇಳುತ್ತಾನೆ.
 
-1.  **Dispatcher (Fan-Out)**: ಬಳಕೆದಾರನ ವಿನಂತಿಯನ್ನು ಒಂದೇ ಸಮಯದಲ್ಲಿ ಎರಡು ಏಜೆಂಟ್‌ಗಳಿಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.
-2.  **Researcher-Agent**: ಡಿಸೆಂಬರ್‌ನಲ್ಲಿ ಸಿಯಾಟಲ್‌ಗೆ ಪ್ರಯಾಣಕ್ಕೆ ಆಕರ್ಷಣೆಗಳು, ಹವಾಮಾನ ಮತ್ತು ಪ್ರಮುಖ ವಿಚಾರಗಳನ್ನು ಸಂಶೋಧಿಸುತ್ತದೆ.
-3.  **Plan-Agent**: ಸ್ವತಂತ್ರವಾಗಿ ದಿನ-ಪ್ರತಿ-ದಿನದ ಪ್ರಯಾಣ ಯೋಜನೆಯನ್ನು ರಚಿಸುತ್ತದೆ.
-4.  **Aggregator (Fan-In)**: ಸಂಶೋಧಕ ಮತ್ತು ಯೋಜಕನ ಔಟ್‌ಪುಟ್‌ಗಳನ್ನು ಸಂಗ್ರಹಿಸಿ, ಅಂತಿಮ ಫಲಿತಾಂಶವಾಗಿ ಒಟ್ಟಿಗೆ ಪ್ರಸ್ತುತಪಡಿಸುತ್ತದೆ.
+1.  **ವಿತರಕ (Fan-Out)**: ಬಳಕೆದಾರರ ವಿನಂತಿಯನ್ನು ಒಂದೇ ಸಮಯದಲ್ಲಿ ಎರಡು ಏಜೆಂಟ್‌ಗಳಿಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.
+2.  **ಸಂಶೋಧಕ ಏಜೆಂಟ್**: ಡಿಸೆಂಬರ್‌ನಲ್ಲಿ ಸಿಯಾಟಲ್ ಪ್ರವಾಸಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ಆಕರ್ಷಣೆಗಳು, ಹವಾಮಾನ ಮತ್ತು ಪ್ರಮುಖ ಪರಿಗಣನೆಗಳನ್ನು ಸಂಶೋಧಿಸುತ್ತದೆ.
+3.  **ಯೋಜಕ ಏಜೆಂಟ್**: ದಿನದಿಂದ ದಿನಕ್ಕೆ ವಿವರವಾದ ಪ್ರಯಾಣದ ವೇಳಾಪಟ್ಟಿಯನ್ನು ಸ್ವತಂತ್ರವಾಗಿ ಸಿದ್ಧಪಡಿಸುತ್ತದೆ.
+4.  **ಒಟ್ಟುಗೂಡಿಸುವಿಕೆ (Fan-In)**: ಸಂಶೋಧಕ ಮತ್ತು ಯೋಜಕ ಇಬ್ಬರ ಔಟ್‌ಪುಟ್‌ಗಳನ್ನು ಸಂಗ್ರಹಿಸಿ ಅಂತಿಮ ಫಲಿತಾಂಶವಾಗಿ ಒಟ್ಟಿಗೆ ನೀಡಲಾಗುತ್ತದೆ.
 
-*Concurrent Researcher ಮತ್ತು Planner ವರ್ಕ್‌ಫ್ಲೋ ಡಯಾಗ್ರಾಮ್.*
+*ಸಂಶೋಧಕ ಮತ್ತು ಯೋಜಕರ ಏಕಕಾಲೀನ ವರ್ಕ್‌ಫ್ಲೋದ ರೇಖಾಚಿತ್ರ.*
 
-#### Python ಅನುಷ್ಠಾನ ವಿಶ್ಲೇಷಣೆ
+#### Python ಅಳವಡಿಕೆಯ ವಿಶ್ಲೇಷಣೆ
 
-`ConcurrentBuilder` ಈ ಮಾದರಿಯನ್ನು ರಚಿಸುವುದನ್ನು ಸರಳಗೊಳಿಸುತ್ತದೆ. ನೀವು ಭಾಗವಹಿಸುವ ಏಜೆಂಟ್‌ಗಳ ಪಟ್ಟಿ ನೀಡುತ್ತೀರಿ, ಮತ್ತು ಬಿಲ್ಡರ್ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಅಗತ್ಯವಾದ fan-out ಮತ್ತು fan-in ಲಾಜಿಕ್ ಅನ್ನು ರಚಿಸುತ್ತದೆ.
+ಎರಡೂ ಏಜೆಂಟ್‌ಗಳಿಗೆ ಒಂದೇ ವಿನಂತಿಯನ್ನು ಕಳುಹಿಸಲು ನೋಟ್‌ಬುಕ್ `InputDispatcher` ಎಕ್ಸಿಕ್ಯೂಟರ್ ಅನ್ನು ಬಳಸುತ್ತದೆ. `WorkflowBuilder` ಆ ಸಂದೇಶವನ್ನು ಎರಡೂ ಕಡೆಗೆ ಕಳುಹಿಸಿ, ಎರಡೂ ಏಜೆಂಟ್‌ಗಳನ್ನು ಔಟ್‌ಪುಟ್ ಎಕ್ಸಿಕ್ಯೂಟರ್‌ಗಳಾಗಿ ನಿಗದಿಪಡಿಸುತ್ತದೆ:
 
 ```python
-# 03.python-ಏಜೆಂಟ್-ಫ್ರೇಮ್‌ವರ್ಕ್-ಕಾರ್ಯಪ್ರವಾಹ-ಘಮೋಡಲ್-ಸಮಕಾಲಿಕ.ipynb
+# 03.python-agent-framework-workflow-ghmodel-concurrent.ipynb
 
-research_agent = chat_client.create_agent(name="Researcher-Agent", ...)
-plan_agent = chat_client.create_agent(name="Plan-Agent", ...)
+class InputDispatcher(Executor):
+    @handler
+    async def forward(self, text: str, ctx: WorkflowContext[str]) -> None:
+        await ctx.send_message(text)
 
-# ConcurrentBuilder ಫ್ಯಾನ್-ಔಟ್/ಫ್ಯಾನ್-ಇನ್ ತರ್ಕವನ್ನು ನಿರ್ವಹಿಸುತ್ತದೆ
-workflow = ConcurrentBuilder().participants([research_agent, plan_agent]).build()
-
-# ಕಾರ್ಯಪ್ರವಾಹವನ್ನು ಚಲಾಯಿಸಿ
-events = await workflow.run("Plan a trip to Seattle in December")
+dispatcher = InputDispatcher(id="dispatcher")
+agents = [research_agent, plan_agent]
+workflow = (
+    WorkflowBuilder(start_executor=dispatcher, output_executors=agents)
+    .add_fan_out_edges(dispatcher, agents)
+    .build()
+)
 ```
 
-ಫ್ರೇಮ್‌ವರ್ಕ್ `research_agent` ಮತ್ತು `plan_agent` ಅನ್ನು ಸಮಾನಾಂತರವಾಗಿ ಕಾರ್ಯಗತಗೊಳಿಸುತ್ತದೆ, ಮತ್ತು ಅವರ ಅಂತಿಮ ಔಟ್‌ಪುಟ್‌ಗಳನ್ನು ಪಟ್ಟಿ ರೂಪದಲ್ಲಿ ಸಂಗ್ರಹಿಸುತ್ತದೆ.
+ಎರಡೂ ಏಜೆಂಟ್‌ಗಳು ಮೂಲ ವಿನಂತಿಯನ್ನು ಸ್ವತಂತ್ರವಾಗಿ ಸ್ವೀಕರಿಸುತ್ತವೆ. ಯೋಜಕ ಆ ವಿನಂತಿಯಿಂದ ಪ್ರಯಾಣದ ವೇಳಾಪಟ್ಟಿಯನ್ನು ರಚಿಸುತ್ತದೆ; ಈ ಗ್ರಾಫ್‌ನಲ್ಲಿ ಅದು ಸಂಶೋಧಕನ ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ಬಳಸಲಾಗುವುದಿಲ್ಲ. ಪ್ರತಿ ಉತ್ತರಕ್ಕೆ ಅದರ `event.executor_id` ಅನ್ನು ಗುರುತಿಸಲು ವರ್ಕ್‌ಫ್ಲೋದ ಔಟ್‌ಪುಟ್ ಘಟನೆಗಳನ್ನು ಸ್ಟ್ರೀಮ್ ಮಾಡಿ; ಪೂರ್ಣಗೊಳ್ಳುವ ಕ್ರಮ ಬದಲಾಗಬಹುದು, ಆದ್ದರಿಂದ ಪ್ರತಿಕ್ರಿಯೆಯ ಸ್ಥಾನವನ್ನು ಆಧರಿಸಿ ಅರ್ಥ ನಿರ್ಧರಿಸಬೇಡಿ.
 
-#### .NET (C\#) ಅನುಷ್ಠಾನ ವಿಶ್ಲೇಷಣೆ
+```python
+async for event in workflow.run("Plan a trip to Seattle in December", stream=True):
+    if event.type == "output":
+        print(f"{event.executor_id}: {event.data.text}")
+```
 
-.NET ನಲ್ಲಿ, ಈ ಮಾದರಿಯು ಹೆಚ್ಚು ಸ್ಪಷ್ಟ ವ್ಯಾಖ್ಯಾನವನ್ನು ಅಗತ್ಯವಿರುತ್ತದೆ. fan-out ಮತ್ತು fan-in ಲಾಜಿಕ್ ಅನ್ನು ನಿರ್ವಹಿಸಲು ಕಸ್ಟಮ್ ಎಕ್ಸಿಕ್ಯೂಟರ್‌ಗಳನ್ನು (`ConcurrentStartExecutor` ಮತ್ತು `ConcurrentAggregationExecutor`) ರಚಿಸಲಾಗುತ್ತದೆ.
+ಯೋಜಕನು ಸಂಶೋಧಕನ ಕಂಡುಕೊಂಡ ಮಾಹಿತಿಯನ್ನು ಬಳಸಬೇಕಾದರೆ, fan-out ಬದಲಿಗೆ ಕ್ರಮಾನುಗತ ಎಡ್ಜ್ ಬಳಸಿ:
+
+```python
+workflow = (
+    WorkflowBuilder(start_executor=research_agent, output_executors=[plan_agent])
+    .add_edge(research_agent, plan_agent)
+    .build()
+)
+```
+
+ಕ್ರಮಾನುಗತ ಗ್ರಾಫ್‌ನಲ್ಲಿ, ಯೋಜಕ ಕಾರ್ಯನಿರ್ವಹಿಸುವ ಮೊದಲು ಸಂಶೋಧಕನ ಔಟ್‌ಪುಟ್ ಅನ್ನು ಯೋಜಕನಿಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ. ಈ ಮಾದರಿಗಾಗಿ [ಕ್ರಮಾನುಗತ ವರ್ಕ್‌ಫ್ಲೋ ಉದಾಹರಣೆ](#case-2-multi-step-sequential-workflow) ನೋಡಿ.
+
+#### .NET (C\#) ಅಳವಡಿಕೆಯ ವಿಶ್ಲೇಷಣೆ
+
+.NET ನಲ್ಲಿ, ಈ ಮಾದರಿಯನ್ನು ಹೆಚ್ಚು ಸ್ಪಷ್ಟವಾಗಿ ವ್ಯಾಖ್ಯಾನಿಸಬೇಕಾಗುತ್ತದೆ. fan-out ಮತ್ತು fan-in ತರ್ಕವನ್ನು ನಿರ್ವಹಿಸಲು ಕಸ್ಟಮ್ ಎಕ್ಸಿಕ್ಯೂಟರ್‌ಗಳನ್ನು (`ConcurrentStartExecutor` ಮತ್ತು `ConcurrentAggregationExecutor`) ರಚಿಸಲಾಗುತ್ತದೆ.
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -252,7 +278,7 @@ events = await workflow.run("Plan a trip to Seattle in December")
 // Custom executor to broadcast the message to all agents
 public class ConcurrentStartExecutor() : ...
 {
-    public async ValueTask HandleAsync(string message, IWorkflowContext context)
+    public override async ValueTask HandleAsync(string message, IWorkflowContext context, CancellationToken cancellationToken = default)
     {
         // Send message to all connected agents
         await context.SendMessageAsync(new ChatMessage(ChatRole.User, message));
@@ -265,7 +291,7 @@ public class ConcurrentStartExecutor() : ...
 public class ConcurrentAggregationExecutor() : ...
 {
     private readonly List<ChatMessage> _messages = [];
-    public async ValueTask HandleAsync(ChatMessage message, IWorkflowContext context)
+    public override async ValueTask HandleAsync(ChatMessage message, IWorkflowContext context, CancellationToken cancellationToken = default)
     {
         this._messages.Add(message);
         // Once both agents have responded, yield the final output
@@ -278,57 +304,57 @@ public class ConcurrentAggregationExecutor() : ...
 }
 ```
 
-`WorkflowBuilder` ನಂತರ ಈ ಕಸ್ಟಮ್ ಎಕ್ಸಿಕ್ಯೂಟರ್‌ಗಳು ಮತ್ತು ಏಜೆಂಟ್‌ಗಳೊಂದಿಗೆ ಗ್ರಾಫ್ ಅನ್ನು ರಚಿಸಲು `AddFanOutEdge` ಮತ್ತು `AddFanInEdge` ಅನ್ನು ಬಳಸುತ್ತದೆ.
+ನಂತರ, `WorkflowBuilder` ಈ ಕಸ್ಟಮ್ ಎಕ್ಸಿಕ್ಯೂಟರ್‌ಗಳು ಮತ್ತು ಏಜೆಂಟ್‌ಗಳನ್ನು ಒಳಗೊಂಡ ಗ್ರಾಫ್ ನಿರ್ಮಿಸಲು `AddFanOutEdge` ಮತ್ತು `AddFanInBarrierEdge` ಅನ್ನು ಬಳಸುತ್ತದೆ.
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
 
 var workflow = new WorkflowBuilder(startExecutor)
             .AddFanOutEdge(startExecutor, targets: [researcherAgent, plannerAgent])
-            .AddFanInEdge(aggregationExecutor, sources: [researcherAgent, plannerAgent])
+            .AddFanInBarrierEdge(sources: [researcherAgent, plannerAgent], target: aggregationExecutor)
             .WithOutputFrom(aggregationExecutor)
             .Build();
 ```
 
-### ಪ್ರಕರಣ 4: ಶರ್ತಾಧಾರಿತ ವರ್ಕ್‌ಫ್ಲೋ
+### ಪ್ರಕರಣ 4: ಷರತ್ತುಬದ್ಧ ವರ್ಕ್‌ಫ್ಲೋ
 
-ಶರ್ತಾಧಾರಿತ ವರ್ಕ್‌ಫ್ಲೋಗಳು ಶಾಖೆ ಲಾಜಿಕ್ ಅನ್ನು ಪರಿಚಯಿಸುತ್ತವೆ, ಮಧ್ಯಂತರ ಫಲಿತಾಂಶಗಳ ಆಧಾರದ ಮೇಲೆ ವ್ಯವಸ್ಥೆ ವಿಭಿನ್ನ ಮಾರ್ಗಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳಲು ಅನುಮತಿಸುತ್ತದೆ.
+ಷರತ್ತುಬದ್ಧ ವರ್ಕ್‌ಫ್ಲೋಗಳು ಕವಲೊಡೆಯುವ ತರ್ಕವನ್ನು ಪರಿಚಯಿಸುತ್ತವೆ; ಮಧ್ಯಂತರ ಫಲಿತಾಂಶಗಳ ಆಧಾರದ ಮೇಲೆ ವ್ಯವಸ್ಥೆಯು ವಿಭಿನ್ನ ಮಾರ್ಗಗಳನ್ನು ಅನುಸರಿಸಲು ಇದರಿಂದ ಸಾಧ್ಯವಾಗುತ್ತದೆ.
 
-#### ಸನ್ನಿವೇಶ ಹಿನ್ನೆಲೆ
+#### ಸನ್ನಿವೇಶದ ಹಿನ್ನೆಲೆ
 
 ಈ ವರ್ಕ್‌ಫ್ಲೋ ತಾಂತ್ರಿಕ ಟ್ಯುಟೋರಿಯಲ್ ರಚನೆ ಮತ್ತು ಪ್ರಕಟಣೆಯನ್ನು ಸ್ವಯಂಚಾಲಿತಗೊಳಿಸುತ್ತದೆ.
 
-1.  **Evangelist-Agent**: ನೀಡಲಾದ ಔಟ್‌ಲೈನ್ ಮತ್ತು URL‌ಗಳ ಆಧಾರದ ಮೇಲೆ ಟ್ಯುಟೋರಿಯಲ್ ಡ್ರಾಫ್ಟ್ ಅನ್ನು ಬರೆಯುತ್ತದೆ.
-2.  **ContentReviewer-Agent**: ಡ್ರಾಫ್ಟ್ ಅನ್ನು ಪರಿಶೀಲಿಸುತ್ತದೆ. ಇದು ಪದಗಳ ಸಂಖ್ಯೆಯನ್ನು 200 ಪದಗಳಿಗಿಂತ ಹೆಚ್ಚು ಎಂದು ಪರಿಶೀಲಿಸುತ್ತದೆ.
-3.  **ಶರ್ತಾಧಾರಿತ ಶಾಖೆ**:
-      * **ಅನುಮೋದಿತ (`Yes`)**: ವರ್ಕ್‌ಫ್ಲೋ `Publisher-Agent` ಗೆ ಮುಂದುವರಿಯುತ್ತದೆ.
-      * **ನಿರಾಕರಿತ (`No`)**: ವರ್ಕ್‌ಫ್ಲೋ ನಿಲ್ಲುತ್ತದೆ ಮತ್ತು ನಿರಾಕರಣೆಯ ಕಾರಣವನ್ನು ಔಟ್‌ಪುಟ್ ಮಾಡುತ್ತದೆ.
-4.  **Publisher-Agent**: ಡ್ರಾಫ್ಟ್ ಅನುಮೋದಿತವಾದರೆ, ಈ ಏಜೆಂಟ್ ವಿಷಯವನ್ನು Markdown ಫೈಲ್‌ಗೆ ಉಳಿಸುತ್ತದೆ.
+1.  **ಪ್ರಚಾರಕ ಏಜೆಂಟ್**: ನೀಡಲಾದ ರೂಪರೇಖೆ ಮತ್ತು URL ಗಳ ಆಧಾರದ ಮೇಲೆ ಟ್ಯುಟೋರಿಯಲ್‌ನ ಕರಡನ್ನು ಬರೆಯುತ್ತದೆ.
+2.  **ವಿಷಯ ಪರಿಶೀಲಕ ಏಜೆಂಟ್**: ಕರಡನ್ನು ಪರಿಶೀಲಿಸುತ್ತದೆ. ಪದಗಳ ಸಂಖ್ಯೆ 200 ಪದಗಳಿಗಿಂತ ಹೆಚ್ಚಿದೆಯೇ ಎಂದು ನೋಡುತ್ತದೆ.
+3.  **ಷರತ್ತುಬದ್ಧ ಕವಲು**:
+      * **ಅನುಮೋದಿಸಿದರೆ (`Yes`)**: ವರ್ಕ್‌ಫ್ಲೋ `Publisher-Agent` ಗೆ ಮುಂದುವರಿಯುತ್ತದೆ.
+      * **ತಿರಸ್ಕರಿಸಿದರೆ (`No`)**: ವರ್ಕ್‌ಫ್ಲೋ ನಿಲ್ಲುತ್ತದೆ ಮತ್ತು ತಿರಸ್ಕಾರದ ಕಾರಣವನ್ನು ಔಟ್‌ಪುಟ್ ಮಾಡುತ್ತದೆ.
+4.  **ಪ್ರಕಾಶಕ ಏಜೆಂಟ್**: ಕರಡು ಅನುಮೋದನೆಯಾದರೆ, ಈ ಏಜೆಂಟ್ ವಿಷಯವನ್ನು Markdown ಫೈಲ್‌ಗೆ ಉಳಿಸುತ್ತದೆ.
 
-#### Python ಅನುಷ್ಠಾನ ವಿಶ್ಲೇಷಣೆ
+#### Python ಅಳವಡಿಕೆಯ ವಿಶ್ಲೇಷಣೆ
 
-ಈ ಉದಾಹರಣೆಯು ಶರ್ತ ಲಾಜಿಕ್ ಅನ್ನು ಅನುಷ್ಠಾನಗೊಳಿಸಲು ಕಸ್ಟಮ್ ಫಂಕ್ಷನ್, `select_targets`, ಅನ್ನು ಬಳಸುತ್ತದೆ. ಈ ಫಂಕ್ಷನ್ `add_multi_selection_edge_group` ಗೆ ಪಾಸಾಗುತ್ತದೆ ಮತ್ತು `review_result` ಕ್ಷೇತ್ರದ ಆಧಾರದ ಮೇಲೆ ವರ್ಕ್‌ಫ್ಲೋ ಅನ್ನು ನಿರ್ದೇಶಿಸುತ್ತದೆ.
+ಷರತ್ತುಬದ್ಧ ತರ್ಕವನ್ನು ಅಳವಡಿಸಲು ಈ ಉದಾಹರಣೆಯು `select_targets` ಎಂಬ ಕಸ್ಟಮ್ ಫಂಕ್ಷನ್ ಅನ್ನು ಬಳಸುತ್ತದೆ. ಈ ಫಂಕ್ಷನ್ ಅನ್ನು `add_multi_selection_edge_group` ಗೆ ನೀಡಲಾಗುತ್ತದೆ ಮತ್ತು ಪರಿಶೀಲಕರ ಔಟ್‌ಪುಟ್‌ನ `review_result` ಫೀಲ್ಡ್ ಆಧರಿಸಿ ವರ್ಕ್‌ಫ್ಲೋವನ್ನು ನಿರ್ದೇಶಿಸುತ್ತದೆ.
 
 ```python
 # 04.python-agent-framework-workflow-aifoundry-condition.ipynb
 
-# ಈ ಕಾರ್ಯವು ವಿಮರ್ಶಾ ಫಲಿತಾಂಶದ ಆಧಾರದ ಮೇಲೆ ಮುಂದಿನ ಹಂತವನ್ನು ನಿರ್ಧರಿಸುತ್ತದೆ
+# This function determines the next step based on the review result
 def select_targets(review: ReviewResult, target_ids: list[str]) -> list[str]:
     handle_review_id, save_draft_id = target_ids
     if review.review_result == "Yes":
-        # ಅನುಮೋದಿತವಾದರೆ, 'save_draft' ಕಾರ್ಯನಿರ್ವಾಹಕಕ್ಕೆ ಮುಂದುವರಿಯಿರಿ
+        # If approved, proceed to the 'save_draft' executor
         return [save_draft_id]
     else:
-        # ತಿರಸ್ಕೃತವಾದರೆ, ವಿಫಲತೆಯನ್ನು ವರದಿ ಮಾಡಲು 'handle_review' ಕಾರ್ಯನಿರ್ವಾಹಕಕ್ಕೆ ಮುಂದುವರಿಯಿರಿ
+        # If rejected, proceed to the 'handle_review' executor to report failure
         return [handle_review_id]
 
-# ಕಾರ್ಯಪ್ರವಾಹ ನಿರ್ಮಾಪಕ ಮಾರ್ಗದರ್ಶನಕ್ಕಾಗಿ ಆಯ್ಕೆ ಕಾರ್ಯವನ್ನು ಬಳಸುತ್ತದೆ
+# The workflow builder uses the selection function for routing
 workflow = (
     WorkflowBuilder()
         .set_start_executor(evangelist_agent)
         .add_edge(evangelist_agent, reviewer_agent)
         .add_edge(reviewer_agent, to_reviewer_result)
-        # ಬಹು-ಆಯ್ಕೆ ಅಂಚು ಶರತಾಲೋಚನೆಯನ್ನು ಅನುಷ್ಠಾನಗೊಳಿಸುತ್ತದೆ
+        # The multi-selection edge implements the conditional logic
         .add_multi_selection_edge_group(
             to_reviewer_result,
             [handle_review, save_draft],
@@ -339,38 +365,35 @@ workflow = (
 )
 ```
 
-`to_reviewer_result` ಮುಂತಾದ ಕಸ್ಟಮ್ ಎಕ್ಸಿಕ್ಯೂಟರ್‌ಗಳನ್ನು JSON ಔಟ್‌ಪುಟ್ ಅನ್ನು ಪಾರ್ಸ್ ಮಾಡಲು ಮತ್ತು ಆಯ್ಕೆ ಫಂಕ್ಷನ್ ಪರಿಶೀಲಿಸಬಹುದಾದ ಬಲವಾದ-ಟೈಪ್‌ ಮಾಡಿದ ಆಬ್ಜೆಕ್ಟ್‌ಗಳಿಗೆ ಪರಿವರ್ತಿಸಲು ಬಳಸಲಾಗುತ್ತದೆ.
+ಏಜೆಂಟ್‌ಗಳಿಂದ ಬಂದ JSON ಔಟ್‌ಪುಟ್ ಅನ್ನು ಪಾರ್ಸ್ ಮಾಡಿ, ಆಯ್ಕೆ ಫಂಕ್ಷನ್ ಪರಿಶೀಲಿಸಬಹುದಾದ ಬಲವಾದ ಟೈಪ್ ಹೊಂದಿದ ಆಬ್ಜೆಕ್ಟ್‌ಗಳಾಗಿ ಪರಿವರ್ತಿಸಲು `to_reviewer_result` ನಂತಹ ಕಸ್ಟಮ್ ಎಕ್ಸಿಕ್ಯೂಟರ್‌ಗಳನ್ನು ಬಳಸಲಾಗುತ್ತದೆ.
 
-#### .NET (C\#) ಅನುಷ್ಠಾನ ವಿಶ್ಲೇಷಣೆ
+#### .NET (C\#) ಅಳವಡಿಕೆಯ ವಿಶ್ಲೇಷಣೆ
 
-.NET ಆವೃತ್ತಿ ಶರ್ತ ಫಂಕ್ಷನ್‌ನೊಂದಿಗೆ ಸಮಾನವಾದ ದೃಷ್ಠಿಕೋನವನ್ನು ಬಳಸುತ್ತದೆ. `Func<object?, bool>` ಅನ್ನು `ReviewResult` ಆಬ್ಜೆಕ್ಟ್‌ನ `Result` ಪ್ರಾಪರ್ಟಿಯನ್ನು ಪರಿಶೀಲಿಸಲು ವ್ಯಾಖ್ಯಾನಿಸಲಾಗುತ್ತದೆ.
+.NET ನಲ್ಲಿ, ಕರಡು ಬರಹಗಾರ ಪ್ರಾಜೆಕ್ಟ್‌ನ Grounding with Bing Search ಸಂಪರ್ಕವನ್ನು ಬಳಸುತ್ತಾನೆ. ಪರಿಶೀಲಕರ ರಚನಾತ್ಮಕ ಪ್ರತಿಕ್ರಿಯೆಯು `ReviewResult` ಆಗುತ್ತದೆ; ಟೈಪ್ ಹೊಂದಿದ ಎಡ್ಜ್ ಷರತ್ತುಗಳು Code Interpreter ಪ್ರಕಾಶಕ ಅಥವಾ ಪರಿಷ್ಕರಣೆ ಸೂಚನೆಯನ್ನು ಆಯ್ಕೆ ಮಾಡುತ್ತವೆ.
 
 ```csharp
 // 04.dotnet-agent-framework-workflow-aifoundry-condition.ipynb
-
-// This function creates a lambda for the condition check
-public Func<object?, bool> GetCondition(string expectedResult) =>
-        reviewResult => reviewResult is ReviewResult review && review.Result == expectedResult;
 
 // The workflow is built with conditional edges
 var workflow = new WorkflowBuilder(draftExecutor)
             .AddEdge(draftExecutor, contentReviewerExecutor)
             // Add an edge to the publisher only if the review result is "Yes"
-            .AddEdge(contentReviewerExecutor, publishExecutor, condition: GetCondition(expectedResult: "Yes"))
+            .AddEdge<ReviewResult>(contentReviewerExecutor, publishExecutor, review => review?.Result == "Yes")
             // Add an edge to the reviewer feedback executor if the result is "No"
-            .AddEdge(contentReviewerExecutor, sendReviewerExecutor, condition: GetCondition(expectedResult: "No"))
+            .AddEdge<ReviewResult>(contentReviewerExecutor, sendReviewerExecutor, review => review?.Result == "No")
+            .WithOutputFrom(publishExecutor, sendReviewerExecutor)
             .Build();
 ```
 
-`AddEdge` ವಿಧಾನದ `condition` ಪಾರಾಮೀಟರ್ `WorkflowBuilder` ಗೆ ಶಾಖೆ ಮಾರ್ಗವನ್ನು ರಚಿಸಲು ಅನುಮತಿಸುತ್ತದೆ. `GetCondition(expectedResult: "Yes")` ಶರ್ತವು true ಅನ್ನು ಹಿಂದಿರುಗಿಸಿದರೆ ಮಾತ್ರ ವರ್ಕ್‌ಫ್ಲೋ `publishExecutor` ಗೆ ಮಾರ್ಗವನ್ನು ಅನುಸರಿಸುತ್ತದೆ. ಇಲ್ಲವಾದರೆ, ಇದು `sendReviewerExecutor` ಮಾರ್ಗವನ್ನು ಅನುಸರಿಸುತ್ತದೆ.
+`Yes` ಮಾತ್ರ `publishExecutor` ಅನ್ನು ತಲುಪುತ್ತದೆ; `No` ಪರಿಷ್ಕರಣೆಗಾಗಿ ಕಾರಣ ಮತ್ತು ಕರಡನ್ನು ಹಿಂದಿರುಗಿಸುತ್ತದೆ. ಪರಿಶೀಲನಾ ಎಕ್ಸಿಕ್ಯೂಟರ್ ಬೇರೆ ಯಾವುದೇ ಮೌಲ್ಯವನ್ನು ತಿರಸ್ಕರಿಸುತ್ತದೆ.
 
-## ತೀರ್ಮಾನ
+## ಸಮಾರೋಪ
 
-Microsoft Agent Framework Workflow ಬಹು-ಏಜೆಂಟ್ ಸಿಸ್ಟಮ್‌ಗಳನ್ನು ಆರ್ಕೆಸ್ಟ್ರೇಟ್ ಮಾಡಲು ಬಲವಾದ ಮತ್ತು ಲಚೀಲವಾದ ಅಡಿಪಾಯವನ್ನು ಒದಗಿಸುತ್ತದೆ. ಅದರ ಗ್ರಾಫ್-ಆಧಾರಿತ ಆರ್ಕಿಟೆಕ್ಚರ್ ಮತ್ತು ಮೂಲ ಘಟಕಗಳನ್ನು ಬಳಸಿಕೊಂಡು, ಡೆವಲಪರ್‌ಗಳು Python ಮತ್ತು .NET ನಲ್ಲಿ ಸುಧಾರಿತ ವರ್ಕ್‌ಫ್ಲೋಗಳನ್ನು ವಿನ್ಯಾಸಗೊಳಿಸಿ ಅನುಷ್ಠಾನಗೊಳಿಸಬಹುದು. ನಿಮ್ಮ ಅಪ್ಲಿಕೇಶನ್ ಸರಳ ಕ್ರಮಬದ್ಧ ಪ್ರಕ್ರಿಯೆ, ಸಮಾನಾಂತರ ಕಾರ್ಯಾಚರಣೆ, ಅಥವಾ ಡೈನಾಮಿಕ್ ಶರ್ತ ಲಾಜಿಕ್ ಅಗತ್ಯವಿದ್ದರೂ, ಫ್ರೇಮ್‌ವರ್ಕ್ ಬಲವಾದ, ಮಿತವ್ಯಯದ ಮತ್ತು ಟೈಪ್-ಸೇಫ್ AI-ಚಾಲಿತ ಪರಿಹಾರಗಳನ್ನು ನಿರ್ಮಿಸಲು ಸಾಧನಗಳನ್ನು ಒದಗಿಸುತ್ತದೆ.
+Microsoft Agent Framework Workflow ಸಂಕೀರ್ಣ ಬಹು-ಏಜೆಂಟ್ ವ್ಯವಸ್ಥೆಗಳನ್ನು ಸಂಯೋಜಿಸಲು ದೃಢವಾದ ಮತ್ತು ಹೊಂದಿಕೊಳ್ಳುವ ಅಡಿಪಾಯ ಒದಗಿಸುತ್ತದೆ. ಇದರ ಗ್ರಾಫ್ ಆಧಾರಿತ ವಾಸ್ತುಶಿಲ್ಪ ಮತ್ತು ಪ್ರಮುಖ ಘಟಕಗಳನ್ನು ಬಳಸಿಕೊಂಡು, ಡೆವಲಪರ್‌ಗಳು Python ಮತ್ತು .NET ಎರಡರಲ್ಲಿಯೂ ಸುಧಾರಿತ ವರ್ಕ್‌ಫ್ಲೋಗಳನ್ನು ವಿನ್ಯಾಸಗೊಳಿಸಿ ಅಳವಡಿಸಬಹುದು. ನಿಮ್ಮ ಅಪ್ಲಿಕೇಶನ್‌ಗೆ ಸರಳ ಕ್ರಮಾನುಗತ ಸಂಸ್ಕರಣೆ, ಸಮಾನಾಂತರ ಕಾರ್ಯಗತಗೊಳಿಸುವಿಕೆ ಅಥವಾ ಕ್ರಿಯಾತ್ಮಕ ಷರತ್ತುಬದ್ಧ ತರ್ಕದ ಅಗತ್ಯವಿರಲಿ, ಶಕ್ತಿಶಾಲಿ, ವಿಸ್ತರಿಸಬಹುದಾದ ಮತ್ತು ಟೈಪ್-ಸುರಕ್ಷಿತ AI ಆಧಾರಿತ ಪರಿಹಾರಗಳನ್ನು ನಿರ್ಮಿಸಲು ಬೇಕಾದ ಸಾಧನಗಳನ್ನು ಈ ಫ್ರೇಮ್‌ವರ್ಕ್ ಒದಗಿಸುತ್ತದೆ.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ಅಸಮೀಕ್ಷೆ**:  
-ಈ ದಾಖಲೆ AI ಅನುವಾದ ಸೇವೆ [Co-op Translator](https://github.com/Azure/co-op-translator) ಬಳಸಿ ಅನುವಾದಿಸಲಾಗಿದೆ. ನಾವು ಖಚಿತತೆಯನ್ನು ಸಾಧಿಸಲು ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೂ, ದಯವಿಟ್ಟು ಗಮನಿಸಿ, ಸ್ವಯಂಚಾಲಿತ ಅನುವಾದಗಳಲ್ಲಿ ದೋಷಗಳು ಅಥವಾ ಅಸಮರ್ಪಕತೆಗಳು ಇರಬಹುದು. ಮೂಲ ಭಾಷೆಯಲ್ಲಿರುವ ಮೂಲ ದಾಖಲೆ ಪ್ರಾಮಾಣಿಕ ಮೂಲವೆಂದು ಪರಿಗಣಿಸಬೇಕು. ಪ್ರಮುಖ ಮಾಹಿತಿಗಾಗಿ, ವೃತ್ತಿಪರ ಮಾನವ ಅನುವಾದವನ್ನು ಶಿಫಾರಸು ಮಾಡಲಾಗುತ್ತದೆ. ಈ ಅನುವಾದದ ಬಳಕೆಯಿಂದ ಉಂಟಾಗುವ ಯಾವುದೇ ತಪ್ಪುಅರ್ಥಗಳು ಅಥವಾ ತಪ್ಪುಅನ್ವಯಗಳುಗಾಗಿ ನಾವು ಹೊಣೆಗಾರರಲ್ಲ.
+**ಅಸ್ವೀಕಾರ**:
+ಈ ದಸ್ತಾವೇಜು AI ಅನುವಾದ ಸೇವೆ [Co-op Translator](https://github.com/Azure/co-op-translator) ಬಳಸಿ ಅನುವಾದಿಸಲಾಗಿದೆ. ನಾವು ನಿಖರತೆಯನ್ನು ಸಾಧಿಸಲು ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೂ, ದಯವಿಟ್ಟು ಗಮನಿಸಿ, ಸ್ವಯಂಚಾಲಿತ ಅನುವಾದಗಳಲ್ಲಿ ದೋಷಗಳು ಅಥವಾ ಅಸಡ್ಡೆಗಳು ಇರಬಹುದು. ಮೂಲ ಭಾಷೆಯಲ್ಲಿರುವ ಮೂಲ ದಸ್ತಾವೇಜು ಪ್ರಾಮಾಣಿಕ ಮೂಲವೆಂದು ಪರಿಗಣಿಸಬೇಕು. ಪ್ರಮುಖ ಮಾಹಿತಿಗಾಗಿ, ವೃತ್ತಿಪರ ಮಾನವ ಅನುವಾದವನ್ನು ಶಿಫಾರಸು ಮಾಡಲಾಗುತ್ತದೆ. ಈ ಅನುವಾದವನ್ನು ಬಳಸುವ ಮೂಲಕ ಉಂಟಾಗುವ ಯಾವುದೇ ತಪ್ಪು ಅರ್ಥಗಳ ಅಥವಾ ತಪ್ಪು ವ್ಯಾಖ್ಯಾನಗಳ ಬಗ್ಗೆ ನಾವು ಹೊಣೆಗಾರರಲ್ಲ.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

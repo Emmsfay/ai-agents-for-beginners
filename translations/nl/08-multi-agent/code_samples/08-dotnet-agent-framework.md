@@ -1,38 +1,45 @@
-# 🤝 Enterprise Multi-Agent Workflow Systemen (.NET)
+# 🤝 Enterprise-workflowsystemen met meerdere agents (.NET)
 
 ## 📋 Leerdoelen
 
-Deze notebook laat zien hoe je geavanceerde multi-agent systemen van ondernemingsniveau kunt bouwen met het Microsoft Agent Framework in .NET en GitHub-modellen. Je leert meerdere gespecialiseerde agents te orkestreren die samenwerken via gestructureerde workflows, waarbij je gebruik maakt van de enterprise-functies van .NET voor productieklare oplossingen.
+Dit notitieboekje laat zien hoe je geavanceerde workflowsystemen met meerdere agents op ondernemingsniveau bouwt met behulp van het Microsoft Agent Framework in .NET met Microsoft Foundry (Responses API). Je leert meerdere gespecialiseerde agents te orkestreren die via gestructureerde workflows samenwerken, en daarbij de ondernemingsfuncties van .NET te benutten voor productierijpe oplossingen.
 
-**Enterprise Multi-Agent Mogelijkheden die je zult bouwen:**
-- 👥 **Agent Samenwerking**: Type-veilige coördinatie van agents met validatie tijdens compilatie
-- 🔄 **Workflow Orchestratie**: Declaratieve workflowdefinitie met de async-patronen van .NET
-- 🎭 **Rol Specialisatie**: Sterk getypeerde agent persoonlijkheden en expertisegebieden
-- 🏢 **Enterprise Integratie**: Productieklaar met monitoring en foutafhandeling
+**Mogelijkheden van systemen met meerdere agents op ondernemingsniveau die je gaat bouwen:**
+- 👥 **Samenwerking tussen agents**: Typeveilige coördinatie van agents met validatie tijdens het compileren
+- 🔄 **Workfloworkestratie**: Declaratieve workflowdefinitie met de asynchrone patronen van .NET
+- 🎭 **Rolspecialisatie**: Sterk getypeerde persoonlijkheden en expertisedomeinen van agents
+- 🏢 **Integratie op ondernemingsniveau**: Productierijpe patronen met monitoring en foutafhandeling
 
-## ⚙️ Vereisten & Setup
+## ⚙️ Vereisten en installatie
+
+De agents in dit voorbeeld worden binnen het proces uitgevoerd. Ze roepen de Responses API van het project aan voor modelinferentie; het zijn geen agentversies die in Foundry zijn geregistreerd. Sommige Responses- en tooltypen in de vastgezette SDK-pakketten zijn experimenteel; in de voorbeelden wordt expliciet gekozen voor het gebruik van deze diagnostische meldingen.
 
 **Ontwikkelomgeving:**
-- .NET 9.0 SDK of hoger
-- Visual Studio 2022 of VS Code met C# extensie
-- Azure-abonnement (voor persistente agents)
+- .NET 10 SDK of hoger
+- Visual Studio met ondersteuning voor .NET 10 of VS Code met de C#-extensie
+- Microsoft Foundry-project met een modelimplementatie die Responses ondersteunt; meld je aan met `az login`
 
 **Vereiste NuGet-pakketten:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="9.9.0" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.4" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="Microsoft.Extensions.AI" Version="9.8.0" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="9.9.0-preview.1.25458.4" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
+```
+
+**Omgevingsconfiguratie** (shellvariabelen of een niet bijgehouden `.env`):
+
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
 ## Codevoorbeeld
 
-De volledige werkende code voor deze les is beschikbaar in het bijbehorende C# bestand: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+De volledige werkende code voor deze les staat in het bijbehorende C#-bestand: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
 
-Om het voorbeeld uit te voeren:
+Het voorbeeld uitvoeren:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -42,43 +49,45 @@ chmod +x 08-dotnet-agent-framework.cs
 ./08-dotnet-agent-framework.cs
 ```
 
-Of gebruik de .NET CLI:
+Of met de .NET CLI:
 
 ```bash
 dotnet run 08-dotnet-agent-framework.cs
 ```
 
-## Wat Dit Voorbeeld Demonstreert
+## Wat dit voorbeeld laat zien
 
-Dit multi-agent workflowsysteem creëert een hotelreisaanbevelingsservice met twee gespecialiseerde agents:
+Dit workflowsysteem met meerdere agents maakt een hotelreisaanbevelingsdienst met twee gespecialiseerde agents:
 
-1. **FrontDesk Agent**: Een reisagent die activiteiten en locatieaanbevelingen biedt
-2. **Concierge Agent**: Beoordeelt aanbevelingen om authentieke, niet-toeristische ervaringen te garanderen
+1. **FrontDesk-agent**: Een reisagent die activiteiten en locaties aanbeveelt
+2. **Concierge-agent**: Beoordeelt aanbevelingen om authentieke ervaringen buiten de toeristische gebaande paden te waarborgen
 
 De agents werken samen in een workflow waarin:
-- De FrontDesk agent het initiële reisverzoek ontvangt
-- De Concierge agent de aanbeveling beoordeelt en verfijnt
-- De workflow reacties in real-time streamt
+- De FrontDesk-agent het initiële reisverzoek ontvangt
+- De Concierge-agent de aanbeveling beoordeelt en verfijnt
+- De workflow antwoorden in realtime streamt
 
-## Belangrijke Concepten
+## Kernconcepten
 
-### Agent Coördinatie
-Het voorbeeld demonstreert type-veilige coördinatie van agents met het Microsoft Agent Framework en validatie tijdens compilatie.
+### Coördinatie van agents
+Het voorbeeld laat typeveilige coördinatie van agents zien met behulp van het Microsoft Agent Framework, met validatie tijdens het compileren.
 
-### Workflow Orchestratie
-Maakt gebruik van declaratieve workflowdefinitie met de async-patronen van .NET om meerdere agents in een pijplijn te verbinden.
+### Workfloworkestratie
+Gebruikt declaratieve workflowdefinitie met de asynchrone patronen van .NET om meerdere agents in een pijplijn met elkaar te verbinden.
 
-### Streaming Reacties
-Implementeert real-time streaming van agentreacties met behulp van async enumerables en event-driven architectuur.
+### Streaming van antwoorden
+Implementeert realtime streaming van antwoorden van agents met behulp van asynchrone enumerables en een gebeurtenisgestuurde architectuur.
 
-### Enterprise Integratie
-Toont productieklare patronen, waaronder:
+### Integratie op ondernemingsniveau
+Toont productierijpe patronen, waaronder:
 - Configuratie van omgevingsvariabelen
-- Beveiligd beheer van inloggegevens
+- Veilige beheer van referenties
 - Foutafhandeling
-- Asynchrone verwerking van gebeurtenissen
+- Asynchrone gebeurtenisverwerking
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

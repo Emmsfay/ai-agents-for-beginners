@@ -1,82 +1,86 @@
-# 🔍 Microsoft Agent Framework - അടിസ്ഥാന ഏജന്റ് (.NET) പരിശോധിക്കുന്നു
+# 🔍 Microsoft Agent Framework പര്യവേക്ഷണം - അടിസ്ഥാന ഏജന്റ് (.NET)
 
 ## 📋 പഠന ലക്ഷ്യങ്ങൾ
 
-ഈ ഉദാഹരണം .NET-ൽ അടിസ്ഥാന ഏജന്റ് നടപ്പാക്കലിലൂടെ Microsoft Agent Framework-ന്റെ അടിസ്ഥാന ആശയങ്ങൾ പരിശോധിക്കുന്നു. C#യും .NET പരിസ്ഥിതിയും ഉപയോഗിച്ച് ബുദ്ധിമാനായ ഏജന്റുകൾ എങ്ങനെ പ്രവർത്തിക്കുന്നു എന്ന് മനസ്സിലാക്കുകയും പ്രധാന ഏജന്റിക് മാതൃകകൾ പഠിക്കുകയും ചെയ്യും.
+.NET-ലെ അടിസ്ഥാന ഏജന്റ് ഇംപ്ലിമെന്റേഷനിലൂടെ Microsoft Agent Framework-ന്റെ അടിസ്ഥാന ആശയങ്ങൾ ഈ ഉദാഹരണം പര്യവേക്ഷണം ചെയ്യുന്നു. C#-ഉം .NET ഇക്കോസിസ്റ്റവും ഉപയോഗിച്ച് അടിസ്ഥാന agentic പാറ്റേണുകൾ നിങ്ങൾ പഠിക്കുകയും ബുദ്ധിമാനായ ഏജന്റുകൾ എങ്ങനെ പ്രവർത്തിക്കുന്നു എന്ന് മനസ്സിലാക്കുകയും ചെയ്യും.
 
-### നിങ്ങൾ കണ്ടെത്തുന്ന കാര്യങ്ങൾ
+### നിങ്ങൾ കണ്ടെത്തുന്നത്
 
-- 🏗️ **ഏജന്റ് ആർക്കിടെക്ചർ**: .NET-ൽ AI ഏജന്റുകളുടെ അടിസ്ഥാന ഘടന മനസ്സിലാക്കുക  
-- 🛠️ **ടൂൾ ഇന്റഗ്രേഷൻ**: ഏജന്റുകൾ കഴിവുകൾ വികസിപ്പിക്കാൻ ബാഹ്യ ഫംഗ്ഷനുകൾ എങ്ങനെ ഉപയോഗിക്കുന്നു  
-- 💬 **സംഭാഷണ പ്രവാഹം**: ത്രെഡ് മാനേജ്മെന്റിലൂടെ മൾട്ടി-ടേൺ സംഭാഷണങ്ങളും കോൺടെക്സ്റ്റും കൈകാര്യം ചെയ്യുക  
-- 🔧 **കോണ്ഫിഗറേഷൻ മാതൃകകൾ**: .NET-ൽ ഏജന്റ് സജ്ജീകരണത്തിനും മാനേജ്മെന്റിനും മികച്ച രീതികൾ
+- 🏗️ **ഏജന്റ് ആർക്കിടെക്ചർ**: .NET-ലെ AI ഏജന്റുകളുടെ അടിസ്ഥാന ഘടന മനസ്സിലാക്കൽ
+- 🛠️ **ടൂൾ ഇന്റഗ്രേഷൻ**: ശേഷികൾ വികസിപ്പിക്കാൻ ഏജന്റുകൾ ബാഹ്യ ഫംഗ്ഷനുകൾ എങ്ങനെ ഉപയോഗിക്കുന്നു  
+- 💬 **സംഭാഷണ പ്രവാഹം**: സെഷൻ മാനേജ്‌മെന്റിലൂടെ ഒന്നിലധികം ഘട്ടങ്ങളുള്ള സംഭാഷണങ്ങളും സന്ദർഭവും കൈകാര്യം ചെയ്യൽ
+- 🔧 **കോൺഫിഗറേഷൻ പാറ്റേണുകൾ**: .NET-ൽ ഏജന്റ് സജ്ജീകരണത്തിനും മാനേജ്‌മെന്റിനുമുള്ള മികച്ച രീതികൾ
 
-## 🎯 പ്രധാന ആശയങ്ങൾ
+## 🎯 ഉൾപ്പെടുത്തിയിരിക്കുന്ന പ്രധാന ആശയങ്ങൾ
 
-### ഏജന്റിക് ഫ്രെയിംവർക്കിന്റെ തത്വങ്ങൾ
+### Agentic Framework തത്ത്വങ്ങൾ
 
-- **സ്വയംഭരണശേഷി**: .NET AI അബ്സ്ട്രാക്ഷനുകൾ ഉപയോഗിച്ച് ഏജന്റുകൾ സ്വതന്ത്രമായ തീരുമാനങ്ങൾ എടുക്കുന്നത്  
-- **പ്രതികരണശേഷി**: പരിസ്ഥിതിയിലെ മാറ്റങ്ങൾക്കും ഉപയോക്തൃ ഇൻപുട്ടുകൾക്കും പ്രതികരിക്കുന്നത്  
-- **പ്രോആക്റ്റിവിറ്റി**: ലക്ഷ്യങ്ങളും കോൺടെക്സ്റ്റും അടിസ്ഥാനമാക്കി സ്വയം പ്രവർത്തനങ്ങൾ ആരംഭിക്കുന്നത്  
-- **സാമൂഹിക കഴിവ്**: സംഭാഷണ ത്രെഡുകൾ ഉപയോഗിച്ച് സ്വാഭാവിക ഭാഷയിലൂടെ ആശയവിനിമയം നടത്തുക  
+- **സ്വയംഭരണം**: .NET AI അമൂർത്തീകരണങ്ങൾ ഉപയോഗിച്ച് ഏജന്റുകൾ എങ്ങനെ സ്വതന്ത്ര തീരുമാനങ്ങളെടുക്കുന്നു
+- **പ്രതികരണശേഷി**: പരിസ്ഥിതിയിലെ മാറ്റങ്ങൾക്കും ഉപയോക്തൃ ഇൻപുട്ടുകൾക്കും പ്രതികരിക്കൽ
+- **മുൻകൈയെടുക്കൽ**: ലക്ഷ്യങ്ങളും സന്ദർഭവും അടിസ്ഥാനമാക്കി മുൻകൈയെടുക്കൽ
+- **സാമൂഹികശേഷി**: ഏജന്റ് സെഷനുകളിലൂടെ സ്വാഭാവിക ഭാഷയിൽ ഇടപെടൽ
 
 ### സാങ്കേതിക ഘടകങ്ങൾ
 
-- **AIAgent**: .NET-ൽ കോർ ഏജന്റ് ഓർക്കസ്ട്രേഷൻയും സംഭാഷണ മാനേജ്മെന്റും  
-- **ടൂൾ ഫംഗ്ഷനുകൾ**: C# മെത്തഡുകളും ആട്രിബ്യൂട്ടുകളും ഉപയോഗിച്ച് ഏജന്റിന്റെ കഴിവുകൾ വികസിപ്പിക്കുക  
-- **OpenAI ഇന്റഗ്രേഷൻ**: .NET API-കളുടെ സ്റ്റാൻഡേർഡ് ഉപയോഗിച്ച് ഭാഷ മോഡലുകൾ പ്രയോജനപ്പെടുത്തുക  
-- **സുരക്ഷിത കോൺഫിഗറേഷൻ**: പരിസ്ഥിതി അടിസ്ഥാനമാക്കിയുള്ള API കീ മാനേജ്മെന്റ്  
+- **AIAgent**: പ്രധാന ഏജന്റ് ഓർക്കസ്ട്രേഷനും സംഭാഷണ മാനേജ്‌മെന്റും (.NET)
+- **ടൂൾ ഫംഗ്ഷനുകൾ**: C# മെത്തഡുകളും ആട്രിബ്യൂട്ടുകളും ഉപയോഗിച്ച് ഏജന്റ് ശേഷികൾ വികസിപ്പിക്കൽ
+- **Microsoft Foundry ഇന്റഗ്രേഷൻ**: Microsoft Foundry Responses API വഴി ഭാഷാ മോഡലുകൾ പ്രയോജനപ്പെടുത്തൽ
+- **സുരക്ഷിത കോൺഫിഗറേഷൻ**: പരിസ്ഥിതി അടിസ്ഥാനമാക്കിയുള്ള എൻഡ്‌പോയിന്റ് മാനേജ്‌മെന്റ്
 
 ## 🔧 സാങ്കേതിക സ്റ്റാക്ക്
 
-### പ്രധാന സാങ്കേതികവിദ്യകൾ
+### അടിസ്ഥാന സാങ്കേതികവിദ്യകൾ
 
-- Microsoft Agent Framework (.NET)  
-- GitHub Models API ഇന്റഗ്രേഷൻ  
-- OpenAI-സഹതുല്യമായ ക്ലയന്റ് മാതൃകകൾ  
-- DotNetEnv ഉപയോഗിച്ച് പരിസ്ഥിതി അടിസ്ഥാനമാക്കിയുള്ള കോൺഫിഗറേഷൻ  
+- Microsoft Agent Framework (.NET)
+- Microsoft Foundry (Responses API) ഇന്റഗ്രേഷൻ
+- Azure.AI.Projects ക്ലയന്റ് പാറ്റേണുകൾ
+- പ്രോസസ് പരിസ്ഥിതിയിൽ നിന്നുള്ള പരിസ്ഥിതി-അടിസ്ഥാന കോൺഫിഗറേഷൻ
 
-### ഏജന്റിന്റെ കഴിവുകൾ
+### ഏജന്റ് ശേഷികൾ
 
-- സ്വാഭാവിക ഭാഷയെ മനസ്സിലാക്കുകയും സൃഷ്ടിക്കുകയും ചെയ്യുക  
-- C# ആട്രിബ്യൂട്ടുകൾ ഉപയോഗിച്ച് ഫംഗ്ഷൻ കോളിംഗും ടൂൾ ഉപയോഗവും  
-- സംഭാഷണ ത്രെഡുകൾ ഉപയോഗിച്ച് കോൺടെക്സ്റ്റ്-അവബോധമുള്ള പ്രതികരണങ്ങൾ  
-- ഡിപ്പൻഡൻസി ഇഞ്ചക്ഷൻ മാതൃകകളുമായി വിപുലീകരിക്കാവുന്ന ആർക്കിടെക്ചർ  
+- സ്വാഭാവിക ഭാഷ മനസ്സിലാക്കലും സൃഷ്ടിക്കലും
+- C# ആട്രിബ്യൂട്ടുകൾ ഉപയോഗിച്ചുള്ള ഫംഗ്ഷൻ കോളിംഗും ടൂൾ ഉപയോഗവും
+- സംഭാഷണ സെഷനുകൾ ഉപയോഗിച്ചുള്ള സന്ദർഭബോധമുള്ള പ്രതികരണങ്ങൾ
+- ഡിപെൻഡൻസി ഇൻജക്ഷൻ പാറ്റേണുകളുള്ള വിപുലീകരിക്കാവുന്ന ആർക്കിടെക്ചർ
 
-## 📚 ഫ്രെയിംവർക്കിന്റെ താരതമ്യം
+## 📚 ഫ്രെയിംവർക്ക് താരതമ്യം
 
-ഈ ഉദാഹരണം Microsoft Agent Framework-ന്റെ സമീപനം മറ്റ് ഏജന്റിക് ഫ്രെയിംവർക്കുകളുമായി താരതമ്യം ചെയ്യുന്നു:
+മറ്റ് agentic ഫ്രെയിംവർക്കുകളുമായി താരതമ്യം ചെയ്യുമ്പോൾ Microsoft Agent Framework സമീപനം ഈ ഉദാഹരണം വ്യക്തമാക്കുന്നു:
 
 | സവിശേഷത | Microsoft Agent Framework | മറ്റ് ഫ്രെയിംവർക്കുകൾ |
-|----------|---------------------------|--------------------|
-| **ഇന്റഗ്രേഷൻ** | നാടൻ Microsoft പരിസ്ഥിതി | വ്യത്യസ്തമായ അനുയോജ്യത |
-| **ലളിതത്വം** | ശുചിത്വമുള്ള, മനസ്സിലാക്കാൻ എളുപ്പമുള്ള API | പലപ്പോഴും സങ്കീർണ്ണമായ സജ്ജീകരണം |
-| **വിപുലീകരണശേഷി** | ടൂൾ ഇന്റഗ്രേഷൻ എളുപ്പം | ഫ്രെയിംവർക്കിനെ ആശ്രയിച്ചിരിക്കുന്നു |
-| **എന്റർപ്രൈസ് റെഡി** | ഉത്പാദനത്തിനായി നിർമ്മിച്ചത് | ഫ്രെയിംവർക്കിനെ ആശ്രയിച്ചിരിക്കുന്നു |
+|---------|-------------------------|------------------|
+| **ഇന്റഗ്രേഷൻ** | Microsoft ഇക്കോസിസ്റ്റവുമായി നേറ്റീവ് ഇന്റഗ്രേഷൻ | വ്യത്യസ്തമായ പൊരുത്തക്ഷമത |
+| **ലാളിത്യം** | വൃത്തിയുള്ളതും അവബോധജന്യവുമായ API | പലപ്പോഴും സങ്കീർണ്ണമായ സജ്ജീകരണം |
+| **വിപുലീകരണക്ഷമത** | എളുപ്പത്തിലുള്ള ടൂൾ ഇന്റഗ്രേഷൻ | ഫ്രെയിംവർക്കിനെ ആശ്രയിച്ചിരിക്കുന്നു |
+| **എന്റർപ്രൈസിന് തയ്യാറായത്** | പ്രൊഡക്ഷനുവേണ്ടി നിർമ്മിച്ചത് | ഫ്രെയിംവർക്കനുസരിച്ച് വ്യത്യാസപ്പെടുന്നു |
 
-## 🚀 ആരംഭിക്കുന്നത്
+## 🚀 ആരംഭിക്കുക
 
-### ആവശ്യമായ മുൻവ്യവസ്ഥകൾ
+ഈ സാമ്പിളിലെ ഏജന്റുകൾ പ്രോസസിനുള്ളിൽ പ്രവർത്തിക്കുന്നു. മോഡൽ ഇൻഫറൻസിനായി അവ പ്രോജക്റ്റ് Responses API-യെ വിളിക്കുന്നു; Foundry-യിലെ രജിസ്റ്റർ ചെയ്ത ഏജന്റ് പതിപ്പുകളല്ല ഇവ. പിൻ ചെയ്ത SDK പാക്കേജുകളിലെ ചില Responses, tool തരങ്ങൾ പരീക്ഷണാത്മകമാണെന്ന് അടയാളപ്പെടുത്തിയിരിക്കുന്നു; ഈ ഉദാഹരണങ്ങൾ ആ ഡയഗ്നോസ്റ്റിക്സിന് വ്യക്തമായി അനുമതി നൽകുന്നു.
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) അല്ലെങ്കിൽ അതിനുമുകളിൽ  
-- [GitHub Models API ആക്സസ് ടോക്കൺ](https://docs.github.com/github-models/github-models-at-scale/using-your-own-api-keys-in-github-models)  
+### മുൻവ്യവസ്ഥകൾ
+
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) അല്ലെങ്കിൽ അതിനുശേഷമുള്ള പതിപ്പ്
+- Microsoft Foundry പ്രോജക്റ്റും Responses-നെ പിന്തുണയ്ക്കുന്ന മോഡൽ ഡിപ്ലോയ്‌മെന്റുമുള്ള ഒരു [Azure സബ്‌സ്‌ക്രിപ്ഷൻ](https://azure.microsoft.com/free/)
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — `az login` ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യുക
 
 ### ആവശ്യമായ പരിസ്ഥിതി വേരിയബിളുകൾ
 
 ```bash
 # zsh/bash
-export GH_TOKEN=<your_github_token>
-export GH_ENDPOINT=https://models.github.ai/inference
-export GH_MODEL_ID=openai/gpt-5-mini
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
-  
+
 ```powershell
-# പവർഷെൽ
-$env:GH_TOKEN = "<your_github_token>"
-$env:GH_ENDPOINT = "https://models.github.ai/inference"
-$env:GH_MODEL_ID = "openai/gpt-5-mini"
+# PowerShell
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
-  
 
 ### സാമ്പിൾ കോഡ്
 
@@ -87,163 +91,33 @@ $env:GH_MODEL_ID = "openai/gpt-5-mini"
 chmod +x ./02-dotnet-agent-framework.cs
 ./02-dotnet-agent-framework.cs
 ```
-  
+
 അല്ലെങ്കിൽ dotnet CLI ഉപയോഗിച്ച്:
 
 ```bash
 dotnet run ./02-dotnet-agent-framework.cs
 ```
-  
-സമ്പൂർണ്ണ കോഡിനായി [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs) കാണുക.
 
-```csharp
-#!/usr/bin/dotnet run
+പൂർണ്ണ കോഡിനായി [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs) കാണുക.
 
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
+## 🎓 പ്രധാന കാര്യങ്ങൾ
 
-using System.ClientModel;
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using OpenAI;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Extract configuration from environment variables
-// Retrieve the GitHub Models API endpoint, defaults to https://models.github.ai/inference if not specified
-// Retrieve the model ID, defaults to openai/gpt-5-mini if not specified
-// Retrieve the GitHub token for authentication, throws exception if not specified
-var github_endpoint = Environment.GetEnvironmentVariable("GH_ENDPOINT") ?? "https://models.github.ai/inference";
-var github_model_id = Environment.GetEnvironmentVariable("GH_MODEL_ID") ?? "openai/gpt-5-mini";
-var github_token = Environment.GetEnvironmentVariable("GH_TOKEN") ?? throw new InvalidOperationException("GH_TOKEN is not set.");
-
-// Configure OpenAI Client Options
-// Create configuration options to point to GitHub Models endpoint
-// This redirects OpenAI client calls to GitHub's model inference service
-var openAIOptions = new OpenAIClientOptions()
-{
-    Endpoint = new Uri(github_endpoint)
-};
-
-// Initialize OpenAI Client with GitHub Models Configuration
-// Create OpenAI client using GitHub token for authentication
-// Configure it to use GitHub Models endpoint instead of OpenAI directly
-var openAIClient = new OpenAIClient(new ApiKeyCredential(github_token), openAIOptions);
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Initialize complete agent pipeline: OpenAI client → Chat client → AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = openAIClient
-    .GetChatClient(github_model_id)
-    .CreateAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Thread for Context Management
-// Initialize a new conversation thread to maintain context across multiple interactions
-// Threads enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-AgentThread thread = agent.GetNewThread();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the thread parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation threads and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
-  
-
-## 🎓 പ്രധാന പഠനങ്ങൾ
-
-1. **ഏജന്റ് ആർക്കിടെക്ചർ**: Microsoft Agent Framework .NET-ൽ AI ഏജന്റുകൾ നിർമ്മിക്കാൻ ശുചിത്വവും ടൈപ്പ്-സേഫും ഉള്ള സമീപനം നൽകുന്നു  
-2. **ടൂൾ ഇന്റഗ്രേഷൻ**: `[Description]` ആട്രിബ്യൂട്ടുകൾ ഉപയോഗിച്ച് അലങ്കരിച്ച ഫംഗ്ഷനുകൾ ഏജന്റിന് ലഭ്യമായ ടൂളുകളായി മാറുന്നു  
-3. **സംഭാഷണ കോൺടെക്സ്റ്റ്**: ത്രെഡ് മാനേജ്മെന്റ് മൾട്ടി-ടേൺ സംഭാഷണങ്ങൾ മുഴുവൻ കോൺടെക്സ്റ്റ് അവബോധത്തോടെ സാധ്യമാക്കുന്നു  
-4. **കോൺഫിഗറേഷൻ മാനേജ്മെന്റ്**: പരിസ്ഥിതി വേരിയബിളുകളും സുരക്ഷിത ക്രെഡൻഷ്യൽ കൈകാര്യം ചെയ്യലും .NET മികച്ച രീതികൾ പിന്തുടരുന്നു  
-5. **OpenAI അനുയോജ്യത**: GitHub Models ഇന്റഗ്രേഷൻ OpenAI-സഹതുല്യമായ API-കളിലൂടെ സുതാര്യമായി പ്രവർത്തിക്കുന്നു  
+1. **ഏജന്റ് ആർക്കിടെക്ചർ**: .NET-ൽ AI ഏജന്റുകൾ നിർമ്മിക്കുന്നതിന് Microsoft Agent Framework വൃത്തിയുള്ളതും ടൈപ്പ്-സുരക്ഷിതവുമായ സമീപനം നൽകുന്നു
+2. **ടൂൾ ഇന്റഗ്രേഷൻ**: `[Description]` ആട്രിബ്യൂട്ടുകൾ ചേർത്ത ഫംഗ്ഷനുകൾ ഏജന്റിന് ലഭ്യമായ ടൂളുകളാകുന്നു
+3. **സംഭാഷണ സന്ദർഭം**: സെഷൻ മാനേജ്‌മെന്റ് പൂർണ്ണ സന്ദർഭബോധത്തോടെ ഒന്നിലധികം ഘട്ടങ്ങളുള്ള സംഭാഷണങ്ങൾ സാധ്യമാക്കുന്നു
+4. **കോൺഫിഗറേഷൻ മാനേജ്‌മെന്റ്**: പരിസ്ഥിതി വേരിയബിളുകളും സുരക്ഷിത ക്രെഡൻഷ്യൽ കൈകാര്യം ചെയ്യലും .NET-ന്റെ മികച്ച രീതികൾ പിന്തുടരുന്നു
+5. **Microsoft Foundry Responses API**: Azure.AI.Projects SDK വഴി ഏജന്റ് Microsoft Foundry Responses API ഉപയോഗിക്കുന്നു
 
 ## 🔗 അധിക വിഭവങ്ങൾ
 
-- [Microsoft Agent Framework ഡോക്യുമെന്റേഷൻ](https://learn.microsoft.com/agent-framework)  
-- [GitHub Models Marketplace](https://github.com/marketplace?type=models)  
-- [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)  
-- [.NET സിംഗിൾ ഫയൽ ആപ്പുകൾ](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)  
+- [Microsoft Agent Framework ഡോക്യുമെന്റേഷൻ](https://learn.microsoft.com/agent-framework)
+- [Microsoft Foundry SDK-കൾ](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
+- [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
+- [.NET സിംഗിൾ ഫയൽ ആപ്പുകൾ](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**അസത്യവാദം**:  
-ഈ രേഖ AI വിവർത്തന സേവനമായ [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് വിവർത്തനം ചെയ്തതാണ്. കൃത്യതയ്ക്കായി ഞങ്ങൾ ശ്രമിക്കുന്നുവെങ്കിലും, ഓട്ടോമേറ്റഡ് വിവർത്തനങ്ങളിൽ പിശകുകൾ അല്ലെങ്കിൽ തെറ്റായ വിവരങ്ങൾ ഉണ്ടാകാൻ സാധ്യതയുണ്ട്. അതിന്റെ മാതൃഭാഷയിലുള്ള മൗലികരേഖയാണ് വിശ്വസനീയമായ ഉറവിടമായി കണക്കാക്കേണ്ടത്. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മാനവ വിവർത്തനം ശുപാർശ ചെയ്യുന്നു. ഈ വിവർത്തനം ഉപയോഗിക്കുന്നതിൽ നിന്നുണ്ടാകുന്ന തെറ്റിദ്ധാരണകൾക്കോ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കോ ഞങ്ങൾ ഉത്തരവാദികളല്ല.
+**അറിയിപ്പ്**:
+ഈ രേഖ AI പരിഭാഷാ സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് പരിഭാഷപ്പെടുത്തിയതാണ്. ഞങ്ങൾ കൃത്യതയ്ക്കായി ശ്രമിക്കുന്നുവെങ്കിലും, ഓട്ടോമേറ്റഡ് പരിഭാഷകളിൽ പിഴവുകൾ അല്ലെങ്കിൽ തെറ്റായ വിവരങ്ങൾ ഉണ്ടാകാൻ സാധ്യതയുണ്ട്. അതിന്റെ സ്വാഭാവിക ഭാഷയിലുള്ള അസൽ രേഖയാണ് പ്രാമാണികമായ ഉറവിടമായി പരിഗണിക്കേണ്ടത്. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ പരിഭാഷ ശുപാർശ ചെയ്യുന്നു. ഈ പരിഭാഷ ഉപയോഗിച്ച് ഉണ്ടാകുന്ന തെറ്റിദ്ധാരണകൾ അല്ലെങ്കിൽ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കായി ഞങ്ങൾ ഉത്തരവാദികളല്ല.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -2,137 +2,142 @@
 
 ## プロジェクト概要
 
-このリポジトリには「初心者向けAIエージェント」— AIエージェント構築に必要なすべてを教える包括的な教育コースが含まれています。コースは15以上のレッスンで構成され、基礎、設計パターン、フレームワーク、AIエージェントの本番環境への展開をカバーしています。
+このリポジトリには、AIエージェントの構築に必要なすべてを教える包括的な教育コース「AI Agents for Beginners」が収録されています。コースは18のレッスンで構成され (番号は00～18) 基礎、設計パターン、フレームワーク、本番環境へのデプロイ、ローカル/デバイス上のエージェント、AIエージェントのセキュリティを扱います。
 
-**主要技術：**
+**主要技術:**
 - Python 3.12以上
-- インタラクティブ学習用Jupyterノートブック
+- 対話型学習のためのJupyter Notebooks
 - AIフレームワーク：Microsoft Agent Framework (MAF)
-- Azure AIサービス：Microsoft Foundry、Azure AI Foundry Agent Service V2
+- クラウドプラットフォーム：Microsoft FoundryおよびMicrosoft Foundry Agent Service
 
-**アーキテクチャ：**
-- レッスンベースの構造（00〜15以上のディレクトリ）
-- 各レッスンにはREADMEドキュメント、コードサンプル（Jupyterノートブック）、画像を含む
+**アーキテクチャ:**
+- レッスン単位の構成 (00～18のディレクトリ)
+- 各レッスンにはREADMEドキュメント、コードサンプル (Jupyterノートブック)、画像が含まれます
 - 自動翻訳システムによる多言語対応
-- Microsoft Agent Frameworkを使用した各レッスン1つのPythonノートブック
+- 各レッスンのPythonノートブックでは、クラウドの例に主にMicrosoft Agent Frameworkを使用しますが、プロバイダー固有の例やローカルランタイムの例もあります
 
 ## セットアップコマンド
 
 ### 前提条件
 - Python 3.12以上
-- Azureサブスクリプション（Azure AI Foundry用）
-- Azure CLI がインストールされログイン済み (`az login`)
+- Azureサブスクリプション (Microsoft Foundry用)
+- Azure CLIがインストール済みで認証されていること (`az login`)
 
 ### 初期セットアップ
 
-1. **リポジトリをクローンまたはフォーク：**
+1. **リポジトリをクローンまたはフォークする:**
    ```bash
    gh repo fork microsoft/ai-agents-for-beginners --clone
-   # または
+   # OR
    git clone https://github.com/microsoft/ai-agents-for-beginners.git
    cd ai-agents-for-beginners
    ```
 
-2. **Python仮想環境の作成と有効化：**
+2. **Python仮想環境を作成して有効化する:**
    ```bash
    python3 -m venv venv
-   source venv/bin/activate  # Windowsの場合: venv\Scripts\activate
+   source venv/bin/activate  # On Windows: venv\Scripts\activate
    ```
 
-3. **依存関係のインストール：**
+3. **依存関係をインストールする:**
    ```bash
    pip install -r requirements.txt
    ```
 
-4. **環境変数の設定：**
+4. **環境変数を設定する:**
    ```bash
    cp .env.example .env
-   # APIキーとエンドポイントを含む.envを編集してください
+   # Add the endpoints and deployment names needed by the sample you are running.
+   # Add API keys only for samples that explicitly use key-based authentication.
    ```
 
-### 必須環境変数
+### 必要な環境変数
 
-**Azure AI Foundry 用（必須）：**
-- `AZURE_AI_PROJECT_ENDPOINT` - Azure AI Foundry プロジェクトのエンドポイント
-- `AZURE_AI_MODEL_DEPLOYMENT_NAME` - モデル展開名（例：gpt-4o）
+対象： **Microsoft Foundry** (必須):
+- `AZURE_AI_PROJECT_ENDPOINT` - Microsoft Foundryプロジェクトのエンドポイント
+- `AZURE_AI_MODEL_DEPLOYMENT_NAME` - モデルのデプロイ名 (例：gpt-5-mini)
 
-**Azure AI Search 用（レッスン05 - RAG）：**
-- `AZURE_SEARCH_SERVICE_ENDPOINT` - Azure AI Search エンドポイント
-- `AZURE_SEARCH_API_KEY` - Azure AI Search APIキー
+対象： **レッスン16のオプションの検索統合**:
+- `AZURE_SEARCH_SERVICE_ENDPOINT` - Foundry IQ (Azure AI Search) サービスのエンドポイント
+- `AZURE_SEARCH_API_KEY` - 既存のインデックスのクエリキー。レッスン05のPythonノートブックはインメモリデータを使用します。
 
-認証：ノートブック実行前に `az login` を実行してください（`AzureCliCredential` を使用）。
+認証：次を実行します： `az login` ノートブックを実行する前に (使用するもの： `AzureCliCredential`).
 
 ## 開発ワークフロー
 
 ### Jupyterノートブックの実行
 
-各レッスンには異なるフレームワーク用の複数のノートブックがあります：
+各レッスンには、さまざまなフレームワーク向けのJupyterノートブックが複数含まれています。
 
-1. **Jupyterを起動：**
+1. **Jupyterを起動する:**
    ```bash
    jupyter notebook
    ```
 
-2. **レッスンディレクトリに移動（例：`01-intro-to-ai-agents/code_samples/`）**
+2. <strong>レッスンのディレクトリに移動する</strong> (例： `01-intro-to-ai-agents/code_samples/`)
 
-3. **ノートブックを開いて実行：**
-   - `*-python-agent-framework.ipynb` - Microsoft Agent Framework（Python使用）
-   - `*-dotnet-agent-framework.ipynb` - Microsoft Agent Framework（.NET使用）
+3. **ノートブックを開いて実行する:**
+   - `*-python-agent-framework.ipynb` - Microsoft Agent Frameworkを使用 (Python)
+   - `*-dotnet-agent-framework.ipynb` - Microsoft Agent Frameworkを使用 (.NET)
 
-### Microsoft Agent Frameworkの利用
+### Microsoft Agent Frameworkの使用
 
-**Microsoft Agent Framework + Azure AI Foundry：**
-- Azureサブスクリプションが必要
-- Agent Service V2用の `AzureAIProjectAgentProvider` を使用（Foundryポータルにエージェントが表示される）
-- 本番環境対応、組み込みの可観測性あり
-- ファイルパターン：`*-python-agent-framework.ipynb`
+**Microsoft Agent FrameworkとMicrosoft Foundry:**
+- Azureサブスクリプションが必要です
+- 使用するもの： `FoundryChatClient` はプロジェクトのResponses API用です。 `as_agent()` はポータルのリソースではなく、インプロセスのエージェントを作成します。
+- 組み込みの可観測性を備え、本番環境で使用可能です
+- ファイルパターン： `*-python-agent-framework.ipynb`
 
 ## テスト手順
 
-このリポジトリは教育用であり、例示コードが中心で自動テストはありません。セットアップや変更を検証するには：
+これは自動テストを備えた本番コードではなく、サンプルコードを収録した教育用リポジトリです。セットアップと変更を確認するには、次の手順に従ってください。
 
 ### 手動テスト
 
-1. **Python環境のテスト：**
+1. **Python環境をテストする:**
    ```bash
-   python --version  # 3.12以上である必要があります
+   python --version  # Should be 3.12+
    pip list | grep -E "(agent-framework|azure-ai|azure-identity)"
    ```
 
-2. **ノートブック実行のテスト：**
+2. **ノートブックの実行をテストする:**
    ```bash
-   # ノートブックをスクリプトに変換して実行（インポートのテスト）
+   # Convert notebook to script and run (tests imports)
    jupyter nbconvert --to script <lesson-folder>/code_samples/<notebook>.ipynb --stdout | python
    ```
 
-3. **環境変数の確認：**
+3. **環境変数を確認する:**
    ```bash
-   python -c "import os; from dotenv import load_dotenv; load_dotenv(); print('✓ GITHUB_TOKEN' if os.getenv('GITHUB_TOKEN') else '✗ GITHUB_TOKEN missing')"
+   python -c "import os; from dotenv import load_dotenv; load_dotenv(); print('✓ AZURE_AI_PROJECT_ENDPOINT' if os.getenv('AZURE_AI_PROJECT_ENDPOINT') else '✗ AZURE_AI_PROJECT_ENDPOINT missing')"
    ```
 
-### 個別ノートブックの実行方法
+### 個別のノートブックの実行
 
-Jupyterでノートブックを開き、セルを順番に実行してください。各ノートブックは自己完結型で、以下を含みます：
+Jupyterでノートブックを開き、セルを順番に実行します。各ノートブックは単体で実行でき、次の内容を含みます。
 - インポート文
 - 設定の読み込み
-- エージェント実装の例
-- マークダウンセルでの期待される出力
+- エージェントの実装例
+- Markdownセル内の期待される出力
+
+### デプロイ済みエージェントのスモークテスト
+
+エージェントをMicrosoft Foundryのホスト型エージェントとしてデプロイするレッスン (01, 04, 05, 16)については、リポジトリにスモークテストのカタログが次の場所に用意されています： `tests/` これらは次のワークフローによって実行されます： `.github/workflows/smoke-test.yml` その際に使用するアクション： [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) 。これはデプロイ後の簡易的なチェックです (エージェントに接続でき、基本的なプロンプトの期待に従うか)。レッスン10と16の評価パイプラインを補完します。次を参照してください： [tests/README.md](./tests/README.md) 。カタログ、レッスン、エージェントの対応関係が記載されています。レッスン17はFoundry Localでローカルに実行され、ホスト型エンドポイントがないため、ノートブックを直接実行して検証します。
 
 ## コードスタイル
 
-### Pythonの慣習
+### Pythonの規約
 
-- **Pythonバージョン**：3.12以上
-- **コードスタイル**：標準的なPython PEP 8に従う
-- **ノートブック**：概念説明のため明快なマークダウンセルを使用
-- **インポート**：標準ライブラリ、サードパーティ、ローカルの順にグループ化
+- **Pythonバージョン**: 3.12+
+- <strong>コードスタイル</strong>: 標準のPython PEP 8規約に従う
+- <strong>ノートブック</strong>: 概念を説明する明確なMarkdownセルを使用する
+- <strong>インポート</strong>: 標準ライブラリ、サードパーティ、ローカルのインポートをグループ分けする
 
-### Jupyterノートブックの慣習
+### Jupyterノートブックの規約
 
-- コードセル前に説明的なマークダウンセルを含める
-- ノートブック内に出力例を追加して参照可能にする
-- レッスンの概念に合うわかりやすい変数名を使用
-- ノートブックの実行順序を線形に保つ（セル 1 → 2 → 3…）
+- コードセルの前に説明的なMarkdownセルを含める
+- 参考用にノートブックに出力例を追加する
+- レッスンの概念に合った明確な変数名を使用する
+- ノートブックの実行順序を一方向に保つ (セル1 → 2 → 3...)
 
 ### ファイル構成
 
@@ -150,163 +155,167 @@ Jupyterでノートブックを開き、セルを順番に実行してくださ�
 
 ### ドキュメントのビルド
 
-本リポジトリはMarkdownでドキュメントを管理：
-- 各レッスンフォルダ内のREADME.mdファイル
-- リポジトリルートのメインREADME.md
+このリポジトリではドキュメントにMarkdownを使用しています。
+- 各レッスンフォルダーのREADME.mdファイル
+- リポジトリのルートにあるメインのREADME.md
 - GitHub Actionsによる自動翻訳システム
 
 ### CI/CDパイプライン
 
-`.github/workflows/` に配置：
+配置場所： `.github/workflows/`:
 
 1. **co-op-translator.yml** - 50以上の言語への自動翻訳
-2. **welcome-issue.yml** - 新規イシュー作成者への歓迎メッセージ
-3. **welcome-pr.yml** - 新規プルリクエスト作成者への歓迎メッセージ
+2. **welcome-issue.yml** - 新しいIssueの作成者を歓迎する
+3. **welcome-pr.yml** - 新しいプルリクエストのコントリビューターを歓迎する
 
 ### デプロイ
 
-教育用リポジトリのためデプロイプロセスはなし。ユーザーは：
-1. リポジトリをフォークまたはクローン
-2. ローカルまたはGitHub Codespacesでノートブックを実行
-3. 例を変更・実験して学習
+これは教育用リポジトリのため、デプロイプロセスはありません。ユーザーは次のように利用します。
+1. リポジトリをフォークまたはクローンする
+2. ローカルまたはGitHub Codespacesでノートブックを実行する
+3. サンプルを変更したり試したりして学ぶ
 
-## プルリクエストガイドライン
+## プルリクエストのガイドライン
 
 ### 提出前に
 
-1. **変更をテスト：**
-   - 関連ノートブックを完全に実行
-   - 全セルがエラーなく実行されることを確認
-   - 出力が適切か検証
+1. **変更をテストする:**
+   - 影響を受けるノートブックを最後まで実行する
+   - すべてのセルがエラーなく実行されることを確認する
+   - 出力が適切であることを確認する
 
-2. **ドキュメントの更新：**
-   - 新概念追加時にはREADME.mdも更新
-   - 複雑なコードにはノートブック内にコメントを追加
-   - マークダウンセルで目的を説明
+2. **ドキュメントの更新:**
+   - 新しい概念を追加する場合はREADME.mdを更新する
+   - 複雑なコードについてはノートブックにコメントを追加する
+   - Markdownセルで目的が説明されていることを確認する
 
-3. **ファイルの変更：**
-   - `.env` ファイルはコミットしない（代わりに `.env.example`）
-   - `venv/` や `__pycache__/` もコミット不要
-   - 概念説明用のノートブック出力は保持
-   - 一時ファイルやバックアップノートブック (`*-backup.ipynb`) は削除
+3. **ファイルの変更:**
+   - コミットを避ける対象： `.env` ファイル (使用するもの： `.env.example`)
+   - コミットしない対象： `venv/` または `__pycache__/` ディレクトリ
+   - 概念の説明に役立つノートブックの出力は残す
+   - 一時ファイルとバックアップ用ノートブックを削除する (`*-backup.ipynb`)
 
-### PRタイトル形式
+### PRタイトルの形式
 
-記述的なタイトルを使う：
-- `[Lesson-XX] <概念> の新しい例を追加`
-- `[Fix] レッスンXX READMEの誤字修正`
-- `[Update] レッスンXX のコードサンプルを改善`
-- `[Docs] セットアップ手順を更新`
+内容がわかるタイトルを使用してください。
+- `[Lesson-XX] Add new example for <concept>`
+- `[Fix] Correct typo in lesson-XX README`
+- `[Update] Improve code sample in lesson-XX`
+- `[Docs] Update setup instructions`
 
 ### 必須チェック
 
-- ノートブックはエラーなく実行できること
-- READMEは明確で正確であること
-- 既存のコードパターンに従うこと
-- 他のレッスンとの整合性を保つこと
+- ノートブックがエラーなく実行されること
+- READMEファイルが明確で正確であること
+- リポジトリ内の既存のコードパターンに従うこと
+- 他のレッスンとの一貫性を保つこと
 
-## 付加情報
+## 補足事項
 
-### よくある問題点
+### よくある落とし穴
 
-1. **Pythonバージョン不一致：**
-   - Python 3.12以上を使用すること
-   - 古いバージョンでは動作しないパッケージがある
-   - `python3 -m venv`でバージョン明示し仮想環境を作成
+1. **Pythonバージョンの不一致:**
+   - Python 3.12以上を使用していることを確認する
+   - 一部のパッケージは古いバージョンでは動作しない場合がある
+   - 使用するもの： `python3 -m venv` 。Pythonのバージョンを明示的に指定する
 
-2. **環境変数：**
-   - `.env.example` から `.env` を作成すること
-   - `.env` は `.gitignore` に含まれておりコミットしない
-   - GitHubトークンは適切な権限が必要
+2. **環境変数:**
+   - 必ず次のファイルを作成する： `.env` 作成元： `.env.example`
+   - コミットしない対象： `.env` ファイル (含まれる場所： `.gitignore`)
+   - 次のコマンドでサインインする： `az login` 。キーを使用しないEntra ID認証のため
 
-3. **パッケージ競合：**
-   - 新規の仮想環境を使用
-   - 個別インストールせず `requirements.txt` からインストール
-   - 一部ノートブックはマークダウンセルで追加パッケージが必要と記載
+3. **パッケージの競合:**
+   - 新しい仮想環境を使用する
+   - インストール元： `requirements.txt` 。個別のパッケージではなくこちらを使用する
+   - 一部のノートブックでは、Markdownセルに記載された追加パッケージが必要になる場合がある
 
-4. **Azureサービス：**
-   - Azure AIサービスは有効なサブスクリプションが必要
-   - 一部機能は地域制限あり
-   - GitHub Modelsは無料枠制限あり
+4. **Azureサービス:**
+   - Azure AIサービスには有効なサブスクリプションが必要
+   - 一部の機能はリージョン固有
+   - Azure OpenAIモデルのデプロイがResponses APIをサポートしていることを確認する
 
-### 学習経路
+### 学習パス
 
 推奨されるレッスンの進め方：
-1. **00-course-setup** - 環境セットアップの開始
-2. **01-intro-to-ai-agents** - AIエージェント基礎理解
-3. **02-explore-agentic-frameworks** - 様々なフレームワークを学ぶ
-4. **03-agentic-design-patterns** - コアデザインパターン
-5. 以降、番号順に進む
+1. **00-course-setup** - ここから環境をセットアップする
+2. **01-intro-to-ai-agents** - AIエージェントの基礎を理解する
+3. **02-explore-agentic-frameworks** - さまざまなフレームワークについて学ぶ
+4. **03-agentic-design-patterns** - 主要な設計パターン
+5. 番号順にレッスンを進める
 
-### フレームワーク選定
+### フレームワークの選択
 
-目的に応じて選択：
-- **すべてのレッスン**：Microsoft Agent Framework (MAF) と `AzureAIProjectAgentProvider`
-- **Azure AI Foundry Agent Service V2** にサーバーサイドでエージェント登録し、Foundryポータルに表示
+目的に応じてフレームワークとランタイムを選択してください。
+- **ほとんどのクラウド向けPythonサンプル**: Microsoft Agent Framework (MAF) で使用するもの： `FoundryChatClient`; `as_agent()` はインプロセスのエージェントを作成します。
+- <strong>例外</strong>: 一部のサンプルはAzure OpenAIを直接呼び出し、レッスン17はFoundry Localを使用します。前提条件は各レッスンのREADMEを確認してください。
+- <strong>サーバー側のプロンプトエージェント</strong> には明示的なエージェントバージョンの作成呼び出しが必要です。フレームワークのコードのホスティングは別のデプロイ手順です。レッスン02と16を参照してください。
 
-### 助けを得るには
+### ヘルプの入手
 
-- [Microsoft Foundry Community Discord](https://aka.ms/ai-agents/discord) に参加
-- 各レッスンREADMEで具体的な案内を確認
-- メインの [README.md](./README.md) でコース全体概要を確認
-- 詳細セットアップは [Course Setup](./00-course-setup/README.md) を参照
+- 参加先： [Microsoft Foundry Community Discord](https://aka.ms/ai-agents/discord)
+- 具体的なガイダンスについては各レッスンのREADMEファイルを確認する
+- コースの概要についてはメインの [README.md](./README.md) を確認する
+- 詳細なセットアップ手順については [コースのセットアップ](./00-course-setup/README.md) を参照する
 
-### コントリビューション
+### コントリビュート
 
-本プロジェクトはオープンな教育プロジェクトです。歓迎する貢献：
+これはオープンな教育プロジェクトです。次のような貢献を歓迎します。
 - コード例の改善
-- タイポや不具合修正
-- コメント追加による説明強化
-- 新レッスンテーマの提案
-- 追加言語への翻訳
+- タイプミスやエラーの修正
+- 説明を明確にするコメントの追加
+- 新しいレッスントピックの提案
+- 新たな言語への翻訳
 
-現在のニーズは [GitHub Issues](https://github.com/microsoft/ai-agents-for-beginners/issues) で確認可能。
+現在必要とされている作業については [GitHub Issues](https://github.com/microsoft/ai-agents-for-beginners/issues) を参照してください。
 
-## プロジェクト固有のコンテキスト
+## プロジェクト固有の情報
 
 ### 多言語対応
 
-本リポジトリは自動翻訳システムを採用：
-- 50言語以上対応
-- `/translations/<lang-code>/` ディレクトリに翻訳ファイル
-- GitHub Actionsのワークフローで翻訳更新管理
-- 英語のソースファイルはリポジトリルートに配置
+このリポジトリでは自動翻訳システムを使用しています。
+- 50以上の言語に対応
+- 翻訳の配置場所： `/translations/<lang-code>/` ディレクトリ
+- GitHub Actionsワークフローが翻訳の更新を処理
+- ソースファイルはリポジトリのルートに英語で配置
 
-### レッスン構成
+### レッスンの構成
 
-各レッスンは次の一貫したパターン：
-1. 動画サムネイルとリンク
-2. レッスン本文（README.md）
-3. 複数フレームワークのコードサンプル
+各レッスンは共通のパターンに従います。
+1. リンク付きの動画サムネイル
+2. 文章によるレッスン内容 (README.md)
+3. 複数のフレームワークを使用したコードサンプル
 4. 学習目標と前提条件
-5. 追加学習リソースのリンク
+5. 追加の学習リソースへのリンク
 
-### コードサンプルの命名規則
+### コードサンプルの命名
 
-形式：`<レッスン番号>-python-agent-framework.ipynb`
-- `01-python-agent-framework.ipynb` - レッスン1、MAF Python版
-- `14-sequential.ipynb` - レッスン14、MAF高度パターン
+形式： `<lesson-number>-python-agent-framework.ipynb`
+- `01-python-agent-framework.ipynb` - レッスン1、MAF Python
+- `14-sequential.ipynb` - レッスン14、MAFの高度なパターン
+- `16-python-agent-framework.ipynb` - レッスン16、本番環境向けカスタマーサポートエージェント
+- `17-local-agent-foundry-local.ipynb` - レッスン17、Foundry LocalとQwenを使用したローカルエージェント
 
-### 特殊ディレクトリ
+### 特殊なディレクトリ
 
-- `translated_images/` - 翻訳用ローカライズ画像
-- `images/` - 英語版画像
-- `.devcontainer/` - VS Code開発コンテナ設定
-- `.github/` - GitHub Actionsワークフローやテンプレート
+- `translated_images/` - 翻訳用にローカライズされた画像
+- `images/` - 英語コンテンツ用の元画像
+- `.devcontainer/` - VS Code開発コンテナーの設定
+- `.github/` - GitHub Actionsのワークフローとテンプレート
 
 ### 依存関係
 
-`requirements.txt`の主なパッケージ：
-- `agent-framework` - Microsoft Agent Framework
-- `a2a-sdk` - エージェント間プロトコルサポート
-- `azure-ai-inference`, `azure-ai-projects` - Azure AIサービス
-- `azure-identity` - Azure認証（AzureCliCredential）
+主要パッケージの取得元： `requirements.txt`:
+- `agent-framework-core`, `agent-framework-foundry`, `agent-framework-openai`, `agent-framework-orchestrations` - Microsoft Agent Frameworkとコースの統合機能
+- `azure-ai-projects` - Microsoft Foundryプロジェクトとエージェントバージョン
+- `azure-identity` - Azure認証 (AzureCliCredential)
 - `azure-search-documents` - Azure AI Search統合
-- `mcp[cli]` - モデルコンテキストプロトコルサポート
+- `mcp[cli]` - Model Context Protocolのサポート
+
+オプションのリモートA2Aクライアントが使用するもの： `agent-framework-a2a` および `a2a-sdk`。これらは別途バージョンが固定されています。固定先： `11-agentic-protocols/code_samples/requirements-a2a.txt`.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免責事項**：  
-本書類はAI翻訳サービス[Co-op Translator](https://github.com/Azure/co-op-translator)を使用して翻訳されました。正確性の確保に努めておりますが、自動翻訳には誤りや不正確な表現が含まれる可能性があります。正式な情報源としては、原文の言語版を参照してください。重要な内容については、専門の人間翻訳を推奨いたします。本翻訳の利用により生じた誤解や解釈の相違に関して、当方は一切の責任を負いかねます。
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

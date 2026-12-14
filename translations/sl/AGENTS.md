@@ -2,41 +2,41 @@
 
 ## Pregled projekta
 
-Ta repozitorij vsebuje "AI Agente za začetnike" - celovit izobraževalni tečaj, ki poučuje vse, kar je potrebno za izdelavo AI agentov. Tečaj vsebuje več kot 15 lekcij, ki zajemajo osnove, vzorce načrtovanja, ogrodja in produkcijsko nameščanje AI agentov.
+Ta repozitorij vsebuje »AI Agents for Beginners« – celovit izobraževalni tečaj o vsem, kar je potrebno za izdelavo agentov UI. Tečaj obsega 18 lekcij (oštevilčenih od 00 do 18) ki pokrivajo osnove, načrtovalske vzorce, ogrodja, uvajanje v produkcijo, lokalne/agente v napravah in varnost agentov UI.
 
 **Ključne tehnologije:**
 - Python 3.12+
-- Jupyter zapiski za interaktivno učenje
-- AI ogrodja: Microsoft Agent Framework (MAF)
-- Azure AI storitve: Microsoft Foundry, Azure AI Foundry Agent Service V2
+- Zvezki Jupyter za interaktivno učenje
+- Ogrodja UI: Microsoft Agent Framework (MAF)
+- Oblačna platforma: Microsoft Foundry in Microsoft Foundry Agent Service
 
 **Arhitektura:**
-- Struktura na osnovi lekcij (imeniki 00-15+)
-- Vsaka lekcija vsebuje: README dokumentacijo, vzorce kode (Jupyter zvezke) in slike
-- Večjezikovna podpora prek avtomatiziranega sistema prevajanja
-- Ena Python zvezka na lekcijo, ki uporablja Microsoft Agent Framework
+- Struktura po lekcijah (imeniki 00–18)
+- Vsaka lekcija vsebuje: dokumentacijo README, primere kode (zvezke Jupyter)in slike
+- Večjezična podpora prek avtomatiziranega sistema prevajanja
+- Zvezki Python v lekcijah, ki za primere v oblaku večinoma uporabljajo Microsoft Agent Framework, z izjemami za posamezne ponudnike in lokalna izvajalna okolja
 
-## Ukazi za namestitev
+## Ukazi za nastavitev
 
-### Zahteve
+### Predpogoji
 - Python 3.12 ali novejši
-- Azure naročnina (za Azure AI Foundry)
-- Azure CLI nameščen in prijavljen (`az login`)
+- Naročnina na Azure (za Microsoft Foundry)
+- Nameščen Azure CLI z opravljeno avtentikacijo (`az login`)
 
-### Začetna namestitev
+### Začetna nastavitev
 
-1. **Klonirajte ali forknite repozitorij:**
+1. **Klonirajte repozitorij ali ustvarite njegovo razcepko:**
    ```bash
    gh repo fork microsoft/ai-agents-for-beginners --clone
-   # ALI
+   # OR
    git clone https://github.com/microsoft/ai-agents-for-beginners.git
    cd ai-agents-for-beginners
    ```
 
-2. **Ustvarite in aktivirajte Python virtualno okolje:**
+2. **Ustvarite in aktivirajte navidezno okolje Python:**
    ```bash
    python3 -m venv venv
-   source venv/bin/activate  # Na Windows: venv\Scripts\activate
+   source venv/bin/activate  # On Windows: venv\Scripts\activate
    ```
 
 3. **Namestite odvisnosti:**
@@ -47,92 +47,97 @@ Ta repozitorij vsebuje "AI Agente za začetnike" - celovit izobraževalni tečaj
 4. **Nastavite okoljske spremenljivke:**
    ```bash
    cp .env.example .env
-   # Uredite .env z vašimi API ključi in končnimi točkami
+   # Add the endpoints and deployment names needed by the sample you are running.
+   # Add API keys only for samples that explicitly use key-based authentication.
    ```
 
-### Potrebne okoljske spremenljivke
+### Zahtevane okoljske spremenljivke
 
-Za **Azure AI Foundry** (obvezno):
-- `AZURE_AI_PROJECT_ENDPOINT` - končna točka projekta Azure AI Foundry
-- `AZURE_AI_MODEL_DEPLOYMENT_NAME` - ime uvajanja modela (npr. gpt-4o)
+Za **Microsoft Foundry** (obvezno):
+- `AZURE_AI_PROJECT_ENDPOINT` - končna točka projekta Microsoft Foundry
+- `AZURE_AI_MODEL_DEPLOYMENT_NAME` - ime uvedenega modela (npr. gpt-5-mini)
 
-Za **Azure AI Search** (Lekcija 05 - RAG):
-- `AZURE_SEARCH_SERVICE_ENDPOINT` - končna točka Azure AI Search
-- `AZURE_SEARCH_API_KEY` - ključ API za Azure AI Search
+Za **izbirno integracijo iskanja v lekciji 16**:
+- `AZURE_SEARCH_SERVICE_ENDPOINT` - končna točka storitve Foundry IQ (Azure AI Search) za dostop do storitve
+- `AZURE_SEARCH_API_KEY` - ključ za poizvedovanje po obstoječem indeksu. Zvezek Python v lekciji 05 uporablja podatke v pomnilniku.
 
-Avtentikacija: Zaženite `az login` pred zagonom zvezkov (uporablja `AzureCliCredential`).
+Avtentikacija: zaženite `az login` pred zagonom zvezkov (uporablja `AzureCliCredential`).
 
-## Razvojni potek dela
+## Potek razvoja
 
-### Zagon Jupyter zvezkov
+### Zagon zvezkov Jupyter
 
-Vsaka lekcija vsebuje več Jupyter zvezkov za različna ogrodja:
+Vsaka lekcija vsebuje več zvezkov Jupyter za različna ogrodja:
 
 1. **Zaženite Jupyter:**
    ```bash
    jupyter notebook
    ```
 
-2. **Pojdite v imenik lekcije** (npr. `01-intro-to-ai-agents/code_samples/`)
+2. **Pomaknite se v imenik lekcije** (npr. `01-intro-to-ai-agents/code_samples/`)
 
 3. **Odprite in zaženite zvezke:**
-   - `*-python-agent-framework.ipynb` - uporaba Microsoft Agent Framework (Python)
-   - `*-dotnet-agent-framework.ipynb` - uporaba Microsoft Agent Framework (.NET)
+   - `*-python-agent-framework.ipynb` - uporablja Microsoft Agent Framework (Python)
+   - `*-dotnet-agent-framework.ipynb` - uporablja Microsoft Agent Framework (.NET)
 
 ### Delo z Microsoft Agent Framework
 
-**Microsoft Agent Framework + Azure AI Foundry:**
-- Zahteva Azure naročnino
-- Uporablja `AzureAIProjectAgentProvider` za Agent Service V2 (agenti vidni v Foundry portalu)
-- Pripravljen za produkcijo z vgrajeno opaznostjo
+**Microsoft Agent Framework + Microsoft Foundry:**
+- Zahteva naročnino na Azure
+- Uporablja `FoundryChatClient` za projektni API Responses; `as_agent()` ustvari agenta znotraj procesa, ne vira na portalu.
+- Pripravljeno za produkcijo z vgrajeno opazljivostjo
 - Vzorec imen datotek: `*-python-agent-framework.ipynb`
 
 ## Navodila za testiranje
 
-To je izobraževalni repozitorij z vzorčno kodo, ne produkcijska koda z avtomatiziranimi testi. Za preverjanje nastavitve in sprememb:
+To je izobraževalni repozitorij s primeri kode, ne produkcijska koda z avtomatiziranimi testi. Nastavitev in spremembe preverite tako:
 
 ### Ročno testiranje
 
-1. **Testirajte Python okolje:**
+1. **Preizkusite okolje Python:**
    ```bash
-   python --version  # Mora biti 3.12+
+   python --version  # Should be 3.12+
    pip list | grep -E "(agent-framework|azure-ai|azure-identity)"
    ```
 
-2. **Testirajte zagon zvezkov:**
+2. **Preizkusite izvajanje zvezkov:**
    ```bash
-   # Pretvori zvezek v skripto in zaženi (preizkusi uvoze)
+   # Convert notebook to script and run (tests imports)
    jupyter nbconvert --to script <lesson-folder>/code_samples/<notebook>.ipynb --stdout | python
    ```
 
 3. **Preverite okoljske spremenljivke:**
    ```bash
-   python -c "import os; from dotenv import load_dotenv; load_dotenv(); print('✓ GITHUB_TOKEN' if os.getenv('GITHUB_TOKEN') else '✗ GITHUB_TOKEN missing')"
+   python -c "import os; from dotenv import load_dotenv; load_dotenv(); print('✓ AZURE_AI_PROJECT_ENDPOINT' if os.getenv('AZURE_AI_PROJECT_ENDPOINT') else '✗ AZURE_AI_PROJECT_ENDPOINT missing')"
    ```
 
 ### Zagon posameznih zvezkov
 
-Odprite zvezke v Jupyterju in izvršite celice zaporedoma. Vsak zvezek je samostojen ter vsebuje:
-- Ukaze za uvoz
-- Naložitev konfiguracije
-- Primeri implementacije agentov
-- Pričakovani izhod v markdown celicah
+Odprite zvezke v Jupyterju in zaporedoma izvedite celice. Vsak zvezek je samostojen in vsebuje:
+- Stavke za uvoz
+- Nalaganje konfiguracije
+- Primere implementacij agentov
+- Pričakovane izhode v celicah Markdown
+
+### Osnovno preverjanje uvedenih agentov
+
+Za lekcije, v katerih je agent uveden kot gostovani agent Microsoft Foundry (01, 04, 05, 16), repozitorij vsebuje kataloge osnovnih testov v `tests/` ki jih izvaja potek dela `.github/workflows/smoke-test.yml` prek dejanja [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) . Ti testi so lahkotno preverjanje po uvedbi (ali je agent dosegljiv in ali sledi osnovnim pričakovanjem glede pozivov?)in dopolnjujejo cevovod za evalvacijo v lekcijah 10 in 16. Glejte [tests/README.md](./tests/README.md) za preslikavo med katalogi, lekcijami in agenti. Lekcija 17 se izvaja lokalno s Foundry Local in nima gostovane končne točke, zato jo preverimo z neposrednim zagonom zvezka.
 
 ## Slog kode
 
-### Python konvencije
+### Pravila za Python
 
-- **Python različica**: 3.12+
-- **Slog kode**: Sledite standardnim Python PEP 8 konvencijam
-- **Zvezki**: Uporabljajte jasne markdown celice za razlago pojmov
-- **Uvozi**: Združite standardno knjižnico, tretje osebe in lokalne uvoze
+- **Različica Pythona**: 3.12+
+- **Slog kode**: Upoštevajte standardna pravila Python PEP 8
+- **Zvezki**: Uporabljajte jasne celice Markdown za razlago konceptov
+- **Uvozi**: Uvoze združite po skupinah: standardna knjižnica, knjižnice tretjih oseb, lokalni uvozi
 
-### Konvencije za Jupyter zvezke
+### Pravila za zvezke Jupyter
 
-- Vključite opisne markdown celice pred kodnimi celicami
-- Dodajte primere izhoda v zvezkih za referenco
+- Pred celice s kodo vključite opisne celice Markdown
+- Za referenco v zvezke dodajte primere izhodov
 - Uporabljajte jasna imena spremenljivk, ki ustrezajo konceptom lekcije
-- Ohranite linearni vrstni red izvrševanja zvezka (celica 1 → 2 → 3...)
+- Ohranite linearni vrstni red izvajanja zvezka (celica 1 → 2 → 3...)
 
 ### Organizacija datotek
 
@@ -146,167 +151,171 @@ Odprite zvezke v Jupyterju in izvršite celice zaporedoma. Vsak zvezek je samost
     └── *.png
 ```
 
-## Gradnja in nameščanje
+## Gradnja in uvajanje
 
 ### Gradnja dokumentacije
 
-Ta repozitorij uporablja Markdown za dokumentacijo:
-- README.md datoteke v vsakem imeniku lekcije
-- Glavni README.md v korenu repozitorija
-- Avtomatiziran sistem prevajanja preko GitHub Actions
+Ta repozitorij za dokumentacijo uporablja Markdown:
+- Datoteke README.md v mapi vsake lekcije
+- Glavni README.md v korenskem imeniku repozitorija
+- Avtomatiziran sistem prevajanja prek GitHub Actions
 
-### CI/CD cevovod
+### CI/cevovod CD
 
-Nahaja se v `.github/workflows/`:
+Na voljo v `.github/workflows/`:
 
-1. **co-op-translator.yml** - Samodejno prevajanje v več kot 50 jezikov
-2. **welcome-issue.yml** - Pozdravlja nove ustvarjalce težav
-3. **welcome-pr.yml** - Pozdravlja nove sodelujoče pri pull zahtevah
+1. **co-op-translator.yml** - samodejno prevajanje v več kot 50 jezikov
+2. **welcome-issue.yml** - pozdravi nove prijavitelje težav
+3. **welcome-pr.yml** - pozdravi nove sodelavce s predlogi za združitev
 
-### Nameščanje
+### Uvajanje
 
-To je izobraževalni repozitorij - brez postopka nameščanja. Uporabniki:
-1. Forlkajo ali klonirajo repozitorij
-2. Zaženejo zvezke lokalno ali v GitHub Codespaces
-3. Se učijo z modificiranjem in eksperimentiranjem z vzorci
+To je izobraževalni repozitorij – postopka uvajanja ni. Uporabniki:
+1. Ustvarijo razcepko repozitorija ali ga klonirajo
+2. Zvezke izvajajo lokalno ali v GitHub Codespaces
+3. Se učijo s spreminjanjem primerov in eksperimentiranjem z njimi
 
-## Smernice za pull zahteve
+## Smernice za predloge za združitev
 
 ### Pred oddajo
 
-1. **Testirajte svoje spremembe:**
-   - Celovito zaženite prizadete zvezke
-   - Preverite, da se vse celice izvršijo brez napak
+1. **Preizkusite spremembe:**
+   - V celoti zaženite zvezke, na katere vplivajo spremembe
+   - Preverite, ali se vse celice izvedejo brez napak
    - Preverite, ali so izhodi ustrezni
 
 2. **Posodobitve dokumentacije:**
-   - Posodobite README.md, če dodajate nove koncepte
-   - Dodajte komentarje v zvezke za kompleksno kodo
-   - Prepričajte se, da markdown celice pojasnjujejo namen
+   - Ob dodajanju novih konceptov posodobite README.md
+   - V zvezke dodajte komentarje za zapleteno kodo
+   - Poskrbite, da celice Markdown pojasnjujejo namen
 
 3. **Spremembe datotek:**
-   - Ne dodajajte `.env` datotek (uporabite `.env.example`)
-   - Ne vlagajte imenikov `venv/` ali `__pycache__/`
-   - Ohranite izhode zvezkov, če prikazujejo koncepte
+   - Ne vključujte datotek `.env` v objave (uporabite `.env.example`)
+   - Ne vključujte imenikov `venv/` ali `__pycache__/` v objave
+   - Ohranite izhode zvezkov, kadar prikazujejo koncepte
    - Odstranite začasne datoteke in varnostne kopije zvezkov (`*-backup.ipynb`)
 
-### Format naslova PR
+### Oblika naslova predloga za združitev
 
 Uporabljajte opisne naslove:
-- `[Lesson-XX] Dodaj nov primer za <koncept>`
-- `[Fix] Popravi napako v lesson-XX README`
-- `[Update] Izboljšaj vzorec kode v lesson-XX`
-- `[Docs] Posodobi namestitvena navodila`
+- `[Lesson-XX] Add new example for <concept>`
+- `[Fix] Correct typo in lesson-XX README`
+- `[Update] Improve code sample in lesson-XX`
+- `[Docs] Update setup instructions`
 
-### Potrebne kontrole
+### Zahtevana preverjanja
 
-- Zvezki se morajo izvršiti brez napak
-- README datoteke morajo biti jasne in natančne
-- Sledite obstoječim vzorcem kode v repozitoriju
-- Ohranjajte skladnost z ostalimi lekcijami
+- Zvezki se morajo izvesti brez napak
+- Datoteke README morajo biti jasne in točne
+- Upoštevajte obstoječe vzorce kode v repozitoriju
+- Ohranite skladnost z drugimi lekcijami
 
 ## Dodatne opombe
 
-### Pogoste težave
+### Pogoste pasti
 
-1. **Neujemanje verzije Python:**
+1. **Neustrezna različica Pythona:**
    - Prepričajte se, da uporabljate Python 3.12+
-   - Nekateri paketi ne delujejo z starejšimi verzijami
-   - Za eksplicitno določitev verzije uporabite `python3 -m venv`
+   - Nekateri paketi morda ne delujejo s starejšimi različicami
+   - Uporabite `python3 -m venv` za izrecno določitev različice Pythona
 
 2. **Okoljske spremenljivke:**
    - Vedno ustvarite `.env` iz `.env.example`
-   - Ne vlagajte `.env` datoteke (je v `.gitignore`)
-   - GitHub token zahteva ustrezna dovoljenja
+   - Ne vključujte `.env` v objave (navedena je v `.gitignore`)
+   - Prijavite se z `az login` za avtentikacijo Entra ID brez ključa
 
-3. **Konflikti paketov:**
-   - Uporabite novo virtualno okolje
-   - Namestite pakete iz `requirements.txt`, ne posameznih
-   - Nekateri zvezki potrebujejo dodatne pakete, omenjene v markdown celicah
+3. **Spori med paketi:**
+   - Uporabite novo navidezno okolje
+   - Namestite pakete iz `requirements.txt` namesto posamično
+   - Nekateri zvezki morda zahtevajo dodatne pakete, navedene v njihovih celicah Markdown
 
-4. **Azure storitve:**
-   - Za Azure AI storitve je potrebna aktivna naročnina
-   - Nekatere funkcije so omejene na določene regije
-   - Brezplačni nivo ima omejitve za GitHub modele
+4. **Storitve Azure:**
+   - Storitve Azure AI zahtevajo aktivno naročnino
+   - Nekatere funkcije so na voljo le v določenih regijah
+   - Prepričajte se, da vaš uvedeni model Azure OpenAI podpira API Responses
 
-### Pot učenja
+### Učna pot
 
-Priporočeno vrstno učenje preko lekcij:
-1. **00-course-setup** - Začnite tukaj s pripravo okolja
-2. **01-intro-to-ai-agents** - Spoznajte osnove AI agentov
-3. **02-explore-agentic-frameworks** - Spoznajte različna ogrodja
-4. **03-agentic-design-patterns** - Osnovni vzorci načrtovanja
-5. Nadaljujte zaporedno s številčenimi lekcijami
+Priporočeni vrstni red lekcij:
+1. **00-course-setup** - začnite tukaj z nastavitvijo okolja
+2. **01-intro-to-ai-agents** - spoznajte osnove agentov UI
+3. **02-explore-agentic-frameworks** - spoznajte različna ogrodja
+4. **03-agentic-design-patterns** - osnovni načrtovalski vzorci
+5. Nadaljujte po oštevilčenih lekcijah v zaporedju
 
 ### Izbira ogrodja
 
-Izberite ogrodje glede na cilje:
-- **Vse lekcije**: Microsoft Agent Framework (MAF) z `AzureAIProjectAgentProvider`
-- **Agenti se registrirajo na strežniški strani** v Azure AI Foundry Agent Service V2 in so vidni v Foundry portalu
+Ogrodje in izvajalno okolje izberite glede na svoje cilje:
+- **Večina primerov Python v oblaku**: Microsoft Agent Framework (MAF) z `FoundryChatClient`; `as_agent()` ustvari agenta znotraj procesa.
+- **Izjeme**: Nekateri primeri neposredno kličejo Azure OpenAI, lekcija 17 pa uporablja Foundry Local. Predpogoje preverite v datoteki README posamezne lekcije.
+- **Agenti s pozivi na strežniški strani** zahtevajo izrecen klic za ustvarjanje različice agenta. Gostovanje kode ogrodja je ločen korak uvajanja; glejte lekciji 02 in 16.
 
-### Kako dobiti pomoč
+### Pomoč
 
-- Pridružite se [Microsoft Foundry Community Discord](https://aka.ms/ai-agents/discord)
-- Preverite README datoteke lekcij za posebna navodila
-- Oglejte si glavni [README.md](./README.md) za pregled tečaja
-- Raziščite [Course Setup](./00-course-setup/README.md) za podrobna namestitvena navodila
+- Pridružite se skupnosti [Microsoft Foundry Community Discord](https://aka.ms/ai-agents/discord)
+- Za posebna navodila preglejte datoteke README posameznih lekcij
+- Za pregled tečaja preverite glavno datoteko [README.md](./README.md) v repozitoriju
+- Za podrobna navodila glejte [Nastavitev tečaja](./00-course-setup/README.md) in sledite postopku nastavitve
 
 ### Prispevanje
 
 To je odprt izobraževalni projekt. Prispevki so dobrodošli:
 - Izboljšajte primere kode
-- Popravite pravopisne napake ali napake
-- Dodajte pojasnjujoče komentarje
-- Predlagajte nove teme lekcij
-- Prevedite v dodatne jezike
+- Popravite tipkarske ali druge napake
+- Dodajte pojasnjevalne komentarje
+- Predlagajte nove teme za lekcije
+- Prevajajte v dodatne jezike
 
-Oglejte si [GitHub Issues](https://github.com/microsoft/ai-agents-for-beginners/issues) za trenutne potrebe.
+Za trenutne potrebe glejte [GitHub Issues](https://github.com/microsoft/ai-agents-for-beginners/issues) v repozitoriju.
 
-## Kontekst specifičen za projekt
+## Posebnosti projekta
 
-### Večjezikovna podpora
+### Večjezična podpora
 
 Ta repozitorij uporablja avtomatiziran sistem prevajanja:
-- Podpora za več kot 50 jezikov
-- Prevedene datoteke v imenikih `/translations/<lang-code>/`
-- GitHub Actions workflow upravlja posodobitve prevodov
-- Izvorne datoteke so v angleščini v korenu repozitorija
+- Podprtih je več kot 50 jezikov
+- Prevodi so v imenikih `/translations/<lang-code>/` v repozitoriju
+- Potek dela GitHub Actions skrbi za posodobitve prevodov
+- Izvorne datoteke so v angleščini v korenskem imeniku repozitorija
 
 ### Struktura lekcij
 
-Vsaka lekcija sledi doslednemu vzorcu:
-1. Sličica videa s povezavo
+Vsaka lekcija sledi enotnemu vzorcu:
+1. Sličica videoposnetka s povezavo
 2. Pisna vsebina lekcije (README.md)
-3. Vzorci kode v več ogrodjih
-4. Cilji učenja in predpogoji
-5. Dodatni učni viri s povezavami
+3. Primeri kode v več ogrodjih
+4. Učni cilji in predpogoji
+5. Povezave do dodatnih učnih virov
 
-### Imena vzorcev kode
+### Poimenovanje primerov kode
 
-Format: `<lesson-number>-python-agent-framework.ipynb`
-- `01-python-agent-framework.ipynb` - Lekcija 1, MAF Python
-- `14-sequential.ipynb` - Lekcija 14, MAF napredni vzorci
+Oblika: `<lesson-number>-python-agent-framework.ipynb`
+- `01-python-agent-framework.ipynb` - lekcija 1, MAF Python
+- `14-sequential.ipynb` - lekcija 14, napredni vzorci MAF
+- `16-python-agent-framework.ipynb` - lekcija 16, produkcijski agent za podporo strankam
+- `17-local-agent-foundry-local.ipynb` - lekcija 17, lokalni agent s Foundry Local + Qwen
 
 ### Posebni imeniki
 
-- `translated_images/` - Lokalizirane slike za prevode
-- `images/` - Izvirne slike za angleško vsebino
-- `.devcontainer/` - Konfiguracija razvojnega kontejnerja za VS Code
-- `.github/` - GitHub Actions workflow-i in predloge
+- `translated_images/` - lokalizirane slike za prevode
+- `images/` - izvirne slike za angleško vsebino
+- `.devcontainer/` - konfiguracija razvojnega vsebnika VS Code
+- `.github/` - poteki dela in predloge GitHub Actions
 
 ### Odvisnosti
 
 Ključni paketi iz `requirements.txt`:
-- `agent-framework` - Microsoft Agent Framework
-- `a2a-sdk` - Podpora za Agent-to-Agent protokol
-- `azure-ai-inference`, `azure-ai-projects` - Azure AI storitve
-- `azure-identity` - Azure avtentikacija (AzureCliCredential)
-- `azure-search-documents` - Integracija Azure AI Search
-- `mcp[cli]` - Podpora za Model Context Protocol
+- `agent-framework-core`, `agent-framework-foundry`, `agent-framework-openai`, `agent-framework-orchestrations` - Microsoft Agent Framework in integracije tečaja
+- `azure-ai-projects` - projekti Microsoft Foundry in različice agentov
+- `azure-identity` - avtentikacija Azure (AzureCliCredential)
+- `azure-search-documents` - integracija Azure AI Search
+- `mcp[cli]` - podpora za Model Context Protocol
+
+Izbirni oddaljeni odjemalci A2A uporabljajo `agent-framework-a2a` in `a2a-sdk`, katerih različici sta ločeno določeni v `11-agentic-protocols/code_samples/requirements-a2a.txt`.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Opozorilo**:
-Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas opozarjamo, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvorni jezik je treba upoštevati kot avtoritativni vir. Za kritične informacije priporočamo strokovni prevod s strani človeškega prevajalca. Nismo odgovorni za morebitne napačne interpretacije ali nesporazume, ki izhajajo iz uporabe tega prevoda.
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

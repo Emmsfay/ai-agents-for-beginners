@@ -1,69 +1,74 @@
-# 🌍 使用 Microsoft Agent Framework (.NET) 的 AI 旅行代理
+# 🌍 使用 Microsoft Agent Framework 建立 AI 旅遊代理 (.NET)
 
-## 📋 情境概述
+## 📋 情境概覽
 
-此範例展示如何使用 Microsoft Agent Framework for .NET 建立一個智能旅行規劃代理。該代理可以自動生成個性化的全球隨機目的地一日遊行程。
+此範例示範如何使用 Microsoft Agent Framework for .NET，建立智能旅遊規劃代理。此代理可自動為全球各地的隨機目的地，制定個人化的一日遊行程。
 
 ### 主要功能：
 
-- 🎲 **隨機目的地選擇**：使用自定義工具挑選度假地點
-- 🗺️ **智能旅行規劃**：創建詳細的每日行程
-- 🔄 **即時串流**：支持即時和串流回應
-- 🛠️ **自定義工具整合**：展示如何擴展代理功能
+- 🎲 <strong>隨機選擇目的地</strong>: 使用自訂工具挑選度假地點
+- 🗺️ <strong>智能行程規劃</strong>: 制定詳細的逐日行程
+- 🔄 <strong>即時串流</strong>: 支援即時回應及串流回應
+- 🛠️ <strong>自訂工具整合</strong>: 示範如何擴展代理的功能
 
 ## 🔧 技術架構
 
 ### 核心技術
 
-- **Microsoft Agent Framework**：最新的 .NET 實現，用於開發 AI 代理
-- **GitHub Models 整合**：使用 GitHub 的 AI 模型推理服務
-- **OpenAI API 兼容性**：利用 OpenAI 客戶端庫和自定義端點
-- **安全配置**：基於環境的 API 密鑰管理
+- **Microsoft Agent Framework**: 用於 AI 代理開發的最新 .NET 實作
+- **Microsoft Foundry (Responses API)**: 使用 Microsoft Foundry Responses API 執行模型推論
+- **Azure Identity**: 透過以下方式安全登入： `AzureCliCredential` (`az login`)
+- <strong>安全設定</strong>: 以環境為本的端點管理
 
-### 主要組件
+### 主要元件
 
-1. **AIAgent**：主要的代理協調器，負責處理對話流程
-2. **自定義工具**：代理可使用的 `GetRandomDestination()` 函數
-3. **聊天客戶端**：基於 GitHub Models 的對話介面
-4. **串流支持**：即時回應生成功能
+1. **AIAgent**: 負責處理對話流程的主要代理協調器
+2. <strong>自訂工具</strong>: `GetRandomDestination()` 代理可使用的 function
+3. **Responses 用戶端**: 以 Microsoft Foundry Responses 為本的對話介面
+4. <strong>串流支援</strong>: 即時回應生成能力
 
 ### 整合模式
 
 ```mermaid
 graph LR
     A[User Request] --> B[AI Agent]
-    B --> C[GitHub Models API]
+    B --> C[Microsoft Foundry (Responses API)]
     B --> D[GetRandomDestination Tool]
     C --> E[Travel Itinerary]
     D --> E
 ```
 
-## 🚀 快速入門
+## 🚀 開始使用
+
+此範例中的代理會在處理程序內執行。它們會呼叫專案的 Responses API 進行模型推論；它們並非在 Foundry 中註冊的代理版本。固定版本的 SDK 套件將部分 Responses 和工具類型標示為實驗性功能；範例會明確啟用相關診斷。
 
 ### 先決條件
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) 或更高版本
-- [GitHub Models API 訪問令牌](https://docs.github.com/github-models/github-models-at-scale/using-your-own-api-keys-in-github-models)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) 或以上版本
+- 一個 [Azure 訂用帳戶](https://azure.microsoft.com/free/) 內含 Microsoft Foundry 專案及支援 Responses 的模型部署
+- 透過 [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) 登入並使用 `az login`
 
-### 所需環境變數
+### 必要環境變數
 
 ```bash
 # zsh/bash
-export GH_TOKEN=<your_github_token>
-export GH_ENDPOINT=https://models.github.ai/inference
-export GH_MODEL_ID=openai/gpt-5-mini
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ```powershell
 # PowerShell
-$env:GH_TOKEN = "<your_github_token>"
-$env:GH_ENDPOINT = "https://models.github.ai/inference"
-$env:GH_MODEL_ID = "openai/gpt-5-mini"
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
-### 範例代碼
+### 範例程式碼
 
-要運行代碼範例，
+如要執行程式碼範例，
 
 ```bash
 # zsh/bash
@@ -71,118 +76,31 @@ chmod +x ./01-dotnet-agent-framework.cs
 ./01-dotnet-agent-framework.cs
 ```
 
-或者使用 dotnet CLI：
+或使用 dotnet CLI：
 
 ```bash
 dotnet run ./01-dotnet-agent-framework.cs
 ```
 
-查看 [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) 以獲取完整代碼。
+請參閱 [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) 以取得完整程式碼。
 
-```csharp
-#!/usr/bin/dotnet run
+## 🎓 重點摘要
 
-#:package Microsoft.Extensions.AI@9.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
+1. <strong>代理架構</strong>: Microsoft Agent Framework 提供清晰且具型別安全的方式，讓你在 .NET 中建立 AI 代理
+2. <strong>工具整合</strong>: 加上 `[Description]` 屬性的函式會成為代理可使用的工具
+3. <strong>設定管理</strong>: 環境變數和安全認證處理遵循 .NET 最佳做法
+4. **Microsoft Foundry Responses API**: 代理透過 Azure.AI.Projects SDK 使用 Microsoft Foundry Responses API
 
-using System.ClientModel;
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using OpenAI;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Extract configuration from environment variables
-// Retrieve the GitHub Models API endpoint, defaults to https://models.github.ai/inference if not specified
-// Retrieve the model ID, defaults to openai/gpt-5-mini if not specified
-// Retrieve the GitHub token for authentication, throws exception if not specified
-var github_endpoint = Environment.GetEnvironmentVariable("GH_ENDPOINT") ?? "https://models.github.ai/inference";
-var github_model_id = Environment.GetEnvironmentVariable("GH_MODEL_ID") ?? "openai/gpt-5-mini";
-var github_token = Environment.GetEnvironmentVariable("GH_TOKEN") ?? throw new InvalidOperationException("GH_TOKEN is not set.");
-
-// Configure OpenAI Client Options
-// Create configuration options to point to GitHub Models endpoint
-// This redirects OpenAI client calls to GitHub's model inference service
-var openAIOptions = new OpenAIClientOptions()
-{
-    Endpoint = new Uri(github_endpoint)
-};
-
-// Initialize OpenAI Client with GitHub Models Configuration
-// Create OpenAI client using GitHub token for authentication
-// Configure it to use GitHub Models endpoint instead of OpenAI directly
-var openAIClient = new OpenAIClient(new ApiKeyCredential(github_token), openAIOptions);
-
-// Create AI Agent with Travel Planning Capabilities
-// Initialize OpenAI client, get chat client for specified model, and create AI agent
-// Configure agent with travel planning instructions and random destination tool
-// The agent can now plan trips using the GetRandomDestination function
-AIAgent agent = openAIClient
-    .GetChatClient(github_model_id)
-    .CreateAIAgent(
-        instructions: "You are a helpful AI Agent that can help plan vacations for customers at random destinations",
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Execute Agent: Plan a Day Trip
-// Run the agent with streaming enabled for real-time response display
-// Shows the agent's thinking and response as it generates the content
-// Provides better user experience with immediate feedback
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip"))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
-
-## 🎓 主要收穫
-
-1. **代理架構**：Microsoft Agent Framework 提供了一種清晰且類型安全的方法來構建 .NET 中的 AI 代理
-2. **工具整合**：帶有 `[Description]` 屬性的函數會成為代理可用的工具
-3. **配置管理**：環境變數和安全憑證處理遵循 .NET 的最佳實踐
-4. **OpenAI 兼容性**：GitHub Models 整合可通過 OpenAI 兼容的 API 無縫運作
-
-## 🔗 其他資源
+## 🔗 延伸資源
 
 - [Microsoft Agent Framework 文件](https://learn.microsoft.com/agent-framework)
-- [GitHub Models 市場](https://github.com/marketplace?type=models)
+- [Microsoft Foundry SDK](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [.NET 單文件應用](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [.NET 單檔應用程式](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免責聲明**：  
-此文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。應以原文文件為權威來源。如涉及關鍵資訊，建議尋求專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或誤釋不承擔責任。
+**免責聲明**：
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

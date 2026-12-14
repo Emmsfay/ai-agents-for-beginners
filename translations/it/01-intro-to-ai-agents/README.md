@@ -1,113 +1,145 @@
-[![Introduzione agli Agenti AI](../../../translated_images/it/lesson-1-thumbnail.d21b2c34b32d35bb.webp)](https://youtu.be/3zgm60bXmQk?si=QA4CW2-cmul5kk3D)
+[![Introduzione agli agenti IA](../../../translated_images/it/lesson-1-thumbnail.d21b2c34b32d35bb.webp)](https://youtu.be/3zgm60bXmQk?si=QA4CW2-cmul5kk3D)
 
-> _(Fai clic sull'immagine sopra per guardare il video di questa lezione)_
+> _(Fai clic sull'immagine qui sopra per guardare il video di questa lezione)_
 
+# Introduzione agli agenti IA e ai casi d'uso degli agenti
 
-# Introduzione agli Agenti AI e Casi d'Uso degli Agenti
+Benvenuto al corso **Agenti IA per principianti**! Questo corso ti fornisce le conoscenze fondamentali — e codice funzionante — per iniziare a creare agenti IA da zero.
 
-Benvenuti al corso "AI Agents for Beginners"! Questo corso fornisce conoscenze fondamentali ed esempi applicati per la creazione di Agenti AI.
+Vieni a salutarci nella <a href="https://discord.gg/kzRShWzttr" target="_blank">community Azure AI su Discord</a> — è piena di studenti e sviluppatori IA pronti a rispondere alle tue domande.
 
-Unisciti alla <a href="https://discord.gg/kzRShWzttr" target="_blank">Community Discord di Azure AI</a> per incontrare altri studenti e costruttori di Agenti AI e porre qualsiasi domanda tu abbia su questo corso.
+Prima di iniziare a creare, assicuriamoci di capire davvero che cosa *è* un agente IA e quando è opportuno usarne uno.
 
-Per iniziare questo corso, cominciamo con una migliore comprensione di cosa sono gli Agenti AI e di come possiamo usarli nelle applicazioni e nei flussi di lavoro che creiamo.
+---
 
 ## Introduzione
 
-Questa lezione copre:
+Questa lezione tratta:
 
-- Cosa sono gli Agenti AI e quali sono i diversi tipi di agenti?
-- Per quali casi d'uso sono più adatti gli Agenti AI e come possono aiutarci?
-- Quali sono alcuni dei blocchi di base quando si progettano soluzioni agentiche?
+- Che cosa sono gli agenti IA e quali tipi esistono
+- Per quali tipi di attività gli agenti IA sono più indicati
+- Gli elementi fondamentali che userai nella progettazione di una soluzione agentica
 
 ## Obiettivi di apprendimento
+
 Al termine di questa lezione, dovresti essere in grado di:
 
-- Comprendere i concetti degli Agenti AI e come si differenziano da altre soluzioni AI.
-- Applicare gli Agenti AI nel modo più efficiente.
-- Progettare soluzioni agentiche in modo produttivo sia per gli utenti che per i clienti.
+- Spiegare che cos'è un agente IA e in che modo si differenzia da una normale soluzione IA
+- Sapere quando ricorrere a un agente IA (e quando no)
+- Abbozzare la progettazione di una soluzione agentica di base per un problema concreto
 
-## Definizione di Agenti AI e Tipi di Agenti AI
+---
 
-### Cosa sono gli Agenti AI?
+## Definizione degli agenti IA e tipologie di agenti IA
 
-Gli Agenti AI sono **sistemi** che permettono ai **Modelli Linguistici di Grandi Dimensioni(LLMs)** di **eseguire azioni** estendendo le loro capacità fornendo ai LLMs **accesso a strumenti** e **conoscenza**.
+### Che cosa sono gli agenti IA?
 
-Suddividiamo questa definizione in parti più piccole:
+Ecco un modo semplice per pensarci:
 
-- **Sistema** - È importante pensare agli agenti non come a un singolo componente ma come a un sistema di molti componenti. A livello base, i componenti di un Agente AI sono:
-  - **Ambiente** - Lo spazio definito in cui l'Agente AI opera. Per esempio, se avessimo un agente di prenotazione viaggi, l'ambiente potrebbe essere il sistema di prenotazione viaggi che l'Agente AI usa per completare i compiti.
-  - **Sensori** - Gli ambienti hanno informazioni e forniscono feedback. Gli Agenti AI usano sensori per raccogliere e interpretare queste informazioni sullo stato attuale dell'ambiente. Nell'esempio dell'Agente di Prenotazione Viaggi, il sistema di prenotazione può fornire informazioni come la disponibilità degli hotel o i prezzi dei voli.
-  - **Attuatori** - Una volta che l'Agente AI riceve lo stato corrente dell'ambiente, per il compito attuale l'agente determina quale azione eseguire per modificare l'ambiente. Per l'agente di prenotazione viaggi, potrebbe essere prenotare una camera disponibile per l'utente.
+> **Gli agenti IA sono sistemi che permettono ai modelli linguistici di grandi dimensioni (LLM) di *fare davvero delle cose*, fornendo loro strumenti e conoscenze per agire nel mondo, non solo per rispondere ai prompt.**
 
-![Cosa sono gli Agenti AI?](../../../translated_images/it/what-are-ai-agents.1ec8c4d548af601a.webp)
+Approfondiamo un po':
 
-**Large Language Models** - Il concetto di agenti esisteva prima della creazione dei LLMs. Il vantaggio di costruire Agenti AI con i LLMs è la loro capacità di interpretare il linguaggio umano e i dati. Questa capacità permette ai LLMs di interpretare le informazioni ambientali e definire un piano per modificare l'ambiente.
+- **Sistema** — Un agente IA non è una singola cosa. È un insieme di componenti che lavorano insieme. Al suo interno, ogni agente ha tre elementi:
+  - **Ambiente** — Lo spazio in cui opera l'agente. Per un agente di prenotazione viaggi, sarebbe la piattaforma di prenotazione stessa.
+  - **Sensori** — Il modo in cui l'agente legge lo stato attuale del suo ambiente. Il nostro agente di viaggio potrebbe controllare la disponibilità degli hotel o i prezzi dei voli.
+  - **Attuatori** — Il modo in cui l'agente agisce. L'agente di viaggio potrebbe prenotare una camera, inviare una conferma o annullare una prenotazione.
 
-**Eseguire Azioni** - Al di fuori dei sistemi Agente AI, i LLMs sono limitati a situazioni in cui l'azione è generare contenuti o informazioni basate sul prompt di un utente. All'interno dei sistemi Agente AI, i LLMs possono portare a termine compiti interpretando la richiesta dell'utente e utilizzando gli strumenti disponibili nel loro ambiente.
+![Che cosa sono gli agenti IA?](../../../translated_images/it/what-are-ai-agents.1ec8c4d548af601a.webp)
 
-**Accesso agli Strumenti** - A quali strumenti il LLM ha accesso è definito da 1) l'ambiente in cui opera e 2) dallo sviluppatore dell'Agente AI. Per il nostro esempio dell'agente di viaggio, gli strumenti dell'agente sono limitati dalle operazioni disponibili nel sistema di prenotazione e/o lo sviluppatore può limitare l'accesso agli strumenti dell'agente ai soli voli.
+- **Modelli linguistici di grandi dimensioni** — Gli agenti esistevano già prima degli LLM, ma sono gli LLM a rendere così potenti gli agenti moderni. Possono comprendere il linguaggio naturale, ragionare sul contesto e trasformare una richiesta vaga dell'utente in un piano d'azione concreto.
 
-**Memoria+Conoscenza** - La memoria può essere a breve termine nel contesto della conversazione tra l'utente e l'agente. A lungo termine, al di fuori delle informazioni fornite dall'ambiente, gli Agenti AI possono anche recuperare conoscenze da altri sistemi, servizi, strumenti e persino altri agenti. Nell'esempio dell'agente di viaggio, questa conoscenza potrebbe essere l'informazione sulle preferenze di viaggio dell'utente presente in un database clienti.
+- **Esecuzione di azioni** — Senza un sistema agentico, un LLM genera solo testo. All'interno di un sistema agentico, l'LLM può *eseguire* concretamente dei passaggi: cercare in un database, chiamare un'API, inviare un messaggio.
 
-### I diversi tipi di agenti
+- **Accesso agli strumenti** — Gli strumenti che l'agente può usare dipendono da (1) l'ambiente in cui viene eseguito e (2) ciò che lo sviluppatore ha scelto di mettergli a disposizione. Un agente di viaggio potrebbe essere in grado di cercare voli, ma non di modificare i dati dei clienti: dipende tutto da ciò che configuri.
 
-Ora che abbiamo una definizione generale di Agenti AI, analizziamo alcuni tipi specifici di agenti e come verrebbero applicati a un agente di prenotazione viaggi.
+- **Memoria + conoscenze** — Gli agenti possono avere una memoria a breve termine (la conversazione in corso) e una memoria a lungo termine (un database dei clienti, le interazioni passate). L'agente di viaggio potrebbe "ricordare" che preferisci i posti vicino al finestrino.
 
-| **Agent Type**                | **Description**                                                                                                                       | **Example**                                                                                                                                                                                                                   |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Simple Reflex Agents**      | Perform immediate actions based on predefined rules.                                                                                  | Travel agent interprets the context of the email and forwards travel complaints to customer service.                                                                                                                          |
-| **Model-Based Reflex Agents** | Perform actions based on a model of the world and changes to that model.                                                              | Travel agent prioritizes routes with significant price changes based on access to historical pricing data.                                                                                                             |
-| **Goal-Based Agents**         | Create plans to achieve specific goals by interpreting the goal and determining actions to reach it.                                  | Travel agent books a journey by determining necessary travel arrangements (car, public transit, flights) from the current location to the destination.                                                                                |
-| **Utility-Based Agents**      | Consider preferences and weigh tradeoffs numerically to determine how to achieve goals.                                               | Travel agent maximizes utility by weighing convenience vs. cost when booking travel.                                                                                                                                          |
-| **Learning Agents**           | Improve over time by responding to feedback and adjusting actions accordingly.                                                        | Travel agent improves by using customer feedback from post-trip surveys to make adjustments to future bookings.                                                                                                               |
-| **Hierarchical Agents**       | Feature multiple agents in a tiered system, with higher-level agents breaking tasks into subtasks for lower-level agents to complete. | Travel agent cancels a trip by dividing the task into subtasks (for example, canceling specific bookings) and having lower-level agents complete them, reporting back to the higher-level agent.                                     |
-| **Multi-Agent Systems (MAS)** | Agents complete tasks independently, either cooperatively or competitively.                                                           | Cooperative: Multiple agents book specific travel services such as hotels, flights, and entertainment. Competitive: Multiple agents manage and compete over a shared hotel booking calendar to book customers into the hotel. |
+---
 
-## Quando usare gli Agenti AI
+### Le diverse tipologie di agenti IA
 
-Nella sezione precedente, abbiamo usato il caso d'uso dell'Agente di Viaggio per spiegare come i diversi tipi di agenti possono essere utilizzati in differenti scenari di prenotazione di viaggi. Continueremo a usare questa applicazione durante il corso.
+Non tutti gli agenti sono costruiti allo stesso modo. Ecco una panoramica delle principali tipologie, usando come esempio ricorrente un agente per la prenotazione di viaggi:
 
-Vediamo i tipi di casi d'uso per i quali gli Agenti AI sono più indicati:
+| **Tipo di agente** | **Che cosa fa** | **Esempio di agente di viaggio** |
+|---|---|---|
+| **Agenti a riflesso semplice** | Seguono regole codificate — nessuna memoria, nessuna pianificazione. | Riceve un'email di reclamo → la inoltra al servizio clienti. Tutto qui. |
+| **Agenti a riflesso basati su modello** | Mantengono un modello interno del mondo e lo aggiornano quando le cose cambiano. | Tengono traccia dei prezzi storici dei voli e segnalano le rotte che diventano improvvisamente costose. |
+| **Agenti basati su obiettivi** | Hanno un obiettivo in mente e stabiliscono come raggiungerlo passo dopo passo. | Prenotano un viaggio completo (voli, auto, hotel) dalla tua posizione attuale fino alla destinazione. |
+| **Agenti basati sull'utilità** | Non trovano solo *una* soluzione: trovano la *migliore*, valutando i compromessi. | Bilanciano costo e comodità per trovare il viaggio con il punteggio più alto in base alle tue preferenze. |
+| **Agenti con capacità di apprendimento** | Migliorano nel tempo imparando dai feedback. | Modificano i suggerimenti di prenotazione futuri in base ai risultati dei sondaggi compilati dopo il viaggio. |
+| **Agenti gerarchici** | Un agente di livello superiore suddivide il lavoro in sottoattività e le delega ad agenti di livello inferiore. | Una richiesta di "annullare il viaggio" viene suddivisa in: annullare il volo, annullare l'hotel, annullare il noleggio auto — ogni attività è gestita da un sottoagente. |
+| **Sistemi multi-agente (MAS)** | Più agenti indipendenti che lavorano insieme (o competono). | Cooperativo: agenti distinti si occupano di hotel, voli e intrattenimento. Competitivo: più agenti competono per riempire le camere d'hotel al miglior prezzo. |
 
-![Quando usare gli Agenti AI?](../../../translated_images/it/when-to-use-ai-agents.54becb3bed74a479.webp)
+Le piattaforme Microsoft classificano gli agenti anche in base a chi gestisce l'orchestrazione, ovvero la logica che decide quale passaggio eseguire successivamente. Queste scelte di piattaforma sono distinte dalle tipologie basate sul comportamento descritte sopra: il tuo assistente di viaggio potrebbe usare l'orchestrazione di Microsoft oppure il tuo codice. Confronta le opzioni in [Panoramica delle tipologie di agenti Microsoft nella Lezione 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
 
+---
 
-- **Problemi aperti** - consentire al LLM di determinare i passaggi necessari per completare un compito perché non sempre possono essere codificati rigidamente in un flusso di lavoro.
-- **Processi a più fasi** - attività che richiedono un livello di complessità in cui l'Agente AI deve utilizzare strumenti o informazioni su più interazioni invece di un recupero in singola soluzione.  
-- **Miglioramento nel tempo** - attività in cui l'agente può migliorare nel tempo ricevendo feedback dall'ambiente o dagli utenti per offrire una maggiore utilità.
+## Quando usare gli agenti IA
 
-Affronteremo ulteriori considerazioni sull'uso degli Agenti AI nella lezione Costruire Agenti AI Affidabili.
+Solo perché *puoi* usare un agente IA non significa che *dovresti* farlo sempre. Ecco le situazioni in cui gli agenti danno il meglio:
 
-## Nozioni di base sulle soluzioni agentiche
+![Quando usare gli agenti IA?](../../../translated_images/it/when-to-use-ai-agents.54becb3bed74a479.webp)
+
+- **Problemi aperti** — Quando i passaggi per risolvere un problema non possono essere programmati in anticipo. Serve che l'LLM individui dinamicamente il percorso.
+- **Processi in più passaggi** — Attività che richiedono l'uso di strumenti in più turni, non una semplice ricerca o generazione.
+- **Miglioramento nel tempo** — Quando vuoi che il sistema diventi più intelligente in base ai feedback degli utenti o ai segnali ambientali.
+
+Approfondiremo quando (e quando *non*) usare gli agenti IA nella lezione **Creare agenti IA affidabili**, più avanti nel corso.
+
+---
+
+## Fondamenti delle soluzioni agentiche
 
 ### Sviluppo degli agenti
 
-Il primo passo nella progettazione di un sistema Agente AI è definire gli strumenti, le azioni e i comportamenti. In questo corso, ci concentriamo sull'utilizzo del **Azure AI Agent Service** per definire i nostri Agenti. Offre funzionalità come:
+La prima cosa da fare quando si crea un agente è definire *che cosa può fare*: i suoi strumenti, le sue azioni e i suoi comportamenti.
 
-- Selezione di modelli aperti come OpenAI, Mistral e Llama
-- Utilizzo di dati con licenza tramite fornitori come Tripadvisor
-- Utilizzo di strumenti standardizzati OpenAPI 3.0
+In questo corso usiamo **Microsoft Foundry Agent Service** come piattaforma principale. Supporta:
+
+- Modelli di provider come OpenAI, Mistral e Meta (Llama)
+- Dati con licenza di provider come Tripadvisor
+- Definizioni standardizzate di strumenti OpenAPI 3.0
 
 ### Pattern agentici
 
-La comunicazione con i LLM avviene tramite prompt. Data la natura semi-autonoma degli Agenti AI, non è sempre possibile o necessario ripromptare manualmente il LLM dopo un cambiamento nell'ambiente. Utilizziamo **Pattern agentici** che ci permettono di inviare prompt al LLM su più passaggi in modo più scalabile.
+Comunichi con gli LLM tramite prompt. Con gli agenti, non puoi sempre creare manualmente ogni prompt: l'agente deve agire attraverso molti passaggi. È qui che entrano in gioco i **pattern agentici**. Sono strategie riutilizzabili per formulare prompt e orchestrare gli LLM in modo più scalabile e affidabile.
 
-Questo corso è suddiviso in alcuni dei pattern agentici attualmente più popolari.
+Questo corso è strutturato intorno ai pattern agentici più comuni e utili.
 
 ### Framework agentici
 
-I framework agentici consentono agli sviluppatori di implementare i pattern agentici tramite codice. Questi framework offrono template, plugin e strumenti per una migliore collaborazione tra Agenti AI. Questi vantaggi permettono una migliore osservabilità e risoluzione dei problemi dei sistemi Agente AI.
+I framework agentici forniscono agli sviluppatori modelli, strumenti e infrastrutture già pronti per creare agenti. Semplificano le seguenti attività:
 
-In questo corso esploreremo il Microsoft Agent Framework (MAF) per costruire agenti AI pronti per la produzione.
+- Collegare strumenti e funzionalità
+- Osservare le attività dell'agente (e correggere gli errori quando qualcosa va storto)
+- Collaborare con più agenti
+
+In questo corso ci concentriamo su **Microsoft Agent Framework (MAF)** per creare agenti pronti per la produzione.
+
+---
 
 ## Esempi di codice
 
-- Python: [Framework per agenti](./code_samples/01-python-agent-framework.ipynb)
-- .NET: [Framework per agenti](./code_samples/01-dotnet-agent-framework.md)
+Prima di eseguire il notebook Python, completa la [configurazione del corso e le verifiche di accesso](../00-course-setup/README.md#verify-your-setup). È sufficiente un account Microsoft personale con accesso al progetto Foundry.
 
-## Hai altre domande sugli Agenti AI?
+- 🐍 Python: [Agent Framework](./code_samples/01-python-agent-framework.ipynb)
+- 🔷 .NET: [Agent Framework](./code_samples/01-dotnet-agent-framework.md)
 
-Unisciti al [Discord di Microsoft Foundry](https://aka.ms/ai-agents/discord) per incontrare altri studenti, partecipare alle ore d'ufficio e ottenere risposte alle tue domande sugli Agenti AI.
+---
+
+## Hai domande?
+
+Unisciti a [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) per entrare in contatto con altri studenti, partecipare alle sessioni di ricevimento e ricevere risposte alle tue domande sugli agenti IA dalla community.
+
+
+---
+
+## Test rapido di questo agente (facoltativo)
+
+Dopo aver imparato a distribuire gli agenti nella [Lezione 16](../16-deploying-scalable-agents/README.md), puoi aggiungere un rapido controllo dello stato dopo la distribuzione per `TravelAgent` di questa lezione usando il catalogo già pronto [`tests/lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json). Consulta [`tests/README.md`](../tests/README.md) per sapere come eseguirlo.
+
+---
 
 ## Lezione precedente
 
@@ -120,6 +152,6 @@ Unisciti al [Discord di Microsoft Foundry](https://aka.ms/ai-agents/discord) per
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Dichiarazione di non responsabilità:
-Questo documento è stato tradotto utilizzando il servizio di traduzione basato su intelligenza artificiale [Co-op Translator](https://github.com/Azure/co-op-translator). Pur facendo del nostro meglio per garantirne l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o inesattezze. Il documento originale nella sua lingua d'origine deve essere considerato la fonte autorevole. Per informazioni critiche è consigliata una traduzione professionale a cura di un traduttore umano. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

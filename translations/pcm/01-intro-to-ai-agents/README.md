@@ -1,113 +1,145 @@
-[![Intro to AI Agents](../../../translated_images/pcm/lesson-1-thumbnail.d21b2c34b32d35bb.webp)](https://youtu.be/3zgm60bXmQk?si=QA4CW2-cmul5kk3D)
+[![Introduction to AI Agents](../../../translated_images/pcm/lesson-1-thumbnail.d21b2c34b32d35bb.webp)](https://youtu.be/3zgm60bXmQk?si=QA4CW2-cmul5kk3D)
 
-> _(Click di picture wey dey up make you fit watch dis lesson video)_
-
+> _(Click di image wey dey top make you watch di video for dis lesson)_
 
 # Introduction to AI Agents and Agent Use Cases
 
-Welcome to the "AI Agents for Beginners" course! Dis course dey give basic knowledge and sample wey you fit use to build AI Agents.
+Welcome to di **AI Agents for Beginners** course! Dis course go give you di basic knowledge — plus real code wey dey work — to start to build AI Agents from scratch.
 
-Join the <a href="https://discord.gg/kzRShWzttr" target="_blank">Azure AI Discord Community</a> make you meet oda learners and AI Agent Builders and ask any question wey you get about dis course.
+Come greet us for di <a href="https://discord.gg/kzRShWzttr" target="_blank">Azure AI Discord Community</a> — e full of people wey dey learn and people wey dey build AI, wey go glad to answer your questions.
 
-To start dis course, we go begin by make we understand wetin AI Agents be and how we fit use dem for the apps and workflows wey we dey build.
+Before we start to build, make we make sure say we really understand wetin AI Agent *be* and when e make sense to use am.
+
+---
 
 ## Introduction
 
-This lesson cover:
+Dis lesson go cover:
 
-- Wetin be AI Agents and wetin be the different kain agents?
-- Which use cases better for AI Agents and how dem fit help us?
-- Wetin be some basic building blocks wen you dey design Agentic Solutions?
+- Wetin AI Agents be, and di different types wey dey
+- Wetin kind tasks AI Agents fit do pass
+- Di main building blocks wey you go use when you dey design Agentic solution
 
 ## Learning Goals
-After you finish dis lesson, you suppose fit:
 
-- Understand AI Agent concepts and how dem different from oda AI solutions.
-- Use AI Agents well and sabi how to apply dem efficiently.
-- Design Agentic solutions wey go work well for users and customers.
+By di time you finish dis lesson, you suppose fit:
+
+- Explain wetin AI Agent be and how e different from normal AI solution
+- Know when to use AI Agent (and when not to use am)
+- Draw basic design for Agentic solution to solve real-world problem
+
+---
 
 ## Defining AI Agents and Types of AI Agents
 
-### What are AI Agents?
+### Wetin be AI Agents?
 
-AI Agents na **systems** wey make **Large Language Models(LLMs)** fit **perform actions** by giving LLMs **access to tools** and **knowledge**.
+Na so you fit understand am well:
 
-Make we break dis definition small-small:
+> **AI Agents na systems wey make Large Language Models (LLMs) fit *do things* — dem give dem tools and knowledge to act for di world, no be only to answer prompts.**
 
-- **System** - E important make you think of agents no be only one component but na system wey get many components. For the basic level, the components of an AI Agent be:
-  - **Environment** - Na the defined space wey the AI Agent dey operate. For example, if we get travel booking AI Agent, the environment fit be the travel booking system wey the AI Agent dey use to complete tasks.
-  - **Sensors** - Environments get information and dem dey give feedback. AI Agents dey use sensors to gather and interpret this information about the current state of the environment. For the Travel Booking Agent example, the travel booking system fit provide information like hotel availability or flight prices.
-  - **Actuators** - Once the AI Agent don receive the current state of the environment, for the current task the agent go decide which action to perform to change the environment. For the travel booking agent, e fit dey to book an available room for the user.
+Make we explain am small:
 
-![What Are AI Agents?](../../../translated_images/pcm/what-are-ai-agents.1ec8c4d548af601a.webp)
+- **System** — AI Agent no be just one thing. Na different parts wey dey work together. For di center of every agent, three parts dey:
+  - **Environment** — Di place wey di agent dey work. For travel booking agent, na di booking platform itself.
+  - **Sensors** — How di agent dey read di current state of its environment. Our travel agent fit check hotel availability or flight prices.
+  - **Actuators** — How di agent dey take action. Di travel agent fit book room, send confirmation, or cancel reservation.
 
-**Large Language Models** - The concept of agents dey before dem create LLMs. The advantage to build AI Agents with LLMs na their ability to interpret human language and data. Dis ability make LLMs fit understand environmental information and make plan to change the environment.
+![Wetin Be AI Agents?](../../../translated_images/pcm/what-are-ai-agents.1ec8c4d548af601a.webp)
 
-**Perform Actions** - Outside AI Agent systems, LLMs limited to situations wey action na to generate content or information based on user prompt. Inside AI Agent systems, LLMs fit do tasks by understanding the user's request and using tools wey dey for their environment.
+- **Large Language Models** — Agents dey before LLMs, but na LLMs make modern agents strong reach. Dem fit understand normal language, reason about context, and turn user request wey no clear into real plan of action.
 
-**Access To Tools** - Which tools the LLM get access to dey defined by 1) the environment e dey operate and 2) the developer of the AI Agent. For our travel agent example, the agent tools dey limited by the operations wey dey the booking system, and/or the developer fit limit the agent tool access to flights only.
+- **Perform Actions** — If agent system no dey, LLM go just generate text. Inside agent system, LLM fit actually *carry out* steps — search database, call API, send message.
 
-**Memory+Knowledge** - Memory fit be short-term for the conversation between the user and the agent. For long-term, outside the information wey environment provide, AI Agents fit also fetch knowledge from oda systems, services, tools, and even oda agents. For the travel agent example, dis knowledge fit be the information about the user's travel preferences wey dey for customer database.
+- **Access to Tools** — Di tools wey agent fit use depend on (1) di environment wey e dey run inside and (2) wetin di developer choose to give am. Travel agent fit search for flights but e no fit edit customer records — na wetin you connect am to fit decide.
 
-### The different types of agents
+- **Memory + Knowledge** — Agents fit get short-term memory (di current conversation) and long-term memory (customer database, past interactions). Di travel agent fit "remember" say you prefer window seats.
 
-Now we don get general definition of AI Agents, make we look some specific agent types and how dem fit apply to a travel booking AI agent.
+---
 
-| **Agent Type**                | **Description**                                                                                                                       | **Example**                                                                                                                                                                                                                   |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Simple Reflex Agents**      | Dem dey perform immediate actions based on predefined rules.                                                                          | Travel agent go interpret the context of the email and forward travel complaints to customer service.                                                                                                                          |
-| **Model-Based Reflex Agents** | Dem dey perform actions based on a model of the world and changes to that model.                                                       | Travel agent go prioritize routes wey get big price changes based on access to historical pricing data.                                                                                                                     |
-| **Goal-Based Agents**         | Dem dey create plans to achieve specific goals by interpreting the goal and deciding actions to reach am.                              | Travel agent go book journey by deciding the necessary travel arrangements (car, public transit, flights) from the current location to the destination.                                                                        |
-| **Utility-Based Agents**      | Dem dey consider preferences and weigh tradeoffs numerically to decide how to achieve goals.                                          | Travel agent go maximize utility by weighing convenience versus cost when e dey book travel.                                                                                                                                 |
-| **Learning Agents**           | Dem dey improve over time by responding to feedback and adjusting actions accordingly.                                                 | Travel agent go improve by using customer feedback from post-trip surveys to make adjustments for future bookings.                                                                                                           |
-| **Hierarchical Agents**       | Dem get many agents for different levels, with higher-level agents wey break tasks into subtasks for lower-level agents to finish.     | Travel agent go cancel trip by dividing the task into subtasks (for example, cancel specific bookings) and make lower-level agents complete dem, then report back to the higher-level agent.                                   |
-| **Multi-Agent Systems (MAS)** | Agents fit complete tasks independently, either cooperatively or competitively.                                                       | Cooperative: Many agents book specific travel services like hotels, flights, and entertainment. Competitive: Many agents manage and compete over one shared hotel booking calendar to book customers into the hotel.            |
+### Di Different Types of AI Agents
+
+No be every agent dem build the same way. Na breakdown of di main types be dis, using travel booking agent as our example:
+
+| **Agent Type** | **Wetin E Dey Do** | **Travel Agent Example** |
+|---|---|---|
+| **Simple Reflex Agents** | E dey follow rules wey dem hard-code — no memory, no planning. | E see complaint email → e forward am go customer service. Na so. |
+| **Model-Based Reflex Agents** | E dey keep internal model of di world and update am as things change. | E dey track old flight prices and flag routes wey suddenly cost plenty. |
+| **Goal-Based Agents** | E get goal and e dey figure out how to reach am one step after another. | E book complete trip (flights, car, hotel) from where you dey now so you fit reach where you dey go. |
+| **Utility-Based Agents** | E no just find *any* solution — e find di *best* one by weighing di different tradeoffs. | E balance cost and convenience to find di trip wey match your preferences pass. |
+| **Learning Agents** | E dey improve as time dey go by learning from feedback. | E dey adjust future booking recommendations based on survey results after trip. |
+| **Hierarchical Agents** | High-level agent dey break work into small tasks and give dem to lower-level agents. | Dem fit break "cancel trip" request into: cancel flight, cancel hotel, cancel car rental — each one na sub-agent go handle am. |
+| **Multi-Agent Systems (MAS)** | Different independent agents dey work together (or compete). | Cooperation: different agents dey handle hotels, flights, and entertainment. Competition: different agents dey compete to fill hotel rooms with di best price. |
+
+Microsoft platforms still classify agents based on who dey run di orchestration — di logic wey decide wetin step go happen next. Dis platform choices different from di types above wey depend on behavior: your travel assistant fit use Microsoft's orchestration or your own code. Compare di options for [Microsoft agent types at a glance in Lesson 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
+
+---
 
 ## When to Use AI Agents
 
-For the earlier section, we use the Travel Agent example to explain how the different types of agents fit different travel booking scenarios. We go continue to use this application throughout the course.
+Even if you *fit* use AI Agent, e no mean say you *suppose* use am every time. Na the situations wey agents dey really shine:
 
-Make we check the kinds of use cases wey AI Agents best for:
+![When to Use AI Agents?](../../../translated_images/pcm/when-to-use-ai-agents.54becb3bed74a479.webp)
 
-![When to use AI Agents?](../../../translated_images/pcm/when-to-use-ai-agents.54becb3bed74a479.webp)
+- **Open-Ended Problems** — When person no fit program di steps to solve problem from before. You need LLM to figure out di way as e dey go.
+- **Multi-Step Processes** — Tasks wey need tools across different turns, no be just one lookup or generation.
+- **Improvement Over Time** — When you want di system to get smarter based on user feedback or signs from di environment.
 
+We go explain more about when (and when *not*) to use AI Agents for di **Building Trustworthy AI Agents** lesson later for di course.
 
-- **Open-Ended Problems** - make the LLM decide the steps wey dey needed to finish a task because you no fit always hardcode every step into a workflow.
-- **Multi-Step Processes** - tasks wey need some complexity where the AI Agent go need to use tools or information across multiple turns instead of one-shot retrieval.  
-- **Improvement Over Time** - tasks where the agent fit improve over time by receiving feedback from the environment or users so e go give better results.
-
-We go cover more considerations about using AI Agents for the Building Trustworthy AI Agents lesson.
+---
 
 ## Basics of Agentic Solutions
 
 ### Agent Development
 
-The first step to design AI Agent system na to define the tools, actions, and behaviors. For this course, we focus on using the **Azure AI Agent Service** to define our Agents. E get features like:
+Di first thing wey you go do when you dey build agent na to define *wetin e fit do* — its tools, actions, and behaviors.
 
-- Selection of Open Models such as OpenAI, Mistral, and Llama
-- Use of Licensed Data through providers such as Tripadvisor
-- Use of standardized OpenAPI 3.0 tools
+For dis course, we dey use **Microsoft Foundry Agent Service** as our main platform. E support:
+
+- Models from providers like OpenAI, Mistral, and Meta (Llama)
+- Licensed data from providers like Tripadvisor
+- Standardized OpenAPI 3.0 tool definitions
 
 ### Agentic Patterns
 
-Communication with LLMs dey through prompts. Because AI Agents get semi-autonomous nature, e no always possible or necessary to manually reprompt the LLM after environment change. We dey use **Agentic Patterns** wey allow us to prompt the LLM across multiple steps in more scalable way.
+You dey communicate with LLMs through prompts. For agents, you no fit always write every prompt by hand — di agent need to take action across plenty steps. Na there **Agentic Patterns** come in. Dem na strategies wey you fit use again for prompting and orchestrating LLMs in a way wey fit scale and dey reliable.
 
-Dis course divided into some of the popular Agentic patterns wey dey now.
+Dis course dey follow di common and useful agentic patterns pass.
 
 ### Agentic Frameworks
 
-Agentic Frameworks make developers fit implement agentic patterns with code. These frameworks get templates, plugins, and tools wey help better AI Agent collaboration. Dem dey give better observability and troubleshooting for AI Agent systems.
+Agentic Frameworks dey give developers ready-made templates, tools, and infrastructure to build agents. Dem make am easier to:
 
-For this course, we go explore the Microsoft Agent Framework (MAF) for building production-ready AI agents.
+- Connect tools and capabilities
+- See wetin di agent dey do (and debug am if e go wrong)
+- Work together across different agents
 
-## Sample Codes
+For dis course, we focus on **Microsoft Agent Framework (MAF)** to build agents wey ready for production.
 
-- Python: [Agent Framework](./code_samples/01-python-agent-framework.ipynb)
-- .NET: [Agent Framework](./code_samples/01-dotnet-agent-framework.md)
+---
 
-## Got More Questions about AI Agents?
+## Code Samples
 
-Join the [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) make you meet other learners, attend office hours and get your AI Agents questions answered.
+Before you run di Python notebook, complete di [course setup and sign-in checks](../00-course-setup/README.md#verify-your-setup). Personal Microsoft account wey fit access di Foundry project dey okay.
+
+- 🐍 Python: [Agent Framework](./code_samples/01-python-agent-framework.ipynb)
+- 🔷 .NET: [Agent Framework](./code_samples/01-dotnet-agent-framework.md)
+
+---
+
+## You Get Questions?
+
+Join di [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) to meet other learners, join office hours, and make di community answer your AI Agent questions.
+
+
+---
+
+## Smoke-Test Dis Agent (Optional)
+
+Once you learn how to deploy agents for [Lesson 16](../16-deploying-scalable-agents/README.md), you fit add quick health check after deployment for dis lesson `TravelAgent` with di ready-made catalog [`tests/lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json). See [`tests/README.md`](../tests/README.md) to learn how to run am.
+
+---
 
 ## Previous Lesson
 
@@ -120,6 +152,6 @@ Join the [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) make you 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Disclaimer:
-Dis document na AI translation wey dem do wit [Co-op Translator](https://github.com/Azure/co-op-translator). Even though we dey try make am correct, abeg note say automatic translation fit get mistakes or wrong parts. The original document for im original language na the correct, authoritative source. If na important tori, better make person wey sabi do professional human translation handle am. We no go responsible for any misunderstanding or wrong interpretation wey fit come from this translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

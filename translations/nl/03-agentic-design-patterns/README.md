@@ -1,110 +1,112 @@
-[![Hoe je goede AI-agents ontwerpt](../../../translated_images/nl/lesson-3-thumbnail.1092dd7a8f1074a5.webp)](https://youtu.be/m9lM8qqoOEA?si=4KimounNKvArQQ0K)
+[![Hoe ontwerp je goede AI-agents](../../../translated_images/nl/lesson-3-thumbnail.1092dd7a8f1074a5.webp)](https://youtu.be/m9lM8qqoOEA?si=4KimounNKvArQQ0K)
 
 > _(Klik op de afbeelding hierboven om de video van deze les te bekijken)_
-# AI Agentische Ontwerpprincipes
+# Ontwerpprincipes voor AI-agents
 
 ## Inleiding
 
-Er zijn veel manieren om na te denken over het bouwen van AI-agentische systemen. Aangezien ambiguïteit een kenmerk en geen fout is in Generative AI-ontwerp, is het soms moeilijk voor engineers om te bepalen waar ze überhaupt moeten beginnen. We hebben een reeks mensgerichte UX-ontwerpprincipes gemaakt om ontwikkelaars in staat te stellen klantgerichte agentische systemen te bouwen die zakelijke behoeften oplossen. Deze ontwerpprincipes zijn geen voorschrijvende architectuur maar eerder een beginpunt voor teams die agent-ervaringen definiëren en uitbouwen.
+Er zijn veel manieren om na te denken over het bouwen van AI-agentsystemen. Omdat ambiguïteit een eigenschap is en geen fout in het ontwerp van generatieve AI, is het voor engineers soms lastig om te bepalen waar ze überhaupt moeten beginnen. We hebben een reeks mensgerichte UX-ontwerpprincipes opgesteld om ontwikkelaars in staat te stellen klantgerichte agentsystemen te bouwen die in de zakelijke behoeften voorzien. Deze ontwerpprincipes zijn geen voorschrijvende architectuur, maar eerder een startpunt voor teams die agentervaringen definiëren en uitwerken.
 
-Over het algemeen zouden agents moeten:
+Over het algemeen moeten agents:
 
-- Menselijke capaciteiten verbreden en opschalen (brainstormen, probleemoplossing, automatisering, enz.)
-- Kennisleemtes opvullen (breng me op snelheid in kennisdomeinen, vertalingen, enz.)
-- Samenwerking faciliteren en ondersteunen op de manieren waarop wij als individuen het liefst met anderen samenwerken
-- Ons betere versies van onszelf maken (bijv. life coach/taakmeester, ons helpen emotionele regulatie en mindfulnessvaardigheden te leren, veerkracht opbouwen, enz.)
+- menselijke capaciteiten verbreden en vergroten (brainstormen, problemen oplossen, automatiseren, enz.)
+- kennislacunes opvullen (mij op de hoogte brengen van kennisgebieden, vertalen, enz.)
+- samenwerking faciliteren en ondersteunen op de manieren waarop we als individu het liefst met anderen samenwerken
+- ons betere versies van onszelf maken (bijv. als levenscoach/taakmeester, ons helpen vaardigheden op het gebied van emotieregulatie en mindfulness te leren, veerkracht op te bouwen, enz.)
 
 ## Deze les behandelt
 
-- Wat de Agentische Ontwerpprincipes zijn
-- Welke richtlijnen te volgen bij het implementeren van deze ontwerpprincipes
-- Wat voorbeelden zijn van het gebruik van de ontwerpprincipes
+- Wat zijn de ontwerpprincipes voor agents
+- Welke richtlijnen kun je volgen bij de implementatie van deze ontwerpprincipes
+- Wat zijn enkele voorbeelden van het gebruik van de ontwerpprincipes
 
 ## Leerdoelen
 
-Na het voltooien van deze les kun je:
+Na het afronden van deze les kun je:
 
-1. Uitleggen wat de Agentische Ontwerpprincipes zijn
-2. De richtlijnen voor het gebruik van de Agentische Ontwerpprincipes uitleggen
-3. Begrijpen hoe je een agent bouwt met behulp van de Agentische Ontwerpprincipes
+1. uitleggen wat de ontwerpprincipes voor agents zijn
+2. de richtlijnen voor het gebruik van de ontwerpprincipes voor agents uitleggen
+3. begrijpen hoe je een agent bouwt met behulp van de ontwerpprincipes voor agents
 
-## De Agentische Ontwerpprincipes
+## De ontwerpprincipes voor agents
 
-![Agentische Ontwerpprincipes](../../../translated_images/nl/agentic-design-principles.1cfdf8b6d3cc73c2.webp)
+![Ontwerpprincipes voor agents](../../../translated_images/nl/agentic-design-principles.1cfdf8b6d3cc73c2.webp)
 
-### Agent (Space)
+### Agent (ruimte)
 
-Dit is de omgeving waarin de agent opereert. Deze principes geven richting aan hoe we agents ontwerpen voor interactie in fysieke en digitale werelden.
+Dit is de omgeving waarin de agent werkt. Deze principes geven richting aan de manier waarop we agents ontwerpen om te functioneren in fysieke en digitale werelden.
 
-- **Verbinding maken, niet samenvoegen** – help mensen verbinden met andere mensen, gebeurtenissen en bruikbare kennis om samenwerking en verbinding mogelijk te maken.
+- **Verbinden, niet isoleren** – help mensen in contact te brengen met andere mensen, gebeurtenissen en bruikbare kennis om samenwerking en verbinding mogelijk te maken.
 - Agents helpen gebeurtenissen, kennis en mensen met elkaar te verbinden.
-- Agents brengen mensen dichter bij elkaar. Ze zijn niet bedoeld om mensen te vervangen of te kleineren.
-- **Gemakkelijk toegankelijk maar af en toe onzichtbaar** – de agent werkt grotendeels op de achtergrond en stimuleert ons alleen wanneer dat relevant en gepast is.
-  - De agent is gemakkelijk te vinden en toegankelijk voor geautoriseerde gebruikers op elk apparaat of platform.
+- Agents brengen mensen dichter bij elkaar. Ze zijn niet ontworpen om mensen te vervangen of te kleineren.
+- **Gemakkelijk toegankelijk, maar soms onzichtbaar** – de agent werkt grotendeels op de achtergrond en geeft ons alleen een seintje wanneer dat relevant en gepast is.
+  - De agent is gemakkelijk te vinden en toegankelijk voor bevoegde gebruikers op elk apparaat of platform.
   - De agent ondersteunt multimodale invoer en uitvoer (geluid, spraak, tekst, enz.).
-  - De agent kan naadloos schakelen tussen voorgrond en achtergrond; tussen proactief en reactief, afhankelijk van de waarneming van de behoeften van de gebruiker.
-  - De agent kan in onzichtbare vorm werken, maar het achtergrondproces en de samenwerking met andere agents zijn transparant en bestuurbaar door de gebruiker.
+  - De agent kan naadloos schakelen tussen de voorgrond en de achtergrond, en tussen proactief en reactief, afhankelijk van hoe de behoeften van de gebruiker worden waargenomen.
+  - De agent kan onzichtbaar werken, maar het procesverloop op de achtergrond en de samenwerking met andere agents zijn transparant voor de gebruiker en kunnen door de gebruiker worden aangestuurd.
 
-### Agent (Time)
+### Agent (tijd)
 
-Dit is hoe de agent over de tijd heen opereert. Deze principes informeren hoe we agents ontwerpen die interacteren met verleden, heden en toekomst.
+Dit is de manier waarop de agent in de loop van de tijd werkt. Deze principes geven richting aan de manier waarop we agents ontwerpen die met het verleden, het heden en de toekomst omgaan.
 
-- **Verleden**: Reflecteren op geschiedenis die zowel toestand als context omvat.
-  - De agent levert relevantere resultaten op basis van analyse van rijkere historische gegevens, verdergaand dan alleen het evenement, de betrokken personen of toestanden.
-  - De agent legt verbindingen met gebeurtenissen uit het verleden en reflecteert actief op geheugen om met actuele situaties om te gaan.
-- **Nu**: Aansporen meer dan alleen informeren.
-  - De agent belichaamt een allesomvattende benadering van interactie met mensen. Wanneer er een gebeurtenis plaatsvindt, gaat de agent verder dan een statische melding of andere formele statische vorm. De agent kan processen vereenvoudigen of dynamisch cues genereren om de aandacht van de gebruiker op het juiste moment te richten.
-  - De agent levert informatie op basis van de contextuele omgeving, sociale en culturele veranderingen en afgestemd op de intentie van de gebruiker.
-  - De interactie met de agent kan geleidelijk zijn, evoluerend/toenemend in complexiteit om gebruikers op de lange termijn te versterken.
-- **Toekomst**: Aanpassen en evolueren.
+- **Verleden**: terugblikken op de geschiedenis, met zowel de toestand als de context.
+  - De agent geeft relevantere resultaten op basis van analyses van uitgebreidere historische gegevens, die verder gaan dan alleen de gebeurtenis, de mensen of de toestanden.
+  - De agent legt verbanden tussen gebeurtenissen uit het verleden en kijkt actief terug op herinneringen om op huidige situaties in te spelen.
+- **Nu**: meer aansporen dan informeren.
+  - De agent hanteert een uitgebreide aanpak voor interactie met mensen. Wanneer er iets gebeurt, gaat de agent verder dan een statische melding of andere statische formaliteit. De agent kan processen vereenvoudigen of dynamisch aanwijzingen genereren om de aandacht van de gebruiker op het juiste moment te richten.
+  - De agent verstrekt informatie op basis van de contextuele omgeving en sociale en culturele veranderingen, afgestemd op de intentie van de gebruiker.
+  - Interactie met de agent kan geleidelijk verlopen en in complexiteit toenemen om gebruikers op de lange termijn meer mogelijkheden te bieden.
+- **Toekomst**: aanpassen en ontwikkelen.
   - De agent past zich aan verschillende apparaten, platforms en modaliteiten aan.
-  - De agent past zich aan het gebruikersgedrag en toegankelijkheidsbehoeften aan en is vrij aanpasbaar.
-  - De agent wordt gevormd en evolueert door voortdurende gebruikersinteractie.
+  - De agent past zich aan gebruikersgedrag en toegankelijkheidsbehoeften aan en kan vrij worden aangepast.
+  - De agent wordt gevormd door en ontwikkelt zich via voortdurende interactie met de gebruiker.
 
-### Agent (Core)
+### Agent (kern)
 
-Dit zijn de belangrijkste elementen in de kern van het ontwerp van een agent.
+Dit zijn de belangrijkste elementen van de kern van het ontwerp van een agent.
 
-- **Omarm onzekerheid maar bouw vertrouwen op**.
-  - Een bepaald niveau van onzekerheid van de agent wordt verwacht. Onzekerheid is een sleutelelement in het ontwerp van agents.
-  - Vertrouwen en transparantie zijn fundamentele lagen van agentontwerp.
-  - Mensen hebben controle over wanneer de agent aan/uit staat en de status van de agent is te allen tijde duidelijk zichtbaar.
+- **Omarm onzekerheid, maar bouw vertrouwen op**.
+  - Een zekere mate van onzekerheid bij de agent is te verwachten. Onzekerheid is een belangrijk onderdeel van het ontwerp van agents.
+  - Vertrouwen en transparantie vormen de basis van het ontwerp van agents.
+  - Mensen bepalen wanneer de agent aan of uit staat en de status van de agent is altijd duidelijk zichtbaar.
 
-## De richtlijnen om deze principes te implementeren
+## Richtlijnen voor de implementatie van deze principes
 
-Wanneer je de vorige ontwerpprincipes gebruikt, gebruik de volgende richtlijnen:
+Gebruik de volgende richtlijnen bij het toepassen van de voorgaande ontwerpprincipes:
 
-1. **Transparantie**: Informeer de gebruiker dat AI betrokken is, hoe het functioneert (inclusief eerdere acties), en hoe feedback gegeven kan worden en het systeem aangepast kan worden.
-2. **Controle**: Maak het mogelijk voor de gebruiker om aan te passen, voorkeuren op te geven en te personaliseren, en controle te hebben over het systeem en zijn eigenschappen (inclusief de mogelijkheid om te vergeten).
-3. **Consistentie**: Streef naar consistente, multimodale ervaringen over apparaten en eindpunten. Gebruik waar mogelijk vertrouwde UI/UX-elementen (bijv. microfoonpictogram voor spraakinteractie) en verlaag de cognitieve belasting van de klant zoveel mogelijk (bijv. streef naar beknopte antwoorden, visuele hulpmiddelen en ‘Meer weten’-inhoud).
+1. **Transparantie**: informeer de gebruiker dat er AI wordt gebruikt, hoe die werkt (inclusief eerdere acties) en hoe de gebruiker feedback kan geven en het systeem kan aanpassen.
+2. **Controle**: geef de gebruiker de mogelijkheid om het systeem en de eigenschappen ervan aan te passen, voorkeuren op te geven en het systeem te personaliseren en er controle over te houden (inclusief de mogelijkheid om gegevens te laten vergeten).
+3. **Consistentie**: streef naar consistente multimodale ervaringen op verschillende apparaten en eindpunten. Gebruik waar mogelijk vertrouwde UI/UX-elementen (bijv. een microfoonpictogram voor spraakinteractie) en beperk de cognitieve belasting voor de klant zo veel mogelijk (bijv. streef naar beknopte antwoorden, visuele hulpmiddelen en inhoud onder ‘Meer informatie’).
 
-## Hoe een reisagent te ontwerpen met deze principes en richtlijnen
+## Een reisagent ontwerpen met behulp van deze principes en richtlijnen
 
-Stel je voor dat je een reisagent ontwerpt; zo kun je nadenken over het gebruik van de ontwerpprincipes en richtlijnen:
+Stel je voor dat je een reisagent ontwerpt. Zo kun je nadenken over het toepassen van de ontwerpprincipes en richtlijnen:
 
-1. **Transparantie** – Laat de gebruiker weten dat de reisagent een AI-gestuurde agent is. Bied enkele basisinstructies om aan de slag te gaan (bijv. een “Hallo”-bericht, voorbeeldprompts). Documenteer dit duidelijk op de productpagina. Toon de lijst met prompts die een gebruiker in het verleden heeft gevraagd. Maak duidelijk hoe feedback kan worden gegeven (duim omhoog en omlaag, 'Feedback verzenden'-knop, enz.). Geef duidelijk aan of de agent gebruiks- of onderwerpbeperkingen heeft.
-2. **Controle** – Zorg dat het duidelijk is hoe de gebruiker de agent kan aanpassen nadat deze is aangemaakt met zaken zoals de systeemprompt. Maak het mogelijk voor de gebruiker om te kiezen hoe uitgebreid de agent is, zijn schrijfstijl en eventuele beperkingen over waar de agent niet over mag praten. Sta de gebruiker toe om gekoppelde bestanden of gegevens, prompts en eerdere gesprekken te bekijken en te verwijderen.
-3. **Consistentie** – Zorg dat de pictogrammen voor 'Prompts delen', 'een bestand of foto toevoegen' en 'iemand of iets taggen' standaard en herkenbaar zijn. Gebruik het paperclip-pictogram om bestandsupload/delen met de agent aan te geven, en een afbeeldingspictogram om het uploaden van afbeeldingen aan te geven.
+1. **Transparantie** – laat de gebruiker weten dat de reisagent een agent is die AI gebruikt. Geef enkele basisinstructies om aan de slag te gaan (bijv. een ‘Hallo’-bericht, voorbeeldprompts). Leg dit duidelijk vast op de productpagina. Toon de lijst met prompts die de gebruiker eerder heeft gesteld. Maak duidelijk hoe de gebruiker feedback kan geven (duimpje omhoog en omlaag, knop Feedback verzenden, enz.). Geef duidelijk aan of er gebruiks- of onderwerpbeperkingen gelden voor de agent.
+2. **Controle** – zorg ervoor dat duidelijk is hoe de gebruiker de agent kan aanpassen nadat deze is aangemaakt, bijvoorbeeld met de systeemprompt. Geef de gebruiker de mogelijkheid om in te stellen hoe uitgebreid de antwoorden van de agent zijn, wat de schrijfstijl is en welke onderwerpen de agent niet mag bespreken. Geef de gebruiker toegang tot alle gekoppelde bestanden of gegevens, prompts en eerdere gesprekken, met de mogelijkheid deze te verwijderen.
+3. **Consistentie** – zorg ervoor dat de pictogrammen voor Prompt delen, een bestand of foto toevoegen en iemand of iets taggen standaard en herkenbaar zijn. Gebruik het paperclippictogram om aan te geven dat je bestanden uploadt/deelt met de agent en een afbeeldingspictogram om aan te geven dat je afbeeldingen uploadt.
 
 ## Voorbeeldcode
 
-- Python: [Agent-framework](./code_samples/03-python-agent-framework.ipynb)
-- .NET: [Agent-framework](./code_samples/03-dotnet-agent-framework.md)
+Gebruik dezelfde CLI-aanmelding, het Foundry-project en de modelimplementatie als in les 01 en 02. Controleer bij een aanmeldingsfout de [tenant-, abonnements- en projectrol](../00-course-setup/README.md#verify-your-setup) voordat je van account wisselt.
+
+- Python: [Agent Framework](./code_samples/03-python-agent-framework.ipynb)
+- .NET: [Agent Framework](./code_samples/03-dotnet-agent-framework.md)
 
 
-## Nog meer vragen over AI-agentische ontwerppatronen?
+## Heb je nog vragen over ontwerppatronen voor AI-agents?
 
-Sluit je aan bij de [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) om andere deelnemers te ontmoeten, deel te nemen aan spreekuren en antwoorden te krijgen op je vragen over AI-agents.
+Word lid van de [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) om andere cursisten te ontmoeten, deel te nemen aan inloopspreekuren en antwoord te krijgen op je vragen over AI-agents.
 
 ## Aanvullende bronnen
 
-- <a href="https://openai.com" target="_blank">Praktijken voor het Besturen van Agentische AI-systemen | OpenAI</a>
+- <a href="https://openai.com" target="_blank">Praktijken voor het besturen van agentische AI-systemen | OpenAI</a>
 - <a href="https://microsoft.com" target="_blank">Het HAX Toolkit-project - Microsoft Research</a>
-- <a href="https://responsibleaitoolbox.ai" target="_blank">Verantwoorde AI-toolbox</a>
+- <a href="https://responsibleaitoolbox.ai" target="_blank">Toolkit voor verantwoorde AI</a>
 
 ## Vorige les
 
-[Agentische kaders verkennen](../02-explore-agentic-frameworks/README.md)
+[Agentframeworks verkennen](../02-explore-agentic-frameworks/README.md)
 
 ## Volgende les
 
@@ -113,6 +115,6 @@ Sluit je aan bij de [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Disclaimer:
-Dit document is vertaald met behulp van de AI-vertalingsdienst Co-op Translator (https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, houd er rekening mee dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het oorspronkelijke document in de oorspronkelijke taal dient als de gezaghebbende bron te worden beschouwd. Voor kritieke informatie wordt een professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor enige misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

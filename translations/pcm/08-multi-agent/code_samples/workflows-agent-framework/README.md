@@ -1,61 +1,65 @@
-# How to Build Multi-Agent Applications wit Microsoft Agent Framework Workflow
+# How to Build Multi-Agent Applications with Microsoft Agent Framework Workflow
 
-Dis tutorial go show you how you fit sabi and build multi-agent applications wit Microsoft Agent Framework. We go look di main idea of multi-agent systems, check di architecture of di framework Workflow part, and do practical examples for Python and .NET for different workflow patterns.
+Dis tutorial go guide you make you understand and build multi-agent applications wit Microsoft Agent Framework. We go explore di main ideas of multi-agent systems, look well well into di architecture of di framework Workflow component, and go through practical examples for both Python and .NET for different workflow patterns.
 
-## 1\. Wetin Be Multi-Agent Systems
+### Wetin you need from Microsoft Foundry for conditional workflow
 
-AI Agent na system wey dey do pass wetin normal Large Language Model (LLM) fit do. E fit see wetin dey happen for e environment, make decisions, and do actions to achieve di goals wey dem give am. Multi-agent system na when plenty of dis agents dey work together to solve problem wey one agent no fit handle alone.
+Di Lesson 8 conditional workflow need Foundry project wey get deployment wey support Responses API, structured output, and di sample built-in tools. E still need paid **Grounding with Bing Search** resource wey connect to di project. Di identity wey don sign in need **Foundry User** for di project and permission to use di Bing connection. Ask project administrator wey get **Foundry Project Manager** to create or change di connection. Follow [Course Setup](../../../00-course-setup/README.md) for Azure sign-in and connection setup.
 
-### Common Ways People Dey Use Am
+## 1\. Understand Multi-Agent Systems
 
-  * **Solve Big Problems**: Break big work (like planning company event) into small-small work wey different agents go handle (like budget agent, logistics agent, marketing agent).
-  * **Virtual Assistants**: One main assistant agent go dey give work like scheduling, research, and booking to other agents wey sabi di work well.
-  * **Automated Content Creation**: Workflow wey one agent go write content, another one go check am for correct grammar and tone, and di last one go publish am.
+AI Agent na system wey fit do pass wetin normal Large Language Model (LLM) fit do. E fit notice wetin dey happen around am, make decisions, and take actions to achieve special goals. Multi-agent system get plenty of dese agents wey dey work together to solve problem wey go hard or no go possible for one agent to handle alone.
+
+### Common ways wey people dey use am
+
+  * **Solve Hard Problems**: Break big task (e.g., plan event for di whole company) into smaller sub-tasks wey special agents go handle (e.g., budget agent, logistics agent, marketing agent).
+  * **Virtual Assistants**: One main assistant agent dey give tasks like scheduling, research, and booking to other special agents.
+  * **Automatic Content Creation**: Workflow wey one agent dey write content, another dey check if e correct and get di right tone, and third one dey publish am.
 
 ### Multi-Agent Patterns
 
-Multi-agent systems fit dey arranged in different ways, wey go show how dem go work together:
+People fit arrange multi-agent systems in different patterns, and na dem dey determine how di agents go work together:
 
-  * **Sequential**: Agents go dey work one after di other, like assembly line. Wetin one agent do go be di input for di next one.
-  * **Concurrent**: Agents go dey work at di same time for different parts of di work, and dem go join di results together at di end.
-  * **Conditional**: Workflow go follow different road based on wetin one agent do, like if-then-else statement.
+  * **One-by-One**: Agents dey work in order wey dem don set before, like assembly line. Wetin one agent produce go become wetin di next agent receive.
+  * **At Di Same Time**: Agents dey work together on different parts of one task, then dem go join all di results together at di end.
+  * **Conditional**: Di workflow dey follow different paths based on wetin one agent produce, like if-then-else statement.
 
 ## 2\. Di Microsoft Agent Framework Workflow Architecture
 
-Di Agent Framework workflow system na advanced engine wey dey manage how plenty agents go work together. E dey use graph-based architecture wey dey follow [Pregel-style execution model](https://kowshik.github.io/JPregel/pregel_paper.pdf), where processing dey happen step by step, dem dey call am "supersteps."
+Di Agent Framework workflow system na advanced orchestration engine wey dem design to manage complex interactions between plenty agents. Dem build am on graph-based architecture wey dey use [Pregel-style execution model](https://kowshik.github.io/JPregel/pregel_paper.pdf), where processing dey happen in steps wey dem synchronize, wey dem dey call "supersteps."
 
-### Main Parts
+### Main Components
 
-Di architecture get three main parts:
+Three main parts dey make up di architecture:
 
-1.  **Executors**: Na di main processing units. For our example, `Agent` na one type of executor. Each executor fit get plenty message handlers wey go dey work automatically based on di type of message wey e receive.
-2.  **Edges**: Na di road wey messages go follow between executors. Edges fit get conditions, wey go allow dynamic routing of information for di workflow graph.
-3.  **Workflow**: Dis one dey control di whole process, e dey manage di executors, edges, and how di execution go flow. E dey make sure say messages dey process in di correct order and e dey stream events for monitoring.
+1.  **Executors**: Na dem be di main units wey dey process things. For our examples, `Agent` na one kind executor. Each executor fit get plenty message handlers wey system go call automatically based on di kind message wey e receive.
+2.  **Edges**: Dem dey show di path wey messages dey follow between executors. Edges fit get conditions, so dem fit route information through di workflow graph in different ways.
+3.  **Workflow**: Dis component dey organize di whole process, manage di executors, edges, and di general flow of execution. E dey make sure say dem process messages in di correct order and dey send events as stream so people fit observe wetin dey happen.
 
-*Diagram wey dey show di main parts of di workflow system.*
+*Diagram wey dey show di main components of di workflow system.*
 
-Dis structure dey allow people build strong and scalable applications using basic patterns like sequential chains, fan-out/fan-in for parallel processing, and switch-case logic for conditional flows.
+Dis structure dey make am possible to build strong applications wey fit grow, using basic patterns like one-by-one chains, fan-out/fan-in for parallel processing, and switch-case logic for conditional flows.
 
 ## 3\. Practical Examples and Code Analysis
 
-Make we check how to use di framework build different workflow patterns. We go look Python and .NET code for each example.
+Now make we look how to use di framework implement different workflow patterns. We go check Python and .NET code for each example.
 
-### Case 1: Basic Sequential Workflow
+### Case 1: Basic One-by-One Workflow
 
-Dis na di simplest pattern, where one agent go pass e output directly to another one. Di example na hotel `FrontDesk` agent wey dey make travel recommendation, and `Concierge` agent go review am.
+Dis na di simplest pattern, where one agent dey pass wetin e produce straight to another agent. Our example na hotel `FrontDesk` agent wey dey recommend where person fit travel go, and `Concierge` agent go check di recommendation.
 
 *Diagram of di basic FrontDesk -\> Concierge workflow.*
 
-#### Scenario Background
+#### Background of Di Example
 
-Traveler dey ask for recommendation for Paris.
+One traveler ask for recommendation for Paris.
 
-1.  Di `FrontDesk` agent go suggest make dem visit Louvre Museum.
-2.  Di `Concierge` agent go review di suggestion and give feedback, suggest better local place wey no too dey touristy.
+1.  Di `FrontDesk` agent, wey dem design to talk short, recommend say make dem visit Louvre Museum.
+2.  Di `Concierge` agent, wey dey put real local experiences first, receive di suggestion. E check di recommendation and give feedback, recommend another place wey local people dey go more and tourists no too dey visit.
 
 #### Python Implementation Analysis
 
-For di Python example, we go first define and create di two agents, each one get e own instructions.
+For di Python example, we first define and create di two agents, and give each one special instructions.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
@@ -63,7 +67,7 @@ For di Python example, we go first define and create di two agents, each one get
 # Define agent roles and instructions
 REVIEWER_NAME = "Concierge"
 REVIEWER_INSTRUCTIONS = """
-    You are an are hotel concierge who has opinions about providing the most local and authentic experiences for travelers...
+    You are a hotel concierge who has opinions about providing the most local and authentic experiences for travelers...
     """
 
 FRONTDESK_NAME = "FrontDesk"
@@ -72,62 +76,63 @@ FRONTDESK_INSTRUCTIONS = """
     """
 
 # Create agent instances
-reviewer_agent = chat_client.create_agent(
+reviewer_agent = chat_client.as_agent(
     instructions=(REVIEWER_INSTRUCTIONS),
     name=REVIEWER_NAME,
 )
 
-front_desk_agent = chat_client.create_agent(
+front_desk_agent = chat_client.as_agent(
     instructions=(FRONTDESK_INSTRUCTIONS),
     name=FRONTDESK_NAME,
 )
 ```
 
-Next, we go use `WorkflowBuilder` build di graph. Di `front_desk_agent` go be di starting point, and we go create edge wey go connect e output to di `reviewer_agent`.
+Next, dem use `WorkflowBuilder` to build di graph. Dem set `front_desk_agent` as di starting point, and create edge wey connect wetin e produce to `reviewer_agent`.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
-workflow = WorkflowBuilder().set_start_executor(front_desk_agent).add_edge(front_desk_agent, reviewer_agent).build()
+workflow = WorkflowBuilder(start_executor=front_desk_agent).add_edge(front_desk_agent, reviewer_agent).build()
 ```
 
-Finally, we go run di workflow wit di user prompt.
+Last, dem run di workflow with di first prompt from di user.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
 result =''
-# The run_stream method executes the workflow and streams events.
-async for event in workflow.run_stream('I would like to go to Paris.'):
-    if isinstance(event, WorkflowEvent):
-        result += str(event.data)
+# run executes the workflow; get_outputs() returns the output executor's result.
+events = await workflow.run('I would like to go to Paris.')
+outputs = events.get_outputs()
+result = outputs[0].text if outputs else ''
 ```
 
 #### .NET (C\#) Implementation Analysis
 
-Di .NET implementation dey similar. First, we go define constants for di agents' names and instructions.
+Di .NET implementation dey follow almost di same logic. First, dem define constants for di agents' names and instructions.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
 
 const string ReviewerAgentName = "Concierge";
 const string ReviewerAgentInstructions = @"
-    You are an are hotel concierge who has opinions about providing the most local and authentic experiences for travelers...";
+    You are a hotel concierge who has opinions about providing the most local and authentic experiences for travelers...";
 
 const string FrontDeskAgentName = "FrontDesk";
-const string FrontDeskAgentInstructions = @"""
+const string FrontDeskAgentInstructions = @"
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...";
 ```
 
-We go create di agents wit `OpenAIClient`, and then use `WorkflowBuilder` define di sequential flow by adding edge from `frontDeskAgent` to `reviewerAgent`.
+Di .NET agents dey share Responses client wey dey use model from di Microsoft Foundry project. `WorkflowBuilder` dey send di front desk recommendation go to di person wey dey review am.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
 
 // Create AIAgent instances
-AIAgent reviewerAgent = openAIClient.GetChatClient(github_model_id).CreateAIAgent(
+var chatClient = project.ProjectOpenAIClient.GetProjectResponsesClientForModel(deployment).AsIChatClient(deployment);
+AIAgent reviewerAgent = chatClient.AsAIAgent(
     name:ReviewerAgentName,instructions:ReviewerAgentInstructions);
-AIAgent frontDeskAgent  = openAIClient.GetChatClient(github_model_id).CreateAIAgent(
+AIAgent frontDeskAgent = chatClient.AsAIAgent(
     name:FrontDeskAgentName,instructions:FrontDeskAgentInstructions);
 
 // Build the workflow
@@ -136,39 +141,39 @@ var workflow = new WorkflowBuilder(frontDeskAgent)
             .Build();
 ```
 
-Di workflow go run wit di user message, and we go stream di results back.
+Den dem run di workflow with di user's message, and send di results back as stream.
 
-### Case 2: Multi-Step Sequential Workflow
+### Case 2: One-by-One Workflow with Plenty Steps
 
-Dis pattern dey add more agents to di basic sequence. E dey good for processes wey need plenty stages of refinement or transformation.
+Dis pattern add more agents to di basic sequence. E good for processes wey need plenty stages to improve or change something.
 
-#### Scenario Background
+#### Background of Di Example
 
-User go provide image of living room and ask for furniture quote.
+User send picture of sitting room and ask for furniture price quote.
 
-1.  **Sales-Agent**: E go identify di furniture items for di image and create list.
-2.  **Price-Agent**: E go take di list of items and give detailed price breakdown, including budget, mid-range, and premium options.
-3.  **Quote-Agent**: E go take di priced list and format am into formal quote document for Markdown.
+1.  **Sales-Agent**: E identify di furniture items for di picture and make list.
+2.  **Price-Agent**: E take di list of items and provide detailed price breakdown, with budget, mid-range, and premium choices.
+3.  **Quote-Agent**: E receive di list with prices and arrange am as formal quote document in Markdown.
 
 *Diagram of di Sales -\> Price -\> Quote workflow.*
 
 #### Python Implementation Analysis
 
-We go define three agents, each one get e own role. Di workflow go dey build wit `add_edge` to create chain: `sales_agent` -\> `price_agent` -\> `quote_agent`.
+Dem define three agents, and give each one special work. Dem build di workflow with `add_edge` to make chain: `sales_agent` -\> `price_agent` -\> `quote_agent`.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
 # Create three specialized agents
-sales_agent = chat_client.create_agent(...)
-price_agent = chat_client.create_agent(...)
-quote_agent = chat_client.create_agent(...)
+sales_agent = chat_client.as_agent(...)
+price_agent = chat_client.as_agent(...)
+quote_agent = chat_client.as_agent(...)
 
 # Build the sequential workflow
-workflow = WorkflowBuilder().set_start_executor(sales_agent).add_edge(sales_agent, price_agent).add_edge(price_agent, quote_agent).build()
+workflow = WorkflowBuilder(start_executor=sales_agent).add_edge(sales_agent, price_agent).add_edge(price_agent, quote_agent).build()
 ```
 
-Di input na `ChatMessage` wey get text and image URI. Di framework go handle how di output of each agent go pass to di next one until di final quote dey ready.
+Di input na `ChatMessage` wey get both text and image URI. Di framework dey pass wetin each agent produce to di next one in di sequence, until e generate di final quote.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
@@ -183,68 +188,89 @@ message = ChatMessage(
 )
 
 # Run the workflow
-async for event in workflow.run_stream(message):
-    ...
+events = await workflow.run(message)
 ```
 
 #### .NET (C\#) Implementation Analysis
 
-Di .NET example dey same as di Python version. We go create three agents (`salesagent`, `priceagent`, `quoteagent`). Di `WorkflowBuilder` go link dem sequentially.
+Di .NET example dey follow di Python version. Dem create three agents (`salesAgent`, `priceAgent`, `quoteAgent`). Di `WorkflowBuilder` dey connect dem one after another.
 
 ```csharp
 // 02.dotnet-agent-framework-workflow-ghmodel-sequential.ipynb
 
 // Create agent instances
-AIAgent salesagent = openAIClient.GetChatClient(github_model_id).CreateAIAgent(...);
-AIAgent priceagent  = openAIClient.GetChatClient(github_model_id).CreateAIAgent(...);
-AIAgent quoteagent = openAIClient.GetChatClient(github_model_id).CreateAIAgent(...);
+AIAgent salesAgent = chatClient.AsAIAgent(name: SalesAgentName, instructions: SalesAgentInstructions);
+AIAgent priceAgent = chatClient.AsAIAgent(name: PriceAgentName, instructions: PriceAgentInstructions);
+AIAgent quoteAgent = chatClient.AsAIAgent(name: QuoteAgentName, instructions: QuoteAgentInstructions);
 
 // Build the workflow by adding edges sequentially
-var workflow = new WorkflowBuilder(salesagent)
-            .AddEdge(salesagent,priceagent)
-            .AddEdge(priceagent, quoteagent)
+var workflow = new WorkflowBuilder(salesAgent)
+            .AddEdge(salesAgent, priceAgent)
+            .AddEdge(priceAgent, quoteAgent)
             .Build();
 ```
 
-Di user message go get di image data (as bytes) and di text prompt. Di `InProcessExecution.StreamAsync` method go start di workflow, and we go collect di final output from di stream.
+Dem build di user's message with both di image data (as bytes) and di text prompt. Di `InProcessExecution.RunStreamingAsync` method dey start di workflow, and dem collect di final output from di stream.
 
 ### Case 3: Concurrent Workflow
 
-Dis pattern dey good when tasks fit dey do at di same time to save time. E dey involve "fan-out" to plenty agents and "fan-in" to join di results.
+Dem dey use dis pattern when agents fit do tasks at di same time to save time. E get "fan-out" to plenty agents, and "fan-in" to join all di results.
 
-#### Scenario Background
+#### Background of Di Example
 
-User dey ask to plan trip to Seattle.
+User ask dem to plan trip to Seattle.
 
-1.  **Dispatcher (Fan-Out)**: Di user request go go to two agents at di same time.
-2.  **Researcher-Agent**: E go research attractions, weather, and key things for trip to Seattle for December.
-3.  **Plan-Agent**: E go create detailed day-by-day travel plan.
-4.  **Aggregator (Fan-In)**: Di outputs from di researcher and planner go join together as di final result.
+1.  **Dispatcher (Fan-Out)**: Dem send di user's request to two agents at di same time.
+2.  **Researcher-Agent**: E research places to visit, weather, and important things to consider for trip to Seattle for December.
+3.  **Plan-Agent**: E dey create detailed travel plan for each day by itself.
+4.  **Aggregator (Fan-In)**: Dem collect wetin both di researcher and di planner produce and present dem together as di final result.
 
 *Diagram of di concurrent Researcher and Planner workflow.*
 
 #### Python Implementation Analysis
 
-Di `ConcurrentBuilder` dey make dis pattern easy. You go just list di agents wey go work, and di builder go automatically create di fan-out and fan-in logic.
+Di notebook dey use `InputDispatcher` executor to send di same request to both agents. `WorkflowBuilder` come send dat message to both agents and choose dem both as output executors:
 
 ```python
 # 03.python-agent-framework-workflow-ghmodel-concurrent.ipynb
 
-research_agent = chat_client.create_agent(name="Researcher-Agent", ...)
-plan_agent = chat_client.create_agent(name="Plan-Agent", ...)
+class InputDispatcher(Executor):
+    @handler
+    async def forward(self, text: str, ctx: WorkflowContext[str]) -> None:
+        await ctx.send_message(text)
 
-# ConcurrentBuilder handles the fan-out/fan-in logic
-workflow = ConcurrentBuilder().participants([research_agent, plan_agent]).build()
-
-# Run the workflow
-events = await workflow.run("Plan a trip to Seattle in December")
+dispatcher = InputDispatcher(id="dispatcher")
+agents = [research_agent, plan_agent]
+workflow = (
+    WorkflowBuilder(start_executor=dispatcher, output_executors=agents)
+    .add_fan_out_edges(dispatcher, agents)
+    .build()
+)
 ```
 
-Di framework go make sure say `research_agent` and `plan_agent` dey work at di same time, and e go join their final outputs into one list.
+Both agents dey receive di original request separately. Di planner dey make travel plan from dat request; e no fit use di researcher's response for dis graph. Stream di workflow output events to show which answer come from which `event.executor_id`; dem fit finish in different order, so no use di position of response to decide wetin e mean.
+
+```python
+async for event in workflow.run("Plan a trip to Seattle in December", stream=True):
+    if event.type == "output":
+        print(f"{event.executor_id}: {event.data.text}")
+```
+
+If di planner must use wetin di researcher discover, use sequential edge instead of fan-out:
+
+```python
+workflow = (
+    WorkflowBuilder(start_executor=research_agent, output_executors=[plan_agent])
+    .add_edge(research_agent, plan_agent)
+    .build()
+)
+```
+
+Di sequential graph dey pass wetin di researcher produce to di planner before di planner start work. See di [sequential workflow example](#case-2-multi-step-sequential-workflow) for di pattern.
 
 #### .NET (C\#) Implementation Analysis
 
-For .NET, dis pattern need more explicit definition. Custom executors (`ConcurrentStartExecutor` and `ConcurrentAggregationExecutor`) go handle di fan-out and fan-in logic.
+For .NET, dem need define dis pattern more clearly. Dem create custom executors (`ConcurrentStartExecutor` and `ConcurrentAggregationExecutor`) to handle di fan-out and fan-in logic.
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -252,7 +278,7 @@ For .NET, dis pattern need more explicit definition. Custom executors (`Concurre
 // Custom executor to broadcast the message to all agents
 public class ConcurrentStartExecutor() : ...
 {
-    public async ValueTask HandleAsync(string message, IWorkflowContext context)
+    public override async ValueTask HandleAsync(string message, IWorkflowContext context, CancellationToken cancellationToken = default)
     {
         // Send message to all connected agents
         await context.SendMessageAsync(new ChatMessage(ChatRole.User, message));
@@ -265,7 +291,7 @@ public class ConcurrentStartExecutor() : ...
 public class ConcurrentAggregationExecutor() : ...
 {
     private readonly List<ChatMessage> _messages = [];
-    public async ValueTask HandleAsync(ChatMessage message, IWorkflowContext context)
+    public override async ValueTask HandleAsync(ChatMessage message, IWorkflowContext context, CancellationToken cancellationToken = default)
     {
         this._messages.Add(message);
         // Once both agents have responded, yield the final output
@@ -278,36 +304,36 @@ public class ConcurrentAggregationExecutor() : ...
 }
 ```
 
-Di `WorkflowBuilder` go use `AddFanOutEdge` and `AddFanInEdge` build di graph wit di custom executors and di agents.
+Di `WorkflowBuilder` come use `AddFanOutEdge` and `AddFanInBarrierEdge` to build di graph with dese custom executors and agents.
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
 
 var workflow = new WorkflowBuilder(startExecutor)
             .AddFanOutEdge(startExecutor, targets: [researcherAgent, plannerAgent])
-            .AddFanInEdge(aggregationExecutor, sources: [researcherAgent, plannerAgent])
+            .AddFanInBarrierEdge(sources: [researcherAgent, plannerAgent], target: aggregationExecutor)
             .WithOutputFrom(aggregationExecutor)
             .Build();
 ```
 
 ### Case 4: Conditional Workflow
 
-Conditional workflows dey add branching logic, wey go allow di system follow different road based on wetin e get from di agents.
+Conditional workflows dey add branching logic, wey allow di system to follow different paths based on results wey come out in di middle of di process.
 
-#### Scenario Background
+#### Background of Di Example
 
 Dis workflow dey automate how to create and publish technical tutorial.
 
-1.  **Evangelist-Agent**: E go write draft of di tutorial based on outline and URLs wey dem give am.
-2.  **ContentReviewer-Agent**: E go review di draft. E go check if di word count pass 200 words.
+1.  **Evangelist-Agent**: E dey write first draft of di tutorial based on outline and URLs dem give am.
+2.  **ContentReviewer-Agent**: E dey check di draft. E dey see if di word count pass 200 words.
 3.  **Conditional Branch**:
-      * **If Approved (`Yes`)**: Di workflow go continue to `Publisher-Agent`.
-      * **If Rejected (`No`)**: Di workflow go stop and show why dem reject am.
+      * **If Dem Approve (`Yes`)**: Di workflow go continue to di `Publisher-Agent`.
+      * **If Dem Reject (`No`)**: Di workflow go stop and show di reason why dem reject am.
 4.  **Publisher-Agent**: If dem approve di draft, dis agent go save di content as Markdown file.
 
 #### Python Implementation Analysis
 
-Dis example dey use custom function, `select_targets`, to do di conditional logic. Dis function dey pass to `add_multi_selection_edge_group` and e dey direct di workflow based on di `review_result` field from di reviewer output.
+Dis example dey use custom function, `select_targets`, to do di conditional logic. Dem dey pass dis function to `add_multi_selection_edge_group` and e dey direct di workflow based on di `review_result` field from wetin di reviewer produce.
 
 ```python
 # 04.python-agent-framework-workflow-aifoundry-condition.ipynb
@@ -339,38 +365,35 @@ workflow = (
 )
 ```
 
-Custom executors like `to_reviewer_result` dey parse di JSON output from di agents and change am to objects wey di selection function fit check.
+Dem dey use custom executors like `to_reviewer_result` to read JSON output from di agents and change am to strongly-typed objects wey di selection function fit check.
 
 #### .NET (C\#) Implementation Analysis
 
-Di .NET version dey use similar way wit condition function. `Func<object?, bool>` dey check di `Result` property of di `ReviewResult` object.
+For .NET, di person wey dey write di first draft dey use Grounding with Bing Search connection from di project. Di reviewer's structured response go become `ReviewResult`; typed edge conditions dey choose either Code Interpreter publisher or di notice to revise am.
 
 ```csharp
 // 04.dotnet-agent-framework-workflow-aifoundry-condition.ipynb
-
-// This function creates a lambda for the condition check
-public Func<object?, bool> GetCondition(string expectedResult) =>
-        reviewResult => reviewResult is ReviewResult review && review.Result == expectedResult;
 
 // The workflow is built with conditional edges
 var workflow = new WorkflowBuilder(draftExecutor)
             .AddEdge(draftExecutor, contentReviewerExecutor)
             // Add an edge to the publisher only if the review result is "Yes"
-            .AddEdge(contentReviewerExecutor, publishExecutor, condition: GetCondition(expectedResult: "Yes"))
+            .AddEdge<ReviewResult>(contentReviewerExecutor, publishExecutor, review => review?.Result == "Yes")
             // Add an edge to the reviewer feedback executor if the result is "No"
-            .AddEdge(contentReviewerExecutor, sendReviewerExecutor, condition: GetCondition(expectedResult: "No"))
+            .AddEdge<ReviewResult>(contentReviewerExecutor, sendReviewerExecutor, review => review?.Result == "No")
+            .WithOutputFrom(publishExecutor, sendReviewerExecutor)
             .Build();
 ```
 
-Di `AddEdge` method `condition` parameter dey allow di `WorkflowBuilder` create branching path. Di workflow go only follow di edge to `publishExecutor` if di condition `GetCondition(expectedResult: "Yes")` return true. If not, e go follow di road to `sendReviewerExecutor`.
+Na only `Yes` dey reach `publishExecutor`; `No` dey send di reason and draft back make dem revise am. Di review executor dey reject any other value.
 
 ## Conclusion
 
-Di Microsoft Agent Framework Workflow na strong and flexible tool wey dey help manage how plenty agents go work together. Wit di graph-based architecture and di main parts, developers fit design and build advanced workflows for Python and .NET. Whether your application need simple sequential processing, parallel execution, or conditional logic, di framework get di tools to build powerful, scalable, and type-safe AI-powered solutions.
+Microsoft Agent Framework Workflow dey provide strong and flexible foundation to organize complex multi-agent systems. When developers use di graph-based architecture and main components, dem fit design and build advanced workflows for both Python and .NET. Whether your application need simple one-by-one processing, parallel execution, or conditional logic wey fit change as e dey run, di framework get tools to build powerful, scalable, and type-safe AI-powered solutions.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am accurate, abeg make you sabi say automated translations fit get mistake or no dey correct well. Di original dokyument wey dey for im native language na di main source wey you go trust. For important information, e better make professional human translation dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

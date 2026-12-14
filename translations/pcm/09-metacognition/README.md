@@ -1,95 +1,97 @@
 [![Multi-Agent Design](../../../translated_images/pcm/lesson-9-thumbnail.38059e8af1a5b71d.webp)](https://youtu.be/His9R6gw6Ec?si=3_RMb8VprNvdLRhX)
 
-> _(Klik di pikja insait wey to see video for dis lesson)_
+> _(Klik di piksa we dey top to watch video of dis lesson)_
 # Metacognition for AI Agents
 
 ## Introduction
 
-Welcome to di lesson wey dey talk about metacognition for AI agents! Dis chapter na for beginners wey dey curious how AI agents fit think about dia own thinking process dem. By di time you finish dis lesson, you go sabi di important tins dem and go fit use beta example wey go help you do metacognition for AI agent design.
+Di [Python notebook](./code_samples/09-python-agent-framework.ipynb) dey run for one Foundry project wey dey use your CLI sign-in. Follow di [course setup](../00-course-setup/README.md#verify-your-setup); you no need di API key wey dem show for one separate example wey dey below for di notebook.
+
+Welcome to di lesson about metacognition for AI agents! Dem design dis chapter for beginners wey wan sabi how AI agents fit think about how dem dey think. By di time you finish dis lesson, you go sabi important ideas and get practical examples wey you fit use apply metacognition for AI agent design.
 
 ## Learning Goals
 
-After you don complete dis lesson, you go fit:
+After you finish dis lesson, you go fit:
 
-1. Understand wetin reason loops mean for agent definition dem.
-2. Use planning and evaluation ways to help self-correcting agents.
-3. Create your own agents wey fit change code make dem fit do beta work.
+1. Sabi di meaning of reasoning loops for agent definitions.
+2. Use planning and evaluation techniques to help agents correct demself.
+3. Create your own agents wey fit change code to do tasks.
 
 ## Introduction to Metacognition
 
-Metacognition na di big-level thinking wey involve to think about how person dey think. For AI agents, dis mean say dem go fit check and change dia actions based on how dem sabi diaself and wetin dem don experience before. Metacognition, wey be "thinking about thinking," na beta idea for how to develop agentic AI systems. E mean say AI systems dey aware of dia own inside process dem and fit watch, control, and change dia behavior the correct way. E be like how we dey read di room or check sometin wey get problem. Dis kind self-awareness fit help AI systems make beta decisions, find mistakes, and better dia work over time- e still join di Turing test and di kain talk about whether AI go ready take over.
+Metacognition na higher-level thinking processes wey involve thinking about how person dey think. For AI agents, dis mean say dem fit check and adjust wetin dem dey do based on self-awareness and wetin happen before. Metacognition, or “thinking about thinking,” na important idea for developing agentic AI systems. E involve AI systems sabi wetin dey happen inside dem and fit monitor, control, and change how dem dey behave based on dat. Na like when we dey read di room or look problem. Dis self-awareness fit help AI systems make better decisions, find errors, and improve how dem dey perform as time dey go—again e connect to di Turing test and di debate about whether AI go take over.
 
-For agentic AI systems, metacognition fit help solve many wahala like:
-- Transparency: Make sure say AI systems fit explain their reason and decisions.
-- Reasoning: Make AI systems fit join info well and make solid decisions.
-- Adaptation: Make AI systems fit change as environment or condition change.
-- Perception: Make AI systems dey accurate to recognize and understand data from their environment.
+For agentic AI systems, metacognition fit help solve some challenges, like:
+- Transparency: Make sure say AI systems fit explain how dem reason and di decisions wey dem make.
+- Reasoning: Improve how AI systems fit put information together and make correct decisions.
+- Adaptation: Allow AI systems adjust to new places and changing conditions.
+- Perception: Improve how correct AI systems dey recognize and understand data from di environment around dem.
 
-### Wetin be Metacognition?
+### Wetin Be Metacognition?
 
-Metacognition, or "thinking about thinking," na big-level thinking process of self-awareness and self-control about your own brain work. For AI matter, metacognition dey enable agents to check and change dia plans and actions, so dem fit solve problems and make better decisions. If you sabi metacognition, you fit create AI agents wey no just smart but also flexible and quick. For true metacognition, you go see AI reason clear about how e reason itself.
+Metacognition, or “thinking about thinking,” na higher-level thinking process wey involve person knowing and controlling their own thinking processes. For AI, metacognition give agents power to check and adjust their plans and actions, so dem fit solve problems and make decisions better. When you understand metacognition, you fit design AI agents wey no be only more intelligent, but also fit adapt and work well pass. For true metacognition, you go see di AI clearly reasoning about how e dey reason.
 
-Example: “I choose cheaper flights because… I fit dey miss direct flights, so make I check again.”  
-Keep track of how or why e choose some route.  
-- Noting say e make mistake because e rely too much on user likes from before, so e change dia decision style and no just update final suggestion.  
-- Find patterns like, “Anytime I hear user talk ‘too crowded,’ I no go just remove some attractions but also think say my way to pick ‘top attractions’ na wahala if I always use popularity.”
+Example: “I choose cheaper flights first because… I fit dey miss direct flights, so make I check am again.”
+E dey keep track of how or why e choose one particular route.
+- E notice say e make mistakes because e depend too much on wetin user like last time, so e change how e dey make decisions, no be only di final recommendation.
+- E dey find patterns like, “Anytime I see say user mention ‘too crowded,’ I no suppose only remove some places to visit, I suppose also think say my way of choosing ‘top attractions’ no good if I always rank dem by popularity.”
 
 ### Why Metacognition Important for AI Agents
 
-Metacognition get big role for AI agent design because:
+Metacognition get important role for AI agent design for some reasons:
 
-![Importance of Metacognition](../../../translated_images/pcm/importance-of-metacognition.b381afe9aae352f7.webp)
+![Why Metacognition Important](../../../translated_images/pcm/importance-of-metacognition.b381afe9aae352f7.webp)
 
-- Self-Reflection: Agents fit check dia own work and find how dem go improve.
-- Adaptability: Agents fit change strategy based on past experience and environment.
-- Error Correction: Agents fit find and correct mistakes by diaselves, so result go better.
-- Resource Management: Agents fit manage resources like time and computer power well by planning and checking actions.
+- Self-Reflection: Agents fit check how well dem dey perform and find areas wey dem need improve.
+- Adaptability: Agents fit change their plans based on wetin happen before and how di environment dey change.
+- Error Correction: Agents fit find and correct errors by demself, so di results go more correct.
+- Resource Management: Agents fit make better use of resources, like time and computer power, by planning and checking wetin dem dey do.
 
-## Components of an AI Agent
+## Parts of an AI Agent
 
-Before we start to talk about metacognitive process, na important to sabi di basic parts of AI agent. AI agent usually get:
+Before we go into metacognitive processes, e important make you understand di basic parts of AI agent. AI agent normally get:
 
-- Persona: Di personality and characteristics of agent, wey show how e dey interact with users.
-- Tools: Di skills and tins wey di agent fit do.
-- Skills: Di knowledge and experience wey agent get.
+- Persona: Di agent character and qualities, wey show how e dey interact with users.
+- Tools: Di abilities and functions wey di agent fit use.
+- Skills: Di knowledge and experience wey di agent get.
 
-Di parts work together make "expertise unit" wey fit perform special work.
+All dis parts dey work together to create one “expertise unit” wey fit do specific tasks.
 
-**Example**:  
-Think about travel agent, di kind agent wey no just dey plan your holiday but e sabi change dia path based on real-time data and past customer journey experience.
+**Example**:
+Think about travel agent, agent service wey no be only plan your holiday but also change its route based on real-time data and wetin happen for past customer trips.
 
 ### Example: Metacognition for Travel Agent Service
 
-Imagine say you dey build travel agent wey AI power dey inside. Dis agent "Travel Agent," dey help people plan dia vacation. To use metacognition, Travel Agent go need check and change dia moves based on how e sabi diaself and past experience. Na so metacognition fits work:
+Imagine say you dey design one travel agent service wey AI power. Dis agent, “Travel Agent,” dey help users plan their holidays. To add metacognition, Travel Agents need to check and adjust wetin e dey do based on self-awareness and wetin happen before. Na so metacognition fit help:
 
-#### Current Task
+#### Di Work Wey E Dey Do Now
 
-Di current work na to help user plan trip go Paris.
+Di work wey e dey do now na to help one user plan trip go Paris.
 
-#### Steps to Finish Di Task
+#### Steps to Finish Di Work
 
-1. **Gather User Preferences**: Ask user about travel dates, budget, wetin dem like (e.g., museum, food, shopping), and any special request.
-2. **Retrieve Information**: Find flight options, hotels, attractions, and restaurants wey fit user likes.
-3. **Generate Recommendations**: Give personalize itinerary with flight details, hotel booking, and activity suggestions.
-4. **Adjust Based on Feedback**: Ask user feedback on top di suggestions and change if e need am.
+1. **Collect Wetin User Like**: Ask di user about their travel dates, budget, wetin dem like (for example, museums, food, shopping), and any special needs.
+2. **Find Information**: Search for flight options, places to stay, attractions, and restaurants wey match wetin di user like.
+3. **Make Recommendations**: Give di user personal plan for their trip with flight details, hotel bookings, and activities wey dem fit do.
+4. **Adjust Based on Feedback**: Ask di user wetin dem think about di recommendations and make changes wey need to happen.
 
-#### Wetin You Go Need
+#### Resources Wey E Need
 
 - Access to flight and hotel booking databases.
 - Information about Paris attractions and restaurants.
-- User feedback from past interactions.
+- User feedback data from past interactions.
 
 #### Experience and Self-Reflection
 
-Travel Agent dey use metacognition to check how e perform and learn from past experience. For example:
+Travel Agent dey use metacognition to check how e dey perform and learn from wetin happen before. For example:
 
-1. **Analyzing User Feedback**: Travel Agent go check user comment to know which suggestion be correct and which no be. E go change future suggestion based on dat.
-2. **Adaptability**: If user talk before say e no like crowded place, Travel Agent no go suggest popular tourist spot during busy hours next time.
-3. **Error Correction**: If Travel Agent make mistake for booking before, e.g., suggest hotel wey full, e go learn to check better before next suggestion.
+1. **Check User Feedback**: Travel Agent dey check user feedback to know which recommendations dem like and which ones dem no like. E dey adjust future suggestions based on dat.
+2. **Adaptability**: If user don talk before say dem no like crowded places, Travel Agent go avoid recommending popular tourist places during busy hours for future.
+3. **Error Correction**: If Travel Agent make mistake for past booking, like suggesting hotel wey don full, e go learn to check availability well-well before e make recommendations.
 
-#### Practical Developer Example
+#### Practical Example for Developer
 
-Here na small example of how Travel Agent code fit look to use metacognition:
+Na dis simplified example show how Travel Agents code fit look when e dey use metacognition:
 
 ```python
 class Travel_Agent:
@@ -101,7 +103,7 @@ class Travel_Agent:
         self.user_preferences = preferences
 
     def retrieve_information(self):
-        # Find flights, hotels, and attractions wey match your choice dem
+        # Search for flights, hotels, and attractions based on preferences
         flights = search_flights(self.user_preferences)
         hotels = search_hotels(self.user_preferences)
         attractions = search_attractions(self.user_preferences)
@@ -114,10 +116,10 @@ class Travel_Agent:
 
     def adjust_based_on_feedback(self, feedback):
         self.experience_data.append(feedback)
-        # Look feedback well well and change how we go recommend tins for future
+        # Analyze feedback and adjust future recommendations
         self.user_preferences = adjust_preferences(self.user_preferences, feedback)
 
-# How e take dey use am example
+# Example usage
 travel_agent = Travel_Agent()
 preferences = {
     "destination": "Paris",
@@ -134,68 +136,68 @@ travel_agent.adjust_based_on_feedback(feedback)
 
 #### Why Metacognition Matter
 
-- **Self-Reflection**: Agents fit check dia work and find areas to improve.
-- **Adaptability**: Agents fit change strategy based on feedback and condition.
-- **Error Correction**: Agents fit find and fix mistakes by diaselves.
-- **Resource Management**: Agents fit make better use of time and computer power.
+- **Self-Reflection**: Agents fit check how dem dey perform and find areas wey dem need improve.
+- **Adaptability**: Agents fit change plans based on feedback and changing conditions.
+- **Error Correction**: Agents fit find and correct mistakes by demself.
+- **Resource Management**: Agents fit make better use of resources, like time and computer power.
 
-With metacognition, Travel Agent fit offer more personalize and correct travel suggestions, make user experience better.
+When Travel Agent use metacognition, e fit give more personal and correct travel recommendations, and make di whole user experience better.
 
 ---
 
 ## 2. Planning for Agents
 
-Planning na serious part of AI agent behavior. E mean say you go list steps wey you need do to reach your goal, thinking about current situation, resources, and wahala wey fit show.
+Planning na important part of how AI agent dey behave. E involve outlining di steps wey e need to take to reach one goal, while e dey consider di current situation, resources, and possible problems.
 
-### Elements of Planning
+### Parts of Planning
 
-- **Current Task**: Clearly say wetin di task be.
-- **Steps to Complete the Task**: Break am down into smaller steps.
-- **Required Resources**: Know materials or tools wey you need.
-- **Experience**: Use past experience for planning.
+- **Current Task**: Explain di task clear-clear.
+- **Steps to Finish Di Task**: Break di task into small steps wey easy to manage.
+- **Resources Wey E Need**: Find di resources wey e need.
+- **Experience**: Use wetin happen before to guide planning.
 
-**Example**:  
-Dis na steps wey Travel Agent go do to help user plan trip well:
+**Example**:
+Na dis be di steps wey Travel Agent need to take to help user plan their trip well:
 
 ### Steps for Travel Agent
 
-1. **Gather User Preferences**  
-   - Ask user about travel dates, budget, likes, and special requests.  
-   - Example: "When you wan travel?" "How much you fit spend?" "Which activity you like for vacation?"
+1. **Collect Wetin User Like**
+   - Ask di user for details about their travel dates, budget, wetin dem like, and any special needs.
+   - Examples: “When you dey plan to travel?” “Wetin be your budget range?” “Wetin you like to do when you dey holiday?”
 
-2. **Retrieve Information**  
-   - Search travel options wey match user preferences.  
-   - **Flights**: Find available flights within user budget and travel dates.  
-   - **Accommodations**: Look for hotels or rental wey fit location, price, and comfort like user want.  
-   - **Attractions and Restaurants**: Pick popular attractions, things to do, and places wey serve food wey user like.
+2. **Find Information**
+   - Search for travel options wey match wetin di user like.
+   - **Flights**: Find available flights wey dey inside di user budget and their preferred travel dates.
+   - **Places to Stay**: Find hotels or rental properties wey match wetin di user like about location, price, and amenities.
+   - **Attractions and Restaurants**: Find popular attractions, activities, and food options wey match wetin di user like.
 
-3. **Generate Recommendations**  
-   - Join the information to make one personalized travel plan.  
-   - Give flight options, hotel booking, and activity suggestions wey fit user preference.
+3. **Make Recommendations**
+   - Put all di information wey you find together as one personal trip plan.
+   - Give details like flight options, hotel bookings, and activities wey dem fit do, and make sure say di recommendations match wetin di user like.
 
-4. **Present Itinerary to User**  
-   - Show the travel plan to user so dem fit check am.  
-   - Example: "Dis na travel plan for your trip to Paris. E get flight details, hotel booking, plus attractions and restaurant suggestions. Tell me wetin you think!"
+4. **Show Trip Plan to User**
+   - Show di suggested trip plan to di user make dem check am.
+   - Example: “Na dis be trip plan wey I suggest for your Paris trip. E get flight details, hotel bookings, and list of activities and restaurants wey I recommend. Tell me wetin you think!”
 
-5. **Collect Feedback**  
-   - Ask user wetin dem think about the travel plan.  
-   - Example: "You like the flight options?" "Di hotel good for you?" "You want add or remove any activity?"
+5. **Collect Feedback**
+   - Ask di user wetin dem think about di trip plan wey you suggest.
+   - Examples: “You like di flight options?” “Di hotel fit your needs?” “Get any activities wey you wan add or remove?”
 
-6. **Adjust Based on Feedback**  
-   - Change the plan based on user feedback.  
-   - Make corrections for flight, hotel, and activity to better match user wants.
+6. **Adjust Based on Feedback**
+   - Change di trip plan based on di feedback wey di user give.
+   - Make changes wey need to happen to flight, place to stay, and activity recommendations so dem fit match wetin di user like better.
 
-7. **Final Confirmation**  
-   - Show the updated plan to user for final approval.  
-   - Example: "I don update the plan based on your feedback. How e be now?"
+7. **Final Confirmation**
+   - Show di updated trip plan to di user make dem confirm am finally.
+   - Example: “I don make di changes based on your feedback. Na dis be di updated trip plan. Everything look good to you?”
 
-8. **Book and Confirm Reservations**  
-   - After user agree, go ahead book flights, hotels, and planned activities.  
-   - Send booking details to user.
+8. **Book and Confirm Reservations**
+   - After di user approve di trip plan, continue to book flights, places to stay, and any activities wey dem plan before.
+   - Send confirmation details to di user.
 
-9. **Provide Ongoing Support**  
-   - Stay ready to help user if dem want change anything before or during the trip.  
-   - Example: "If you want any help during your trip, just reach me anytime!"
+9. **Continue to Support**
+   - Still dey available to help di user with any changes or extra requests before and during their trip.
+   - Example: “If you need any more help during your trip, no hesitate to contact me anytime!”
 
 ### Example Interaction
 
@@ -223,7 +225,7 @@ class Travel_Agent:
         self.experience_data.append(feedback)
         self.user_preferences = adjust_preferences(self.user_preferences, feedback)
 
-# Example wey you fit use for booing request
+# Example usage within a booing request
 travel_agent = Travel_Agent()
 preferences = {
     "destination": "Paris",
@@ -240,46 +242,46 @@ travel_agent.adjust_based_on_feedback(feedback)
 
 ## 3. Corrective RAG System
 
-First make we sabi di difference between RAG Tool and Pre-emptive Context Load
+First, make we start by understanding di difference between RAG Tool and Pre-emptive Context Load
 
 ![RAG vs Context Loading](../../../translated_images/pcm/rag-vs-context.9eae588520c00921.webp)
 
 ### Retrieval-Augmented Generation (RAG)
 
-RAG na mix of retrieval system plus one generative model. When you ask question, di retrieval system go find important documents or data from somewhere outside, then di info wey e find go help di generative model make better and accurate answers. Dis dey help model generate correct and context-based responses.
+RAG dey combine retrieval system with generative model. When person ask question, di retrieval system dey collect relevant documents or data from outside source, and dem dey use dis information to add to di input for di generative model. Dis dey help di model give answers wey more correct and match di context.
 
-For RAG system, di agent go fetch info from knowledge base and use am to give correct answer or actions.
+For RAG system, di agent dey collect relevant information from knowledge base and use am to give correct answers or take actions.
 
-### Corrective RAG Approach
+### Corrective RAG Method
 
-Corrective RAG approach na to use RAG technique to fix mistakes and make AI agents more accurate. Dis approach get:
+Corrective RAG method focus on using RAG techniques to correct errors and make AI agents more correct. Dis involve:
 
-1. **Prompting Technique**: Use specific prompt to guide agent to find correct info.
-2. **Tool**: Use algorithm and method wey fit help agent check if di info e get correct and make accurate response.
-3. **Evaluation**: Di agent dey always check dia work and dey adjust to improve how e dey perform.
+1. **Prompting Technique**: Use special prompts to guide di agent as e dey find relevant information.
+2. **Tool**: Use algorithms and methods wey let di agent check whether di information wey e find dey relevant and give correct answers.
+3. **Evaluation**: Keep checking how di agent dey perform and make changes to improve how correct and efficient e be.
 
 #### Example: Corrective RAG for Search Agent
 
-Think about search agent wey dey find info from web to answer questions. Corrective RAG fit be like:
+Think about search agent wey dey collect information from di web to answer user questions. Corrective RAG method fit involve:
 
-1. **Prompting Technique**: Make search query based on user question.
-2. **Tool**: Use natural language processing and machine learning to rank and sort search result.
-3. **Evaluation**: Check user feedback, find errors for the retrieved info and fix them.
+1. **Prompting Technique**: Make search questions based on wetin di user enter.
+2. **Tool**: Use natural language processing and machine learning algorithms to rank and filter search results.
+3. **Evaluation**: Check user feedback to find and correct mistakes for di information wey di agent find.
 
 ### Corrective RAG for Travel Agent
 
-Corrective RAG (Retrieval-Augmented Generation) dey improve AI power to find and create info, and also fix mistakes. Make we see how Travel Agent fit use Corrective RAG to provide more accurate and correct travel recommendations.
+Corrective RAG (Retrieval-Augmented Generation) dey improve how AI fit find and generate information while e dey correct any mistakes. Make we see how Travel Agent fit use Corrective RAG method to give travel recommendations wey more correct and relevant.
 
-Dis one get:
+Dis involve:
 
-- **Prompting Technique:** Use prompt to guide agent to find correct info.
-- **Tool:** Use algorithm to check if info dey relevant and create correct answer.
-- **Evaluation:** Continually check agent work and adjust to make am better.
+- **Prompting Technique:** Use special prompts to guide di agent as e dey find relevant information.
+- **Tool:** Use algorithms and methods wey let di agent check whether di information wey e find dey relevant and give correct answers.
+- **Evaluation:** Keep checking how di agent dey perform and make changes to improve how correct and efficient e be.
 
 #### Steps to Use Corrective RAG for Travel Agent
 
-1. **Initial User Interaction**  
-   - Travel Agent go collect initial preferences from user, like where user wan go, travel dates, budget, and wetin user like.  
+1. **First Interaction with User**
+   - Travel Agent dey collect first preferences from di user, like destination, travel dates, budget, and wetin dem like.
    - Example:
 
      ```python
@@ -291,8 +293,8 @@ Dis one get:
      }
      ```
 
-2. **Retrieval of Information**  
-   - Travel Agent go fetch info for flights, hotels, attractions, and restaurants based on user preference.  
+2. **Find Information**
+   - Travel Agent dey find information about flights, places to stay, attractions, and restaurants based on wetin di user like.
    - Example:
 
      ```python
@@ -301,8 +303,8 @@ Dis one get:
      attractions = search_attractions(preferences)
      ```
 
-3. **Generating Initial Recommendations**  
-   - Travel Agent go use info wey e collect make personalized itinerary.  
+3. **Make First Recommendations**
+   - Travel Agent dey use di information wey e find to make personal trip plan.
    - Example:
 
      ```python
@@ -310,8 +312,8 @@ Dis one get:
      print("Suggested Itinerary:", itinerary)
      ```
 
-4. **Collecting User Feedback**  
-   - Travel Agent go ask user wetin dem think of di recommendations.  
+4. **Collect Feedback from User**
+   - Travel Agent dey ask di user wetin dem think about di first recommendations.
    - Example:
 
      ```python
@@ -321,8 +323,8 @@ Dis one get:
      }
      ```
 
-5. **Corrective RAG Process**  
-   - **Prompting Technique**: Travel Agent go make new search queries based on user feedback.  
+5. **Corrective RAG Process**
+   - **Prompting Technique**: Travel Agent dey make new search questions based on user feedback.
      - Example:
 
        ```python
@@ -330,7 +332,7 @@ Dis one get:
            preferences["avoid"] = feedback["disliked"]
        ```
 
-   - **Tool**: Travel Agent go use algorithm to rank and filter new results based on user feedback.  
+   - **Tool**: Travel Agent dey use algorithms to rank and filter new search results, and give more importance to wetin match di user feedback.
      - Example:
 
        ```python
@@ -339,7 +341,7 @@ Dis one get:
        print("Updated Itinerary:", new_itinerary)
        ```
 
-   - **Evaluation**: Travel Agent go keep checking di relevance and accuracy of dia suggestion by analyzing user feedback and make changes.  
+   - **Evaluation**: Travel Agent dey check how relevant and correct its recommendations be by analyzing user feedback and making changes wey need to happen.
      - Example:
 
        ```python
@@ -355,7 +357,7 @@ Dis one get:
 
 #### Practical Example
 
-Here na small Python code example to add Corrective RAG in Travel Agent:
+Na dis simplified Python code example show how to use Corrective RAG method for Travel Agent:
 
 ```python
 class Travel_Agent:
@@ -383,7 +385,7 @@ class Travel_Agent:
         new_itinerary = self.generate_recommendations()
         return new_itinerary
 
-# Example wey you fit use am
+# Example usage
 travel_agent = Travel_Agent()
 preferences = {
     "destination": "Paris",
@@ -399,10 +401,11 @@ new_itinerary = travel_agent.adjust_based_on_feedback(feedback)
 print("Updated Itinerary:", new_itinerary)
 ```
 
-### Pre-emptive Context Load
-Pre-emptive Context Load mean say you dey load relevant context or background information inside di model before e start process query. Dis one mean say di model don get access to dis information from di start, and dis fit help am generate better response wey get more sense without e need come find extra data during di process.
+### Load Context Bifo Time
 
-Dis na simplified example of how pre-emptive context load fit be for travel agent application wey dem write for Python:
+Load Context Bifo Time mean say dem load context wey get to do with am or background information enter model before dem process query. Dis mean say model get access to dis information from di start, wey fit help am generate response wey get more information, without need to go find extra data during di process.
+
+Na simplified example of how load context bifo time fit look for travel agent application for Python be dis:
 
 ```python
 class TravelAgent:
@@ -431,27 +434,27 @@ print(travel_agent.get_destination_info("Tokyo"))
 
 #### Explanation
 
-1. **Initialization (`__init__` method)**: Di `TravelAgent` class dey pre-load dictionary wey get information about popular destinations like Paris, Tokyo, New York, and Sydney. Dis dictionary get details like di country, currency, language, and main attractions for each destination.
+1. **Initialization (`__init__` method)**: Di `TravelAgent` class load dictionary wey get information about popular places like Paris, Tokyo, New York, and Sydney bifo time. Dis dictionary get details like country, currency, language, and main places to visit for each place.
 
-2. **Retrieving Information (`get_destination_info` method)**: When person ask about one destination, di `get_destination_info` method go fetch di relevant information from di pre-loaded context dictionary.
+2. **Getting Information (`get_destination_info` method)**: When user ask question about one particular place, di `get_destination_info` method go get di information wey matter from di context dictionary wey dem load bifo time.
 
-By pre-loading di context, di travel agent application fit respond fast to user queries without e need find dis information from outside source during di time. Dis one make di application work well and dey quick.
+When dem load di context bifo time, di travel agent application fit quickly answer user questions without needing to get dis information from outside source as e dey happen. Dis go make di application work better and respond quick.
 
-### Bootstrapping the Plan with a Goal Before Iterating
+### Start Plan with Goal Before You Iterate
 
-Bootstrapping plan with goal mean say you start with clear objective or target wey you want achieve. If you define dis goal upfront, di model fit use am as guideline during di iterative process. Dis go help make sure say each time e go dey move closer to di goal wey you want achieve, and di process go dey more efficient and focused.
+To start plan with goal mean say you begin with clear objective or result wey you wan achieve for mind. When you define dis goal from di start, model fit use am as guide throughout di iterative process. Dis help make sure say each iteration dey move closer to di result wey person want, so di process go work better and focus well.
 
-Dis example show how you fit bootstrap travel plan with goal before you start iterate for travel agent for Python:
+Na example of how you fit start travel plan with goal before you iterate am for travel agent wey use Python be dis:
 
 ### Scenario
 
-One travel agent want plan custom vacation for client. Di goal na to create travel itinerary wey go maximize di client's satisfaction based on dia preferences and budget.
+One travel agent wan plan special holiday for client. Di goal na to make travel itinerary wey go give di client maximum satisfaction based on wetin dem like and their budget.
 
 ### Steps
 
-1. Define di client's preferences and budget.
-2. Bootstrap di initial plan based on dem preferences.
-3. Iterate to refine di plan, make am better for di client's satisfaction.
+1. Define wetin di client like and their budget.
+2. Start di first plan based on wetin dem like.
+3. Iterate to improve di plan, so e go give di client maximum satisfaction.
 
 #### Python Code
 
@@ -488,7 +491,7 @@ class TravelAgent:
     def calculate_cost(self, plan, new_destination):
         return sum(destination['cost'] for destination in plan) + new_destination['cost']
 
-# Example wawid for use
+# Example usage
 destinations = [
     {"name": "Paris", "cost": 1000, "activity": "sightseeing"},
     {"name": "Tokyo", "cost": 1200, "activity": "shopping"},
@@ -509,52 +512,52 @@ print("Refined Plan:", refined_plan)
 
 #### Code Explanation
 
-1. **Initialization (`__init__` method)**: Di `TravelAgent` class dey initialized with list of potential destinations, wey each get attributes like name, cost, and type of activity.
+1. **Initialization (`__init__` method)**: Di `TravelAgent` class start with list of places wey dem fit choose from, and each one get things like name, cost, and kind of activity.
 
-2. **Bootstrapping the Plan (`bootstrap_plan` method)**: Dis method dey create initial travel plan based on di client's preferences and budget. E go check each destination for di list and add dem to di plan if dem match di client's preferences and di plan fit for di budget.
+2. **Starting di Plan (`bootstrap_plan` method)**: Dis method make first travel plan based on wetin di client like and their budget. E dey go through di list of places and add dem to di plan if dem match wetin di client like and dem fit inside di budget.
 
-3. **Matching Preferences (`match_preferences` method)**: Dis method go check if destination go match di client's preferences.
+3. **Matching Wetin Person Like (`match_preferences` method)**: Dis method check whether one place match wetin di client like.
 
-4. **Iterating the Plan (`iterate_plan` method)**: Dis method dey refine di initial plan by trying swap each destination for better one, based on client's preferences and budget limit.
+4. **Iterating di Plan (`iterate_plan` method)**: Dis method dey improve di first plan by trying to replace each place for di plan with better one, while e dey consider wetin di client like and budget limit.
 
-5. **Calculating Cost (`calculate_cost` method)**: Dis method dey calculate total cost of di current plan, including any new destination wey dem add.
+5. **Calculating Cost (`calculate_cost` method)**: Dis method calculate total cost of di plan wey dey now, including any new place wey dem fit add.
 
 #### Example Usage
 
-- **Initial Plan**: Di travel agent create initial plan based on client's preferences for sightseeing and budget wey be $2000.
-- **Refined Plan**: Di travel agent go iterate di plan, optimize am for di client's preferences and budget.
+- **First Plan**: Di travel agent make first plan based on wetin di client like, wey include sightseeing, and budget of $2000.
+- **Plan Wey Dem Improve**: Di travel agent iterate di plan, so e go match wetin di client like and their budget.
 
-By bootstrap di plan with clear goal (for example, maximize client satisfaction) and iterate to refine di plan, di travel agent fit create travel itinerary wey sure and customize for di client. Dis approach make di travel plan dey align well with di client's preferences and budget from di start and e go improve each time una iterate.
+When di travel agent start di plan with clear goal (for example, to give client maximum satisfaction) and iterate to improve am, e fit make special and well-optimized travel itinerary for di client. Dis way make sure say di travel plan match wetin di client like and their budget from di start, and e improve every time dem iterate am.
 
-### Taking Advantage of LLM for Re-ranking and Scoring
+### Use LLM to Re-rank and Give Score
 
-Large Language Models (LLMs) fit dey used for re-ranking and scoring by evaluating how relevant and good di retrieved documents or generated responses be. Dis na how e dey work:
+Dem fit use Large Language Models (LLMs) to re-rank and give score by checking how relevant and good documents wey dem retrieve or responses wey dem generate be. Na so e dey work:
 
-**Retrieval:** First step na to fetch candidate documents or responses wey base on di query.
+**Retrieval:** Di first retrieval step go get some documents or responses wey dem fit choose from, based on di query.
 
-**Re-ranking:** Di LLM go evaluate all di candidates and rank dem again based on how relevant and good dem be. Dis one make sure say di best and correct information dey come first.
+**Re-ranking:** Di LLM go check di options and re-rank dem based on how relevant and good dem be. Dis step make sure say di most relevant and best information show first.
 
-**Scoring:** Di LLM go give score to each candidate to show how relevant and good each one be. Dis one help select di best response or document for di user.
+**Scoring:** Di LLM go give each option score wey show how relevant and good e be. Dis go help choose di best response or document for di user.
 
-By using LLM for re-ranking and scoring, di system fit give more accurate and correct information wey match di context well, and dis way di user experience go better.
+When di system use LLMs to re-rank and give score, e fit provide more correct information wey get to do with di context, and improve di user experience as a whole.
 
-Example how travel agent fit use Large Language Model (LLM) for re-ranking and scoring travel destinations based on user preferences for Python:
+Na example of how travel agent fit use Large Language Model (LLM) to re-rank and give score to travel places based on wetin user like, with Python:
 
-#### Scenario - Travel based on Preferences
+#### Scenario - Travel Based on Wetin Person Like
 
-One travel agent want recommend di best travel destinations to client based on dia preferences. Di LLM go help do re-ranking and scoring to make sure only di best options show.
+One travel agent wan recommend di best travel places to client based on wetin dem like. Di LLM go help re-rank and give score to di places to make sure say di options wey match well pass show.
 
 #### Steps:
 
-1. Collect user preferences.
-2. Retrieve list of possible travel destinations.
-3. Use di LLM to re-rank and score dem based on user preferences.
+1. Gather wetin user like.
+2. Get list of travel places wey dem fit choose from.
+3. Use LLM to re-rank and give score to di places based on wetin user like.
 
-Here how you fit update di previous example to use Azure OpenAI Services:
+Na so you fit update di example before to use Azure OpenAI Services:
 
-#### Requirements
+#### Wetin You Need
 
-1. You need get Azure subscription.
+1. You need Azure subscription.
 2. Create Azure OpenAI resource and get your API key.
 
 #### Example Python Code
@@ -568,10 +571,10 @@ class TravelAgent:
         self.destinations = destinations
 
     def get_recommendations(self, preferences, api_key, endpoint):
-        # Make one prompt for the Azure OpenAI
+        # Generate a prompt for the Azure OpenAI
         prompt = self.generate_prompt(preferences)
         
-        # Set headers and payload for di request
+        # Define headers and payload for the request
         headers = {
             'Content-Type': 'application/json',
             'Authorization': f'Bearer {api_key}'
@@ -582,11 +585,11 @@ class TravelAgent:
             "temperature": 0.7
         }
         
-        # Call di Azure OpenAI API to get di place dem wey dem rank and score
+        # Call the Azure OpenAI API to get the re-ranked and scored destinations
         response = requests.post(endpoint, headers=headers, json=payload)
         response_data = response.json()
         
-        # Take out and return di recommendations
+        # Extract and return the recommendations
         recommendations = response_data['choices'][0]['text'].strip().split('\n')
         return recommendations
 
@@ -599,7 +602,7 @@ class TravelAgent:
             prompt += f"- {destination['name']}: {destination['description']}\n"
         return prompt
 
-# Example of how to use am
+# Example usage
 destinations = [
     {"name": "Paris", "description": "City of lights, known for its art, fashion, and culture."},
     {"name": "Tokyo", "description": "Vibrant city, famous for its modernity and traditional temples."},
@@ -620,73 +623,73 @@ for rec in recommendations:
 
 #### Code Explanation - Preference Booker
 
-1. **Initialization**: Di `TravelAgent` class dey initialized with list of potential travel destinations, wey each get attributes like name and description.
+1. **Initialization**: Di `TravelAgent` class start with list of travel places wey dem fit choose from, and each one get things like name and description.
 
-2. **Getting Recommendations (`get_recommendations` method)**: Dis method go generate prompt for Azure OpenAI service based on user preferences and go make HTTP POST request to Azure OpenAI API to get re-ranked and scored destinations.
+2. **Getting Recommendations (`get_recommendations` method)**: Dis method make prompt for Azure OpenAI service based on wetin user like, and send HTTP POST request to Azure OpenAI API to get places wey dem don re-rank and give score.
 
-3. **Generating Prompt (`generate_prompt` method)**: Dis method dey build prompt for Azure OpenAI, including user preferences and list of destinations. Di prompt dey guide di model to re-rank and score destinations based on di preferences wey you give.
+3. **Making Prompt (`generate_prompt` method)**: Dis method put prompt together for Azure OpenAI, including wetin user like and list of places. Di prompt guide model to re-rank and give score to di places based on wetin dem provide.
 
-4. **API Call**: Dem dey use `requests` library to make HTTP POST request to Azure OpenAI API. Di response get di re-ranked and scored destinations.
+4. **API Call**: Dem use di `requests` library to send HTTP POST request to Azure OpenAI API endpoint. Di response get di places wey dem don re-rank and give score.
 
-5. **Example Usage**: Di travel agent collect user preferences (like interest for sightseeing and diverse culture) and use Azure OpenAI service to get better ranked and scored recommendations for travel destinations.
+5. **Example Usage**: Di travel agent gather wetin user like (for example, interest in sightseeing and different cultures) and use Azure OpenAI service to get recommendations for travel places wey dem don re-rank and give score.
 
-Make sure say you replace `your_azure_openai_api_key` with your real Azure OpenAI API key and `https://your-endpoint.com/...` with di actual endpoint URL for your Azure OpenAI deployment.
+Make sure say you replace `your_azure_openai_api_key` with your real Azure OpenAI API key and `https://your-endpoint.com/...` with di real endpoint URL of your Azure OpenAI deployment.
 
-By taking advantage of LLM for re-ranking and scoring, di travel agent fit give more personalized and relevant travel recommendations to clients, to boost their overall experience.
+When di travel agent use LLM to re-rank and give score, e fit give clients travel recommendations wey match dem better and more, and improve their experience as a whole.
 
-### RAG: Prompting Technique vs Tool
+### RAG: Prompting Technique or Tool
 
-Retrieval-Augmented Generation (RAG) fit be both prompting technique and tool for development of AI agents. To sabi di difference between di two go help you use RAG better for your projects.
+Retrieval-Augmented Generation (RAG) fit be both prompting technique and tool when dem dey develop AI agents. When you understand di difference between di two, e fit help you use RAG better for your projects.
 
-#### RAG as a Prompting Technique
+#### RAG as Prompting Technique
 
-**Wetin e mean?**
+**Wetin be am?**
 
-- As prompting technique, RAG dey involve form form di queries or prompts wey go guide retrieval of relevant information from large corpus or database. Di information go then dey used to generate answers or actions.
-
-**How e dey work:**
-
-1. **Formulate Prompts**: Create well-structured prompts or queries based on di task or di user's input.
-2. **Retrieve Information**: Use di prompts find relevant data from knowledge base or dataset wey already dey.
-3. **Generate Response**: Combine di information wey dem retrieve with generative AI model to produce correct and complete response.
-
-**Example for Travel Agent**:
-
-- User Input: "I want to visit museums in Paris."
-- Prompt: "Find top museums in Paris."
-- Retrieved Information: Details about Louvre Museum, Musée d'Orsay, etc.
-- Generated Response: "Here are some top museums in Paris: Louvre Museum, Musée d'Orsay, and Centre Pompidou."
-
-#### RAG as a Tool
-
-**Wetin e mean?**
-
-- As tool, RAG na system wey dey automate retrieval and generation process, e make am easy for developers to implement complex AI functionality without them need to manually craft prompts for each query.
+- As prompting technique, RAG mean say dem dey form special queries or prompts to guide how dem go find information wey matter from large collection of documents or database. Dem go then use dis information to generate responses or actions.
 
 **How e dey work:**
 
-1. **Integration**: Embed RAG inside AI agent's architecture, so that e fit handle retrieval and generation tasks automatically.
-2. **Automation**: Di tool go manage everything, from receiving user input to generate final answers, without need prompts for each time.
-3. **Efficiency**: E improve agent's performance by making retrieval and generation process faster and more accurate.
+1. **Form Prompts**: Create prompts or queries wey get clear structure based on di task or wetin user enter.
+2. **Find Information**: Use di prompts to search for data wey matter from knowledge base or dataset wey dey already.
+3. **Generate Response**: Join di information wey dem find with generative AI models to make complete and clear response.
 
 **Example for Travel Agent**:
 
-- User Input: "I want to visit museums in Paris."
-- RAG Tool: Automatically go find information about museums and generate answer.
-- Generated Response: "Here are some top museums in Paris: Louvre Museum, Musée d'Orsay, and Centre Pompidou."
+- Wetin User Enter: "I wan visit museums for Paris."
+- Prompt: "Find top museums for Paris."
+- Information Wey Dem Find: Details about Louvre Museum, Musée d'Orsay, etc.
+- Response Wey Dem Generate: "Na some of di top museums for Paris be dis: Louvre Museum, Musée d'Orsay, and Centre Pompidou."
+
+#### RAG as Tool
+
+**Wetin be am?**
+
+- As tool, RAG na system wey join different parts together and automate how dem dey find information and generate response, so e dey easier for developers to make complex AI features without manually creating prompt for every query.
+
+**How e dey work:**
+
+1. **Integration**: Put RAG inside di AI agent structure, so e fit automatically handle how dem dey find information and generate response.
+2. **Automation**: Di tool handle di whole process, from when user send input reach when dem generate di final response, without need for special prompt for every step.
+3. **Efficiency**: E make di agent perform better by making di process of finding information and generating response more simple, so e fit respond quicker and more correctly.
+
+**Example for Travel Agent**:
+
+- Wetin User Enter: "I wan visit museums for Paris."
+- RAG Tool: E automatically find information about museums and generate response.
+- Response Wey Dem Generate: "Na some of di top museums for Paris be dis: Louvre Museum, Musée d'Orsay, and Centre Pompidou."
 
 ### Comparison
 
 | Aspect                 | Prompting Technique                                        | Tool                                                  |
 |------------------------|-------------------------------------------------------------|-------------------------------------------------------|
-| **Manual vs Automatic**| Manual formulation of prompts for each query.               | Automated process for retrieval and generation.       |
-| **Control**            | Offers more control over the retrieval process.             | Streamlines and automates the retrieval and generation.|
-| **Flexibility**        | Allows for customized prompts based on specific needs.      | More efficient for large-scale implementations.       |
-| **Complexity**         | Requires crafting and tweaking of prompts.                  | Easier to integrate within an AI agent's architecture. |
+| **Manual vs Automatic**| Person dey make prompt manually for every query.               | Process wey automatically find information and generate response.       |
+| **Control**            | E give more control over how dem dey find information.             | E make finding information and generating response simple and automatic.|
+| **Flexibility**        | E allow customized prompts for special needs.      | E work better for large-scale implementations.       |
+| **Complexity**         | Person need to make and adjust prompts.                  | E easier to add inside AI agent structure. |
 
-### Practical Examples
+### Examples for Real Use
 
-**Prompting Technique Example:**
+**Example of Prompting Technique:**
 
 ```python
 def search_museums_in_paris():
@@ -698,7 +701,7 @@ museums = search_museums_in_paris()
 print("Top Museums in Paris:", museums)
 ```
 
-**Tool Example:**
+**Example of Tool:**
 
 ```python
 class Travel_Agent:
@@ -715,32 +718,32 @@ museums = travel_agent.get_museums_in_paris()
 print("Top Museums in Paris:", museums)
 ```
 
-### Evaluating Relevancy
+### Checking Relevance
 
-Evaluating relevancy na very important part for AI agent performance. E dey make sure say information wey di agent retrieve and generate dey appropriate, correct, and useful to di user. Make we check how to evaluate relevancy for AI agents, including examples and techniques.
+Checking relevance na important part of how AI agent perform. E make sure say information wey di agent find and generate dey suitable, correct, and useful to user. Make we see how to check relevance for AI agents, including examples and techniques wey person fit use.
 
-#### Key Concepts in Evaluating Relevancy
+#### Main Ideas for Checking Relevance
 
-1. **Context Awareness**:
-   - Di agent must sabi di context of di user's query to retrieve and generate relevant information.
-   - Example: If user ask "best restaurants in Paris," di agent suppose consider user's preferences like kind of food and budget.
+1. **Understanding Context**:
+   - Di agent need to understand context of user query so e fit find and generate information wey matter.
+   - Example: If user ask for "best restaurants for Paris," di agent suppose consider wetin user like, like food type and budget.
 
-2. **Accuracy**:
-   - Di info wey di agent give must dey factually correct and updated.
-   - Example: Recommend restaurants wey dey open currently with good reviews, no outdated or closed one.
+2. **Correctness**:
+   - Di information wey di agent provide suppose correct as fact and up to date.
+   - Example: Recommend restaurants wey dey open now and get good reviews instead of options wey don old or close.
 
-3. **User Intent**:
-   - Di agent must understand di actual meaning or intention behind di query to give best info.
-   - Example: If user ask "budget-friendly hotels," di agent suppose put affordable options first.
+3. **Wetin User Really Want**:
+   - Di agent suppose understand wetin user really want from di query so e fit provide information wey matter pass.
+   - Example: If user ask for "cheap hotels," di agent suppose put affordable options first.
 
 4. **Feedback Loop**:
-   - Continuous collection and analysis of user feedback help agent refine how e evaluate relevancy.
-   - Example: Use user ratings and feedback on previous recommendations to improve future answers.
+   - To continue collect and check feedback from users go help di agent improve how e dey check relevance.
+   - Example: Add user ratings and feedback about recommendations wey dem give before to improve future responses.
 
-#### Practical Techniques for Evaluating Relevancy
+#### Techniques to Check Relevance for Real Use
 
-1. **Relevance Scoring**:
-   - Assign relevance score to each retrieved item based on how well e match di user's query and preferences.
+1. **Relevance Score**:
+   - Give every item wey dem find relevance score based on how well e match user query and wetin user like.
    - Example:
 
      ```python
@@ -756,28 +759,28 @@ Evaluating relevancy na very important part for AI agent performance. E dey make
      ```
 
 2. **Filtering and Ranking**:
-   - Remove irrelevant items and rank di remaining ones based on their relevance scores.
+   - Remove items wey no matter and rank di ones wey remain based on their relevance scores.
    - Example:
 
      ```python
      def filter_and_rank(items, query):
          ranked_items = sorted(items, key=lambda item: relevance_score(item, query), reverse=True)
-         return ranked_items[:10]  # Return di top 10 items wey make sense
+         return ranked_items[:10]  # Return top 10 relevant items
      ```
 
 3. **Natural Language Processing (NLP)**:
-   - Use NLP methods to understand user's query and find relevant info.
+   - Use NLP techniques to understand user query and find information wey matter.
    - Example:
 
      ```python
      def process_query(query):
-         # Use NLP to comot main tins from di user question
+         # Use NLP to extract key information from the user's query
          processed_query = nlp(query)
          return processed_query
      ```
 
-4. **User Feedback Integration**:
-   - Collect user feedback on recommendations given and use am to adjust future relevance evaluation.
+4. **Add User Feedback**:
+   - Gather feedback from users about recommendations wey dem provide and use am to adjust how dem go check relevance for future.
    - Example:
 
      ```python
@@ -790,9 +793,9 @@ Evaluating relevancy na very important part for AI agent performance. E dey make
          return items
      ```
 
-#### Example: Evaluating Relevancy in Travel Agent
+#### Example: Checking Relevance for Travel Agent
 
-Dis na practical example of how Travel Agent fit evaluate relevancy of travel recommendations:
+Na practical example of how Travel Agent fit check whether travel recommendations make sense be dis:
 
 ```python
 class Travel_Agent:
@@ -817,7 +820,7 @@ class Travel_Agent:
 
     def filter_and_rank(self, items, query):
         ranked_items = sorted(items, key=lambda item: self.relevance_score(item, query), reverse=True)
-        return ranked_items[:10]  # Return di top 10 tings wey relate
+        return ranked_items[:10]  # Return top 10 relevant items
 
     def relevance_score(self, item, query):
         score = 0
@@ -837,7 +840,7 @@ class Travel_Agent:
                 item['relevance'] -= 1
         return items
 
-# Example how to use am
+# Example usage
 travel_agent = Travel_Agent()
 preferences = {
     "destination": "Paris",
@@ -853,32 +856,32 @@ updated_items = travel_agent.adjust_based_on_feedback(feedback, itinerary['hotel
 print("Updated Itinerary with Feedback:", updated_items)
 ```
 
-### Search with Intent
+### Search Based on Wetin Person Want
 
-Searching with intent mean say you understand and interpret di underlying purpose or goal behind di user's query to find and generate the most relevant and useful info. Dis approach pass just matching keywords, e dey try grasp di user's true needs and context.
+To search based on wetin person want mean say you understand and interpret di reason or goal behind user query, so you fit find and generate information wey matter and useful pass. Dis way no stop for matching keywords only; e focus on understanding wetin user really need and di context.
 
-#### Key Concepts in Searching with Intent
+#### Main Ideas for Searching Based on Wetin Person Want
 
-1. **Understanding User Intent**:
-   - User intent fit fall into three main types: informational, navigational, and transactional.
-     - **Informational Intent**: User want information about topic (ex: "What are the best museums in Paris?").
-     - **Navigational Intent**: User want find specific website or page (ex: "Louvre Museum official website").
-     - **Transactional Intent**: User want do transaction like booking flight or buy something (ex: "Book a flight to Paris").
+1. **Understanding Wetin User Want**:
+   - User intent fit divide into three main kinds: informational, navigational, and transactional.
+     - **Informational Intent**: User dey look for information about topic (for example, "Which museums dey best for Paris?").
+     - **Navigational Intent**: User wan go to one particular website or page (for example, "Louvre Museum official website").
+     - **Transactional Intent**: User wan do transaction, like book flight or buy something (for example, "Book flight go Paris").
 
-2. **Context Awareness**:
-   - Analyze context of user's query to correctly identify dem intent. Dis fit include previous interactions, user preferences, and details of current query.
+2. **Understanding Context**:
+   - To check context of user query go help identify wetin dem want correctly. Dis include thinking about wetin don happen before, wetin user like, and di special details for di query wey dem ask now.
 
 3. **Natural Language Processing (NLP)**:
-   - Use NLP techniques to understand and interpret natural language queries. This fit include entity recognition, sentiment analysis, parsing query.
+   - Dem dey use NLP techniques to understand and interpret queries wey users write for everyday language. Dis include things like identifying entities, sentiment analysis, and query parsing.
 
 4. **Personalization**:
-   - Personalize search results based on user's history, preferences, and feedback to improve relevancy of info found.
+   - To personalize search results based on user history, wetin dem like, and feedback go make di information wey dem find more relevant.
 
-#### Practical Example: Searching with Intent in Travel Agent
+#### Practical Example: Search Based on Wetin Person Want for Travel Agent
 
-Make we use Travel Agent as example to see how searching with intent fit work.
+Make we use Travel Agent as example to see how dem fit set up search based on wetin person want.
 
-1. **Gathering User Preferences**
+1. **Kolekting Wetin User Prefer**
 
    ```python
    class Travel_Agent:
@@ -889,7 +892,7 @@ Make we use Travel Agent as example to see how searching with intent fit work.
            self.user_preferences = preferences
    ```
 
-2. **Understanding User Intent**
+2. **Undastanding Wetin User Wan**
 
    ```python
    def identify_intent(query):
@@ -901,10 +904,11 @@ Make we use Travel Agent as example to see how searching with intent fit work.
            return "informational"
    ```
 
-3. **Context Awareness**
+3. **Sabi Wetin Dey Happen Around**
+
    ```python
    def analyze_context(query, user_history):
-       # Join wetin user don yan before with dis query to sabi wetin e mean for inside
+       # Combine current query with user history to understand context
        context = {
            "current_query": query,
            "user_history": user_history
@@ -912,7 +916,7 @@ Make we use Travel Agent as example to see how searching with intent fit work.
        return context
    ```
 
-4. **Search and Personalize Results**
+4. **Searsh and Make Result Fit User**
 
    ```python
    def search_with_intent(query, preferences, user_history):
@@ -948,7 +952,7 @@ Make we use Travel Agent as example to see how searching with intent fit work.
        return personalized[:10]  # Return top 10 personalized results
    ```
 
-5. **Example Usage**
+5. **Example How to Use Am**
 
    ```python
    travel_agent = Travel_Agent()
@@ -965,48 +969,48 @@ Make we use Travel Agent as example to see how searching with intent fit work.
 
 ---
 
-## 4. Generating Code as a Tool
+## 4. Generate Code as Tool
 
-Code generating agents dey use AI models to write and run code, wen dem dey solve complex problems and dey automate tasks.
+Agents wey dey generate code dey use AI models to write and run code, solve hard problems and automate work.
 
-### Code Generating Agents
+### Agents Wey Dey Generate Code
 
-Code generating agents dey use generative AI models to write and run code. Dem fit solve complex problems, automate tasks, and provide beta insights by generating and running code for different programming languages.
+Agents wey dey generate code dey use generative AI models to write and run code. These agents fit solve hard problems, automate work, and give useful insights by generating and running code for different programming languages.
 
-#### Practical Applications
+#### How to Use Am for Real Work
 
-1. **Automated Code Generation**: Generate code snippets for specific tasks, like data analysis, web scraping, or machine learning.
-2. **SQL as a RAG**: Use SQL queries to collect and manipulate data from databases.
-3. **Problem Solving**: Create and run code to solve particular problems, like making algorithms beta or analyzing data.
+1. **Automatic Code Generation**: Generate small pieces of code for special work, like data analysis, web scraping, or machine learning.
+2. **SQL as RAG**: Use SQL queries to collect and change data from databases.
+3. **Problem Solving**: Create and run code to solve special problems, like making algorithms work better or analyzing data.
 
-#### Example: Code Generating Agent for Data Analysis
+#### Example: Agent Wey Dey Generate Code for Data Analysis
 
-Imagine sey you dey design code generating agent. Dis na how e fit work:
+Imagine say you dey design agent wey dey generate code. Na so e fit work:
 
-1. **Task**: Analyze dataset to see trends and patterns.
+1. **Work**: Analyze one dataset to find trends and patterns.
 2. **Steps**:
-   - Load the dataset into data analysis tool.
-   - Generate SQL queries to filter and arrange the data.
+   - Load the dataset enter data analysis tool.
+   - Generate SQL queries to filter and group the data.
    - Run the queries and collect the results.
-   - Use the results take generate visuals and insights.
-3. **Required Resources**: Access to dataset, data analysis tools, and SQL powers.
-4. **Experience**: Use past analysis results to improve how accurate and relevant future analysis go be.
+   - Use the results to generate visualizations and insights.
+3. **Wetin E Need**: Access to the dataset, data analysis tools, and SQL abilities.
+4. **Experience**: Use results from past analysis to make future analyses more accurate and relevant.
 
-### Example: Code Generating Agent for Travel Agent
+### Example: Agent Wey Dey Generate Code for Travel Agent
 
-For this example, we go design a code generating agent, Travel Agent, wey go help users plan their travel by generating and running code. Dis agent fit do things like fetch travel options, filter results, and compile itinerary using generative AI.
+For this example, we go design one agent wey dey generate code, Travel Agent, to help users plan their travel by generating and running code. This agent fit handle work like finding travel options, filtering results, and putting travel plan together using generative AI.
 
-#### Overview of the Code Generating Agent
+#### Overview of the Agent Wey Dey Generate Code
 
-1. **Gathering User Preferences**: Collect user input like destination, travel date dem, budget, and interests.
-2. **Generating Code to Fetch Data**: Generate code snippets wey go collect data about flights, hotels, and attractions.
-3. **Executing Generated Code**: Run the generated code to fetch real-time info.
-4. **Generating Itinerary**: Arrange the fetched data into personal travel plan.
-5. **Adjusting Based on Feedback**: Take user feedback and generate code again if e need to improve the results.
+1. **Kolekting Wetin User Prefer**: E dey collect wetin user enter, like where dem wan go, travel dates, budget, and wetin dem like.
+2. **Generating Code to Collect Data**: E dey generate small pieces of code to collect data about flights, hotels, and places to visit.
+3. **Running the Code Wey E Generate**: E dey run the code wey e generate to collect live information.
+4. **Generating Travel Plan**: E dey put the data wey e collect together as travel plan wey fit the user.
+5. **Adjusting Based on Feedback**: E dey receive feedback from user and generate code again if e need to make the results better.
 
-#### Step-by-Step Implementation
+#### How to Build Am Step by Step
 
-1. **Gathering User Preferences**
+1. **Kolekting Wetin User Prefer**
 
    ```python
    class Travel_Agent:
@@ -1017,11 +1021,11 @@ For this example, we go design a code generating agent, Travel Agent, wey go hel
            self.user_preferences = preferences
    ```
 
-2. **Generating Code to Fetch Data**
+2. **Generating Code to Collect Data**
 
    ```python
    def generate_code_to_fetch_data(preferences):
-       # Example: Make code wey go find flights based on wetin person like
+       # Example: Generate code to search for flights based on user preferences
        code = f"""
        def search_flights():
            import requests
@@ -1031,7 +1035,7 @@ For this example, we go design a code generating agent, Travel Agent, wey go hel
        return code
 
    def generate_code_to_fetch_hotels(preferences):
-       # Example: Make code wey go find hotels
+       # Example: Generate code to search for hotels
        code = f"""
        def search_hotels():
            import requests
@@ -1041,11 +1045,11 @@ For this example, we go design a code generating agent, Travel Agent, wey go hel
        return code
    ```
 
-3. **Executing Generated Code**
+3. **Running the Code Wey E Generate**
 
    ```python
    def execute_code(code):
-       # Run the code wey dem generate wit exec
+       # Execute the generated code using exec
        exec(code)
        result = locals()
        return result
@@ -1069,7 +1073,7 @@ For this example, we go design a code generating agent, Travel Agent, wey go hel
    print("Hotel Options:", hotels)
    ```
 
-4. **Generating Itinerary**
+4. **Generating Travel Plan**
 
    ```python
    def generate_itinerary(flights, hotels, attractions):
@@ -1089,7 +1093,7 @@ For this example, we go design a code generating agent, Travel Agent, wey go hel
 
    ```python
    def adjust_based_on_feedback(feedback, preferences):
-       # Change di settings based on wetin di user talk
+       # Adjust preferences based on user feedback
        if "liked" in feedback:
            preferences["favorites"] = feedback["liked"]
        if "disliked" in feedback:
@@ -1099,7 +1103,7 @@ For this example, we go design a code generating agent, Travel Agent, wey go hel
    feedback = {"liked": ["Louvre Museum"], "disliked": ["Eiffel Tower (too crowded)"]}
    updated_preferences = adjust_based_on_feedback(feedback, preferences)
    
-   # Make code again and run am with di new settings
+   # Regenerate and execute code with updated preferences
    updated_flight_code = generate_code_to_fetch_data(updated_preferences)
    updated_hotel_code = generate_code_to_fetch_hotels(updated_preferences)
    
@@ -1110,33 +1114,33 @@ For this example, we go design a code generating agent, Travel Agent, wey go hel
    print("Updated Itinerary:", updated_itinerary)
    ```
 
-### Leveraging environmental awareness and reasoning
+### Using Awareness of the Environment and Reasoning
 
-Based on how the table schema be fit make query generation better by using environmental awareness and reasoning.
+Using the table schema fit really improve the query generation process by using awareness of the environment and reasoning.
 
-Here na example how you fit do am:
+Na so you fit do am:
 
-1. **Understanding the Schema**: The system go sabi how the table schema be and use am take guide the query generation.
-2. **Adjusting Based on Feedback**: The system go adjust user preferences base on feedback and reason which field for the schema need update.
-3. **Generating and Executing Queries**: The system go generate and run queries to get updated flight and hotel data based on new preferences.
+1. **Undastanding the Schema**: The system go understand the table schema and use this information to guide the query generation.
+2. **Adjusting Based on Feedback**: The system go adjust wetin user prefer based on feedback and reason about which fields for the schema need update.
+3. **Generating and Running Queries**: The system go generate and run queries to collect updated flight and hotel data based on the new preferences.
 
-Here be updated Python code example wey join these things:
+Na one updated Python code example wey get these ideas inside:
 
 ```python
 def adjust_based_on_feedback(feedback, preferences, schema):
-    # Change how e go be based on wetin user talk
+    # Adjust preferences based on user feedback
     if "liked" in feedback:
         preferences["favorites"] = feedback["liked"]
     if "disliked" in feedback:
         preferences["avoid"] = feedback["disliked"]
-    # Reasoning based on schema to change other related preferences
+    # Reasoning based on schema to adjust other related preferences
     for field in schema:
         if field in preferences:
             preferences[field] = adjust_based_on_environment(feedback, field, schema)
     return preferences
 
 def adjust_based_on_environment(feedback, field, schema):
-    # Custom logic to change preferences based on schema and feedback
+    # Custom logic to adjust preferences based on schema and feedback
     if field in feedback["liked"]:
         return schema[field]["positive_adjustment"]
     elif field in feedback["disliked"]:
@@ -1144,19 +1148,19 @@ def adjust_based_on_environment(feedback, field, schema):
     return schema[field]["default"]
 
 def generate_code_to_fetch_data(preferences):
-    # Make code to collect flight data based on updated preferences
+    # Generate code to fetch flight data based on updated preferences
     return f"fetch_flights(preferences={preferences})"
 
 def generate_code_to_fetch_hotels(preferences):
-    # Make code to collect hotel data based on updated preferences
+    # Generate code to fetch hotel data based on updated preferences
     return f"fetch_hotels(preferences={preferences})"
 
 def execute_code(code):
-    # Try run code for play and return fake data
+    # Simulate execution of code and return mock data
     return {"data": f"Executed: {code}"}
 
 def generate_itinerary(flights, hotels, attractions):
-    # Make itinerary based on flights, hotels, and places wey people like
+    # Generate itinerary based on flights, hotels, and attractions
     return {"flights": flights, "hotels": hotels, "attractions": attractions}
 
 # Example schema
@@ -1170,7 +1174,7 @@ preferences = {"favorites": "sightseeing", "avoid": "crowded places"}
 feedback = {"liked": ["Louvre Museum"], "disliked": ["Eiffel Tower (too crowded)"]}
 updated_preferences = adjust_based_on_feedback(feedback, preferences, schema)
 
-# Make code again and run am with updated preferences
+# Regenerate and execute code with updated preferences
 updated_flight_code = generate_code_to_fetch_data(updated_preferences)
 updated_hotel_code = generate_code_to_fetch_hotels(updated_preferences)
 
@@ -1183,53 +1187,53 @@ print("Updated Itinerary:", updated_itinerary)
 
 #### Explanation - Booking Based on Feedback
 
-1. **Schema Awareness**: The `schema` dictionary dey define how to adjust preferences based on feedback. E get fields like `favorites` and `avoid` with their adjustment dem.
-2. **Adjusting Preferences (`adjust_based_on_feedback` method)**: This method dey change preferences based on user feedback and the schema.
-3. **Environment-Based Adjustments (`adjust_based_on_environment` method)**: This method dey customize adjustments based on schema and feedback.
-4. **Generating and Executing Queries**: The system dey generate code to fetch updated flight and hotel data based on adjusted preferences and e dey pretend run the queries.
-5. **Generating Itinerary**: The system go create updated itinerary based on new flight, hotel, and attraction data.
+1. **Schema Awareness**: The `schema` dictionary dey show how to adjust preferences based on feedback. E get fields like `favorites` and `avoid`, with the adjustments wey match dem.
+2. **Adjusting Preferences (`adjust_based_on_feedback` method)**: This method dey adjust preferences based on user feedback and the schema.
+3. **Adjustments Based on the Environment (`adjust_based_on_environment` method)**: This method dey change the adjustments to fit the schema and feedback.
+4. **Generating and Running Queries**: The system dey generate code to collect updated flight and hotel data based on the adjusted preferences, and e dey simulate how to run these queries.
+5. **Generating Travel Plan**: The system dey create updated travel plan based on the new flight, hotel, and place-to-visit data.
 
-If system sabi environment well and reason based on schema, e go fit generate more correct and relevant queries, wey go make travel recommendations beta and user experience more personalized.
+If the system sabi the environment and dey reason based on the schema, e fit generate queries wey accurate and relevant pass, wey go lead to better travel recommendations and experience wey fit each user well.
 
-### Using SQL as a Retrieval-Augmented Generation (RAG) Technique
+### Using SQL as Retrieval-Augmented Generation (RAG) Method
 
-SQL (Structured Query Language) na strong tool for interacting with databases. When you use am as part of Retrieval-Augmented Generation (RAG) approach, SQL fit collect relevant data from databases to help generate responses or actions for AI agents. Make we check how SQL fit take act as RAG technique inside Travel Agent.
+SQL (Structured Query Language) na powerful tool to work with databases. When dem use am as part of Retrieval-Augmented Generation (RAG) method, SQL fit collect relevant data from databases to help generate answers or actions for AI agents. Make we see how dem fit use SQL as RAG method for Travel Agent.
 
-#### Key Concepts
+#### Main Ideas
 
-1. **Database Interaction**:
-   - SQL dey used to query databases, carry relevant info come and manipulate data.
-   - Example: Fetch flight detail dem, hotel info, and attractions from travel database.
+1. **Working with Database**:
+   - Dem dey use SQL to ask database for information, collect relevant details, and change data.
+   - Example: Collecting flight details, hotel information, and places to visit from travel database.
 
-2. **Integration with RAG**:
-   - SQL queries dey generated based on user input and preferences.
-   - The data wey dem collect go then dey used to generate personalized recommendations or actions.
+2. **Joining Am with RAG**:
+   - Dem dey generate SQL queries based on wetin user enter and wetin e prefer.
+   - Dem go then use the data wey dem collect to generate recommendations or actions wey fit the user.
 
-3. **Dynamic Query Generation**:
-   - The AI agent dey generate dynamic SQL queries based on context and user needs.
-   - Example: Customize SQL queries to filter results based on budget, dates, and interests.
+3. **Generating Queries as Things Change**:
+   - The AI agent dey generate SQL queries wey fit change based on the situation and wetin user need.
+   - Example: Adjusting SQL queries to filter results based on budget, dates, and wetin user like.
 
-#### Applications
+#### How Dem Fit Use Am
 
-- **Automated Code Generation**: Generate code snippets for special tasks.
-- **SQL as a RAG**: Use SQL queries to manipulate data.
+- **Automatic Code Generation**: Generate small pieces of code for special work.
+- **SQL as RAG**: Use SQL queries to change data.
 - **Problem Solving**: Create and run code to solve problems.
 
 **Example**:
-Data analysis agent:
+One data analysis agent:
 
-1. **Task**: Analyze dataset to find trends.
+1. **Work**: Analyze dataset to find trends.
 2. **Steps**:
    - Load the dataset.
    - Generate SQL queries to filter data.
    - Run queries and collect results.
-   - Generate visuals and insights.
-3. **Resources**: Dataset access, SQL skills.
-4. **Experience**: Use past results to improve future analyses.
+   - Generate visualizations and insights.
+3. **Resources**: Access to dataset, SQL abilities.
+4. **Experience**: Use past results to make future analyses better.
 
-#### Practical Example: Using SQL in Travel Agent
+#### Practical Example: Using SQL for Travel Agent
 
-1. **Gathering User Preferences**
+1. **Kolekting Wetin User Prefer**
 
    ```python
    class Travel_Agent:
@@ -1252,7 +1256,7 @@ Data analysis agent:
        return query
    ```
 
-3. **Executing SQL Queries**
+3. **Running SQL Queries**
 
    ```python
    import sqlite3
@@ -1311,34 +1315,34 @@ Data analysis agent:
    SELECT * FROM hotels WHERE destination='Paris' AND budget='moderate';
    ```
 
-3. **Attraction Query**
+3. **Place-to-Visit Query**
 
    ```sql
    SELECT * FROM attractions WHERE destination='Paris' AND interests='museums, cuisine';
    ```
 
-By using SQL as part of Retrieval-Augmented Generation (RAG) technique, AI agents like Travel Agent fit dynamically fetch and use relevant data to provide accurate and personalized recommendations.
+If AI agents like Travel Agent use SQL as part of Retrieval-Augmented Generation (RAG) method, dem fit collect and use relevant data as things change to give accurate recommendations wey fit the user.
 
-### Example of Metacongition
+### Example of Metacognition
 
-Make we show implementation of metacognition by creating simple agent wey *reflect on how e dey make decisions* while e dey solve problem. For this example, we go build system wey agent dey try optimize how e take choose hotel, but e go first evaluate im own reasoning and change strategy when e make mistake or bad choices.
+So, to show one way to build metacognition, make we create simple agent wey *dey think about how e dey make decisions* as e dey solve problem. For this example, we go build system wey agent dey try choose the best hotel, but then e dey check its own reasoning and change its plan when e make mistakes or choose something wey no too good.
 
-We go simulate dis using simple example where agent dey select hotels based on combination of price and quality, but e go "reflect" on decisions and change am well.
+We go act this out with basic example where agent dey choose hotels based on price and quality together, but e go "think back" about its decisions and adjust based on that.
 
-#### How dis show metacognition:
+#### How This Dey Show Metacognition:
 
-1. **Initial Decision**: Agent go pick cheapest hotel, without understanding quality.
-2. **Reflection and Evaluation**: After first choice, agent go check if hotel na "bad" choice based on user feedback. If e find say hotel quality no good, e go reflect on its reasoning.
-3. **Adjusting Strategy**: Agent go change strategy based on reflection from "cheapest" to "highest_quality", so e fit make beta decision for future.
+1. **First Decision**: The agent go choose the cheapest hotel, without understanding how quality go affect am.
+2. **Thinking Back and Checking**: After the first choice, the agent go check whether the hotel na "bad" choice by using user feedback. If e find say the hotel quality too low, e go think about its reasoning.
+3. **Changing Strategy**: The agent go change its strategy based on wetin e think back about; e go switch from "cheapest" to "highest_quality", so e go improve how e dey make decisions for future tries.
 
-Here na example:
+Na example be this:
 
 ```python
 class HotelRecommendationAgent:
     def __init__(self):
-        self.previous_choices = []  # De store di hotels wey dem bin choose before
-        self.corrected_choices = []  # De store di correct choices
-        self.recommendation_strategies = ['cheapest', 'highest_quality']  # Strategies wey dey available
+        self.previous_choices = []  # Stores the hotels chosen previously
+        self.corrected_choices = []  # Stores the corrected choices
+        self.recommendation_strategies = ['cheapest', 'highest_quality']  # Available strategies
 
     def recommend_hotel(self, hotels, strategy):
         """
@@ -1363,11 +1367,11 @@ class HotelRecommendationAgent:
             return "No choices made yet."
 
         last_choice_strategy, last_choice = self.previous_choices[-1]
-        # Make we assume say we get some user feedback wey tell us if di last choice good or no
+        # Let's assume we have some user feedback that tells us whether the last choice was good or not
         user_feedback = self.get_user_feedback(last_choice)
 
         if user_feedback == "bad":
-            # Change strategy if di last choice no satisfy
+            # Adjust strategy if the previous choice was unsatisfactory
             new_strategy = 'highest_quality' if last_choice_strategy == 'cheapest' else 'cheapest'
             self.corrected_choices.append((new_strategy, last_choice))
             return f"Reflecting on choice. Adjusting strategy to {new_strategy}."
@@ -1384,56 +1388,56 @@ class HotelRecommendationAgent:
             return "bad"
         return "good"
 
-# Make list of hotels (price and quality) like for example
+# Simulate a list of hotels (price and quality)
 hotels = [
     {'name': 'Budget Inn', 'price': 80, 'quality': 6},
     {'name': 'Comfort Suites', 'price': 120, 'quality': 8},
     {'name': 'Luxury Stay', 'price': 200, 'quality': 9}
 ]
 
-# Make one agent
+# Create an agent
 agent = HotelRecommendationAgent()
 
-# Step 1: Di agent dey recommend hotel wit di "cheapest" strategy
+# Step 1: The agent recommends a hotel using the "cheapest" strategy
 recommended_hotel = agent.recommend_hotel(hotels, 'cheapest')
 print(f"Recommended hotel (cheapest): {recommended_hotel['name']}")
 
-# Step 2: Di agent dey think for di choice and e change strategy if e need
+# Step 2: The agent reflects on the choice and adjusts strategy if necessary
 reflection_result = agent.reflect_on_choice()
 print(reflection_result)
 
-# Step 3: Di agent go recommend again, dis time e go use di adjusted strategy
+# Step 3: The agent recommends again, this time using the adjusted strategy
 adjusted_recommendation = agent.recommend_hotel(hotels, 'highest_quality')
 print(f"Adjusted hotel recommendation (highest_quality): {adjusted_recommendation['name']}")
 ```
 
-#### Agents Metacognition Abilities
+#### Agents' Metacognition Ability
 
-Wetin important here na the agent ability to:
-- Check how e take choose before plus decision making process.
-- Change strategy based on the reflection, dat na metacognition for action.
+The important thing here na the agent ability to:
+- Check its past choices and how e dey make decisions.
+- Change its strategy based on wetin e think back about, wey mean say na metacognition dey work.
 
-Dis na simple form of metacognition where system fit adjust reasoning based on internal feedback.
+This na simple kind of metacognition where the system fit change how e dey reason based on feedback from inside.
 
 ### Conclusion
 
-Metacognition na powerful tool wey fit improve how AI agents dey operate. If you add metacognitive processes, you fit design agents wey smarter, adaptable, and efficient. Use the extra materials to sabi more about the beta world of metacognition for AI agents.
+Metacognition na powerful tool wey fit improve the ability of AI agents well-well. If you add metacognition processes, you fit design agents wey sabi more, fit adjust, and dey work well. Use the extra resources to learn more about the interesting world of metacognition for AI agents.
 
-### Got More Questions about the Metacognition Design Pattern?
+### You Get More Questions About the Metacognition Design Pattern?
 
-Join [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) to meet other learners, attend office hours and make you fit ask all your AI Agents questions.
+Join the [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) to meet other learners, join office hours, and get answers to your AI Agents questions.
 
-## Previous Lesson
+## Lesson Before This One
 
 [Multi-Agent Design Pattern](../08-multi-agent/README.md)
 
-## Next Lesson
+## Lesson Wey Come Next
 
 [AI Agents in Production](../10-ai-agents-production/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg sabi say automated translation fit get errors or wahala. Di original document wey e dey for im correct language na di main pipo suppose trust. For important mata, e better make person wey sabi translate am well do am. We no go responsible for any misunderstanding or wrong meaning wey fit happen based on dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

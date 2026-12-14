@@ -1,55 +1,55 @@
-[![Паттерн планирования](../../../translated_images/ru/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
+[![Шаблон проектирования планирования](../../../translated_images/ru/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
 
 > _(Нажмите на изображение выше, чтобы посмотреть видео этого урока)_
 
-# Паттерн планирования
+# Проектирование планирования
 
 ## Введение
 
-This lesson will cover
+В этом уроке рассматриваются
 
-* Определение чёткой общей цели и разбиение сложной задачи на выполнимые подзадачи.
-* Использование структурированного вывода для более надёжных и машинно-читабельных ответов.
-* Применение событийно-ориентированного подхода для обработки динамических задач и неожиданных входных данных.
+* Определение четкой общей цели и разбиение сложной задачи на выполнимые подзадачи.
+* Использование структурированного вывода для получения более надежных и удобных для машинной обработки ответов.
+* Применение событийного подхода для работы с динамическими задачами и неожиданными входными данными.
 
 ## Цели обучения
 
-After completing this lesson, you will have an understanding about:
+После завершения этого урока вы будете понимать, как:
 
-* Определять и устанавливать общую цель для агента ИИ, обеспечивая, что он ясно знает, чего нужно достичь.
-* Разбивать сложную задачу на управляемые подзадачи и организовывать их в логическую последовательность.
-* Оснащать агентов подходящими инструментами (например, инструментами поиска или аналитики данных), определять, когда и как они используются, и справляться с возникающими неожиданными ситуациями.
-* Оценивать результаты подзадач, измерять производительность и итеративно корректировать действия для улучшения итогового результата.
+* Определять и задавать общую цель для агента ИИ, чтобы он четко понимал, чего нужно достичь.
+* Разбивать сложную задачу на выполнимые подзадачи и упорядочивать их в логическую последовательность.
+* Оснащать агентов подходящими инструментами (например, инструментами поиска или анализа данных), определять, когда и как их использовать, и справляться с возникающими неожиданными ситуациями.
+* Оценивать результаты выполнения подзадач, измерять производительность и повторять действия, чтобы улучшить итоговый результат.
 
 ## Определение общей цели и разбиение задачи
 
 ![Определение целей и задач](../../../translated_images/ru/defining-goals-tasks.d70439e19e37c47a.webp)
 
-Most real-world tasks are too complex to tackle in a single step. An AI agent needs a concise objective to guide its planning and actions. For example, consider the goal:
+Большинство задач из реального мира слишком сложны, чтобы выполнить их за один шаг. Агенту ИИ нужна четкая и краткая цель, которая будет направлять его планирование и действия. Например, рассмотрим цель:
 
-    "Составить 3-дневный план поездки."
+    "Generate a 3-day travel itinerary."
 
-While it is simple to state, it still needs refinement. The clearer the goal, the better the agent (and any human collaborators) can focus on achieving the right outcome, such as creating a comprehensive itinerary with flight options, hotel recommendations, and activity suggestions.
+Хотя сформулировать ее просто, цель все равно нуждается в уточнении. Чем яснее цель, тем лучше агент (и любые люди, работающие с ним) сможет сосредоточиться на достижении нужного результата, например составлении подробного маршрута с вариантами перелетов, рекомендациями отелей и предложениями мероприятий.
 
-### Декомпозиция задачи
+### Декомпозиция задач
 
-Large or intricate tasks become more manageable when split into smaller, goal-oriented subtasks.
-For the travel itinerary example, you could decompose the goal into:
+Большие или сложные задачи становятся более выполнимыми, если разбить их на небольшие подзадачи, ориентированные на достижение цели.
+Например, цель, связанную с составлением маршрута поездки, можно разбить на следующие подзадачи:
 
 * Бронирование авиабилетов
 * Бронирование отеля
 * Аренда автомобиля
 * Персонализация
 
-Each subtask can then be tackled by dedicated agents or processes. One agent might specialize in searching for the best flight deals, another focuses on hotel bookings, and so on. A coordinating or “downstream” agent can then compile these results into one cohesive itinerary to the end user.
+Затем каждую подзадачу могут выполнять специализированные агенты или процессы. Один агент может специализироваться на поиске лучших предложений авиабилетов, другой — на бронировании отелей и так далее. После этого координирующий, или «последующий», агент может объединить результаты в единый связный маршрут для конечного пользователя.
 
-This modular approach also allows for incremental enhancements. For instance, you could add specialized agents for Food Recommendations or Local Activity Suggestions and refine the itinerary over time.
+Такой модульный подход также позволяет постепенно расширять функциональность. Например, со временем можно добавить специализированных агентов для рекомендаций по ресторанам или местным мероприятиям и совершенствовать маршрут.
 
 ### Структурированный вывод
 
-Large Language Models (LLMs) can generate structured output (e.g. JSON) that is easier for downstream agents or services to parse and process. This is especially useful in a multi-agent context, where we can action these tasks after the planning output is received.
+Большие языковые модели (LLM) могут генерировать структурированный вывод (например, JSON), который последующим агентам или службам проще анализировать и обрабатывать. Это особенно полезно в мультиагентном контексте: после получения результата планирования мы можем передать задачи в работу.
 
-The following Python snippet demonstrates a simple planning agent decomposing a goal into subtasks and generating a structured plan:
+В следующем фрагменте кода на Python показан простой агент-планировщик, который разбивает цель на подзадачи и создает структурированный план:
 
 ```python
 from pydantic import BaseModel
@@ -59,7 +59,7 @@ import json
 import os
 from typing import Optional
 from pprint import pprint
-from agent_framework.azure import AzureAIProjectAgentProvider
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
 class AgentEnum(str, Enum):
@@ -71,19 +71,23 @@ class AgentEnum(str, Enum):
     DefaultAgent = "default_agent"
     GroupChatManager = "group_chat_manager"
 
-# Модель подзадачи путешествия
+# Travel SubTask Model
 class TravelSubTask(BaseModel):
     task_details: str
-    assigned_agent: AgentEnum  # мы хотим назначить задачу агенту
+    assigned_agent: AgentEnum  # we want to assign the task to the agent
 
 class TravelPlan(BaseModel):
     main_task: str
     subtasks: List[TravelSubTask]
     is_greeting: bool
 
-provider = AzureAIProjectAgentProvider(credential=AzureCliCredential())
+provider = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
 
-# Определите сообщение пользователя
+# Define the user message
 system_prompt = """You are a planner agent.
     Your job is to decide which agents to run based on the user's request.
     Provide your response in JSON format with the following structure:
@@ -107,17 +111,17 @@ response_content = response.output_text
 pprint(json.loads(response_content))
 ```
 
-### Агент планирования с многоагентной оркестрацией
+### Агент-планировщик с оркестрацией нескольких агентов
 
-In this example, a Semantic Router Agent receives a user request (e.g., "Мне нужен план отеля для моей поездки.").
+В этом примере агент Semantic Router получает запрос пользователя (например, «Мне нужен план проживания в отеле во время поездки»).
 
-The planner then:
+Затем планировщик:
 
-* Receives the Hotel Plan: Планировщик принимает сообщение пользователя и, основываясь на системном подсказке (включая детали доступных агентов), генерирует структурированный план поездки.
-* Lists Agents and Their Tools: Реестр агентов содержит список агентов (например, для авиаперелётов, отелей, аренды автомобилей и мероприятий) вместе с функциями или инструментами, которые они предоставляют.
-* Routes the Plan to the Respective Agents: В зависимости от количества подзадач планировщик либо отправляет сообщение напрямую выделенному агенту (в сценариях с одной задачей), либо координирует через менеджера группового чата для совместной работы нескольких агентов.
-* Summarizes the Outcome: Наконец, планировщик суммирует сгенерированный план для ясности.
-The following Python code sample illustrates these steps:
+* Получает план проживания в отеле: планировщик обрабатывает сообщение пользователя и на основе системного запроса (включая сведения о доступных агентах) создает структурированный план поездки.
+* Перечисляет агентов и их инструменты: реестр агентов содержит список агентов (например, для авиаперелетов, отелей, аренды автомобилей и мероприятий), а также предлагаемые ими функции или инструменты.
+* Направляет план соответствующим агентам: в зависимости от количества подзадач планировщик либо отправляет сообщение непосредственно специализированному агенту (если задача одна), либо координирует работу через менеджер группового чата для взаимодействия нескольких агентов.
+* Подводит итог: наконец, планировщик кратко излагает созданный план для большей ясности.
+Следующий пример кода на Python демонстрирует эти шаги:
 
 ```python
 
@@ -135,11 +139,11 @@ class AgentEnum(str, Enum):
     DefaultAgent = "default_agent"
     GroupChatManager = "group_chat_manager"
 
-# Модель подзадачи путешествия
+# Travel SubTask Model
 
 class TravelSubTask(BaseModel):
     task_details: str
-    assigned_agent: AgentEnum # мы хотим назначить задачу агенту
+    assigned_agent: AgentEnum # we want to assign the task to the agent
 
 class TravelPlan(BaseModel):
     main_task: str
@@ -149,16 +153,20 @@ import json
 import os
 from typing import Optional
 
-from agent_framework.azure import AzureAIProjectAgentProvider
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-# Создать клиента
+# Create the client
 
-provider = AzureAIProjectAgentProvider(credential=AzureCliCredential())
+provider = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
 
 from pprint import pprint
 
-# Определить сообщение пользователя
+# Define the user message
 
 system_prompt = """You are a planner agent.
     Your job is to decide which agents to run based on the user's request.
@@ -176,12 +184,12 @@ response = client.create_response(input=user_message, instructions=system_prompt
 
 response_content = response.output_text
 
-# Вывести содержимое ответа после загрузки его в формате JSON
+# Print the response content after loading it as JSON
 
 pprint(json.loads(response_content))
 ```
 
-What follows is the output from the previous code and you can then use this structured output to route to `assigned_agent` and summarize the travel plan to the end user.
+Далее показан результат выполнения предыдущего кода. Затем этот структурированный вывод можно использовать для перенаправления к `assigned_agent` и составления краткого описания плана поездки для конечного пользователя.
 
 ```json
 {
@@ -212,20 +220,21 @@ What follows is the output from the previous code and you can then use this stru
 }
 ```
 
-An example notebook with the previous code sample is available [здесь](07-python-agent-framework.ipynb).
+Выполните [настройку ноутбука Foundry](../00-course-setup/README.md#verify-your-setup), а затем запустите [ноутбук планирования](./code_samples/07-python-agent-framework.ipynb). Инструменты бронирования в нем имитируются; учетные данные туристических сервисов не требуются.
 
 ### Итеративное планирование
 
-Some tasks require a back-and-forth or re-planning, where the outcome of one subtask influences the next. For example, if the agent discovers an unexpected data format while booking flights, it might need to adapt its strategy before moving on to hotel bookings.
+Некоторые задачи требуют обмена сообщениями или повторного планирования, когда результат одной подзадачи влияет на следующую. Например, если при бронировании авиабилетов агент обнаружит неожиданный формат данных, ему может понадобиться изменить стратегию, прежде чем переходить к бронированию отеля.
 
-Additionally, user feedback (e.g. a human deciding they prefer an earlier flight) can trigger a partial re-plan. This dynamic, iterative approach ensures that the final solution aligns with real-world constraints and evolving user preferences.
+Кроме того, отзыв пользователя (например, решение человека о том, что он предпочитает более ранний рейс) может привести к частичному пересмотру плана. Такой динамичный итеративный подход позволяет убедиться, что итоговое решение соответствует реальным ограничениям и меняющимся предпочтениям пользователя.
 
-e.g sample code
+например, пример кода
 
 ```python
-from agent_framework.azure import AzureAIProjectAgentProvider
+import os
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
-#.. то же, что и в предыдущем коде, и передать историю пользователя и текущий план
+#.. same as previous code and pass on the user history, current plan
 
 system_prompt = """You are a planner agent to optimize the
     Your job is to decide which agents to run based on the user's request.
@@ -244,34 +253,34 @@ response = client.create_response(
     instructions=system_prompt,
     context=f"Previous travel plan - {TravelPlan}",
 )
-# .. перепланировать и отправить задачи соответствующим агентам
+# .. re-plan and send the tasks to respective agents
 ```
 
-For more comprehensive planning do checkout Magnetic One <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Статья в блоге</a> for solving complex tasks.
+Для более подробного планирования ознакомьтесь с <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">записью в блоге</a> о Magnetic One — системе для решения сложных задач.
 
-## Резюме
+## Итоги
 
-In this article we have looked at an example of how we can create a planner that can dynamically select the available agents defined. The output of the Planner decomposes the tasks and assigns the agents so they can be executed. It is assumed the agents have access to the functions/tools that are required to perform the task. In addition to the agents you can include other patterns like reflection, summarizer, and round robin chat to further customize.
+В этой статье мы рассмотрели пример создания планировщика, который может динамически выбирать определенных доступных агентов. Планировщик разбивает задачи на подзадачи и назначает их агентам для выполнения. Предполагается, что у агентов есть доступ к функциям и инструментам, необходимым для выполнения задачи. Помимо агентов, можно добавить и другие шаблоны, например самоанализ, суммаризацию и циклический групповой чат, чтобы дополнительно настроить систему.
 
 ## Дополнительные ресурсы
 
-Magentic One - A Generalist multi-agent system for solving complex tasks and has achieved impressive results on multiple challenging agentic benchmarks. Reference: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. In this implementation the orchestrator creates task specific plans and delegates these tasks to the available agents. In addition to planning the orchestrator also employs a tracking mechanism to monitor the progress of the task and re-plans as required.
+Magentic One — универсальная мультиагентная система для решения сложных задач, показавшая впечатляющие результаты в нескольких сложных тестах для агентных систем. Ссылка: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. В этой реализации оркестратор создает планы для конкретных задач и делегирует их доступным агентам. Помимо планирования, оркестратор также отслеживает ход выполнения задачи и при необходимости пересматривает план.
 
-### Остались вопросы о паттерне проектирования планирования?
+### Остались вопросы о шаблоне проектирования планирования?
 
-Join the [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) to meet with other learners, attend office hours and get your AI Agents questions answered.
+Присоединяйтесь к [серверу Microsoft Foundry в Discord](https://discord.com/invite/ATgtXmAS5D), чтобы познакомиться с другими учащимися, посетить часы консультаций и получить ответы на вопросы об агентах ИИ.
 
 ## Предыдущий урок
 
-[Создание надёжных агентов ИИ](../06-building-trustworthy-agents/README.md)
+[Создание заслуживающих доверия агентов ИИ](../06-building-trustworthy-agents/README.md)
 
 ## Следующий урок
 
-[Паттерн проектирования многоагентной системы](../08-multi-agent/README.md)
+[Шаблон проектирования мультиагентных систем](../08-multi-agent/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Отказ от ответственности:
-Этот документ был переведён с помощью сервиса машинного перевода на основе ИИ Co-op Translator (https://github.com/Azure/co-op-translator). Хотя мы стремимся к точности, имейте в виду, что автоматические переводы могут содержать ошибки или неточности. Оригинальный документ на исходном языке следует считать авторитетным источником. Для критически важной информации рекомендуется профессиональный перевод, выполненный человеком. Мы не несем ответственности за любые недоразумения или неверные толкования, возникшие в результате использования данного перевода.
+**Отказ от ответственности**:
+Этот документ был переведен с использованием сервиса машинного перевода [Co-op Translator](https://github.com/Azure/co-op-translator). Несмотря на наши усилия по обеспечению точности, имейте в виду, что автоматический перевод может содержать ошибки или неточности. Оригинальный документ на его исходном языке следует считать авторитетным источником. Для получения критически важной информации рекомендуется обратиться к профессиональному человеческому переводу. Мы не несем ответственности за любые недоразумения или неправильные толкования, возникшие в результате использования этого перевода.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

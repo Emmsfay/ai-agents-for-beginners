@@ -1,144 +1,151 @@
 [![Agentic RAG](../../../translated_images/sk/lesson-5-thumbnail.20ba9d0c0ae64fae.webp)](https://youtu.be/WcjAARvdL7I?si=BCgwjwFb2yCkEhR9)
 
-> _(Kliknite na obrázok vyššie pre zobrazenie videa tejto lekcie)_
+> _(Kliknutím na obrázok vyššie zobrazíte video k tejto lekcii)_
 
 # Agentic RAG
 
-Táto lekcia poskytuje komplexný prehľad o Agentic Retrieval-Augmented Generation (Agentic RAG), novom paradigme AI, kde veľké jazykové modely (LLMs) samostatne plánujú svoje ďalšie kroky, pričom získavajú informácie z externých zdrojov. Na rozdiel od statických vzorov „vyhľadaj a potom čítaj“ zahŕňa Agentic RAG iteratívne volania LLM, prerušované volaniami nástrojov alebo funkcií a štruktúrovanými výstupmi. Systém hodnotí výsledky, vylepšuje dopyty, v prípade potreby vyvoláva ďalšie nástroje a pokračuje v tomto cykle, kým sa nedosiahne uspokojivé riešenie.
+Táto lekcia poskytuje komplexný prehľad o Agentic Retrieval-Augmented Generation (Agentic RAG), novom paradigme umelej inteligencie, v ktorej veľké jazykové modely (LLM) autonómne plánujú svoje ďalšie kroky a zároveň získavajú informácie z externých zdrojov. Na rozdiel od statických postupov vyhľadávania a následného čítania zahŕňa Agentic RAG iteratívne volania LLM, prekladané volaniami nástrojov alebo funkcií a štruktúrovanými výstupmi. Systém vyhodnocuje výsledky, spresňuje dotazy, v prípade potreby vyvoláva ďalšie nástroje a v tomto cykle pokračuje, kým nedosiahne uspokojivé riešenie.
 
 ## Úvod
 
-Táto lekcia pokryje
+V prípade [Python notebooku](./code_samples/05-python-agent-framework.ipynb) dokončite [nastavenie Foundry notebooku](../00-course-setup/README.md#verify-your-setup). Jeho znalostná báza sa nachádza v pamäti: nie je potrebná služba Azure AI Search, index ani kľúč.
 
-- **Pochopenie Agentic RAG:** Naučte sa o vznikajúcom paradigme v AI, kde veľké jazykové modely (LLMs) samostatne plánujú svoje ďalšie kroky a získavajú informácie z externých dátových zdrojov.
-- **Pochopenie iteratívneho štýlu maker-checker:** Pochopte slučku iteratívnych volaní LLM prerušovaných volaniami nástrojov alebo funkcií a štruktúrovaných výstupov, určených na zlepšenie správnosti a zvládnutie nesprávne formulovaných dopytov.
-- **Preskúmanie praktických aplikácií:** Identifikujte scenáre, kde Agentic RAG vyniká, ako napríklad prostredia zamerané na správnosť, komplexné interakcie s databázami a rozšírené pracovné postupy.
+Táto lekcia sa bude venovať
 
-## Ciele učenia
+- **Pochopenie Agentic RAG:**  Zoznámite sa s novou paradigmou umelej inteligencie, v ktorej veľké jazykové modely (LLM) autonómne plánujú svoje ďalšie kroky a zároveň získavajú informácie z externých zdrojov údajov.
+- **Pochopenie iteratívneho prístupu tvorca–kontrolór:** Osvojíte si cyklus iteratívnych volaní LLM, prekladaných volaniami nástrojov alebo funkcií a štruktúrovanými výstupmi, ktorý je navrhnutý na zlepšenie správnosti a spracovanie nesprávne vytvorených dotazov.
+- **Preskúmanie praktických aplikácií:** Spoznáte scenáre, v ktorých Agentic RAG vyniká, napríklad prostredia, kde je prvoradá správnosť, zložité interakcie s databázami a rozsiahle pracovné postupy.
 
-Po dokončení tejto lekcie budete vedieť/pochopíte:
+## Ciele vzdelávania
 
-- **Pochopenie Agentic RAG:** Naučíte sa o vznikajúcom paradigme v AI, kde veľké jazykové modely (LLMs) samostatne plánujú svoje ďalšie kroky a získavajú informácie z externých dátových zdrojov.
-- **Iteratívny štýl maker-checker:** Pochopíte koncept slučky iteratívnych volaní LLM prerušovaných volaniami nástrojov alebo funkcií a štruktúrovaných výstupov určených na zlepšenie správnosti a zvládnutie nesprávne formulovaných dopytov.
-- **Vlastnenie procesu uvažovania:** Pochopíte schopnosť systému vlastniť svoj proces uvažovania, prijímať rozhodnutia o prístupe k problémom bez spoliehania sa na vopred definované cesty.
-- **Pracovný postup:** Pochopíte, ako agentický model nezávisle rozhoduje o získavaní správ o trendoch na trhu, identifikácii údajov konkurencie, korelácii interných predajných metrík, syntéze zistení a hodnotení stratégie.
-- **Iteratívne slučky, integrácia nástrojov a pamäť:** Naučíte sa o spoliehaní systému na vzor interakcie so slučkou, udržiavaní stavu a pamäti cez jednotlivé kroky, aby sa zabránilo opakovaným slučkám a robili sa informovanejšie rozhodnutia.
-- **Riešenie režimov zlyhania a sebaopravovanie:** Preskúmate robustné mechanizmy sebaopravovania systému vrátane iterácie a opätovného dopytovania, používania diagnostických nástrojov a spoléhání sa na ľudský dohľad.
-- **Hranice agentnosti:** Pochopíte obmedzenia Agentic RAG, so zameraním na autonómiu špecifickú pre doménu, závislosť na infraštruktúre a rešpektovanie bezpečnostných opatrení.
-- **Praktické použitia a hodnota:** Identifikujete scenáre, kde Agentic RAG vyniká, ako napríklad prostredia zamerané na správnosť, komplexné interakcie s databázami a rozšírené pracovné postupy.
-- **Správa, transparentnosť a dôvera:** Naučíte sa o dôležitosti správy a transparentnosti, vrátane vysvetliteľného uvažovania, kontroly zaujatosti a ľudského dohľadu.
+Po absolvovaní tejto lekcie budete vedieť/rozumieť:
+
+- **Pochopenie Agentic RAG:** Zoznámite sa s novou paradigmou umelej inteligencie, v ktorej veľké jazykové modely (LLM) autonómne plánujú svoje ďalšie kroky a zároveň získavajú informácie z externých zdrojov údajov.
+- **Iteratívny prístup tvorca–kontrolór:** Pochopíte koncept cyklu iteratívnych volaní LLM, prekladaných volaniami nástrojov alebo funkcií a štruktúrovanými výstupmi, ktorý je navrhnutý na zlepšenie správnosti a spracovanie nesprávne vytvorených dotazov.
+- **Vlastný proces uvažovania:** Pochopíte schopnosť systému riadiť vlastný proces uvažovania a rozhodovať o tom, ako pristupovať k problémom bez spoliehania sa na vopred definované postupy.
+- **Pracovný postup:** Pochopíte, ako agentický model samostatne rozhoduje o vyhľadaní správ o trendoch na trhu, identifikovaní údajov o konkurencii, porovnaní interných predajných ukazovateľov, syntéze zistení a vyhodnotení stratégie.
+- **Iteratívne cykly, integrácia nástrojov a pamäť:** Zoznámite sa so závislosťou systému od cyklického vzorca interakcie a s tým, ako si medzi jednotlivými krokmi uchováva stav a pamäť, aby sa vyhol opakovaným cyklom a mohol prijímať informované rozhodnutia.
+- **Riešenie zlyhaní a samooprava:** Preskúmate spoľahlivé mechanizmy samoopravy systému vrátane opakovania a opätovného zadávania dotazov, používania diagnostických nástrojov a využitia ľudského dohľadu ako záložného riešenia.
+- **Hranice autonómie:** Pochopíte obmedzenia Agentic RAG so zameraním na autonómiu špecifickú pre danú doménu, závislosť od infraštruktúry a dodržiavanie ochranných opatrení.
+- **Praktické prípady použitia a prínosy:** Spoznáte scenáre, v ktorých Agentic RAG vyniká, napríklad prostredia, kde je prvoradá správnosť, zložité interakcie s databázami a rozsiahle pracovné postupy.
+- **Riadenie, transparentnosť a dôvera:** Zoznámite sa s dôležitosťou riadenia a transparentnosti vrátane vysvetliteľného uvažovania, kontroly zaujatosti a ľudského dohľadu.
 
 ## Čo je Agentic RAG?
 
-Agentic Retrieval-Augmented Generation (Agentic RAG) je vznikajúca paradigma AI, kde veľké jazykové modely (LLMs) samostatne plánujú svoje ďalšie kroky a zároveň získavajú informácie z externých zdrojov. Na rozdiel od statických vzorov „vyhľadaj a potom čítaj“ zahŕňa Agentic RAG iteratívne volania LLM, prerušované volaniami nástrojov alebo funkcií a štruktúrovanými výstupmi. Systém hodnotí výsledky, vylepšuje dopyty, v prípade potreby vyvoláva ďalšie nástroje a pokračuje v tomto cykle, kým sa nedosiahne uspokojivé riešenie. Tento iteratívny štýl „maker-checker“ zlepšuje správnosť, spracováva nesprávne formulované dopyty a zabezpečuje vysokú kvalitu výsledkov.
+Agentic Retrieval-Augmented Generation (Agentic RAG) je novou paradigmou umelej inteligencie, v ktorej veľké jazykové modely (LLM) autonómne plánujú svoje ďalšie kroky a zároveň získavajú informácie z externých zdrojov. Na rozdiel od statických postupov vyhľadávania a následného čítania zahŕňa Agentic RAG iteratívne volania LLM, prekladané volaniami nástrojov alebo funkcií a štruktúrovanými výstupmi. Systém vyhodnocuje výsledky, spresňuje dotazy, v prípade potreby vyvoláva ďalšie nástroje a v tomto cykle pokračuje, kým nedosiahne uspokojivé riešenie. Tento iteratívny prístup „tvorca–kontrolór“ zlepšuje správnosť, spracúva nesprávne vytvorené dotazy a zabezpečuje vysokú kvalitu výsledkov.
 
-Systém aktívne vlastní svoj proces uvažovania, prepíše neúspešné dopyty, vyberie rôzne metódy vyhľadávania a integruje viacero nástrojov – napríklad vyhľadávanie vektorov v Azure AI Search, SQL databázy alebo vlastné API – pred finálnym zodpovedaním otázky. Rozlišovacou kvalitou agentického systému je jeho schopnosť vlastniť svoj proces uvažovania. Tradičné implementácie RAG sa spoliehajú na vopred definované cesty, ale agentický systém samostatne určuje poradie krokov na základe kvality nájdených informácií.
+Systém aktívne riadi vlastný proces uvažovania, prepisuje neúspešné dotazy, vyberá rôzne metódy vyhľadávania a integruje viacero nástrojov — napríklad vektorové vyhľadávanie v Azure AI Search, databázy SQL alebo vlastné rozhrania API — ešte pred dokončením odpovede. Odlišujúcou vlastnosťou agentického systému je jeho schopnosť riadiť vlastný proces uvažovania. Tradičné implementácie RAG sa spoliehajú na vopred definované postupy, no agentický systém autonómne určuje poradie krokov na základe kvality nájdených informácií.
 
-## Definovanie Agentic Retrieval-Augmented Generation (Agentic RAG)
+## Definícia Agentic Retrieval-Augmented Generation (Agentic RAG)
 
-Agentic Retrieval-Augmented Generation (Agentic RAG) je vznikajúca paradigma vo vývoji AI, kde LLM nielen získavajú informácie z externých dátových zdrojov, ale tiež samostatne plánujú svoje ďalšie kroky. Na rozdiel od statických vzorov „vyhľadaj a potom čítaj“ alebo starostlivo naplánovaných postupov promptov, Agentic RAG zahŕňa slučku iteratívnych volaní LLM prerušovaných volaniami nástrojov alebo funkcií a štruktúrovaných výstupov. Systém na každom kroku vyhodnocuje získané výsledky, rozhoduje, či má upraviť svoje dopyty, vyvoláva ďalšie nástroje podľa potreby a pokračuje v tomto cykle, kým nedosiahne uspokojivé riešenie.
+Agentic Retrieval-Augmented Generation (Agentic RAG) je novou paradigmou vývoja umelej inteligencie, v ktorej LLM nielen získavajú informácie z externých zdrojov údajov, ale aj autonómne plánujú svoje ďalšie kroky. Na rozdiel od statických postupov vyhľadávania a následného čítania alebo starostlivo naplánovaných sekvencií promptov zahŕňa Agentic RAG cyklus iteratívnych volaní LLM, prekladaných volaniami nástrojov alebo funkcií a štruktúrovanými výstupmi. Pri každom kroku systém vyhodnocuje získané výsledky, rozhoduje, či má spresniť dotazy, v prípade potreby vyvoláva ďalšie nástroje a v tomto cykle pokračuje, kým nedosiahne uspokojivé riešenie.
 
-Tento iteratívny štýl „maker-checker“ je navrhnutý na zlepšenie správnosti, spracovanie nesprávnych dopytov do štruktúrovaných databáz (napr. NL2SQL) a zaručenie vyvážených, kvalitných výsledkov. Namiesto spoliehania sa výlučne na starostlivo navrhnuté reťazce promptov systém aktívne vlastní svoj proces uvažovania. Môže prepísať neúspešné dopyty, vybrať inú metódu vyhľadávania a integrovať viacero nástrojov – ako napríklad vyhľadávanie vektorov v Azure AI Search, SQL databázy alebo vlastné API – pred finálnym zodpovedaním. Tým sa eliminuje potreba príliš zložitých rámcov orchestrace. Namiesto toho relatívne jednoduchá slučka „volanie LLM → použitie nástroja → volanie LLM → …“ môže priniesť sofistikované a dobre podložené výstupy.
+Tento iteratívny spôsob práce „tvorca–kontrolór“ je navrhnutý na zlepšenie správnosti, spracovanie nesprávne vytvorených dotazov do štruktúrovaných databáz (napr. NL2SQL) a zabezpečenie vyvážených, kvalitných výsledkov. Systém sa nespolieha výlučne na starostlivo navrhnuté reťazce promptov, ale aktívne riadi vlastný proces uvažovania. Dokáže prepísať neúspešné dotazy, vybrať rôzne metódy vyhľadávania a integrovať viacero nástrojov — napríklad vektorové vyhľadávanie v Azure AI Search, databázy SQL alebo vlastné rozhrania API — ešte pred dokončením odpovede. Tým sa odstraňuje potreba príliš zložitých orchestracečných rámcov. Namiesto toho môže sofistikované a dobre podložené výstupy priniesť pomerne jednoduchý cyklus „volanie LLM → použitie nástroja → volanie LLM → …“.
 
-![Agentic RAG Core Loop](../../../translated_images/sk/agentic-rag-core-loop.c8f4b85c26920f71.webp)
+![Základný cyklus Agentic RAG](../../../translated_images/sk/agentic-rag-core-loop.c8f4b85c26920f71.webp)
 
-## Vlastnenie procesu uvažovania
+## Vlastný proces uvažovania
 
-Rozlišovacou kvalitou, ktorá robí systém „agentickým“, je jeho schopnosť vlastniť svoj proces uvažovania. Tradičné implementácie RAG často závisia od ľudí, ktorí vopred definujú cestu pre model: prístupový reťazec, ktorý určuje, čo a kedy sa má vyhľadať.  
-Keď je však systém naozaj agentický, interne rozhoduje, ako pristúpiť k problému. Nedá sa to považovať len za vykonávanie skriptu; autonómne určuje poradie krokov na základe kvality nájdených informácií.  
-Napríklad, ak je požiadaný o vytvorenie stratégie uvedenia produktu na trh, nespolieha sa výlučne na prompt, ktorý určuje celý výskumný a rozhodovací proces. Namiesto toho agentický model nezávisle rozhoduje o:
+Odlišujúcou vlastnosťou, vďaka ktorej je systém „agentický“, je jeho schopnosť riadiť vlastný proces uvažovania. Tradičné implementácie RAG často závisia od toho, či ľudia vopred definujú cestu pre model: reťazec uvažovania, ktorý určuje, čo a kedy má vyhľadať.
+Keď je však systém skutočne agentický, sám vnútorne rozhoduje o tom, ako k problému pristupovať. Nepostupuje len podľa skriptu, ale autonómne určuje poradie krokov na základe kvality nájdených informácií.
+Ak je napríklad požiadaný o vytvorenie stratégie uvedenia produktu na trh, nespolieha sa iba na prompt, ktorý podrobne opisuje celý pracovný postup výskumu a rozhodovania. Agentický model namiesto toho samostatne rozhodne, že:
 
-1. Získaní aktuálnych správ o trendoch na trhu pomocou Bing Web Grounding  
-2. Identifikácií relevantných údajov konkurencie pomocou Azure AI Search.  
-3. Korelácií historických interných predajných metrík pomocou Azure SQL Database.  
-4. Syntéze zistení do súdržnej stratégie koordinovanej prostredníctvom Azure OpenAI Service.  
-5. Vyhodnotení stratégie z hľadiska medzier alebo nesúladu, prípadne iniciovaní ďalšieho kola vyhľadávania.  
-Všetky tieto kroky – vylepšovanie dopytov, výber zdrojov, iterácie až do dosiahnutia „uspokojivosti“ odpovede – sú rozhodnuté modelom, nie vopred napísané človekom.
+1. Získa aktuálne správy o trendoch na trhu pomocou Bing Web Grounding
+2. Identifikuje relevantné údaje o konkurencii pomocou Azure AI Search.
+3.	Porovná historické interné predajné ukazovatele pomocou Azure SQL Database.
+4. Syntetizuje zistenia do ucelenej stratégie orchestrácie prostredníctvom Azure OpenAI Service.
+5.	Vyhodnotí stratégiu, či neobsahuje medzery alebo nezrovnalosti, a v prípade potreby spustí ďalšie kolo vyhľadávania.
+O všetkých týchto krokoch — spresňovaní dotazov, výbere zdrojov a opakovaní, kým model nebude s odpoveďou „spokojný“ — rozhoduje model, nie človek vopred pripraveným skriptom.
 
-## Iteratívne slučky, integrácia nástrojov a pamäť
+## Iteratívne cykly, integrácia nástrojov a pamäť
 
-![Tool Integration Architecture](../../../translated_images/sk/tool-integration.0f569710b5c17c10.webp)
+![Architektúra integrácie nástrojov](../../../translated_images/sk/tool-integration.0f569710b5c17c10.webp)
 
-Agentický systém sa spolieha na vzor interakcie so slučkou:
+Agentický systém sa spolieha na cyklický vzorec interakcie:
 
-- **Počiatočné volanie:** Cieľ používateľa (t.j. prompt používateľa) sa predkladá LLM.  
-- **Vyvolanie nástroja:** Ak model identifikuje chýbajúce informácie alebo nejasné pokyny, vyberie nástroj alebo metódu vyhľadávania – napríklad dopyt do vektorovej databázy (napr. Azure AI Search Hybrid search nad súkromnými dátami) alebo štruktúrované SQL volanie – aby získal viac kontextu.  
-- **Hodnotenie a vylepšovanie:** Po preskúmaní vrátených dát model rozhodne, či sú informácie dostatočné. Ak nie, vylepší dopyt, vyskúša iný nástroj alebo upraví svoj prístup.  
-- **Opakovanie, kým nie je spokojný:** Tento cyklus pokračuje, kým model nezistí, že má dostatočnú jasnosť a dôkazy na dodanie finálnej, dobre zdôvodnenej odpovede.  
-- **Pamäť a stav:** Pretože systém udržiava stav a pamäť cez jednotlivé kroky, môže si pamätať predchádzajúce pokusy a ich výsledky, čím sa vyhýba opakovaným slučkám a robí informovanejšie rozhodnutia ďalej.  
+- **Počiatočné volanie:** Cieľ používateľa (t. j. prompt používateľa) sa predloží LLM.
+- **Vyvolanie nástroja:** Ak model zistí chýbajúce informácie alebo nejednoznačné pokyny, vyberie nástroj alebo metódu vyhľadávania — napríklad dotaz do vektorovej databázy (napr. hybridné vyhľadávanie Azure AI Search v súkromných údajoch) alebo štruktúrované volanie SQL — na získanie ďalšieho kontextu.
+- **Posúdenie a spresnenie:** Po preskúmaní vrátených údajov model rozhodne, či sú informácie dostačujúce. Ak nie sú, spresní dotaz, vyskúša iný nástroj alebo upraví svoj prístup.
+- **Opakovanie, kým nie je model spokojný:** Tento cyklus pokračuje, kým model neurčí, že má dostatok jasných informácií a dôkazov na poskytnutie konečnej, dobre odôvodnenej odpovede.
+- **Pamäť a stav:** Keďže systém si medzi jednotlivými krokmi uchováva stav a pamäť, dokáže si vybaviť predchádzajúce pokusy a ich výsledky, vyhnúť sa opakovaným cyklom a počas postupu prijímať informovanejšie rozhodnutia.
 
-V priebehu času to vytvára dojem vyvíjajúceho sa porozumenia, ktoré umožňuje modelu navigovať komplexné, viacstupňové úlohy bez potreby, aby človek neustále zasahoval alebo preformulovával prompt.
+Postupne tak vzniká dojem rozvíjajúceho sa porozumenia, vďaka ktorému dokáže model zvládať zložité úlohy s viacerými krokmi bez potreby neustáleho zásahu človeka alebo úprav promptu.
 
-## Riešenie režimov zlyhania a sebaopravovanie
+## Riešenie zlyhaní a samooprava
 
-Autonómia Agentic RAG zahŕňa aj robustné mechanizmy sebaopravovania. Keď systém narazí na slepé uličky – napríklad pri vyhľadávaní irelevantných dokumentov alebo obdržaní nesprávne formulovaných dopytov – môže:
+Súčasťou autonómie Agentic RAG sú aj spoľahlivé mechanizmy samoopravy. Keď sa systém dostane do slepej uličky — napríklad získa irelevantné dokumenty alebo narazí na nesprávne vytvorené dotazy — dokáže:
 
-- **Iterovať a opätovne dopytovať:** Namiesto vrátenia málo hodnotných odpovedí model skúša nové vyhľadávacie stratégie, prepíše dopyty do databáz alebo skúma alternatívne datasety.  
-- **Použiť diagnostické nástroje:** Systém môže vyvolať ďalšie funkcie určené na pomoc s ladením jeho krokov uvažovania alebo potvrdením správnosti získaných dát. Nástroje ako Azure AI Tracing budú dôležité na umožnenie robustnej observability a monitorovania.  
-- **Spoliehať sa na ľudský dohľad:** Pri situáciách s vysokým rizikom alebo opakovane zlyhávajúcich scénároch môže model signalizovať neistotu a žiadať ľudské vedenie. Keď človek poskytne korekčnú spätnú väzbu, model ju môže zahrnúť do svojho učenia do budúcnosti.  
+- **Opakovať a znova zadávať dotazy:** Namiesto poskytovania odpovedí s nízkou hodnotou model skúša nové stratégie vyhľadávania, prepisuje databázové dotazy alebo skúma alternatívne súbory údajov.
+- **Používať diagnostické nástroje:** Systém môže vyvolať ďalšie funkcie, ktoré mu pomôžu ladiť jednotlivé kroky uvažovania alebo potvrdiť správnosť získaných údajov. Nástroje, ako je Azure AI Tracing, budú dôležité na zabezpečenie spoľahlivej pozorovateľnosti a monitorovania.
+- **Využiť ľudský dohľad ako záložné riešenie:** V závažných situáciách alebo pri opakovaných zlyhaniach môže model upozorniť na neistotu a požiadať o usmernenie človeka. Keď človek poskytne opravnú spätnú väzbu, model si z nej môže vziať ponaučenie do budúcnosti.
 
-Tento iteratívny a dynamický prístup umožňuje modelu neustále sa zlepšovať a zabezpečuje, že nejde len o jednorazový systém, ale o taký, ktorý sa učí zo svojich chýb počas relácie.
+Tento iteratívny a dynamický prístup umožňuje modelu neustále sa zlepšovať, takže nejde len o systém fungujúci na jeden pokus, ale o systém, ktorý sa počas danej relácie učí zo svojich chýb.
 
-![Self Correction Mechanism](../../../translated_images/sk/self-correction.da87f3783b7f174b.webp)
+![Mechanizmus samoopravy](../../../translated_images/sk/self-correction.da87f3783b7f174b.webp)
 
-## Hranice agentnosti
+## Hranice autonómie
 
-Napriek svojej autonómii v rámci úlohy Agentic RAG nie je analogický k všeobecnej umelej inteligencii. Jeho „agentické“ schopnosti sú obmedzené na nástroje, dátové zdroje a pravidlá, ktoré mu poskytnú ľudskí vývojári. Nedokáže si vymyslieť vlastné nástroje ani vystúpiť mimo nastavené doménové hranice. Skôr vyniká v dynamickej koordinácii dostupných zdrojov.  
-Kľúčové rozdiely oproti pokročilejším formám AI zahŕňajú:
+Napriek autonómii v rámci úlohy sa Agentic RAG nepodobá na všeobecnú umelú inteligenciu. Jeho „agentické“ schopnosti sú obmedzené nástrojmi, zdrojmi údajov a zásadami, ktoré mu poskytli ľudskí vývojári. Nedokáže si vymýšľať vlastné nástroje ani prekročiť hranice stanovenej domény. Vyniká skôr dynamickou orchestráciou dostupných zdrojov.
+Medzi hlavné rozdiely v porovnaní s pokročilejšími formami umelej inteligencie patria:
 
-1. **Doménovo špecifická autonómia:** Agentic RAG systémy sa zameriavajú na dosahovanie používateľom definovaných cieľov v rámci známej domény, používajúc stratégie ako prepisovanie dopytov alebo výber nástrojov na zlepšenie výsledkov.  
-2. **Závislosť na infraštruktúre:** Schopnosti systému závisia od nástrojov a dát integrovaných vývojármi. Bez ľudského zásahu nemôže prekročiť tieto hranice.  
-3. **Rešpektovanie bezpečnostných opatrení:** Etické smernice, pravidlá súladu a obchodné politiky zostávajú veľmi dôležité. Sloboda agenta je vždy obmedzená bezpečnostnými opatreniami a dohľadovými mechanizmami (dúfajme?).
+1. **Autonómia špecifická pre danú doménu:** Systémy Agentic RAG sa zameriavajú na dosahovanie cieľov definovaných používateľom v rámci známej domény a na zlepšovanie výsledkov využívajú stratégie, ako je prepisovanie dotazov alebo výber nástrojov.
+2. **Závislosť od infraštruktúry:** Možnosti systému závisia od nástrojov a údajov, ktoré integrovali vývojári. Bez zásahu človeka tieto hranice nedokáže prekročiť.
+3. **Dodržiavanie ochranných opatrení:** Etické zásady, pravidlá súladu s predpismi a obchodné politiky zostávajú veľmi dôležité. Slobodu agenta vždy obmedzujú bezpečnostné opatrenia a mechanizmy dohľadu (dúfajme?).
 
-## Praktické použitia a hodnota
+## Praktické prípady použitia a prínosy
 
-Agentic RAG vyniká v scenároch vyžadujúcich iteratívne vylepšovanie a presnosť:
+Agentic RAG vyniká v scenároch, ktoré si vyžadujú iteratívne spresňovanie a presnosť:
 
-1. **Prostredia zamerané na správnosť:** Pri kontrolách súladu, regulačných analýzach alebo právnom výskume môže agentický model opakovane overovať fakty, konzultovať viaceré zdroje a prepísať dopyty, kým nevygeneruje dôkladne preverené odpovede.  
-2. **Komplexné interakcie s databázami:** Pri práci so štruktúrovanými dátami, kde dopyty často zlyhávajú alebo potrebujú úpravu, systém môže autonómne vylepšovať svoje dopyty pomocou Azure SQL alebo Microsoft Fabric OneLake, čím zaručí, že konečné vyhľadávanie zodpovedá zámeru používateľa.  
-3. **Rozšírené pracovné postupy:** Dlhšie relácie môžu evolvovať v čase, ako sa objavujú nové informácie. Agentic RAG môže neustále začleňovať nové dáta a meniť stratégie podľa toho, ako sa učí viac o probléme.
+1. **Prostredia, kde je prvoradá správnosť:** Pri kontrolách súladu, regulačných analýzach alebo právnom výskume môže agentický model opakovane overovať fakty, konzultovať viaceré zdroje a prepisovať dotazy, kým nevytvorí dôkladne preverenú odpoveď.
+2. **Zložité interakcie s databázami:** Pri práci so štruktúrovanými údajmi, v ktorých dotazy často zlyhávajú alebo si vyžadujú úpravu, môže systém autonómne spresňovať dotazy pomocou Azure SQL alebo Microsoft Fabric OneLake a zabezpečiť, aby konečné vyhľadanie zodpovedalo zámeru používateľa.
+3. **Rozsiahle pracovné postupy:** Dlhšie trvajúce relácie sa môžu vyvíjať podľa toho, ako sa objavujú nové informácie. Agentic RAG môže neustále zohľadňovať nové údaje a upravovať stratégie podľa toho, ako sa o danej problematike dozvedá viac.
 
-## Správa, transparentnosť a dôvera
+## Riadenie, transparentnosť a dôvera
 
-Ako sa tieto systémy stávajú v uvažovaní autonómnejšími, správa a transparentnosť sú kľúčové:
+S rastúcou autonómiou týchto systémov pri uvažovaní sú riadenie a transparentnosť kľúčové:
 
-- **Vysvetliteľné uvažovanie:** Model môže poskytnúť auditnú stopu dopytov, ktoré vykonal, zdrojov, ktoré konzultoval, a krokov uvažovania, ktoré vykonal, aby dosiahol záver. Nástroje ako Azure AI Content Safety a Azure AI Tracing / GenAIOps môžu pomôcť udržiavať transparentnosť a zmierňovať riziká.  
-- **Kontrola zaujatosti a vyvážené vyhľadávanie:** Vývojári môžu ladiť vyhľadávacie stratégie tak, aby boli zvážené vyvážené a reprezentatívne dátové zdroje, a pravidelne kontrolovať výstupy na zistenie zaujatosti alebo skreslenia pomocou vlastných modelov pre pokročilé organizácie dátovej vedy s využitím Azure Machine Learning.  
-- **Ľudský dohľad a súlad:** Pri citlivých úlohách zostáva ľudské hodnotenie nevyhnutné. Agentic RAG nenahrádza ľudský úsudok vo vysoko rizikových rozhodnutiach – dopĺňa ho poskytovaním dôkladnejšie preverovaných možností.
+- **Vysvetliteľné uvažovanie:** Model môže poskytnúť záznam dotazov, ktoré zadal, zdrojov, ktoré preskúmal, a krokov uvažovania, ktoré viedli k jeho záveru. Nástroje, ako sú Azure AI Content Safety a Azure AI Tracing / GenAIOps, môžu pomôcť zachovať transparentnosť a zmierniť riziká.
+- **Kontrola zaujatosti a vyvážené vyhľadávanie:** Vývojári môžu upravovať stratégie vyhľadávania tak, aby sa zohľadňovali vyvážené a reprezentatívne zdroje údajov, a pravidelne kontrolovať výstupy s cieľom odhaliť zaujatosť alebo skreslené vzorce pomocou vlastných modelov určených pre organizácie s pokročilými tímami dátovej vedy využívajúcimi Azure Machine Learning.
+- **Ľudský dohľad a súlad s predpismi:** Pri citlivých úlohách zostáva ľudská kontrola nevyhnutná. Agentic RAG nenahrádza ľudský úsudok pri rozhodnutiach s vysokými dôsledkami — rozširuje ho tým, že poskytuje dôkladnejšie preverené možnosti.
 
-Mať nástroje, ktoré poskytujú jasný záznam o akciách, je nevyhnutné. Bez nich môže byť ladenie viacstupňového procesu veľmi náročné. Pozrite si nasledujúci príklad od Literal AI (spoločnosti za Chainlit) pre beh agenta:
+Je nevyhnutné mať nástroje, ktoré poskytujú jasný záznam o vykonaných činnostiach. Bez nich môže byť ladenie procesu s viacerými krokmi veľmi náročné. Pozrite si nasledujúci príklad spustenia agenta od Literal AI (spoločnosti stojacej za Chainlit):
 
-![AgentRunExample](../../../translated_images/sk/AgentRunExample.471a94bc40cbdc0c.webp)
+![Príklad spustenia agenta](../../../translated_images/sk/AgentRunExample.471a94bc40cbdc0c.webp)
 
 ## Záver
 
-Agentic RAG predstavuje prirodzenú evolúciu v tom, ako AI systémy zvládajú komplexné úlohy náročné na dáta. Prijatím vzoru interakcie so slučkou, autonómnym výberom nástrojov a vylepšovaním dopytov až do dosiahnutia kvalitného výsledku systém presahuje statické sledovanie promptov a mení sa na adaptívnejšieho, kontextovo uvedomelého rozhodovateľa. Hoci je stále viazaný na infraštruktúru a etické smernice definované ľuďmi, tieto agentické schopnosti umožňujú bohatšie, dynamickejšie a nakoniec užitočnejšie AI interakcie pre podniky aj koncových používateľov.
+Agentic RAG predstavuje prirodzený vývoj v spôsobe, akým systémy umelej inteligencie zvládajú zložité úlohy náročné na údaje. Vďaka cyklickému vzorcu interakcie, autonómnemu výberu nástrojov a spresňovaniu dotazov až do dosiahnutia kvalitného výsledku sa systém posúva od statického nasledovania promptov k adaptívnejšiemu rozhodovaniu, ktoré zohľadňuje kontext. Hoci sú tieto agentické schopnosti naďalej obmedzené infraštruktúrou a etickými zásadami stanovenými ľuďmi, umožňujú bohatšie, dynamickejšie a v konečnom dôsledku užitočnejšie interakcie s umelou inteligenciou pre podniky aj koncových používateľov.
 
-### Máte viac otázok o Agentic RAG?
+### Máte ďalšie otázky o Agentic RAG?
 
-Pridajte sa k [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord), kde sa môžete stretnúť s ďalšími študentmi, zúčastniť sa konzultačných hodín a získať odpovede na svoje otázky o AI agentoch.
+Pridajte sa na [Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D), stretnite sa s ďalšími študentmi, zúčastnite sa konzultačných hodín a získajte odpovede na otázky o svojich AI agentoch.
 
-## Dodatočné zdroje
-- <a href="https://learn.microsoft.com/training/modules/use-own-data-azure-openai" target="_blank">Implementácia Retrieval Augmented Generation (RAG) so službou Azure OpenAI: Naučte sa, ako používať vlastné dáta so službou Azure OpenAI. Tento modul Microsoft Learn poskytuje komplexného sprievodcu implementáciou RAG</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/concepts/evaluation-approach-gen-ai" target="_blank">Hodnotenie generatívnych AI aplikácií pomocou Microsoft Foundry: Tento článok pokrýva hodnotenie a porovnanie modelov na verejne dostupných dátových súboroch, vrátane Agentic AI aplikácií a architektúr RAG</a>
+## Ďalšie zdroje
+
+- <a href="https://learn.microsoft.com/training/modules/use-own-data-azure-openai" target="_blank">Implementácia generovania s rozšíreným vyhľadávaním (RAG) pomocou Azure OpenAI Service: Zistite, ako používať vlastné údaje so službou Azure OpenAI Service. Tento modul Microsoft Learn poskytuje komplexný návod na implementáciu RAG</a>
+- <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Hodnotenie a pozorovateľnosť v Microsoft Foundry</a>
 - <a href="https://weaviate.io/blog/what-is-agentic-rag" target="_blank">Čo je Agentic RAG | Weaviate</a>
-- <a href="https://ragaboutit.com/agentic-rag-a-complete-guide-to-agent-based-retrieval-augmented-generation/" target="_blank">Agentic RAG: Kompletný sprievodca agentovo založenou retrieval augmented generáciou – Novinky z generácie RAG</a>
-- <a href="https://huggingface.co/learn/cookbook/agent_rag" target="_blank">Agentic RAG: zrýchlite svoj RAG pomocou reformulácie dotazov a sebazisťovania! Hugging Face Open-Source AI Cookbook</a>
-- <a href="https://youtu.be/aQ4yQXeB1Ss?si=2HUqBzHoeB5tR04U" target="_blank">Pridávanie agentových vrstiev do RAG</a>
+- <a href="https://ragaboutit.com/agentic-rag-a-complete-guide-to-agent-based-retrieval-augmented-generation/" target="_blank">Agentic RAG: Kompletný sprievodca generovaním s rozšíreným vyhľadávaním založeným na agentoch – Novinky o generovaní RAG</a>
+- <a href="https://huggingface.co/learn/cookbook/agent_rag" target="_blank">Agentický RAG: vylepšite svoj RAG preformulovaním dopytov a self-query! Open-source AI kuchárka Hugging Face</a>
+- <a href="https://youtu.be/aQ4yQXeB1Ss?si=2HUqBzHoeB5tR04U" target="_blank">Pridávanie agentických vrstiev do RAG</a>
 - <a href="https://www.youtube.com/watch?v=zeAyuLc_f3Q&t=244s" target="_blank">Budúcnosť znalostných asistentov: Jerry Liu</a>
-- <a href="https://www.youtube.com/watch?v=AOSjiXP1jmQ" target="_blank">Ako vybudovať systémy Agentic RAG</a>
-- <a href="https://ignite.microsoft.com/sessions/BRK102?source=sessions" target="_blank">Používanie služby Microsoft Foundry Agent na škálovanie vašich AI agentov</a>
+- <a href="https://www.youtube.com/watch?v=AOSjiXP1jmQ" target="_blank">Ako vytvárať agentické systémy RAG</a>
+- <a href="https://ignite.microsoft.com/sessions/BRK102?source=sessions" target="_blank">Používanie služby Microsoft Foundry Agent Service na škálovanie vašich AI agentov</a>
 
 ### Akademické články
 
-- <a href="https://arxiv.org/abs/2303.17651" target="_blank">2303.17651 Self-Refine: Iteratívne zlepšovanie so spätnou väzbou od seba samého</a>
-- <a href="https://arxiv.org/abs/2303.11366" target="_blank">2303.11366 Reflexion: Jazykové agenti s verbálnym posilňovaním učenia</a>
-- <a href="https://arxiv.org/abs/2305.11738" target="_blank">2305.11738 CRITIC: Veľké jazykové modely sa môžu samokorigovať pomocou nástrojovo interaktívnej kritiky</a>
-- <a href="https://arxiv.org/abs/2501.09136" target="_blank">2501.09136 Agentic Retrieval-Augmented Generation: Prehľad o Agentic RAG</a>
+- <a href="https://arxiv.org/abs/2303.17651" target="_blank">2303.17651 Self-Refine: Iteratívne zdokonaľovanie so spätnou väzbou od seba samého</a>
+- <a href="https://arxiv.org/abs/2303.11366" target="_blank">2303.11366 Reflexion: Jazykoví agenti s verbálnym posilňovacím učením</a>
+- <a href="https://arxiv.org/abs/2305.11738" target="_blank">2305.11738 CRITIC: Veľké jazykové modely sa dokážu samy opravovať pomocou interaktívnej kritiky s nástrojmi</a>
+- <a href="https://arxiv.org/abs/2501.09136" target="_blank">2501.09136 Agentické generovanie rozšírené o vyhľadávanie: Prehľad agentického RAG</a>
+
+## Testovanie tohto agenta (voliteľné)
+
+Keď sa naučíte nasadzovať agentov v [Lekcii 16](../16-deploying-scalable-agents/README.md), môžete vykonať rýchly test `TravelRAGAgent` z tejto lekcie — overiť, či jeho odpovede zostávajú podložené znalostnou bázou — pomocou [`tests/lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json). Informácie o spustení nájdete v časti [`tests/README.md`](../tests/README.md).
 
 ## Predchádzajúca lekcia
 
-[Tool Use Design Pattern](../04-tool-use/README.md)
+[Návrhový vzor používania nástrojov](../04-tool-use/README.md)
 
 ## Nasledujúca lekcia
 
@@ -147,6 +154,6 @@ Pridajte sa k [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord), kde
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Zrieknutie sa zodpovednosti**:  
-Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Originálny dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre dôležité informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

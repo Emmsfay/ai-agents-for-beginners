@@ -4,143 +4,141 @@
 
 # نمط تصميم استخدام الأدوات
 
-الأدوات مثيرة للاهتمام لأنها تتيح لوكلاء الذكاء الاصطناعي مجموعة أوسع من القدرات. بدلاً من أن يمتلك الوكيل مجموعة محدودة من الإجراءات التي يمكنه تنفيذها، يمكن للوكيل الآن أداء مجموعة واسعة من الإجراءات من خلال إضافة أداة. في هذا الفصل، سننظر إلى نمط تصميم استخدام الأدوات، الذي يصف كيف يمكن لوكلاء الذكاء الاصطناعي استخدام أدوات محددة لتحقيق أهدافهم.
+تكتسب الأدوات أهميتها لأنها تتيح لوكلاء الذكاء الاصطناعي نطاقًا أوسع من الإمكانات. فبدلًا من اقتصار الوكيل على مجموعة محدودة من الإجراءات التي يمكنه تنفيذها، تتيح له إضافة أداة تنفيذ مجموعة واسعة من الإجراءات. سنتناول في هذا الفصل نمط تصميم استخدام الأدوات، الذي يوضّح كيف يمكن لوكلاء الذكاء الاصطناعي استخدام أدوات محددة لتحقيق أهدافهم.
 
-## المقدمة
+## مقدمة
 
-في هذا الدرس، نهدف إلى الإجابة على الأسئلة التالية:
+في هذا الدرس، نسعى للإجابة عن الأسئلة التالية:
 
-- ما هو نمط تصميم استخدام الأدوات؟
-- ما هي حالات الاستخدام التي يمكن تطبيقه عليها؟
-- ما هي العناصر/الكتل الأساسية اللازمة لتطبيق نمط التصميم؟
-- ما هي الاعتبارات الخاصة لاستخدام نمط تصميم استخدام الأدوات لبناء وكلاء ذكاء اصطناعي موثوقين؟
+- ما نمط تصميم استخدام الأدوات؟
+- ما حالات الاستخدام التي يمكن تطبيقه عليها؟
+- ما العناصر/والمكوّنات الأساسية اللازمة لتنفيذ نمط التصميم؟
+- ما الاعتبارات الخاصة باستخدام نمط تصميم استخدام الأدوات لبناء وكلاء ذكاء اصطناعي جديرين بالثقة؟
 
-## أهداف التعلم
+## أهداف التعلّم
 
-عند إكمال هذا الدرس، ستكون قادرًا على:
+بعد إكمال هذا الدرس، ستتمكن من:
 
-- تعريف نمط تصميم استخدام الأدوات وهدفه.
+- تعريف نمط تصميم استخدام الأدوات وبيان الغرض منه.
 - تحديد حالات الاستخدام التي ينطبق عليها نمط تصميم استخدام الأدوات.
-- فهم العناصر الرئيسية اللازمة لتطبيق نمط التصميم.
-- التعرف على الاعتبارات لضمان الموثوقية في وكلاء الذكاء الاصطناعي الذين يستخدمون هذا النمط التصميمي.
+- فهم العناصر الأساسية اللازمة لتنفيذ نمط التصميم.
+- التعرّف على الاعتبارات اللازمة لضمان موثوقية وكلاء الذكاء الاصطناعي الذين يستخدمون نمط التصميم هذا.
 
-## ما هو نمط تصميم استخدام الأدوات؟
+## ما نمط تصميم استخدام الأدوات؟
 
-يركز **نمط تصميم استخدام الأدوات** على منح نماذج اللغة الكبيرة (LLMs) القدرة على التفاعل مع أدوات خارجية لتحقيق أهداف محددة. الأدوات هي تعليمات برمجية يمكن تنفيذها بواسطة وكيل لأداء إجراءات. يمكن أن تكون الأداة دالة بسيطة مثل الآلة الحاسبة، أو استدعاء API لخدمة طرف ثالث مثل البحث عن أسعار الأسهم أو التنبؤ بالطقس. في سياق وكلاء الذكاء الاصطناعي، تم تصميم الأدوات لتُنفّذ بواسطة الوكلاء استجابةً لـ **مكالمات دوال مولدة عن طريق النموذج**.
+يركّز **نمط تصميم استخدام الأدوات** على منح نماذج اللغة الكبيرة (LLMs) القدرة على التفاعل مع الأدوات الخارجية لتحقيق أهداف محددة. والأدوات عبارة عن شيفرات يمكن لوكيل تنفيذها لاتخاذ إجراءات. وقد تكون الأداة دالة بسيطة، مثل آلة حاسبة، أو استدعاء API لخدمة خارجية، مثل خدمة البحث عن أسعار الأسهم أو توقّعات الطقس. وفي سياق وكلاء الذكاء الاصطناعي، صُممت الأدوات ليُنفّذها الوكلاء استجابةً لـ **استدعاءات الدوال التي ينشئها النموذج**.
 
-## ما هي حالات الاستخدام التي يمكن تطبيقه عليها؟
+## ما حالات الاستخدام التي يمكن تطبيقه عليها؟
 
-يمكن لوكلاء الذكاء الاصطناعي الاستفادة من الأدوات لإكمال مهام معقدة، استرجاع المعلومات، أو اتخاذ القرارات. غالبًا ما يُستخدم نمط تصميم استخدام الأدوات في السيناريوهات التي تتطلب تفاعلًا ديناميكيًا مع الأنظمة الخارجية، مثل قواعد البيانات، خدمات الويب، أو مفسري الشفرات. هذه القدرة مفيدة لعدد من حالات الاستخدام المختلفة بما في ذلك:
+يمكن لوكلاء الذكاء الاصطناعي الاستعانة بالأدوات لإنجاز مهام معقدة أو استرجاع معلومات أو اتخاذ قرارات. ويُستخدم نمط تصميم استخدام الأدوات غالبًا في الحالات التي تتطلب تفاعلًا ديناميكيًا مع أنظمة خارجية، مثل قواعد البيانات أو خدمات الويب أو مفسّرات الشيفرات. وتفيد هذه الإمكانية في عدد من حالات الاستخدام المختلفة، ومنها:
 
-- **استرجاع المعلومات الديناميكي:** يمكن للوكلاء الاستعلام من خلال واجهات برمجة تطبيقات خارجية أو قواعد بيانات لجلب بيانات محدثة (مثل الاستعلام من قاعدة بيانات SQLite لتحليل البيانات، جلب أسعار الأسهم أو معلومات الطقس).
-- **تنفيذ الشفرات وتفسيرها:** يمكن للوكلاء تنفيذ الشفرات أو السكريبتات لحل المشكلات الرياضية، توليد التقارير، أو أداء المحاكاة.
-- **أتمتة سير العمل:** أتمتة مهام متكررة أو متعددة الخطوات بدمج أدوات مثل مجدولي المهام، خدمات البريد الإلكتروني، أو خطوط أنابيب البيانات.
-- **دعم العملاء:** يمكن للوكلاء التفاعل مع أنظمة إدارة علاقات العملاء، منصات التذاكر، أو قواعد المعرفة لحل استفسارات المستخدمين.
-- **إنشاء وتحرير المحتوى:** يمكن للوكلاء الاستفادة من أدوات مثل مدققي القواعد اللغوية، ملخصات النصوص، أو أدوات تقييم سلامة المحتوى للمساعدة في مهام إنشاء المحتوى.
+- **استرجاع المعلومات الديناميكي:** يمكن للوكلاء الاستعلام من واجهات API أو قواعد البيانات الخارجية لجلب بيانات محدّثة (مثل الاستعلام من قاعدة بيانات SQLite لتحليل البيانات، أو جلب أسعار الأسهم أو معلومات الطقس).
+- **تنفيذ الشيفرات وتفسيرها:** يمكن للوكلاء تنفيذ الشيفرات أو البرامج النصية لحل المسائل الرياضية أو إنشاء التقارير أو إجراء عمليات المحاكاة.
+- **أتمتة سير العمل:** أتمتة عمليات سير العمل المتكررة أو متعددة الخطوات من خلال دمج أدوات مثل مجدولات المهام أو خدمات البريد الإلكتروني أو خطوط أنابيب البيانات.
+- **دعم العملاء:** يمكن للوكلاء التفاعل مع أنظمة CRM أو منصات التذاكر أو قواعد المعرفة للإجابة عن استفسارات المستخدمين.
+- **إنشاء المحتوى وتحريره:** يمكن للوكلاء الاستعانة بأدوات مثل مدققات القواعد النحوية أو ملخّصات النصوص أو أدوات تقييم سلامة المحتوى للمساعدة في مهام إنشاء المحتوى.
 
-## ما هي العناصر/الكتل الأساسية اللازمة لتطبيق نمط تصميم استخدام الأدوات؟
+## ما العناصر/والمكوّنات الأساسية اللازمة لتنفيذ نمط تصميم استخدام الأدوات؟
 
-تسمح هذه الكتل الأساسية لوكيل الذكاء الاصطناعي بأداء مجموعة واسعة من المهام. دعونا نلقي نظرة على العناصر الرئيسية اللازمة لتطبيق نمط تصميم استخدام الأدوات:
+تتيح هذه المكوّنات الأساسية لوكيل الذكاء الاصطناعي تنفيذ مجموعة واسعة من المهام. لنتعرّف على العناصر الأساسية اللازمة لتنفيذ نمط تصميم استخدام الأدوات:
 
-- **مخططات الدوال/الأدوات**: تعريفات مفصلة للأدوات المتاحة، بما في ذلك اسم الدالة، الغرض منها، المعلمات المطلوبة، والمخرجات المتوقعة. تتيح هذه المخططات للنموذج فهم الأدوات المتاحة وكيفية إنشاء طلبات صالحة.
+- **مخططات/الدوال/الأدوات**: تعريفات مفصّلة للأدوات المتاحة، تشمل اسم الدالة والغرض منها والمعلمات المطلوبة والمخرجات المتوقعة. وتُمكّن هذه المخططات نموذج اللغة الكبير من فهم الأدوات المتاحة وكيفية إنشاء طلبات صالحة.
 
-- **منطق تنفيذ الدوال**: ينظم كيفية ووقت استدعاء الأدوات بناءً على نية المستخدم وسياق المحادثة. قد يشمل ذلك وحدات تخطيطية، آليات توجيه، أو تدفقات شرطية تحدد استخدام الأدوات بشكل ديناميكي.
+- **منطق تنفيذ الدوال**: يتحكّم في كيفية استدعاء الأدوات وموعده استنادًا إلى مقصود المستخدم وسياق المحادثة. وقد يشمل ذلك وحدات التخطيط أو آليات التوجيه أو تدفقات شرطية تحدد استخدام الأدوات ديناميكيًا.
 
-- **نظام إدارة الرسائل**: مكونات تدير تدفق المحادثة بين مدخلات المستخدم، ردود النموذج، استدعاءات الأدوات، ومخرجات الأدوات.
+- **نظام معالجة الرسائل**: مكوّنات تدير تدفق المحادثة بين مدخلات المستخدم وردود نموذج اللغة الكبير واستدعاءات الأدوات ومخرجاتها.
 
-- **إطار تكامل الأدوات**: البنية التحتية التي تربط الوكيل بالأدوات المختلفة، سواء كانت دوال بسيطة أو خدمات خارجية معقدة.
+- **إطار عمل تكامل الأدوات**: البنية التحتية التي تربط الوكيل بأدوات متنوعة، سواء أكانت دوال بسيطة أم خدمات خارجية معقدة.
 
-- **معالجة الأخطاء والتحقق**: آليات للتعامل مع فشل تنفيذ الأدوات، التحقق من المعلمات، وإدارة الاستجابات غير المتوقعة.
+- **معالجة الأخطاء والتحقق**: آليات لمعالجة حالات فشل تنفيذ الأدوات، والتحقق من المعلمات، والتعامل مع الاستجابات غير المتوقعة.
 
-- **إدارة الحالة**: تتبع سياق المحادثة، التفاعلات السابقة مع الأدوات، والبيانات المستمرة لضمان الاتساق عبر التفاعلات متعددة الأدوار.
+- **إدارة الحالة**: تتبّع سياق المحادثة والتفاعلات السابقة مع الأدوات والبيانات المستمرة لضمان الاتساق عبر التفاعلات متعددة الأدوار.
 
-بعد ذلك، دعونا نلقي نظرة على استدعاء الدوال/الأدوات بمزيد من التفصيل.
+بعد ذلك، لنتناول/استدعاء الدوال/الأدوات بمزيد من التفصيل.
  
-### استدعاء الدوال/الأدوات
+### استدعاء/الدوال/الأدوات
 
-يُعد استدعاء الدوال الطريقة الأساسية التي نُمكّن من خلالها نماذج اللغة الكبيرة (LLMs) من التفاعل مع الأدوات. غالبًا ما ترى 'الدالة' و'الأداة' يُستخدمان بالتبادل لأن 'الدوال' (وحدات التعليمات البرمجية المعاد استخدامها) هي 'الأدوات' التي يستخدمها الوكلاء لأداء المهام. لكي يتم استدعاء رمز دالة، يجب على النموذج مقارنة طلب المستخدم بوصف الدوال. للقيام بذلك، يتم إرسال مخطط يحتوي على أوصاف جميع الدوال المتاحة إلى النموذج. ثم يختار النموذج الدالة الأنسب للمهمة ويُرجع اسمها والمعاملات الخاصة بها. يتم استدعاء الدالة المحددة، وتُرسل استجاباتها مرة أخرى إلى النموذج، الذي يستخدم المعلومات للرد على طلب المستخدم.
+يُعد استدعاء الدوال الطريقة الأساسية لتمكين نماذج اللغة الكبيرة (نماذج اللغة الكبيرة) من التفاعل مع الأدوات. وغالبًا ما ترى مصطلحي «الدالة» و«الأداة» مستخدمَين بالتبادل، لأن «الدوال» (كتل شيفرات قابلة لإعادة الاستخدام) هي «الأدوات» التي يستخدمها الوكلاء لإنجاز المهام. ولاستدعاء شيفرة دالة، يجب على نموذج اللغة الكبير مقارنة طلب المستخدم بوصف الدالة. وللقيام بذلك، يُرسل إلى النموذج مخطط يتضمن أوصاف جميع الدوال المتاحة. ثم يختار النموذج الدالة الأنسب للمهمة ويعيد اسمها ومعاملاتها. وبعدها تُستدعى الدالة، وتُرسل استجابتها إلى نموذج اللغة الكبير، الذي يستخدم المعلومات للإجابة عن طلب المستخدم.
 
-لكي يتمكن المطورون من تنفيذ استدعاء الدوال للوكلاء، سيحتاجون إلى:
+لتنفيذ استدعاء الدوال للوكلاء، سيحتاج المطورون إلى ما يلي:
 
-1. نموذج LLM يدعم استدعاء الدوال
-2. مخطط يحتوي على أوصاف الدوال
-3. كود لكل دالة موصوفة
+1. نموذج لغة كبير يدعم استدعاء الدوال
+2. مخطط يتضمن أوصاف الدوال
+3. الشيفرة البرمجية لكل دالة موصوفة
 
-دعونا نستخدم مثال الحصول على الوقت الحالي في مدينة لتوضيح ذلك:
+لنستخدم مثال الحصول على الوقت الحالي في مدينة لتوضيح ذلك:
 
-1. **تهيئة نموذج LLM يدعم استدعاء الدوال:**
+1. **تهيئة نموذج لغة كبير يدعم استدعاء الدوال:**
 
-    ليست كل النماذج تدعم استدعاء الدوال، لذا من المهم التحقق من دعم النموذج لذلك. يدعم <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> استدعاء الدوال. يمكننا البدء بتهيئة عميل Azure OpenAI.
+    لا تدعم جميع النماذج استدعاء الدوال، لذا من المهم التحقق من أن نموذج اللغة الكبير الذي تستخدمه يدعم هذه الإمكانية.     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> يدعم استدعاء الدوال. يمكننا البدء بتهيئة عميل OpenAI للاتصال بـ Azure OpenAI **Responses API** (المستقر، أي `/openai/v1/` نقطة النهاية — دون الحاجة إلى `api_version` ذلك). 
 
     ```python
-    # تهيئة عميل Azure OpenAI
-    client = AzureOpenAI(
-        azure_endpoint = os.getenv("AZURE_AI_PROJECT_ENDPOINT"), 
-        api_key=os.getenv("AZURE_OPENAI_API_KEY"),  
-        api_version="2024-05-01-preview"
+    # Initialize the OpenAI client for Azure OpenAI (Responses API, v1 endpoint)
+    client = OpenAI(
+        base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/",
+        api_key=os.environ["AZURE_OPENAI_API_KEY"],
     )
+    deployment_name = os.environ["AZURE_OPENAI_DEPLOYMENT"]
     ```
 
-1. **إنشاء مخطط دالة:**
+1. **إنشاء مخطط دالة**:
 
-    بعد ذلك سنعرف مخطط JSON يحتوي على اسم الدالة، وصف لما تقوم به الدالة، وأسماء ووصف معاملات الدالة. 
-    ثم نأخذ هذا المخطط ونرسله إلى العميل الذي أنشأناه سابقًا، مع طلب المستخدم للعثور على الوقت في سان فرانسيسكو. من المهم ملاحظة أن **مكالمة الأداة** هي ما يتم إرجاعه، **وليس** الجواب النهائي على السؤال. كما ذكرنا سابقًا، النموذج يُرجع اسم الدالة التي اختارها للمهمة والمعاملات التي سيتم تمريرها إليها.
+    بعد ذلك، سنعرّف مخطط JSON يتضمن اسم الدالة ووصفًا لما تفعله وأسماء معلماتها وأوصافها.
+    ثم سنمرّر هذا المخطط إلى العميل الذي أنشأناه سابقًا، إلى جانب طلب المستخدم لمعرفة الوقت في سان فرانسيسكو. ومن المهم ملاحظة أن ما يُعاد هو **استدعاء أداة** وليس **الإجابة النهائية** عن السؤال. وكما ذكرنا سابقًا، يعيد نموذج اللغة الكبير اسم الدالة التي اختارها للمهمة والمعاملات التي ستُمرّر إليها.
 
     ```python
-    # وصف الدالة للنموذج للقراءة
+    # Function description for the model to read (Responses API flat tool format)
     tools = [
         {
             "type": "function",
-            "function": {
-                "name": "get_current_time",
-                "description": "Get the current time in a given location",
-                "parameters": {
-                    "type": "object",
-                    "properties": {
-                        "location": {
-                            "type": "string",
-                            "description": "The city name, e.g. San Francisco",
-                        },
+            "name": "get_current_time",
+            "description": "Get the current time in a given location",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "location": {
+                        "type": "string",
+                        "description": "The city name, e.g. San Francisco",
                     },
-                    "required": ["location"],
                 },
-            }
+                "required": ["location"],
+            },
         }
     ]
     ```
    
     ```python
   
-    # رسالة المستخدم الأولية
-    messages = [{"role": "user", "content": "What's the current time in San Francisco"}] 
-  
-    # أول استدعاء للواجهة البرمجية: اطلب من النموذج استخدام الدالة
-      response = client.chat.completions.create(
-          model=deployment_name,
-          messages=messages,
-          tools=tools,
-          tool_choice="auto",
-      )
-  
-      # معالجة استجابة النموذج
-      response_message = response.choices[0].message
-      messages.append(response_message)
-  
-      print("Model's response:")  
+    # Initial user message
+    messages = [{"role": "user", "content": "What's the current time in San Francisco"}]
 
-      print(response_message)
+    # First API call: Ask the model to use the function
+    response = client.responses.create(
+        model=deployment_name,
+        input=messages,
+        tools=tools,
+        tool_choice="auto",
+        store=False,
+    )
+
+    # The Responses API returns tool calls as function_call items in response.output.
+    # Append them to the conversation so the model has full context on the next turn.
+    messages += response.output
+
+    print("Model's response:")
+    print(response.output)
   
     ```
 
     ```bash
     Model's response:
-    ChatCompletionMessage(content=None, role='assistant', function_call=None, tool_calls=[ChatCompletionMessageToolCall(id='call_pOsKdUlqvdyttYB67MOj434b', function=Function(arguments='{"location":"San Francisco"}', name='get_current_time'), type='function')])
+    [ResponseFunctionToolCall(arguments='{"location":"San Francisco"}', call_id='call_pOsKdUlqvdyttYB67MOj434b', name='get_current_time', type='function_call')]
     ```
   
-1. **الكود اللازم لتنفيذ المهمة:**
+1. **شيفرة الدالة اللازمة لإنجاز المهمة:**
 
-    الآن بعد أن اختار النموذج أي دالة يجب تشغيلها، يجب تنفيذ الكود لتنفيذ المهمة.
-    يمكننا تنفيذ كود الحصول على الوقت الحالي باستخدام بايثون. سنحتاج أيضًا إلى كتابة كود لاستخلاص الاسم والمعاملات من response_message للحصول على النتيجة النهائية.
+    بعد أن يختار نموذج اللغة الكبير الدالة المطلوب تشغيلها، يجب تنفيذ الشيفرة التي تنجز المهمة.
+    يمكننا تنفيذ شيفرة للحصول على الوقت الحالي باستخدام Python. وسنحتاج أيضًا إلى كتابة شيفرة لاستخراج الاسم والمعاملات من response_message للحصول على النتيجة النهائية.
 
     ```python
       def get_current_time(location):
@@ -162,33 +160,36 @@
     ```
 
      ```python
-     # التعامل مع استدعاءات الدالة
-      if response_message.tool_calls:
-          for tool_call in response_message.tool_calls:
-              if tool_call.function.name == "get_current_time":
-     
-                  function_args = json.loads(tool_call.function.arguments)
-     
-                  time_response = get_current_time(
-                      location=function_args.get("location")
-                  )
-     
-                  messages.append({
-                      "tool_call_id": tool_call.id,
-                      "role": "tool",
-                      "name": "get_current_time",
-                      "content": time_response,
-                  })
-      else:
-          print("No tool calls were made by the model.")  
-  
-      # استدعاء واجهة برمجة التطبيقات الثانية: الحصول على الاستجابة النهائية من النموذج
-      final_response = client.chat.completions.create(
-          model=deployment_name,
-          messages=messages,
-      )
-  
-      return final_response.choices[0].message.content
+    # Handle function calls
+    tool_calls = [item for item in response.output if item.type == "function_call"]
+    if tool_calls:
+        for tool_call in tool_calls:
+            if tool_call.name == "get_current_time":
+
+                function_args = json.loads(tool_call.arguments)
+
+                time_response = get_current_time(
+                    location=function_args.get("location")
+                )
+
+                # Return the tool result as a function_call_output item
+                messages.append({
+                    "type": "function_call_output",
+                    "call_id": tool_call.call_id,
+                    "output": time_response,
+                })
+    else:
+        print("No tool calls were made by the model.")
+
+    # Second API call: Get the final response from the model
+    final_response = client.responses.create(
+        model=deployment_name,
+        input=messages,
+        tools=tools,
+        store=False,
+    )
+
+    return final_response.output_text
      ```
 
      ```bash
@@ -197,134 +198,140 @@
       The current time in San Francisco is 09:24 AM.
      ```
 
-استدعاء الدوال هو جوهر معظم، إن لم يكن كل، نمط تصميم استخدام الأدوات، ومع ذلك فإن تنفيذه من الصفر قد يكون تحديًا أحيانًا.
-كما تعلمنا في [الدرس 2](../../../02-explore-agentic-frameworks) توفر الأُطُر الوكيلة كتلًا جاهزة لبناء تطبيقات استخدام الأدوات.
+يُعد استدعاء الدوال جوهر تصميم استخدام الأدوات في معظم الوكلاء، إن لم يكن جميعهم، لكن تنفيذه من الصفر قد يكون صعبًا أحيانًا.
+وكما تعلّمنا في [الدرس 2](../../../02-explore-agentic-frameworks) توفّر لنا أطر عمل الوكلاء مكوّنات أساسية جاهزة لتنفيذ استخدام الأدوات.
+ 
+## أمثلة على استخدام الأدوات مع أطر عمل الوكلاء
 
-## أمثلة على استخدام الأدوات مع الأُطُر الوكيلة
+فيما يلي أمثلة على تنفيذ نمط تصميم استخدام الأدوات باستخدام أطر عمل مختلفة للوكلاء:
 
-فيما يلي بعض الأمثلة على كيفية تطبيق نمط تصميم استخدام الأدوات باستخدام أُطُر وكيلة مختلفة:
+### Microsoft Agent Framework
 
-### إطار عمل Microsoft Agent
+<a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a> هو إطار عمل مفتوح المصدر للذكاء الاصطناعي يُستخدم لبناء وكلاء الذكاء الاصطناعي. ويبسط عملية استدعاء الدوال، إذ يتيح لك تعريف الأدوات على هيئة دوال Python باستخدام `@tool` المُزيِّن. ويتولى إطار العمل إدارة التواصل المتبادل بين النموذج والشيفرة. كما يتيح الوصول إلى أدوات جاهزة مثل File Search وCode Interpreter من خلال `FoundryChatClient`.
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">إطار عمل Microsoft Agent</a> هو إطار عمل مفتوح المصدر لبناء وكلاء الذكاء الاصطناعي. يُبسط عملية استخدام استدعاء الدوال من خلال السماح لك بتعريف الأدوات كدوال بايثون باستخدام المزخرف `@tool`. يدير الإطار التفاعل بين النموذج والكود الخاص بك. كما يوفر الوصول إلى أدوات جاهزة مثل البحث في الملفات ومفسر الشفرة عبر `AzureAIProjectAgentProvider`.
+يوضح الرسم البياني التالي عملية استدعاء الدوال باستخدام Microsoft Agent Framework:
 
-الرسم التوضيحي التالي يوضح عملية استدعاء الدوال باستخدام إطار عمل Microsoft Agent:
+![استدعاء الدوال](../../../translated_images/ar/functioncalling-diagram.a84006fc287f6014.webp)
 
-![function calling](../../../translated_images/ar/functioncalling-diagram.a84006fc287f6014.webp)
-
-في إطار عمل Microsoft Agent، تُعرف الأدوات كدوال مزخرفة. يمكننا تحويل دالة `get_current_time` التي رأيناها سابقًا إلى أداة باستخدام المزخرف `@tool`. يقوم الإطار تلقائيًا بتسلسل الدالة ومعاملاتها، وإنشاء المخطط لإرساله إلى نموذج اللغة الكبيرة.
+في Microsoft Agent Framework، تُعرّف الأدوات على هيئة دوال مزينة. ويمكننا تحويل `get_current_time` الدالة التي استخدمناها سابقًا إلى أداة باستخدام `@tool` المُزيِّن. وسيحوّل إطار العمل الدالة ومعاملاتها تلقائيًا إلى تسلسل، وينشئ المخطط لإرساله إلى نموذج اللغة الكبير.
 
 ```python
+import os
 from agent_framework import tool
-from agent_framework.azure import AzureAIProjectAgentProvider
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-@tool
+@tool(approval_mode="never_require")
 def get_current_time(location: str) -> str:
     """Get the current time for a given location"""
     ...
 
-# إنشاء العميل
-provider = AzureAIProjectAgentProvider(credential=AzureCliCredential())
+# Create the client
+provider = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
 
-# إنشاء وكيل وتشغيله باستخدام الأداة
-agent = await provider.create_agent(name="TimeAgent", instructions="Use available tools to answer questions.", tools=get_current_time)
+# Create an agent and run with the tool
+agent = provider.as_agent(name="TimeAgent", instructions="Use available tools to answer questions.", tools=get_current_time)
 response = await agent.run("What time is it?")
 ```
-  
-### خدمة Azure AI Agent
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">خدمة Azure AI Agent</a> هي إطار وكيل أحدث مصمم لتمكين المطورين من بناء، نشر، وتوسيع نطاق وكلاء ذكيين عالي الجودة وقابلين للتوسع بأمان دون الحاجة لإدارة الموارد الحاسوبية والتخزينية الأساسية. هو مفيد بشكل خاص لتطبيقات المؤسسات لأنه خدمة مُدارة بالكامل مع أمان على مستوى المؤسسات.
+#### أدوات من خادم MCP
 
-بالمقارنة مع تطوير باستخدام واجهة برمجة تطبيقات LLM مباشرةً، تقدم خدمة Azure AI Agent بعض المزايا، بما في ذلك:
+ليس من الضروري أن تكون الأدوات دوالًا في شيفرتك الخاصة. فالخادم الذي يتواصل باستخدام بروتوكول سياق النموذج ((MCP)، الذي تناولناه في [الدرس 11](../11-agentic-protocols/README.md)) ينشر أدواته مع مخططاتها، ويمكن لإطار العمل تحميلها بالطريقة نفسها التي يحوّل بها الدالة المزينة إلى تسلسل. `MCPStreamableHTTPTool` يتصل بهذا النوع من الخوادم عبر HTTP، ويقرأ مخططات الأدوات، ويعرضها على النموذج إلى جانب أي أدوات محلية.
 
-- استدعاء الأدوات تلقائيًا – لا حاجة لتحليل مكالمة الأداة، استدعاء الأداة، والتعامل مع الاستجابة؛ فكل هذا يتم الآن على الخادم
-- إدارة آمنة للبيانات – بدلاً من إدارة حالة المحادثة بنفسك، يمكنك الاعتماد على الخيوط لتخزين كل المعلومات التي تحتاجها
-- أدوات جاهزة للاستخدام – أدوات يمكنك استخدامها للتفاعل مع مصادر بياناتك، مثل Bing، Azure AI Search، وAzure Functions.
+يستخدم المثال أدناه خادم البحث على الويب الذي تستضيفه <a href="https://keenable.ai" target="_blank">Keenable</a>. استخدامه مجاني ولا يتطلب حسابًا أو مفتاح API (وتُحدّد معدلات الطلبات حسب عنوان IP)، لذا فإن بيانات الاعتماد الوحيدة التي تحتاج إليها تخص نموذجك. وكما هو الحال مع أي أداة بعيدة، تُرسل الاستعلامات التي ينشئها النموذج إلى ذلك الخادم.
 
-يمكن تقسيم الأدوات المتاحة في خدمة Azure AI Agent إلى فئتين:
+```python
+from agent_framework import MCPStreamableHTTPTool
 
-1. أدوات المعرفة:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/bing-grounding?tabs=python&pivots=overview" target="_blank">التمكين بواسطة بحث Bing</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/file-search?tabs=python&pivots=overview" target="_blank">البحث في الملفات</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-ai-search?tabs=azurecli%2Cpython&pivots=overview-azure-ai-search" target="_blank">Azure AI Search</a>
-
-2. أدوات الإجراءات:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/function-calling?tabs=python&pivots=overview" target="_blank">استدعاء الدوال</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/code-interpreter?tabs=python&pivots=overview" target="_blank">مفسر الشفرة</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/openapi-spec?tabs=python&pivots=overview" target="_blank">أدوات معرفة بواسطة OpenAPI</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-functions?pivots=overview" target="_blank">وظائف Azure</a>
-
-تتيح لنا خدمة الوكيل القدرة على استخدام هذه الأدوات معًا كمجموعة أدوات (`toolset`). كما تستخدم `threads` التي تتبع تاريخ الرسائل من محادثة معينة.
-
-تخيل أنك وكيل مبيعات في شركة تسمى Contoso. تريد تطوير وكيل حواري يمكنه الرد على أسئلة تتعلق ببيانات المبيعات الخاصة بك.
-
-توضح الصورة التالية كيف يمكنك استخدام خدمة Azure AI Agent لتحليل بيانات مبيعاتك:
-
-![Agentic Service In Action](../../../translated_images/ar/agent-service-in-action.34fb465c9a84659e.webp)
-
-لاستخدام أي من هذه الأدوات مع الخدمة، يمكننا إنشاء عميل وتعريف أداة أو مجموعة أدوات. لتنفيذ ذلك عمليًا يمكننا استخدام كود بايثون التالي. سيتمكن نموذج اللغة الكبيرة من النظر إلى مجموعة الأدوات وتحديد ما إذا كان سيستخدم الدالة التي أنشأها المستخدم، `fetch_sales_data_using_sqlite_query`، أو مفسر الشفرة المدمج اعتمادًا على طلب المستخدم.
-
-```python 
-import os
-from azure.ai.projects import AIProjectClient
-from azure.identity import DefaultAzureCredential
-from fetch_sales_data_functions import fetch_sales_data_using_sqlite_query # دالة fetch_sales_data_using_sqlite_query والتي يمكن العثور عليها في ملف fetch_sales_data_functions.py.
-from azure.ai.projects.models import ToolSet, FunctionTool, CodeInterpreterTool
-
-project_client = AIProjectClient.from_connection_string(
-    credential=DefaultAzureCredential(),
-    conn_str=os.environ["PROJECT_CONNECTION_STRING"],
+web_search = MCPStreamableHTTPTool(
+    name="Keenable web search",
+    url="https://api.keenable.ai/mcp",
 )
 
-# تهيئة مجموعة الأدوات
-toolset = ToolSet()
-
-# تهيئة وكيل استدعاء الدوال مع دالة fetch_sales_data_using_sqlite_query وإضافتها إلى مجموعة الأدوات
-fetch_data_function = FunctionTool(fetch_sales_data_using_sqlite_query)
-toolset.add(fetch_data_function)
-
-# تهيئة أداة مفسر الكود وإضافتها إلى مجموعة الأدوات.
-code_interpreter = code_interpreter = CodeInterpreterTool()
-toolset.add(code_interpreter)
-
-agent = project_client.agents.create_agent(
-    model="gpt-4o-mini", name="my-agent", instructions="You are helpful agent", 
-    toolset=toolset
-)
+# Connecting loads the server's tool schemas; the agent decides when to call them
+async with web_search:
+    agent = provider.as_agent(
+        name="ResearchAgent",
+        instructions="Use available tools to answer questions.",
+        tools=[web_search],
+    )
+    response = await agent.run("What is new in the latest Python release?")
+    print(response.text)
 ```
 
-## ما هي الاعتبارات الخاصة لاستخدام نمط تصميم استخدام الأدوات لبناء وكلاء ذكاء اصطناعي موثوقين؟
+ينشر الخادم أداتين، `search_web_pages` و `fetch_page_content`. وعندما يتطلب سؤالٌ معلومات حديثة، يستدعي النموذج `search_web_pages`، ويحصل على عناوين وروابط ومقتطفات نصية، ثم يصوغ إجابته اعتمادًا عليها، في الدورة نفسها الواردة في `get_current_time` المثال أعلاه.
+  
+### Microsoft Foundry Agent Service
 
-من المخاوف الشائعة المتعلقة بـ SQL الذي يتم إنشاؤه ديناميكيًا بواسطة نماذج اللغة الكبيرة هي الأمان، خصوصًا خطر حقن SQL أو الأفعال الخبيثة مثل حذف أو العبث بقاعدة البيانات. في حين أن هذه المخاوف صحيحة، يمكن التخفيف منها بفعالية من خلال تكوين أذونات الوصول إلى قاعدة البيانات بشكل صحيح. بالنسبة لمعظم قواعد البيانات، يتطلب هذا تكوين قاعدة البيانات للقراءة فقط. بالنسبة لخدمات قواعد البيانات مثل PostgreSQL أو Azure SQL، يجب تعيين دور للقراءة فقط (SELECT) للتطبيق.
+[Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) خدمة مُدارة وليست إطار عمل ثانٍ للوكلاء. ويؤثر مكان تشغيل الأداة في طريقة عملها: إذ ينفذ Foundry الأدوات المستضافة، مثل Code Interpreter، بينما يجب على تطبيقك تنفيذ استدعاء الدالة المخصصة وإعادة نتيجته. ويمكن للمحادثة تخزين السجل عبر الأدوار؛ ولا حاجة إلى واجهة/run الكلاسيكية الخاصة بواجهة API لسلاسل المحادثات.
 
-يشكل تشغيل التطبيق في بيئة آمنة حماية إضافية. في السيناريوهات المؤسسية، يتم عادةً استخراج البيانات وتحويلها من أنظمة تشغيلية إلى قاعدة بيانات أو مستودع بيانات للقراءة فقط بهيكل بيانات سهل الاستخدام. هذه المقاربة تضمن أن البيانات آمنة، ومحسنة للأداء والوصول، وأن التطبيق يتمتع بإمكانية وصول مقيدة للقراءة فقط.
+تخيّل محلل مبيعات في Contoso. يمكن لدالة محلية استرجاع أرقام المبيعات المصرّح بها. وبعد ذلك، يمكن لأداة مستضافة تحليل تلك الأرقام دون تشغيل شيفرة أنشأها النموذج على محطة عمل المحلل.
 
-## الأكواد النموذجية
+![خدمة الوكلاء أثناء العمل](../../../translated_images/ar/agent-service-in-action.34fb465c9a84659e.webp)
 
-- بايثون: [إطار العمل الوكيل](./code_samples/04-python-agent-framework.ipynb)
-- .NET: [إطار العمل الوكيل](./code_samples/04-dotnet-agent-framework.md)
+يعزل المثال التالي خطوة التحليل باستخدام أرقام اصطناعية. ويستدعي Responses API للمشروع مباشرةً دون إنشاء وكيل دائم. [Code Interpreter](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/code-interpreter) يتطلب نموذجًا ومنطقة مدعومَين، وقد تترتب عليه رسوم إضافية للحاوية. وهو **غير** مطلوب لدفتر ملاحظات الدرس.
+
+```python
+import os
+
+from azure.ai.projects import AIProjectClient
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
+
+load_dotenv()
+credential = AzureCliCredential(tenant_id=os.getenv("AZURE_TENANT_ID") or "")
+with AIProjectClient(endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"], credential=credential) as project:
+    with project.get_openai_client() as client:
+        response = client.responses.create(
+            model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+            tools=[{"type": "code_interpreter", "container": {"type": "auto"}}],
+            input="Use Python to calculate the mean of these quarterly sales figures: 120, 135, 128, 157.",
+        )
+        print(response.output_text)
+```
+
+## ما الاعتبارات الخاصة باستخدام نمط تصميم استخدام الأدوات لبناء وكلاء ذكاء اصطناعي جديرين بالثقة؟
+
+من المخاوف الشائعة بشأن استعلامات SQL التي ينشئها نموذج اللغة الكبير ديناميكيًا مخاوف الأمان، ولا سيما خطر حقن SQL أو تنفيذ إجراءات ضارة، مثل حذف قاعدة البيانات أو العبث بها. ورغم وجاهة هذه المخاوف، يمكن الحد منها بفعالية عبر ضبط أذونات الوصول إلى قاعدة البيانات على النحو الصحيح. ويتضمن ذلك، بالنسبة إلى معظم قواعد البيانات، ضبط قاعدة البيانات لتكون للقراءة فقط. أما خدمات قواعد البيانات مثل PostgreSQL أو Azure SQL، فينبغي منح التطبيق دور (SELECT) للقراءة فقط.
+
+كما أن تشغيل التطبيق في بيئة آمنة يعزز الحماية. وفي سيناريوهات المؤسسات، تُستخرج البيانات عادةً من الأنظمة التشغيلية وتُحوّل إلى قاعدة بيانات للقراءة فقط أو مستودع بيانات ذي مخطط سهل الاستخدام. ويضمن هذا النهج أمان البيانات وتحسينها من حيث الأداء وإمكانية الوصول، كما يضمن أن وصول التطبيق محدود ومخصص للقراءة فقط.
+
+## نماذج الشيفرة
+
+أكمل [إعداد دفتر ملاحظات Foundry](../00-course-setup/README.md#verify-your-setup). يستخدم دفتر ملاحظات Python دوال أدوات محلية، ولا يحتاج إلى خادم أدوات بعيد أو مفتاح API للنموذج.
+
+- Python: [Agent Framework](./code_samples/04-python-agent-framework.ipynb)
+- .NET: [Agent Framework](./code_samples/04-dotnet-agent-framework.md)
 
 ## هل لديك المزيد من الأسئلة حول أنماط تصميم استخدام الأدوات؟
 
-انضم إلى [خادم Microsoft Foundry على ديسكورد](https://aka.ms/ai-agents/discord) للتواصل مع متعلمين آخرين، حضور الساعات المكتبية، والحصول على إجابات لأسئلتك حول وكلاء الذكاء الاصطناعي.
+انضم إلى [Discord الخاص بـ Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) للتواصل مع متعلمين آخرين، وحضور ساعات الاستشارة، والحصول على إجابات لأسئلتك عن وكلاء الذكاء الاصطناعي.
 
-## موارد إضافية
+## مصادر إضافية
 
-- <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">ورشة عمل خدمة وكلاء Azure AI</a>
-- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">ورشة عمل Contoso Creative Writer للوكيل المتعدد</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">نظرة عامة على إطار عمل Microsoft Agent</a>
+- <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">ورشة عمل Azure AI Agents Service</a>
+- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">ورشة عمل Contoso Creative Writer متعددة الوكلاء</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">نظرة عامة على Microsoft Agent Framework</a>
+
+## اختبار هذا الوكيل سريعًا (اختياري)
+
+بعد أن تتعلم كيفية نشر الوكلاء في [الدرس 16](../16-deploying-scalable-agents/README.md)، يمكنك إجراء اختبار سريع لـ `TravelToolAgent` (هل ما زال يستدعي أدواته ويجيب؟) باستخدام [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json). راجع [`tests/README.md`](../tests/README.md) للتعرّف على كيفية تشغيله.
 
 ## الدرس السابق
 
-[فهم أنماط التصميم الوكيلية](../03-agentic-design-patterns/README.md)
+[فهم أنماط التصميم الوكيلة](../03-agentic-design-patterns/README.md)
 
 ## الدرس التالي
-[وكيل RAG](../05-agentic-rag/README.md)
+
+[RAG الوكيل](../05-agentic-rag/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**إخلاء المسؤولية**:
-تمت ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى لتحقيق الدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر المعتمد والموثوق. بالنسبة للمعلومات الحساسة أو الهامة، يُنصح باستخدام الترجمة المهنية من قبل مترجم بشري. نحن غير مسؤولين عن أي سوء فهم أو سوء تفسير ناتج عن استخدام هذه الترجمة.
+**تنويه**:
+تمت ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى للدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي والمعتمد. للمعلومات الهامة، يُنصح بالاستعانة بترجمة بشرية محترفة. نحن غير مسؤولين عن أي سوء فهم أو تفسير ناتج عن استخدام هذه الترجمة.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

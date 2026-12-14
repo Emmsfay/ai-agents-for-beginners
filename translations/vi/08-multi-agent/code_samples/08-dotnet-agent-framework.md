@@ -1,38 +1,45 @@
-# 🤝 Hệ thống quy trình làm việc đa tác nhân doanh nghiệp (.NET)
+# 🤝 Hệ thống quy trình làm việc đa tác tử doanh nghiệp (.NET)
 
 ## 📋 Mục tiêu học tập
 
-Notebook này hướng dẫn cách xây dựng các hệ thống đa tác nhân cấp doanh nghiệp phức tạp bằng Microsoft Agent Framework trong .NET với GitHub Models. Bạn sẽ học cách điều phối nhiều tác nhân chuyên biệt làm việc cùng nhau thông qua các quy trình làm việc có cấu trúc, tận dụng các tính năng doanh nghiệp của .NET để tạo ra các giải pháp sẵn sàng cho sản xuất.
+Sổ tay này minh họa cách xây dựng các hệ thống đa tác tử cấp doanh nghiệp tinh vi bằng Microsoft Agent Framework trong .NET với Microsoft Foundry (Responses API). Bạn sẽ học cách điều phối nhiều tác tử chuyên biệt phối hợp với nhau thông qua các quy trình làm việc có cấu trúc, tận dụng các tính năng doanh nghiệp của .NET để tạo ra giải pháp sẵn sàng cho môi trường thực tế.
 
-**Các khả năng đa tác nhân doanh nghiệp bạn sẽ xây dựng:**
-- 👥 **Hợp tác giữa các tác nhân**: Phối hợp tác nhân an toàn kiểu với xác thực thời gian biên dịch
-- 🔄 **Điều phối quy trình làm việc**: Định nghĩa quy trình làm việc khai báo với các mẫu async của .NET
-- 🎭 **Chuyên môn hóa vai trò**: Cá tính và lĩnh vực chuyên môn của tác nhân được định kiểu mạnh mẽ
-- 🏢 **Tích hợp doanh nghiệp**: Các mẫu sẵn sàng cho sản xuất với giám sát và xử lý lỗi
+**Các khả năng đa tác tử doanh nghiệp bạn sẽ xây dựng:**
+- 👥 **Cộng tác giữa các tác tử**: Điều phối tác tử an toàn kiểu với xác thực tại thời điểm biên dịch
+- 🔄 **Điều phối quy trình làm việc**: Định nghĩa quy trình làm việc theo kiểu khai báo với các mẫu bất đồng bộ của .NET
+- 🎭 **Chuyên môn hóa vai trò**: Tính cách và lĩnh vực chuyên môn của tác tử được định kiểu mạnh
+- 🏢 **Tích hợp doanh nghiệp**: Các mẫu sẵn sàng cho môi trường thực tế với chức năng giám sát và xử lý lỗi
 
-## ⚙️ Yêu cầu & Cài đặt
+## ⚙️ Điều kiện tiên quyết & Thiết lập
+
+Các tác tử trong ví dụ này chạy trong tiến trình. Chúng gọi Responses API của dự án để suy luận mô hình; chúng không phải là các phiên bản tác tử được đăng ký trong Foundry. Các gói SDK được ghim phiên bản đánh dấu một số kiểu Responses và công cụ là thử nghiệm; các ví dụ chủ động cho phép các chẩn đoán đó.
 
 **Môi trường phát triển:**
-- .NET 9.0 SDK hoặc cao hơn
-- Visual Studio 2022 hoặc VS Code với phần mở rộng C#
-- Đăng ký Azure (cho các tác nhân lưu trữ)
+- .NET 10 SDK trở lên
+- Visual Studio hỗ trợ .NET 10 hoặc VS Code với tiện ích mở rộng C#
+- Dự án Microsoft Foundry có triển khai mô hình hỗ trợ Responses; đăng nhập bằng `az login`
 
 **Các gói NuGet cần thiết:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="9.9.0" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.4" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="Microsoft.Extensions.AI" Version="9.8.0" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="9.9.0-preview.1.25458.4" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
+```
+
+**Cấu hình môi trường** (biến shell hoặc tệp `.env` không được theo dõi):
+
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
 ## Mẫu mã
 
-Mã hoàn chỉnh cho bài học này có trong tệp C# đi kèm: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+Mã hoàn chỉnh có thể chạy cho bài học này có trong tệp C# đi kèm: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
 
-Để chạy mẫu:
+Để chạy ví dụ:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -48,37 +55,39 @@ Hoặc sử dụng .NET CLI:
 dotnet run 08-dotnet-agent-framework.cs
 ```
 
-## Những gì mẫu này thể hiện
+## Ví dụ này minh họa điều gì
 
-Hệ thống quy trình làm việc đa tác nhân này tạo ra một dịch vụ gợi ý du lịch khách sạn với hai tác nhân chuyên biệt:
+Hệ thống quy trình làm việc đa tác tử này tạo ra dịch vụ đề xuất du lịch khách sạn với hai tác tử chuyên biệt:
 
-1. **Tác nhân FrontDesk**: Một tác nhân du lịch cung cấp gợi ý về hoạt động và địa điểm
-2. **Tác nhân Concierge**: Xem xét các gợi ý để đảm bảo trải nghiệm chân thực, không mang tính du lịch đại trà
+1. **Tác tử FrontDesk**: Một đại lý du lịch đưa ra đề xuất về hoạt động và địa điểm
+2. **Tác tử Concierge**: Đánh giá các đề xuất để đảm bảo trải nghiệm chân thực, không mang tính du lịch đại trà
 
-Các tác nhân làm việc cùng nhau trong một quy trình làm việc nơi:
-- Tác nhân FrontDesk nhận yêu cầu du lịch ban đầu
-- Tác nhân Concierge xem xét và tinh chỉnh gợi ý
+Các tác tử phối hợp với nhau trong một quy trình làm việc, trong đó:
+- Tác tử FrontDesk nhận yêu cầu du lịch ban đầu
+- Tác tử Concierge xem xét và hoàn thiện đề xuất
 - Quy trình làm việc truyền phát phản hồi theo thời gian thực
 
 ## Các khái niệm chính
 
-### Phối hợp tác nhân
-Mẫu này thể hiện sự phối hợp tác nhân an toàn kiểu bằng Microsoft Agent Framework với xác thực thời gian biên dịch.
+### Điều phối tác tử
+Ví dụ minh họa cách điều phối tác tử an toàn kiểu bằng Microsoft Agent Framework với xác thực tại thời điểm biên dịch.
 
 ### Điều phối quy trình làm việc
-Sử dụng định nghĩa quy trình làm việc khai báo với các mẫu async của .NET để kết nối nhiều tác nhân trong một pipeline.
+Sử dụng định nghĩa quy trình làm việc theo kiểu khai báo với các mẫu bất đồng bộ của .NET để kết nối nhiều tác tử trong một quy trình tuần tự.
 
 ### Truyền phát phản hồi
-Thực hiện truyền phát phản hồi của tác nhân theo thời gian thực bằng cách sử dụng async enumerables và kiến trúc sự kiện.
+Triển khai truyền phát phản hồi của tác tử theo thời gian thực bằng các enumerable bất đồng bộ và kiến trúc hướng sự kiện.
 
 ### Tích hợp doanh nghiệp
-Hiển thị các mẫu sẵn sàng cho sản xuất bao gồm:
+Minh họa các mẫu sẵn sàng cho môi trường thực tế, bao gồm:
 - Cấu hình biến môi trường
-- Quản lý thông tin đăng nhập an toàn
+- Quản lý thông tin xác thực an toàn
 - Xử lý lỗi
-- Xử lý sự kiện không đồng bộ
+- Xử lý sự kiện bất đồng bộ
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính xác nhất. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

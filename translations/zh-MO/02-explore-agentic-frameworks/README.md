@@ -1,91 +1,98 @@
-[![探索 AI 代理框架](../../../translated_images/zh-MO/lesson-2-thumbnail.c65f44c93b8558df.webp)](https://youtu.be/ODwF-EZo_O8?si=1xoy_B9RNQfrYdF7)
+[![探索 AI 智能代理框架](../../../translated_images/zh-MO/lesson-2-thumbnail.c65f44c93b8558df.webp)](https://youtu.be/ODwF-EZo_O8?si=1xoy_B9RNQfrYdF7)
 
-> _(按一下上方的圖片以觀看此課程的影片)_
+> _(點擊上方圖片觀看本課影片)_
 
-# 探索 AI 代理框架
+# 探索 AI 智能代理框架
 
-AI 代理框架是為簡化 AI 代理的建立、部署與管理而設計的軟體平台。這些框架提供開發者預先構建的元件、抽象層與工具，以利簡化複雜 AI 系統的開發。
+AI 智能代理框架是旨在簡化 AI 智能代理建立、部署和管理的軟件平台。這些框架為開發者提供預先建構的組件、抽象層和工具，簡化複雜 AI 系統的開發流程。
 
-這些框架透過為 AI 代理開發中常見的挑戰提供標準化的方法，幫助開發者專注於應用程式的獨特面向。它們能提升建置 AI 系統時的可擴充性、可及性與效率。
+這些框架為 AI 智能代理開發中的常見挑戰提供標準化方法，讓開發者專注於應用程式的獨特之處。它們亦能提升建構 AI 系統的可擴展性、易用性和效率。
 
-## 介紹 
+## 簡介 
 
-本課程將涵蓋：
+本課將涵蓋：
 
-- 什麼是 AI 代理框架，以及它們讓開發者能達成什麼？
-- 團隊如何利用這些框架快速原型、反覆迭代，並提升代理的能力？
-- Microsoft 所建立的框架與工具之間有何差異（<a href="https://aka.ms/ai-agents-beginners/ai-agent-service" target="_blank">Azure AI Agent 服務</a> 與 <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/responses" target="_blank">Microsoft 代理框架</a>）？
-- 我可以直接整合現有的 Azure 生態系工具嗎？還是需要獨立解決方案？
-- 什麼是 Azure AI Agents 服務，以及它如何協助我？
+- 甚麼是 AI 智能代理框架？它們能讓開發者做到甚麼？
+- 團隊如何利用這些框架快速製作原型、迭代和改善智能代理的能力？
+- Microsoft 建立的框架和工具有甚麼分別 (<a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service</a> 和 <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a>)?
+- 我可以直接整合現有的 Azure 生態系統工具，還是需要獨立的解決方案？
+- 甚麼是 Microsoft Foundry Agent Service？它對我有甚麼幫助？
+- 哪些 Microsoft 智能代理類型符合你的需求？Microsoft Copilot 執行框架 (預覽版) 如何改變執行環境？
 
 ## 學習目標
 
-本課程的目標是幫助你理解：
+本課旨在幫助你了解：
 
-- AI 代理框架在 AI 開發中的角色。
-- 如何運用 AI 代理框架來建構智慧代理。
-- AI 代理框架所啟用的關鍵能力。
-- Microsoft 代理框架與 Azure AI Agent Service 之間的差異。
+- AI 智能代理框架在 AI 開發中的作用。
+- 如何利用 AI 智能代理框架建構智能代理。
+- AI 智能代理框架提供的主要能力。
+- Microsoft Agent Framework 與 Microsoft Foundry Agent Service 之間的分別。
+- 如何根據協調和執行環境的管理者選擇 Microsoft 智能代理類型，並區分智能代理類型與 Microsoft Copilot 執行框架 (預覽版).
 
-## 什麼是 AI 代理框架，它們讓開發者能做什麼？
+## 甚麼是 AI 智能代理框架？它們能讓開發者做到甚麼？
 
-傳統的 AI 框架可以協助你將 AI 整合到應用程式中，並在以下方面提升應用程式的表現：
+傳統 AI 框架可幫助你將 AI 整合到應用程式中，並透過以下方式改善應用程式：
 
-- **個人化**：AI 能分析使用者行為與偏好，提供個人化的建議、內容與體驗。
-範例：像 Netflix 這類串流服務使用 AI 根據觀看紀錄推薦電影與節目，提升使用者參與度與滿意度。
-- **自動化與效率**：AI 能自動化重複性工作、精簡工作流程，並提升營運效率。
-範例：客服應用程式使用 AI 驅動的聊天機器人處理常見詢問，縮短回應時間並讓人類客服專注於較複雜的問題。
-- **提升使用者體驗**：AI 能透過語音辨識、自然語言處理與預測文字等智慧功能，改善整體使用者體驗。
-範例：像 Siri 與 Google Assistant 這類虛擬助理使用 AI 理解並回應語音指令，讓使用者更容易與裝置互動。
+- <strong>個人化</strong>: AI 可以分析用戶行為和偏好，提供個人化推薦、內容和體驗。
+例子：Netflix 等串流服務利用 AI 根據觀看記錄推薦電影和節目，提高用戶參與度和滿意度。
+- <strong>自動化與效率</strong>: AI 可以自動執行重複性工作、簡化工作流程並提高營運效率。
+例子：客戶服務應用程式利用 AI 聊天機械人處理常見查詢，縮短回應時間，讓客服人員有更多時間處理較複雜的問題。
+- <strong>提升用戶體驗</strong>: AI 可以提供語音識別、自然語言處理和預測文字等智能功能，改善整體用戶體驗。
+例子：Siri 和 Google Assistant 等虛擬助理利用 AI 理解和回應語音指令，讓用戶更輕鬆地操作裝置。
 
-### 那聽起來都很棒，為什麼我們還需要 AI 代理框架？
+### 這些聽起來都很好，那麼為甚麼還需要 AI 智能代理框架？
 
-AI 代理框架代表的不只是 AI 框架。它們被設計用以啟用可與使用者、其他代理與環境互動以達成特定目標的智慧代理建立。這些代理能展現自主行為、做出決策並適應變動條件。讓我們看一些由 AI 代理框架所啟用的關鍵能力：
+AI 智能代理框架不只是一般的 AI 框架。它們旨在建立能與用戶、其他智能代理及環境互動，以達成特定目標的智能代理。這些智能代理可以自主行動、作出決策並適應不斷變化的條件。以下是 AI 智能代理框架提供的一些主要能力：
 
-- **代理之間的協作與協調**：支援建立多個能一起工作、溝通與協調以解決複雜任務的 AI 代理。
-- **任務自動化與管理**：提供自動化多步工作流程、任務指派與代理之間動態任務管理的機制。
-- **情境理解與適應**：賦予代理理解情境、適應變動環境並根據即時資訊做出決策的能力。
+- <strong>智能代理協作與協調</strong>: 建立多個能共同工作、溝通和協調的 AI 智能代理，以解決複雜任務。
+- <strong>任務自動化與管理</strong>: 提供機制，以自動執行多步驟工作流程、委派任務，以及在智能代理之間動態管理任務。
+- <strong>情境理解與適應</strong>: 讓智能代理能夠理解情境、適應變化的環境，並根據即時資訊作出決策。
 
-總結來說，代理讓你能做更多事，將自動化提升到另一個層次，建立能從環境中適應與學習的更智慧系統。
+總括而言，智能代理讓你做到更多，將自動化提升至另一個層次，並建立能夠適應環境和從中學習的更智能系統。
 
-## 如何快速原型、反覆迭代與提升代理能力？
+## 如何快速製作原型、迭代和改善智能代理的能力？
 
-這是一個發展快速的領域，但大多數 AI 代理框架有一些共通之處，可以幫助你快速原型與迭代，特別是模組化元件、協作工具與即時學習。以下深入探討這些面向：
+這個領域發展迅速，但大多數 AI 智能代理框架都有一些共通之處，可以幫助你快速製作原型和迭代，包括模組化組件、協作工具和即時學習。以下會逐一介紹：
 
-- **使用模組化元件**：AI SDK 提供預建元件，例如 AI 與記憶連接器、以自然語言或程式碼外掛進行的函式呼叫、提示範本等。
-- **利用協作工具**：設計具有特定角色與任務的代理，讓它們測試並精進協作工作流程。
-- **即時學習**：實作回饋迴路，讓代理從互動中學習並動態調整行為。
+- <strong>使用模組化組件</strong>: AI SDK 提供預先建構的組件，例如 AI 和記憶連接器、使用自然語言或程式碼外掛的函式呼叫、提示範本等。
+- <strong>善用協作工具</strong>: 為智能代理設計特定角色和任務，讓它們能測試和完善協作工作流程。
+- <strong>即時學習</strong>: 實作回饋循環，讓智能代理從互動中學習並動態調整行為。
 
-### 使用模組化元件
+### 使用模組化組件
 
-像 Microsoft 代理框架這類 SDK 提供預建元件，例如 AI 連接器、工具定義與代理管理。
+Microsoft Agent Framework 等 SDK 提供預先建構的組件，例如 AI 連接器、工具定義和智能代理管理功能。
 
-**團隊如何使用這些元件**：團隊可以快速組裝這些元件以建立功能性原型，而不需從零開始，從而允許快速實驗與反覆迭代。
+<strong>團隊如何使用這些組件</strong>: 團隊可以快速組合這些組件來建立可運作的原型，無須從零開始，從而快速試驗和迭代。
 
-**實務運作方式**：你可以使用預建的解析器從使用者輸入中抽取資訊、使用記憶模組來儲存與檢索資料，以及使用提示產生器與使用者互動，全部都不需自行從頭建立這些元件。
+<strong>實際運作方式</strong>: 你可以使用預先建構的剖析器從用戶輸入中擷取資訊、使用記憶模組儲存和擷取資料，以及使用提示產生器與用戶互動，而無須從零建立這些組件。
 
-**範例程式碼**。讓我們看一個範例，說明如何使用 Microsoft 代理框架與 `AzureAIProjectAgentProvider` 讓模型回應使用者輸入並進行工具呼叫：
+<strong>程式碼範例</strong>. 以下範例展示如何將 Microsoft Agent Framework 與 `FoundryChatClient` 配合使用，讓模型透過工具呼叫回應用戶輸入：
 
 ``` python
-# 微軟代理框架 Python 範例
+# Microsoft Agent Framework Python Example
 
 import asyncio
 import os
-from typing import Annotated
 
-from agent_framework.azure import AzureAIProjectAgentProvider
+from agent_framework import tool
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
 
-# 定義一個範例工具函數以預訂旅遊
+# Define a sample tool function to book travel
+@tool(approval_mode="never_require")
 def book_flight(date: str, location: str) -> str:
     """Book travel given location and date."""
     return f"Travel was booked to {location} on {date}"
 
 
 async def main():
-    provider = AzureAIProjectAgentProvider(credential=AzureCliCredential())
-    agent = await provider.create_agent(
+    provider = FoundryChatClient(
+        project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+        model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+        credential=AzureCliCredential(),
+    )
+    agent = provider.as_agent(
         name="travel_agent",
         instructions="Help the user book travel. Use the book_flight tool when ready.",
         tools=[book_flight],
@@ -93,121 +100,133 @@ async def main():
 
     response = await agent.run("I'd like to go to New York on January 1, 2025")
     print(response)
-    # 範例輸出：您2025年1月1日飛往紐約的航班已成功預訂。旅途愉快！✈️🗽
+    # Example output: Your flight to New York on January 1, 2025, has been successfully booked. Safe travels! ✈️🗽
 
 
 if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-從這個範例可以看到，你如何利用預建的解析器從使用者輸入中擷取關鍵資訊，例如航班預訂請求的出發地、目的地與日期。這種模組化方法讓你能專注於高階邏輯。
+這個範例展示了如何利用預先建構的剖析器，從用戶輸入中擷取關鍵資訊，例如航班預訂請求的出發地、目的地和日期。這種模組化方法讓你可以專注於高層次的邏輯。
 
-### 利用協作工具
+### 善用協作工具
 
-像 Microsoft 代理框架這類框架促進建立能協同工作的多個代理。
+Microsoft Agent Framework 等框架有助建立能夠共同工作的多個智能代理。
 
-**團隊如何使用這些**：團隊可以設計具有特定角色與任務的代理，讓它們測試並精進協作工作流程，提升整體系統效率。
+<strong>團隊如何使用這些工具</strong>: 團隊可以為智能代理設計特定角色和任務，讓它們測試和完善協作工作流程，並提高整體系統效率。
 
-**實務運作方式**：你可以建立一組代理團隊，每個代理具備專門功能，例如資料擷取、分析或決策。這些代理可以相互溝通與分享資訊以達成共同目標，例如回應使用者查詢或完成任務。
+<strong>實際運作方式</strong>: 你可以建立一個智能代理團隊，讓每個代理負責資料擷取、分析或決策等專門職能。這些智能代理可以溝通和分享資訊，以達成回答用戶查詢或完成任務等共同目標。
 
-**範例程式碼（Microsoft 代理框架）**：
+**程式碼範例 (Microsoft Agent Framework)**:
 
 ```python
-# 使用 Microsoft Agent Framework 創建多個協同工作的代理
+# Creating multiple agents that work together using the Microsoft Agent Framework
 
 import os
-from agent_framework.azure import AzureAIProjectAgentProvider
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-provider = AzureAIProjectAgentProvider(credential=AzureCliCredential())
+provider = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
 
-# 數據檢索代理
-agent_retrieve = await provider.create_agent(
+# Data Retrieval Agent
+agent_retrieve = provider.as_agent(
     name="dataretrieval",
     instructions="Retrieve relevant data using available tools.",
     tools=[retrieve_tool],
 )
 
-# 數據分析代理
-agent_analyze = await provider.create_agent(
+# Data Analysis Agent
+agent_analyze = provider.as_agent(
     name="dataanalysis",
     instructions="Analyze the retrieved data and provide insights.",
     tools=[analyze_tool],
 )
 
-# 按順序執行代理處理任務
+# Run agents in sequence on a task
 retrieval_result = await agent_retrieve.run("Retrieve sales data for Q4")
 analysis_result = await agent_analyze.run(f"Analyze this data: {retrieval_result}")
 print(analysis_result)
 ```
 
-前述程式碼展示了如何建立一個涉及多個代理共同工作的任務來分析資料。每個代理執行特定功能，並透過協調代理來執行該任務以達到期望結果。透過建立具專長角色的專用代理，你可以提升任務效率與效能。
+上述程式碼展示了如何建立一項由多個智能代理共同分析資料的任務。每個智能代理執行特定職能，並透過協調各代理來完成任務，以達到預期結果。建立具有專門角色的專用智能代理，可以提高任務效率和效能。
 
 ### 即時學習
 
-進階框架提供即時情境理解與適應的能力。
+進階框架提供即時理解情境和適應變化的能力。
 
-**團隊如何使用這些**：團隊可以實作回饋迴路，讓代理從互動中學習並動態調整行為，從而持續改進與精進能力。
+<strong>團隊如何運用這些能力</strong>: 團隊可以實作回饋循環，讓智能代理從互動中學習並動態調整行為，持續改善和完善其能力。
 
-**實務運作方式**：代理可以分析使用者回饋、環境資料與任務結果來更新其知識庫、調整決策演算法並隨時間提升效能。這種反覆的學習流程使代理能適應變動條件與使用者偏好，強化整體系統效能。
+<strong>實際運作方式</strong>: 智能代理可以分析用戶回饋、環境資料和任務結果，以更新知識庫、調整決策演算法，並隨時間提升效能。這種迭代學習過程讓智能代理能夠適應不斷變化的條件和用戶偏好，提升整體系統效能。
 
-## Microsoft 代理框架與 Azure AI Agent Service 有何差異？
+## Microsoft Agent Framework 與 Microsoft Foundry Agent Service 有甚麼分別？
 
-有許多比較方式，但讓我們從設計、能力與目標使用案例來檢視一些主要差異：
+比較這些方案的方法有很多，以下從設計、能力和目標使用場景來看看一些主要分別：
 
-## Microsoft 代理框架 (MAF)
+## Microsoft Agent Framework (MAF)
 
-Microsoft 代理框架提供一個精簡的 SDK，用於使用 `AzureAIProjectAgentProvider` 建構 AI 代理。它使開發者能建立利用 Azure OpenAI 模型的代理，具備內建的工具呼叫、對話管理以及透過 Azure 身分的企業級安全性。
+Microsoft Agent Framework 提供用於建構智能代理和多智能代理工作流程的 SDK。 `FoundryChatClient` 將你的應用程式連接至 Foundry 專案中的模型部署；它不會建立或發佈由 Foundry 管理的智能代理。程式碼和工具在呼叫程序中執行，而 Azure 身分識別提供無金鑰存取。
 
-**使用案例**：建立具工具使用、多步工作流程與企業整合情境的生產就緒 AI 代理。
+<strong>使用場景</strong>: 建構可供正式環境使用、支援工具使用和多步驟工作流程的 AI 智能代理，以及企業整合場景。
 
-以下是 Microsoft 代理框架的一些重要核心概念：
+以下是 Microsoft Agent Framework 的一些重要核心概念：
 
-- **代理**。代理透過 `AzureAIProjectAgentProvider` 建立，並以名稱、指示與工具進行配置。該代理可以：
-  - **處理使用者訊息** 並使用 Azure OpenAI 模型產生回應。
-  - **自動呼叫工具**，根據對話情境。
-  - **在多次互動間維護對話狀態**。
+- <strong>智能代理</strong>. `FoundryChatClient` 是模型用戶端。呼叫 `provider.as_agent()` 會在你的應用程式中建立一個 Agent Framework 智能代理，並設定名稱、指令和工具。該智能代理可以：
+  - <strong>處理用戶訊息</strong> 並使用 Foundry 專案中的模型部署產生回應。
+  - <strong>呼叫工具</strong> 根據對話情境自動呼叫。
+  - <strong>延續對話</strong> 當你的應用程式重用同一個對話執行緒時。
 
-  這裡有一段示範如何建立代理的程式碼片段：
+  以下程式碼片段展示如何建立智能代理：
 
     ```python
     import os
-    from agent_framework.azure import AzureAIProjectAgentProvider
+    from agent_framework.foundry import FoundryChatClient
     from azure.identity import AzureCliCredential
 
-    provider = AzureAIProjectAgentProvider(credential=AzureCliCredential())
-    agent = await provider.create_agent(
+    provider = FoundryChatClient(
+        project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+        model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+        credential=AzureCliCredential(),
+    )
+    agent = provider.as_agent(
         name="my_agent",
         instructions="You are a helpful assistant.",
     )
 
-    response = await agent.run("Hello, World!")
-    print(response)
+    thread = agent.get_new_thread()
+    response = await agent.run("Hello, World!", thread=thread)
+    print(response.text)
+
+    follow_up = await agent.run("Can you expand on that?", thread=thread)
+    print(follow_up.text)
     ```
 
-- **工具**。框架支援將工具定義為代理可自動呼叫的 Python 函式。工具會在建立代理時註冊：
+- <strong>工具</strong>. 框架支援將工具定義為 Python 函式，讓智能代理自動呼叫。工具在建立智能代理時註冊：
 
     ```python
     def get_weather(location: str) -> str:
         """Get the current weather for a location."""
         return f"The weather in {location} is sunny, 72\u00b0F."
 
-    agent = await provider.create_agent(
+    agent = provider.as_agent(
         name="weather_agent",
         instructions="Help users check the weather.",
         tools=[get_weather],
     )
     ```
 
-- **多代理協調**。你可以建立多個具有不同專長的代理並協調它們的工作：
+- <strong>多智能代理協調</strong>. 你可以建立多個具有不同專長的智能代理，並協調它們的工作：
 
     ```python
-    planner = await provider.create_agent(
+    planner = provider.as_agent(
         name="planner",
         instructions="Break down complex tasks into steps.",
     )
 
-    executor = await provider.create_agent(
+    executor = provider.as_agent(
         name="executor",
         instructions="Execute the planned steps using available tools.",
         tools=[execute_tool],
@@ -217,186 +236,250 @@ Microsoft 代理框架提供一個精簡的 SDK，用於使用 `AzureAIProjectAg
     result = await executor.run(f"Execute this plan: {plan}")
     ```
 
-- **Azure 身分整合**。框架使用 `AzureCliCredential`（或 `DefaultAzureCredential`）進行安全的無金鑰驗證，免除了直接管理 API 金鑰的需求。
+- **Azure 身分識別整合**. 框架使用 `AzureCliCredential` (或 `DefaultAzureCredential`) 進行安全的無金鑰驗證，無須直接管理 API 金鑰。
 
-## Azure AI Agent Service
+## Microsoft Foundry Agent Service
 
-Azure AI Agent Service 是在 Microsoft Ignite 2024 發表的較新服務。它允許開發與部署更靈活模型的 AI 代理，例如直接呼叫像 Llama 3、Mistral 與 Cohere 等開源 LLM。
+Microsoft Foundry Agent Service (前稱 Azure AI Agent Service) 是一個用於建構、部署和擴展智能代理的受管理平台。它支援提示智能代理、語音提示智能代理和託管智能代理，並提供 Microsoft Foundry 支援的模型和工具。
 
-Azure AI Agent Service 提供更強的企業安全機制與資料儲存方法，使其適合企業應用。
+Foundry 提供身分識別、擴展和可觀察性功能。你選擇的智能代理類型決定由 Foundry 管理協調流程，還是執行你自己的智能代理程式碼。
 
-它與 Microsoft 代理框架 搭配即可即時使用，用於建置與部署代理。
+主要的 Python 筆記本會在你的核心中執行智能代理，並向專案的 Responses API 傳送請求。若要改為在 Foundry 中執行智能代理，請建立受管理的提示智能代理，或將框架程式碼部署為託管智能代理。
 
-該服務目前為公開預覽，並支援使用 Python 與 C# 來建構代理。
+### 建立受管理的提示智能代理
 
-使用 Azure AI Agent Service Python SDK，我們可以建立一個帶有使用者自定義工具的代理：
+與 `provider.as_agent()`, `project.agents.create_version()` 不同，這會在你的專案中儲存具版本管理的定義。本範例使用以下來源的設定： [課程設定](../00-course-setup/README.md)。它在同一段對話中向菜單助理提出兩個問題，然後移除對話及其建立的版本。
 
 ```python
-import asyncio
-from azure.identity import DefaultAzureCredential
+import os
+from uuid import uuid4
+
 from azure.ai.projects import AIProjectClient
+from azure.ai.projects.models import PromptAgentDefinition
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
 
-# 定義工具功能
-def get_specials() -> str:
-    """Provides a list of specials from the menu."""
-    return """
-    Special Soup: Clam Chowder
-    Special Salad: Cobb Salad
-    Special Drink: Chai Tea
-    """
-
-def get_item_price(menu_item: str) -> str:
-    """Provides the price of the requested menu item."""
-    return "$9.99"
-
-
-async def main() -> None:
-    credential = DefaultAzureCredential()
-    project_client = AIProjectClient.from_connection_string(
-        credential=credential,
-        conn_str="your-connection-string",
+load_dotenv()
+tenant_id = os.getenv("AZURE_TENANT_ID", "").strip()
+credential = AzureCliCredential(tenant_id=tenant_id) if tenant_id else AzureCliCredential()
+with AIProjectClient(endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"], credential=credential) as project:
+    agent = project.agents.create_version(
+        agent_name=f"menu-host-{uuid4().hex[:8]}",
+        definition=PromptAgentDefinition(
+            model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+            instructions="Answer questions about today's menu: clam chowder, Cobb salad and chai tea.",
+        ),
     )
-
-    agent = project_client.agents.create_agent(
-        model="gpt-4o-mini",
-        name="Host",
-        instructions="Answer questions about the menu.",
-        tools=[get_specials, get_item_price],
-    )
-
-    thread = project_client.agents.create_thread()
-
-    user_inputs = [
-        "Hello",
-        "What is the special soup?",
-        "How much does that cost?",
-        "Thank you",
-    ]
-
-    for user_input in user_inputs:
-        print(f"# User: '{user_input}'")
-        message = project_client.agents.create_message(
-            thread_id=thread.id,
-            role="user",
-            content=user_input,
-        )
-        run = project_client.agents.create_and_process_run(
-            thread_id=thread.id, agent_id=agent.id
-        )
-        messages = project_client.agents.list_messages(thread_id=thread.id)
-        print(f"# Agent: {messages.data[0].content[0].text.value}")
-
-
-if __name__ == "__main__":
-    asyncio.run(main())
+    try:
+        with project.get_openai_client(agent_name=agent.name) as client:
+            conversation = client.conversations.create()
+            try:
+                for question in ("What is today's soup?", "Which drink goes with it?"):
+                    reply = client.responses.create(
+                        input=question,
+                        conversation=conversation.id,
+                    )
+                    print(reply.output_text)
+            finally:
+                client.conversations.delete(conversation.id)
+    finally:
+        project.agents.delete(agent_name=agent.name)
 ```
+
+### 使用 Microsoft Copilot 執行框架建立提示智能代理 (預覽版)
+
+此執行框架是供 <strong>新提示智能代理</strong>, 使用的選用執行環境，而非另一種智能代理類型。完成 [執行框架建立及呼叫範例](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py) 前，請先完成 [課程設定](../00-course-setup/README.md)，然後從儲存庫根目錄執行該範例。它使用以下位置的專案端點和模型部署： `.env`，建立一個名稱獨特的提示智能代理，透過智能代理範圍的 Responses 用戶端呼叫它，然後刪除對話和智能代理。
+
+範例要求執行框架在其隔離工作區中建立並讀取虛構行程。內建工作區工具預設啟用，但模型和工具的可用性取決於專案區域及服務政策。專案需要 **Foundry User**, 角色，模型亦必須在支援此執行框架的區域中支援推理和工具呼叫。預覽功能可能會變更，Microsoft 不建議在正式環境使用 Foundry 執行框架預覽版。此執行框架需要明確的對話和智能代理範圍的端點；不要將其替換為專案層級的 Responses 端點或 `previous_response_id`.
+
+### 部署託管智能代理
+
+託管智能代理會在 Foundry 中執行你的框架程式碼。與上述提示智能代理範例不同，此方法會封裝並部署應用程式程式碼，並需要 **Foundry Project Manager** 角色、相容的專案/模型，以及 Application Insights 等託管智能代理先決條件。請參閱 [託管智能代理快速入門](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) 及其中的 [Microsoft Agent Framework Responses 範例](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic) ，了解目前端到端的建立、部署、呼叫和清理工作流程。
+
+現有的 [第 14 課 LangGraph Responses 主機](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py) 示範了框架程式碼如何在本機提供 Responses 協定服務；它本身並非 Foundry 部署。請參閱 [第 16 課](../16-deploying-scalable-agents/README.md) 了解正式環境部署模式。
 
 ### 核心概念
 
-Azure AI Agent Service 有以下核心概念：
+- <strong>智能代理版本</strong>: 儲存在 Foundry 中的模型、指令和工具。按名稱參照智能代理，服務便可在每個回合使用該定義。
+- <strong>對話</strong>: 兩次呼叫共用的服務端歷史記錄。重用其 ID 讓菜單助理能理解「它」所指的內容。
+- <strong>回應</strong>: 單個回合的結果，可包括文字和工具呼叫。讀取 `output_text` 以取得文字答案。
 
-- **代理**。Azure AI Agent Service 與 Microsoft Foundry 整合。在 AI Foundry 中，AI 代理扮演一個「智慧」微服務的角色，可用來回答問題（RAG）、執行動作或完全自動化工作流程。它透過將生成式 AI 模型的能力與能讓代理存取並與真實世界資料來源互動的工具結合來達成這些功能。以下是一個代理的範例：
+請參閱 [Microsoft Foundry 提示智能代理快速入門](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent) ，了解服務生命週期及其他語言的範例。
 
-    ```python
-    agent = project_client.agents.create_agent(
-        model="gpt-4o-mini",
-        name="my-agent",
-        instructions="You are helpful agent",
-        tools=code_interpreter.definitions,
-        tool_resources=code_interpreter.resources,
-    )
-    ```
+<strong>使用場景</strong>: Microsoft Foundry Agent Service 專為需要安全、可擴展及靈活部署 AI 智能代理的企業應用程式而設。
 
-    在這個範例中，代理使用模型 `gpt-4o-mini` 建立，名稱為 `my-agent`，指示為 `You are helpful agent`。該代理配備了可執行程式碼解釋任務的工具與資源。
-
-- **執行緒與訊息**。執行緒是另一個重要概念。它代表代理與使用者之間的對話或互動。執行緒可用來追蹤對話進度、儲存情境資訊與管理互動狀態。以下是一個執行緒的範例：
-
-    ```python
-    thread = project_client.agents.create_thread()
-    message = project_client.agents.create_message(
-        thread_id=thread.id,
-        role="user",
-        content="Could you please create a bar chart for the operating profit using the following data and provide the file to me? Company A: $1.2 million, Company B: $2.5 million, Company C: $3.0 million, Company D: $1.8 million",
-    )
-    
-    # Ask the agent to perform work on the thread
-    run = project_client.agents.create_and_process_run(thread_id=thread.id, agent_id=agent.id)
-    
-    # Fetch and log all messages to see the agent's response
-    messages = project_client.agents.list_messages(thread_id=thread.id)
-    print(f"Messages: {messages}")
-    ```
-
-    在前述程式碼中，建立了一個執行緒。之後，向該執行緒傳送一則訊息。透過呼叫 `create_and_process_run`，要求代理在該執行緒上執行工作。最後，取回並記錄訊息以查看代理的回應。這些訊息指出使用者與代理之間對話的進度。也需理解訊息可以是不同類型，例如文字、影像或檔案，表示代理的工作可能產生影像或文字回應。作為開發者，你可以接著使用這些資訊進行進一步處理或呈現給使用者。
-
-- **與 Microsoft 代理框架 整合**。Azure AI Agent Service 能與 Microsoft 代理框架 無縫運作，這表示你可以使用 `AzureAIProjectAgentProvider` 建構代理，並透過 Agent Service 部署它們以用於生產情境。
-
-**使用案例**：Azure AI Agent Service 專為需要安全、可擴充且靈活 AI 代理部署的企業應用而設計。
-
-## 這些方法之間有什麼不同？
+## 這些方案有甚麼分別？
  
-乍看之下確實有重疊，但在設計、能力與目標使用案例上有一些關鍵差異：
+它們聽起來確實有重疊之處，但在設計、能力和目標使用場景方面有一些主要分別：
  
-- **Microsoft 代理框架 (MAF)**：是一個用於建置 AI 代理的生產就緒 SDK。它提供一個精簡的 API，用於建立具工具呼叫、對話管理與 Azure 身分整合的代理。
-- **Azure AI Agent Service**：是在 Azure Foundry 中的代理平台與部署服務。它提供內建與 Azure OpenAI、Azure AI Search、Bing Search 與程式碼執行等服務的連接能力。
+- **Microsoft Agent Framework (MAF)**: 這是用於建構 AI 智能代理、可供正式環境使用的 SDK。它提供精簡的 API，以建立支援工具呼叫、對話管理和 Azure 身分識別整合的智能代理。
+- **Microsoft Foundry Agent Service**: 這是 Microsoft Foundry 中的智能代理平台和部署服務。它提供與 Azure OpenAI、Azure AI Search、Bing Search 和程式碼執行等服務的內建連接功能。
  
-還是不確定該選哪一個？
+仍然不確定應該選擇哪一個？
 
-### 使用情境
+### 使用場景
  
-讓我們透過一些常見使用案例來幫助你做決定：
+以下透過一些常見使用場景，幫助你作出選擇：
  
-> Q: 我正在建置生產等級的 AI 代理應用，想快速上手
+> 問：我正在建構正式環境使用的 AI 智能代理應用程式，希望快速開始。
 >
 
->A: Microsoft 代理框架 是一個很好的選擇。它透過 `AzureAIProjectAgentProvider` 提供簡單且 Python 化的 API，讓你只需幾行程式碼就能定義帶有工具與指示的代理。
+>答：Microsoft Agent Framework 是一個很好的選擇。它透過 `FoundryChatClient` 提供簡單、符合 Python 風格的 API，讓你只需幾行程式碼便可定義具備工具和指令的智能代理。
 
->Q: 我需要具企業等級的部署並整合像 Search 與程式碼執行等 Azure 功能
+>問：我需要企業級部署，並整合 Azure 的搜尋和程式碼執行等功能。
 >
-> A: Azure AI Agent Service 最適合。它是一個平台服務，提供多模型、Azure AI Search、Bing Search 與 Azure Functions 等內建能力。你可以在 Foundry Portal 中建立代理並大規模部署。
+> A：Microsoft Foundry Agent Service 最適合。這是一項平台服務，提供多個模型、Azure AI Search、Bing Search 和 Azure Functions 的內置功能。它讓您可以輕鬆地在 Foundry Portal 建立代理程式，並大規模部署。
  
-> Q: 我還是有點混亂，只給我一個選項就好
+> 問：我還是不明白，直接給我一個選擇吧
 >
-> A: 先從 Microsoft 代理框架 開始建立你的代理，當你需要在生產環境中部署與擴展時再使用 Azure AI Agent Service。這種做法讓你能快速在代理邏輯上反覆迭代，同時保有一條明確的企業部署路徑。
+> 答：先使用 Microsoft Agent Framework 建立代理程式，然後在需要於正式環境部署並擴展時，使用 Microsoft Foundry Agent Service。這種做法讓您可以快速反覆改進代理程式邏輯，同時有清晰的企業級部署途徑。
  
-讓我們用一張表總結主要差異：
+讓我們用表格總結主要差異：
 
-| Framework | Focus | Core Concepts | Use Cases |
+| 框架 | 重點 | 核心概念 | 使用案例 |
 | --- | --- | --- | --- |
-| Microsoft Agent Framework | Streamlined agent SDK with tool calling | Agents, Tools, Azure Identity | Building AI agents, tool use, multi-step workflows |
-| Azure AI Agent Service | Flexible models, enterprise security, Code generation, Tool calling | Modularity, Collaboration, Process Orchestration | Secure, scalable, and flexible AI agent deployment |
+| Microsoft Agent Framework | 精簡的代理程式 SDK，支援工具呼叫 | 代理程式、工具、Azure Identity | 建立 AI 代理程式、使用工具、多步驟工作流程 |
+| Microsoft Foundry Agent Service | 靈活的模型、企業級安全性、程式碼產生、工具呼叫 | 模組化、協作、流程協調 | 安全、可擴展且靈活的 AI 代理程式部署 |
 
-## 我可以直接整合現有的 Azure 生態系工具，還是需要獨立解決方案？
-答案是肯定的，您可以將現有的 Azure 生態系統工具直接整合到 Azure AI Agent 服務，特別是因為它已被設計為能與其他 Azure 服務無縫運作。例如，您可以整合 Bing、Azure AI Search 與 Azure Functions。Microsoft Foundry 也有深度整合。
+## Microsoft 代理程式類型概覽
 
-Microsoft Agent Framework 也透過 `AzureAIProjectAgentProvider` 和 Azure 身份整合 Azure 服務，讓您能從代理工具中直接呼叫 Azure 服務。
+Microsoft 按平台分類代理程式，因此同一個詞可以代表不同的選擇。先問一個問題： **由誰負責協調和執行階段——Microsoft 還是您?** 協調是指決定接下來要做甚麼：呼叫模型、使用工具，或委派工作。執行階段則是執行這些步驟的環境。
 
-## 範例程式碼
+請將這個問題與第 01 課中按行為分類的代理程式類型分開考慮。以目標為本的旅遊助理可以使用多種不同的 Microsoft 平台。在這裡，您選擇的是如何建置和執行它，而不是改變它的目標。先決定您需要自行負責多少代理程式執行工作，然後比較平台選項。
 
-- Python: [代理框架](./code_samples/02-python-agent-framework.ipynb)
-- .NET: [代理框架](./code_samples/02-dotnet-agent-framework.md)
+### Microsoft 365 Copilot
 
-## 還對 AI 代理框架有更多問題嗎？
+如果您的使用者在 Microsoft 365 Copilot 工作，請選擇擴充 Copilot 自有引擎，還是連接使用自有引擎的代理程式。兩種方法都可以讓代理程式出現在人們工作的地方；重要差異在於由誰控制其模型和協調。
 
-加入 [Microsoft Foundry 的 Discord](https://aka.ms/ai-agents/discord) 與其他學習者交流、參加辦公時間並獲得 AI 代理相關問題的解答。
+| 類型 | 內容 | 由誰執行 | 使用甚麼來建置 |
+| --- | --- | --- | --- |
+| 宣告式代理程式 | 將您的指示、知識和動作加入 Copilot 的協調器和模型。沿用 Microsoft 365 的安全性、合規性和負責任 AI 要求。 | Microsoft 在 Microsoft 365 中執行引擎。無需額外託管代理程式。 | Agent Builder 或 Copilot Studio；對於受支援的專業程式碼情境，目前建議使用 Work IQ Dev Tools。 |
+| 自訂引擎代理程式 | 讓您為複雜、自主或代理程式對代理程式情境選擇模型、協調、知識和技能。 | 您選擇的引擎在 Copilot 內置協調以外執行。自訂方案需要在 Microsoft 365 以外託管；Copilot Studio 則提供受管理的選項。 | Copilot Studio、Microsoft 365 Agents SDK/Toolkit、Microsoft Agent Framework。 |
+
+不要只按代理程式出現在哪個應用程式來作選擇。在 Teams 或 Outlook 中使用代理程式，並不代表它一定是宣告式代理程式。如果您需要在這種體驗背後使用自己的模型和協調，請考慮改用自訂引擎代理程式。使用自訂引擎時，您亦有責任確保方案符合安全性、合規性和負責任 AI 要求。
+
+### Microsoft Foundry Agent Service
+
+在 Azure 中，Foundry Agent Service 提供類似的設定與程式碼選擇。如果指示、模型和工具已能描述您的需求，請選擇提示代理程式。如果您的應用程式需要提供框架和協調，請選擇託管代理程式。
+
+| 類型 | 內容 | 由誰執行 | 適用情況 |
+| --- | --- | --- | --- |
+| 提示代理程式 | 模型、指示和工具的版本化設定，透過 Responses API 呼叫。 | Foundry 負責協調和執行階段。 | 您想以最快方式開始，無需部署協調程式碼。 |
+| 搭配 Microsoft Copilot harness 的提示代理程式 (預覽) | 相同的提示代理程式類型，另可選用受管理的 harness 執行階段。 | Foundry 負責執行 harness 及其隔離工作區。 | 您需要受支援的多步驟檔案、工具或技能操作，並接受預覽版的限制。 |
+| 語音式提示代理程式 | 透過 Voice Live 連接的即時語音代理程式。 | Foundry 負責管理語音協調。 | 您需要語音互動，但不想託管語音協調。 |
+| 託管代理程式 | 您的程式碼和框架（例如 Microsoft Agent Framework 或 LangGraph）在容器中執行。 | 您負責代理程式邏輯；Foundry 提供端點、身分識別、擴展和可觀測性。 | 您需要自己的框架、狀態、中介軟件或多代理程式協調。這是本課程 Agent Framework 程式碼的部署途徑。 |
+
+呼叫 Foundry 並不代表一定要有已儲存的代理程式。如果您的應用程式會在每次要求中提供模型、指示和工具，便可直接呼叫 Responses API。請將此選項與已儲存的提示代理程式區分開來：代理程式定義位於您的應用程式，而不是版本化的 Foundry 代理程式資源中。
+
+> [!NOTE]
+> Foundry 宣告式工作流程 (預覽) 已於 2026 年 12 月 1 日停用。請改用 Microsoft Agent Framework 進行以程式碼為本的協調。此停用安排不影響託管代理程式中的以程式碼為本協調。請參閱 [工作流程遷移指南](https://learn.microsoft.com/azure/foundry/how-to/develop/vs-code-agents-workflow-low-code).
+
+### Microsoft Copilot harness——一種執行階段，而非新的代理程式類型
+
+Harness 是模型周邊的引擎，負責執行代理程式循環。 **Microsoft Copilot harness (預覽)** 會在執行階段決定下一步、呼叫工具、套用技能、在沙盒中處理檔案，並將工作委派給子代理程式。Microsoft 負責執行這個循環和沙盒；您則提供知識、技能和工具。
+
+**在 Foundry 中 (公開預覽版)**, 於 2026 年 10 月 28 日公布的 harness，是提示代理程式的一種可選執行階段。您的資源仍然是提示代理程式，而且仍透過 Responses API 呼叫。選擇此執行階段不會令您的代理程式變成託管代理程式。
+
+它加入內置檔案系統、殼層、網頁擷取和子代理程式工具，以及受支援的 MCP 工具和以資料夾封裝、可重複使用的技能，當中包含 `SKILL.md`。每個對話都有獨立的沙盒工作區。將這個概念與 [第 12 課的脈絡工程](../12-context-engineering/README.md)連繫起來：技能可為代理程式提供可重複使用的程序和相關脈絡，協助它完成工作。
+
+**在 Copilot Studio 中 (預覽)**, harness 是標準 harness 的替代方案。您可以用自然語言描述代理程式，而不是編寫明確的對話主題。技能取代提示工具，hook 取代主題，並內置程式碼解譯器。記憶 (預覽) 會加入先前互動的脈絡；如要了解相關記憶概念，請參閱 [第 13 課](../13-agent-memory/README.md) 。建置、測試、評估和使用這些代理程式，可能會按用量計費，並消耗 Copilot Credits。
+
+選擇前請先確認預覽版的限制。在 Foundry 中，只能在建立代理程式時選取 harness；之後無法切換現有代理程式，而且不支援自備模型。在 Copilot Studio 中，您同樣要在建立時選擇，但目前文件支援從標準 harness 代理程式建立由 harness 驅動的代理程式；不支援轉回。不要假設兩個平台的遷移選項相同。Microsoft 不建議在正式環境工作負載中使用 Foundry harness 預覽版。
+
+### 我應該選哪一種？
+
+> 問：我的代理程式要在 Teams 或 Outlook 中使用，而且我想由 Microsoft 負責所有工作。
+>
+> 答：選擇使用 Microsoft 365 Copilot 引擎的宣告式代理程式。
+
+> 問：我想在 Azure 中以最快方式取得受管治的代理程式。
+>
+> 答：先使用 Foundry 提示代理程式。
+
+> 問：我的提示代理程式需要執行多步驟的檔案、工具和技能操作，而且我可以接受預覽版。
+>
+> 答：考慮使用搭配 Microsoft Copilot harness 的提示代理程式 (預覽).
+
+> 問：我需要自己的框架、狀態、中介軟件或多代理程式協調。
+>
+> 答：選擇 Foundry 託管代理程式。
+
+> 問：我需要自己的模型和協調，但使用者會在 Microsoft 365 Copilot 中使用代理程式。
+>
+> 答：選擇自訂引擎代理程式。
+
+經驗法則： **想由 Microsoft 負責代理程式的「大腦」？選擇宣告式或提示代理程式。需要自行掌控「大腦」？選擇自訂引擎或託管代理程式.** 此處的「大腦」指協調，而不只是選擇模型。
+
+### 知識檢查
+
+**1. Microsoft Copilot harness 是新的代理程式類型嗎?**
+
+<details>
+<summary>答案</summary>
+
+不是。這是執行階段選項；Foundry 提示代理程式仍然是提示代理程式。
+</details>
+
+**2. 哪種 Foundry 代理程式類型可部署 Microsoft Agent Framework 程式碼?**
+
+<details>
+<summary>答案</summary>
+
+託管代理程式。
+</details>
+
+**3. 哪種 Microsoft 365 代理程式類型使用 Copilot 自有的協調器?**
+
+<details>
+<summary>答案</summary>
+
+宣告式代理程式。
+</details>
+
+## 我可以直接整合現有的 Azure 生態系統工具，還是需要獨立方案？
+
+答案是可以，您可以直接整合現有的 Azure 生態系統工具，尤其是使用 Microsoft Foundry Agent Service，因為它旨在與其他 Azure 服務無縫協作。例如，您可以整合 Bing、Azure AI Search 和 Azure Functions。它亦與 Microsoft Foundry 深度整合。
+
+Microsoft Agent Framework 亦可透過 `FoundryChatClient` 和 Azure identity 與 Azure 服務整合，讓您可以直接從代理程式工具呼叫 Azure 服務。
+
+## 程式碼範例
+
+如要使用 Foundry 筆記本，請完成 [課程設定和登入檢查](../00-course-setup/README.md#verify-your-setup)。獨立的 Azure OpenAI 筆記本會直接呼叫模型；在該處成功執行，並不能確認您是否有權存取 Foundry 專案。
+
+- 入口網站練習： [在 Microsoft Foundry 中建立代理程式](./azure-ai-foundry-agent-creation.md)
+- Python： [Agent Framework (Microsoft Foundry)](./code_samples/02-python-agent-framework.ipynb)
+- Python： [建立並呼叫搭配 Copilot harness 的 Foundry 提示代理程式 (預覽)](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py)
+- Python： [部署託管的 Agent Framework 代理程式](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic)
+- Python： [Agent Framework (Azure OpenAI Responses API)](./code_samples/02-python-agent-framework-azure-openai.ipynb)
+- .NET： [Agent Framework](./code_samples/02-dotnet-agent-framework.md)
+
+## 對 AI 代理程式框架還有更多疑問？
+
+加入 [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) 與其他學員交流、參加答疑時段，並獲得 AI 代理程式問題的解答。
 
 ## 參考資料
 
-- <a href="https://techcommunity.microsoft.com/blog/azure-ai-services-blog/introducing-azure-ai-agent-service/4298357" target="_blank">Azure Agent 服務</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/responses" target="_blank">Microsoft Agent Framework - Azure OpenAI 回應</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Azure AI Agent 服務</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework 概覽</a>
+- <a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agents-overview" target="_blank">比較 Microsoft 365 Copilot 宣告式代理程式與自訂引擎代理程式</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service 概覽</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents" target="_blank">Microsoft Foundry 中的提示代理程式</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent" target="_blank">部署託管代理程式</a>
+- <a href="https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic" target="_blank">Microsoft Agent Framework 託管代理程式範例</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness" target="_blank">在提示代理程式中使用 Microsoft Copilot harness (預覽)</a>
+- <a href="https://devblogs.microsoft.com/foundry/microsoft-copilot-harness-in-foundry/" target="_blank">Microsoft Copilot harness 在 Foundry 中的公告 (2026 年 10 月 28 日)</a>
+- <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview" target="_blank">Copilot Studio 中的 Microsoft Copilot harness (預覽)</a>
 
 ## 上一課
 
-[AI 代理與使用案例簡介](../01-intro-to-ai-agents/README.md)
+[AI 代理程式簡介及代理程式使用案例](../01-intro-to-ai-agents/README.md)
 
 ## 下一課
 
-[理解 Agentic 設計模式](../03-agentic-design-patterns/README.md)
+[了解代理式設計模式](../03-agentic-design-patterns/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-免責聲明：
-本文件已使用 AI 翻譯服務 Co-op Translator（https://github.com/Azure/co-op-translator）進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始語言版本應視為具權威性的來源。對於重要資訊，建議採用專業人工翻譯。因使用本翻譯而引起的任何誤解或曲解，我們概不負責。
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

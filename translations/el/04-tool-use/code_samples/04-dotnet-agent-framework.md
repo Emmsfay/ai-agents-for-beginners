@@ -1,41 +1,41 @@
-# 🛠️ Προχωρημένη Χρήση Εργαλείων με Μοντέλα GitHub (.NET)
+# 🛠️ Προηγμένη χρήση εργαλείων με το Microsoft Foundry (Responses API) (.NET)
 
-## 📋 Στόχοι Μάθησης
+## 📋 Μαθησιακοί στόχοι
 
-Αυτό το σημειωματάριο παρουσιάζει πρότυπα ενσωμάτωσης εργαλείων επιχειρηματικής κλάσης χρησιμοποιώντας το Microsoft Agent Framework σε .NET με Μοντέλα GitHub. Θα μάθετε να δημιουργείτε εξελιγμένους πράκτορες με πολλαπλά εξειδικευμένα εργαλεία, αξιοποιώντας την ισχυρή τυποποίηση της C# και τις δυνατότητες επιχειρηματικής κλάσης του .NET.
+Αυτό το notebook παρουσιάζει μοτίβα ενσωμάτωσης εργαλείων εταιρικού επιπέδου χρησιμοποιώντας το Microsoft Agent Framework σε .NET με το Microsoft Foundry (Responses API). Θα μάθετε να δημιουργείτε εξελιγμένους πράκτορες με πολλά εξειδικευμένα εργαλεία, αξιοποιώντας την ισχυρή τυποποίηση της C# και τις δυνατότητες του .NET για εταιρική χρήση.
 
-### Προχωρημένες Δυνατότητες Εργαλείων που θα Κατακτήσετε
+### Προηγμένες δυνατότητες εργαλείων που θα κατακτήσετε
 
-- 🔧 **Αρχιτεκτονική Πολλαπλών Εργαλείων**: Δημιουργία πρακτόρων με πολλαπλές εξειδικευμένες δυνατότητες
-- 🎯 **Εκτέλεση Εργαλείων με Ασφάλεια Τύπου**: Αξιοποίηση της επαλήθευσης χρόνου μεταγλώττισης της C#
-- 📊 **Πρότυπα Εργαλείων Επιχειρηματικής Κλάσης**: Σχεδιασμός εργαλείων έτοιμων για παραγωγή και διαχείριση σφαλμάτων
-- 🔗 **Σύνθεση Εργαλείων**: Συνδυασμός εργαλείων για σύνθετες επιχειρηματικές ροές εργασίας
+- 🔧 **Αρχιτεκτονική πολλαπλών εργαλείων**: Δημιουργία πρακτόρων με πολλαπλές εξειδικευμένες δυνατότητες
+- 🎯 **Εκτέλεση εργαλείων με ασφάλεια τύπων**: Αξιοποίηση της επικύρωσης κατά τον χρόνο μεταγλώττισης της C#
+- 📊 **Μοτίβα εργαλείων για επιχειρήσεις**: Σχεδιασμός εργαλείων έτοιμων για παραγωγή και χειρισμός σφαλμάτων
+- 🔗 **Σύνθεση εργαλείων**: Συνδυασμός εργαλείων για σύνθετες επιχειρηματικές ροές εργασίας
 
-## 🎯 Οφέλη Αρχιτεκτονικής Εργαλείων .NET
+## 🎯 Πλεονεκτήματα αρχιτεκτονικής εργαλείων .NET
 
-### Χαρακτηριστικά Εργαλείων Επιχειρηματικής Κλάσης
+### Δυνατότητες εργαλείων για επιχειρήσεις
 
-- **Επαλήθευση Χρόνου Μεταγλώττισης**: Η ισχυρή τυποποίηση εξασφαλίζει την ορθότητα των παραμέτρων εργαλείων
-- **Εισαγωγή Εξαρτήσεων**: Ενσωμάτωση IoC container για διαχείριση εργαλείων
-- **Πρότυπα Async/Await**: Εκτέλεση εργαλείων χωρίς αποκλεισμό με σωστή διαχείριση πόρων
-- **Δομημένη Καταγραφή**: Ενσωματωμένη καταγραφή για παρακολούθηση εκτέλεσης εργαλείων
+- **Επικύρωση κατά τον χρόνο μεταγλώττισης**: Η ισχυρή τυποποίηση διασφαλίζει την ορθότητα των παραμέτρων των εργαλείων
+- **Εισαγωγή εξαρτήσεων**: Ενσωμάτωση κοντέινερ IoC για τη διαχείριση εργαλείων
+- **Μοτίβα Async/Await**: Μη αποκλειστική εκτέλεση εργαλείων με κατάλληλη διαχείριση πόρων
+- **Δομημένη καταγραφή**: Ενσωματωμένη ενσωμάτωση καταγραφής για την παρακολούθηση της εκτέλεσης εργαλείων
 
-### Πρότυπα Έτοιμα για Παραγωγή
+### Μοτίβα έτοιμα για παραγωγή
 
-- **Διαχείριση Εξαιρέσεων**: Ολοκληρωμένη διαχείριση σφαλμάτων με τυποποιημένες εξαιρέσεις
-- **Διαχείριση Πόρων**: Σωστά πρότυπα διάθεσης και διαχείρισης μνήμης
-- **Παρακολούθηση Απόδοσης**: Ενσωματωμένες μετρήσεις και μετρητές απόδοσης
-- **Διαχείριση Ρυθμίσεων**: Τυποποιημένη διαμόρφωση με επαλήθευση
+- **Χειρισμός εξαιρέσεων**: Ολοκληρωμένη διαχείριση σφαλμάτων με εξαιρέσεις με καθορισμένους τύπους
+- **Διαχείριση πόρων**: Κατάλληλα μοτίβα αποδέσμευσης και διαχείριση μνήμης
+- **Παρακολούθηση επιδόσεων**: Ενσωματωμένες μετρικές και μετρητές επιδόσεων
+- **Διαχείριση ρυθμίσεων**: Ασφαλής ως προς τους τύπους διαμόρφωση με επικύρωση
 
-## 🔧 Τεχνική Αρχιτεκτονική
+## 🔧 Τεχνική αρχιτεκτονική
 
-### Βασικά Στοιχεία Εργαλείων .NET
+### Βασικά στοιχεία εργαλείων .NET
 
-- **Microsoft.Extensions.AI**: Ενιαίο επίπεδο αφαίρεσης εργαλείων
-- **Microsoft.Agents.AI**: Οργάνωση εργαλείων επιχειρηματικής κλάσης
-- **Ενσωμάτωση Μοντέλων GitHub**: Πελάτης API υψηλής απόδοσης με pooling συνδέσεων
+- **Microsoft.Extensions.AI**: Ενοποιημένο επίπεδο αφαίρεσης εργαλείων
+- **Microsoft.Agents.AI**: Ενορχήστρωση εργαλείων εταιρικού επιπέδου
+- **Microsoft Foundry (Responses API)**: Πελάτης API υψηλών επιδόσεων με συγκέντρωση συνδέσεων
 
-### Αγωγός Εκτέλεσης Εργαλείων
+### Αγωγός εκτέλεσης εργαλείων
 
 ```mermaid
 graph LR
@@ -50,55 +50,60 @@ graph LR
     G --> H[Response]
 ```
 
-## 🛠️ Κατηγορίες & Πρότυπα Εργαλείων
+## 🛠️ Κατηγορίες και μοτίβα εργαλείων
 
-### 1. **Εργαλεία Επεξεργασίας Δεδομένων**
+### 1. **Εργαλεία επεξεργασίας δεδομένων**
 
-- **Επαλήθευση Εισόδου**: Ισχυρή τυποποίηση με σχολιασμούς δεδομένων
-- **Λειτουργίες Μετασχηματισμού**: Τυποποιημένη μετατροπή και μορφοποίηση δεδομένων
-- **Επιχειρηματική Λογική**: Εργαλεία υπολογισμού και ανάλυσης ειδικά για τον τομέα
-- **Μορφοποίηση Εξόδου**: Δημιουργία δομημένων απαντήσεων
+- **Επικύρωση εισόδου**: Ισχυρή τυποποίηση με σχολιασμούς δεδομένων
+- **Λειτουργίες μετασχηματισμού**: Μετατροπή και μορφοποίηση δεδομένων με ασφάλεια τύπων
+- **Επιχειρηματική λογική**: Εργαλεία υπολογισμού και ανάλυσης ειδικά για τον εκάστοτε τομέα
+- **Μορφοποίηση εξόδου**: Δημιουργία δομημένων απαντήσεων
 
-### 2. **Εργαλεία Ενσωμάτωσης**
+### 2. **Εργαλεία ενσωμάτωσης** 
 
-- **Συνδέσεις API**: Ενσωμάτωση υπηρεσιών RESTful με HttpClient
-- **Εργαλεία Βάσεων Δεδομένων**: Ενσωμάτωση Entity Framework για πρόσβαση σε δεδομένα
-- **Λειτουργίες Αρχείων**: Ασφαλείς λειτουργίες συστήματος αρχείων με επαλήθευση
-- **Εξωτερικές Υπηρεσίες**: Πρότυπα ενσωμάτωσης τρίτων υπηρεσιών
+- **Συνδέσεις API**: Ενσωμάτωση υπηρεσιών RESTful με το HttpClient
+- **Εργαλεία βάσεων δεδομένων**: Ενσωμάτωση του Entity Framework για πρόσβαση σε δεδομένα
+- **Λειτουργίες αρχείων**: Ασφαλείς λειτουργίες συστήματος αρχείων με επικύρωση
+- **Εξωτερικές υπηρεσίες**: Μοτίβα ενσωμάτωσης υπηρεσιών τρίτων
 
-### 3. **Εργαλεία Βοηθητικά**
+### 3. **Βοηθητικά εργαλεία**
 
-- **Επεξεργασία Κειμένου**: Χειρισμός και μορφοποίηση συμβολοσειρών
-- **Λειτουργίες Ημερομηνίας/Ώρας**: Υπολογισμοί ημερομηνίας/ώρας με πολιτισμική ευαισθησία
-- **Μαθηματικά Εργαλεία**: Ακριβείς υπολογισμοί και στατιστικές λειτουργίες
-- **Εργαλεία Επαλήθευσης**: Επαλήθευση επιχειρηματικών κανόνων και δεδομένων
+- **Επεξεργασία κειμένου**: Βοηθητικά εργαλεία χειρισμού και μορφοποίησης συμβολοσειρών
+- **Λειτουργίες ημερομηνίας/ώρας**: Υπολογισμοί ημερομηνίας/ώρας με επίγνωση των πολιτισμικών ρυθμίσεων
+- **Μαθηματικά εργαλεία**: Υπολογισμοί ακριβείας και στατιστικές λειτουργίες
+- **Εργαλεία επικύρωσης**: Επικύρωση επιχειρηματικών κανόνων και επαλήθευση δεδομένων
 
-Έτοιμοι να δημιουργήσετε πράκτορες επιχειρηματικής κλάσης με ισχυρές, τυποποιημένες δυνατότητες εργαλείων σε .NET; Ας σχεδιάσουμε επαγγελματικές λύσεις! 🏢⚡
+Είστε έτοιμοι να δημιουργήσετε πράκτορες εταιρικού επιπέδου με ισχυρές δυνατότητες εργαλείων με ασφάλεια τύπων σε .NET; Ας σχεδιάσουμε μερικές λύσεις επαγγελματικού επιπέδου! 🏢⚡
 
 ## 🚀 Ξεκινώντας
 
+Οι πράκτορες σε αυτό το δείγμα εκτελούνται εντός διεργασίας. Καλούν το Responses API του project για την εξαγωγή συμπερασμάτων από το μοντέλο· δεν είναι εκδόσεις πρακτόρων καταχωρισμένες στο Foundry. Τα καρφιτσωμένα πακέτα SDK χαρακτηρίζουν ορισμένους τύπους Responses και εργαλείων ως πειραματικούς· τα παραδείγματα αποδέχονται ρητά αυτές τις διαγνωστικές ειδοποιήσεις.
+
 ### Προαπαιτούμενα
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) ή νεότερο
-- [GitHub Models API access token](https://docs.github.com/github-models/github-models-at-scale/using-your-own-api-keys-in-github-models)
+- [SDK .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) ή νεότερο
+- Μια [συνδρομή Azure](https://azure.microsoft.com/free/) με project Microsoft Foundry και ανάπτυξη μοντέλου που υποστηρίζει το Responses API
+- Το [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — συνδεθείτε με το `az login`
 
-### Απαιτούμενες Μεταβλητές Περιβάλλοντος
+### Απαιτούμενες μεταβλητές περιβάλλοντος
 
 ```bash
 # zsh/bash
-export GH_TOKEN=<your_github_token>
-export GH_ENDPOINT=https://models.github.ai/inference
-export GH_MODEL_ID=openai/gpt-5-mini
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ```powershell
 # PowerShell
-$env:GH_TOKEN = "<your_github_token>"
-$env:GH_ENDPOINT = "https://models.github.ai/inference"
-$env:GH_MODEL_ID = "openai/gpt-5-mini"
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
-### Παράδειγμα Κώδικα
+### Δείγμα κώδικα
 
 Για να εκτελέσετε το παράδειγμα κώδικα,
 
@@ -114,140 +119,11 @@ chmod +x ./04-dotnet-agent-framework.cs
 dotnet run ./04-dotnet-agent-framework.cs
 ```
 
-Δείτε το [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) για τον πλήρη κώδικα.
-
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-
-using System.ClientModel;
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using OpenAI;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Extract configuration from environment variables
-// Retrieve the GitHub Models API endpoint, defaults to https://models.github.ai/inference if not specified
-// Retrieve the model ID, defaults to openai/gpt-5-mini if not specified
-// Retrieve the GitHub token for authentication, throws exception if not specified
-var github_endpoint = Environment.GetEnvironmentVariable("GH_ENDPOINT") ?? "https://models.github.ai/inference";
-var github_model_id = Environment.GetEnvironmentVariable("GH_MODEL_ID") ?? "openai/gpt-5-mini";
-var github_token = Environment.GetEnvironmentVariable("GH_TOKEN") ?? throw new InvalidOperationException("GH_TOKEN is not set.");
-
-// Configure OpenAI Client Options
-// Create configuration options to point to GitHub Models endpoint
-// This redirects OpenAI client calls to GitHub's model inference service
-var openAIOptions = new OpenAIClientOptions()
-{
-    Endpoint = new Uri(github_endpoint)
-};
-
-// Initialize OpenAI Client with GitHub Models Configuration
-// Create OpenAI client using GitHub token for authentication
-// Configure it to use GitHub Models endpoint instead of OpenAI directly
-var openAIClient = new OpenAIClient(new ApiKeyCredential(github_token), openAIOptions);
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Initialize complete agent pipeline: OpenAI client → Chat client → AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = openAIClient
-    .GetChatClient(github_model_id)
-    .CreateAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Thread for Context Management
-// Initialize a new conversation thread to maintain context across multiple interactions
-// Threads enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-AgentThread thread = agent.GetNewThread();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the thread parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation threads and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
+Ανατρέξτε στο [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) για τον πλήρη κώδικα.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Αποποίηση ευθυνών**:  
-Αυτό το έγγραφο έχει μεταφραστεί χρησιμοποιώντας την υπηρεσία αυτόματης μετάφρασης [Co-op Translator](https://github.com/Azure/co-op-translator). Παρόλο που καταβάλλουμε προσπάθειες για ακρίβεια, παρακαλούμε να έχετε υπόψη ότι οι αυτόματες μεταφράσεις ενδέχεται να περιέχουν λάθη ή ανακρίβειες. Το πρωτότυπο έγγραφο στη μητρική του γλώσσα θα πρέπει να θεωρείται η αυθεντική πηγή. Για κρίσιμες πληροφορίες, συνιστάται επαγγελματική ανθρώπινη μετάφραση. Δεν φέρουμε ευθύνη για τυχόν παρεξηγήσεις ή εσφαλμένες ερμηνείες που προκύπτουν από τη χρήση αυτής της μετάφρασης.
+**Αποποίηση ευθυνών**:
+Αυτό το έγγραφο έχει μεταφραστεί χρησιμοποιώντας την υπηρεσία μετάφρασης με τεχνητή νοημοσύνη [Co-op Translator](https://github.com/Azure/co-op-translator). Ενώ επιδιώκουμε την ακρίβεια, παρακαλούμε να έχετε υπόψη ότι οι αυτοματοποιημένες μεταφράσεις ενδέχεται να περιέχουν λάθη ή ανακρίβειες. Το πρωτότυπο έγγραφο στη μητρική του γλώσσα πρέπει να θεωρείται η αυθεντική πηγή. Για κρίσιμες πληροφορίες, συνιστάται επαγγελματική ανθρώπινη μετάφραση. Δεν φέρουμε ευθύνη για τυχόν παρεξηγήσεις ή λανθασμένες ερμηνείες που προκύπτουν από τη χρήση αυτής της μετάφρασης.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

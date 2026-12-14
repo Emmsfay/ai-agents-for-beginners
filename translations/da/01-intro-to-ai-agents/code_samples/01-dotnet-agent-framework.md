@@ -1,38 +1,38 @@
-# 🌍 AI Rejseagent med Microsoft Agent Framework (.NET)
+# 🌍 AI-rejseagent med Microsoft Agent Framework (.NET)
 
-## 📋 Scenarieoversigt
+## 📋 Oversigt over scenariet
 
-Dette eksempel viser, hvordan man opbygger en intelligent rejseplanlægningsagent ved hjælp af Microsoft Agent Framework for .NET. Agenten kan automatisk generere personlige dagsrejseplaner for tilfældige destinationer rundt om i verden.
+Dette eksempel viser, hvordan man bygger en intelligent rejseplanlægningsagent ved hjælp af Microsoft Agent Framework til .NET. Agenten kan automatisk generere personlige dagsrejseplaner for tilfældige destinationer rundt om i verden.
 
-### Nøglefunktioner:
+### Vigtigste funktioner:
 
-- 🎲 **Tilfældig destinationsvalg**: Bruger et specialværktøj til at vælge feriesteder
-- 🗺️ **Intelligent rejseplanlægning**: Skaber detaljerede dagsplaner
-- 🔄 **Streaming i realtid**: Understøtter både øjeblikkelige og streamede svar
-- 🛠️ **Integration af specialværktøj**: Viser, hvordan man udvider agentens funktioner
+- 🎲 **Valg af tilfældig destination**: Bruger et brugerdefineret værktøj til at vælge feriesteder
+- 🗺️ **Intelligent rejseplanlægning**: Opretter detaljerede rejseplaner dag for dag
+- 🔄 **Streaming i realtid**: Understøtter både øjeblikkelige svar og streaming-svar
+- 🛠️ **Integration af brugerdefinerede værktøjer**: Viser, hvordan agentens funktioner kan udvides
 
 ## 🔧 Teknisk arkitektur
 
-### Kerne-teknologier
+### Kerneteknologier
 
-- **Microsoft Agent Framework**: Seneste .NET-implementering til udvikling af AI-agenter
-- **GitHub Models Integration**: Bruger GitHubs AI-model inferenstjeneste
-- **OpenAI API-kompatibilitet**: Udnytter OpenAI-klientbiblioteker med brugerdefinerede endpoints
-- **Sikker konfiguration**: Miljøbaseret API-nøglehåndtering
+- **Microsoft Agent Framework**: Den nyeste .NET-implementering til udvikling af AI-agenter
+- **Microsoft Foundry (Responses API)**: Bruger Microsoft Foundry Responses API til modelinferens
+- **Azure Identity**: Sikker logon via `AzureCliCredential` (`az login`)
+- **Sikker konfiguration**: Miljøbaseret administration af slutpunkter
 
-### Centrale komponenter
+### Vigtige komponenter
 
-1. **AIAgent**: Den primære agentorkestrator, der håndterer samtaleflow
-2. **Specialværktøjer**: `GetRandomDestination()`-funktionen tilgængelig for agenten
-3. **Chatklient**: GitHub Models-baseret samtalegrænseflade
-4. **Streaming-understøttelse**: Evne til at generere svar i realtid
+1. **AIAgent**: Agentens hovedorkestrator, der håndterer samtaleflowet
+2. **Brugerdefinerede værktøjer**: Funktionen `GetRandomDestination()`, som er tilgængelig for agenten
+3. **Responses Client**: Samtalegrænseflade baseret på Microsoft Foundry Responses
+4. **Understøttelse af streaming**: Funktioner til generering af svar i realtid
 
 ### Integrationsmønster
 
 ```mermaid
 graph LR
     A[User Request] --> B[AI Agent]
-    B --> C[GitHub Models API]
+    B --> C[Microsoft Foundry (Responses API)]
     B --> D[GetRandomDestination Tool]
     C --> E[Travel Itinerary]
     D --> E
@@ -40,30 +40,35 @@ graph LR
 
 ## 🚀 Kom godt i gang
 
+Agenterne i dette eksempel kører i processen. De bruger projektets Responses API til modelinferens; de er ikke registrerede agentversioner i Foundry. De fastlåste SDK-pakker markerer nogle Responses- og værktøjstyper som eksperimentelle; eksemplerne tilvælger udtrykkeligt disse diagnostiske meddelelser.
+
 ### Forudsætninger
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) eller nyere
-- [GitHub Models API adgangstoken](https://docs.github.com/github-models/github-models-at-scale/using-your-own-api-keys-in-github-models)
+- Et [Azure-abonnement](https://azure.microsoft.com/free/) med et Microsoft Foundry-projekt og en modelinstallation, der understøtter Responses
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — log på med `az login`
 
 ### Påkrævede miljøvariabler
 
 ```bash
 # zsh/bash
-export GH_TOKEN=<your_github_token>
-export GH_ENDPOINT=https://models.github.ai/inference
-export GH_MODEL_ID=openai/gpt-5-mini
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ```powershell
 # PowerShell
-$env:GH_TOKEN = "<your_github_token>"
-$env:GH_ENDPOINT = "https://models.github.ai/inference"
-$env:GH_MODEL_ID = "openai/gpt-5-mini"
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ### Eksempelkode
 
-For at køre kodeeksemplet,
+Sådan køres kodeeksemplet:
 
 ```bash
 # zsh/bash
@@ -71,7 +76,7 @@ chmod +x ./01-dotnet-agent-framework.cs
 ./01-dotnet-agent-framework.cs
 ```
 
-Eller ved hjælp af dotnet CLI:
+Eller med dotnet CLI:
 
 ```bash
 dotnet run ./01-dotnet-agent-framework.cs
@@ -79,110 +84,23 @@ dotnet run ./01-dotnet-agent-framework.cs
 
 Se [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) for den komplette kode.
 
-```csharp
-#!/usr/bin/dotnet run
+## 🎓 Vigtigste pointer
 
-#:package Microsoft.Extensions.AI@9.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-
-using System.ClientModel;
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using OpenAI;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Extract configuration from environment variables
-// Retrieve the GitHub Models API endpoint, defaults to https://models.github.ai/inference if not specified
-// Retrieve the model ID, defaults to openai/gpt-5-mini if not specified
-// Retrieve the GitHub token for authentication, throws exception if not specified
-var github_endpoint = Environment.GetEnvironmentVariable("GH_ENDPOINT") ?? "https://models.github.ai/inference";
-var github_model_id = Environment.GetEnvironmentVariable("GH_MODEL_ID") ?? "openai/gpt-5-mini";
-var github_token = Environment.GetEnvironmentVariable("GH_TOKEN") ?? throw new InvalidOperationException("GH_TOKEN is not set.");
-
-// Configure OpenAI Client Options
-// Create configuration options to point to GitHub Models endpoint
-// This redirects OpenAI client calls to GitHub's model inference service
-var openAIOptions = new OpenAIClientOptions()
-{
-    Endpoint = new Uri(github_endpoint)
-};
-
-// Initialize OpenAI Client with GitHub Models Configuration
-// Create OpenAI client using GitHub token for authentication
-// Configure it to use GitHub Models endpoint instead of OpenAI directly
-var openAIClient = new OpenAIClient(new ApiKeyCredential(github_token), openAIOptions);
-
-// Create AI Agent with Travel Planning Capabilities
-// Initialize OpenAI client, get chat client for specified model, and create AI agent
-// Configure agent with travel planning instructions and random destination tool
-// The agent can now plan trips using the GetRandomDestination function
-AIAgent agent = openAIClient
-    .GetChatClient(github_model_id)
-    .CreateAIAgent(
-        instructions: "You are a helpful AI Agent that can help plan vacations for customers at random destinations",
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Execute Agent: Plan a Day Trip
-// Run the agent with streaming enabled for real-time response display
-// Shows the agent's thinking and response as it generates the content
-// Provides better user experience with immediate feedback
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip"))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
-
-## 🎓 Vigtige pointer
-
-1. **Agentarkitektur**: Microsoft Agent Framework giver en ren, type-sikker tilgang til at bygge AI-agenter i .NET
-2. **Værktøjsintegration**: Funktioner dekoreret med `[Description]` attributter bliver tilgængelige værktøjer for agenten
-3. **Konfigurationshåndtering**: Miljøvariabler og sikker håndtering af legitimationsoplysninger følger .NET bedste praksis
-4. **OpenAI-kompatibilitet**: GitHub Models integration fungerer problemfrit via OpenAI-kompatible API'er
+1. **Agentarkitektur**: Microsoft Agent Framework giver en enkel, typesikker tilgang til at bygge AI-agenter i .NET
+2. **Værktøjsintegration**: Funktioner med attributten `[Description]` bliver tilgængelige værktøjer for agenten
+3. **Konfigurationsstyring**: Miljøvariabler og sikker håndtering af legitimationsoplysninger følger bedste praksis for .NET
+4. **Microsoft Foundry Responses API**: Agenten bruger Microsoft Foundry Responses API via Azure.AI.Projects SDK
 
 ## 🔗 Yderligere ressourcer
 
-- [Microsoft Agent Framework Dokumentation](https://learn.microsoft.com/agent-framework)
-- [GitHub Models Marketplace](https://github.com/marketplace?type=models)
+- [Dokumentation til Microsoft Agent Framework](https://learn.microsoft.com/agent-framework)
+- [Microsoft Foundry SDK'er](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [.NET Single File Apps](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [.NET-apps med én fil](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal det bemærkes, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi er ikke ansvarlige for eventuelle misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

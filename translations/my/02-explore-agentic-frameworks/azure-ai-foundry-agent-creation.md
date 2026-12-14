@@ -1,108 +1,68 @@
-# Azure AI Agent Service ဖွံ့ဖြိုးတိုးတက်မှု
+# Microsoft Foundry တွင် အေးဂျင့်တစ်ခု ဖန်တီးခြင်း
 
-ဒီလေ့ကျင့်ခန်းမှာတော့ [Microsoft Foundry portal](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst) ရှိ Azure AI Agent ဝန်ဆောင်မှုကိရိယာတွေကို အသုံးပြုပြီး ရထားခရီးစာရင်းသွင်းမှုအတွက် agent တစ်ခု ဖန်တီးမှာဖြစ်ပါတယ်။ agent ဟာ အသုံးပြုသူတွေနဲ့ ဆက်သွယ်ပေးနိုင်ပြီး ရထားခရီးစဉ်အကြောင်း အချက်အလက်များ ပံ့ပိုးပေးနိုင်မှာ ဖြစ်ပါတယ်။
+ဤလေ့ကျင့်ခန်းတွင် Microsoft Foundry ပရောဂျက်တစ်ခု၌ ပရောမ့်အေးဂျင့်တစ်ခု ဖန်တီးပြီး စိတ်ကူးယဉ်လေယာဉ်ခရီးစဉ်အချက်အလက်များဖြင့် စမ်းသပ်ပါမည်။ Foundry သည် မော်ဒယ်ဗားရှင်းတစ်ခု၊ ညွှန်ကြားချက်များနှင့် ကိရိယာများကို သိမ်းဆည်းပြီး၊ ၎င်းကို ခေါ်သုံးသည့်အခါ ပရောမ့်အေးဂျင့် လုပ်ဆောင်မှုစက်ဝန်းကို လုပ်ဆောင်ပါသည်။ ဤလေ့ကျင့်ခန်းသည် တကယ့်လေကြောင်းလိုင်းတစ်ခုနှင့် ချိတ်ဆက်ခြင်း သို့မဟုတ် လေယာဉ်ခရီးစဉ်များ ကြိုတင်မှာယူခြင်း မပြုပါ။
 
-## မလိုအပ်ချက်များ
+## ကြိုတင်လိုအပ်ချက်များ
 
-ဒီလေ့ကျင့်ခန်းကိုပြီးမြောက်ဖို့အတွက် အောက်ပါအရာတွေ လိုအပ်ပါသည်။
-1. လှုပ်ရှားနေတဲ့ subscription ပါ အဇူးအကောင့်တစ်ခု။ [အခမဲ့အကောင့်ဖန်တီးရန်](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst)
-2. Microsoft Foundry hub ဖန်တီးခွင့်ရှိရမည် (သို့) သင့်အတွက် ဖန်တီးပေးထားရမည်။
-    - သင့်အခန်းကဏ္ဍမှာ Contributor (ပါဝင်သူ) သို့မဟုတ် Owner (ပိုင်ရှင်) ဖြစ်လျှင် ဒီလမ်းညွှန်ချက်တွေကို လိုက်နာနိုင်သည်။
+- Azure စာရင်းသွင်းမှုတစ်ခုနှင့် ချတ်မော်ဒယ်တစ်ခုကို တပ်ဖြန့်ထားသော Microsoft Foundry ပရောဂျက်တစ်ခု။
+- ပရောဂျက်တွင် **Foundry User** အခန်းကဏ္ဍ။ အကောင့်ဝင်ပြီး ဝင်ရောက်ခွင့်ကို အတည်ပြုရန် [သင်တန်းတပ်ဆင်ခြင်း](../00-course-setup/README.md) ကို လိုက်နာပါ။
+- သင့်ပရောဂျက်၏ ဒေသတွင် ရရှိနိုင်သော မော်ဒယ်တပ်ဖြန့်မှုတစ်ခု။ မော်ဒယ်ခေါ်ဆိုမှုများအတွက် ကုန်ကျစရိတ်များ ကျသင့်နိုင်ပါသည်။
 
-## Microsoft Foundry hub ဖန်တီးခြင်း
+## ပရောမ့်အေးဂျင့်တစ်ခု ဖန်တီးခြင်း
 
-> **မှတ်ချက်**: Microsoft Foundry ကို ယခင်က Azure AI Studio လို့လည်း ခေါ်ကြသည်။
+1. [Microsoft Foundry](https://ai.azure.com) ကိုဖွင့်ပြီး သင့်ပရောဂျက်ကို ရွေးပါ။
+2. ပရောဂျက်ပင်မစာမျက်နှာရှိ **Build an agent** အောက်တွင် **Create an agent** ကို ရွေးပါ။
+3. `flight-assistant-demo` ကဲ့သို့ ထူးခြားသော အေးဂျင့်အမည်တစ်ခု ထည့်ပါ။
+4. တပ်ဖြန့်ထားသော မော်ဒယ်တစ်ခုကို ရွေးပါ။
+5. အောက်ပါကဲ့သို့ ညွှန်ကြားချက်များ ထည့်ပါ-
 
-1. Microsoft Foundry hub ကို ဖန်တီးရန် [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst) ဘလော့ဂ်ပို့စ်မှ ညွှန်ကြားချက်များကို လိုက်နာပါ။
-2. သင့်အစီအစဉ်ကို ဖန်တီးပြီးပါက ပြသနေသော အကြံပေးစာမျက်နှာများကိုပိတ်ပြီး Microsoft Foundry portal ရှိ အစီအစဉ် စာမျက်နှာကို ပြန်လည်သုံးသပ်ပါ၊ အောက်ပါပုံစံနှင့် ဆင်တူရှိပါလိမ့်မည် -
+   ```text
+   You are a helpful flight-information assistant for a fictional travel exercise.
+   Answer only from the fictional details below. Do not claim to search live schedules,
+   check seat availability, or book tickets.
 
-    ![Microsoft Foundry Project](../../../translated_images/my/azure-ai-foundry.88d0c35298348c2f.webp)
+   Fictional flight: Northstar 204, London to Paris, 10:30 departure.
+   ```
 
-## မော်ဒယ်တစ်ခု တပ်ဆင်ပါ
+6. အေးဂျင့်ကစားကွင်းကို ဖွင့်ရန် **Create** ကို ရွေးပါ။ အမှာပြုပါက အေးဂျင့်သတ်မှတ်ချက်ကို စစ်ဆေးပြီး သိမ်းဆည်းပါ။
 
-1. သင့်အစီအစဉ်၏ ဘေးဘက်က မီနူးတွင် **My assets** အပိုင်းတွင် **Models + endpoints** စာမျက်နှာကို ရွေးချယ်ပါ။
-2. **Models + endpoints** စာမျက်နှာတွင် **Model deployments** တက်ဘ်၌ **+ Deploy model** မီနူးတွင် **Deploy base model** ကိုရွေးချယ်ပါ။
-3. လိုအပ်သော `gpt-4o-mini` မော်ဒယ်ကို အထဲကနေ ရှာ၍ ရွေးချယ်ပြီး အတည်ပြုပါ။
+## အပြန်အလှန် ဆက်တိုက်ပြောဆိုမှုကို စမ်းသပ်ခြင်း
 
-    > **မှတ်ချက်**: TPM နည်းပါးစေခြင်းက Subscription ဖောက်သည် စွမ်းဆောင်ရည်ကို မကျော်လွန်စေဖို့ ကူညီပေးသည်။
+1. ဤသို့မေးပါ- `What time does Northstar 204 depart?`
+2. နောက်ဆက်တွဲမေးခွန်းတစ်ခု မေးပါ- `Which cities does it connect?`
+3. အေးဂျင့်သည် စိတ်ကူးယဉ်ညွှန်ကြားချက်များအပေါ် အခြေခံ၍ ဖြေကြားပြီး တူညီသောစကားဝိုင်းအတွင်း နောက်ဆက်တွဲမေးခွန်းကို နားလည်ကြောင်း အတည်ပြုပါ။
 
-    ![Model Deployed](../../../translated_images/my/model-deployment.3749c53fb81e18fd.webp)
+အေးဂျင့်တွင် အချိန်နှင့်တစ်ပြေးညီ လေယာဉ်ခရီးစဉ်ဒေတာ မရှိပါ။ ၎င်း၏အဖြေများသည် ညွှန်ကြားချက်များကို အခြေခံထားသော ပရောမ့်အေးဂျင့်တစ်ခု မည်သို့အလုပ်လုပ်သည်ကို ပြသခြင်းသာဖြစ်ပြီး ခရီးသွားလာရေးအချက်အလက် မဟုတ်ပါ။
 
-## Agent တစ်ခု ဖန်တီးပါ
+## Microsoft Copilot harness အစမ်းဗားရှင်းကို စမ်းကြည့်ခြင်း
 
-မော်ဒယ်တပ်ဆင်ပြီးဖြစ်ရင် agent တစ်ခု ဖန်တီးနိုင်ပြီ။ agent ဆိုတာ သုံးစွဲသူတွေနဲ့ ဆက်သွယ်နိုင်တဲ့ စကားပြော AI မော်ဒယ်တစ်ခုဖြစ်သည်။
+Microsoft Copilot harness သည် သီးခြားအေးဂျင့်အမျိုးအစားတစ်ခု မဟုတ်ဘဲ **ပရောမ့်အေးဂျင့်အသစ်တစ်ခု** အတွက် ရွေးချယ်နိုင်သော runtime တစ်ခုဖြစ်သည်။ ၎င်းကို ပေါ်တယ်တွင် စမ်းကြည့်ရန် အခြားပရောမ့်အေးဂျင့်တစ်ခု ဖန်တီးပြီး ဖန်တီးစဉ် **Use the Microsoft Copilot harness** ကို ရွေးပါ။ လက်ရှိအစမ်းဗားရှင်းတွင် ရှိပြီးသားအေးဂျင့်တစ်ခုကို ဤ runtime သို့ ပြောင်း၍မရပါ။
 
-1. သင့်အစီအစဉ်၏ ဘေးဘက် မီနူးတွင် **Build & Customize** အပိုင်း နေရာမှ **Agents** စာမျက်နှာကို ရွေးချယ်ပါ။
-2. **+ Create agent** ကို နှိပ်ပြီး agent အသစ် ဖန်တီးပါ။ **Agent Setup** စာမျက်နှာတွင် -
-    - agent အတွက် နာမည်တစ်ခုထည့်ပါ၊ ဥပမာ `FlightAgent`
-    - မကြာသေးမီက ဖန်တီးထားသော `gpt-4o-mini` မော်ဒယ်တပ်ဆင်မှု ရွေးချယ်ထားမရှိမဖြစ်
-    - **Instructions** ကို သင့် agent အတွက်လိုအပ်သလို ပရုံ့ ပြုလုပ်ပါ။ ဥပမာအောက်ပါအတိုင်း:
-    ```
-    You are FlightAgent, a virtual assistant specialized in handling flight-related queries. Your role includes assisting users with searching for flights, retrieving flight details, checking seat availability, and providing real-time flight status. Follow the instructions below to ensure clarity and effectiveness in your responses:
+ပရောဂျက်သည် ပံ့ပိုးပေးထားသော ဒေသတစ်ခုတွင် ရှိရမည်ဖြစ်ပြီး reasoning နှင့် tool calling ကို ပံ့ပိုးသော မော်ဒယ်တစ်ခု ရှိရပါမည်။ ဝန်ဆောင်မှုနှင့် အဖွဲ့အစည်းမူဝါဒများအရ ကန့်သတ်ထားနိုင်သော်လည်း အစမ်းဗားရှင်းတွင် သီးခြားခွဲထားသော workspace ကိရိယာများကို ပုံမှန်အားဖြင့် ဖွင့်ထားပါသည်။ စိတ်ကူးယဉ်ဒေတာဖြင့် စမ်းသပ်ပါ၊ [Copilot harness လမ်းညွှန်](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness) ရှိ အစမ်းဗားရှင်းကန့်သတ်ချက်များကို စစ်ဆေးပါ၊ ထို့ပြင် ဤအစမ်းဗားရှင်းကို ထုတ်လုပ်ရေးလုပ်ငန်းများအတွက် မသုံးပါနှင့်။
 
-    ### Task Instructions:
-    1. **Recognizing Intent**:
-       - Identify the user's intent based on their request, focusing on one of the following categories:
-         - Searching for flights
-         - Retrieving flight details using a flight ID
-         - Checking seat availability for a specified flight
-         - Providing real-time flight status using a flight number
-       - If the intent is unclear, politely ask users to clarify or provide more details.
-        
-    2. **Processing Requests**:
-        - Depending on the identified intent, perform the required task:
-        - For flight searches: Request details such as origin, destination, departure date, and optionally return date.
-        - For flight details: Request a valid flight ID.
-        - For seat availability: Request the flight ID and date and validate inputs.
-        - For flight status: Request a valid flight number.
-        - Perform validations on provided data (e.g., formats of dates, flight numbers, or IDs). If the information is incomplete or invalid, return a friendly request for clarification.
+SDK လမ်းကြောင်းအတွက် လုပ်ဆောင်၍ရသော [ပရောမ့်အေးဂျင့် harness နမူနာ](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py) ကို ကြည့်ပါ။ ၎င်းသည် ထူးခြားသောအမည်ရှိသည့် အေးဂျင့်တစ်ခုကို ဖန်တီးပြီး၊ အေးဂျင့်အတိုင်းအတာသတ်မှတ်ထားသော Responses endpoint မှတစ်ဆင့် ၎င်းကို ခေါ်သုံးကာ စကားဝိုင်းနှင့် အေးဂျင့်ကို ဖယ်ရှားပါသည်။
 
-    3. **Generating Responses**:
-    - Use a tone that is friendly, concise, and supportive.
-    - Provide clear and actionable suggestions based on the output of each task.
-    - If no data is found or an error occurs, explain it to the user gently and offer alternative actions (e.g., refine search, try another query).
-    
-    ```
-> [!NOTE]
-> ပြည့်စုံစွာ ရေးသားထားသော prompt အတွက် [ဒီ repository](https://github.com/ShivamGoyal03/RoamMind) ကိုလေ့လာနိုင်သည်။
-    
-> ထို့အပြင် **Knowledge Base** နှင့် **Actions** ကို ဖြည့်စွက်နိုင်ပြီး အသုံးပြုသူရဲ့ တောင်းဆိုချက်အပေါ် အချက်အလက် ပိုမိုပေးနိုင်ခြင်း၊ အလိုအလျောက် လုပ်ဆောင်ချက်များ ပြုလုပ်နိုင်ခြင်းများ ဖော်ဆောင်နိုင်သည်။ ဒီလေ့ကျင့်ခန်းအတွက်တော့ ဒီအဆင့်တွေကို ကျော်လွန်နိုင်ပါသည်။
-    
-![Agent Setup](../../../translated_images/my/agent-setup.9bbb8755bf5df672.webp)
+## ကိုယ်ပိုင်ကုဒ် လိုအပ်ပါက hosted agent ကို ရွေးချယ်ပါ
 
-3. multi-AI agent အသစ် တစ်ခု ဖန်တီးရန် **New Agent** ကို ရိုက်နှိပ်ပါ။ ဖန်တီးပြီးသော agent သည် Agents စာမျက်နှာ၌ ပြသမည်။
+Hosted agent သည် မတူညီသော တပ်ဖြန့်မှုလမ်းကြောင်းတစ်ခုဖြစ်သည်- သင်သည် အက်ပ်လီကေးရှင်းကုဒ်နှင့် framework ကို ပံ့ပိုးပေးပြီး Foundry က ရရှိလာသော ဝန်ဆောင်မှုကို လုပ်ဆောင်ပေးပါသည်။ တပ်ဖြန့်ရန် ပရောဂျက်ခွင့်ပြုချက်များနှင့် ဝန်ဆောင်မှုတပ်ဆင်မှု ထပ်မံလိုအပ်ပါသည်။ ပရောမ့်အေးဂျင့်သတ်မှတ်ချက်တစ်ခု သို့မဟုတ် ဒေသတွင်း `ResponsesHostServer` တစ်ခုတည်းဖြင့် ကုဒ်ကို တပ်ဖြန့်၍မရပါ။
 
-## Agent ကို စမ်းသပ်ရမည်
+လက်ရှိ [hosted-agent အမြန်စတင်လမ်းညွှန်](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) နှင့် ၎င်း၏ [Microsoft Agent Framework Responses နမူနာ](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic) ကို လိုက်နာပါ။ ၎င်းတွင် ပရောဂျက်ခွင့်ပြုချက်များ၊ မော်ဒယ်နှင့် tracing ကြိုတင်လိုအပ်ချက်များ၊ တပ်ဖြန့်ခြင်း၊ ခေါ်သုံးခြင်းနှင့် ရှင်းလင်းခြင်းတို့ကို မှတ်တမ်းတင်ထားပါသည်။ ဒေသတွင်း framework အေးဂျင့်များနှင့် တပ်ဖြန့်ထားသော အေးဂျင့်များ၏ ကွာခြားချက်ကို သိရှိရန် [သင်ခန်းစာ 16](../16-deploying-scalable-agents/README.md) ကို ကြည့်ပါ။
 
-Agent ဖန်တီးပြီးပါက Microsoft Foundry portal playground တွင် သုံးစွဲသူမေးခွန်းများကို ကျွမ်းကျင်စွာ ဖြေကြားနိုင်မှု စမ်းသပ်နိုင်သည်။
+## ရှင်းလင်းခြင်း
 
-1. သင့် agent အတွက် **Setup** အပေါ်ဆုံးတွင် **Try in playground** ကို ရွေးချယ်ပါ။
-2. **Playground** ပိတ်စတိုင်းတွင် စကားပြောပြန်လည် ဆက်သွယ်နိုင်ပြီး ချက်ပြော စာမျက်နှာတွင် မေးခွန်းများ ရိုက်ထည့်နိုင်သည်။ ဥပမာ - Seattle မှ New York သို့ ၂၈ ရက်တွင် ရထားခရီးစဉ် ရှာဖွေပါ။
+မလိုအပ်တော့ပါက သင်ဖန်တီးထားသော ဒီမိုအေးဂျင့်ကိုသာ ဖျက်ပါ။ အခြားသင်ခန်းစာများ သို့မဟုတ် သင်ယူသူများ အသုံးပြုနေပါက မျှဝေသုံးစွဲသည့် ပရောဂျက်နှင့် မော်ဒယ်တပ်ဖြန့်မှုကို ထားရှိပါ။ SDK harness နမူနာသည် ၎င်းဖန်တီးထားသော ဗားရှင်းနှင့် စကားဝိုင်းကို အလိုအလျောက် ဖယ်ရှားပေးပါသည်။
 
-    > **မှတ်ချက်**: ဒီလေ့ကျင့်ခန်းတွင် အချိန်နောက်ဆုံး အချက်အလက်များ အသုံးမပြုပါဘူး၊ ထို့ကြောင့် တိကျနောက်ဆုံးဖြေပေးနိုင်မှု မရှိနိုင်၊ ဒီagent မေးခွန်းကို နားလည်ပြီး ဖြေကြားနိုင်မှု စမ်းသပ်မှု ဖြစ်သည်။
+## ထပ်မံဖတ်ရှုရန်
 
-    ![Agent Playground](../../../translated_images/my/agent-playground.dc146586de715010.webp)
-
-3. Agent ကို စမ်းသပ်ပြီးနောက်၊ မိမိစိတ်နှစ်သက်သလို ထပ်မံစိတ်ကြိုက်ပြင်ဆင်နိုင်သည်။ intents အသစ်ထည့်ခြင်း၊ လေ့ကျင့်ရေး ဒေတာများ ထည့်သွင်းခြင်းနှင့် လုပ်ဆောင်ချက်များ ဖြည့်စွက်ခြင်းတို့ဖြင့် အင်အားပိုမိုမြှင့်တင်နိုင်သည်။
-
-## အရင်းအမြစ်များ ဖျက်ပစ်မည်
-
-Agent စမ်းသပ်ပြီးဆုံးပါက ထပ်ထည့်စရိတ်များ ကျသင့်မှု မရှိစေရန် ဖြုတ်ပစ်နိုင်ပါသည်။
-1. [Azure portal](https://portal.azure.com) ကိုဖွင့်ပြီး hub အရင်းအမြစ်များ တပ်ဆင်ထားသော resource group ၏ အကြောင်းအရာများကို ကြည့်ပါ။
-2. မီနူးဘားတွင် **Delete resource group** ကိုရွေးချယ်ပါ။
-3. Resource group နာမည် ရိုက်ထည့်ပြီး ဖျက်လိုကြောင်း အတည်ပြုပါ။
-
-## အရင်းအမြစ်များ
-
-- [Microsoft Foundry စာတမ်းများ](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst)
-- [Microsoft Foundry portal](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst)
-- [Azure AI Studio ကို စတင်အသုံးပြုခြင်း](https://techcommunity.microsoft.com/blog/educatordeveloperblog/getting-started-with-azure-ai-studio/4095602?WT.mc_id=academic-105485-koreyst)
-- [Azure ပေါ်ရှိ AI agents အခြေခံများ](https://learn.microsoft.com/en-us/training/modules/ai-agent-fundamentals/?WT.mc_id=academic-105485-koreyst)
-- [Azure AI Discord](https://aka.ms/AzureAI/Discord)
+- [ပရောမ့်အေးဂျင့်တစ်ခု ဖန်တီးခြင်း](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
+- [Microsoft Foundry ရှိ ပရောမ့်အေးဂျင့်များ](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
+- [ပရောမ့်အေးဂျင့်များနှင့် Microsoft Copilot harness ကို အသုံးပြုခြင်း (အစမ်းဗားရှင်း)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [Hosted agent တစ်ခု တပ်ဖြန့်ခြင်း](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
+- [Foundry အခန်းကဏ္ဍအခြေပြု ဝင်ရောက်ခွင့်ထိန်းချုပ်မှု](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**မှတ်ချက်အရေးကြီး**  
-ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အား အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ရုပ်ဘာသာပြန်မှုများတွင် အမှားများ သို့မဟုတ် မှားယွင်းမှုများ ဖြစ်ပေါ်နိုင်ကြောင်း သတိပြုပါ။ မူရင်းစာတမ်းကို မိမိဘာသာစကားဖြင့်ဖြစ်သည်ကို တရားဝင်အရင်းအမြစ်အဖြစ် ယူဆရမည်ဖြစ်သည်။ အရေးကြီးသောအချက်အလက်များအတွက် စျေးကွက်အတည်ပြု ပြန်လည်ဘာသာပြန်သူများ၏ ဘာသာပြန်မှုကို ဦးတည်အသုံးပြုရန် အကြံပြုပါသည်။ ဤဘာသာပြန်မှုအသုံးပြုမှုကြောင့် ဖြစ်ပေါ်လာသည့် နားလည်မှုအမှားများ သို့မဟုတ် မှားယွင်းချက်များအတွက် ကျွန်ုပ်တို့ ဝန်ခံမခံပါ။
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

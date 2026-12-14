@@ -1,91 +1,98 @@
-[![ਏਆਈ ਏਜੰਟ ਫਰੇਮਵਰਕਾਂ ਦੀ ਖੋਜ](../../../translated_images/pa/lesson-2-thumbnail.c65f44c93b8558df.webp)](https://youtu.be/ODwF-EZo_O8?si=1xoy_B9RNQfrYdF7)
+[![AI ਏਜੰਟ ਫ੍ਰੇਮਵਰਕਾਂ ਦੀ ਪੜਚੋਲ](../../../translated_images/pa/lesson-2-thumbnail.c65f44c93b8558df.webp)](https://youtu.be/ODwF-EZo_O8?si=1xoy_B9RNQfrYdF7)
 
-> _(ਇਸ ਪਾਠ ਦੀ ਵੀਡੀਓ ਵੇਖਣ ਲਈ ਉਪਰ ਦੀ ਛਵੀ 'ਤੇ ਕਲਿੱਕ ਕਰੋ)_
+> _(ਇਸ ਪਾਠ ਦਾ ਵੀਡੀਓ ਦੇਖਣ ਲਈ ਉੱਪਰ ਦਿੱਤੀ ਤਸਵੀਰ 'ਤੇ ਕਲਿੱਕ ਕਰੋ)_
 
-# ਏਆਈ ਏਜੰਟ ਫਰੇਮਵਰਕਾਂ ਦੀ ਖੋਜ
+# AI ਏਜੰਟ ਫ੍ਰੇਮਵਰਕਾਂ ਦੀ ਪੜਚੋਲ
 
-ਏਆਈ ਏਜੰਟ ਫਰੇਮਵਰਕ ਉਹ ਸਾਫਟਵੇਅਰ ਪਲੇਟਫਾਰਮ ਹਨ ਜੋ ਏਆਈ ਏਜੰਟਾਂ ਦੀ ਰਚਨਾ, ਤੈਨਾਤੀ ਅਤੇ ਪ੍ਰਬੰਧਨ ਨੂੰ ਸਰਲ ਬਣਾਉਣ ਲਈ ਡਿਜ਼ਾਇਨ ਕੀਤੇ ਗਏ ਹਨ। ਇਹ ਫਰੇਮਵਰਕ ਵਿਕਾਸਕਾਰਾਂ ਨੂੰ ਪਹਿਲਾਂ ਤੋਂ ਬਣਾਏ ਗਏ ਕੰਪੋਨੈਂਟ, ਅਬਸਟ੍ਰੈਕਸ਼ਨ ਅਤੇ ਟੂਲ ਮੁਹੱਈਆ ਕਰਵਾਉਂਦੇ ਹਨ ਜੋ ਜਟਿਲ ਏਆਈ ਸਿਸਟਮਾਂ ਦੇ ਵਿਕਾਸ ਨੂੰ ਸੁਗਮ ਬਣਾਉਂਦੇ ਹਨ।
+AI ਏਜੰਟ ਫ੍ਰੇਮਵਰਕ ਸਾਫਟਵੇਅਰ ਪਲੇਟਫਾਰਮ ਹਨ, ਜੋ AI ਏਜੰਟ ਬਣਾਉਣ, ਤੈਨਾਤ ਕਰਨ ਅਤੇ ਪ੍ਰਬੰਧਿਤ ਕਰਨ ਦੀ ਪ੍ਰਕਿਰਿਆ ਨੂੰ ਸਰਲ ਬਣਾਉਣ ਲਈ ਤਿਆਰ ਕੀਤੇ ਗਏ ਹਨ। ਇਹ ਫ੍ਰੇਮਵਰਕ ਡਿਵੈਲਪਰਾਂ ਨੂੰ ਪਹਿਲਾਂ ਤੋਂ ਬਣੇ ਕੰਪੋਨੈਂਟ, ਐਬਸਟ੍ਰੈਕਸ਼ਨ ਅਤੇ ਟੂਲ ਦਿੰਦੇ ਹਨ, ਜੋ ਜਟਿਲ AI ਸਿਸਟਮਾਂ ਦਾ ਵਿਕਾਸ ਸੁਚਾਰੂ ਬਣਾਉਂਦੇ ਹਨ।
 
-ਇਹ ਫਰੇਮਵਰਕ ਵਿਕਾਸਕਾਰਾਂ ਨੂੰ ਉਨ੍ਹਾਂ ਦੀਆਂ ਐਪਲਿਕੇਸ਼ਨਾਂ ਦੇ ਵਿਲੱਖਣ ਪਹਲੂਆਂ 'ਤੇ ਧਿਆਨ ਕੇਂਦ੍ਰਿਤ ਕਰਨ ਵਿੱਚ ਸਹਾਇਤਾ ਕਰਦੇ ਹਨ ਕਿਉਂਕਿ ਇਹ ਏਆਈ ਏਜੰਟ ਵਿਕਾਸ ਵਿੱਚ ਆਮ ਚੈਲੰਜਾਂ ਲਈ ਮਿਆਰੀ ਤਰੀਕੇ ਮੁਹੱਈਆ ਕਰਦੇ ਹਨ। ਇਹ ਸਕੇਲੇਬਿਲਿਟੀ, ਪਹੁੰਚਯੋਗਤਾ ਅਤੇ ਕਾਰਗੁਜ਼ਾਰੀ ਵਿੱਚ ਸੁਧਾਰ ਕਰਦੇ ਹਨ।
+ਇਹ ਫ੍ਰੇਮਵਰਕ AI ਏਜੰਟ ਵਿਕਾਸ ਦੀਆਂ ਆਮ ਚੁਣੌਤੀਆਂ ਲਈ ਮਿਆਰੀ ਤਰੀਕੇ ਪ੍ਰਦਾਨ ਕਰਦੇ ਹਨ, ਤਾਂ ਜੋ ਡਿਵੈਲਪਰ ਆਪਣੀਆਂ ਐਪਲੀਕੇਸ਼ਨਾਂ ਦੇ ਵਿਲੱਖਣ ਪਹਿਲੂਆਂ 'ਤੇ ਧਿਆਨ ਦੇ ਸਕਣ। ਇਹ AI ਸਿਸਟਮ ਬਣਾਉਣ ਵਿੱਚ ਸਕੇਲੇਬਿਲਟੀ, ਪਹੁੰਚਯੋਗਤਾ ਅਤੇ ਕਾਰਜਕੁਸ਼ਲਤਾ ਵਧਾਉਂਦੇ ਹਨ।
 
-## ਪਰਿਚਿਆ
+## ਜਾਣ-ਪਛਾਣ 
 
-ਇਸ ਪਾਠ ਵਿੱਚ ਇਹਨਾਂ ਗੱਲਾਂ ਨੂੰ ਸ਼ਾਮਲ ਕੀਤਾ ਜਾਵੇਗਾ:
+ਇਸ ਪਾਠ ਵਿੱਚ ਇਹ ਵਿਸ਼ੇ ਸ਼ਾਮਲ ਹੋਣਗੇ:
 
-- ਏਆਈ ਏਜੰਟ ਫਰੇਮਵਰਕ ਕੀ ਹਨ ਅਤੇ ਇਹ ਵਿਕਾਸਕਾਰਾਂ ਨੂੰ ਕੀ ਕਰਨ ਯੋਗ ਬਣਾਉਂਦੇ ਹਨ?
-- ਟੀਮਾਂ ਕਿਵੇਂ ਇਨ੍ਹਾਂ ਦਾ ਉਪਯੋਗ ਕਰਕੇ ਆਪਣੀਆਂ ਏਜੰਟ ਸਮਰੱਥਾਵਾਂ ਨੂੰ ਤੇਜ਼ੀ ਨਾਲ ਪ੍ਰੋਟੋਟਾਈਪ, ਦੁਹਰਾਉਂ ਅਤੇ ਸੁਧਾਰ ਸਕਦੀਆਂ ਹਨ?
-- Microsoft (<a href="https://aka.ms/ai-agents-beginners/ai-agent-service" target="_blank">Azure AI Agent Service</a> ਅਤੇ <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/responses" target="_blank">Microsoft Agent Framework</a>) ਦੁਆਰਾ ਬਣਾਏ ਗਏ ਫਰੇਮਵਰਕਾਂ ਅਤੇ ਟੂਲਾਂ ਵਿੱਚ ਕੀ ਫਰਕ ਹਨ?
-- ਕੀ ਮੈਂ ਆਪਣੇ ਮੌਜੂਦਾ Azure ਪਰਿਵਾਰਕ ਟੂਲਾਂ ਨੂੰ ਸਿੱਧੇ ਇਕੀਕ੍ਰਿਤ ਕਰ ਸਕਦਾ/ਸਕਦੀ ਹਾਂ, ਜਾਂ ਕੀ ਮੈਨੂੰ standalone ਹੱਲਾਂ ਦੀ ਲੋੜ ਹੈ?
-- Azure AI Agents service ਕੀ ਹੈ ਅਤੇ ਇਹ ਮੇਰੀ ਸਹਾਇਤਾ ਕਿਵੇਂ ਕਰ ਰਹੀ ਹੈ?
+- AI ਏਜੰਟ ਫ੍ਰੇਮਵਰਕ ਕੀ ਹਨ ਅਤੇ ਇਹ ਡਿਵੈਲਪਰਾਂ ਨੂੰ ਕੀ ਹਾਸਲ ਕਰਨ ਦੇ ਯੋਗ ਬਣਾਉਂਦੇ ਹਨ?
+- ਟੀਮਾਂ ਆਪਣੇ ਏਜੰਟ ਦੀਆਂ ਸਮਰੱਥਾਵਾਂ ਨੂੰ ਤੇਜ਼ੀ ਨਾਲ ਪ੍ਰੋਟੋਟਾਈਪ ਕਰਨ, ਦੁਹਰਾਉਣ ਅਤੇ ਸੁਧਾਰਨ ਲਈ ਇਨ੍ਹਾਂ ਦੀ ਵਰਤੋਂ ਕਿਵੇਂ ਕਰ ਸਕਦੀਆਂ ਹਨ?
+- Microsoft ਵੱਲੋਂ ਬਣਾਏ ਫ੍ਰੇਮਵਰਕਾਂ ਅਤੇ ਟੂਲਾਂ ਵਿੱਚ ਕੀ ਫ਼ਰਕ ਹੈ (<a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service</a> ਅਤੇ <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a>)?
+- ਕੀ ਮੈਂ ਆਪਣੇ ਮੌਜੂਦਾ Azure ਇਕੋਸਿਸਟਮ ਟੂਲਾਂ ਨੂੰ ਸਿੱਧਾ ਜੋੜ ਸਕਦਾ ਹਾਂ, ਜਾਂ ਮੈਨੂੰ ਵੱਖਰੇ ਹੱਲਾਂ ਦੀ ਲੋੜ ਹੈ?
+- Microsoft Foundry Agent Service ਕੀ ਹੈ ਅਤੇ ਇਹ ਮੇਰੀ ਕਿਵੇਂ ਮਦਦ ਕਰਦੀ ਹੈ?
+- Microsoft ਏਜੰਟ ਦੀਆਂ ਕਿਹੜੀਆਂ ਕਿਸਮਾਂ ਤੁਹਾਡੀਆਂ ਲੋੜਾਂ ਮੁਤਾਬਕ ਹਨ, ਅਤੇ Microsoft Copilot harness ਦਾ (ਪ੍ਰੀਵਿਊ) ਰਨਟਾਈਮ ਨੂੰ ਕਿਵੇਂ ਬਦਲਦਾ ਹੈ?
 
-## ਸਿੱਖਣ ਦੇ ਲਕਸ਼
+## ਸਿੱਖਣ ਦੇ ਟੀਚੇ
 
-ਇਸ ਪਾਠ ਦੇ ਲਕਸ਼ ਇਹ ਹਨ ਕਿ ਤੁਹਾਨੂੰ ਸਮਝ ਆਵੇ:
+ਇਸ ਪਾਠ ਦੇ ਟੀਚੇ ਤੁਹਾਨੂੰ ਇਹ ਸਮਝਣ ਵਿੱਚ ਮਦਦ ਕਰਨਾ ਹਨ:
 
-- ਏਆਈ ਵਿਕਾਸ ਵਿੱਚ ਏਆਈ ਏਜੰਟ ਫਰੇਮਵਰਕਾਂ ਦੀ ਭੂਮਿਕਾ।
-- ਹੁਸ਼ਿਆਰ ਏਜੰਟ ਬਣਾਉਣ ਲਈ ਏਆਈ ਏਜੰਟ ਫਰੇਮਵਰਕਾਂ ਦਾ ਕਿਵੇਂ ਲਾਭ ਉਠਾਇਆ ਜਾ ਸਕਦਾ ਹੈ।
-- ਏਆਈ ਏਜੰਟ ਫਰੇਮਵਰਕਾਂ ਦੁਆਰਾ ਸੰਭਵ ਮੁੱਖ ਸਮਰੱਥਾਵਾਂ।
-- Microsoft Agent Framework ਅਤੇ Azure AI Agent Service ਦਰਮਿਆਨ ਅੰਤਰ।
+- AI ਵਿਕਾਸ ਵਿੱਚ AI ਏਜੰਟ ਫ੍ਰੇਮਵਰਕਾਂ ਦੀ ਭੂਮਿਕਾ।
+- ਬੁੱਧੀਮਾਨ ਏਜੰਟ ਬਣਾਉਣ ਲਈ AI ਏਜੰਟ ਫ੍ਰੇਮਵਰਕਾਂ ਦਾ ਲਾਭ ਕਿਵੇਂ ਲੈਣਾ ਹੈ।
+- AI ਏਜੰਟ ਫ੍ਰੇਮਵਰਕਾਂ ਰਾਹੀਂ ਮਿਲਣ ਵਾਲੀਆਂ ਮੁੱਖ ਸਮਰੱਥਾਵਾਂ।
+- Microsoft Agent Framework ਅਤੇ Microsoft Foundry Agent Service ਵਿਚਕਾਰ ਫ਼ਰਕ।
+- ਇਹ ਫ਼ੈਸਲਾ ਕਿਵੇਂ ਕਰਨਾ ਹੈ ਕਿ orchestration ਅਤੇ runtime ਦਾ ਮਾਲਕ ਕੌਣ ਹੈ, ਉਸ ਅਨੁਸਾਰ Microsoft ਏਜੰਟ ਦੀਆਂ ਕਿਸਮਾਂ ਕਿਵੇਂ ਚੁਣਨੀਆਂ ਹਨ, ਅਤੇ ਏਜੰਟ ਦੀ ਕਿਸਮ ਤੇ Microsoft Copilot harness ਵਿੱਚ ਫ਼ਰਕ ਕਿਵੇਂ ਪਛਾਣਨਾ ਹੈ (ਪ੍ਰੀਵਿਊ).
 
-## ਏਆਈ ਏਜੰਟ ਫਰੇਮਵਰਕ ਕੀ ਹਨ ਅਤੇ ਇਹ ਵਿਕਾਸਕਾਰਾਂ ਨੂੰ ਕੀ ਕਰਨ ਯੋਗ ਬਣਾਉਂਦੇ ਹਨ?
+## AI ਏਜੰਟ ਫ੍ਰੇਮਵਰਕ ਕੀ ਹਨ ਅਤੇ ਇਹ ਡਿਵੈਲਪਰਾਂ ਨੂੰ ਕੀ ਕਰਨ ਦੇ ਯੋਗ ਬਣਾਉਂਦੇ ਹਨ?
 
-ਰਵਾਇਤੀ ਏਆਈ ਫਰੇਮਵਰਕ ਤੁਹਾਨੂੰ ਆਪਣੇ ਐਪਾਂ ਵਿੱਚ ਏਆਈ ਨੂੰ ਜੋੜਨ ਵਿੱਚ ਮਦਦ ਕਰ ਸਕਦੇ ਹਨ ਅਤੇ ਇਹਨਾਂ ਵਿਧੀਆਂ ਨਾਲ ਤੁਹਾਡੇ ਐਪ ਬਿਹਤਰ ਬਣ ਸਕਦੇ ਹਨ:
+ਰਵਾਇਤੀ AI ਫ੍ਰੇਮਵਰਕ AI ਨੂੰ ਤੁਹਾਡੀਆਂ ਐਪਾਂ ਵਿੱਚ ਜੋੜਨ ਅਤੇ ਹੇਠਾਂ ਦਿੱਤੇ ਤਰੀਕਿਆਂ ਨਾਲ ਉਨ੍ਹਾਂ ਨੂੰ ਬਿਹਤਰ ਬਣਾਉਣ ਵਿੱਚ ਮਦਦ ਕਰ ਸਕਦੇ ਹਨ:
 
-- **ਵੈਯਕਤੀਗਤਕਰਨ**: ਏਆਈ ਉਪਭੋਗਤਾ ਦੇ ਵਰਤੋਂ ਦੇ ਨਮੂਨੇ ਅਤੇ ਪਸੰਦਾਂ ਦਾ ਵਿਸ਼ਲੇਸ਼ਣ ਕਰਕੇ ਨਿੱਜੀ ਸਿਫਾਰਿਸ਼ਾਂ, ਸਮੱਗਰੀ ਅਤੇ ਅਨੁਭਵ ਪ੍ਰਦਾਨ ਕਰ ਸਕਦਾ ਹੈ।
-Example: Netflix ਵਰਗੀਆਂ ਸਟਰੀਮਿੰਗ ਸੇਵਾਵਾਂ ਦੇਖਣ ਦੇ ਇਤਿਹਾਸ ਦੇ ਆਧਾਰ 'ਤੇ ਫਿਲਮਾਂ ਅਤੇ ਸ਼ੋਅਜ਼ ਦੀ ਸਿਫਾਰਿਸ਼ ਕਰਨ ਲਈ ਏਆਈ ਦੀ ਵਰਤੋਂ ਕਰਦੀਆਂ ਹਨ, ਜਿਸ ਨਾਲ ਉਪਭੋਗਤਾ ਦੀ ਭਾਗੀਦਾਰੀ ਅਤੇ ਸੰਤੁਸ਼ਟੀ ਵਧਦੀ ਹੈ।
-- **ਸਵਚਾਲਨ ਅਤੇ ਕੁਸ਼ਲਤਾ**: ਏਆਈ ਕੁਝ ਦੋਹਰਾਏ ਜਾਣ ਵਾਲੇ ਕੰਮਾਂ ਨੂੰ ਸਵਚਾਲਿਤ ਕਰ ਸਕਦਾ ਹੈ, ਵਰਕਫ਼ਲੋਜ਼ ਨੂੰ ਉਦੋਂਮ ਨਾਲ ਚਲਾਉਂਦਾ ਹੈ ਅਤੇ ਸਰਗਰਮੀ ਵਿੱਚ ਸੁਧਾਰ ਕਰਦਾ ਹੈ।
-Example: ਗਾਹਕ ਸੇਵਾ ਵਾਲੀਆਂ ਐਪਸ ਅਕਸਰ ਆਮ ਪੁੱਛਗਿੱਛਾਂ ਸੰਭਾਲਣ ਲਈ ਏਆਈ-ਚਲਿਤ ਚੈਟਬੋਟਸ ਦੀ ਵਰਤੋਂ ਕਰਦੀਆਂ ਹਨ, ਜਿਸ ਨਾਲ ਪ੍ਰਤਿਕ੍ਰਿਆ ਸਮਾਂ ਘਟਦਾ ਹੈ ਅਤੇ ਨਿੱਜੀ ਏਜੰਟਾਂ ਨੂੰ ਜਟਿਲ ਮੁਦਿਆਂ ਲਈ ਖਾਲੀ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ।
-- **ਉਪਭੋਗਤਾ ਅਨੁਭਵ ਵਿੱਚ ਸੁਧਾਰ**: ਏਆਈ ਅਵਾਜ਼ ਪਛਾਣ, ਕੁਦਰਤੀ ਭਾਸ਼ਾ ਪ੍ਰੋਸੈਸਿੰਗ ਅਤੇ ਭਵਿੱਖਬਾਣੀ ਟੈਕਸਟ ਵਰਗੀਆਂ ਹੋਸ਼ਿਆਰ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਪ੍ਰਦਾਨ ਕਰਕੇ ਆਮ ਤੌਰ 'ਤੇ ਉਪਭੋਗਤਾ ਅਨੁਭਵ ਨੂੰ ਬਿਹਤਰ ਕਰ ਸਕਦਾ ਹੈ।
-Example: Siri ਅਤੇ Google Assistant ਵਰਗੇ ਵਰਚੁਅਲ ਸਹਾਇਕ ਆਵਾਜ਼ ਕਮਾਂਡ ਨੂੰ ਸਮਝਣ ਅਤੇ ਜਵਾਬ ਦੇਣ ਲਈ ਏਆਈ ਦੀ ਵਰਤੋਂ ਕਰਦੇ ਹਨ, ਜਿਸ ਨਾਲ ਉਪਭੋਗਤਾਂ ਲਈ ਉਨ੍ਹਾਂ ਦੇ ਡਿਵਾਈਸ ਨਾਲ ਇੰਟਰੈਕਟ ਕਰਨਾ ਆਸਾਨ ਹੋ ਜਾਂਦਾ ਹੈ।
+- **ਵਿਅਕਤੀਗਤਕਰਨ**: AI ਵਰਤੋਂਕਾਰਾਂ ਦੇ ਵਿਹਾਰ ਅਤੇ ਪਸੰਦਾਂ ਦਾ ਵਿਸ਼ਲੇਸ਼ਣ ਕਰਕੇ ਵਿਅਕਤੀਗਤ ਸਿਫ਼ਾਰਸ਼ਾਂ, ਸਮੱਗਰੀ ਅਤੇ ਅਨੁਭਵ ਦੇ ਸਕਦਾ ਹੈ।
+ਉਦਾਹਰਨ: Netflix ਵਰਗੀਆਂ ਸਟ੍ਰੀਮਿੰਗ ਸੇਵਾਵਾਂ ਦੇਖਣ ਦੇ ਇਤਿਹਾਸ ਦੇ ਆਧਾਰ 'ਤੇ ਫ਼ਿਲਮਾਂ ਅਤੇ ਸ਼ੋਅ ਸੁਝਾਉਣ ਲਈ AI ਦੀ ਵਰਤੋਂ ਕਰਦੀਆਂ ਹਨ, ਜਿਸ ਨਾਲ ਵਰਤੋਂਕਾਰਾਂ ਦੀ ਸ਼ਮੂਲੀਅਤ ਅਤੇ ਸੰਤੁਸ਼ਟੀ ਵਧਦੀ ਹੈ।
+- **ਆਟੋਮੇਸ਼ਨ ਅਤੇ ਕਾਰਜਕੁਸ਼ਲਤਾ**: AI ਦੁਹਰਾਏ ਜਾਣ ਵਾਲੇ ਕੰਮਾਂ ਨੂੰ ਸਵੈਚਾਲਿਤ ਕਰ ਸਕਦਾ ਹੈ, ਵਰਕਫਲੋ ਨੂੰ ਸੁਚਾਰੂ ਬਣਾ ਸਕਦਾ ਹੈ ਅਤੇ ਸੰਚਾਲਨ ਦੀ ਕਾਰਜਕੁਸ਼ਲਤਾ ਸੁਧਾਰ ਸਕਦਾ ਹੈ।
+ਉਦਾਹਰਨ: ਗਾਹਕ ਸੇਵਾ ਐਪਾਂ ਆਮ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ ਦੇਣ ਲਈ AI-ਸੰਚਾਲਿਤ ਚੈਟਬੋਟ ਵਰਤਦੀਆਂ ਹਨ, ਜਿਸ ਨਾਲ ਜਵਾਬ ਦੇਣ ਦਾ ਸਮਾਂ ਘਟਦਾ ਹੈ ਅਤੇ ਮਨੁੱਖੀ ਏਜੰਟਾਂ ਨੂੰ ਹੋਰ ਜਟਿਲ ਮੁੱਦਿਆਂ ਲਈ ਸਮਾਂ ਮਿਲਦਾ ਹੈ।
+- **ਬਿਹਤਰ ਵਰਤੋਂਕਾਰ ਅਨੁਭਵ**: AI ਆਵਾਜ਼ ਦੀ ਪਛਾਣ, ਕੁਦਰਤੀ ਭਾਸ਼ਾ ਦੀ ਪ੍ਰਕਿਰਿਆ ਅਤੇ ਅਗਾਊਂ ਲਿਖਤ ਵਰਗੀਆਂ ਬੁੱਧੀਮਾਨ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਦੇ ਕੇ ਸਮੁੱਚਾ ਵਰਤੋਂਕਾਰ ਅਨੁਭਵ ਬਿਹਤਰ ਬਣਾ ਸਕਦਾ ਹੈ।
+ਉਦਾਹਰਨ: Siri ਅਤੇ Google Assistant ਵਰਗੇ ਵਰਚੁਅਲ ਸਹਾਇਕ ਆਵਾਜ਼ੀ ਕਮਾਂਡਾਂ ਨੂੰ ਸਮਝਣ ਅਤੇ ਉਨ੍ਹਾਂ ਦੇ ਜਵਾਬ ਦੇਣ ਲਈ AI ਵਰਤਦੇ ਹਨ, ਜਿਸ ਨਾਲ ਵਰਤੋਂਕਾਰਾਂ ਲਈ ਆਪਣੇ ਡਿਵਾਈਸਾਂ ਨਾਲ ਸੰਪਰਕ ਕਰਨਾ ਆਸਾਨ ਹੋ ਜਾਂਦਾ ਹੈ।
 
-### ਇਹ ਸਭ ਚੰਗਾ ਲੱਗਦਾ ਹੈ, ਤਾਂ ਫਿਰ ਸanu AEਏਜੰਟ ਫਰੇਮਵਰਕ ਦੀ ਲੋੜ ਕਿਉਂ ਹੈ?
+### ਇਹ ਸਭ ਵਧੀਆ ਲੱਗਦਾ ਹੈ, ਹੈ ਨਾ? ਫਿਰ ਸਾਨੂੰ AI ਏਜੰਟ ਫ੍ਰੇਮਵਰਕ ਦੀ ਲੋੜ ਕਿਉਂ ਹੈ?
 
-ਏਆਈ ਏਜੰਟ ਫਰੇਮਵਰਕ ਸਿਰਫ਼ ਆਮ ਏਆਈ ਫਰੇਮਵਰਕਾਂ ਤੋਂ ਵੱਧ ਕੁਝ ਹਨ। ਇਹ ਹੋਸ਼ਿਆਰ ਏਜੰਟਾਂ ਦੀ ਰਚਨਾ ਯੋਗ ਬਣਾਉਣ ਲਈ ਡਿਜ਼ਾਇਨ ਕੀਤੇ ਜਾਂਦੇ ਹਨ ਜੋ ਉਪਭੋਗਤਾਂ, ਹੋਰ ਏਜੰਟਾਂ ਅਤੇ ਵਾਤਾਵਰਨ ਨਾਲ ਇੰਟਰੈਕਟ ਕਰਕੇ ਨਿਰਧਾਰਤ ਲੱਕੜਾਂ ਨੂੰ ਪ੍ਰਾਪਤ ਕਰ ਸਕਦੇ ਹਨ। ਇਹ ਏਜੰਟ ਸੁਤੰਤਰ ਵਿਹਾਰ ਦਿਖਾ ਸਕਦੇ ਹਨ, ਫੈਸਲੇ ਲੈ ਸਕਦੇ ਹਨ, ਅਤੇ ਬਦਲਦੀਆਂ ਸ਼ਰਤਾਂ ਅਨੁਸਾਰ ਢਲ ਸਕਦੇ ਹਨ। ਆਓ ਕੁਝ ਮੁੱਖ ਸਮਰੱਥਾਵਾਂ ਵੇਖੀਏ ਜੋ ਏਆਈ ਏਜੰਟ ਫਰੇਮਵਰਕਾਂ ਦੁਆਰਾ ਸੰਭਵ ਹੋਂਦੀਆਂ ਹਨ:
+AI ਏਜੰਟ ਫ੍ਰੇਮਵਰਕ, ਸਿਰਫ਼ AI ਫ੍ਰੇਮਵਰਕਾਂ ਤੋਂ ਵੱਧ ਹਨ। ਇਹ ਅਜਿਹੇ ਬੁੱਧੀਮਾਨ ਏਜੰਟ ਬਣਾਉਣ ਦੇ ਯੋਗ ਬਣਾਉਣ ਲਈ ਤਿਆਰ ਕੀਤੇ ਗਏ ਹਨ, ਜੋ ਖ਼ਾਸ ਟੀਚੇ ਹਾਸਲ ਕਰਨ ਲਈ ਵਰਤੋਂਕਾਰਾਂ, ਹੋਰ ਏਜੰਟਾਂ ਅਤੇ ਵਾਤਾਵਰਣ ਨਾਲ ਸੰਪਰਕ ਕਰ ਸਕਦੇ ਹਨ। ਇਹ ਏਜੰਟ ਖ਼ੁਦਮੁਖਤਿਆਰ ਢੰਗ ਨਾਲ ਵਿਹਾਰ ਕਰ ਸਕਦੇ ਹਨ, ਫ਼ੈਸਲੇ ਲੈ ਸਕਦੇ ਹਨ ਅਤੇ ਬਦਲਦੀਆਂ ਸਥਿਤੀਆਂ ਮੁਤਾਬਕ ਢਲ ਸਕਦੇ ਹਨ। ਆਓ AI ਏਜੰਟ ਫ੍ਰੇਮਵਰਕਾਂ ਰਾਹੀਂ ਮਿਲਣ ਵਾਲੀਆਂ ਕੁਝ ਮੁੱਖ ਸਮਰੱਥਾਵਾਂ ਵੇਖੀਏ:
 
-- **ਏਜੰਟ ਸਹਿਯੋਗ ਅਤੇ ਤੇਤੰਤਰਤਾ**: ਕਈ ਏਜੰਟ ਬਣਾਉਣਾ ਜੋ ਇਕੱਠੇ ਕੰਮ ਕਰ ਸਕਦੇ ਹਨ, ਗੱਲਬਾਤ ਕਰ ਸਕਦੇ ਹਨ ਅਤੇ ਜਟਿਲ ਕਾਰਜਾਂ ਨੂੰ ਹੱਲ ਕਰਨ ਲਈ ਸਮਨਵੀ ਕਰ ਸਕਦੇ ਹਨ।
-- **ਕਾਰਜ ਸਵਚਾਲਨ ਅਤੇ ਪ੍ਰਬੰਧਨ**: ਬਹੁ-ਕਦਮੀ ਵਰਕਫਲੋਜ਼, ਕਾਰਜ ਸੌਪਣਾ, ਅਤੇ ਏਜੰਟਾਂ ਵਿੱਚ ਗਤੀਸ਼ੀਲ ਕਾਰਜ ਪ੍ਰਬੰਧਨ ਲਈ ਯੰਤਰ ਮੁਹੱਈਆ ਕਰਨਾ।
-- **ਸੰਦੇਭਜਨ ਸਮਝਦਾਰੀ ਅਤੇ ਅਨੁਕੂਲਤਾ**: ਏਜੰਟਾਂ ਨੂੰ ਸੰਦਰਭ ਸਮਝਣ, ਬਦਲਦੇ ਵਾਤਾਵਰਨ ਦੇ ਅਨੁਕੂਲ ਹੋਣ ਅਤੇ ਰੀਅਲ-ਟਾਈਮ ਜਾਣਕਾਰੀ ਆਧਾਰ 'ਤੇ ਫੈਸਲਿਆਂ ਬਣਾਉਣ ਦੇ ਯੋਗ ਬਣਾਉਣਾ।
+- **ਏਜੰਟਾਂ ਵਿਚਕਾਰ ਸਹਿਯੋਗ ਅਤੇ ਤਾਲਮੇਲ**: ਕਈ AI ਏਜੰਟ ਬਣਾਉਣ ਦੇ ਯੋਗ ਬਣਾਉਂਦੇ ਹਨ, ਜੋ ਜਟਿਲ ਕੰਮ ਹੱਲ ਕਰਨ ਲਈ ਇਕੱਠੇ ਕੰਮ ਕਰ ਸਕਦੇ ਹਨ, ਸੰਚਾਰ ਕਰ ਸਕਦੇ ਹਨ ਅਤੇ ਤਾਲਮੇਲ ਬਿਠਾ ਸਕਦੇ ਹਨ।
+- **ਕੰਮਾਂ ਦੀ ਆਟੋਮੇਸ਼ਨ ਅਤੇ ਪ੍ਰਬੰਧਨ**: ਕਈ ਪੜਾਵਾਂ ਵਾਲੇ ਵਰਕਫਲੋ ਨੂੰ ਸਵੈਚਾਲਿਤ ਕਰਨ, ਕੰਮ ਸੌਂਪਣ ਅਤੇ ਏਜੰਟਾਂ ਵਿਚਕਾਰ ਗਤੀਸ਼ੀਲ ਕੰਮ-ਪ੍ਰਬੰਧਨ ਲਈ ਤਰੀਕੇ ਪ੍ਰਦਾਨ ਕਰਦੇ ਹਨ।
+- **ਸੰਦਰਭ ਦੀ ਸਮਝ ਅਤੇ ਅਨੁਕੂਲਨ**: ਏਜੰਟਾਂ ਨੂੰ ਸੰਦਰਭ ਸਮਝਣ, ਬਦਲਦੇ ਵਾਤਾਵਰਣ ਮੁਤਾਬਕ ਢਲਣ ਅਤੇ ਰੀਅਲ-ਟਾਈਮ ਜਾਣਕਾਰੀ ਦੇ ਆਧਾਰ 'ਤੇ ਫ਼ੈਸਲੇ ਲੈਣ ਦੀ ਸਮਰੱਥਾ ਦਿੰਦੇ ਹਨ।
 
-ਸੰਖੇਪ ਵਿੱਚ, ਏਜੰਟ ਤੁਹਾਨੂੰ ਹੋਰ ਬਹੁਤ ਕੁਝ ਕਰਨ ਦੀ ਆਗਿਆ ਦਿੰਦੇ ਹਨ — ਆਟੋਮੇਸ਼ਨ ਨੂੰ ਇੱਕ ਨਵੇਂ ਪੱਧਰ 'ਤੇ ਲੈ ਜਾਣਾ, ਹੋਰ ਹੋਸ਼ਿਆਰ ਸਿਸਟਮ ਬਣਾਉਣਾ ਜੋ ਆਪਣੇ ਵਾਤਾਵਰਨ ਤੋਂ ਢਲਦੇ ਅਤੇ ਸਿੱਖਦੇ ਹਨ।
+ਸੰਖੇਪ ਵਿੱਚ, ਏਜੰਟ ਤੁਹਾਨੂੰ ਹੋਰ ਕੰਮ ਕਰਨ, ਆਟੋਮੇਸ਼ਨ ਨੂੰ ਅਗਲੇ ਪੱਧਰ 'ਤੇ ਲਿਜਾਣ ਅਤੇ ਹੋਰ ਬੁੱਧੀਮਾਨ ਸਿਸਟਮ ਬਣਾਉਣ ਦੇ ਯੋਗ ਕਰਦੇ ਹਨ, ਜੋ ਆਪਣੇ ਵਾਤਾਵਰਣ ਤੋਂ ਸਿੱਖ ਸਕਦੇ ਹਨ ਅਤੇ ਉਸ ਮੁਤਾਬਕ ਢਲ ਸਕਦੇ ਹਨ।
 
-## ਏਜੰਟ ਦੀ ਸਮਰੱਥਾਵਾਂ ਨੂੰ ਤੇਜ਼ੀ ਨਾਲ ਪ੍ਰੋਟੋਟਾਈਪ, ਦੁਹਰਾਉਂ ਅਤੇ ਸੁਧਾਰ ਕਿਵੇਂ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ?
+## ਏਜੰਟ ਦੀਆਂ ਸਮਰੱਥਾਵਾਂ ਨੂੰ ਤੇਜ਼ੀ ਨਾਲ ਪ੍ਰੋਟੋਟਾਈਪ, ਦੁਹਰਾਉਣਾ ਅਤੇ ਸੁਧਾਰਨਾ ਕਿਵੇਂ ਹੈ?
 
-ਇਹ ਖੇਤਰ ਤੇਜ਼ੀ ਨਾਲ ਬਦਲ ਰਿਹਾ ਹੈ, ਪਰ ਬਹੁਤ ਸਾਰੇ ਏਆਈ ਏਜੰਟ ਫਰੇਮਵਰਕਾਂ ਵਿੱਚ ਕੁਝ ਆਮ ਚੀਜ਼ਾਂ ਹੁੰਦੀਆਂ ਹਨ ਜੋ ਤੁਹਾਨੂੰ ਤੇਜ਼ੀ ਨਾਲ ਪ੍ਰੋਟੋਟਾਈਪ ਅਤੇ ਦੁਹਰਾਉਣ ਵਿੱਚ ਮਦਦ ਕਰ ਸਕਦੀਆਂ ਹਨ — ਜਿਵੇਂ ਮੋਡੀਊਲਰ ਕੰਪੋਨੈਂਟ, ਸਹਿਯੋਗੀ ਟੂਲ ਅਤੇ ਰੀਅਲ-ਟਾਈਮ ਸਿੱਖਿਆ. ਆਓ ਇਨ੍ਹਾਂ ਨੂੰ ਵੇਖੀਏ:
+ਇਹ ਤੇਜ਼ੀ ਨਾਲ ਬਦਲਦਾ ਖੇਤਰ ਹੈ, ਪਰ ਜ਼ਿਆਦਾਤਰ AI ਏਜੰਟ ਫ੍ਰੇਮਵਰਕਾਂ ਵਿੱਚ ਕੁਝ ਸਾਂਝੀਆਂ ਗੱਲਾਂ ਹਨ, ਜੋ ਤੁਹਾਨੂੰ ਤੇਜ਼ੀ ਨਾਲ ਪ੍ਰੋਟੋਟਾਈਪ ਅਤੇ ਦੁਹਰਾਉਣ ਵਿੱਚ ਮਦਦ ਕਰ ਸਕਦੀਆਂ ਹਨ—ਜਿਵੇਂ ਮੌਡਿਊਲਰ ਕੰਪੋਨੈਂਟ, ਸਹਿਯੋਗੀ ਟੂਲ ਅਤੇ ਰੀਅਲ-ਟਾਈਮ ਸਿੱਖਿਆ। ਆਓ ਇਨ੍ਹਾਂ ਨੂੰ ਵੇਖੀਏ:
 
-- **ਮੋਡੀਊਲਰ ਕੰਪੋਨੈਂਟਾਂ ਦੀ ਵਰਤੋਂ ਕਰੋ**: ਏਆਈ SDKs ਪਹਿਲਾਂ ਤੋਂ ਬਣੇ ਕੰਪੋਨੈਂਟ ਪ੍ਰਦਾਨ ਕਰਦੇ ਹਨ ਜਿਵੇਂ AI ਅਤੇ ਮੈਮੋਰੀ ਕਨੈਕਟਰ, ਫੰਕਸ਼ਨ ਕਾਲਿੰਗ ਪ੍ਰਕਿਰਿਆਵਾਂ ਲਈ ਨੈਚਰਲ ਲੈਂਗਵੇਜ ਜਾਂ ਕੋਡ ਪਲੱਗਇਨਾਂ, ਪ੍ਰੋੰਪਟ ਟੈਂਪਲੇਟ ਆਦਿ।
-- **ਸਹਿਯੋਗੀ ਟੂਲਾਂ ਤੋਂ ਲਾਭ ਉਠਾਓ**: ਨਿਰਧਾਰਿਤ ਭੂਮਿਕਾਵਾਂ ਅਤੇ ਕਾਰਜਾਂ ਨਾਲ ਏਜੰਟ ਡਿਜ਼ਾਇਨ ਕਰੋ, ਤਾਂ ਜੋ ਉਹ ਸਹਿਯੋਗੀ ਵਰਕਫਲੋਜ਼ ਦੀ ਜਾਂਚ ਅਤੇ ਸੁਧਾਰ ਕਰ ਸਕਣ।
-- **ਰੀਅਲ-ਟਾਈਮ ਵਿੱਚ ਸਿੱਖੋ**: ਫੀਡਬੈੱਕ ਲੂਪ ਲਾਗੂ ਕਰੋ ਜਿੱਥੇ ਏਜੰਟ ਇੰਟਰੈਕਸ਼ਨਾਂ ਤੋਂ ਸਿੱਖਦੇ ਹਨ ਅਤੇ ਆਪਣਾ ਵਿਹਾਰ ਗਤੀਸ਼ੀਲ ਤੌਰ 'ਤੇ ਢਾਲਦੇ ਹਨ।
+- **ਮੌਡਿਊਲਰ ਕੰਪੋਨੈਂਟ ਵਰਤੋ**: AI SDK ਪਹਿਲਾਂ ਤੋਂ ਬਣੇ ਕੰਪੋਨੈਂਟ ਦਿੰਦੇ ਹਨ, ਜਿਵੇਂ AI ਅਤੇ ਮੈਮੋਰੀ ਕਨੈਕਟਰ, ਕੁਦਰਤੀ ਭਾਸ਼ਾ ਜਾਂ ਕੋਡ ਪਲੱਗਇਨਾਂ ਰਾਹੀਂ ਫੰਕਸ਼ਨ ਕਾਲਿੰਗ, ਪ੍ਰੌਂਪਟ ਟੈਂਪਲੇਟ ਅਤੇ ਹੋਰ ਬਹੁਤ ਕੁਝ।
+- **ਸਹਿਯੋਗੀ ਟੂਲਾਂ ਦਾ ਲਾਭ ਲਵੋ**: ਏਜੰਟਾਂ ਨੂੰ ਖ਼ਾਸ ਭੂਮਿਕਾਵਾਂ ਅਤੇ ਕੰਮਾਂ ਨਾਲ ਡਿਜ਼ਾਈਨ ਕਰੋ, ਤਾਂ ਜੋ ਉਹ ਸਹਿਯੋਗੀ ਵਰਕਫਲੋ ਦੀ ਜਾਂਚ ਅਤੇ ਸੁਧਾਰ ਕਰ ਸਕਣ।
+- **ਰੀਅਲ-ਟਾਈਮ ਵਿੱਚ ਸਿੱਖੋ**: ਅਜਿਹੇ ਫੀਡਬੈਕ ਲੂਪ ਲਾਗੂ ਕਰੋ ਜਿਨ੍ਹਾਂ ਰਾਹੀਂ ਏਜੰਟ ਪਰਸਪਰ ਕਿਰਿਆਵਾਂ ਤੋਂ ਸਿੱਖਣ ਅਤੇ ਆਪਣਾ ਵਿਹਾਰ ਗਤੀਸ਼ੀਲ ਢੰਗ ਨਾਲ ਬਦਲਣ।
 
-### ਮੋਡੀਊਲਰ ਕੰਪੋਨੈਂਟ ਦੀ ਵਰਤੋਂ
+### ਮੌਡਿਊਲਰ ਕੰਪੋਨੈਂਟ ਵਰਤੋ
 
-Microsoft Agent Framework ਵਰਗੇ SDKs ਐਸੇ ਪਹਿਲਾਂ ਤੋਂ ਬਣੇ ਕੰਪੋਨੈਂਟ ਪ੍ਰਦਾਨ ਕਰਦੇ ਹਨ ਜਿਵੇਂ AI ਕਨੈਕਟਰ, ਟੂਲ ਪਰਿਭਾਸ਼ਾਵਾਂ, ਅਤੇ ਏਜੰਟ ਪ੍ਰਬੰਧਨ।
+Microsoft Agent Framework ਵਰਗੇ SDK ਪਹਿਲਾਂ ਤੋਂ ਬਣੇ ਕੰਪੋਨੈਂਟ ਦਿੰਦੇ ਹਨ, ਜਿਵੇਂ AI ਕਨੈਕਟਰ, ਟੂਲ ਪਰਿਭਾਸ਼ਾਵਾਂ ਅਤੇ ਏਜੰਟ ਪ੍ਰਬੰਧਨ।
 
-**ਟੀਮਾਂ ਇਹਨਾਂ ਨੂੰ ਕਿਵੇਂ ਵਰਤ ਸਕਦੀਆਂ ਹਨ**: ਟੀਮਾਂ ਤੁਰੰਤ ਇਹ ਕੰਪੋਨੈਂਟ ਜੋੜ ਕੇ ਇੱਕ ਕਾਰਗਰ ਪ੍ਰੋਟੋਟਾਈਪ ਬਣਾਉ ਸਕਦੀਆਂ ਹਨ ਬਿਨਾਂ ਸ਼ੁਰੂ ਤੋਂ ਬਣਾਉਣ ਦੇ, ਜਿਸ ਨਾਲ ਤਜਰਬਾ ਤੇ ਦੁਹਰਾਉਣ ਤੇਜ਼ ਹੁੰਦਾ ਹੈ।
+**ਟੀਮਾਂ ਇਨ੍ਹਾਂ ਦੀ ਵਰਤੋਂ ਕਿਵੇਂ ਕਰ ਸਕਦੀਆਂ ਹਨ**: ਟੀਮਾਂ ਸ਼ੁਰੂ ਤੋਂ ਬਣਾਉਣ ਦੀ ਬਜਾਏ ਇਨ੍ਹਾਂ ਕੰਪੋਨੈਂਟਾਂ ਨੂੰ ਤੇਜ਼ੀ ਨਾਲ ਜੋੜ ਕੇ ਕਾਰਜਸ਼ੀਲ ਪ੍ਰੋਟੋਟਾਈਪ ਤਿਆਰ ਕਰ ਸਕਦੀਆਂ ਹਨ, ਜਿਸ ਨਾਲ ਤੇਜ਼ੀ ਨਾਲ ਪ੍ਰਯੋਗ ਅਤੇ ਦੁਹਰਾਅ ਸੰਭਵ ਹੁੰਦੇ ਹਨ।
 
-**ਅਮਲ ਵਿੱਚ ਇਹ ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ**: ਤੁਸੀਂ ਯੂਜ਼ਰ ਇਨਪੁਟ ਤੋਂ ਜਾਣਕਾਰੀ ਖਿੱਚਣ ਲਈ ਪਹਿਲਾਂ ਤੋਂ ਬਣੇ ਪਾਰਸਰ ਦੀ ਵਰਤੋਂ ਕਰ ਸਕਦੇ ਹੋ, ਡੇਟਾ ਸਟੋਰ ਅਤੇ ਰੀਟਰੀਵਲ ਲਈ ਮੈਮੋਰੀ ਮਾਡਿਊਲ, ਅਤੇ ਉਪਭੋਗਤਾਂ ਨਾਲ ਇੰਟਰੈਕਸ਼ਨ ਲਈ ਪ੍ਰੋੰਪਟ ਜਨਰੇਟਰ, ਇਹ ਸਾਰੀਆਂ ਚੀਜ਼ਾਂ ਬਿਨਾਂ ਜ਼ੈਰੋ ਤੋਂ ਬਣਾਉਣ ਦੇ।
+**ਅਮਲ ਵਿੱਚ ਇਹ ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ**: ਤੁਸੀਂ ਯੂਜ਼ਰ ਇਨਪੁੱਟ ਵਿੱਚੋਂ ਜਾਣਕਾਰੀ ਕੱਢਣ ਲਈ ਪਹਿਲਾਂ ਤੋਂ ਬਣਿਆ ਪਾਰਸਰ, ਡਾਟਾ ਸੰਭਾਲਣ ਅਤੇ ਮੁੜ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ ਮੈਮੋਰੀ ਮੌਡਿਊਲ ਅਤੇ ਵਰਤੋਂਕਾਰਾਂ ਨਾਲ ਸੰਪਰਕ ਕਰਨ ਲਈ ਪ੍ਰੌਂਪਟ ਜਨਰੇਟਰ ਵਰਤ ਸਕਦੇ ਹੋ—ਇਹ ਸਭ ਕੁਝ ਇਨ੍ਹਾਂ ਕੰਪੋਨੈਂਟਾਂ ਨੂੰ ਸ਼ੁਰੂ ਤੋਂ ਬਣਾਏ ਬਿਨਾਂ।
 
-**Example code**. ਆਓ ਵੇਖੀਏ ਕਿ ਕਿੱਵੇਂ ਤੁਸੀਂ `AzureAIProjectAgentProvider` ਨਾਲ Microsoft Agent Framework ਦੀ ਵਰਤੋਂ ਕਰ ਸਕਦੇ ਹੋ ਤਾਂ ਜੋ ਮਾਡਲ ਯੂਜ਼ਰ ਇਨਪੁਟ ਦਾ ਜਵਾਬ ਟੂਲ ਕਾਲਿੰਗ ਨਾਲ ਦੇਵੇ:
+**ਉਦਾਹਰਨ ਕੋਡ**. ਆਓ ਵੇਖੀਏ ਕਿ ਤੁਸੀਂ Microsoft Agent Framework ਨੂੰ ਕਿਵੇਂ ਵਰਤ ਸਕਦੇ ਹੋ `FoundryChatClient` ਤਾਂ ਜੋ ਮਾਡਲ ਟੂਲ ਕਾਲਿੰਗ ਰਾਹੀਂ ਵਰਤੋਂਕਾਰ ਦੇ ਇਨਪੁੱਟ ਦਾ ਜਵਾਬ ਦੇਵੇ:
 
 ``` python
-# ਮਾਈਕ੍ਰੋਸੌਫਟ ਏਜੰਟ ਫਰੇਮਵਰਕ ਪਾਇਥਨ ਉਦਾਹਰਨ
+# Microsoft Agent Framework Python Example
 
 import asyncio
 import os
-from typing import Annotated
 
-from agent_framework.azure import AzureAIProjectAgentProvider
+from agent_framework import tool
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
 
-# ਯਾਤਰਾ ਬੁੱਕ ਕਰਨ ਲਈ ਇੱਕ ਨਮੂਨਾ ਟੂਲ ਫੰਕਸ਼ਨ ਪਰਿਭਾਸ਼ਿਤ ਕਰੋ
+# Define a sample tool function to book travel
+@tool(approval_mode="never_require")
 def book_flight(date: str, location: str) -> str:
     """Book travel given location and date."""
     return f"Travel was booked to {location} on {date}"
 
 
 async def main():
-    provider = AzureAIProjectAgentProvider(credential=AzureCliCredential())
-    agent = await provider.create_agent(
+    provider = FoundryChatClient(
+        project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+        model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+        credential=AzureCliCredential(),
+    )
+    agent = provider.as_agent(
         name="travel_agent",
         instructions="Help the user book travel. Use the book_flight tool when ready.",
         tools=[book_flight],
@@ -93,121 +100,133 @@ async def main():
 
     response = await agent.run("I'd like to go to New York on January 1, 2025")
     print(response)
-    # ਉਦਾਹਰਨ ਨਤੀਜਾ: ਤੁਹਾਡੀ 1 ਜਨਵਰੀ 2025 ਨੂੰ ਨਿਊਯਾਰਕ ਜਾਣ ਵਾਲੀ ਉਡਾਣ ਸਫਲਤਾਪੂਰਵਕ ਬੁੱਕ ਹੋ ਗਈ ਹੈ। ਸੁਰੱਖਿਅਤ ਯਾਤਰਾ! ✈️🗽
+    # Example output: Your flight to New York on January 1, 2025, has been successfully booked. Safe travels! ✈️🗽
 
 
 if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-ਤੁਸੀਂ ਇਸ ਉਦਾਹਰਨ ਤੋਂ ਦੇਖ ਸਕਦੇ ਹੋ ਕਿ ਤੁਸੀਂ ਕਿਵੇਂ ਯੂਜ਼ਰ ਇਨਪੁਟ ਤੋਂ ਮੂਲ ਜਾਣਕਾਰੀ ਨਿਕਾਲਣ ਲਈ ਪਹਿਲਾਂ ਤੋਂ ਬਣੇ ਪਾਰਸਰ ਦੀ ਵਰਤੋਂ ਕਰ ਸਕਦੇ ਹੋ, ਜਿਵੇਂ ਕਿ ਉਤਪੱਤੀ, ਮੰਜ਼ਿਲ, ਅਤੇ ਤਾਰੀਖ ਫਲਾਈਟ ਬੁਕਿੰਗ ਬੇਨਤੀ ਲਈ। ਇਹ ਮੋਡੀਊਲਰ ਪਹੁੰਚ ਤੁਹਾਨੂੰ ਉੱਚ-ਸਤਹ ਲੋਜਿਕ 'ਤੇ ਧਿਆਨ ਕੇਂਦ੍ਰਿਤ ਕਰਨ ਦੀ ਆਗਿਆ ਦਿੰਦੀ ਹੈ।
+ਇਸ ਉਦਾਹਰਨ ਤੋਂ ਤੁਸੀਂ ਦੇਖ ਸਕਦੇ ਹੋ ਕਿ ਵਰਤੋਂਕਾਰ ਦੇ ਇਨਪੁੱਟ ਵਿੱਚੋਂ ਮੁੱਖ ਜਾਣਕਾਰੀ, ਜਿਵੇਂ ਉਡਾਣ ਬੁਕਿੰਗ ਬੇਨਤੀ ਦਾ ਰਵਾਨਗੀ ਸਥਾਨ, ਮੰਜ਼ਿਲ ਅਤੇ ਤਾਰੀਖ, ਕੱਢਣ ਲਈ ਪਹਿਲਾਂ ਤੋਂ ਬਣੇ ਪਾਰਸਰ ਦਾ ਲਾਭ ਕਿਵੇਂ ਲਿਆ ਜਾ ਸਕਦਾ ਹੈ। ਇਹ ਮੌਡਿਊਲਰ ਤਰੀਕਾ ਤੁਹਾਨੂੰ ਉੱਚ-ਪੱਧਰੀ ਤਰਕ 'ਤੇ ਧਿਆਨ ਦੇਣ ਦਿੰਦਾ ਹੈ।
 
-### ਸਹਿਯੋਗੀ ਟੂਲਾਂ ਤੋਂ ਲਾਭ ਉਠਾਓ
+### ਸਹਿਯੋਗੀ ਟੂਲਾਂ ਦਾ ਲਾਭ ਲਵੋ
 
-Microsoft Agent Framework ਵਰਗੇ ਫਰੇਮਵਰਕ ਕਈ ਏਜੰਟ ਬਣਾਉਣ ਦੀ ਸਹੂਲਤ ਦਿੰਦے ਹਨ ਜੋ ਇਕੱਠੇ ਕੰਮ ਕਰ ਸਕਦੇ ਹਨ।
+Microsoft Agent Framework ਵਰਗੇ ਫ੍ਰੇਮਵਰਕ ਕਈ ਅਜਿਹੇ ਏਜੰਟ ਬਣਾਉਣ ਵਿੱਚ ਮਦਦ ਕਰਦੇ ਹਨ, ਜੋ ਇਕੱਠੇ ਕੰਮ ਕਰ ਸਕਦੇ ਹਨ।
 
-**ਟੀਮਾਂ ਇਹਨਾਂ ਨੂੰ ਕਿਵੇਂ ਵਰਤ ਸਕਦੀਆਂ ਹਨ**: ਟੀਮਾਂ ਵਿਸ਼ੇਸ਼ ਭੂਮਿਕਾਵਾਂ ਅਤੇ ਕਾਰਜਾਂ ਵਾਲੇ ਏਜੰਟ ਡਿਜ਼ਾਇਨ ਕਰ ਸਕਦੀਆਂ ਹਨ, ਤਾਂ ਜੋ ਉਹ ਸਹਿਯੋਗੀ ਵਰਕਫਲੋਜ਼ ਦੀ ਜਾਂਚ ਅਤੇ ਸੂਧਾਰ ਕਰ ਸਕਣ ਅਤੇ ਸਮੁੱਚੇ ਸਿਸਟਮ ਦੀ ਕਾਰਗੁਜ਼ਾਰੀ ਨੂੰ ਬਿਹਤਰ ਕਰ ਸਕਣ।
+**ਟੀਮਾਂ ਇਨ੍ਹਾਂ ਦੀ ਵਰਤੋਂ ਕਿਵੇਂ ਕਰ ਸਕਦੀਆਂ ਹਨ**: ਟੀਮਾਂ ਏਜੰਟਾਂ ਨੂੰ ਖ਼ਾਸ ਭੂਮਿਕਾਵਾਂ ਅਤੇ ਕੰਮਾਂ ਨਾਲ ਡਿਜ਼ਾਈਨ ਕਰ ਸਕਦੀਆਂ ਹਨ, ਜਿਸ ਨਾਲ ਉਹ ਸਹਿਯੋਗੀ ਵਰਕਫਲੋ ਦੀ ਜਾਂਚ ਅਤੇ ਸੁਧਾਰ ਕਰਕੇ ਸਮੁੱਚੇ ਸਿਸਟਮ ਦੀ ਕਾਰਜਕੁਸ਼ਲਤਾ ਵਧਾ ਸਕਦੀਆਂ ਹਨ।
 
-**ਅਮਲ ਵਿੱਚ ਇਹ ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ**: ਤੁਸੀਂ ਏਜੰਟਾਂ ਦੀ ਇੱਕ ਟੀਮ ਬਣਾਉ ਸਕਦੇ ਹੋ ਜਿੱਥੇ ਹਰ ਏਜੰਟ ਦੀ ਵਿਸ਼ੇਸ਼ ਭੂਮਿਕਾ ਹੋਵੇ, ਜਿਵੇਂ ਡੇਟਾ ਰੀਟਰੀਵਲ, ਵਿਸ਼ਲੇਸ਼ਣ, ਜਾਂ ਫੈਸਲਾ-ਲੇਣਾ। ਇਹ ਏਜੰਟ ਗੱਲਬਾਤ ਕਰ ਸਕਦੇ ਹਨ ਅਤੇ ਸਾਂਝੀ ਜਾਣਕਾਰੀ ਸਾਂਝੀ ਕਰਕੇ ਇੱਕ ਸਾਂਝੇ ਲਕੜ ਨੂੰ ਪ੍ਰਾਪਤ ਕਰ ਸਕਦੇ ਹਨ, ਜਿਵੇਂ ਇੱਕ ਯੂਜ਼ਰ ਸਵਾਲ ਦਾ ਜਵਾਬ ਦੇਣਾ ਜਾਂ ਕੋਈ ਕਾਰਜ ਪੂਰਾ ਕਰਨਾ।
+**ਅਮਲ ਵਿੱਚ ਇਹ ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ**: ਤੁਸੀਂ ਏਜੰਟਾਂ ਦੀ ਇੱਕ ਟੀਮ ਬਣਾ ਸਕਦੇ ਹੋ, ਜਿਸ ਵਿੱਚ ਹਰੇਕ ਏਜੰਟ ਦਾ ਖ਼ਾਸ ਕੰਮ ਹੋਵੇ, ਜਿਵੇਂ ਡਾਟਾ ਪ੍ਰਾਪਤ ਕਰਨਾ, ਵਿਸ਼ਲੇਸ਼ਣ ਕਰਨਾ ਜਾਂ ਫ਼ੈਸਲੇ ਲੈਣਾ। ਇਹ ਏਜੰਟ ਸਾਂਝਾ ਟੀਚਾ ਹਾਸਲ ਕਰਨ ਲਈ ਸੰਚਾਰ ਅਤੇ ਜਾਣਕਾਰੀ ਸਾਂਝੀ ਕਰ ਸਕਦੇ ਹਨ, ਜਿਵੇਂ ਵਰਤੋਂਕਾਰ ਦੇ ਸਵਾਲ ਦਾ ਜਵਾਬ ਦੇਣਾ ਜਾਂ ਕੋਈ ਕੰਮ ਪੂਰਾ ਕਰਨਾ।
 
-**Example code (Microsoft Agent Framework)**:
+**ਉਦਾਹਰਨ ਕੋਡ (Microsoft Agent Framework)**:
 
 ```python
-# ਮਾਇਕ੍ਰੋਸਾਫਟ ਏਜੰਟ ਫਰੇਮਵਰਕ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਕਈ ਏਜੰਟ ਬਣਾਉਣਾ ਜੋ ਮਿਲਕੇ ਕੰਮ ਕਰਦੇ ਹਨ
+# Creating multiple agents that work together using the Microsoft Agent Framework
 
 import os
-from agent_framework.azure import AzureAIProjectAgentProvider
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-provider = AzureAIProjectAgentProvider(credential=AzureCliCredential())
+provider = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
 
-# ਡਾਟਾ ਪ੍ਰਾਪਤੀ ਏਜੰਟ
-agent_retrieve = await provider.create_agent(
+# Data Retrieval Agent
+agent_retrieve = provider.as_agent(
     name="dataretrieval",
     instructions="Retrieve relevant data using available tools.",
     tools=[retrieve_tool],
 )
 
-# ਡਾਟਾ ਵਿਸ਼ਲੇਸ਼ਣ ਏਜੰਟ
-agent_analyze = await provider.create_agent(
+# Data Analysis Agent
+agent_analyze = provider.as_agent(
     name="dataanalysis",
     instructions="Analyze the retrieved data and provide insights.",
     tools=[analyze_tool],
 )
 
-# ਕਿਸੇ ਕਾਰਜ ਉੱਤੇ ਐਜੰਟਾਂ ਨੂੰ ਕ੍ਰਮ ਵਿੱਚ ਚਲਾਉਣਾ
+# Run agents in sequence on a task
 retrieval_result = await agent_retrieve.run("Retrieve sales data for Q4")
 analysis_result = await agent_analyze.run(f"Analyze this data: {retrieval_result}")
 print(analysis_result)
 ```
 
-ਉਪਰੋਕਤ ਕੋਡ ਵਿੱਚ ਤੁਸੀਂ ਦੇਖ ਸਕਦੇ ਹੋ ਕਿ ਕਿਵੇਂ ਤੁਸੀਂ ਡੇਟਾ ਦਾ ਵਿਸ਼ਲੇਸ਼ਣ ਕਰਨ ਲਈ ਕਈ ਏਜੰਟਾਂ ਨੂੰ ਸ਼ਾਮਲ ਕਰਕੇ ਇੱਕ ਕਾਰਜ ਬਣਾਂਦੇ ਹੋ। ਹਰ ਏਜੰਟ ਇੱਕ ਨਿਰਧਾਰਿਤ ਫੰਕਸ਼ਨ ਕਰਦਾ ਹੈ, ਅਤੇ ਕਾਰਜ ਉਹਨਾਂ ਏਜੰਟਾਂ ਦੀ ਸਹਿਕਾਰਤਾ ਰਾਹੀਂ ਨਿਰਵਾਹ ਕੀਤਾ ਜਾਂਦਾ ਹੈ। ਵਿਸ਼ੇਸ਼ ਭੂਮਿਕਾਵਾਂ ਵਾਲੇ ਨਿਰਧਾਰਿਤ ਏਜੰਟਾਂ ਨੂੰ ਬਣਾਕੇ, ਤੁਸੀਂ ਕਾਰਜ ਦੀ ਕੁਸ਼ਲਤਾ ਅਤੇ ਪ੍ਰਦਰਸ਼ਨ ਨੂੰ ਸੁਧਾਰ ਸਕਦੇ ਹੋ।
+ਪਿਛਲੇ ਕੋਡ ਤੋਂ ਤੁਸੀਂ ਦੇਖ ਸਕਦੇ ਹੋ ਕਿ ਡਾਟਾ ਦਾ ਵਿਸ਼ਲੇਸ਼ਣ ਕਰਨ ਲਈ ਇਕੱਠੇ ਕੰਮ ਕਰਨ ਵਾਲੇ ਕਈ ਏਜੰਟਾਂ ਵਾਲਾ ਕੰਮ ਕਿਵੇਂ ਬਣਾਇਆ ਜਾ ਸਕਦਾ ਹੈ। ਹਰੇਕ ਏਜੰਟ ਇੱਕ ਖ਼ਾਸ ਕੰਮ ਕਰਦਾ ਹੈ ਅਤੇ ਲੋੜੀਂਦਾ ਨਤੀਜਾ ਹਾਸਲ ਕਰਨ ਲਈ ਏਜੰਟਾਂ ਵਿਚਕਾਰ ਤਾਲਮੇਲ ਬਿਠਾ ਕੇ ਕੰਮ ਚਲਾਇਆ ਜਾਂਦਾ ਹੈ। ਖ਼ਾਸ ਭੂਮਿਕਾਵਾਂ ਵਾਲੇ ਸਮਰਪਿਤ ਏਜੰਟ ਬਣਾਉਣ ਨਾਲ ਤੁਸੀਂ ਕੰਮ ਦੀ ਕਾਰਜਕੁਸ਼ਲਤਾ ਅਤੇ ਕਾਰਗੁਜ਼ਾਰੀ ਸੁਧਾਰ ਸਕਦੇ ਹੋ।
 
 ### ਰੀਅਲ-ਟਾਈਮ ਵਿੱਚ ਸਿੱਖੋ
 
-ਉੱਨਤ ਫਰੇਮਵਰਕ ਰੀਅਲ-ਟਾਈਮ ਸੰਦਰਭ ਸਮਝਦਾਰੀ ਅਤੇ ਅਨੁਕੂਲਤਾ ਦੀਆਂ ਸਮਰੱਥਾਵਾਂ ਪ੍ਰਦਾਨ ਕਰਦੇ ਹਨ।
+ਉੱਨਤ ਫ੍ਰੇਮਵਰਕ ਰੀਅਲ-ਟਾਈਮ ਵਿੱਚ ਸੰਦਰਭ ਸਮਝਣ ਅਤੇ ਉਸ ਮੁਤਾਬਕ ਢਲਣ ਦੀਆਂ ਸਮਰੱਥਾਵਾਂ ਦਿੰਦੇ ਹਨ।
 
-**ਟੀਮਾਂ ਇਹਨਾਂ ਨੂੰ ਕਿਵੇਂ ਵਰਤ ਸਕਦੀਆਂ ਹਨ**: ਟੀਮਾਂ ਐਸੇ ਫੀਡਬੈਕ ਲੂਪ ਲਾਗੂ ਕਰ ਸਕਦੀਆਂ ਹਨ ਜਿੱਥੇ ਏਜੰਟ ਇੰਟਰੈਕਸ਼ਨਾਂ ਤੋਂ ਸਿੱਖਦੇ ਹਨ ਅਤੇ ਆਪਣਾ ਵਿਹਾਰ ਗਤੀਸ਼ੀਲ ਤੌਰ 'ਤੇ ਢਾਲਦੇ ਹਨ, ਜਿਸ ਨਾਲ ਸਮਰੱਥਾਵਾਂ ਦੀ ਲਗਾਤਾਰ ਸੁਧਾਰ ਅਤੇ ਕੌਸ਼ਲਤਾ ਹੁੰਦੀ ਹੈ।
+**ਟੀਮਾਂ ਇਨ੍ਹਾਂ ਦੀ ਵਰਤੋਂ ਕਿਵੇਂ ਕਰ ਸਕਦੀਆਂ ਹਨ**: ਟੀਮਾਂ ਅਜਿਹੇ ਫੀਡਬੈਕ ਲੂਪ ਲਾਗੂ ਕਰ ਸਕਦੀਆਂ ਹਨ, ਜਿਨ੍ਹਾਂ ਰਾਹੀਂ ਏਜੰਟ ਪਰਸਪਰ ਕਿਰਿਆਵਾਂ ਤੋਂ ਸਿੱਖਦੇ ਅਤੇ ਆਪਣਾ ਵਿਹਾਰ ਗਤੀਸ਼ੀਲ ਢੰਗ ਨਾਲ ਬਦਲਦੇ ਹਨ। ਇਸ ਨਾਲ ਸਮਰੱਥਾਵਾਂ ਵਿੱਚ ਲਗਾਤਾਰ ਸੁਧਾਰ ਅਤੇ ਨਿਖਾਰ ਆਉਂਦਾ ਹੈ।
 
-**ਅਮਲ ਵਿੱਚ ਇਹ ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ**: ਏਜੰਟ ਯੂਜ਼ਰ ਫੀਡਬੈਕ, ਬਾਹਰੀ ਡેટਾ ਅਤੇ ਕਾਰਜ ਨਤੀਜਿਆਂ ਦਾ ਵਿਸ਼ਲੇਸ਼ਣ ਕਰਕੇ ਆਪਣਾ ਗਿਆਨ ਅਧਾਰ ਅੱਪਡੇਟ ਕਰ ਸਕਦੇ ਹਨ, ਫੈਸਲਾ-ਲੈਣ ਦੀਆਂ алгоритਮਾਂ ਨੂੰ ਐਡਜਸਟ ਕਰ ਸਕਦੇ ਹਨ ਅਤੇ ਸਮੇਂ ਨਾਲ ਪ੍ਰਦਰਸ਼ਨ ਸੁਧਾਰ ਸਕਦੇ ਹਨ। ਇਹ ਦੁਹਰਾਉਣਯੋਗ ਸਿੱਖਣ ਵਾਲੀ ਪ੍ਰਕਿਰਿਆ ਏਜੰਟਾਂ ਨੂੰ ਬਦਲਦੀਆਂ ਸ਼ਰਤਾਂ ਅਤੇ ਯੂਜ਼ਰ ਪਸੰਦਾਂ ਦੇ ਅਨੁਕੂਲ ਬਣਾਉਂਦੀ ਹੈ, ਜਿਸ ਨਾਲ ਸਮੂਹਿਕ ਸਿਸਟਮ ਦੀ ਪ੍ਰਭਾਵਸ਼ੀਲਤਾ ਵਧਦੀ ਹੈ।
+**ਅਮਲ ਵਿੱਚ ਇਹ ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ**: ਏਜੰਟ ਵਰਤੋਂਕਾਰਾਂ ਦੇ ਫੀਡਬੈਕ, ਵਾਤਾਵਰਣ ਦੇ ਡਾਟੇ ਅਤੇ ਕੰਮਾਂ ਦੇ ਨਤੀਜਿਆਂ ਦਾ ਵਿਸ਼ਲੇਸ਼ਣ ਕਰਕੇ ਆਪਣਾ ਗਿਆਨ-ਅਧਾਰ ਅੱਪਡੇਟ ਕਰ ਸਕਦੇ ਹਨ, ਫ਼ੈਸਲਾ ਲੈਣ ਵਾਲੇ ਐਲਗੋਰਿਦਮ ਬਦਲ ਸਕਦੇ ਹਨ ਅਤੇ ਸਮੇਂ ਦੇ ਨਾਲ ਕਾਰਗੁਜ਼ਾਰੀ ਸੁਧਾਰ ਸਕਦੇ ਹਨ। ਸਿੱਖਣ ਦੀ ਇਹ ਦੁਹਰਾਓ ਵਾਲੀ ਪ੍ਰਕਿਰਿਆ ਏਜੰਟਾਂ ਨੂੰ ਬਦਲਦੀਆਂ ਸਥਿਤੀਆਂ ਅਤੇ ਵਰਤੋਂਕਾਰਾਂ ਦੀਆਂ ਪਸੰਦਾਂ ਮੁਤਾਬਕ ਢਲਣ ਦੇ ਯੋਗ ਬਣਾਉਂਦੀ ਹੈ, ਜਿਸ ਨਾਲ ਸਮੁੱਚੇ ਸਿਸਟਮ ਦੀ ਪ੍ਰਭਾਵਸ਼ੀਲਤਾ ਵਧਦੀ ਹੈ।
 
-## Microsoft Agent Framework ਅਤੇ Azure AI Agent Service ਵਿੱਚ ਕੀ ਫਰਕ ਹਨ?
+## Microsoft Agent Framework ਅਤੇ Microsoft Foundry Agent Service ਵਿਚਕਾਰ ਕੀ ਫ਼ਰਕ ਹਨ?
 
-ਇਨ੍ਹਾਂ ਦ੍ਰਿਸ਼ਟਿਕੋਣਾਂ ਨੂੰ ਤੁਲਨਾ ਕਰਨ ਦੇ ਕਈ ਤਰੀਕੇ ਹਨ, ਪਰ ਆਓ ਉਨ੍ਹਾਂ ਦੀ ਡਿਜ਼ਾਈਨ, ਸਮਰੱਥਾਵਾਂ ਅਤੇ ਲਕੜਾਂ ਦੇ ਅਨੁਸਾਰ ਕੁਝ ਮੁੱਖ ਫਰਕ ਵੇਖੀਏ:
+ਇਨ੍ਹਾਂ ਤਰੀਕਿਆਂ ਦੀ ਤੁਲਨਾ ਕਰਨ ਦੇ ਕਈ ਢੰਗ ਹਨ, ਪਰ ਆਓ ਡਿਜ਼ਾਈਨ, ਸਮਰੱਥਾਵਾਂ ਅਤੇ ਨਿਸ਼ਾਨਾ ਵਰਤੋਂ ਦੇ ਮਾਮਲਿਆਂ ਦੇ ਕੁਝ ਮੁੱਖ ਫ਼ਰਕ ਵੇਖੀਏ:
 
 ## Microsoft Agent Framework (MAF)
 
-Microsoft Agent Framework ਇੱਕ ਸਧਾਰਨ SDK ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ ਜੋ `AzureAIProjectAgentProvider` ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਏਜੰਟ ਬਣਾਉਣ ਲਈ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ। ਇਹ ਵਿਕਾਸਕਾਰਾਂ ਨੂੰ Azure OpenAI ਮਾਡਲਾਂ ਨਾਲ ਟੂਲ ਕਾਲਿੰਗ, ਗੱਲਬਾਤ ਪ੍ਰਬੰਧਨ ਅਤੇ Azure identity ਰਾਹੀਂ ਐਂਟਰਪ੍ਰਾਈਜ਼-ਗਰੇਡ ਸੁਰੱਖਿਆ ਦੇਣ ਵਾਲੇ ਏਜੰਟ ਬਣਾਉਣ ਯੋਗ ਕਰਦਾ ਹੈ।
+Microsoft Agent Framework ਏਜੰਟ ਅਤੇ ਬਹੁ-ਏਜੰਟ ਵਰਕਫਲੋ ਬਣਾਉਣ ਲਈ SDK ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ। `FoundryChatClient` ਤੁਹਾਡੀ ਐਪਲੀਕੇਸ਼ਨ ਨੂੰ Foundry ਪ੍ਰੋਜੈਕਟ ਵਿੱਚ ਮਾਡਲ ਡਿਪਲੌਇਮੈਂਟ ਨਾਲ ਜੋੜਦਾ ਹੈ; ਇਹ Foundry-ਪ੍ਰਬੰਧਿਤ ਏਜੰਟ ਨਹੀਂ ਬਣਾਉਂਦਾ ਅਤੇ ਨਾ ਹੀ ਪ੍ਰਕਾਸ਼ਿਤ ਕਰਦਾ ਹੈ। ਕੋਡ ਅਤੇ ਟੂਲ ਕਾਲ ਕਰਨ ਵਾਲੀ ਪ੍ਰਕਿਰਿਆ ਵਿੱਚ ਚੱਲਦੇ ਹਨ, ਜਦਕਿ Azure ਪਛਾਣ ਕੁੰਜੀ-ਰਹਿਤ ਪਹੁੰਚ ਦਿੰਦੀ ਹੈ।
 
-**ਵਰਤੋਂ ਦੇ ਕੇਸ**: ਟੂਲ ਉਪਯੋਗ, ਬਹੁ-ਕਦਮੀ ਵਰਕਫਲੋ ਅਤੇ ਏਂਟਰਪ੍ਰਾਈਜ਼ ਇੰਟੇਗ੍ਰੇਸ਼ਨ ਸਿਨਾਰਿਓਜ਼ ਲਈ ਪ੍ਰੋਡਕਸ਼ਨ-ਤਿਆਰ ਏਆਈ ਏਜੰਟ ਬਣਾਉਣਾ।
+**ਵਰਤੋਂ ਦੇ ਮਾਮਲੇ**: ਟੂਲ ਵਰਤੋਂ, ਕਈ ਪੜਾਵਾਂ ਵਾਲੇ ਵਰਕਫਲੋ ਅਤੇ ਐਂਟਰਪ੍ਰਾਈਜ਼ ਏਕੀਕਰਨ ਵਾਲੇ ਹਾਲਾਤਾਂ ਲਈ ਉਤਪਾਦਨ-ਤਿਆਰ AI ਏਜੰਟ ਬਣਾਉਣਾ।
 
-ਇਹ ਰਹੇ Microsoft Agent Framework ਦੇ ਕੁਝ ਮਹੱਤਵਪੂਰਨ ਮੁੱਖ ਸੰਕਲਪ:
+ਇੱਥੇ Microsoft Agent Framework ਦੇ ਕੁਝ ਮਹੱਤਵਪੂਰਨ ਮੁੱਖ ਸੰਕਲਪ ਹਨ:
 
-- **ਏਜੰਟ**. ਇੱਕ ਏਜੰਟ `AzureAIProjectAgentProvider` ਰਾਹੀਂ ਬਣਾਇਆ ਜਾਂਦਾ ਹੈ ਅਤੇ ਇੱਕ ਨਾਮ, ਹਦਾਇਤਾਂ ਅਤੇ ਟੂਲਾਂ ਨਾਲ ਕਨਫਿਗਰ ਕੀਤਾ ਜਾਂਦਾ ਹੈ। ਏਜੰਟ ਇਹ ਕਰ ਸਕਦਾ ਹੈ:
-  - **ਯੂਜ਼ਰ ਸੁਨੇਹਿਆਂ ਨੂੰ ਪ੍ਰੋਸੈਸ ਕਰਨਾ** ਅਤੇ Azure OpenAI ਮਾਡਲਾਂ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਜਵਾਬ ਤਿਆਰ ਕਰਨਾ।
-  - **ਸੰਵਾਦ ਦੇ ਸੰਦਰਭ ਅਨੁਸਾਰ ਟੂਲਾਂ ਨੂੰ ਆਟੋਮੈਟਿਕ ਕਾਲ ਕਰਨਾ**।
-  - **ਕਈ ਇੰਟਰੈਕਸ਼ਨਾਂ ਵਿਚਕਾਰ ਗੱਲਬਾਤ ਦੀ ਸਥਿਤੀ ਬਣਾਈ ਰੱਖਣਾ**।
+- **ਏਜੰਟ**. `FoundryChatClient` ਮਾਡਲ ਕਲਾਇੰਟ ਹੈ। ਇਸਨੂੰ ਕਾਲ ਕਰਨ ਨਾਲ `provider.as_agent()` ਤੁਹਾਡੀ ਐਪਲੀਕੇਸ਼ਨ ਵਿੱਚ Agent Framework ਏਜੰਟ ਬਣਦਾ ਹੈ, ਜਿਸ ਵਿੱਚ ਨਾਮ, ਹਦਾਇਤਾਂ ਅਤੇ ਟੂਲ ਸੰਰਚਿਤ ਹੁੰਦੇ ਹਨ। ਏਜੰਟ ਇਹ ਕਰ ਸਕਦਾ ਹੈ:
+  - **ਵਰਤੋਂਕਾਰ ਦੇ ਸੁਨੇਹਿਆਂ 'ਤੇ ਕਾਰਵਾਈ** ਅਤੇ ਤੁਹਾਡੇ Foundry ਪ੍ਰੋਜੈਕਟ ਵਿੱਚ ਮਾਡਲ ਡਿਪਲੌਇਮੈਂਟ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਜਵਾਬ ਤਿਆਰ ਕਰਨਾ।
+  - **ਟੂਲ ਕਾਲ ਕਰਨਾ** ਗੱਲਬਾਤ ਦੇ ਸੰਦਰਭ ਦੇ ਆਧਾਰ 'ਤੇ ਆਪਣੇ ਆਪ।
+  - **ਗੱਲਬਾਤ ਜਾਰੀ ਰੱਖਣਾ** ਜਦੋਂ ਤੁਹਾਡੀ ਐਪਲੀਕੇਸ਼ਨ ਉਹੀ ਥ੍ਰੈਡ ਮੁੜ ਵਰਤਦੀ ਹੈ।
 
-  ਹੇਠਾਂ ਇੱਕ ਕੋਡ ਟੁਕੜਾ ਦਿੱਤਾ ਗਿਆ ਹੈ ਜੋ ਏਜੰਟ ਬਣਾਉਣ ਵਿਖਾਉਂਦਾ ਹੈ:
+  ਇੱਥੇ ਏਜੰਟ ਬਣਾਉਣ ਦਾ ਕੋਡ ਸਨਿੱਪਟ ਦਿੱਤਾ ਗਿਆ ਹੈ:
 
     ```python
     import os
-    from agent_framework.azure import AzureAIProjectAgentProvider
+    from agent_framework.foundry import FoundryChatClient
     from azure.identity import AzureCliCredential
 
-    provider = AzureAIProjectAgentProvider(credential=AzureCliCredential())
-    agent = await provider.create_agent(
+    provider = FoundryChatClient(
+        project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+        model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+        credential=AzureCliCredential(),
+    )
+    agent = provider.as_agent(
         name="my_agent",
         instructions="You are a helpful assistant.",
     )
 
-    response = await agent.run("Hello, World!")
-    print(response)
+    thread = agent.get_new_thread()
+    response = await agent.run("Hello, World!", thread=thread)
+    print(response.text)
+
+    follow_up = await agent.run("Can you expand on that?", thread=thread)
+    print(follow_up.text)
     ```
 
-- **ਟੂਲ**. ਫਰੇਮਵਰਕ ਟੂਲਾਂ ਨੂੰ Python ਫੰਕਸ਼ਨਾਂ ਵਜੋਂ ਪਰਿਭਾਸ਼ਿਤ ਕਰਨ ਦੀ ਸਮਰੱਥਾ ਦਿੰਦਾ ਹੈ ਜੋ ਏਜੰਟ ਆਟੋਮੈਟਿਕ ਤੌਰ 'ਤੇ ਬੁਲਾ ਸਕਦਾ ਹੈ। ਟੂਲਾਂ ਨੂੰ ਏਜੰਟ ਬਣਾਉਂਦੇ ਸਮੇਂ ਰਜਿਸਟਰ ਕੀਤਾ ਜਾਂਦਾ ਹੈ:
+- **ਟੂਲ**. ਇਹ ਫ੍ਰੇਮਵਰਕ ਟੂਲਾਂ ਨੂੰ Python ਫੰਕਸ਼ਨਾਂ ਵਜੋਂ ਪਰਿਭਾਸ਼ਿਤ ਕਰਨ ਦੀ ਸਹੂਲਤ ਦਿੰਦਾ ਹੈ, ਜਿਨ੍ਹਾਂ ਨੂੰ ਏਜੰਟ ਆਪਣੇ ਆਪ ਕਾਲ ਕਰ ਸਕਦਾ ਹੈ। ਏਜੰਟ ਬਣਾਉਂਦੇ ਸਮੇਂ ਟੂਲ ਰਜਿਸਟਰ ਕੀਤੇ ਜਾਂਦੇ ਹਨ:
 
     ```python
     def get_weather(location: str) -> str:
         """Get the current weather for a location."""
         return f"The weather in {location} is sunny, 72\u00b0F."
 
-    agent = await provider.create_agent(
+    agent = provider.as_agent(
         name="weather_agent",
         instructions="Help users check the weather.",
         tools=[get_weather],
     )
     ```
 
-- **ਮਲਟੀ-ਏਜੰਟ ਕੋਆਰਡੀਨੇਸ਼ਨ**. ਤੁਸੀਂ ਵੱਖ-ਵੱਖ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਵਾਲੇ ਕਈ ਏਜੰਟ ਬਣਾ ਸਕਦੇ ਹੋ ਅਤੇ ਉਨ੍ਹਾਂ ਦੇ ਕੰਮ ਨੂੰ ਕੋਆਰਡੀਨেট ਕਰ ਸਕਦੇ ਹੋ:
+- **ਬਹੁ-ਏਜੰਟ ਤਾਲਮੇਲ**. ਤੁਸੀਂ ਵੱਖ-ਵੱਖ ਮਾਹਿਰਤਾ ਵਾਲੇ ਕਈ ਏਜੰਟ ਬਣਾ ਸਕਦੇ ਹੋ ਅਤੇ ਉਨ੍ਹਾਂ ਦੇ ਕੰਮ ਵਿੱਚ ਤਾਲਮੇਲ ਬਿਠਾ ਸਕਦੇ ਹੋ:
 
     ```python
-    planner = await provider.create_agent(
+    planner = provider.as_agent(
         name="planner",
         instructions="Break down complex tasks into steps.",
     )
 
-    executor = await provider.create_agent(
+    executor = provider.as_agent(
         name="executor",
         instructions="Execute the planned steps using available tools.",
         tools=[execute_tool],
@@ -217,186 +236,250 @@ Microsoft Agent Framework ਇੱਕ ਸਧਾਰਨ SDK ਪ੍ਰਦਾਨ ਕ�
     result = await executor.run(f"Execute this plan: {plan}")
     ```
 
-- **Azure Identity ਇਨਟੀਗਰੇਸ਼ਨ**. ਫਰੇਮਵਰਕ `AzureCliCredential` (ਜਾਂ `DefaultAzureCredential`) ਦੀ ਵਰਤੋਂ ਕਰਦਾ ਹੈ ਸੁਰੱਖਿਅਤ, ਬਿਨਾਂ ਕੀ-ਕੇ ਪ੍ਰਮਾਣੀਕਰਨ ਲਈ, ਜਿਸ ਨਾਲ API ਕੀਜ਼ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰਨਾ ਜ਼ਰੂਰੀ ਨਹੀਂ ਰਹਿੰਦਾ।
+- **Azure ਪਛਾਣ ਏਕੀਕਰਨ**. ਫ੍ਰੇਮਵਰਕ ਸੁਰੱਖਿਅਤ, ਕੁੰਜੀ-ਰਹਿਤ ਪ੍ਰਮਾਣੀਕਰਨ ਲਈ `AzureCliCredential` (ਜਾਂ `DefaultAzureCredential`) ਦੀ ਵਰਤੋਂ ਕਰਦਾ ਹੈ, ਜਿਸ ਨਾਲ API ਕੁੰਜੀਆਂ ਦਾ ਸਿੱਧਾ ਪ੍ਰਬੰਧਨ ਕਰਨ ਦੀ ਲੋੜ ਨਹੀਂ ਰਹਿੰਦੀ।
 
-## Azure AI Agent Service
+## Microsoft Foundry Agent Service
 
-Azure AI Agent Service Microsoft Ignite 2024 'ਚ ਪਹਿਲਾਂ ਪੇਸ਼ ਕੀਤੀ ਗਈ ਇਕ ਨਵੀਨਤਮ ਸੇਵਾ ਹੈ। ਇਹ ਜ਼ਿਆਦਾ ਲਚਕੀਲੇ ਮਾਡਲਾਂ ਦੇ ਨਾਲ ਏਜੰਟ ਵਿਕਾਸ ਅਤੇ ਤੈਨਾਤੀ ਦੀ ਆਗਿਆ ਦਿੰਦੀ ਹੈ, ਜਿਵੇਂ ਖੁੱਲ੍ਹੇ ਸਰੋਤ ਦੇ LLMs ਨੂੰ ਸਿੱਧਾ ਕਾਲ ਕਰਨਾ (ਜਿਵੇਂ Llama 3, Mistral, ਅਤੇ Cohere)।
+Microsoft Foundry Agent Service (ਜਿਸਨੂੰ ਪਹਿਲਾਂ Azure AI Agent Service ਕਿਹਾ ਜਾਂਦਾ ਸੀ,) ਏਜੰਟ ਬਣਾਉਣ, ਤੈਨਾਤ ਕਰਨ ਅਤੇ ਸਕੇਲ ਕਰਨ ਲਈ ਇੱਕ ਪ੍ਰਬੰਧਿਤ ਪਲੇਟਫਾਰਮ ਹੈ। ਇਹ ਪ੍ਰੌਂਪਟ ਏਜੰਟ, ਆਵਾਜ਼-ਅਧਾਰਿਤ ਪ੍ਰੌਂਪਟ ਏਜੰਟ ਅਤੇ ਹੋਸਟ ਕੀਤੇ ਏਜੰਟਾਂ ਦੇ ਨਾਲ Microsoft Foundry ਦੇ ਸਮਰਥਿਤ ਮਾਡਲਾਂ ਅਤੇ ਟੂਲਾਂ ਦੀ ਸਹੂਲਤ ਦਿੰਦਾ ਹੈ।
 
-Azure AI Agent Service ਔਰ ਧਿਰ-ਵਧੀਏ ਐਂਟਰਪ੍ਰਾਈਜ਼ ਸੁਰੱਖਿਆ ਮਕੈਨਿਜ਼ਮ ਅਤੇ ਡੇਟਾ ਸਟੋਰੇਜ ਮੈਥਡਸ ਪ੍ਰਦਾਨ ਕਰਦੀ ਹੈ, ਜਿਸ ਨਾਲ ਇਹ ਐਂਟਰਪ੍ਰਾਈਜ਼ ਐਪਲੀਕੇਸ਼ਨਾਂ ਲਈ ਉਪਯੋਗੀ ਬਣਦੀ ਹੈ।
+Foundry ਪਛਾਣ, ਸਕੇਲਿੰਗ ਅਤੇ ਨਿਰੀਖਣਯੋਗਤਾ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ। ਤੁਹਾਡੇ ਵੱਲੋਂ ਚੁਣੀ ਗਈ ਏਜੰਟ ਕਿਸਮ ਇਹ ਨਿਰਧਾਰਤ ਕਰਦੀ ਹੈ ਕਿ orchestration ਦਾ ਪ੍ਰਬੰਧ Foundry ਕਰੇਗਾ ਜਾਂ ਤੁਹਾਡਾ ਆਪਣਾ ਏਜੰਟ ਕੋਡ ਚਲਾਏਗਾ।
 
-ਇਹ Microsoft Agent Framework ਨਾਲ ਬਾਹਰੋਂ-ਦੇ-ਬਾਕਸ ਕੰਮ ਕਰਦੀ ਹੈ ਤਾਂ ਜੋ ਏਜੰਟ ਬਣਾਉਣ ਅਤੇ ਤੈਨਾਤ ਕਰਨ ਦੇ ਕੰਮ ਆਸਾਨ ਹੋ ਜਾਣ।
+ਮੁੱਖ Python ਨੋਟਬੁੱਕ ਏਜੰਟ ਨੂੰ ਤੁਹਾਡੇ ਕਰਨਲ ਵਿੱਚ ਚਲਾਉਂਦੀ ਹੈ ਅਤੇ ਪ੍ਰੋਜੈਕਟ ਦੇ Responses API ਨੂੰ ਬੇਨਤੀਆਂ ਭੇਜਦੀ ਹੈ। ਏਜੰਟ ਨੂੰ ਇਸ ਦੀ ਬਜਾਏ Foundry ਵਿੱਚ ਚਲਾਉਣ ਲਈ, ਪ੍ਰਬੰਧਿਤ ਪ੍ਰੌਂਪਟ ਏਜੰਟ ਬਣਾਓ ਜਾਂ ਆਪਣਾ ਫ੍ਰੇਮਵਰਕ ਕੋਡ ਹੋਸਟ ਕੀਤੇ ਏਜੰਟ ਵਜੋਂ ਤੈਨਾਤ ਕਰੋ।
 
-ਇਹ ਸੇਵਾ ਇਸ ਸਮੇਂ Public Preview ਵਿੱਚ ਹੈ ਅਤੇ ਏਜੰਟ ਬਿਲਡ ਕਰਨ ਲਈ Python ਅਤੇ C# ਦਾ ਸਮਰਥਨ ਦਿੰਦੀ ਹੈ।
+### ਪ੍ਰਬੰਧਿਤ ਪ੍ਰੌਂਪਟ ਏਜੰਟ ਬਣਾਓ
 
-Azure AI Agent Service Python SDK ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਅਸੀਂ ਇੱਕ ਯੂਜ਼ਰ-Defined ਟੂਲ ਨਾਲ ਏਜੰਟ ਬਣਾਉ ਸਕਦੇ ਹਾਂ:
+ਇਸ ਤੋਂ ਵੱਖਰੇ `provider.as_agent()`, `project.agents.create_version()` ਪ੍ਰੋਜੈਕਟ ਵਿੱਚ ਵਰਜਨਬੱਧ ਪਰਿਭਾਸ਼ਾ ਸੰਭਾਲਦਾ ਹੈ। ਇਹ ਉਦਾਹਰਨ [ਕੋਰਸ ਸੈਟਅੱਪ](../00-course-setup/README.md)ਵਿੱਚੋਂ ਸੰਰਚਨਾ ਵਰਤਦੀ ਹੈ। ਇਹ ਮੀਨੂ ਸਹਾਇਕ ਨੂੰ ਇੱਕੋ ਗੱਲਬਾਤ ਵਿੱਚ ਦੋ ਸਵਾਲ ਪੁੱਛਦੀ ਹੈ, ਫਿਰ ਬਣਾਈ ਗਈ ਗੱਲਬਾਤ ਅਤੇ ਵਰਜਨ ਨੂੰ ਹਟਾ ਦਿੰਦੀ ਹੈ।
 
 ```python
-import asyncio
-from azure.identity import DefaultAzureCredential
+import os
+from uuid import uuid4
+
 from azure.ai.projects import AIProjectClient
+from azure.ai.projects.models import PromptAgentDefinition
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
 
-# ਟੂਲ ਫੰਕਸ਼ਨਾਂ ਨੂੰ ਪਰਿਭਾਸ਼ਿਤ ਕਰੋ
-def get_specials() -> str:
-    """Provides a list of specials from the menu."""
-    return """
-    Special Soup: Clam Chowder
-    Special Salad: Cobb Salad
-    Special Drink: Chai Tea
-    """
-
-def get_item_price(menu_item: str) -> str:
-    """Provides the price of the requested menu item."""
-    return "$9.99"
-
-
-async def main() -> None:
-    credential = DefaultAzureCredential()
-    project_client = AIProjectClient.from_connection_string(
-        credential=credential,
-        conn_str="your-connection-string",
+load_dotenv()
+tenant_id = os.getenv("AZURE_TENANT_ID", "").strip()
+credential = AzureCliCredential(tenant_id=tenant_id) if tenant_id else AzureCliCredential()
+with AIProjectClient(endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"], credential=credential) as project:
+    agent = project.agents.create_version(
+        agent_name=f"menu-host-{uuid4().hex[:8]}",
+        definition=PromptAgentDefinition(
+            model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+            instructions="Answer questions about today's menu: clam chowder, Cobb salad and chai tea.",
+        ),
     )
-
-    agent = project_client.agents.create_agent(
-        model="gpt-4o-mini",
-        name="Host",
-        instructions="Answer questions about the menu.",
-        tools=[get_specials, get_item_price],
-    )
-
-    thread = project_client.agents.create_thread()
-
-    user_inputs = [
-        "Hello",
-        "What is the special soup?",
-        "How much does that cost?",
-        "Thank you",
-    ]
-
-    for user_input in user_inputs:
-        print(f"# User: '{user_input}'")
-        message = project_client.agents.create_message(
-            thread_id=thread.id,
-            role="user",
-            content=user_input,
-        )
-        run = project_client.agents.create_and_process_run(
-            thread_id=thread.id, agent_id=agent.id
-        )
-        messages = project_client.agents.list_messages(thread_id=thread.id)
-        print(f"# Agent: {messages.data[0].content[0].text.value}")
-
-
-if __name__ == "__main__":
-    asyncio.run(main())
+    try:
+        with project.get_openai_client(agent_name=agent.name) as client:
+            conversation = client.conversations.create()
+            try:
+                for question in ("What is today's soup?", "Which drink goes with it?"):
+                    reply = client.responses.create(
+                        input=question,
+                        conversation=conversation.id,
+                    )
+                    print(reply.output_text)
+            finally:
+                client.conversations.delete(conversation.id)
+    finally:
+        project.agents.delete(agent_name=agent.name)
 ```
+
+### Microsoft Copilot harness ਨਾਲ ਪ੍ਰੌਂਪਟ ਏਜੰਟ ਬਣਾਓ (ਪ੍ਰੀਵਿਊ)
+
+harness ਇੱਕ **ਨਵੇਂ ਪ੍ਰੌਂਪਟ ਏਜੰਟ**, ਲਈ ਵਿਕਲਪੀ ਰਨਟਾਈਮ ਹੈ, ਏਜੰਟ ਦੀ ਕੋਈ ਹੋਰ ਕਿਸਮ ਨਹੀਂ। [harness ਬਣਾਉਣ ਅਤੇ ਚਲਾਉਣ ਵਾਲਾ ਨਮੂਨਾ](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py) ਰਿਪੋਜ਼ਟਰੀ ਦੇ ਰੂਟ ਤੋਂ ਚਲਾਓ, ਇਸ ਤੋਂ ਬਾਅਦ [ਕੋਰਸ ਸੈਟਅੱਪ](../00-course-setup/README.md)ਪੂਰਾ ਕਰਨ ਤੋਂ ਬਾਅਦ। ਇਹ ਪ੍ਰੋਜੈਕਟ ਐਂਡਪੌਇੰਟ ਅਤੇ ਮਾਡਲ ਡਿਪਲੌਇਮੈਂਟ ਵਰਤਦਾ ਹੈ `.env`ਇੱਕ ਵਿਲੱਖਣ ਨਾਮ ਵਾਲਾ ਪ੍ਰੌਂਪਟ ਏਜੰਟ ਬਣਾਉਂਦਾ ਹੈ, ਏਜੰਟ-ਸਕੋਪ ਵਾਲੇ Responses ਕਲਾਇੰਟ ਰਾਹੀਂ ਇਸਨੂੰ ਚਲਾਉਂਦਾ ਹੈ, ਫਿਰ ਗੱਲਬਾਤ ਅਤੇ ਏਜੰਟ ਨੂੰ ਮਿਟਾ ਦਿੰਦਾ ਹੈ।
+
+ਇਹ ਨਮੂਨਾ harness ਨੂੰ ਆਪਣੇ ਵੱਖਰੇ ਵਰਕਸਪੇਸ ਵਿੱਚ ਇੱਕ ਕਾਲਪਨਿਕ ਯਾਤਰਾ-ਯੋਜਨਾ ਬਣਾਉਣ ਅਤੇ ਪੜ੍ਹਨ ਲਈ ਕਹਿੰਦਾ ਹੈ। ਅੰਦਰੂਨੀ ਵਰਕਸਪੇਸ ਟੂਲ ਮੂਲ ਰੂਪ ਵਿੱਚ ਚਾਲੂ ਹੁੰਦੇ ਹਨ, ਪਰ ਮਾਡਲ ਅਤੇ ਟੂਲਾਂ ਦੀ ਉਪਲਬਧਤਾ ਪ੍ਰੋਜੈਕਟ ਦੇ ਖੇਤਰ ਅਤੇ ਸੇਵਾ ਨੀਤੀ 'ਤੇ ਨਿਰਭਰ ਕਰਦੀ ਹੈ। ਪ੍ਰੋਜੈਕਟ ਨੂੰ **Foundry User**, ਦੀ ਲੋੜ ਹੈ ਅਤੇ ਮਾਡਲ ਅਜਿਹੇ ਖੇਤਰ ਵਿੱਚ ਤਰਕ ਕਰਨ ਅਤੇ ਟੂਲ ਕਾਲ ਕਰਨ ਦੇ ਯੋਗ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ, ਜਿੱਥੇ harness ਸਮਰਥਿਤ ਹੋਵੇ। ਪ੍ਰੀਵਿਊ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਬਦਲ ਸਕਦੀਆਂ ਹਨ ਅਤੇ Microsoft ਉਤਪਾਦਨ ਲਈ Foundry harness ਪ੍ਰੀਵਿਊ ਦੀ ਸਿਫ਼ਾਰਸ਼ ਨਹੀਂ ਕਰਦਾ। harness ਲਈ ਸਪਸ਼ਟ ਗੱਲਬਾਤ ਅਤੇ ਏਜੰਟ-ਸਕੋਪ ਵਾਲਾ ਐਂਡਪੌਇੰਟ ਲਾਜ਼ਮੀ ਹੈ; ਇਸ ਦੀ ਥਾਂ ਪ੍ਰੋਜੈਕਟ-ਪੱਧਰੀ Responses ਐਂਡਪੌਇੰਟ ਜਾਂ `previous_response_id`.
+
+### ਹੋਸਟ ਕੀਤਾ ਏਜੰਟ ਤੈਨਾਤ ਕਰੋ
+
+ਹੋਸਟ ਕੀਤਾ ਏਜੰਟ ਤੁਹਾਡਾ ਫ੍ਰੇਮਵਰਕ ਕੋਡ Foundry ਵਿੱਚ ਚਲਾਉਂਦਾ ਹੈ। ਉੱਪਰ ਦਿੱਤੀ ਪ੍ਰੌਂਪਟ-ਏਜੰਟ ਉਦਾਹਰਨ ਤੋਂ ਵੱਖ, ਇਸ ਤਰੀਕੇ ਵਿੱਚ ਐਪਲੀਕੇਸ਼ਨ ਕੋਡ ਨੂੰ ਪੈਕੇਜ ਕਰਕੇ ਤੈਨਾਤ ਕੀਤਾ ਜਾਂਦਾ ਹੈ ਅਤੇ ਇਸ ਲਈ **Foundry Project Manager** ਭੂਮਿਕਾ, ਅਨੁਕੂਲ ਪ੍ਰੋਜੈਕਟ/ਮਾਡਲ ਅਤੇ Application Insights ਵਰਗੀਆਂ ਹੋਸਟ ਕੀਤੇ ਏਜੰਟ ਦੀਆਂ ਪੂਰਵ-ਲੋੜਾਂ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ। ਮੌਜੂਦਾ, ਸ਼ੁਰੂ ਤੋਂ ਅੰਤ ਤੱਕ ਬਣਾਉਣ, ਤੈਨਾਤ ਕਰਨ, ਚਲਾਉਣ ਅਤੇ ਸਾਫ਼ ਕਰਨ ਦੀ ਪ੍ਰਕਿਰਿਆ ਲਈ [ਹੋਸਟ ਕੀਤੇ ਏਜੰਟ ਦੀ ਤੁਰੰਤ ਸ਼ੁਰੂਆਤ](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) ਅਤੇ ਇਸਦੇ [Microsoft Agent Framework Responses ਨਮੂਨੇ](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic) ਦੀ ਪਾਲਣਾ ਕਰੋ।
+
+ਮੌਜੂਦਾ [Lesson 14 LangGraph Responses host](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py) ਦਿਖਾਉਂਦਾ ਹੈ ਕਿ ਫ੍ਰੇਮਵਰਕ ਕੋਡ ਸਥਾਨਕ ਤੌਰ 'ਤੇ Responses ਪ੍ਰੋਟੋਕੋਲ ਕਿਵੇਂ ਮੁਹੱਈਆ ਕਰ ਸਕਦਾ ਹੈ; ਆਪਣੇ ਆਪ ਵਿੱਚ ਇਹ Foundry ਤੈਨਾਤੀ ਨਹੀਂ ਹੈ। ਵੇਖੋ [Lesson 16](../16-deploying-scalable-agents/README.md) ਉਤਪਾਦਨ ਤੈਨਾਤੀ ਦੇ ਤਰੀਕਿਆਂ ਲਈ।
 
 ### ਮੁੱਖ ਸੰਕਲਪ
 
-Azure AI Agent Service ਦੇ ਹੇਠਾਂ ਇਹ ਮੁੱਖ ਸੰਕਲਪ ਹਨ:
+- **ਏਜੰਟ ਵਰਜਨ**: Foundry ਵਿੱਚ ਸੰਭਾਲਿਆ ਮਾਡਲ, ਹਦਾਇਤਾਂ ਅਤੇ ਟੂਲ। ਏਜੰਟ ਨੂੰ ਨਾਮ ਨਾਲ ਦਰਸਾਉਣ ਨਾਲ ਸੇਵਾ ਹਰ ਵਾਰੀ ਉਸ ਪਰਿਭਾਸ਼ਾ ਦੀ ਵਰਤੋਂ ਕਰ ਸਕਦੀ ਹੈ।
+- **ਗੱਲਬਾਤ**: ਸੇਵਾ-ਪਾਸੇ ਦਾ ਇਤਿਹਾਸ, ਜੋ ਦੋਵੇਂ ਕਾਲਾਂ ਵਿੱਚ ਸਾਂਝਾ ਹੁੰਦਾ ਹੈ। ਇਸਦੀ ID ਮੁੜ ਵਰਤਣ ਨਾਲ ਮੀਨੂ ਸਹਾਇਕ ਸਮਝ ਸਕਦਾ ਹੈ ਕਿ “ਇਹ” ਕਿਸ ਲਈ ਕਿਹਾ ਗਿਆ ਹੈ।
+- **ਜਵਾਬ**: ਇੱਕ ਵਾਰੀ ਦੀ ਗੱਲਬਾਤ ਦਾ ਨਤੀਜਾ, ਜਿਸ ਵਿੱਚ ਲਿਖਤ ਅਤੇ ਟੂਲ ਕਾਲ ਸ਼ਾਮਲ ਹੋ ਸਕਦੇ ਹਨ। ਪੜ੍ਹੋ `output_text` ਲਿਖਤੀ ਜਵਾਬ ਲਈ।
 
-- **Agent**. Azure AI Agent Service Microsoft Foundry ਨਾਲ ਇਕੀਕ੍ਰਿਤ ਹੁੰਦੀ ਹੈ। AI Foundry ਦੇ ਅੰਦਰ, ਇੱਕ AI Agent ਇੱਕ "ਸਮਾਰਟ" ਮਾਇਕ੍ਰੋਸੇਵਾ ਵਜੋਂ ਕੰਮ ਕਰਦਾ ਹੈ ਜਿਸ ਦਾ ਉਪਯੋਗ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ (RAG), ਕਾਰਵਾਈ ਕਰਨ ਜਾਂ ਪੂਰੀ ਤਰ੍ਹਾਂ ਵਰਕਫਲੋਜ਼ ਆਟੋਮੇਟ ਕਰਨ ਲਈ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ। ਇਹ ਜਨਰੇਟਿਵ ਏਆਈ ਮਾਡਲਾਂ ਦੀ ਸ਼ਕਤੀ ਨੂੰ ਉਹਨਾਂ ਟੂਲਾਂ ਨਾਲ ਮਿਲਾ ਕੇ ਪ੍ਰਾਪਤ ਕਰਦਾ ਹੈ ਜੋ ਇਸ ਨੂੰ ਅਸਲ-ਦੁਨੀਆ ਦੇ ਡੇਟਾ ਸੌਰਸਾਂ ਤੱਕ ਪਹੁੰਚ ਅਤੇ ਇੰਟਰੈਕਟ ਕਰਨ ਦੀ ਆਗਿਆ ਦਿੰਦੀਆਂ ਹਨ। ਹੇਠਾਂ ਏਜੰਟ ਦਾ ਇੱਕ ਉਦਾਹਰਨ ਦਿੱਤਾ ਗਿਆ ਹੈ:
+ਵੇਖੋ [Microsoft Foundry ਪ੍ਰੌਂਪਟ-ਏਜੰਟ ਦੀ ਤੁਰੰਤ ਸ਼ੁਰੂਆਤ](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent) ਸੇਵਾ ਦੇ ਜੀਵਨ-ਚੱਕਰ ਅਤੇ ਹੋਰ ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਉਦਾਹਰਨਾਂ ਲਈ।
 
-    ```python
-    agent = project_client.agents.create_agent(
-        model="gpt-4o-mini",
-        name="my-agent",
-        instructions="You are helpful agent",
-        tools=code_interpreter.definitions,
-        tool_resources=code_interpreter.resources,
-    )
-    ```
+**ਵਰਤੋਂ ਦੇ ਮਾਮਲੇ**: Microsoft Foundry Agent Service ਉਹਨਾਂ ਐਂਟਰਪ੍ਰਾਈਜ਼ ਐਪਲੀਕੇਸ਼ਨਾਂ ਲਈ ਤਿਆਰ ਕੀਤੀ ਗਈ ਹੈ, ਜਿਨ੍ਹਾਂ ਨੂੰ ਸੁਰੱਖਿਅਤ, ਸਕੇਲੇਬਲ ਅਤੇ ਲਚਕੀਲੀ AI ਏਜੰਟ ਤੈਨਾਤੀ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ।
 
-    ਇਸ ਉਦਾਹਰਨ ਵਿੱਚ, ਇੱਕ ਏਜੰਟ `gpt-4o-mini` ਮਾਡਲ ਨਾਲ ਬਣਾਇਆ ਗਿਆ ਹੈ, ਨਾਮ `my-agent`, ਅਤੇ ਹਦਾਇਤਾਂ `You are helpful agent`। ਏਜੰਟ ਕੋਡ ਇੰਟਰਪ੍ਰੀਟੇਸ਼ਨ ਕਾਰਜ ਕਰਨ ਲਈ ਟੂਲ ਅਤੇ ਸਰੋਤਾਂ ਨਾਲ ਲੈਸ ਕੀਤਾ ਗਿਆ ਹੈ।
-
-- **ਥ੍ਰੇਡ ਅਤੇ ਸੁਨੇਹੇ**. ਥ੍ਰੇਡ ਇੱਕ ਹੋਰ ਮਹੱਤਵਪੂਰਨ ਸੰਕਲਪ ਹੈ। ਇਹ ਏਜੰਟ ਅਤੇ ਯੂਜ਼ਰ ਦਰਮਿਆਨ ਗੱਲਬਾਤ ਜਾਂ ਇੰਟਰੈਕਸ਼ਨ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ। ਥ੍ਰੇਡਾਂ ਨੂੰ ਗੱਲਬਾਤ ਦੀ ਪ੍ਰਗਤੀ ਨੂੰ ਟ੍ਰੈਕ ਕਰਨ, ਸੰਦਰਭ ਜਾਣਕਾਰੀ ਸਟੋਰ ਕਰਨ ਅਤੇ ਇੰਟਰੈਕਸ਼ਨ ਦੀ ਸਥਿਤੀ ਨੂੰ ਪ੍ਰਬੰਧਿਤ ਕਰਨ ਲਈ ਵਰਤਿਆ ਜਾ ਸਕਦਾ ਹੈ। ਹੇਠਾਂ ਥ੍ਰੇਡ ਦੀ ਇੱਕ ਉਦਾਹਰਨ ਹੈ:
-
-    ```python
-    thread = project_client.agents.create_thread()
-    message = project_client.agents.create_message(
-        thread_id=thread.id,
-        role="user",
-        content="Could you please create a bar chart for the operating profit using the following data and provide the file to me? Company A: $1.2 million, Company B: $2.5 million, Company C: $3.0 million, Company D: $1.8 million",
-    )
-    
-    # Ask the agent to perform work on the thread
-    run = project_client.agents.create_and_process_run(thread_id=thread.id, agent_id=agent.id)
-    
-    # Fetch and log all messages to see the agent's response
-    messages = project_client.agents.list_messages(thread_id=thread.id)
-    print(f"Messages: {messages}")
-    ```
-
-    ਪਿਛਲੇ ਕੋਡ ਵਿੱਚ, ਇੱਕ ਥ੍ਰੇਡ ਬਣਾਈ ਗਈ। ਇਸ ਤੋਂ ਬਾਅਦ, ਥ੍ਰੇਡ ਨੂੰ ਇੱਕ ਸੁਨੇਹਾ ਭੇਜਿਆ ਗਿਆ। `create_and_process_run` ਨੂੰ ਕਾਲ ਕਰਕੇ, ਏਜੰਟ ਨੂੰ ਥ੍ਰੇਡ 'ਤੇ ਕੰਮ ਕਰਨ ਲਈ ਕਿਹਾ ਗਿਆ। ਆਖਿਰਕਾਰ, ਸੁਨੇਹਿਆਂ ਨੂੰ ਪ੍ਰਾਪਤ ਕੀਤਾ ਅਤੇ ਲੌਗ ਕੀਤਾ ਗਿਆ ਤਾਂ ਜੋ ਏਜੰਟ ਦੇ ਜਵਾਬ ਨੂੰ ਦੇਖਿਆ ਜਾ ਸਕੇ। ਸੁਨੇਹੇ ਗੱਲਬਾਤ ਦੀ ਪ੍ਰਗਤੀ ਨੂੰ ਦਰਸਾਉਂਦੇ ਹਨ ਜੋ ਯੂਜ਼ਰ ਅਤੇ ਏਜੰਟ ਵਿਚਕਾਰ ਹੋਈ ਹੈ। ਇਹ ਵੀ ਮਹੱਤਵਪੂਰਨ ਹੈ ਕਿ ਸੁਨੇਹੇ ਵੱਖ-ਵੱਖ ਕਿਸਮਾਂ ਦੇ ਹੋ ਸਕਦੇ ਹਨ ਜਿਵੇਂ ਟੈਕਸਟ, ਚਿੱਤਰ ਜਾਂ ਫ਼ਾਇਲ; ਉਦਾਹਰਨ ਲਈ ਏਜੰਟ ਦਾ ਕੰਮ ਇੱਕ ਚਿੱਤਰ ਜਾਂ ਟੈਕਸਟ ਜਵਾਬ ਦੇ ਰੂਪ ਵਿੱਚ ਨਤੀਜਾ ਦੇ ਸਕਦਾ ਹੈ। ਇੱਕ ਡਿਵੈਲਪਰ ਵਜੋਂ, ਤੁਸੀਂ ਫਿਰ ਇਸ ਜਾਣਕਾਰੀ ਦਾ ਉਪਯੋਗ ਜਵਾਬ ਨੂੰ ਅੱਗੇ ਪ੍ਰੋਸੈਸ ਕਰਨ ਜਾਂ ਉਪਭੋਗਤਾ ਨੂੰ ਦਰਸਾਉਣ ਲਈ ਕਰ ਸਕਦੇ ਹੋ।
-
-- **Microsoft Agent Framework ਨਾਲ ਇੱਕੀਕ੍ਰਿਤ**. Azure AI Agent Service Microsoft Agent Framework ਨਾਲ ਰਾਹਤ ਨਾਲ ਕੰਮ ਕਰਦੀ ਹੈ, ਜਿਸ ਦਾ ਅਰਥ ਹੈ ਕਿ ਤੁਸੀਂ `AzureAIProjectAgentProvider` ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਏਜੰਟ ਬਣਾਉ ਸਕਦੇ ਹੋ ਅਤੇ ਉਨ੍ਹਾਂ ਨੂੰ ਪ੍ਰੋਡਕਸ਼ਨ ਹਾਲਾਤਾਂ ਲਈ Agent Service ਰਾਹੀਂ ਤੈਨਾਤ ਕਰ ਸਕਦੇ ਹੋ।
-
-**ਵਰਤੋਂ ਦੇ ਕੇਸ**: Azure AI Agent Service ਐਂਟਰਪ੍ਰਾਈਜ਼ ਐਪਲੀਕੇਸ਼ਨਾਂ ਲਈ ਤਿਆਰ ਕੀਤੀ ਗਈ ਹੈ ਜਿਨ੍ਹਾਂ ਨੂੰ ਸੁਰੱਖਿਅਤ, ਸਕੇਲਯੋਗ ਅਤੇ ਲਚਕੀਲਾ ਏਆਈ ਏਜੰਟ ਤੈਨਾਤੀ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ।
-
-## ਇਹਨਾਂ ਦ੍ਰਿਸ਼ਟਿਕੋਣਾਂ ਵਿਚਕਾਰ ਕੀ ਫਰਕ ਹੈ?
-
-ਇਹ ਲੱਗਦਾ ਹੈ ਕਿ ਓਵਰਲੈਪ ਹੈ, ਪਰ ਡਿਜ਼ਾਈਨ, ਸਮਰੱਥਾ ਅਤੇ ਲਕੜਾਂ ਦੇ ਸੰਦਰਭ ਵਿੱਚ ਕੁਝ ਮੁੱਖ ਫਰਕ ਹਨ:
-
-- **Microsoft Agent Framework (MAF)**: ਏਜੰਟਾਂ ਬਣਾਉਣ ਲਈ ਇੱਕ ਪ੍ਰੋਡਕਸ਼ਨ-ਤਿਆਰ SDK ਹੈ। ਇਹ ਟੂਲ ਕਾਲਿੰਗ, ਗੱਲਬਾਤ ਪ੍ਰਬੰਧਨ, ਅਤੇ Azure identity ਇਨਟੀਗਰੇਸ਼ਨ ਨਾਲ ਏਜੰਟ ਬਣਾਉਣ ਲਈ ਇੱਕ ਸਧਾਰਨ API ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ।
-- **Azure AI Agent Service**: Agents ਲਈ Azure Foundry ਵਿੱਚ ਇੱਕ ਪਲੇਟਫਾਰਮ ਅਤੇ ਤੈਨਾਤੀ ਸੇਵਾ ਹੈ। ਇਹ Azure OpenAI, Azure AI Search, Bing Search ਅਤੇ ਕੋਡ ਐਕਜ਼ਿਕਿਊਸ਼ਨ ਵਰਗੀਆਂ ਸੇਵਾਵਾਂ ਨਾਲ ਬਣਿਆ ਹੋਇਆ ਕਨੈਕਟੀਵੀਟੀ ਦਿੰਦੀ ਹੈ।
-
-ਅਜੇ ਵੀ ਪਖੰਡੀ ਹੋ? ਕਿਹੜਾ ਚੁਣਣਾ ਹੈ ਐ ਨਿਰਣੈ ਨਹੀਂ ਹੋ ਰਿਹਾ?
-
-### ਵਰਤੋਂ ਦੇ ਕੇਸ
-
-ਆਓ ਕੁਝ ਆਮ ਵਰਤੋਂ ਦੇ ਕੇਸਾਂ 'ਤੇ ਜਾਣ ਕੇ ਤੁਹਾਡੀ ਮਦਦ ਕਰਨ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੀਏ:
-
-> Q: ਮੈਂ ਪ੍ਰੋਡਕਸ਼ਨ ਏਆਈ ਏਜੰਟ ਐਪਲੀਕੇਸ਼ਨ ਬਣਾ ਰਿਹਾ/ਰਹੀ ਹਾਂ ਅਤੇ ਤੁਰੰਤ ਸ਼ੁਰੂ ਕਰਨਾ ਚਾਹੁੰਦਾ/ਚਾਹੁੰਦੀ ਹਾਂ
->
-
-> A: Microsoft Agent Framework ਇੱਕ ਬਹੁਤ ਵਧੀਆ ਚੋਣ ਹੈ। ਇਹ `AzureAIProjectAgentProvider` ਰਾਹੀਂ ਇੱਕ ਸਧਾਰਨ, Python-ਮੈਤਰਿਕ API ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ ਜੋ ਤੁਹਾਨੂੰ ਕੁਝ ਹੀ ਲਾਈਨਾਂ ਕੋਡ ਵਿੱਚ ਟੂਲ ਅਤੇ ਹਦਾਇਤਾਂ ਨਾਲ ਏਜੰਟ ਪਰਿਭਾਸ਼ਿਤ ਕਰਨ ਦੀ ਆਗਿਆ ਦਿੰਦਾ ਹੈ।
-
->Q: ਮੈਨੂੰ ਐਂਟਰਪ੍ਰਾਈਜ਼-ਗਰੇਡ ਤੈਨਾਤੀ ਚਾਹੀਦੀ ਹੈ ਜਿਸ ਵਿੱਚ Azure ਇੰਟੀਗ੍ਰੇਸ਼ਨਾਂ ਜਿਵੇਂ Search ਅਤੇ ਕੋਡ ਐਕਜ਼ਿਕਿਊਸ਼ਨ ਹੋਣ
->
-> A: Azure AI Agent Service ਸਭ ਤੋਂ ਵਧੀਆ ਫਿੱਟ ਹੈ। ਇਹ ਇੱਕ ਪਲੇਟਫਾਰਮ ਸੇਵਾ ਹੈ ਜੋ ਕਈ ਮਾਡਲਾਂ, Azure AI Search, Bing Search ਅਤੇ Azure Functions ਲਈ ਬਿਲਟ-ਇਨ ਸਮਰੱਥਾਵਾਂ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ। ਇਹ Foundry ਪੋਰਟਲ ਵਿੱਚ ਤੁਹਾਡੇ ਏਜੰਟ ਬਣਾਉਣਾ ਅਤੇ ਉਨ੍ਹਾਂ ਨੂੰ ਸਕੇਲ 'ਤੇ ਤੈਨਾਤ ਕਰਨਾ ਆਸਾਨ ਬਣਾਉਂਦਾ ਹੈ।
+## ਇਨ੍ਹਾਂ ਤਰੀਕਿਆਂ ਵਿੱਚ ਕੀ ਫ਼ਰਕ ਹੈ?
  
-> Q: ਮੈਂ ਅਜੇ ਵੀ ਗੁੰਝਲਤ ਹਾਂ, ਸਿਰਫ ਇੱਕ ਚੋਣ ਦਿਓ
+ਇਨ੍ਹਾਂ ਵਿੱਚ ਕੁਝ ਮਿਲਾਪ ਜ਼ਰੂਰ ਲੱਗਦਾ ਹੈ, ਪਰ ਡਿਜ਼ਾਈਨ, ਸਮਰੱਥਾਵਾਂ ਅਤੇ ਨਿਸ਼ਾਨਾ ਵਰਤੋਂ ਦੇ ਮਾਮਲਿਆਂ ਦੇ ਪੱਖੋਂ ਕੁਝ ਮੁੱਖ ਫ਼ਰਕ ਹਨ:
+ 
+- **Microsoft Agent Framework (MAF)**: AI ਏਜੰਟ ਬਣਾਉਣ ਲਈ ਉਤਪਾਦਨ-ਤਿਆਰ SDK ਹੈ। ਇਹ ਟੂਲ ਕਾਲਿੰਗ, ਗੱਲਬਾਤ ਪ੍ਰਬੰਧਨ ਅਤੇ Azure ਪਛਾਣ ਏਕੀਕਰਨ ਵਾਲੇ ਏਜੰਟ ਬਣਾਉਣ ਲਈ ਸੁਚਾਰੂ API ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ।
+- **Microsoft Foundry Agent Service**: Microsoft Foundry ਵਿੱਚ ਏਜੰਟਾਂ ਲਈ ਇੱਕ ਪਲੇਟਫਾਰਮ ਅਤੇ ਤੈਨਾਤੀ ਸੇਵਾ ਹੈ। ਇਹ Azure OpenAI, Azure AI Search, Bing Search ਅਤੇ ਕੋਡ ਐਗਜ਼ਿਕਿਊਸ਼ਨ ਵਰਗੀਆਂ ਸੇਵਾਵਾਂ ਨਾਲ ਅੰਦਰੂਨੀ ਕਨੈਕਟੀਵਿਟੀ ਦਿੰਦੀ ਹੈ।
+ 
+ਹਾਲੇ ਵੀ ਪੱਕਾ ਨਹੀਂ ਕਿ ਕਿਹੜਾ ਚੁਣਨਾ ਹੈ?
+
+### ਵਰਤੋਂ ਦੇ ਮਾਮਲੇ
+ 
+ਆਓ ਕੁਝ ਆਮ ਵਰਤੋਂ ਦੇ ਮਾਮਲਿਆਂ ਰਾਹੀਂ ਸਮਝੀਏ ਕਿ ਅਸੀਂ ਤੁਹਾਡੀ ਕਿਵੇਂ ਮਦਦ ਕਰ ਸਕਦੇ ਹਾਂ:
+ 
+> ਸਵਾਲ: ਮੈਂ ਉਤਪਾਦਨ ਲਈ AI ਏਜੰਟ ਐਪਲੀਕੇਸ਼ਨਾਂ ਬਣਾ ਰਿਹਾ ਹਾਂ ਅਤੇ ਜਲਦੀ ਸ਼ੁਰੂ ਕਰਨਾ ਚਾਹੁੰਦਾ ਹਾਂ
 >
-> A: Microsoft Agent Framework ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ ਤਾਂ ਜੋ ਤੁਸੀਂ ਆਪਣੇ ਏਜੰਟਾਂ ਦਾ ਵਿਕਾਸ ਕਰ ਸਕੋ, ਅਤੇ ਜਦੋਂ ਤੁਹਾਨੂੰ ਉਨ੍ਹਾਂ ਨੂੰ ਪ੍ਰੋਡਕਸ਼ਨ ਵਿੱਚ ਤੈਨਾਤ ਅਤੇ ਸਕੇਲ ਕਰਨ ਦੀ ਲੋੜ ਹੋਵੇ ਤਦ Azure AI Agent Service ਵਰਤੋ। ਇਹ ਪਹੁੰਚ ਤੁਹਾਨੂੰ ਏਜੰਟ ਲੋਜਿਕ 'ਤੇ ਤੇਜ਼ੀ ਨਾਲ ਦੁਹਰਾਉਣ ਦੀ ਆਗਿਆ ਦਿੰਦੀ ਹੈ ਅਤੇ ਐਂਟਰਪ੍ਰਾਈਜ਼ ਤੈਨਾਤੀ ਲਈ ਇੱਕ ਸਾਫ ਰਸਤਾ ਦਿੰਦੀ ਹੈ।
 
-ਚਲੋ ਮੁੱਖ ਫਰਕਾਂ ਨੂੰ ਇੱਕ ਸਾਰਣੀ ਵਿੱਚ ਸੰਖੇਪ ਕਰੀਏ:
+>ਜਵਾਬ: Microsoft Agent Framework ਇੱਕ ਵਧੀਆ ਚੋਣ ਹੈ। ਇਹ `FoundryChatClient` ਰਾਹੀਂ ਇੱਕ ਸਧਾਰਨ, Python-ਸ਼ੈਲੀ ਵਾਲੀ API ਦਿੰਦਾ ਹੈ, ਜਿਸ ਨਾਲ ਤੁਸੀਂ ਕੋਡ ਦੀਆਂ ਕੁਝ ਹੀ ਲਾਈਨਾਂ ਵਿੱਚ ਟੂਲਾਂ ਅਤੇ ਹਦਾਇਤਾਂ ਵਾਲੇ ਏਜੰਟ ਪਰਿਭਾਸ਼ਿਤ ਕਰ ਸਕਦੇ ਹੋ।
 
-| Framework | Focus | Core Concepts | Use Cases |
+>ਸਵਾਲ: ਮੈਨੂੰ Search ਅਤੇ ਕੋਡ ਐਗਜ਼ਿਕਿਊਸ਼ਨ ਵਰਗੇ Azure ਏਕੀਕਰਨਾਂ ਨਾਲ ਐਂਟਰਪ੍ਰਾਈਜ਼-ਪੱਧਰ ਦੀ ਤੈਨਾਤੀ ਚਾਹੀਦੀ ਹੈ
+>
+> ਜਵਾਬ: Microsoft Foundry Agent Service ਸਭ ਤੋਂ ਢੁੱਕਵਾਂ ਹੈ। ਇਹ ਇੱਕ ਪਲੇਟਫਾਰਮ ਸੇਵਾ ਹੈ ਜੋ ਕਈ ਮਾਡਲਾਂ, Azure AI Search, Bing Search ਅਤੇ Azure Functions ਲਈ ਬਿਲਟ-ਇਨ ਸਮਰੱਥਾਵਾਂ ਦਿੰਦੀ ਹੈ। ਇਹ Foundry Portal ਵਿੱਚ ਆਪਣੇ ਏਜੰਟ ਬਣਾਉਣਾ ਅਤੇ ਉਹਨਾਂ ਨੂੰ ਵੱਡੇ ਪੱਧਰ 'ਤੇ ਤੈਨਾਤ ਕਰਨਾ ਆਸਾਨ ਬਣਾਉਂਦੀ ਹੈ।
+ 
+> ਸਵਾਲ: ਮੈਂ ਹਾਲੇ ਵੀ ਉਲਝਣ ਵਿੱਚ ਹਾਂ, ਬੱਸ ਮੈਨੂੰ ਇੱਕ ਵਿਕਲਪ ਦੱਸੋ
+>
+> ਜਵਾਬ: ਆਪਣੇ ਏਜੰਟ ਬਣਾਉਣ ਲਈ Microsoft Agent Framework ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ, ਅਤੇ ਫਿਰ ਜਦੋਂ ਤੁਹਾਨੂੰ ਉਹਨਾਂ ਨੂੰ ਪ੍ਰੋਡਕਸ਼ਨ ਵਿੱਚ ਤੈਨਾਤ ਕਰਨ ਅਤੇ ਵੱਡੇ ਪੱਧਰ 'ਤੇ ਚਲਾਉਣ ਦੀ ਲੋੜ ਹੋਵੇ ਤਾਂ Microsoft Foundry Agent Service ਵਰਤੋ। ਇਹ ਤਰੀਕਾ ਤੁਹਾਨੂੰ ਆਪਣੇ ਏਜੰਟ ਦੇ ਤਰਕ 'ਤੇ ਤੇਜ਼ੀ ਨਾਲ ਦੁਹਰਾਅ ਕਰਨ ਦਿੰਦਾ ਹੈ ਅਤੇ ਐਂਟਰਪ੍ਰਾਈਜ਼ ਤੈਨਾਤੀ ਲਈ ਇੱਕ ਸਪਸ਼ਟ ਰਾਹ ਵੀ ਦਿੰਦਾ ਹੈ।
+ 
+ਆਓ ਮੁੱਖ ਅੰਤਰਾਂ ਦਾ ਸਾਰ ਇੱਕ ਸਾਰਣੀ ਵਿੱਚ ਵੇਖੀਏ:
+
+| ਫਰੇਮਵਰਕ | ਧਿਆਨ | ਮੁੱਖ ਸੰਕਲਪ | ਵਰਤੋਂ ਦੇ ਮਾਮਲੇ |
 | --- | --- | --- | --- |
-| Microsoft Agent Framework | ਟੂਲ ਕਾਲਿੰਗ ਨਾਲ ਸਧਾਰਨ ਏਜੰਟ SDK | ਏਜੰਟ, ਟੂਲ, Azure Identity | ਏਆਈ ਏਜੰਟ ਬਣਾਉਣਾ, ਟੂਲ ਦੀ ਵਰਤੋਂ, ਬਹੁ-ਕਦਮੀ ਵਰਕਫਲੋ |
-| Azure AI Agent Service | ਲਚਕੀਲੇ ਮਾਡਲ, ਐਂਟਰਪ੍ਰਾਈਜ਼ ਸੁਰੱਖਿਆ, ਕੋਡ ਜਨਰੇਸ਼ਨ, ਟੂਲ ਕਾਲਿੰਗ | ਮੋਡੀਊਲਰਿਟੀ, ਸਹਿਯੋਗ, ਪ੍ਰਕਿਰਿਆ ਆਯੋਜਨ | ਸੁਰੱਖਿਅਤ, ਸਕੇਲਯੋਗ ਅਤੇ ਲਚਕੀਲਾ ਏਆਈ ਏਜੰਟ ਤੈਨਾਤੀ |
+| Microsoft Agent Framework | ਟੂਲ ਕਾਲਿੰਗ ਵਾਲਾ ਸਰਲ ਏਜੰਟ SDK | ਏਜੰਟ, ਟੂਲ, Azure Identity | AI ਏਜੰਟ ਬਣਾਉਣਾ, ਟੂਲ ਦੀ ਵਰਤੋਂ, ਬਹੁ-ਪੜਾਅ ਵਰਕਫਲੋ |
+| Microsoft Foundry Agent Service | ਲਚਕੀਲੇ ਮਾਡਲ, ਐਂਟਰਪ੍ਰਾਈਜ਼ ਸੁਰੱਖਿਆ, ਕੋਡ ਜਨਰੇਸ਼ਨ, ਟੂਲ ਕਾਲਿੰਗ | ਮੋਡੀਊਲਰਿਟੀ, ਸਹਿਯੋਗ, ਪ੍ਰਕਿਰਿਆ ਆਰਕੇਸਟ੍ਰੇਸ਼ਨ | ਸੁਰੱਖਿਅਤ, ਵੱਡੇ ਪੱਧਰ 'ਤੇ ਚੱਲਣ ਵਾਲੀ ਅਤੇ ਲਚਕੀਲੀ AI ਏਜੰਟ ਤੈਨਾਤੀ |
 
-## ਕੀ ਮੈਂ ਆਪਣੇ ਮੌਜੂਦਾ Azure ਪਰਿਵਾਰਕ ਟੂਲਾਂ ਨੂੰ ਸਿੱਧਾ ਇਕੀਕ੍ਰਿਤ ਕਰ ਸਕਦਾ/ਸਕਦੀ ਹਾਂ, ਜਾਂ ਕੀ ਮੈਨੂੰ standalone ਹੱਲਾਂ ਦੀ ਲੋੜ ਹੈ?
-The answer is yes, you can integrate your existing Azure ecosystem tools directly with Azure AI Agent Service especially, as it has been built to work seamlessly with other Azure services. You could for example integrate Bing, Azure AI Search, and Azure Functions. There's also deep integration with Microsoft Foundry.
+## Microsoft ਏਜੰਟ ਦੀਆਂ ਕਿਸਮਾਂ ਇੱਕ ਨਜ਼ਰ ਵਿੱਚ
 
-The Microsoft Agent Framework also integrates with Azure services through `AzureAIProjectAgentProvider` and Azure identity, letting you call Azure services directly from your agent tools.
+Microsoft ਏਜੰਟਾਂ ਦਾ ਵਰਗੀਕਰਨ ਪਲੇਟਫਾਰਮ ਦੇ ਆਧਾਰ 'ਤੇ ਕਰਦਾ ਹੈ, ਇਸ ਲਈ ਇੱਕੋ ਸ਼ਬਦ ਵੱਖ-ਵੱਖ ਚੋਣਾਂ ਲਈ ਵਰਤਿਆ ਜਾ ਸਕਦਾ ਹੈ। ਇੱਕ ਸਵਾਲ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ: **ਆਰਕੇਸਟ੍ਰੇਸ਼ਨ ਅਤੇ ਰਨਟਾਈਮ ਦਾ ਮਾਲਕ ਕੌਣ ਹੈ — Microsoft ਜਾਂ ਤੁਸੀਂ?** ਆਰਕੇਸਟ੍ਰੇਸ਼ਨ ਦਾ ਮਤਲਬ ਹੈ ਫ਼ੈਸਲਾ ਕਰਨਾ ਕਿ ਅੱਗੇ ਕੀ ਹੋਵੇਗਾ: ਮਾਡਲ ਨੂੰ ਕਾਲ ਕਰਨਾ, ਟੂਲ ਵਰਤਣਾ ਜਾਂ ਕੰਮ ਸੌਂਪਣਾ। ਰਨਟਾਈਮ ਉਹ ਵਾਤਾਵਰਣ ਹੈ ਜੋ ਇਹਨਾਂ ਕਦਮਾਂ ਨੂੰ ਪੂਰਾ ਕਰਦਾ ਹੈ।
+
+ਇਸ ਸਵਾਲ ਨੂੰ ਪਾਠ 01 ਵਿੱਚ ਦਿੱਤੀਆਂ ਵਿਹਾਰ-ਆਧਾਰਿਤ ਏਜੰਟ ਕਿਸਮਾਂ ਤੋਂ ਵੱਖ ਰੱਖੋ। ਟੀਚਾ-ਆਧਾਰਿਤ ਯਾਤਰਾ ਸਹਾਇਕ ਕਈ ਵੱਖ-ਵੱਖ Microsoft ਪਲੇਟਫਾਰਮਾਂ ਦੀ ਵਰਤੋਂ ਕਰ ਸਕਦਾ ਹੈ। ਇੱਥੇ ਤੁਸੀਂ ਇਹ ਚੁਣ ਰਹੇ ਹੋ ਕਿ ਇਸਨੂੰ ਕਿਵੇਂ ਬਣਾਉਣਾ ਅਤੇ ਚਲਾਉਣਾ ਹੈ, ਇਸਦਾ ਟੀਚਾ ਨਹੀਂ ਬਦਲ ਰਹੇ। ਪਹਿਲਾਂ ਇਹ ਫ਼ੈਸਲਾ ਕਰੋ ਕਿ ਏਜੰਟ ਦੇ ਐਗਜ਼ਿਕਿਊਸ਼ਨ ਦੇ ਕਿੰਨੇ ਹਿੱਸੇ ਦੀ ਜ਼ਿੰਮੇਵਾਰੀ ਤੁਹਾਨੂੰ ਲੈਣੀ ਹੈ, ਫਿਰ ਪਲੇਟਫਾਰਮ ਦੇ ਵਿਕਲਪਾਂ ਦੀ ਤੁਲਨਾ ਕਰੋ।
+
+### Microsoft 365 Copilot
+
+ਜੇ ਤੁਹਾਡੇ ਯੂਜ਼ਰ Microsoft 365 Copilot ਵਿੱਚ ਕੰਮ ਕਰਦੇ ਹਨ, ਤਾਂ Copilot ਦੇ ਆਪਣੇ ਇੰਜਣ ਨੂੰ ਵਧਾਉਣ ਅਤੇ ਆਪਣੇ ਇੰਜਣ ਵਾਲੇ ਏਜੰਟ ਨੂੰ ਜੋੜਨ ਵਿੱਚੋਂ ਚੁਣੋ। ਦੋਵੇਂ ਤਰੀਕੇ ਏਜੰਟ ਨੂੰ ਉਸ ਥਾਂ ਉਪਲਬਧ ਕਰਵਾ ਸਕਦੇ ਹਨ ਜਿੱਥੇ ਲੋਕ ਕੰਮ ਕਰਦੇ ਹਨ; ਮਹੱਤਵਪੂਰਨ ਅੰਤਰ ਇਹ ਹੈ ਕਿ ਇਸਦੇ ਮਾਡਲਾਂ ਅਤੇ ਆਰਕੇਸਟ੍ਰੇਸ਼ਨ ਨੂੰ ਕੌਣ ਕੰਟਰੋਲ ਕਰਦਾ ਹੈ।
+
+| ਕਿਸਮ | ਇਹ ਕੀ ਹੈ | ਇਸਨੂੰ ਕੌਣ ਚਲਾਉਂਦਾ ਹੈ | ਇਸ ਨਾਲ ਬਣਾਓ |
+| --- | --- | --- | --- |
+| ਡਿਕਲੇਰੇਟਿਵ ਏਜੰਟ | Copilot ਦੇ ਆਰਕੇਸਟ੍ਰੇਟਰ ਅਤੇ ਮਾਡਲਾਂ ਵਿੱਚ ਤੁਹਾਡੀਆਂ ਹਦਾਇਤਾਂ, ਗਿਆਨ ਅਤੇ ਕਾਰਵਾਈਆਂ ਸ਼ਾਮਲ ਕਰਦਾ ਹੈ। Microsoft 365 ਦੀ ਸੁਰੱਖਿਆ, ਪਾਲਣਾ ਅਤੇ Responsible AI ਦੀਆਂ ਲੋੜਾਂ ਵਿਰਾਸਤ ਵਿੱਚ ਲੈਂਦਾ ਹੈ। | Microsoft Microsoft 365 ਵਿੱਚ ਇੰਜਣ ਚਲਾਉਂਦਾ ਹੈ। ਵਾਧੂ ਏਜੰਟ ਹੋਸਟਿੰਗ ਦੀ ਲੋੜ ਨਹੀਂ। | Agent Builder ਜਾਂ Copilot Studio; ਸਮਰਥਿਤ ਪ੍ਰੋ-ਕੋਡ ਦ੍ਰਿਸ਼ਾਂ ਲਈ Work IQ Dev Tools ਮੌਜੂਦਾ ਸਿਫ਼ਾਰਸ਼ ਹੈ। |
+| ਕਸਟਮ ਇੰਜਣ ਏਜੰਟ | ਗੁੰਝਲਦਾਰ, ਖੁਦਮੁਖਤਿਆਰ ਜਾਂ ਏਜੰਟ-ਤੋਂ-ਏਜੰਟ ਦ੍ਰਿਸ਼ਾਂ ਲਈ ਮਾਡਲ, ਆਰਕੇਸਟ੍ਰੇਸ਼ਨ, ਗਿਆਨ ਅਤੇ ਸਕਿੱਲ ਚੁਣਨ ਦਿੰਦਾ ਹੈ। | ਤੁਹਾਡਾ ਚੁਣਿਆ ਇੰਜਣ Copilot ਦੇ ਬਿਲਟ-ਇਨ ਆਰਕੇਸਟ੍ਰੇਸ਼ਨ ਤੋਂ ਬਾਹਰ ਚੱਲਦਾ ਹੈ। ਕਸਟਮ ਹੱਲਾਂ ਲਈ Microsoft 365 ਤੋਂ ਬਾਹਰ ਹੋਸਟਿੰਗ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ; Copilot Studio ਇੱਕ ਪ੍ਰਬੰਧਿਤ ਵਿਕਲਪ ਦਿੰਦਾ ਹੈ। | Copilot Studio, Microsoft 365 Agents SDK/Toolkit, Microsoft Agent Framework। |
+
+ਸਿਰਫ਼ ਇਸ ਆਧਾਰ 'ਤੇ ਚੋਣ ਨਾ ਕਰੋ ਕਿ ਏਜੰਟ ਕਿਸ ਐਪ ਵਿੱਚ ਦਿਖਾਈ ਦਿੰਦਾ ਹੈ। Teams ਜਾਂ Outlook ਦਾ ਅਨੁਭਵ ਹੋਣ ਦਾ ਇਹ ਮਤਲਬ ਨਹੀਂ ਕਿ ਉਹ ਲਾਜ਼ਮੀ ਤੌਰ 'ਤੇ ਡਿਕਲੇਰੇਟਿਵ ਏਜੰਟ ਹੈ। ਜੇ ਉਸ ਅਨੁਭਵ ਦੇ ਪਿੱਛੇ ਤੁਹਾਨੂੰ ਆਪਣੇ ਮਾਡਲ ਅਤੇ ਆਰਕੇਸਟ੍ਰੇਸ਼ਨ ਦੀ ਲੋੜ ਹੈ, ਤਾਂ ਇਸਦੀ ਬਜਾਏ ਕਸਟਮ ਇੰਜਣ ਏਜੰਟ ਬਾਰੇ ਸੋਚੋ। ਕਸਟਮ ਇੰਜਣ ਨਾਲ, ਇਹ ਯਕੀਨੀ ਬਣਾਉਣ ਦੀ ਜ਼ਿੰਮੇਵਾਰੀ ਵੀ ਤੁਹਾਡੀ ਹੈ ਕਿ ਤੁਹਾਡਾ ਹੱਲ ਸੁਰੱਖਿਆ, ਪਾਲਣਾ ਅਤੇ Responsible AI ਦੀਆਂ ਲੋੜਾਂ ਪੂਰੀਆਂ ਕਰਦਾ ਹੈ।
+
+### Microsoft Foundry Agent Service
+
+Azure ਵਿੱਚ, Foundry Agent Service ਕੌਂਫਿਗਰੇਸ਼ਨ ਅਤੇ ਕੋਡ ਵਿਚਕਾਰ ਇਸੇ ਤਰ੍ਹਾਂ ਦੀ ਚੋਣ ਦਿੰਦੀ ਹੈ। ਜਦੋਂ ਹਦਾਇਤਾਂ, ਇੱਕ ਮਾਡਲ ਅਤੇ ਟੂਲ ਤੁਹਾਡੀ ਲੋੜ ਨੂੰ ਦਰਸਾਉਂਦੇ ਹੋਣ ਤਾਂ ਪ੍ਰੌਂਪਟ ਏਜੰਟ ਚੁਣੋ। ਜਦੋਂ ਤੁਹਾਡੀ ਐਪਲੀਕੇਸ਼ਨ ਨੂੰ ਫਰੇਮਵਰਕ ਅਤੇ ਆਰਕੇਸਟ੍ਰੇਸ਼ਨ ਮੁਹੱਈਆ ਕਰਵਾਉਣ ਦੀ ਲੋੜ ਹੋਵੇ ਤਾਂ ਹੋਸਟਡ ਏਜੰਟ ਚੁਣੋ।
+
+| ਕਿਸਮ | ਇਹ ਕੀ ਹੈ | ਇਸਨੂੰ ਕੌਣ ਚਲਾਉਂਦਾ ਹੈ | ਇਸਨੂੰ ਉਦੋਂ ਚੁਣੋ ਜਦੋਂ |
+| --- | --- | --- | --- |
+| ਪ੍ਰੌਂਪਟ ਏਜੰਟ | ਮਾਡਲ, ਹਦਾਇਤਾਂ ਅਤੇ ਟੂਲਾਂ ਦੀ ਵਰਜਨ ਕੀਤੀ ਕੌਂਫਿਗਰੇਸ਼ਨ, ਜਿਸਨੂੰ Responses API ਰਾਹੀਂ ਸੱਦਿਆ ਜਾਂਦਾ ਹੈ। | Foundry ਆਰਕੇਸਟ੍ਰੇਸ਼ਨ ਅਤੇ ਰਨਟਾਈਮ ਚਲਾਉਂਦਾ ਹੈ। | ਤੁਹਾਨੂੰ ਆਰਕੇਸਟ੍ਰੇਸ਼ਨ ਕੋਡ ਤੈਨਾਤ ਕੀਤੇ ਬਿਨਾਂ ਸਭ ਤੋਂ ਤੇਜ਼ ਰਾਹ ਚਾਹੀਦਾ ਹੋਵੇ। |
+| Microsoft Copilot harness ਵਾਲਾ ਪ੍ਰੌਂਪਟ ਏਜੰਟ (ਪ੍ਰੀਵਿਊ) | ਇਹੀ ਪ੍ਰੌਂਪਟ-ਏਜੰਟ ਕਿਸਮ, ਜਿਸ ਵਿੱਚ ਵਿਕਲਪਿਕ ਪ੍ਰਬੰਧਿਤ harness ਰਨਟਾਈਮ ਹੈ। | Foundry harness ਅਤੇ ਇਸਦੇ ਅਲੱਗ ਕੀਤੇ ਵਰਕਸਪੇਸ ਨੂੰ ਚਲਾਉਂਦਾ ਹੈ। | ਤੁਹਾਨੂੰ ਸਮਰਥਿਤ ਬਹੁ-ਪੜਾਅ ਫ਼ਾਈਲ, ਟੂਲ ਜਾਂ ਸਕਿੱਲ ਵਾਲਾ ਕੰਮ ਚਾਹੀਦਾ ਹੋਵੇ ਅਤੇ ਤੁਸੀਂ ਪ੍ਰੀਵਿਊ ਦੀਆਂ ਸੀਮਾਵਾਂ ਸਵੀਕਾਰ ਕਰਦੇ ਹੋ। |
+| ਆਵਾਜ਼-ਆਧਾਰਿਤ ਪ੍ਰੌਂਪਟ ਏਜੰਟ | Voice Live ਰਾਹੀਂ ਜੁੜਿਆ ਰੀਅਲ-ਟਾਈਮ ਆਵਾਜ਼ੀ ਏਜੰਟ। | Foundry ਆਵਾਜ਼ੀ ਆਰਕੇਸਟ੍ਰੇਸ਼ਨ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰਦਾ ਹੈ। | ਤੁਹਾਨੂੰ ਆਵਾਜ਼ੀ ਆਰਕੇਸਟ੍ਰੇਸ਼ਨ ਹੋਸਟ ਕੀਤੇ ਬਿਨਾਂ ਬੋਲੀ ਰਾਹੀਂ ਗੱਲਬਾਤ ਦੀ ਲੋੜ ਹੋਵੇ। |
+| ਹੋਸਟਡ ਏਜੰਟ | ਤੁਹਾਡਾ ਕੋਡ ਅਤੇ ਫਰੇਮਵਰਕ, ਜਿਵੇਂ Microsoft Agent Framework ਜਾਂ LangGraph, ਕੰਟੇਨਰ ਵਿੱਚ ਚੱਲਦੇ ਹਨ। | ਏਜੰਟ ਦੇ ਤਰਕ ਦੀ ਮਾਲਕੀ ਤੁਹਾਡੀ ਹੈ; Foundry ਐਂਡਪੌਇੰਟ, ਪਛਾਣ, ਸਕੇਲਿੰਗ ਅਤੇ ਨਿਗਰਾਨੀ ਦੀ ਸਹੂਲਤ ਦਿੰਦਾ ਹੈ। | ਤੁਹਾਨੂੰ ਆਪਣਾ ਫਰੇਮਵਰਕ, ਸਟੇਟ, ਮਿਡਲਵੇਅਰ ਜਾਂ ਬਹੁ-ਏਜੰਟ ਆਰਕੇਸਟ੍ਰੇਸ਼ਨ ਚਾਹੀਦਾ ਹੋਵੇ। ਕੋਰਸ ਦੇ Agent Framework ਕੋਡ ਲਈ ਇਹੀ ਤੈਨਾਤੀ ਦਾ ਰਾਹ ਹੈ। |
+
+Foundry ਨੂੰ ਕਾਲ ਕਰਨ ਲਈ ਸੇਵ ਕੀਤਾ ਏਜੰਟ ਹੋਣਾ ਲਾਜ਼ਮੀ ਨਹੀਂ। ਜੇ ਤੁਹਾਡੀ ਐਪਲੀਕੇਸ਼ਨ ਹਰ ਬੇਨਤੀ 'ਤੇ ਮਾਡਲ, ਹਦਾਇਤਾਂ ਅਤੇ ਟੂਲ ਮੁਹੱਈਆ ਕਰਵਾਉਂਦੀ ਹੈ, ਤਾਂ Responses API ਨੂੰ ਸਿੱਧਾ ਕਾਲ ਕਰੋ। ਇਸ ਵਿਕਲਪ ਨੂੰ ਸੇਵ ਕੀਤੇ ਪ੍ਰੌਂਪਟ ਏਜੰਟ ਤੋਂ ਵੱਖ ਰੱਖੋ: ਏਜੰਟ ਦੀ ਪਰਿਭਾਸ਼ਾ ਵਰਜਨ ਕੀਤੇ Foundry ਏਜੰਟ ਸਰੋਤ ਦੀ ਬਜਾਏ ਤੁਹਾਡੀ ਐਪਲੀਕੇਸ਼ਨ ਵਿੱਚ ਰਹਿੰਦੀ ਹੈ।
+
+> [!NOTE]
+> Foundry ਡਿਕਲੇਰੇਟਿਵ ਵਰਕਫਲੋ (ਪ੍ਰੀਵਿਊ) 1 ਦਸੰਬਰ 2026 ਨੂੰ ਰਿਟਾਇਰ ਹੋ ਗਏ। ਇਸਦੀ ਬਜਾਏ Microsoft Agent Framework ਨਾਲ ਕੋਡ-ਆਧਾਰਿਤ ਆਰਕੇਸਟ੍ਰੇਸ਼ਨ ਵਰਤੋ। ਇਸ ਰਿਟਾਇਰਮੈਂਟ ਦਾ ਹੋਸਟਡ ਏਜੰਟਾਂ ਵਿੱਚ ਕੋਡ-ਆਧਾਰਿਤ ਆਰਕੇਸਟ੍ਰੇਸ਼ਨ 'ਤੇ ਅਸਰ ਨਹੀਂ ਪੈਂਦਾ। [ਵਰਕਫਲੋ ਮਾਈਗ੍ਰੇਸ਼ਨ ਮਾਰਗਦਰਸ਼ਨ](https://learn.microsoft.com/azure/foundry/how-to/develop/vs-code-agents-workflow-low-code) ਵੇਖੋ।
+
+### Microsoft Copilot harness — ਇੱਕ ਰਨਟਾਈਮ, ਨਵੀਂ ਏਜੰਟ ਕਿਸਮ ਨਹੀਂ
+
+Harness ਉਹ ਇੰਜਣ ਹੈ ਜੋ ਮਾਡਲ ਦੇ ਆਲੇ-ਦੁਆਲੇ ਹੁੰਦਾ ਹੈ ਅਤੇ ਏਜੰਟ ਲੂਪ ਚਲਾਉਂਦਾ ਹੈ। **Microsoft Copilot harness (ਪ੍ਰੀਵਿਊ)** ਰਨਟਾਈਮ 'ਤੇ ਅਗਲਾ ਕਦਮ ਤੈਅ ਕਰਦਾ ਹੈ, ਟੂਲਾਂ ਨੂੰ ਕਾਲ ਕਰਦਾ ਹੈ, ਸਕਿੱਲ ਲਾਗੂ ਕਰਦਾ ਹੈ, ਸੈਂਡਬਾਕਸ ਵਿੱਚ ਫ਼ਾਈਲਾਂ ਨਾਲ ਕੰਮ ਕਰਦਾ ਹੈ ਅਤੇ ਕੰਮ ਸਬ-ਏਜੰਟਾਂ ਨੂੰ ਸੌਂਪਦਾ ਹੈ। Microsoft ਉਹ ਲੂਪ ਅਤੇ ਸੈਂਡਬਾਕਸ ਚਲਾਉਂਦਾ ਹੈ; ਤੁਸੀਂ ਗਿਆਨ, ਸਕਿੱਲ ਅਤੇ ਟੂਲ ਮੁਹੱਈਆ ਕਰਦੇ ਹੋ।
+
+**Foundry ਵਿੱਚ (ਪਬਲਿਕ ਪ੍ਰੀਵਿਊ)**, ਜਿਸਦਾ ਐਲਾਨ 28 ਅਕਤੂਬਰ 2026 ਨੂੰ ਕੀਤਾ ਗਿਆ ਸੀ, harness ਪ੍ਰੌਂਪਟ ਏਜੰਟਾਂ ਲਈ ਇੱਕ ਵਿਕਲਪਿਕ ਰਨਟਾਈਮ ਹੈ। ਤੁਹਾਡਾ ਸਰੋਤ ਪ੍ਰੌਂਪਟ ਏਜੰਟ ਹੀ ਰਹਿੰਦਾ ਹੈ ਅਤੇ ਤੁਸੀਂ ਇਸਨੂੰ ਹਾਲੇ ਵੀ Responses API ਰਾਹੀਂ ਸੱਦਦੇ ਹੋ। ਇਸ ਰਨਟਾਈਮ ਨੂੰ ਚੁਣਨ ਨਾਲ ਤੁਹਾਡਾ ਏਜੰਟ ਹੋਸਟਡ ਏਜੰਟ ਨਹੀਂ ਬਣ ਜਾਂਦਾ।
+
+ਇਹ `SKILL.md` ਵਾਲੇ ਫੋਲਡਰਾਂ ਵਜੋਂ ਪੈਕੇਜ ਕੀਤੇ ਬਿਲਟ-ਇਨ ਫ਼ਾਈਲ-ਸਿਸਟਮ, ਸ਼ੈੱਲ, ਵੈੱਬ-ਫੈਚ ਅਤੇ ਸਬ-ਏਜੰਟ ਟੂਲਾਂ ਦੇ ਨਾਲ ਸਮਰਥਿਤ MCP ਟੂਲ ਅਤੇ ਮੁੜ-ਵਰਤੋਂਯੋਗ ਸਕਿੱਲ ਜੋੜਦਾ ਹੈ। ਹਰ ਗੱਲਬਾਤ ਨੂੰ ਵੱਖਰਾ ਸੈਂਡਬਾਕਸ ਕੀਤਾ ਵਰਕਸਪੇਸ ਮਿਲਦਾ ਹੈ। ਇਸ ਵਿਚਾਰ ਨੂੰ [ਪਾਠ 12 ਵਿੱਚ ਸੰਦਰਭ ਇੰਜੀਨੀਅਰਿੰਗ](../12-context-engineering/README.md) ਨਾਲ ਜੋੜੋ: ਸਕਿੱਲ ਏਜੰਟ ਨੂੰ ਉਸਦੇ ਕੰਮ ਲਈ ਮੁੜ-ਵਰਤੋਂਯੋਗ ਪ੍ਰਕਿਰਿਆਵਾਂ ਅਤੇ ਸਹਾਇਕ ਸੰਦਰਭ ਦਿੰਦੇ ਹਨ।
+
+**Copilot Studio ਵਿੱਚ (ਪ੍ਰੀਵਿਊ)**, harness ਮਿਆਰੀ harness ਦਾ ਵਿਕਲਪ ਹੈ। ਗੱਲਬਾਤ ਦੇ ਸਪਸ਼ਟ ਵਿਸ਼ੇ ਲਿਖਣ ਦੀ ਬਜਾਏ ਏਜੰਟ ਦਾ ਵੇਰਵਾ ਕੁਦਰਤੀ ਭਾਸ਼ਾ ਵਿੱਚ ਦਿਓ। ਸਕਿੱਲ ਪ੍ਰੌਂਪਟ ਟੂਲਾਂ ਦੀ ਥਾਂ ਲੈਂਦੇ ਹਨ, hooks ਵਿਸ਼ਿਆਂ ਦੀ ਥਾਂ ਲੈਂਦੇ ਹਨ ਅਤੇ ਕੋਡ ਇੰਟਰਪ੍ਰੀਟਰ ਬਿਲਟ-ਇਨ ਹੈ। ਮੈਮੋਰੀ (ਪ੍ਰੀਵਿਊ) ਪਿਛਲੀਆਂ ਗੱਲਬਾਤਾਂ ਤੋਂ ਸੰਦਰਭ ਜੋੜਦੀ ਹੈ; ਮੈਮੋਰੀ ਦੇ ਮੂਲ ਸੰਕਲਪਾਂ ਲਈ [ਪਾਠ 13](../13-agent-memory/README.md) ਵੇਖੋ। ਇਹਨਾਂ ਏਜੰਟਾਂ ਨੂੰ ਬਣਾਉਣ, ਟੈਸਟ ਕਰਨ, ਮੁਲਾਂਕਣ ਕਰਨ ਅਤੇ ਵਰਤਣ 'ਤੇ ਵਰਤੋਂ-ਆਧਾਰਿਤ ਬਿਲਿੰਗ ਰਾਹੀਂ Copilot Credits ਖ਼ਰਚ ਹੋ ਸਕਦੇ ਹਨ।
+
+ਇਸਨੂੰ ਚੁਣਨ ਤੋਂ ਪਹਿਲਾਂ ਪ੍ਰੀਵਿਊ ਦੀਆਂ ਹੱਦਾਂ ਜਾਂਚੋ। Foundry ਵਿੱਚ, ਏਜੰਟ ਬਣਾਉਂਦੇ ਸਮੇਂ ਹੀ harness ਚੁਣੋ; ਤੁਸੀਂ ਮੌਜੂਦਾ ਏਜੰਟ ਨੂੰ ਬਦਲ ਨਹੀਂ ਸਕਦੇ ਅਤੇ ਆਪਣਾ ਮਾਡਲ ਲਿਆਉਣਾ ਸਮਰਥਿਤ ਨਹੀਂ ਹੈ। Copilot Studio ਵਿੱਚ ਵੀ ਤੁਸੀਂ ਬਣਾਉਣ ਵੇਲੇ ਚੋਣ ਕਰਦੇ ਹੋ, ਪਰ ਮੌਜੂਦਾ ਦਸਤਾਵੇਜ਼ੀ ਜਾਣਕਾਰੀ ਮਿਆਰੀ-harness ਏਜੰਟ ਤੋਂ harness-ਆਧਾਰਿਤ ਏਜੰਟ ਬਣਾਉਣ ਦਾ ਸਮਰਥਨ ਕਰਦੀ ਹੈ; ਵਾਪਸ ਬਦਲਣਾ ਸਮਰਥਿਤ ਨਹੀਂ ਹੈ। ਇਹ ਨਾ ਮੰਨੋ ਕਿ ਦੋਵਾਂ ਪਲੇਟਫਾਰਮਾਂ ਵਿੱਚ ਮਾਈਗ੍ਰੇਸ਼ਨ ਦੇ ਇੱਕੋ ਜਿਹੇ ਵਿਕਲਪ ਹਨ। Microsoft ਪ੍ਰੋਡਕਸ਼ਨ ਵਰਕਲੋਡਾਂ ਲਈ Foundry harness ਪ੍ਰੀਵਿਊ ਦੀ ਸਿਫ਼ਾਰਸ਼ ਨਹੀਂ ਕਰਦਾ।
+
+### ਮੈਨੂੰ ਕਿਹੜਾ ਚੁਣਨਾ ਚਾਹੀਦਾ ਹੈ?
+
+> ਸਵਾਲ: ਮੇਰਾ ਏਜੰਟ Teams ਜਾਂ Outlook ਵਿੱਚ ਹੈ ਅਤੇ ਮੈਂ ਚਾਹੁੰਦਾ ਹਾਂ ਕਿ Microsoft ਸਭ ਕੁਝ ਚਲਾਏ।
+>
+> ਜਵਾਬ: Microsoft 365 Copilot ਦੇ ਇੰਜਣ ਵਾਲਾ ਡਿਕਲੇਰੇਟਿਵ ਏਜੰਟ ਚੁਣੋ।
+
+> ਸਵਾਲ: ਮੈਨੂੰ Azure ਵਿੱਚ ਸਭ ਤੋਂ ਤੇਜ਼ੀ ਨਾਲ ਤਿਆਰ ਹੋਣ ਵਾਲਾ, ਨਿਯੰਤਰਿਤ ਏਜੰਟ ਚਾਹੀਦਾ ਹੈ।
+>
+> ਜਵਾਬ: Foundry ਪ੍ਰੌਂਪਟ ਏਜੰਟ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ।
+
+> ਸਵਾਲ: ਮੇਰੇ ਪ੍ਰੌਂਪਟ ਏਜੰਟ ਨੂੰ ਬਹੁ-ਪੜਾਅ ਫ਼ਾਈਲ, ਟੂਲ ਅਤੇ ਸਕਿੱਲ ਵਾਲਾ ਕੰਮ ਚਾਹੀਦਾ ਹੈ ਅਤੇ ਪ੍ਰੀਵਿਊ ਠੀਕ ਹੈ।
+>
+> ਜਵਾਬ: Microsoft Copilot harness (ਪ੍ਰੀਵਿਊ) ਵਾਲੇ ਪ੍ਰੌਂਪਟ ਏਜੰਟ ਬਾਰੇ ਸੋਚੋ।
+
+> ਸਵਾਲ: ਮੈਨੂੰ ਆਪਣਾ ਫਰੇਮਵਰਕ, ਸਟੇਟ, ਮਿਡਲਵੇਅਰ ਜਾਂ ਬਹੁ-ਏਜੰਟ ਆਰਕੇਸਟ੍ਰੇਸ਼ਨ ਚਾਹੀਦਾ ਹੈ।
+>
+> ਜਵਾਬ: Foundry ਹੋਸਟਡ ਏਜੰਟ ਚੁਣੋ।
+
+> ਸਵਾਲ: ਮੈਨੂੰ ਆਪਣੇ ਮਾਡਲ ਅਤੇ ਆਰਕੇਸਟ੍ਰੇਸ਼ਨ ਚਾਹੀਦੇ ਹਨ, ਪਰ ਯੂਜ਼ਰ ਏਜੰਟ ਨੂੰ Microsoft 365 Copilot ਵਿੱਚ ਵਰਤਣਗੇ।
+>
+> ਜਵਾਬ: ਕਸਟਮ ਇੰਜਣ ਏਜੰਟ ਚੁਣੋ।
+
+ਆਮ ਨਿਯਮ: **Microsoft ਨੂੰ ਦਿਮਾਗ ਚਲਾਉਣ ਦੇਣਾ ਚਾਹੁੰਦੇ ਹੋ? ਡਿਕਲੇਰੇਟਿਵ ਜਾਂ ਪ੍ਰੌਂਪਟ ਏਜੰਟ। ਦਿਮਾਗ ਦੀ ਮਾਲਕੀ ਤੁਹਾਨੂੰ ਚਾਹੀਦੀ ਹੈ? ਕਸਟਮ ਇੰਜਣ ਜਾਂ ਹੋਸਟਡ ਏਜੰਟ।** ਇੱਥੇ "ਦਿਮਾਗ" ਦਾ ਮਤਲਬ ਆਰਕੇਸਟ੍ਰੇਸ਼ਨ ਹੈ, ਸਿਰਫ਼ ਮਾਡਲ ਦੀ ਚੋਣ ਨਹੀਂ।
+
+### ਗਿਆਨ ਦੀ ਜਾਂਚ
+
+**1. ਕੀ Microsoft Copilot harness ਇੱਕ ਨਵੀਂ ਏਜੰਟ ਕਿਸਮ ਹੈ?**
+
+<details>
+<summary>ਜਵਾਬ</summary>
+
+ਨਹੀਂ। ਇਹ ਰਨਟਾਈਮ ਦੀ ਚੋਣ ਹੈ; Foundry ਪ੍ਰੌਂਪਟ ਏਜੰਟ ਪ੍ਰੌਂਪਟ ਏਜੰਟ ਹੀ ਰਹਿੰਦਾ ਹੈ।
+</details>
+
+**2. Foundry ਦੀ ਕਿਹੜੀ ਏਜੰਟ ਕਿਸਮ Microsoft Agent Framework ਕੋਡ ਤੈਨਾਤ ਕਰਦੀ ਹੈ?**
+
+<details>
+<summary>ਜਵਾਬ</summary>
+
+ਹੋਸਟਡ ਏਜੰਟ।
+</details>
+
+**3. Microsoft 365 ਦੀ ਕਿਹੜੀ ਏਜੰਟ ਕਿਸਮ Copilot ਦਾ ਆਪਣਾ ਆਰਕੇਸਟ੍ਰੇਟਰ ਵਰਤਦੀ ਹੈ?**
+
+<details>
+<summary>ਜਵਾਬ</summary>
+
+ਡਿਕਲੇਰੇਟਿਵ ਏਜੰਟ।
+</details>
+
+## ਕੀ ਮੈਂ ਆਪਣੇ ਮੌਜੂਦਾ Azure ਇਕੋਸਿਸਟਮ ਟੂਲ ਸਿੱਧੇ ਜੋੜ ਸਕਦਾ ਹਾਂ ਜਾਂ ਮੈਨੂੰ ਇਕੱਲੇ ਹੱਲਾਂ ਦੀ ਲੋੜ ਹੈ?
+
+ਜਵਾਬ ਹਾਂ ਹੈ, ਤੁਸੀਂ ਆਪਣੇ ਮੌਜੂਦਾ Azure ਇਕੋਸਿਸਟਮ ਟੂਲ ਸਿੱਧੇ Microsoft Foundry Agent Service ਨਾਲ ਖ਼ਾਸ ਤੌਰ 'ਤੇ ਜੋੜ ਸਕਦੇ ਹੋ, ਕਿਉਂਕਿ ਇਸਨੂੰ ਹੋਰ Azure ਸੇਵਾਵਾਂ ਨਾਲ ਬਿਨਾਂ ਰੁਕਾਵਟ ਕੰਮ ਕਰਨ ਲਈ ਬਣਾਇਆ ਗਿਆ ਹੈ। ਉਦਾਹਰਨ ਲਈ, ਤੁਸੀਂ Bing, Azure AI Search ਅਤੇ Azure Functions ਜੋੜ ਸਕਦੇ ਹੋ। Microsoft Foundry ਨਾਲ ਵੀ ਇਸਦਾ ਡੂੰਘਾ ਏਕੀਕਰਨ ਹੈ।
+
+Microsoft Agent Framework ਵੀ `FoundryChatClient` ਅਤੇ Azure identity ਰਾਹੀਂ Azure ਸੇਵਾਵਾਂ ਨਾਲ ਏਕੀਕ੍ਰਿਤ ਹੁੰਦਾ ਹੈ, ਜਿਸ ਨਾਲ ਤੁਸੀਂ ਆਪਣੇ ਏਜੰਟ ਟੂਲਾਂ ਤੋਂ ਸਿੱਧੇ Azure ਸੇਵਾਵਾਂ ਨੂੰ ਕਾਲ ਕਰ ਸਕਦੇ ਹੋ।
 
 ## ਨਮੂਨਾ ਕੋਡ
 
-- Python: [ਏਜੈਂਟ ਫ੍ਰੇਮਵਰਕ](./code_samples/02-python-agent-framework.ipynb)
-- .NET: [ਏਜੈਂਟ ਫ੍ਰੇਮਵਰਕ](./code_samples/02-dotnet-agent-framework.md)
+Foundry ਨੋਟਬੁੱਕ ਲਈ, [ਕੋਰਸ ਸੈਟਅੱਪ ਅਤੇ ਸਾਈਨ-ਇਨ ਜਾਂਚਾਂ](../00-course-setup/README.md#verify-your-setup) ਪੂਰੀਆਂ ਕਰੋ। ਵੱਖਰੀ Azure OpenAI ਨੋਟਬੁੱਕ ਸਿੱਧੇ ਮਾਡਲ ਨੂੰ ਕਾਲ ਕਰਦੀ ਹੈ; ਉੱਥੇ ਸਫ਼ਲਤਾਪੂਰਵਕ ਚੱਲਣ ਨਾਲ ਤੁਹਾਡੇ Foundry ਪ੍ਰੋਜੈਕਟ ਦੀ ਪਹੁੰਚ ਦੀ ਜਾਂਚ ਨਹੀਂ ਹੁੰਦੀ।
 
-## AI ਏਜੈਂਟ ਫ੍ਰੇਮਵਰਕਸ ਬਾਰੇ ਹੋਰ ਸਵਾਲ ਹਨ?
+- ਪੋਰਟਲ ਅਭਿਆਸ: [Microsoft Foundry ਵਿੱਚ ਏਜੰਟ ਬਣਾਓ](./azure-ai-foundry-agent-creation.md)
+- Python: [Agent Framework (Microsoft Foundry)](./code_samples/02-python-agent-framework.ipynb)
+- Python: [Copilot harness (ਪ੍ਰੀਵਿਊ) ਨਾਲ Foundry ਪ੍ਰੌਂਪਟ ਏਜੰਟ ਬਣਾਓ ਅਤੇ ਸੱਦੋ](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py)
+- Python: [ਹੋਸਟਡ Agent Framework ਏਜੰਟ ਤੈਨਾਤ ਕਰੋ](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic)
+- Python: [Agent Framework (Azure OpenAI Responses API)](./code_samples/02-python-agent-framework-azure-openai.ipynb)
+- .NET: [Agent Framework](./code_samples/02-dotnet-agent-framework.md)
 
-ਹੋਰ ਲਰਨਰਾਂ ਨਾਲ ਮਿਲਣ, ਆਫਿਸ ਆਵਰਸ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਣ ਅਤੇ ਆਪਣੇ AI ਏਜੰਟਸ ਦੇ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ ਲੈਣ ਲਈ [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) 'ਚ ਸ਼ਾਮਲ ਹੋਵੋ।
+## AI Agent Frameworks ਬਾਰੇ ਹੋਰ ਸਵਾਲ ਹਨ?
 
-## ਸੰਦਰਭ
+ਹੋਰ ਸਿਖਿਆਰਥੀਆਂ ਨੂੰ ਮਿਲਣ, ਦਫ਼ਤਰੀ ਸਮੇਂ ਦੇ ਸੈਸ਼ਨਾਂ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਣ ਅਤੇ ਆਪਣੇ AI ਏਜੰਟਾਂ ਬਾਰੇ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ ਲੈਣ ਲਈ [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੋ।
 
-- <a href="https://techcommunity.microsoft.com/blog/azure-ai-services-blog/introducing-azure-ai-agent-service/4298357" target="_blank">Azure ਏਜੈਂਟ ਸਰਵਿਸ</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/responses" target="_blank">Microsoft Agent Framework - Azure OpenAI ਜਵਾਬ</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Azure AI ਏਜੈਂਟ ਸਰਵਿਸ</a>
+## ਹਵਾਲੇ
+
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework ਦੀ ਜਾਣ-ਪਛਾਣ</a>
+- <a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agents-overview" target="_blank">Microsoft 365 Copilot ਦੇ ਡਿਕਲੇਰੇਟਿਵ ਅਤੇ ਕਸਟਮ ਇੰਜਣ ਏਜੰਟਾਂ ਦੀ ਤੁਲਨਾ ਕਰੋ</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service ਦੀ ਜਾਣ-ਪਛਾਣ</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents" target="_blank">Microsoft Foundry ਵਿੱਚ ਪ੍ਰੌਂਪਟ ਏਜੰਟ</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent" target="_blank">ਹੋਸਟਡ ਏਜੰਟ ਤੈਨਾਤ ਕਰੋ</a>
+- <a href="https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic" target="_blank">Microsoft Agent Framework ਹੋਸਟਡ-ਏਜੰਟ ਦਾ ਨਮੂਨਾ</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness" target="_blank">ਪ੍ਰੌਂਪਟ ਏਜੰਟਾਂ ਨਾਲ Microsoft Copilot harness ਵਰਤੋ (ਪ੍ਰੀਵਿਊ)</a>
+- <a href="https://devblogs.microsoft.com/foundry/microsoft-copilot-harness-in-foundry/" target="_blank">Foundry ਵਿੱਚ Microsoft Copilot harness ਦਾ ਐਲਾਨ (28 ਅਕਤੂਬਰ 2026)</a>
+- <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview" target="_blank">Copilot Studio ਵਿੱਚ Microsoft Copilot harness (ਪ੍ਰੀਵਿਊ)</a>
 
 ## ਪਿਛਲਾ ਪਾਠ
 
-[AI ਏਜੈਂਟਸ ਅਤੇ ਏਜੈਂਟ ਉਪਯੋਗ ਕੇਸਾਂ ਦਾ ਪਰਚਿਆ](../01-intro-to-ai-agents/README.md)
+[AI ਏਜੰਟਾਂ ਅਤੇ ਏਜੰਟ ਵਰਤੋਂ ਦੇ ਮਾਮਲਿਆਂ ਨਾਲ ਜਾਣ-ਪਛਾਣ](../01-intro-to-ai-agents/README.md)
 
 ## ਅਗਲਾ ਪਾਠ
 
-[ਏਜੈਂਟਿਕ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨਸ ਨੂੰ ਸਮਝਣਾ](../03-agentic-design-patterns/README.md)
+[ਏਜੈਂਟਿਕ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨਾਂ ਨੂੰ ਸਮਝਣਾ](../03-agentic-design-patterns/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-ਅਸਵੀਕਾਰਨ:
-ਇਹ ਦਸਤਾਵੇਜ਼ AI ਅਨੁਵਾਦ ਸੇਵਾ Co-op Translator (https://github.com/Azure/co-op-translator) ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਅਨੁਵਾਦ ਕੀਤਾ ਗਿਆ ਹੈ। ਅਸੀਂ ਸ਼ੁੱਧਤਾ ਲਈ ਕੋਸ਼ਿਸ਼ ਕਰਦੇ ਹਾਂ, ਪਰ ਕਿਰਪਾ ਕਰਕੇ ਧਿਆਨ ਰੱਖੋ ਕਿ ਸਵੈਚਾਲਿਤ ਅਨੁਵਾਦਾਂ ਵਿੱਚ ਗਲਤੀਆਂ ਜਾਂ ਅਣਸ਼ੁੱਧਤਾਵਾਂ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਮੂਲ ਭਾਸ਼ਾ ਵਿੱਚ ਦਿੱਤਾ ਗਿਆ ਦਸਤਾਵੇਜ਼ ਹੀ ਪ੍ਰਮਾਣਿਕ ਸਰੋਤ ਮੰਨਿਆ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ। ਮਹੱਤਵਪੂਰਣ ਜਾਣਕਾਰੀ ਲਈ, ਪੇਸ਼ੇਵਰ ਮਨੁੱਖੀ ਅਨੁਵਾਦ ਦੀ ਸਿਫਾਰਿਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ। ਅਸੀਂ ਇਸ ਅਨੁਵਾਦ ਦੇ ਉਪਯੋਗ ਨਾਲ ਹੋਈਆਂ ਕਿਸੇ ਵੀ ਗਲਤ-ਫਹਿਮੀਆਂ ਜਾਂ ਗਲਤ ਵਿਆਖਿਆਵਾਂ ਲਈ ਜ਼ਿੰਮੇਵਾਰ ਨਹੀਂ ਹਾਂ।
+**ਅਸਵੀਕਾਰੋਪਣ**:
+ਇਸ ਦਸਤਾਵੇਜ਼ ਦਾ ਅਨੁਵਾਦ ਏਆਈ ਅਨੁਵਾਦ ਸੇਵਾ [Co-op Translator](https://github.com/Azure/co-op-translator) ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਕੀਤਾ ਗਿਆ ਹੈ। ਜਦੋਂ ਕਿ ਅਸੀਂ ਸਹੀਤਾਵਾਂ ਲਈ ਯਤਨਸ਼ੀਲ ਹਾਂ, ਕਿਰਪਾ ਕਰਕੇ ਧਿਆਨ ਰੱਖੋ ਕਿ ਸਵੈਚਾਲਿਤ ਅਨੁਵਾਦਾਂ ਵਿੱਚ ਗਲਤੀਆਂ ਜਾਂ ਅਸਮੱਤਿਆਵਾਂ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਮੂਲ ਦਸਤਾਵੇਜ਼ ਆਪਣੀ ਮੂਲ ਭਾਸ਼ਾ ਵਿੱਚ ਅਧਿਕਾਰਕ ਸਰੋਤ ਮੰਨਿਆ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ। ਜਰੂਰੀ ਜਾਣਕਾਰੀ ਲਈ, ਪੇਸ਼ੇਵਰ ਮਨੁੱਖੀ ਅਨੁਵਾਦ ਦੀ ਸਿਫ਼ਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ। ਅਸੀਂ ਇਸ ਅਨੁਵਾਦ ਦੇ ਉਪਯੋਗ ਤੋਂ ਪੈਦਾ ਹੋਣ ਵਾਲੀਆਂ ਕਿਸੇ ਵੀ ਗਲਤਫਹਿਮੀਆਂ ਜਾਂ ਗਲਤ ਵਿਆਖਿਆਵਾਂ ਲਈ ਜਵਾਬਦੇਹ ਨਹੀਂ ਹਾਂ।
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

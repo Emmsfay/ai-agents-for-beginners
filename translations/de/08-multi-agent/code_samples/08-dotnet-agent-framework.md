@@ -1,38 +1,45 @@
-# 🤝 Enterprise Multi-Agent Workflow-Systeme (.NET)
+# 🤝 Enterprise-Multi-Agenten-Workflow-Systeme (.NET)
 
 ## 📋 Lernziele
 
-Dieses Notebook zeigt, wie man anspruchsvolle Multi-Agent-Systeme auf Unternehmensniveau mit dem Microsoft Agent Framework in .NET und GitHub-Modellen erstellt. Sie lernen, mehrere spezialisierte Agenten durch strukturierte Workflows zu orchestrieren und dabei die Enterprise-Funktionen von .NET für produktionsreife Lösungen zu nutzen.
+Dieses Notebook zeigt, wie sich mit dem Microsoft Agent Framework in .NET und Microsoft Foundry (Responses API) anspruchsvolle Multi-Agenten-Systeme auf Enterprise-Niveau erstellen lassen. Sie lernen, mehrere spezialisierte Agenten zu orchestrieren, die über strukturierte Workflows zusammenarbeiten, und dabei die Enterprise-Funktionen von .NET für produktionsreife Lösungen zu nutzen.
 
-**Fähigkeiten für Enterprise-Multi-Agent-Systeme, die Sie entwickeln werden:**
-- 👥 **Agenten-Kollaboration**: Typensichere Koordination von Agenten mit Validierung zur Kompilierungszeit
+**Funktionen für Enterprise-Multi-Agenten, die Sie entwickeln werden:**
+- 👥 **Agentenzusammenarbeit**: Typsichere Agentenkoordination mit Validierung zur Kompilierzeit
 - 🔄 **Workflow-Orchestrierung**: Deklarative Workflow-Definition mit den asynchronen Mustern von .NET
-- 🎭 **Rollen-Spezialisierung**: Stark typisierte Agentenpersönlichkeiten und Fachgebiete
+- 🎭 **Rollenspezialisierung**: Stark typisierte Agentenpersönlichkeiten und Fachgebiete
 - 🏢 **Enterprise-Integration**: Produktionsreife Muster mit Überwachung und Fehlerbehandlung
 
 ## ⚙️ Voraussetzungen & Einrichtung
 
+Die Agenten in diesem Beispiel werden prozessintern ausgeführt. Sie rufen die Responses API des Projekts für Modellinferenz auf; sie sind keine registrierten Agentenversionen in Foundry. Die festgelegten SDK-Pakete kennzeichnen einige Responses- und Tooltypen als experimentell; in den Beispielen werden diese Diagnosen ausdrücklich zugelassen.
+
 **Entwicklungsumgebung:**
-- .NET 9.0 SDK oder höher
-- Visual Studio 2022 oder VS Code mit C#-Erweiterung
-- Azure-Abonnement (für persistente Agenten)
+- .NET 10 SDK oder höher
+- Visual Studio mit .NET 10-Unterstützung oder VS Code mit der C#-Erweiterung
+- Microsoft Foundry-Projekt mit einer Responses-fähigen Modellbereitstellung; melden Sie sich mit `az login` an
 
 **Erforderliche NuGet-Pakete:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="9.9.0" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.4" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="Microsoft.Extensions.AI" Version="9.8.0" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="9.9.0-preview.1.25458.4" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
+```
+
+**Umgebungskonfiguration** (Shell-Variablen oder eine nicht nachverfolgte Datei `.env`):
+
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
 ## Codebeispiel
 
-Der vollständige funktionierende Code für diese Lektion ist in der begleitenden C#-Datei verfügbar: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+Der vollständige, funktionsfähige Code für diese Lektion ist in der zugehörigen C#-Datei verfügbar: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
 
-Um das Beispiel auszuführen:
+So führen Sie das Beispiel aus:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -50,35 +57,37 @@ dotnet run 08-dotnet-agent-framework.cs
 
 ## Was dieses Beispiel zeigt
 
-Dieses Multi-Agent-Workflow-System erstellt einen Hotel-Reiseempfehlungsdienst mit zwei spezialisierten Agenten:
+Dieses Multi-Agenten-Workflow-System erstellt einen Hotel-Reiseempfehlungsdienst mit zwei spezialisierten Agenten:
 
-1. **FrontDesk-Agent**: Ein Reiseagent, der Aktivitäten- und Standortempfehlungen bereitstellt
-2. **Concierge-Agent**: Überprüft Empfehlungen, um authentische, nicht touristische Erlebnisse sicherzustellen
+1. **FrontDesk-Agent**: Ein Reiseagent, der Aktivitäten und Orte empfiehlt
+2. **Concierge-Agent**: Prüft die Empfehlungen, um authentische, nicht touristische Erlebnisse sicherzustellen
 
-Die Agenten arbeiten in einem Workflow zusammen, bei dem:
+Die Agenten arbeiten in einem Workflow zusammen, in dem:
 - Der FrontDesk-Agent die ursprüngliche Reiseanfrage erhält
-- Der Concierge-Agent die Empfehlung überprüft und verfeinert
+- Der Concierge-Agent die Empfehlung prüft und verfeinert
 - Der Workflow Antworten in Echtzeit streamt
 
-## Schlüsselkonzepte
+## Zentrale Konzepte
 
-### Agenten-Koordination
-Das Beispiel zeigt typensichere Agenten-Koordination mit dem Microsoft Agent Framework und Validierung zur Kompilierungszeit.
+### Agentenkoordination
+Das Beispiel veranschaulicht typsichere Agentenkoordination mit dem Microsoft Agent Framework und Validierung zur Kompilierzeit.
 
 ### Workflow-Orchestrierung
-Verwendet deklarative Workflow-Definition mit den asynchronen Mustern von .NET, um mehrere Agenten in einer Pipeline zu verbinden.
+Verwendet eine deklarative Workflow-Definition mit den asynchronen Mustern von .NET, um mehrere Agenten in einer Pipeline zu verbinden.
 
-### Streaming-Antworten
-Implementiert Echtzeit-Streaming von Agenten-Antworten mit asynchronen Enumerables und ereignisgesteuerter Architektur.
+### Gestreamte Antworten
+Implementiert das Streaming von Agentenantworten in Echtzeit mithilfe asynchroner Enumerables und einer ereignisgesteuerten Architektur.
 
 ### Enterprise-Integration
-Zeigt produktionsreife Muster, einschließlich:
-- Konfiguration von Umgebungsvariablen
-- Sichere Verwaltung von Anmeldeinformationen
+Zeigt produktionsreife Muster, darunter:
+- Konfiguration über Umgebungsvariablen
+- Sichere Verwaltung von Anmeldedaten
 - Fehlerbehandlung
 - Asynchrone Ereignisverarbeitung
 
 ---
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

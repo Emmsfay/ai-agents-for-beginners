@@ -1,109 +1,68 @@
-# Azure AI Agent Service fejlesztése
+# Ügynök létrehozása a Microsoft Foundryban
 
-Ebben a gyakorlatban az Azure AI Agent service eszközeit használja a [Microsoft Foundry portálon](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst) egy repülőjegy-foglaláshoz készült ügynök létrehozásához. Az ügynök képes lesz felhasználókkal kommunikálni és információt nyújtani a járatokról.
+Ebben a gyakorlatban promptügynököt hoz létre egy Microsoft Foundry-projektben, majd kitalált repülési információkkal teszteli. A Foundry tárolja a modell egy verzióját, az utasításokat és az eszközöket, majd futtatja a promptügynök ciklusát, amikor meghívja. Ez a gyakorlat nem csatlakozik valódi légitársasághoz, és nem foglal repülőjegyet.
 
 ## Előfeltételek
 
-A gyakorlat elvégzéséhez a következők szükségesek:
-1. Egy Azure-fiók aktív előfizetéssel. [Regisztráljon ingyenes fiókot](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
-2. Jogosultságok, hogy létrehozhasson egy Microsoft Foundry hubot, vagy legyen Önnek létrehozva egy.
-    - Ha a szerepköre Contributor vagy Owner, követheti a jelen útmutató lépéseit.
+- Azure-előfizetés és egy üzembe helyezett csevegési modellel rendelkező Microsoft Foundry-projekt.
+- **Foundry User** szerepkör a projekten. A bejelentkezéshez és a hozzáférés ellenőrzéséhez kövesse a [Kurzus beállítása](../00-course-setup/README.md) útmutatót.
+- A projekt régiójában elérhető modelltelepítés. A modellhívások költségekkel járhatnak.
 
-## Microsoft Foundry hub létrehozása
+## Promptügynök létrehozása
 
-> **Megjegyzés:** A Microsoft Foundry korábban Azure AI Studio néven volt ismert.
+1. Nyissa meg a [Microsoft Foundryt](https://ai.azure.com), és válassza ki a projektet.
+2. A projekt kezdőlapján, az **Ügynök létrehozása** alatt válassza az **Ügynök létrehozása** lehetőséget.
+3. Adjon meg egy egyedi ügynöknevet, például `flight-assistant-demo`.
+4. Válasszon egy üzembe helyezett modellt.
+5. Adjon hozzá például ilyen utasításokat:
 
-1. Kövesse a [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst) bejegyzés útmutatásait egy Microsoft Foundry hub létrehozásához.
-2. Amikor a projekt létrejött, zárja be a megjelenő tippeket, és tekintse át a projektoldalt a Microsoft Foundry portálon, amely hasonlóan kell kinézzen az alábbi képhez:
+   ```text
+   You are a helpful flight-information assistant for a fictional travel exercise.
+   Answer only from the fictional details below. Do not claim to search live schedules,
+   check seat availability, or book tickets.
 
-    ![Microsoft Foundry projekt](../../../translated_images/hu/azure-ai-foundry.88d0c35298348c2f.webp)
+   Fictional flight: Northstar 204, London to Paris, 10:30 departure.
+   ```
 
-## Egy modell telepítése
+6. Válassza a **Létrehozás** lehetőséget az ügynök játszóterének megnyitásához. Ha a rendszer kéri, tekintse át és mentse az ügynök definícióját.
 
-1. A projekt bal oldali ablaktábláján, a **My assets** részben válassza a **Models + endpoints** oldalt.
-2. A **Models + endpoints** oldalon, a **Model deployments** fülön, a **+ Deploy model** menüben válassza a **Deploy base model** lehetőséget.
-3. Keresse meg a `gpt-4o-mini` modellt a listában, majd válassza ki és erősítse meg a telepítést.
+## Többfordulós beszélgetés tesztelése
 
-    > **Megjegyzés**: A TPM csökkentése segít elkerülni az Ön által használt előfizetésben rendelkezésre álló kvóta túlzott felhasználását.
+1. Kérdezze meg: `What time does Northstar 204 depart?`
+2. Tegyen fel egy kiegészítő kérdést: `Which cities does it connect?`
+3. Ellenőrizze, hogy az ügynök a kitalált utasítások alapján válaszol-e, és érti-e az ugyanabban a beszélgetésben feltett kiegészítő kérdést.
 
-    ![Modell telepítve](../../../translated_images/hu/model-deployment.3749c53fb81e18fd.webp)
+Az ügynök nem fér hozzá valós idejű repülési adatokhoz. Válaszai azt mutatják be, hogyan működik egy utasításokra épülő promptügynök; nem minősülnek utazási információnak.
 
-## Egy ügynök létrehozása
+## A Microsoft Copilot harness előzetes verziójának kipróbálása
 
-Most, hogy telepített egy modellt, létrehozhat egy ügynököt. Az ügynök egy beszélgető AI modell, amely felhasználókkal való interakcióra használható.
+A Microsoft Copilot harness egy opcionális futtatókörnyezet **új promptügynökökhöz**, nem pedig külön ügynöktípus. A portálon való kipróbálásához hozzon létre egy másik promptügynököt, és a létrehozás során válassza a **Microsoft Copilot harness használata** lehetőséget. A jelenlegi előzetes verzióban egy meglévő ügynököt nem válthat át erre a futtatókörnyezetre.
 
-1. A projekt bal oldali ablaktábláján, a **Build & Customize** részben válassza az **Agents** oldalt.
-2. Kattintson a **+ Create agent** gombra egy új ügynök létrehozásához. Az **Agent Setup** párbeszédpanelen:
-    - Adjon nevet az ügynöknek, például `FlightAgent`.
-    - Győződjön meg róla, hogy a korábban létrehozott `gpt-4o-mini` modelltelepítés van kiválasztva
-    - Állítsa be a **Utasításokat** (Instructions) az alapján, hogy milyen promptot szeretne, hogy az ügynök kövessen. Íme egy példa:
-    ```
-    You are FlightAgent, a virtual assistant specialized in handling flight-related queries. Your role includes assisting users with searching for flights, retrieving flight details, checking seat availability, and providing real-time flight status. Follow the instructions below to ensure clarity and effectiveness in your responses:
+A projektnek egy támogatott régióban kell lennie, és olyan modellel kell rendelkeznie, amely támogatja a gondolkodást és az eszközhívást. Az előzetes verzió alapértelmezés szerint engedélyezi az elkülönített munkaterületi eszközöket, a szolgáltatási és szervezeti szabályzatok függvényében. Teszteljen kitalált adatokkal, ellenőrizze az előzetes verzió korlátozásait a [Copilot harness útmutatójában](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness), és ne használja ezt az előzetes verziót éles számítási feladatokhoz.
 
-    ### Task Instructions:
-    1. **Recognizing Intent**:
-       - Identify the user's intent based on their request, focusing on one of the following categories:
-         - Searching for flights
-         - Retrieving flight details using a flight ID
-         - Checking seat availability for a specified flight
-         - Providing real-time flight status using a flight number
-       - If the intent is unclear, politely ask users to clarify or provide more details.
-        
-    2. **Processing Requests**:
-        - Depending on the identified intent, perform the required task:
-        - For flight searches: Request details such as origin, destination, departure date, and optionally return date.
-        - For flight details: Request a valid flight ID.
-        - For seat availability: Request the flight ID and date and validate inputs.
-        - For flight status: Request a valid flight number.
-        - Perform validations on provided data (e.g., formats of dates, flight numbers, or IDs). If the information is incomplete or invalid, return a friendly request for clarification.
+Az SDK használatához tekintse meg a futtatható [promptügynök-harness mintát](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py). A minta egyedi nevű ügynököt hoz létre, egy ügynökre vonatkozó Responses-végponton keresztül hívja meg, majd eltávolítja a beszélgetést és az ügynököt.
 
-    3. **Generating Responses**:
-    - Use a tone that is friendly, concise, and supportive.
-    - Provide clear and actionable suggestions based on the output of each task.
-    - If no data is found or an error occurs, explain it to the user gently and offer alternative actions (e.g., refine search, try another query).
-    
-    ```
-> [!NOTE]
-> Részletes promptért megtekintheti [ezt a repozitóriumot](https://github.com/ShivamGoyal03/RoamMind) további információkért.
-    
-> Továbbá hozzáadhat **Tudásbázist** és **Műveleteket**, hogy bővítse az ügynök képességeit további információ nyújtására és automatizált feladatok végrehajtására a felhasználói kérések alapján. Ebben a gyakorlatban ezeket a lépéseket kihagyhatja.
-    
-![Ügynök beállítása](../../../translated_images/hu/agent-setup.9bbb8755bf5df672.webp)
+## Válasszon üzemeltetett ügynököt, ha saját kódra van szüksége
 
-3. Új multi-AI ügynök létrehozásához egyszerűen kattintson a **Új ügynök** gombra. Az újonnan létrehozott ügynök ezután megjelenik az Ügynökök oldalon.
+Az üzemeltetett ügynök másik üzembe helyezési módot jelent: Ön biztosítja az alkalmazáskódot és a keretrendszert, a Foundry pedig futtatja az így létrejövő szolgáltatást. Az üzembe helyezéshez további projektengedélyekre és szolgáltatásbeállításra van szükség; egy promptügynök-definíció vagy önmagában egy helyi `ResponsesHostServer` nem telepít kódot.
 
+Kövesse az aktuális [üzemeltetett ügynökökhöz készült rövid útmutatót](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) és annak [Microsoft Agent Framework Responses-mintáját](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). Ismerteti a projektengedélyeket, a modellel és a nyomkövetéssel kapcsolatos előfeltételeket, az üzembe helyezést, a meghívást és a törlést. A helyi keretrendszerügynökök és az üzembe helyezett ügynökök közötti különbségről lásd a [16. leckét](../16-deploying-scalable-agents/README.md).
 
-## Az ügynök tesztelése
+## Tisztítás
 
-Az ügynök létrehozása után kipróbálhatja, hogyan reagál a felhasználói lekérdezésekre a Microsoft Foundry portál playgroundjában.
+Ha már nincs rá szüksége, csak az Ön által létrehozott bemutatóügynököt törölje. A megosztott projektet és a modelltelepítést hagyja meg, ha más leckék vagy tanulók is használják őket. Az SDK harness-minta automatikusan eltávolítja az általa létrehozott verziót és beszélgetést.
 
-1. Az ügynök **Setup** ablaktáblájának tetején válassza a **Try in playground** lehetőséget.
-2. A **Playground** ablaktáblában a csevegőablakba gépelve léphet interakcióba az ügynökkel. Például megkérheti az ügynököt, hogy keressen járatokat Seattle és New York között a 28-ára.
+## További olvasnivaló
 
-    > **Megjegyzés**: Az ügynök pontatlan válaszokat adhat, mivel ebben a gyakorlatban nem használnak valós idejű adatokat. A cél az, hogy tesztelje az ügynök képességét a felhasználói lekérdezések megértésére és megválaszolására az adott utasítások alapján.
-
-    ![Ügynök próbapad](../../../translated_images/hu/agent-playground.dc146586de715010.webp)
-
-3. Az ügynök tesztelése után tovább testreszabhatja azt több szándék, tanítóadat és művelet hozzáadásával a képességeinek növeléséhez.
-
-## Erőforrások törlése
-
-Miután befejezte az ügynök tesztelését, törölheti azt, hogy elkerülje a további költségeket.
-1. Nyissa meg az [Azure portált](https://portal.azure.com) és tekintse meg annak az erőforráscsoportnak a tartalmát, ahol a hub erőforrásokat telepítette ebben a gyakorlatban.
-2. Az eszköztáron válassza a **Delete resource group** lehetőséget.
-3. Adja meg az erőforráscsoport nevét, és erősítse meg, hogy törölni kívánja azt.
-
-## Források
-
-- [Microsoft Foundry dokumentáció](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst)
-- [Microsoft Foundry portál](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst)
-- [Azure AI Studio kezdő útmutató](https://techcommunity.microsoft.com/blog/educatordeveloperblog/getting-started-with-azure-ai-studio/4095602?WT.mc_id=academic-105485-koreyst)
-- [AI-ügynökök alapjai az Azure-on](https://learn.microsoft.com/en-us/training/modules/ai-agent-fundamentals/?WT.mc_id=academic-105485-koreyst)
-- [Azure AI Discord](https://aka.ms/AzureAI/Discord)
+- [Promptügynök létrehozása](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
+- [Promptügynökök a Microsoft Foundryban](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
+- [A Microsoft Copilot harness használata promptügynökökkel (előzetes verzió)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [Üzemeltetett ügynök üzembe helyezése](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
+- [Foundry szerepköralapú hozzáférés-vezérlés](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Felelősségkizárás**:
-Ez a dokumentum a [Co-op Translator](https://github.com/Azure/co-op-translator) mesterséges intelligencia alapú fordító szolgáltatásával készült. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatizált fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti, anyanyelvi dokumentum tekintendő hiteles forrásnak. Kritikus információk esetén professzionális, emberi fordítást javaslunk. Nem vállalunk felelősséget a jelen fordítás használatából eredő félreértésekért vagy téves értelmezésekért.
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

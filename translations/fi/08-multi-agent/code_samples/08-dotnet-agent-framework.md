@@ -1,38 +1,45 @@
-# 🤝 Yritystason monen agentin työnkulkujärjestelmät (.NET)
+# 🤝 Yritystason moniagenttiset työnkulkujärjestelmät (.NET)
 
 ## 📋 Oppimistavoitteet
 
-Tämä muistikirja opastaa, kuinka rakentaa kehittyneitä yritystason monen agentin järjestelmiä Microsoft Agent Frameworkin avulla .NET-ympäristössä ja GitHub-mallien kanssa. Opit orkestroimaan useita erikoistuneita agentteja, jotka työskentelevät yhdessä jäsenneltyjen työnkulkujen kautta, hyödyntäen .NET:n yritysominaisuuksia tuotantovalmiiden ratkaisujen luomiseksi.
+Tässä muistikirjassa näytetään, kuinka Microsoft Agent Frameworkin avulla rakennetaan kehittyneitä yritystason moniagenttijärjestelmiä .NETissä Microsoft Foundrya (Responses API) käyttäen. Opit orkestroimaan useita erikoistuneita agentteja, jotka työskentelevät yhdessä jäsenneltyjen työnkulkujen kautta ja hyödyntävät .NETin yrityskäyttöön suunniteltuja ominaisuuksia tuotantovalmiiden ratkaisujen luomiseksi.
 
-**Rakennettavat yritystason monen agentin ominaisuudet:**
-- 👥 **Agenttien yhteistyö**: Tyypinmukainen agenttien koordinointi kääntöaikaisella validoinnilla
-- 🔄 **Työnkulun orkestrointi**: Deklaratiivinen työnkulun määrittely .NET:n asynkronisten mallien avulla
-- 🎭 **Roolien erikoistuminen**: Vahvasti tyypitetyt agenttien persoonallisuudet ja asiantuntija-alueet
-- 🏢 **Yritysintegraatio**: Tuotantovalmiit mallit, joissa on valvonta ja virheenkäsittely
+**Rakennettavat yrityskäyttöön tarkoitetut moniagenttitoiminnot:**
+- 👥 **Agenttien yhteistyö**: Tyyppiturvallinen agenttien koordinointi käännösaikaisella validoinnilla
+- 🔄 **Työnkulun orkestrointi**: Työnkulun deklaratiivinen määrittely .NETin asynkronisia malleja käyttäen
+- 🎭 **Roolien erikoistuminen**: Vahvasti tyypitetyt agenttipersoonallisuudet ja asiantuntemusalueet
+- 🏢 **Yritysjärjestelmiin integrointi**: Tuotantovalmiit mallit valvonnalla ja virheenkäsittelyllä
 
-## ⚙️ Esivaatimukset ja asennus
+## ⚙️ Edellytykset ja käyttöönotto
+
+Tämän esimerkin agentit suoritetaan prosessin sisällä. Ne kutsuvat projektin Responses APIa mallin päättelyä varten; ne eivät ole Foundryyn rekisteröityjä agenttiversioita. Kiinnitetyt SDK-paketit merkitsevät jotkin Responses- ja työkalutyypit kokeellisiksi; esimerkeissä nämä diagnostiikat otetaan nimenomaisesti käyttöön.
 
 **Kehitysympäristö:**
-- .NET 9.0 SDK tai uudempi
-- Visual Studio 2022 tai VS Code C#-laajennuksella
-- Azure-tilaus (pysyviä agentteja varten)
+- .NET 10 SDK tai uudempi
+- Visual Studio, jossa on .NET 10 -tuki, tai VS Code ja C#-laajennus
+- Microsoft Foundry -projekti, jossa on Responses-yhteensopiva mallin käyttöönotto; kirjaudu sisään tunnuksella `az login`
 
 **Vaaditut NuGet-paketit:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="9.9.0" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.4" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="Microsoft.Extensions.AI" Version="9.8.0" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="9.9.0-preview.1.25458.4" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
+```
+
+**Ympäristön määritys** (komentotulkin muuttujat tai versionhallintaan lisäämätön `.env`):
+
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
 ## Koodiesimerkki
 
-Tämän oppitunnin täydellinen toimiva koodi löytyy mukana olevasta C#-tiedostosta: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+Tämän oppitunnin täydellinen toimiva koodi on saatavilla oheisessa C#-tiedostossa: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
 
-Koodin suorittaminen:
+Esimerkin suorittaminen:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -42,7 +49,7 @@ chmod +x 08-dotnet-agent-framework.cs
 ./08-dotnet-agent-framework.cs
 ```
 
-Tai käyttämällä .NET CLI:tä:
+Tai .NET CLI:tä käyttäen:
 
 ```bash
 dotnet run 08-dotnet-agent-framework.cs
@@ -50,35 +57,37 @@ dotnet run 08-dotnet-agent-framework.cs
 
 ## Mitä tämä esimerkki havainnollistaa
 
-Tämä monen agentin työnkulkujärjestelmä luo hotellimatkasuosituspalvelun, jossa on kaksi erikoistunutta agenttia:
+Tämä moniagenttinen työnkulkujärjestelmä luo hotellimatkojen suosituspalvelun, jossa on kaksi erikoistunutta agenttia:
 
-1. **Vastaanottoagentti**: Matka-agentti, joka tarjoaa aktiviteetti- ja sijaintisuosituksia
-2. **Concierge-agentti**: Tarkistaa suositukset varmistaakseen autenttiset, ei-turistimaiset kokemukset
+1. **FrontDesk-agentti**: Matka-agentti, joka antaa suosituksia aktiviteeteista ja kohteista
+2. **Concierge-agentti**: Tarkistaa suositukset varmistaakseen, että kokemukset ovat aitoja eivätkä turistirysiä
 
 Agentit työskentelevät yhdessä työnkulussa, jossa:
-- Vastaanottoagentti vastaanottaa alkuperäisen matkapyynnön
-- Concierge-agentti tarkistaa ja parantaa suositusta
-- Työnkulku välittää vastaukset reaaliajassa
+- FrontDesk-agentti vastaanottaa alkuperäisen matkapyynnön
+- Concierge-agentti tarkistaa ja viimeistelee suosituksen
+- Työnkulku välittää vastaukset reaaliaikaisesti suoratoistona
 
 ## Keskeiset käsitteet
 
 ### Agenttien koordinointi
-Esimerkki havainnollistaa tyypinmukaista agenttien koordinointia Microsoft Agent Frameworkin avulla kääntöaikaisella validoinnilla.
+Esimerkissä havainnollistetaan tyyppiturvallista agenttien koordinointia Microsoft Agent Frameworkilla käännösaikaisen validoinnin avulla.
 
 ### Työnkulun orkestrointi
-Käyttää deklaratiivista työnkulun määrittelyä .NET:n asynkronisten mallien avulla yhdistääkseen useita agentteja putkistoon.
+Käyttää työnkulun deklaratiivista määrittelyä .NETin asynkronisilla malleilla useiden agenttien yhdistämiseksi putkeksi.
 
 ### Vastausten suoratoisto
-Toteuttaa agenttien vastausten reaaliaikaisen suoratoiston asynkronisten luetteloiden ja tapahtumapohjaisen arkkitehtuurin avulla.
+Toteuttaa agenttien vastausten reaaliaikaisen suoratoiston asynkronisilla lueteltavilla kokoelmilla ja tapahtumapohjaisella arkkitehtuurilla.
 
-### Yritysintegraatio
-Esittelee tuotantovalmiita malleja, jotka sisältävät:
-- Ympäristömuuttujien konfiguroinnin
-- Turvallisen tunnistetietojen hallinnan
-- Virheenkäsittelyn
-- Asynkronisen tapahtumien käsittelyn
+### Yritysjärjestelmiin integrointi
+Esittelee tuotantovalmiita malleja, kuten:
+- Ympäristömuuttujien määritys
+- Suojattu tunnistetietojen hallinta
+- Virheenkäsittely
+- Asynkroninen tapahtumien käsittely
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Tärkeissä tiedoissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

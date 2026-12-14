@@ -1,109 +1,68 @@
-# Разработка сервиса агентов Azure AI
+# Создание агента в Microsoft Foundry
 
-В этом упражнении вы используете инструменты сервиса Azure AI Agent в портале [Microsoft Foundry](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst), чтобы создать агента для бронирования авиабилетов. Агент сможет взаимодействовать с пользователями и предоставлять информацию о рейсах.
+В этом упражнении вы создадите агента с промптом в проекте Microsoft Foundry и протестируете его с вымышленной информацией о рейсах. Foundry сохраняет версию модели, инструкции и инструменты, а затем запускает цикл агента с промптом при его вызове. Это упражнение не подключается к реальной авиакомпании и не бронирует рейсы.
 
-## Требования
+## Предварительные требования
 
-Для выполнения этого упражнения вам потребуется следующее:
-1. Учетная запись Azure с активной подпиской. [Создать учетную запись бесплатно](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
-2. Права на создание хаба Microsoft Foundry или наличие уже созданного для вас хаба.
-    - Если ваша роль Contributor или Owner, вы можете следовать шагам в этом руководстве.
+- Подписка Azure и проект Microsoft Foundry с развернутой чат-моделью.
+- Роль **Пользователь Foundry** в проекте. Следуйте инструкциям в разделе [Настройка курса](../00-course-setup/README.md), чтобы войти в систему и проверить доступ.
+- Развертывание модели, доступное в регионе вашего проекта. Вызовы модели могут повлечь расходы.
 
-## Создание хаба Microsoft Foundry
+## Создание агента с промптом
 
-> **Note:** Microsoft Foundry ранее назывался Azure AI Studio.
+1. Откройте [Microsoft Foundry](https://ai.azure.com) и выберите свой проект.
+2. На главной странице проекта в разделе **Создание агента** выберите **Создать агента**.
+3. Введите уникальное имя агента, например `flight-assistant-demo`.
+4. Выберите развернутую модель.
+5. Добавьте инструкции, например:
 
-1. Следуйте этим рекомендациям из поста в блоге [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst) для создания хаба Microsoft Foundry.
-2. Когда ваш проект будет создан, закройте любые подсказки и просмотрите страницу проекта в портале Microsoft Foundry, которая должна выглядеть примерно как на следующем изображении:
+   ```text
+   You are a helpful flight-information assistant for a fictional travel exercise.
+   Answer only from the fictional details below. Do not claim to search live schedules,
+   check seat availability, or book tickets.
 
-    ![Проект Microsoft Foundry](../../../translated_images/ru/azure-ai-foundry.88d0c35298348c2f.webp)
+   Fictional flight: Northstar 204, London to Paris, 10:30 departure.
+   ```
 
-## Развертывание модели
+6. Выберите **Создать**, чтобы открыть игровую площадку агента. При появлении запроса проверьте определение агента и сохраните его.
 
-1. В панели слева вашего проекта в разделе **My assets** выберите страницу **Models + endpoints**.
-2. На странице **Models + endpoints**, на вкладке **Model deployments**, в меню **+ Deploy model** выберите **Deploy base model**.
-3. Найдите модель `gpt-4o-mini` в списке, затем выберите её и подтвердите выбор.
+## Тестирование многошагового диалога
 
-    > **Note**: Снижение TPM помогает не превышать квоту, доступную в используемой подписке.
+1. Спросите: `What time does Northstar 204 depart?`
+2. Задайте уточняющий вопрос: `Which cities does it connect?`
+3. Убедитесь, что агент отвечает на основе вымышленных инструкций и понимает уточняющий вопрос в рамках того же диалога.
 
-    ![Модель развернута](../../../translated_images/ru/model-deployment.3749c53fb81e18fd.webp)
+У агента нет данных о рейсах в реальном времени. Его ответы демонстрируют поведение агента с промптом, основанного на инструкциях; это не информация о поездках.
 
-## Создание агента
+## Попробуйте предварительную версию среды Microsoft Copilot
 
-Теперь, когда вы развернули модель, можно создать агента. Агент — это модель разговорного ИИ, которая может использоваться для взаимодействия с пользователями.
+Среда Microsoft Copilot — это необязательная среда выполнения для **нового агента с промптом**, а не отдельный тип агента. Чтобы попробовать ее на портале, создайте еще одного агента с промптом и выберите **Использовать среду Microsoft Copilot** во время создания. В текущей предварительной версии нельзя переключить существующего агента на эту среду выполнения.
 
-1. В панели слева вашего проекта в разделе **Build & Customize** выберите страницу **Agents**.
-2. Нажмите **+ Create agent**, чтобы создать нового агента. В диалоговом окне **Agent Setup**:
-    - Введите имя агента, например `FlightAgent`.
-    - Убедитесь, что выбранное ранее развертывание модели `gpt-4o-mini` указано.
-    - Установите **Instructions** в соответствии с подсказкой, которой вы хотите, чтобы следовал агент. Вот пример:
-    ```
-    You are FlightAgent, a virtual assistant specialized in handling flight-related queries. Your role includes assisting users with searching for flights, retrieving flight details, checking seat availability, and providing real-time flight status. Follow the instructions below to ensure clarity and effectiveness in your responses:
+Проект должен находиться в поддерживаемом регионе, а используемая модель должна поддерживать рассуждения и вызов инструментов. По умолчанию предварительная версия включает изолированные инструменты рабочей области с учетом политик службы и организации. Тестируйте с вымышленными данными, ознакомьтесь с ограничениями предварительной версии в [руководстве по среде Copilot](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness) и не используйте эту предварительную версию для рабочих нагрузок.
 
-    ### Task Instructions:
-    1. **Recognizing Intent**:
-       - Identify the user's intent based on their request, focusing on one of the following categories:
-         - Searching for flights
-         - Retrieving flight details using a flight ID
-         - Checking seat availability for a specified flight
-         - Providing real-time flight status using a flight number
-       - If the intent is unclear, politely ask users to clarify or provide more details.
-        
-    2. **Processing Requests**:
-        - Depending on the identified intent, perform the required task:
-        - For flight searches: Request details such as origin, destination, departure date, and optionally return date.
-        - For flight details: Request a valid flight ID.
-        - For seat availability: Request the flight ID and date and validate inputs.
-        - For flight status: Request a valid flight number.
-        - Perform validations on provided data (e.g., formats of dates, flight numbers, or IDs). If the information is incomplete or invalid, return a friendly request for clarification.
+Для работы с SDK см. готовый к запуску [пример агента с промптом для среды выполнения](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py). Он создает агента с уникальным именем, вызывает его через конечную точку Responses, ограниченную областью агента, и удаляет диалог и агента.
 
-    3. **Generating Responses**:
-    - Use a tone that is friendly, concise, and supportive.
-    - Provide clear and actionable suggestions based on the output of each task.
-    - If no data is found or an error occurs, explain it to the user gently and offer alternative actions (e.g., refine search, try another query).
-    
-    ```
-> [!NOTE]
-> Для подробной подсказки вы можете посмотреть [этот репозиторий](https://github.com/ShivamGoyal03/RoamMind) для получения дополнительной информации.
-    
-> Кроме того, вы можете добавить **Knowledge Base** и **Actions**, чтобы расширить возможности агента по предоставлению информации и выполнению автоматических задач на основе запросов пользователей. Для этого упражнения вы можете пропустить эти шаги.
-    
-![Настройка агента](../../../translated_images/ru/agent-setup.9bbb8755bf5df672.webp)
+## Выберите размещенного агента, если вам нужен собственный код
 
-3. Чтобы создать нового мульти-ИИ агента, просто нажмите **New Agent**. Новый агент отобразится на странице Agents.
+Размещение агента — это другой способ развертывания: вы предоставляете код приложения и платформу, а Foundry запускает полученную службу. Для развертывания требуются дополнительные разрешения проекта и настройка службы; определение агента с промптом или локальный `ResponsesHostServer` сами по себе не развертывают код.
 
+Следуйте актуальному [краткому руководству по размещенным агентам](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) и соответствующему [примеру Responses для Microsoft Agent Framework](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). В нем описаны разрешения проекта, предварительные требования к модели и трассировке, развертывание, вызов и очистка. Различия между локальными агентами платформы и развернутыми агентами см. в [уроке 16](../16-deploying-scalable-agents/README.md).
 
-## Тестирование агента
+## Очистка
 
-После создания агента вы можете протестировать его, чтобы увидеть, как он отвечает на запросы пользователей в песочнице портала Microsoft Foundry.
+Если демонстрационный агент вам больше не нужен, удалите только созданного вами агента. Не удаляйте общий проект и развертывание модели, если они используются в других уроках или другими учащимися. Пример SDK для среды выполнения автоматически удаляет созданную им версию и диалог.
 
-1. В верхней части панели **Setup** для вашего агента выберите **Try in playground**.
-2. В панели **Playground** вы можете взаимодействовать с агентом, вводя запросы в окне чата. Например, вы можете попросить агента поискать рейсы из Seattle в New York на 28-е.
+## Дополнительные материалы
 
-    > **Note**: Агент может не давать точных ответов, так как в этом упражнении не используются данные в реальном времени. Цель — протестировать способность агента понимать и отвечать на запросы пользователей на основе предоставленных инструкций.
-
-    ![Песочница агента](../../../translated_images/ru/agent-playground.dc146586de715010.webp)
-
-3. После тестирования агента вы можете дополнительно настроить его, добавив больше намерений, обучающих данных и действий для расширения его возможностей.
-
-## Очистка ресурсов
-
-Когда закончите тестирование агента, вы можете удалить его, чтобы избежать дополнительных расходов.
-1. Откройте [Azure portal](https://portal.azure.com) и просмотрите содержимое ресурсной группы, в которой вы развернули ресурсы хаба, использованные в этом упражнении.
-2. На панели инструментов выберите **Delete resource group**.
-3. Введите имя ресурсной группы и подтвердите, что вы хотите её удалить.
-
-## Ресурсы
-
-- [Документация Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst)
-- [Портал Microsoft Foundry](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst)
-- [Начало работы с Azure AI Studio](https://techcommunity.microsoft.com/blog/educatordeveloperblog/getting-started-with-azure-ai-studio/4095602?WT.mc_id=academic-105485-koreyst)
-- [Основы агентов ИИ в Azure](https://learn.microsoft.com/en-us/training/modules/ai-agent-fundamentals/?WT.mc_id=academic-105485-koreyst)
-- [Azure AI Discord](https://aka.ms/AzureAI/Discord)
+- [Создание агента с промптом](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
+- [Агенты с промптами в Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
+- [Использование среды Microsoft Copilot с агентами с промптами (предварительная версия)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [Развертывание размещенного агента](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
+- [Управление доступом на основе ролей в Foundry](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Отказ от ответственности**:
-Данный документ был переведён с помощью сервиса машинного перевода [Co-op Translator](https://github.com/Azure/co-op-translator). Хотя мы стремимся к точности, имейте в виду, что автоматические переводы могут содержать ошибки или неточности. Оригинальный документ на его исходном языке следует считать авторитетным источником. Для критически важной информации рекомендуется обращаться к профессиональному (человеческому) переводу. Мы не несем ответственности за любые недоразумения или неверные толкования, возникшие в результате использования этого перевода.
+Этот документ был переведен с использованием сервиса машинного перевода [Co-op Translator](https://github.com/Azure/co-op-translator). Несмотря на наши усилия по обеспечению точности, имейте в виду, что автоматический перевод может содержать ошибки или неточности. Оригинальный документ на его исходном языке следует считать авторитетным источником. Для получения критически важной информации рекомендуется обратиться к профессиональному человеческому переводу. Мы не несем ответственности за любые недоразумения или неправильные толкования, возникшие в результате использования этого перевода.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

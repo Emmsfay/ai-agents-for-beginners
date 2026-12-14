@@ -1,72 +1,72 @@
-# DI agentai gamyboje: matomumas ir vertinimas
+# DI agentai gamybinėje aplinkoje: stebimumas ir vertinimas
 
-[![DI agentai gamyboje](../../../translated_images/lt/lesson-10-thumbnail.2b79a30773db093e.webp)](https://youtu.be/l4TP6IyJxmQ?si=reGOyeqjxFevyDq9)
+[![DI agentai gamybinėje aplinkoje](../../../translated_images/lt/lesson-10-thumbnail.2b79a30773db093e.webp)](https://youtu.be/l4TP6IyJxmQ?si=reGOyeqjxFevyDq9)
 
-Kai DI agentai pereina nuo eksperimentinių prototipų prie realių taikymų, tampa svarbu gebėti suprasti jų elgseną, stebėti našumą ir sistemingai įvertinti jų rezultatus.
+DI agentams pereinant nuo eksperimentinių prototipų prie realių programų, tampa svarbu suprasti jų veikimą, stebėti našumą ir sistemingai vertinti rezultatus.
 
 ## Mokymosi tikslai
 
-Baigę šią pamoką, jūs sužinosite arba suprasite:
-- Pagrindines agentų matomumo ir vertinimo sąvokas
-- Technikas, kaip pagerinti agentų našumą, kaštus ir veiksmingumą
-- Ką ir kaip sistemingai įvertinti savo DI agentus
-- Kaip valdyti kaštus diegiant DI agentus gamyboje
-- Kaip instrumentuoti agentus, sukurtus naudojant Microsoft Agent Framework
+Baigę šią pamoką, žinosite, kaip/suprasti:
+- Pagrindines agentų stebimumo ir vertinimo sąvokas
+- Agentų našumo, sąnaudų ir veiksmingumo didinimo metodus
+- Ką ir kaip sistemingai vertinti savo DI agentuose
+- Kaip kontroliuoti DI agentų diegimo gamybinėje aplinkoje sąnaudas
+- Kaip rinkti telemetrijos duomenis naudojant Microsoft Agent Framework sukurtuose agentuose
 
-Tikslas – suteikti žinių, kad jūsų „juodosios dėžės“ agentai taptų skaidrūs, valdomi ir patikimi sistemos komponentai.
+Tikslas – suteikti jums žinių, reikalingų paversti savo „juodosios dėžės“ agentus skaidriomis, valdomomis ir patikimomis sistemomis.
 
-_**Pastaba:** Svarbu diegti saugius ir patikimus DI agentus. Taip pat peržiūrėkite pamoką [Building Trustworthy AI Agents](./06-building-trustworthy-agents/README.md)._
+_**Pastaba:** Svarbu diegti saugius ir patikimus DI agentus. Taip pat peržiūrėkite pamoką [Patikimų DI agentų kūrimas](../06-building-trustworthy-agents/README.md) .._
 
-## Traces ir Spans
+## Pėdsakai ir jų atkarpos
 
-Stebėjimo įrankiai, tokie kaip [Langfuse](https://langfuse.com/) arba [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-azure-ai-foundry), paprastai atvaizduoja agentų vykdymus kaip traces ir spans.
+Stebimumo įrankiai, tokie kaip [Langfuse](https://langfuse.com/) arba [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/what-is-foundry) paprastai vaizduoja agentų vykdymą kaip pėdsakus ir jų atkarpas.
 
-- **Trace** reiškia užduotį, kurią agentas atlieka nuo pradžios iki pabaigos (pvz., vartotojo užklausos apdorojimas).
-- **Spans** yra atskiros žingsnių dalys trace viduje (pvz., kalbos modelio iškvietimas arba duomenų gavimas).
+- **Pėdsakas** vaizduoja visą agento užduotį nuo pradžios iki pabaigos (pavyzdžiui, naudotojo užklausos apdorojimą).
+- **Atkarpos** yra atskiri pėdsako veiksmai (pavyzdžiui, kalbos modelio iškvietimas arba duomenų gavimas).
 
-![Trace medis Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/trace-tree.png)
+![Pėdsakų medis Langfuse sistemoje](https://langfuse.com/images/cookbook/example-autogen-evaluation/trace-tree.png)
 <!-- Image URL retained for illustration purposes -->
 
-Be matomumo DI agentas gali atrodyti kaip „juodoji dėžė“ – jo vidinė būsena ir samprotavimai yra neaiškūs, todėl sunku nustatyti gedimus ar optimizuoti veikimą. Turint matomumą, agentai tampa „stiklinėmis dėžėmis“, suteikiančiomis skaidrumą, kuris yra būtinas pasitikėjimui kurti ir užtikrinti, kad jie veiktų taip, kaip numatyta.
+Neturint stebimumo, DI agentas gali atrodyti kaip „juodoji dėžė“ – jo vidinė būsena ir samprotavimas yra nepermatomi, todėl sunku diagnozuoti problemas ar optimizuoti našumą. Stebimumas paverčia agentus „stiklinėmis dėžėmis“ ir užtikrina skaidrumą, kuris būtinas pasitikėjimui kurti ir siekiant užtikrinti, kad jie veiktų taip, kaip numatyta. 
 
-## Kodėl matomumas svarbus gamybos aplinkose
+## Kodėl stebimumas svarbus gamybinėje aplinkoje
 
-Pereinant DI agentams į gamybos aplinkas atsiranda naujų iššūkių ir reikalavimų. Matomumas nebėra „naudingas priedas“, o kritinė galimybė:
+Perkėlus DI agentus į gamybinę aplinką, kyla naujų iššūkių ir atsiranda naujų reikalavimų. Stebimumas nebėra vien „pageidautina galimybė“ – tai būtina funkcija:
 
-*   **Debug‘inimas ir pagrindinės priežasties analizė**: Kai agentas sugenda arba pateikia netikėtą rezultatą, stebėjimo įrankiai pateikia traces, reikalingas klaidos šaltiniui nustatyti. Tai ypač svarbu sudėtinguose agentuose, kuriuose gali būti keli LLM iškvietimai, įrankių sąveikos ir sąlyginė logika.
-*   **Latencijos ir kaštų valdymas**: DI agentai dažnai remiasi LLM ir kitais išoriniais API, kuriems taikomas apmokėjimas už token’us ar už iškvietimą. Matomumas leidžia tiksliai sekti šiuos iškvietimus, padedant identifikuoti operacijas, kurios yra per lėtos arba brangios. Tai suteikia galimybę optimizuoti prompt’us, pasirinkti efektyvesnius modelius arba pertvarkyti darbo eigas, siekiant valdyti veiklos kaštus ir užtikrinti gerą vartotojo patirtį.
-*   **Pasitikėjimas, sauga ir atitiktis**: Daugelyje taikymų svarbu užtikrinti, kad agentai elgtųsi saugiai ir etiškai. Matomumas suteikia audito pėdsaką apie agento veiksmus ir sprendimus. Tai galima naudoti aptikti ir sušvelninti tokias problemas kaip promptų injekcija, kenksmingo turinio generavimas arba asmens duomenų (PII) netinkamas tvarkymas. Pavyzdžiui, galite peržiūrėti traces, kad suprastumėte, kodėl agentas pateikė tam tikrą atsakymą arba panaudojo konkretų įrankį.
-*   **Nuolatinio tobulinimo ciklai**: Matomumo duomenys yra iteratyvaus vystymo proceso pagrindas. Stebint, kaip agentai veikia realiame pasaulyje, komandos gali nustatyti tobulintinas sritis, surinkti duomenis modelių tobulinimui ir patikrinti pakeitimų poveikį. Tai sukuria atgalinio ryšio lauką, kuriame gamybiniai įžvalgos iš online vertinimo informuoja offline eksperimentus ir patobulinimus, vedančius prie nuosekliai gerėjančio agento veikimo.
+*   **Derinimas ir pagrindinės priežasties analizė**: Kai agentas sugenda arba pateikia netikėtą rezultatą, stebimumo įrankiai pateikia pėdsakus, padedančius tiksliai nustatyti klaidos šaltinį. Tai ypač svarbu sudėtingiems agentams, kurie gali apimti kelis LLM iškvietimus, sąveiką su įrankiais ir sąlyginę logiką.
+*   **Delsos ir sąnaudų valdymas**: DI agentai dažnai remiasi LLM ir kitomis išorinėmis API, už kurias mokama pagal žetonų skaičių arba iškvietimų skaičių. Stebimumas leidžia tiksliai stebėti šiuos iškvietimus ir padeda nustatyti pernelyg lėtas arba brangias operacijas. Taip komandos gali optimizuoti užklausas, pasirinkti efektyvesnius modelius arba pertvarkyti darbo eigas, kad valdytų veiklos sąnaudas ir užtikrintų gerą naudotojo patirtį.
+*   **Pasitikėjimas, sauga ir atitiktis**: Daugelyje programų svarbu užtikrinti, kad agentai veiktų saugiai ir etiškai. Stebimumas pateikia agento veiksmų ir sprendimų audito seką. Ją galima naudoti tokioms problemoms, kaip užklausų injekcija, žalingo turinio generavimas arba asmens tapatybę nustatančios informacijos netinkamas tvarkymas, aptikti ir sušvelninti (PII). Pavyzdžiui, galite peržiūrėti pėdsakus ir suprasti, kodėl agentas pateikė tam tikrą atsakymą arba panaudojo konkretų įrankį.
+*   **Nuolatinio tobulinimo ciklai**: Stebimumo duomenys yra iteracinio kūrimo proceso pagrindas. Stebėdamos agentų veikimą realiomis sąlygomis, komandos gali nustatyti tobulintinas sritis, rinkti duomenis modeliams papildomai derinti ir įvertinti pakeitimų poveikį. Taip sukuriamas grįžtamojo ryšio ciklas: gamybinės aplinkos įžvalgos, gautos atliekant vertinimą realiuoju laiku, padeda planuoti eksperimentus ir tobulinimą neprisijungus, todėl agentų našumas palaipsniui gerėja.
 
-## Pagrindiniai rodikliai, kuriuos verta sekti
+## Pagrindinės stebimos metrikos
 
-Norint stebėti ir suprasti agento elgseną, reikėtų sekti įvairius rodiklius ir signalus. Konkrečios metrikos gali skirtis priklausomai nuo agento paskirties, tačiau kai kurios yra universaliai svarbios.
+Norint stebėti ir suprasti agento veikimą, reikėtų sekti įvairias metrikas ir signalus. Konkrečios metrikos gali skirtis atsižvelgiant į agento paskirtį, tačiau kai kurios iš jų yra svarbios visais atvejais.
 
-Čia pateikiami dažniausiai stebimi rodikliai:
+Štai kelios dažniausios metrikos, kurias stebi stebimumo įrankiai:
 
-**Vėlavimas (Latency):** Kaip greitai agentas atsako? Ilgi laukimo laikai neigiamai veikia vartotojo patirtį. Jūs turėtumėte matuoti vėlavimą užduotims ir atskiriems žingsniams tracindami agentų vykdymus. Pvz., agentas, kuriam visiems modelio iškvietimams reikia 20 sekundžių, gali būti pagreitintas naudojant greitesnį modelį arba vykdant modelio iškvietimus lygiagrečiai.
+**Delsa:** Kaip greitai agentas atsako? Ilgas laukimas neigiamai veikia naudotojo patirtį. Stebėdami agento vykdymo pėdsakus, turėtumėte matuoti užduočių ir atskirų veiksmų delsą. Pavyzdžiui, agentą, kuriam visiems modelio iškvietimams atlikti prireikia 20 sekundžių, galima paspartinti naudojant greitesnį modelį arba lygiagrečiai vykdant modelio iškvietimus.
 
-**Kaštai:** Kiek kainuoja vienas agento vykdymas? DI agentai remiasi LLM iškvietimais, apmokestinamais už token’us, arba išoriniais API. Dažnas įrankių naudojimas arba keli prompt’ai gali greitai padidinti kaštus. Pavyzdžiui, jeigu agentas penkis kartus kviečia LLM dėl menkos kokybės pagerinimo, reikia įvertinti, ar tai pateisina kaštus, ar galima sumažinti iškvietimų skaičių arba naudoti pigesnį modelį. Realiojo laiko stebėjimas taip pat padeda pastebėti netikėtus šuolius (pvz., klaidos, sukeliančios perteklines API kilpas).
+**Sąnaudos:** Kiek kainuoja vienas agento vykdymas? Už LLM iškvietimus mokama pagal žetonų skaičių, o už išorines API – pagal jų iškvietimus. Dažnas įrankių naudojimas arba kelios užklausos gali greitai padidinti sąnaudas. Pavyzdžiui, jei agentas iškviečia LLM penkis kartus, nors kokybė pagerėja tik nežymiai, turite įvertinti, ar sąnaudos pagrįstos, ar galėtumėte sumažinti iškvietimų skaičių arba naudoti pigesnį modelį. Stebėjimas realiuoju laiku taip pat gali padėti nustatyti netikėtus sąnaudų šuolius (pvz., dėl klaidų susidarančias pernelyg dažnų API iškvietimų kilpas).
 
-**Užklausų klaidos (Request Errors):** Kiek užklausų agentas nepavyko įvykdyti? Tai gali apimti API klaidas arba nepavykusius įrankių iškvietimus. Kad jūsų agentas būtų atsparesnis gamyboje, galite nustatyti atsargines parinktis arba bandymus iš naujo. Pvz., jei LLM tiekėjas A neveikia, pereiti prie LLM tiekėjo B kaip atsarginio varianto.
+**Užklausų klaidos:** Kiek užklausų agentas apdorojo nesėkmingai? Tai gali būti API klaidos arba nesėkmingi įrankių iškvietimai. Kad agentas būtų atsparesnis tokioms situacijoms gamybinėje aplinkoje, galite nustatyti atsargines parinktis arba pakartotinius bandymus. Pavyzdžiui, jei A LLM teikėjas neveikia, kaip atsarginį galite naudoti B LLM teikėją.
 
-**Vartotojo atsiliepimai:** Tiesioginiai vartotojų vertinimai suteikia vertingų įžvalgų. Tai gali apimti aiškius įvertinimus (👍thumbs-up/👎down, ⭐1–5 žvaigždutės) arba tekstinius komentarus. Nuolatiniai neigiami atsiliepimai turėtų įspėti, nes tai ženklas, kad agentas neveikia pagal lūkesčius.
+**Naudotojų atsiliepimai:** Tiesioginis naudotojų vertinimas suteikia vertingų įžvalgų. Tai gali būti aiškiai pateikiami įvertinimai (👍teigiamas įvertinimas/👎neigiamas įvertinimas, ⭐1–5 žvaigždutės) arba tekstiniai komentarai. Nuosekliai neigiami atsiliepimai turėtų atkreipti jūsų dėmesį, nes jie rodo, kad agentas veikia ne taip, kaip tikėtasi. 
 
-**Netiesioginiai vartotojo atsiliepimai (Implicit User Feedback):** Vartotojų elgsena suteikia netiesioginį atsiliepimą net be aiškių įvertinimų. Tai gali apimti klausimų perrašymą iš karto, pasikartojančias užklausas arba spaudimą mygtuko „bando dar kartą“. Pvz., jeigu matote, kad vartotojai kartoja tą patį klausimą, tai ženklas, kad agentas neveikia kaip tikėtasi.
+**Netiesioginiai naudotojų atsiliepimai:** Naudotojų elgsena suteikia netiesioginių atsiliepimų net ir be aiškių įvertinimų. Tai gali būti iškart performuluojami klausimai, pakartotinės užklausos arba mygtuko „Bandyti dar kartą“ paspaudimai. Pavyzdžiui, jei pastebite, kad naudotojai nuolat užduoda tą patį klausimą, tai rodo, kad agentas veikia ne taip, kaip tikėtasi.
 
-**Tikslumas (Accuracy):** Kaip dažnai agentas generuoja teisingus arba pageidaujamus rezultatus? Tikslumo apibrėžimai skiriasi (pvz., užduoties sprendimo teisingumas, informacijos gavimo tikslumas, vartotojo pasitenkinimas). Pirmas žingsnis yra apibrėžti, ką jūsų agentui reiškia sėkmė. Tikslumą galite stebėti per automatinius patikrinimus, vertinimo balus arba užduoties atlikimo žymes. Pavyzdžiui, pažymint traces kaip „succeeded“ arba „failed“.
+**Tikslumas:** Kaip dažnai agentas pateikia teisingus arba pageidaujamus rezultatus? Tikslumo apibrėžimai skiriasi (pvz., teisingai išspręstos problemos, informacijos gavimo tikslumas, naudotojų pasitenkinimas). Pirmiausia reikia apibrėžti, ką reiškia sėkmingas jūsų agento veikimas. Tikslumą galite stebėti atlikdami automatines patikras, skaičiuodami vertinimo balus arba žymėdami, ar užduotis įvykdyta. Pavyzdžiui, pėdsakus galite žymėti kaip „sėkmingus“ arba „nesėkmingus“. 
 
-**Automatinio vertinimo metrikos:** Taip pat galite nustatyti automatinius vertinimus. Pavyzdžiui, galite naudoti LLM, kad įvertintumėte agento išvestį pagal naudingumą, tikslumą ar panašiai. Yra keletas atviro kodo bibliotekų, kurios padeda įvertinti skirtingus agento aspektus. Pvz., [RAGAS](https://docs.ragas.io/) RAG agentams arba [LLM Guard](https://llm-guard.com/) kenksmingos kalbos ar promptų injekcijos aptikimui.
+**Automatinio vertinimo metrikos:** Taip pat galite nustatyti automatinius vertinimus. Pavyzdžiui, galite pasitelkti LLM agento rezultatui įvertinti, t. y. nustatyti, ar jis naudingas, tikslus ir pan. Taip pat yra kelios atvirojo kodo bibliotekos, padedančios įvertinti įvairius agento aspektus. Pavyzdžiui, [RAGAS](https://docs.ragas.io/) RAG agentams arba [LLM Guard](https://github.com/protectai/llm-guard) žalingai kalbai arba užklausų injekcijoms aptikti. 
 
-Praktikoje šių metrikų derinys suteikia geriausią DI agento sveikatos aprėptį. Šio skyriaus [pavyzdiniame užrašų knygoje](./code_samples/10-expense_claim-demo.ipynb) parodysime, kaip šios metrikos atrodo realiuose pavyzdžiuose, tačiau pirmiausia sužinosime, kaip atrodo tipinis vertinimo darbo eigos procesas.
+Praktikoje šių metrikų derinys geriausiai atskleidžia DI agento būklę. Šiame skyriuje [pavyzdiniame bloknote](./code_samples/10-expense_claim-demo.ipynb)parodysime, kaip šios metrikos atrodo realiais atvejais, tačiau pirmiausia aptarsime, kaip atrodo įprasta vertinimo darbo eiga.
 
-## Instrumentuokite savo agentą
+## Paruoškite agentą stebėjimui
 
-Norint surinkti tracing duomenis, reikės instrumentuoti jūsų kodą. Tikslas – instrumentuoti agento kodą taip, kad jis išmestų traces ir metrikas, kurias galėtų fiksuoti, apdoroti ir vizualizuoti stebėjimo platforma.
+Norint rinkti sekimo duomenis, reikės paruošti savo kodą stebėjimui. Tikslas – paruošti agento kodą taip, kad jis generuotų pėdsakus ir metrikas, kurias galėtų surinkti, apdoroti ir vizualizuoti stebimumo platforma.
 
-**OpenTelemetry (OTel):** [OpenTelemetry](https://opentelemetry.io/) išsivystė kaip pramonės standartas LLM matomumui. Jis suteikia API, SDK ir įrankius telemetrijos duomenų generavimui, rinkimui ir eksportavimui.
+**OpenTelemetry (OTel):** [OpenTelemetry](https://opentelemetry.io/) tapo LLM stebimumo pramonės standartu. Jame pateikiami API, SDK ir įrankiai telemetrijos duomenims generuoti, rinkti ir eksportuoti. 
 
-Yra daug instrumentavimo bibliotekų, kurios apgaubia esamus agentų framework’us ir palengvina OpenTelemetry span’ų eksportavimą į stebėjimo įrankį. Microsoft Agent Framework natūraliai integruojasi su OpenTelemetry. Žemiau pateikiamas pavyzdys, kaip instrumentuoti MAF agentą:
+Yra daug telemetrijos rinkimo bibliotekų, kurios apgaubia esamas agentų sistemas ir palengvina OpenTelemetry atkarpų eksportavimą į stebimumo įrankį. Microsoft Agent Framework turi įtaisytąją OpenTelemetry integraciją. Toliau pateikiamas MAF agento paruošimo stebėjimui pavyzdys:
 
 ```python
 from agent_framework.observability import get_tracer, get_meter
@@ -75,15 +75,15 @@ tracer = get_tracer()
 meter = get_meter()
 
 with tracer.start_as_current_span("agent_run"):
-    # Agento vykdymas automatiškai sekamas.
+    # Agent execution is traced automatically
     pass
 ```
 
-Šio skyriaus [pavyzdiniame užrašų knygoje](./code_samples/10-expense_claim-demo.ipynb) bus parodyta, kaip instrumentuoti savo MAF agentą.
+Šiame skyriuje esantis [pavyzdinis bloknotas](./code_samples/10-expense_claim-demo.ipynb) parodys, kaip paruošti MAF agentą stebėjimui.
 
-**Rankinis Span’ų kūrimas:** Nors instrumentavimo bibliotekos suteikia gerą pradinį lygį, dažnai reikia detalesnės arba pritaikytos informacijos. Galite rankiniu būdu kurti spans, kad pridėtumėte pasirinktą programos logiką. Dar svarbiau, galite praturtinti automatiškai arba rankiniu būdu sukurtus spans pasirinktinėmis atributikomis (dar žinomomis kaip žymos arba metaduomenys). Šie atributai gali apimti verslui specifinius duomenis, tarpiniai skaičiavimai ar bet koks kontekstas, kuris gali būti naudingas derinimui ar analizei, pvz., `user_id`, `session_id` arba `model_version`.
+**Rankinis atkarpų kūrimas:** Nors telemetrijos rinkimo bibliotekos yra geras pagrindas, dažnai prireikia išsamesnės arba pasirinktinės informacijos. Galite rankiniu būdu kurti atkarpas ir įtraukti pasirinktinę programos logiką. Dar svarbiau, kad jomis galima papildyti automatiškai arba rankiniu būdu sukurtas atkarpas pasirinktiniais atributais (dar vadinamais žymomis arba metaduomenimis). Šie atributai gali apimti konkrečiai verslo sričiai būdingus duomenis, tarpinius skaičiavimus arba bet kokį derinimui ar analizei naudingą kontekstą, pavyzdžiui, `user_id`, `session_id`, arba `model_version`.
 
-Pavyzdys, kaip rankiniu būdu sukurti traces ir spans naudojant [Langfuse Python SDK](https://langfuse.com/docs/sdk/python/sdk-v3):
+Pavyzdys, kaip rankiniu būdu kurti pėdsakus ir atkarpas naudojant [Langfuse Python SDK](https://langfuse.com/docs/sdk/python/sdk-v3): 
 
 ```python
 from langfuse import get_client
@@ -97,74 +97,89 @@ span.end()
 
 ## Agentų vertinimas
 
-Matomumas suteikia mums metrikas, tačiau vertinimas yra procesas, kuriuo analizuojami tie duomenys (ir atliekami testai), siekiant nustatyti, kaip gerai DI agentas veikia ir kaip jį galima pagerinti. Kitaip tariant, turėdami traces ir metrikas, kaip jas panaudoti agento įvertinimui ir sprendimų priėmimui?
+Stebimumas suteikia metrikų, tačiau vertinimas – tai šių duomenų analizės procesas (ir bandymų atlikimas) siekiant nustatyti, kaip gerai veikia DI agentas ir kaip jį galima patobulinti. Kitaip tariant, turėdami pėdsakus ir metrikas, kaip jomis remdamiesi įvertinsite agentą ir priimsite sprendimus? 
 
-Reguliarus vertinimas yra svarbus, nes DI agentai dažnai yra nedeterministiniai ir gali keistis (per atnaujinimus arba modelio elgsenos nuokrypius) – be vertinimo negalėtumėte žinoti, ar jūsų „išmanusis agentas“ iš tikrųjų gerai atlieka savo darbą, ar įvyko regresija.
+Reguliarus vertinimas svarbus, nes DI agentai dažnai veikia nedeterministiškai ir laikui bėgant gali keistis (dėl atnaujinimų arba kintančios modelio elgsenos) – nevertindami nežinotumėte, ar jūsų „išmanusis agentas“ iš tiesų gerai atlieka savo darbą, ar jo veikimas suprastėjo.
 
-Yra dvi agentų vertinimo kategorijos: **online vertinimas** ir **offline vertinimas**. Abu yra naudingi ir papildo vienas kitą. Paprastai pradedame nuo offline vertinimo, nes tai yra minimalus būtinas žingsnis prieš diegiant bet kokį agentą.
+DI agentai vertinami dviem būdais: **vertinimas realiuoju laiku** ir **vertinimas neprisijungus**. Abu būdai yra naudingi ir papildo vienas kitą. Paprastai pradedame nuo vertinimo neprisijungus, nes tai būtinas minimumas prieš diegiant bet kurį agentą.
 
-### Offline vertinimas
+### Vertinimas neprisijungus
 
-![Duomenų rinkinio elementai Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/example-dataset.png)
+![Duomenų rinkinio elementai Langfuse sistemoje](https://langfuse.com/images/cookbook/example-autogen-evaluation/example-dataset.png)
 
-Tai reiškia agento vertinimą kontroliuojamoje aplinkoje, paprastai naudojant testinius duomenų rinkinius, o ne tiesiogines vartotojų užklausas. Naudojate kuruotus duomenų rinkinius, kuriuose žinote, koks yra tikėtinasis rezultatas arba teisinga elgsena, ir tada paleidžiate agentą su tais duomenimis.
+Tai reiškia, kad agentas vertinamas kontroliuojamoje aplinkoje, paprastai naudojant testų duomenų rinkinius, o ne realias naudotojų užklausas. Naudojami kruopščiai atrinkti duomenų rinkiniai, kuriuose žinomas tikėtinas rezultatas arba teisinga elgsena, o tada pagal juos išbandomas agentas. 
 
-Pavyzdžiui, jei sukūrėte matematikos žodinių uždavinių agentą, galite turėti [testinį duomenų rinkinį](https://huggingface.co/datasets/gsm8k) su 100 uždavinių ir žinomais atsakymais. Offline vertinimas dažnai atliekamas kūrimo metu (ir gali būti CI/CD vamzdžio dalis), siekiant patikrinti patobulinimus ar apsaugoti nuo regresijų. Privalumas yra tas, kad tai yra **pakartojama ir galite gauti aiškias tikslumo metrikas, nes turite realią teisybę**. Taip pat galite simuliuoti vartotojų užklausas ir palyginti agento atsakymus su idealiais atsakymais arba naudoti automatines metrikas, aprašytas aukščiau.
+Pavyzdžiui, jei sukūrėte matematikos tekstinių uždavinių sprendimo agentą, galėtumėte turėti [testų duomenų rinkinį](https://huggingface.co/datasets/openai/gsm8k) iš 100 uždavinių su žinomais atsakymais. Vertinimas neprisijungus dažnai atliekamas kūrimo metu (ir gali būti CI/CD konvejerių dalis) siekiant patikrinti patobulinimus arba apsisaugoti nuo veikimo pablogėjimo. Šio būdo privalumas – jis yra **pakartojamas, o turint teisingus atsakymus galima gauti aiškius tikslumo rodiklius**. Taip pat galite imituoti naudotojų užklausas ir palyginti agento atsakymus su idealiais atsakymais arba naudoti anksčiau aprašytas automatines metrikas. 
 
-Pagrindinis iššūkis su offline vertinimu yra užtikrinti, kad jūsų testų duomenų rinkinys būtų išsamus ir išliktų aktualus – agentas gali gerai pasirodyti fiksuotame testų rinkinyje, bet gamyboje susidurti su visiškai kitokio pobūdžio užklausomis. Todėl turėtumėte atnaujinti testų rinkinius naujais ribiniais atvejais ir pavyzdžiais, atspindinčiais realius scenarijus​. Naudinga turėti ir nedidelius „smoke test“ rinkinius greitiems patikrinimams, ir didesnius rinkinius platesnėms našumo metrikoms​.
+Pagrindinis vertinimo neprisijungus iššūkis – užtikrinti, kad testų duomenų rinkinys būtų išsamus ir aktualus. Agentas gali gerai veikti pagal fiksuotą testų rinkinį, bet gamybinėje aplinkoje susidurti su visai kitokiomis užklausomis. Todėl reikėtų atnaujinti testų rinkinius, įtraukiant naujus ribinius atvejus ir realias situacijas atspindinčius pavyzdžius. Naudinga derinti nedidelius „paviršinius testus“ su didesniais vertinimo rinkiniais: maži rinkiniai tinka greitoms patikroms, o didesni – platesniam našumui įvertinti.
 
-### Online vertinimas
+### Vertinimas realiuoju laiku 
 
-![Matomumo metrikų apžvalga](https://langfuse.com/images/cookbook/example-autogen-evaluation/dashboard.png)
+![Stebimumo metrikų apžvalga](https://langfuse.com/images/cookbook/example-autogen-evaluation/dashboard.png)
 
-Tai reiškia agento vertinimą gyvoje, realioje aplinkoje, t. y. per faktinį naudojimą gamyboje. Online vertinimas apima agento veikimo stebėjimą realių vartotojų sąveikų metu ir rezultatų nuolatinę analizę.
+Tai reiškia, kad agentas vertinamas realioje aplinkoje, t. y. faktiškai naudojant jį gamybinėje aplinkoje. Vertinant realiuoju laiku stebimas agento veikimas bendraujant su realiais naudotojais, o rezultatai nuolat analizuojami. 
 
-Pavyzdžiui, galite sekti sėkmės rodiklius, vartotojų pasitenkinimo balus arba kitus metrikus realiame sraute. Online vertinimo privalumas yra tas, kad jis **fiksuoja dalykus, kurių galite neįvardyti laboratorinėje aplinkoje** – galite stebėti modelio nuokrypį laikui bėgant (jei agento veiksmingumas pablogėja keičiantis įvesties modeliams) ir užfiksuoti netikėtas užklausas ar situacijas, kurių nebuvo jūsų testų duomenyse​. Tai suteikia tikrą vaizdą, kaip agentas elgiasi realiame pasaulyje.
+Pavyzdžiui, galite stebėti sėkmės rodiklius, naudotojų pasitenkinimo balus ar kitas metrikas, pagrįstas realiu srautu. Vertinimo realiuoju laiku privalumas – jis **atskleidžia dalykus, kurių galbūt nenumatėte laboratorinėmis sąlygomis** – galite stebėti modelio dreifą laikui bėgant (jei agento veiksmingumas mažėja keičiantis įvesties duomenų šablonams) ir aptikti netikėtas užklausas arba situacijas, kurių nebuvo jūsų testų duomenyse. Taip gaunamas tikras vaizdas, kaip agentas veikia realiame pasaulyje. 
 
-Online vertinimas dažnai apima netiesioginių ir tiesioginių vartotojų atsiliepimų rinkimą, kaip buvo aptarta, ir gali apimti shadow testus arba A/B testus (kai nauja agento versija veikia lygiagrečiai, kad palygintumėte su sena). Iššūkis yra tai, kad gali būti sudėtinga gauti patikimas etiketes ar balus už gyvas sąveikas – gali tekti remtis vartotojų atsiliepimais arba žemynine analitika (pvz., ar vartotojas paspaudė rezultatą).
+Vertinant realiuoju laiku dažnai renkamas netiesioginis ir tiesioginis naudotojų atsiliepimas, kaip jau aptarta, taip pat gali būti atliekami lygiagretūs bandymai arba/B bandymai (kai nauja agento versija veikia lygiagrečiai su sena, kad būtų galima jas palyginti). Iššūkis – gali būti sunku gauti patikimas realių sąveikų žymas arba įvertinimus: gali tekti remtis naudotojų atsiliepimais arba tolesnio proceso metrikomis (pavyzdžiui, ar naudotojas paspaudė rezultatą). 
 
-### Šių dviejų derinimas
+### Abiejų būdų derinimas
 
-Online ir offline vertinimai nėra vienas kitam prieštaraujantys; jie yra labai papildantys. Online stebėjimo įžvalgos (pvz., nauji vartotojų užklausų tipai, kuriuose agentas pasirodo blogai) gali būti naudojamos offline testų rinkinių papildymui ir patobulinimui. Atvirkščiai, agentai, kurie gerai pasirodo offline testuose, gali būti su didesne pasitikėjimo nuostata diegiami ir stebimi online.
+Vertinimas realiuoju laiku ir vertinimas neprisijungus vienas kitam neprieštarauja – jie puikiai papildo vienas kitą. Stebint realiuoju laiku gautos įžvalgos (pvz., naujo tipo naudotojų užklausos, kurias agentas apdoroja prastai) gali būti panaudotos neprisijungus atliekamų testų duomenų rinkiniams papildyti ir tobulinti. O agentus, kurie gerai išlaiko testus neprisijungus, galima drąsiau diegti ir stebėti realiuoju laiku. 
 
-Iš tiesų daugelis komandų priima ciklą:
+Iš tiesų, daugelis komandų taiko tokį ciklą: 
 
-_ivertinti offline -> diegti -> stebėti online -> surinkti naujus klaidų atvejus -> pridėti prie offline rinkinio -> tobulinti agentą -> kartoti_.
+_įvertinti neprisijungus –> diegti –> stebėti realiuoju laiku –> rinkti naujus nesėkmių atvejus –> įtraukti juos į neprisijungus naudojamą duomenų rinkinį –> tobulinti agentą –> kartoti_.
 
 ## Dažnos problemos
 
-Diegiant DI agentus į gamybą galite susidurti su įvairiais iššūkiais. Čia pateikiamos dažnos problemos ir galimi sprendimai:
+Diegdami DI agentus gamybinėje aplinkoje galite susidurti su įvairiais iššūkiais. Štai kelios dažnos problemos ir galimi jų sprendimai:
 
 | **Problema**    | **Galimas sprendimas**   |
 | ------------- | ------------------ |
-| DI agentas neatlieka užduočių nuosekliai | - Patikslinkite agentui duodamą prompt’ą; aiškiai apibrėžkite tikslus.<br>- Nustatykite, kur padalijus užduotį į potaskas ir paskyrus ją keliems agentams tai gali padėti. |
-| DI agentas pakliūna į nuolatines kilpas  | - Užtikrinkite aiškias termino pabaigos sąlygas, kad agentas žinotų, kada nutraukti procesą.<br>- Sudėtingoms užduotims, reikalaujančioms samprotavimo ir planavimo, naudokite didesnį, šiems uždaviniams specializuotą modelį. |
-| DI agento įrankių iškvietimai neveikia gerai   | - Išbandykite ir patvirtinkite įrankio išvestį už agento sistemos ribų.<br>- Patikslinkite parametrus, prompt’us ir įrankių pavadinimus.  |
-| Daugiaagentė sistema neveikia nuosekliai | - Patikslinkite kiekvienam agentui duodamus prompt’us, kad jie būtų konkretūs ir tarpusavyje skirtingi.<br>- Sukurkite hierarchinę sistemą, naudodami „maršrutizavimo“ arba valdymo agentą, kuris nuspręstų, kuris agentas yra tinkamiausias. |
+| DI agentas užduotis atlieka nenuosekliai | - Patikslinkite DI agentui pateikiamą užklausą; aiškiai apibrėžkite tikslus.<br>- Nustatykite, ar užduotis būtų naudinga suskaidyti į smulkesnes užduotis ir pavesti jas keliems agentams. |
+| DI agentas patenka į nesibaigiančias kilpas  | - Nustatykite aiškias pabaigos sąlygas, kad agentas žinotų, kada sustabdyti procesą.<br>- Sudėtingoms samprotavimo ir planavimo užduotims naudokite didesnį modelį, specialiai pritaikytą samprotavimui. |
+| DI agento įrankių iškvietimai veikia prastai   | - Išbandykite ir patikrinkite įrankio rezultatus už agento sistemos ribų.<br>- Patikslinkite apibrėžtus parametrus, užklausas ir įrankių pavadinimus.  |
+| Kelių agentų sistema veikia nenuosekliai | - Patikslinkite kiekvienam agentui skirtas užklausas, kad jos būtų konkrečios ir skirtųsi viena nuo kitos.<br>- Sukurkite hierarchinę sistemą su „maršrutizavimo“ arba valdymo agentu, kuris nustatytų, kuris agentas tinkamiausias. |
 
-Daugelį šių problemų galima efektyviau identifikuoti turint įdiegtą matomumą. Anksčiau aptartos traces ir metrikos padeda tiksliai nustatyti, kurioje agento darbo eigoje kyla problemos, todėl derinimas ir optimizavimas tampa daug veiksmingesni.
+Daugelį šių problemų lengviau nustatyti, jei įdiegta stebimumo sistema. Anksčiau aptarti pėdsakai ir metrikos padeda tiksliai nustatyti, kurioje agento darbo eigos vietoje kyla problemų, todėl derinimas ir optimizavimas tampa daug veiksmingesni.
 
-## Kaštų valdymas
-Štai keletas strategijų, kaip valdyti kaštus diegiant DI agentus į gamybą:
+## Sąnaudų valdymas
 
-**Using Smaller Models:** Maži kalbos modeliai (SLM) gali gerai veiktį tam tikruose agentiniuose naudojimo atvejuose ir reikšmingai sumažinti kaštus. Kaip minėta anksčiau, sukurti vertinimo sistemą, kad nustatytumėte ir palygintumėte našumą su didesniais modeliais, yra geriausias būdas suprasti, kaip gerai SLM veiks jūsų naudojimo atveju. Apsvarstykite SLM naudojimą paprastesnėms užduotims, tokioms kaip intencijų klasifikavimas arba parametrų išgavimas, o sudėtingam samprotavimui rezervuokite didesnius modelius.
+Štai kelios strategijos, padedančios valdyti DI agentų diegimo gamybinėje aplinkoje sąnaudas:
 
-**Using a Router Model:** Panaši strategija yra naudoti įvairius modelius ir dydžius. Galite naudoti LLM/SLM arba serverless funkciją užklausoms nukreipti pagal sudėtingumą į geriausiai tinkamus modelius. Tai taip pat padės sumažinti kaštus ir užtikrinti našumą tinkamoms užduotims. Pavyzdžiui, nukreipkite paprastas užklausas į mažesnius, greitesnius modelius ir naudokite brangius didelius modelius tik sudėtingoms samprotavimo užduotims.
+**Mažesnių modelių naudojimas:** Mažieji kalbos modeliai (SLM) gali gerai veikti tam tikrais agentų naudojimo atvejais ir gerokai sumažinti išlaidas. Kaip minėta anksčiau, geriausias būdas suprasti, kaip SLM veiks jūsų naudojimo atveju, yra sukurti vertinimo sistemą, kuri nustatytų ir palygintų jo našumą su didesnių modelių našumu. Apsvarstykite galimybę naudoti SLM paprastesnėms užduotims, pvz., ketinimų klasifikavimui ar parametrų išgavimui, o didesnius modelius pasilikti sudėtingiems samprotavimams.
 
-**Caching Responses:** Identifikuodami dažnas užklausas ir užduotis bei pateikdami atsakymus prieš jiems pereinant per jūsų agentinę sistemą, galite sumažinti panašių užklausų kiekį. Netgi galite įdiegti procesą, naudojant paprastesnius DI modelius, kad nustatytumėte, kiek užklausa panaši į jūsų talpykloje saugomas užklausas. Ši strategija gali reikšmingai sumažinti išlaidas dažnai užduodamiems klausimams arba įprastoms darbo eigoms.
+**Maršrutizatoriaus modelio naudojimas:** Panaši strategija – naudoti įvairių modelių ir dydžių derinį. Užklausoms nukreipti pagal jų sudėtingumą į tinkamiausius modelius galite naudoti LLM,/SLM arba serverless funkciją. Tai taip pat padės sumažinti išlaidas ir užtikrinti našumą atliekant tinkamas užduotis. Pavyzdžiui, paprastas užklausas nukreipkite į mažesnius, greitesnius modelius, o brangius didelius modelius naudokite tik sudėtingoms samprotavimo užduotims.
 
-## Pažiūrėkime, kaip tai veikia praktikoje
+**Atsakymų podėliavimas:** Dažnų užklausų ir užduočių atpažinimas bei atsakymų pateikimas dar prieš joms pasiekiant agentinę sistemą yra geras būdas sumažinti panašių užklausų kiekį. Galite net įdiegti procesą, kuris, pasitelkęs paprastesnius DI modelius, nustatytų, kiek užklausa panaši į podėlyje esančias užklausas. Ši strategija gali gerokai sumažinti išlaidas, kai dažnai užduodami klausimai ar naudojamos įprastos darbo eigos.
 
-Šio skyriaus [pavyzdiniame užrašų knygelės faile](./code_samples/10-expense_claim-demo.ipynb) pamatysime pavyzdžių, kaip galime naudoti stebėjimo (observability) įrankius mūsų agentui prižiūrėti ir vertinti.
+## Pažiūrėkime, kaip tai veikia praktiškai
+
+Kad paleistumėte [Foundry vertinimo bloknotą](./code_samples/10-python-agent-framework.ipynb), užbaikite [kurso sąranką](../00-course-setup/README.md#verify-your-setup). Jo vertinimo priemonė naudoja tą patį modelio diegimą ir jai nereikia išorinės telemetrijos paslaugos.
+
+Šios dalies [pavyzdiniame bloknote](./code_samples/10-expense_claim-demo.ipynb)pamatysime, kaip stebimumo įrankiais galime stebėti ir vertinti savo agentą.
 
 
-### Ar turite daugiau klausimų apie DI agentus gamyboje?
+### Turite daugiau klausimų apie DI agentus gamybinėje aplinkoje?
 
-Prisijunkite prie [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord), kad susitiktumėte su kitais besimokančiaisiais, dalyvautumėte konsultacijose ir gautumėte atsakymus į savo DI agentų klausimus.
+Prisijunkite prie [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) ir susitikite su kitais besimokančiaisiais, dalyvaukite konsultacijų valandose bei gaukite atsakymus į klausimus apie DI agentus.
+
+## Pasiruošę diegti?
+
+Dabar žinote, kaip stebėti agentą naudojant pėdsakus, intervalus ir metrikas, taip pat kaip jį vertinti neprisijungus ir prisijungus. Šios idėjos plėtojamos vėlesnėse pamokose, įskaitant 16 pamoką apie diegimą dideliu mastu. Jei norite atskiro išsamaus kurso, kuriame gamybinės aplinkos praktika pritaikoma vienam agentui, peržiūrėkite:
+
+**[DI agentų kūrimas nuo nulio iki gamybinės aplinkos](https://github.com/microsoft/Building-AI-Agents-From-Zero-To-Production)** skirtas nuosekliai pereiti, naudojant vieną pavyzdį: **kūrėjų įvedimo į darbą agentą**. Šis agentas pereina visą gyvavimo ciklą:
+
+- **Projektavimas**, tada **kūrimas** naudojant Microsoft Agent Framework.
+- **Vertinimas** Microsoft Foundry aplinkoje, taikant šioje pamokoje aptartas vertinimo neprisijungus ir prisijungus idėjas.
+- **Diegimas** kaip prieglobos agento ir paruošimas gamybinei aplinkai: valdymas, atmintis, MCP pagrįstas įrankių rinkinys ir A2A.
+
+Šiame kurse gamybinės aplinkos sąvokos pristatomos keliose pamokose, o „Nuo nulio iki gamybinės aplinkos“ sujungia jas į nuoseklų viso ciklo kelią su vienu agentu.
 
 ## Ankstesnė pamoka
 
-[Metakognicijos dizaino modelis](../09-metacognition/README.md)
+[Metakognicijos projektavimo šablonas](../09-metacognition/README.md)
 
 ## Kita pamoka
 
@@ -174,5 +189,5 @@ Prisijunkite prie [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord),
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Atsakomybės apribojimas**:
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipkite dėmesį, kad automatizuoti vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Svarbios informacijos atveju rekomenduojama kreiptis į profesionalų vertėją. Mes neatsakome už jokius nesusipratimus ar klaidingas interpretacijas, kilusias dėl šio vertimo naudojimo.
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,46 +1,48 @@
-# Agent-to-Agent Kommunikációs Rendszerek Építése MCP-vel
+# Ügynökök közötti kommunikációs rendszerek építése MCP-vel
 
-> Röviden - Lehet MCP-n Agent2Agent Kommunikációt Építeni? Igen!
+> Ez a példa az MCP Python SDK 2.3.0-s verziójával mutatja be a Streamable HTTP-t, a folyamatjelzéseket, az emberi közreműködést kérő bevitelt és a memóriabeli eseménytárolót. Az ügyfél munkameneteit nem őrzi meg a folyamat újraindításakor. A szerver által kezdeményezett mintavételezést nem használjuk; ha a szervernek modell által előállított tartalomra van szüksége, csatlakoztass közvetlenül egy modellszolgáltatót.
 
-Az MCP jelentősen túllépett eredeti célján, amely az "LLM-ek kontextusának biztosítása" volt. Az új fejlesztések, mint például a [folytatható adatfolyamok](https://modelcontextprotocol.io/docs/concepts/transports#resumability-and-redelivery), [kikérdezés](https://modelcontextprotocol.io/specification/2025-06-18/client/elicitation), [mintavétel](https://modelcontextprotocol.io/specification/2025-06-18/client/sampling), és értesítések ([haladás](https://modelcontextprotocol.io/specification/2025-06-18/basic/utilities/progress) és [erőforrások](https://modelcontextprotocol.io/specification/2025-06-18/schema#resourceupdatednotification)) révén az MCP most már szilárd alapot nyújt komplex agent-to-agent kommunikációs rendszerek építéséhez.
+Az MCP szabványos módot kínál arra, hogy a gazdaalkalmazások eszközökhöz és adatokhoz kapcsolódjanak. Ez a példa a Streamable HTTP, a folyamatértesítések és az emberi közreműködést kérő bevitel aktuális SDK-mintáira összpontosít. Az Agent Framework jelenlegi integrációs útmutatójáért lásd a [MCP SDK 2.x migrációs útmutatót](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x).
 
-## Az Agent/Tool Tévképzet
+Az önálló ügyfél a `ClientSession` használatával közvetlenül szemlélteti a protokollszintű folyamatjelzéseket és a közreműködést kérő visszahívásokat. Ez különbözik attól, amikor egy alacsony szintű munkamenetet adunk át egy Agent Framework MCP-eszköznek; a keretrendszer által kezelt MCP-eszközökhöz használd a migrációs útmutatóban leírt magas szintű `mcp.Client` életciklust.
 
-Ahogy egyre több fejlesztő vizsgálja az ügynöki viselkedésű eszközöket (hosszú ideig futnak, közben további bemenetet igényelhetnek stb.), gyakori tévhit, hogy az MCP nem alkalmas erre, főként azért, mert korai példái az eszközök primitívjeinek egyszerű kérés-válasz mintákra összpontosítottak.
+## Az ügynök és az eszköz/fogalmának félreértése
 
-Ez a nézet elavult. Az MCP specifikációt az elmúlt hónapokban jelentősen kibővítették olyan képességekkel, amelyek lehetővé teszik a hosszú távú ügynöki viselkedés megvalósítását:
+Ahogy egyre több fejlesztő fedezi fel az ügynöki viselkedésű eszközöket, (amelyek hosszú ideig futnak, végrehajtás közben további bemenetet igényelhetnek stb.), elterjedt tévhit, hogy az MCP alapvetően alkalmatlan, mert az eszközök primitívumának korai példái egyszerű kérés-válasz mintákra összpontosítottak.
 
-- **Adatfolyamok és Részleges Eredmények**: Valós idejű haladási frissítések a végrehajtás során
-- **Folytathatóság**: Az ügyfelek újra csatlakozhatnak és folytathatják a megszakítás után
-- **Tartósság**: Az eredmények túlélnek szerver újraindításokat (pl. erőforrás linkek révén)
-- **Többfordulós**: Interaktív bemenet a végrehajtás közben kikérdezés és mintavétel révén
+Az MCP-eszközök képesek támogatni a hosszú ideig futó ügynöki működést, ha a gazdaalkalmazás és a szerver megvalósítja a kapcsolódó protokollfunkciókat:
 
-Ezek a funkciók kombinálhatók komplex ügynöki és több ügynököt érintő alkalmazások létrehozására, mindezt az MCP protokollon belül.
+- **Folyamatos adatfolyam és részleges eredmények**: Valós idejű folyamatjelzések a végrehajtás során
+- **Események visszajátszása**: A szerver eseménytárolót biztosíthat a támogatott újracsatlakozási folyamatokhoz; a példa tárolója memóriabeli, ezért nem tartós.
+- **Tartósság**: A tartós erőforrások megőrizhetik a feladat állapotát a szerver újraindítása után is, ha tartós tároló van mögöttük.
+- **Többfordulós működés**: Az emberi közreműködést kérő bevitel lehetővé teszi, hogy a szerver emberi bemenetet kérjen. Modell által előállított tartalomhoz közvetlenül egy szolgáltatót hívj meg, ne pedig új, szerver által kezdeményezett mintavételezési integrációkat indíts.
 
-Referenciaként az ügynököt "eszközként" fogjuk említeni, amely elérhető egy MCP szerveren. Ez magában foglalja egy gazdaalkalmazás létezését, amely megvalósít egy MCP ügyfelet, amely kapcsolatot létesít az MCP szerverrel és hívhatja az ügynököt.
+Ezek a funkciók kombinálhatók összetett ügynöki és többügynökös alkalmazások létrehozásához, amelyek mind az MCP-protokollon futnak.
 
-## Mi Teszi Az MCP Eszközt "Ügynöki"?
+A továbbiakban az MCP-szerveren elérhető „eszközként” hivatkozunk az ügynökre. Ez feltételez egy gazdaalkalmazást, amely MCP-ügyfelet valósít meg, munkamenetet létesít az MCP-szerverrel, és meg tudja hívni az ügynököt.
 
-Mielőtt belevágnánk a megvalósításba, határozzuk meg, milyen infrastruktúra képességekre van szükség a hosszú távú ügynökök támogatásához.
+## Mitől „ügynöki” egy MCP-eszköz?
 
-> Az ügynököt úgy definiáljuk, mint egy entitást, amely képes önállóan működni hosszabb időn keresztül, komplex feladatokat kezelve, amelyek több interakciót vagy valós idejű visszajelzés alapján történő módosításokat igényelhetnek.
+Mielőtt belevágnánk a megvalósításba, nézzük meg, milyen infrastruktúraképességekre van szükség a hosszú ideig futó ügynökök támogatásához.
 
-### 1. Adatfolyamok és Részleges Eredmények
+> Az ügynököt olyan entitásként határozzuk meg, amely hosszabb időn keresztül önállóan működik, és képes összetett feladatokat kezelni, amelyekhez több interakcióra vagy valós idejű visszajelzés alapján történő módosításra lehet szükség.
 
-A hagyományos kérés-válasz minták nem működnek hosszú távú feladatok esetén. Az ügynököknek biztosítaniuk kell:
+### 1. Folyamatos adatfolyam és részleges eredmények
 
-- Valós idejű haladási frissítések
+A hagyományos kérés-válasz minták nem működnek hosszú ideig futó feladatoknál. Az ügynököknek a következőket kell biztosítaniuk:
+
+- Valós idejű folyamatjelzések
 - Köztes eredmények
 
-**MCP Támogatás**: Az erőforrás frissítési értesítések lehetővé teszik a részleges eredmények adatfolyamát, bár ez gondos tervezést igényel, hogy elkerüljük az ütközéseket a JSON-RPC 1:1 kérés/válasz modelljével.
+**MCP-támogatás**: Az erőforrás-frissítési értesítések lehetővé teszik a részleges eredmények folyamatos továbbítását, de ehhez gondos tervezés szükséges, hogy elkerüljük az ütközést a JSON-RPC 1:1 arányú kérés-/válasz modelljével.
 
-| Funkció                    | Használati Példa                                                                                                                                                                       | MCP Támogatás                                                                                |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| Valós idejű Haladási Frissítések | A felhasználó kér egy kódalap migrációs feladatot. Az ügynök adatfolyamként közvetíti a haladást: "10% - Függőségek elemzése... 25% - TypeScript fájlok konvertálása... 50% - Importok frissítése..."          | ✅ Haladási értesítések                                                                  |
-| Részleges Eredmények            | "Könyv generálása" feladat adatfolyamként közvetíti a részleges eredményeket, pl. 1) Történet ív vázlat, 2) Fejezet lista, 3) Minden fejezet, ahogy elkészül. A gazda megvizsgálhatja, törölheti vagy átirányíthatja bármelyik szakaszban. | ✅ Értesítések "kibővíthetők" részleges eredményekkel, lásd javaslatok PR 383, 776 |
+| Funkció                    | Használati eset                                                                                                                                                                       | MCP-támogatás                                                                                |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| Valós idejű folyamatjelzések | A felhasználó kódbázis-migrálási feladatot kér. Az ügynök folyamatosan jelzi az előrehaladást: „10% – Függőségek elemzése... 25% – TypeScript-fájlok átalakítása... 50% – Importálások frissítése...”          | ✅ Folyamatértesítések                                                                  |
+| Részleges eredmények            | A „Könyv létrehozása” feladat részleges eredményeket továbbít, például: 1) A történet vázlata, 2) A fejezetek listája, 3) Minden fejezet, amint elkészül. A gazda bármelyik szakaszban megvizsgálhatja, leállíthatja vagy átirányíthatja a feladatot. | ✅ Az értesítések „kibővíthetők” részleges eredményekkel; lásd a 383-as és 776-os PR-hez kapcsolódó javaslatokat |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>1. ábra:</strong> Ez a diagram bemutatja, hogyan közvetíti egy MCP ügynök valós idejű haladási frissítéseket és részleges eredményeket a gazdaalkalmazásnak egy hosszú távú feladat során, lehetővé téve a felhasználó számára a végrehajtás valós idejű nyomon követését.
+<strong>1. ábra:</strong> Az ábra azt mutatja be, hogyan továbbít az MCP-ügynök valós idejű folyamatjelzéseket és részleges eredményeket a gazdaalkalmazásnak egy hosszú ideig futó feladat során, így a felhasználó valós időben követheti a végrehajtást.
 </div>
 
 ```mermaid
@@ -63,20 +65,19 @@ sequenceDiagram
 
 ### 2. Folytathatóság
 
-Az ügynököknek képesnek kell lenniük a hálózati megszakítások kezelésére:
+Az ügynököknek megfelelően kell kezelniük a hálózati megszakadásokat:
 
-- Újra csatlakozás megszakítás (ügyfél) után
-- Folytatás ott, ahol abbahagyták (üzenet újraküldés)
+- Újracsatlakozás az (ügyfél) kapcsolatának megszakadása után
+- Folytatás onnan, ahol abbahagyták (az üzenet újbóli kézbesítésekor)
 
-**MCP Támogatás**: Az MCP StreamableHTTP transport ma támogatja a munkamenet folytatását és az üzenet újraküldést munkamenet azonosítókkal és utolsó esemény azonosítókkal. Fontos megjegyezni, hogy a szervernek meg kell valósítania egy EventStore-t, amely lehetővé teszi az események újrajátszását az ügyfél újracsatlakozásakor.  
-Megjegyzendő, hogy van egy közösségi javaslat (PR #975), amely a transport-független folytatható adatfolyamokat vizsgálja.
+**MCP-támogatás**: A Streamable HTTP képes visszajátszani a tárolt eseményeket, ha a szerver eseménytárolót biztosít. Ennek a tárolója `SimpleEventStore` memóriabeli, ezért a szerver leállásakor elvesznek az adatai. Az itt található SDK 2.x-es ügyfélpéldák aktív kapcsolatokat mutatnak be; nem őrzik meg az ügyfél munkamenet-azonosítóit, és nem folytatják az ügyfélfolyamatot újraindítás után.
 
-| Funkció      | Használati Példa                                                                                                                                                   | MCP Támogatás                                                                |
+| Funkció      | Használati eset                                                                                                                                                   | MCP-támogatás                                                                |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| Folytathatóság | Az ügyfél megszakítja a kapcsolatot egy hosszú távú feladat közben. Újracsatlakozáskor a munkamenet folytatódik az elmaradt események újrajátszásával, zökkenőmentesen ott folytatva, ahol abbahagyta. | ✅ StreamableHTTP transport munkamenet azonosítókkal, esemény újrajátszás és EventStore |
+| Események visszajátszása | Az ügyfél újracsatlakozik, miközben a szerver még fut, és egy tárolt eseményazonosító utáni eseményeket kér. | ✅ A Streamable HTTP képes visszajátszani az eseményeket, ha be van állítva egy eseménytároló; ez a példa memóriabeli tárolót használ. |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>2. ábra:</strong> Ez a diagram bemutatja, hogyan teszi lehetővé az MCP StreamableHTTP transport és az eseménytár a zökkenőmentes munkamenet folytatást: ha az ügyfél megszakítja a kapcsolatot, újracsatlakozhat és újrajátszhatja az elmaradt eseményeket, folytatva a feladatot anélkül, hogy elveszítené a haladást.
+<strong>2. ábra:</strong> Az ábra a szerveroldali esemény-visszajátszási mintát mutatja be. A példa memóriabeli tárolója nem éli túl a szerver újraindítását, az ügyfél pedig nem őrzi meg a munkamenet állapotát.
 </div>
 
 ```mermaid
@@ -100,24 +101,24 @@ sequenceDiagram
 
 ### 3. Tartósság
 
-A hosszú távú ügynököknek tartós állapotra van szükségük:
+A hosszú ideig futó ügynököknek tartós állapotra van szükségük:
 
-- Az eredmények túlélnek szerver újraindításokat
-- Az állapot lekérdezhető külsőleg
-- Haladás nyomon követése munkamenetek között
+- Az eredmények a szerver újraindítása után is megmaradnak
+- Az állapot külső lekérdezéssel is elérhető
+- Folyamatkövetés a munkamenetek között
 
-**MCP Támogatás**: Az MCP most támogatja az Erőforrás link visszatérési típust eszköz hívásokhoz. Ma egy lehetséges minta az, hogy egy eszköz létrehoz egy erőforrást, és azonnal visszaad egy erőforrás linket. Az eszköz a háttérben folytathatja a feladatot, és frissítheti az erőforrást. Az ügyfél választhat, hogy lekérdezi az erőforrás állapotát részleges vagy teljes eredményekért (az alapján, hogy milyen erőforrás frissítéseket biztosít a szerver), vagy feliratkozik az erőforrás frissítésekre.
+**MCP-támogatás**: Az MCP mostantól támogatja az eszközhívások Resource link visszatérési típusát. Jelenleg egy lehetséges minta olyan eszköz tervezése, amely létrehoz egy erőforrást, majd azonnal visszaad egy erőforrás-hivatkozást. Az eszköz a háttérben tovább dolgozhat a feladaton, és frissítheti az erőforrást. Az ügyfél ezután lekérdezheti az erőforrás állapotát, hogy részleges vagy teljes eredményeket kapjon (a szerver által biztosított erőforrás-frissítések alapján,) vagy feliratkozhat az erőforrás frissítési értesítéseire.
 
-Egy korlát itt az, hogy az erőforrások lekérdezése vagy frissítésekre való feliratkozás erőforrásokat fogyaszthat, ami skálázási következményekkel járhat. Van egy nyitott közösségi javaslat (beleértve a #992-t), amely a webhookok vagy trigger-ek lehetőségét vizsgálja, amelyeket a szerver hívhat az ügyfél/gazdaalkalmazás frissítéseinek értesítésére.
+Ennek egyik korlátja, hogy az erőforrások lekérdezése vagy a frissítésekre való feliratkozás erőforrásokat használhat, ami nagy léptékben következményekkel jár. Van egy nyitott közösségi javaslat, (amely többek között #992) azt vizsgálja, hogy a szerver webhorgokkal vagy eseményindítókkal értesíthetné-e az ügyfelet/és a gazdaalkalmazást a frissítésekről.
 
-| Funkció    | Használati Példa                                                                                                                                        | MCP Támogatás                                                        |
+| Funkció    | Használati eset                                                                                                                                        | MCP-támogatás                                                        |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| Tartósság | A szerver összeomlik egy adat migrációs feladat közben. Az eredmények és a haladás túlélnek az újraindítást, az ügyfél ellenőrizheti az állapotot és folytathatja a tartós erőforrásból. | ✅ Erőforrás linkek tartós tárolással és állapot értesítésekkel |
+| Tartósság | Az adatáttelepítés során összeomlik a szerver. Az eredmények és a folyamatállapot az újraindítás után is megmaradnak; az ügyfél ellenőrizheti az állapotot, és folytathatja a munkát a tartós erőforrásból. | ✅ Erőforrás-hivatkozások tartós tárolóval és állapotértesítésekkel |
 
-Ma egy gyakori minta az, hogy egy eszköz létrehoz egy erőforrást, és azonnal visszaad egy erőforrás linket. Az eszköz a háttérben folytathatja a feladatot, kiadhat erőforrás értesítéseket, amelyek haladási frissítésekként szolgálnak, vagy részleges eredményeket tartalmazhatnak, és szükség szerint frissítheti az erőforrás tartalmát.
+Jelenleg elterjedt minta olyan eszköz tervezése, amely létrehoz egy erőforrást, majd azonnal visszaad egy erőforrás-hivatkozást. Az eszköz a háttérben dolgozhat a feladaton, folyamatjelzésként szolgáló erőforrás-értesítéseket küldhet, vagy részleges eredményeket tehet közzé, valamint szükség szerint frissítheti az erőforrás tartalmát.
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>3. ábra:</strong> Ez a diagram bemutatja, hogyan használják az MCP ügynökök a tartós erőforrásokat és állapot értesítéseket annak biztosítására, hogy a hosszú távú feladatok túléljék a szerver újraindításokat, lehetővé téve az ügyfelek számára a haladás ellenőrzését és az eredmények lekérését még hibák után is.
+<strong>3. ábra:</strong> Az ábra azt szemlélteti, hogyan használnak az MCP-ügynökök tartós erőforrásokat és állapotértesítéseket annak biztosítására, hogy a hosszú ideig futó feladatok a szerver újraindítása után is folytatódjanak. Így az ügyfelek hiba után is ellenőrizhetik az előrehaladást és lekérhetik az eredményeket.
 </div>
 
 ```mermaid
@@ -142,22 +143,22 @@ sequenceDiagram
     Host-->>User: ✅ Complete
 ```
 
-### 4. Többfordulós Interakciók
+### 4. Többfordulós interakciók
 
-Az ügynökök gyakran további bemenetet igényelnek a végrehajtás közben:
+Az ügynököknek gyakran van szükségük további bemenetre a végrehajtás közben:
 
 - Emberi pontosítás vagy jóváhagyás
-- AI segítség komplex döntésekhez
-- Dinamikus paraméter beállítás
+- MI-támogatás összetett döntésekhez
+- Paraméterek dinamikus módosítása
 
-**MCP Támogatás**: Teljes mértékben támogatott mintavétel (AI bemenethez) és kikérdezés (emberi bemenethez) révén.
+**MCP-támogatás**: Az emberi közreműködést kérő bevitel támogatja az emberi bemenetet. Az Agent Framework migrációs útmutatója ellenzi új, szerver által kezdeményezett mintavételezési integrációk bevezetését; ha MI által előállított tartalomra van szükség, hívd meg közvetlenül a szerverről a modellszolgáltatót.
 
-| Funkció                 | Használati Példa                                                                                                                                     | MCP Támogatás                                           |
+| Funkció                 | Használati eset                                                                                                                                     | MCP-támogatás                                           |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| Többfordulós Interakciók | Utazási foglalási ügynök ár megerősítést kér a felhasználótól, majd AI-tól kér összefoglalót az utazási adatokhoz, mielőtt befejezné a foglalási tranzakciót. | ✅ Kikérdezés emberi bemenethez, mintavétel AI bemenethez |
+| Többfordulós interakciók | Az utazásfoglaló ügynök ármegerősítést kér a felhasználótól a foglalási tranzakció befejezése előtt. | ✅ Emberi bemenet kérése |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>4. ábra:</strong> Ez a diagram bemutatja, hogyan képesek az MCP ügynökök interaktívan kikérni emberi bemenetet vagy AI segítséget a végrehajtás közben, támogatva komplex, többfordulós munkafolyamatokat, mint például megerősítések és dinamikus döntéshozatal.
+<strong>4. ábra:</strong> Az ábra azt mutatja be, hogyan kérhet az MCP-szerver emberi bemenetet a végrehajtás közben; a modellhívások továbbra is az alkalmazás/szolgáltatójának felelősségi körébe tartoznak.
 </div>
 
 ```mermaid
@@ -175,97 +176,71 @@ sequenceDiagram
     User->>Host: "Yes"
     Host->>Server: Confirmed
 
-    Server->>Host: Sampling: "Summarize data"
-    Note over Host: AI callback (if available)
-    Host->>Server: Report summary
-
     Server->>Host: ✅ Flight booked
 ```
 
-## Hosszú Távú Ügynökök Megvalósítása MCP-n - Kód Áttekintés
+## Hosszú ideig futó ügynökök megvalósítása MCP-n – a kód áttekintése
 
-Ennek a cikknek a részeként egy [kód-repozitóriumot](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents) biztosítunk, amely teljes megvalósítást tartalmaz hosszú távú ügynökökhöz az MCP Python SDK-val és StreamableHTTP transporttal a munkamenet folytatásához és üzenet újraküldéshez. A megvalósítás bemutatja, hogyan lehet az MCP képességeit kombinálni, hogy kifinomult ügynökszerű viselkedést érjünk el.
+Ez a példa az MCP Python SDK 2.3.0-s verzióját használja Streamable HTTP-vel. Folyamatértesítéseket és az emberi közreműködést kérő bevitelt mutat be; a szerver esemény-visszajátszás szemléltetésére memóriabeli eseménytárolót is tartalmaz. Az interaktív ügyfél nem őrzi meg a munkamenet-azonosítókat, és nem folytatja a munkát folyamat-újraindítás után.
 
-Különösen két fő ügynök eszközt valósítunk meg egy szerveren:
+Konkrétan egy olyan szervert valósítunk meg, amely két elsődleges ügynöki eszközt tartalmaz:
 
-- **Utazási Ügynök** - Utazási foglalási szolgáltatást szimulál ár megerősítéssel kikérdezés révén
-- **Kutatási Ügynök** - Kutatási feladatokat végez AI által segített összefoglalókkal mintavétel révén
+- **Utazási ügynök** – Egy utazásfoglalási szolgáltatást szimulál, amely az ár megerősítéséhez emberi közreműködést kér
+- **Kutatóügynök** – Egy kutatási munkafolyamatot szimulál, és jelzi, hogy nem kérdez le forrásokat vagy modellt
 
-Mindkét ügynök bemutatja a valós idejű haladási frissítéseket, interaktív megerősítéseket és teljes munkamenet folytatási képességeket.
+Mindkét eszköz folyamatjelzéseket mutat be. Az utazási eszköz emberi megerősítést is kér a közreműködést kérő bevitellel. A kutatási eszköz szándékosan nem használ szerver által kezdeményezett mintavételezést; éles környezetben a szervereknek közvetlenül kell meghívniuk a modellszolgáltatójukat.
 
-### Kulcsfontosságú Megvalósítási Fogalmak
+### Főbb megvalósítási fogalmak
 
-Az alábbi szakaszok bemutatják a szerver oldali ügynök megvalósítást és az ügyfél oldali gazda kezelését minden képességhez:
+A következő szakaszok az egyes képességek szerveroldali ügynökmegvalósítását és az ügyféloldali gazdakezelést mutatják be:
 
-#### Adatfolyamok és Haladási Frissítések - Valós Idejű Feladat Állapot
+#### Folyamatos adatfolyam és folyamatjelzések – a feladatállapot valós idejű követése
 
-Az adatfolyam lehetővé teszi az ügynökök számára, hogy valós idejű haladási frissítéseket biztosítsanak hosszú távú feladatok során, tájékoztatva a felhasználókat a feladat állapotáról és köztes eredményekről.
+A folyamatos adatfolyam lehetővé teszi az ügynökök számára, hogy valós idejű folyamatjelzéseket adjanak a hosszú ideig futó feladatok során, tájékoztatva a felhasználókat a feladat állapotáról és a köztes eredményekről.
 
-**Szerver Megvalósítás (ügynök küld haladási értesítéseket):**
+**Szervermegvalósítás (az ügynök folyamatértesítéseket küld):**
 
 ```python
 # From server/server.py - Travel agent sending progress updates
 for i, step in enumerate(steps):
-    await ctx.session.send_progress_notification(
-        progress_token=ctx.request_id,
-        progress=i * 25,
-        total=100,
-        message=step,
-        related_request_id=str(ctx.request_id)
-    )
+    await ctx.report_progress(i * 25, 100, step)
     await anyio.sleep(2)  # Simulate work
+```
 
-# Alternative: Log messages for detailed step-by-step updates
-await ctx.session.send_log_message(
-    level="info",
-    data=f"Processing step {current_step}/{steps} ({progress_percent}%)",
-    logger="long_running_agent",
-    related_request_id=ctx.request_id,
+**Ügyfélmegvalósítás (a gazdaalkalmazás folyamatjelzéseket fogad):**
+
+```python
+async def progress_callback(progress, total, message):
+    print(f"{progress}/{total}: {message}")
+
+result = await session.call_tool(
+    "long_running_agent",
+    progress_callback=progress_callback,
 )
 ```
 
-**Ügyfél Megvalósítás (gazda fogad haladási frissítéseket):**
+#### Emberi közreműködést kérő bevitel – felhasználói bemenet kérése
 
-```python
-# From client/client.py - Client handling real-time notifications
-async def message_handler(message) -> None:
-    if isinstance(message, types.ServerNotification):
-        if isinstance(message.root, types.LoggingMessageNotification):
-            console.print(f"📡 [dim]{message.root.params.data}[/dim]")
-        elif isinstance(message.root, types.ProgressNotification):
-            progress = message.root.params
-            console.print(f"🔄 [yellow]{progress.message} ({progress.progress}/{progress.total})[/yellow]")
+Az emberi közreműködést kérő bevitel lehetővé teszi az ügynököknek, hogy a végrehajtás közben felhasználói bemenetet kérjenek. Ez nélkülözhetetlen a hosszú ideig futó feladatok során szükséges megerősítésekhez, pontosításokhoz vagy jóváhagyásokhoz.
 
-# Register message handler when creating session
-async with ClientSession(
-    read_stream, write_stream,
-    message_handler=message_handler
-) as session:
-```
-
-#### Kikérdezés - Felhasználói Bemenet Kérése
-
-A kikérdezés lehetővé teszi az ügynökök számára, hogy felhasználói bemenetet kérjenek a végrehajtás közben. Ez elengedhetetlen megerősítésekhez, pontosításokhoz vagy jóváhagyásokhoz hosszú távú feladatok során.
-
-**Szerver Megvalósítás (ügynök kér megerősítést):**
+**Szervermegvalósítás (az ügynök megerősítést kér):**
 
 ```python
 # From server/server.py - Travel agent requesting price confirmation
-elicit_result = await ctx.session.elicit(
+elicit_result = await ctx.elicit(
     message=f"Please confirm the estimated price of $1200 for your trip to {destination}",
-    requestedSchema=PriceConfirmationSchema.model_json_schema(),
-    related_request_id=ctx.request_id,
+    schema=PriceConfirmationSchema,
 )
 
-if elicit_result and elicit_result.action == "accept":
+if elicit_result.action == "accept":
     # Continue with booking
-    logger.info(f"User confirmed price: {elicit_result.content}")
-elif elicit_result and elicit_result.action == "decline":
+    logger.info("User confirmed price: %s", elicit_result.data)
+elif elicit_result.action == "decline":
     # Cancel the booking
     booking_cancelled = True
 ```
 
-**Ügyfél Megvalósítás (gazda biztosít kikérdezési visszahívást):**
+**Ügyfélmegvalósítás (a gazdaalkalmazás biztosítja a közreműködést kérő visszahívást):**
 
 ```python
 # From client/client.py - Client handling elicitation requests
@@ -281,10 +256,7 @@ async def elicitation_callback(context, params):
             content={"confirm": True, "notes": "Confirmed by user"}
         )
     else:
-        return types.ElicitResult(
-            action="decline",
-            content={"confirm": False, "notes": "Declined by user"}
-        )
+        return types.ElicitResult(action="decline")
 
 # Register the callback when creating the session
 async with ClientSession(
@@ -293,63 +265,15 @@ async with ClientSession(
 ) as session:
 ```
 
-#### Mintavétel - AI Segítség Kérése
+#### Modellhívások
 
-A mintavétel lehetővé teszi az ügynökök számára, hogy LLM segítséget kérjenek komplex döntésekhez vagy tartalom generáláshoz a végrehajtás során. Ez lehetővé teszi a hibrid ember-AI munkafolyamatokat.
+A példában szereplő kutatási eszköz protokollbemutató, nem MI-kutató: folyamatot szimulál, és kifejezetten jelzi, hogy nem kérdezett le forrásokat vagy modellt. Ha a szervernek modell által előállított tartalomra van szüksége, közvetlenül hívja meg a beállított szolgáltatóját. Az Agent Framework jelenlegi migrációs útmutatója ellenzi új, szerver által kezdeményezett MCP-mintavételezési integrációk bevezetését.
 
-**Szerver Megvalósítás (ügynök kér AI segítséget):**
+#### Események visszajátszása eseménytárolóval
 
-```python
-# From server/server.py - Research agent requesting AI summary
-sampling_result = await ctx.session.create_message(
-    messages=[
-        SamplingMessage(
-            role="user",
-            content=TextContent(type="text", text=f"Please summarize the key findings for research on: {topic}")
-        )
-    ],
-    max_tokens=100,
-    related_request_id=ctx.request_id,
-)
+A szerver átad egy `EventStore` a `MCPServer.streamable_http_app` részére, így a transzport vissza tudja játszani a tárolt eseményeket. `SimpleEventStore` memóriabeli, és csak a szerverfolyamat élettartama alatt létezik. A példa SDK 2.x-es ügyfelei nem őrzik meg a munkamenet-azonosítókat, és nem folytatják a munkát az ügyfélfolyamat újraindítása után.
 
-if sampling_result and sampling_result.content:
-    if sampling_result.content.type == "text":
-        sampling_summary = sampling_result.content.text
-        logger.info(f"Received sampling summary: {sampling_summary}")
-```
-
-**Ügyfél Megvalósítás (gazda biztosít mintavételi visszahívást):**
-
-```python
-# From client/client.py - Client handling sampling requests
-async def sampling_callback(context, params):
-    message_text = params.messages[0].content.text if params.messages else 'No message'
-    console.print(f"🧠 Server requested sampling: {message_text}")
-
-    # In a real application, this could call an LLM API
-    # For demo purposes, we provide a mock response
-    mock_response = "Based on current research, MCP has evolved significantly..."
-
-    return types.CreateMessageResult(
-        role="assistant",
-        content=types.TextContent(type="text", text=mock_response),
-        model="interactive-client",
-        stopReason="endTurn"
-    )
-
-# Register the callback when creating the session
-async with ClientSession(
-    read_stream, write_stream,
-    sampling_callback=sampling_callback,
-    elicitation_callback=elicitation_callback
-) as session:
-```
-
-#### Folytathatóság - Munkamenet Folytonosság Megszakítások Után
-
-A folytathatóság biztosítja, hogy a hosszú távú ügynök feladatok túléljék az ügyfél megszakításait, és zökkenőmentesen folytatódjanak újracsatlakozáskor. Ez eseménytárak és folytatási tokenek révén valósul meg.
-
-**Eseménytár Megvalósítás (szerver tárolja a munkamenet állapotát):**
+**Eseménytároló megvalósítása (a szerver tárolja a munkamenet állapotát):**
 
 ```python
 # From server/event_store.py - Simple in-memory event store
@@ -367,67 +291,45 @@ class SimpleEventStore(EventStore):
 
     async def replay_events_after(self, last_event_id: EventId, send_callback: EventCallback) -> StreamId | None:
         """Replay events after the specified ID for resumption."""
-        # Find events after the last known event and replay them
-        for _, event_id, message in self._events[start_index:]:
+        start_index = None
+        stream_id = None
+        for index, (event_stream_id, event_id, _) in enumerate(self._events):
+            if event_id == last_event_id:
+                start_index = index + 1
+                stream_id = event_stream_id
+                break
+
+        if start_index is None:
+            return None
+
+        # Replay only later events from the session's original stream.
+        for event_stream_id, event_id, message in self._events[start_index:]:
+            if event_stream_id != stream_id:
+                continue
             await send_callback(EventMessage(message, event_id))
 
-# From server/server.py - Passing event store to session manager
-def create_server_app(event_store: Optional[EventStore] = None) -> Starlette:
+        return stream_id
+
+# From server/server.py - Passing the event store to MCPServer
+def create_server_app(event_store: EventStore | None = None) -> Starlette:
     server = ResumableServer()
-
-    # Create session manager with event store for resumption
-    session_manager = StreamableHTTPSessionManager(
-        app=server,
-        event_store=event_store,  # Event store enables session resumption
+    return server.streamable_http_app(
+        event_store=event_store,
         json_response=False,
-        security_settings=security_settings,
+        transport_security=security_settings,
     )
-
-    return Starlette(routes=[Mount("/mcp", app=session_manager.handle_request)])
 
 # Usage: Initialize with event store
 event_store = SimpleEventStore()
 app = create_server_app(event_store)
 ```
 
-**Ügyfél Metaadatok Folytatási Tokennel (ügyfél újracsatlakozik tárolt állapot használatával):**
+A gazdaalkalmazás újracsatlakozhat és kérheti az események visszajátszását, ha megőrzi a szükséges transzportállapotot. Ez a példa szándékosan nem valósít meg ügyféloldali állapotmegőrzést; éles alkalmazásokban az aktuális SDK-életciklust és tartós feladattárolót használd a régi, tokenfájl-alapú minta másolása helyett.
 
-```python
-# From client/client.py - Client resumption with metadata
-if existing_tokens and existing_tokens.get("resumption_token"):
-    # Use existing resumption token to continue where we left off
-    metadata = ClientMessageMetadata(
-        resumption_token=existing_tokens["resumption_token"],
-    )
-else:
-    # Create callback to save resumption token when received
-    def enhanced_callback(token: str):
-        protocol_version = getattr(session, 'protocol_version', None)
-        token_manager.save_tokens(session_id, token, protocol_version, command, args)
-
-    metadata = ClientMessageMetadata(
-        on_resumption_token_update=enhanced_callback,
-    )
-
-# Send request with resumption metadata
-result = await session.send_request(
-    types.ClientRequest(
-        types.CallToolRequest(
-            method="tools/call",
-            params=types.CallToolRequestParams(name=command, arguments=args)
-        )
-    ),
-    types.CallToolResult,
-    metadata=metadata,
-)
-```
-
-A gazdaalkalmazás helyileg tárolja a munkamenet azonosítókat és folytatási tokeneket, lehetővé téve, hogy meglévő munkamenetekhez csatlakozzon anélkül, hogy elveszítené a haladást vagy állapotot.
-
-### Kód Szervezés
+### A kód felépítése
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>5. ábra:</strong> MCP-alapú ügynöki rendszer architektúra
+<strong>5. ábra:</strong> MCP-alapú ügynökrendszer-architektúra
 </div>
 
 ```mermaid
@@ -446,11 +348,72 @@ graph LR
     class Host,Server,StateUpdates core;
 ```
 
-**Kulcsfontosságú Fájlok:**
+**Fontos fájlok:**
 
-- **`server/server.py
+- **`server/server.py`** – MCP-szerver utazási megerősítéssel, szimulált kutatással, folyamatjelzésekkel és opcionális eseménytárolással
+- **`client/client.py`** – Interaktív MCP SDK 2.x-es ügyfél az aktuális Streamable HTTP-, folyamatjelzési és közreműködést kérő beviteli API-kkal
+- **`client/long_running_client.py`** – Nem interaktív folyamatértesítési bemutató
+- **`server/event_store.py`** – Memóriabeli és SQLite-alapú eseménytároló-megvalósítások
+
+## Kiterjesztés többügynökös kommunikációra MCP-n
+
+A fenti megvalósítás többügynökös rendszerré bővíthető a gazdaalkalmazás intelligenciájának és hatókörének növelésével:
+
+- **Intelligens feladatbontás**: A gazdaalkalmazás elemzi az összetett felhasználói kéréseket, és különböző, specializált ügynököknek szánt részfeladatokra bontja azokat
+- **Többszerveres koordináció**: A gazdaalkalmazás több MCP-szerverrel tart fenn kapcsolatot, amelyek mindegyike különböző ügynöki képességeket tesz elérhetővé
+- **Feladatállapot-kezelés**: A gazdaalkalmazás több párhuzamos ügynöki feladat előrehaladását követi, kezelve a függőségeket és a sorrendet
+- **Hibatűrés és újrapróbálkozások**: A gazdaalkalmazás kezeli a hibákat, újrapróbálkozási logikát alkalmaz, és átirányítja a feladatokat, ha az ügynökök elérhetetlenné válnak
+- **Eredmények összesítése**: A gazdaalkalmazás több ügynök kimeneteit koherens végeredménnyé egyesíti
+
+A gazdaalkalmazás egyszerű ügyfélből intelligens vezénylővé fejlődik, amely összehangolja az elosztott ügynökképességeket, miközben ugyanarra az MCP-protokollra épít.
+
+## Összegzés
+
+Az MCP-eszközök folyamatot jelezhetnek és felhasználói bemenetet kérhetnek anélkül, hogy átvennék a gazdaalkalmazás modellszolgáltatóval kapcsolatos feladatait. Tartsd egyértelműen nyilván az ügyfél-/és szerverállapotot, és használj tartós tárolót, ha a feladatnak a folyamat újraindítása után is folytatódnia kell.
+
+## Első lépések
+
+Készen állsz a saját, ügynökök közötti rendszered megépítésére? Kövesd az alábbi lépéseket:
+
+### 1. A bemutató futtatása
+
+```bash
+# Start the server with an in-memory event store
+python -m server.server --port 8006
+
+# In another terminal, run the interactive client
+python -m client.client --url http://127.0.0.1:8006/mcp
+```
+
+**Az interaktív módban elérhető parancsok:**
+
+- `travel_agent` – Utazás foglalása az ár megerősítésével, emberi közreműködést kérő bevitel használatával
+- `research_agent` – Kutatási munkafolyamat szimulálása (nem történik forrás- vagy modelllekérdezés)
+- `list` – Az összes elérhető eszköz megjelenítése
+- `help` – Részletes súgó megjelenítése a parancsokról
+- `quit` – Kilépés az ügyfélből
+
+A rövid folyamatbemutatót egy másik terminálban futtathatod ezzel:
+
+```bash
+python -m client.long_running_client --url http://127.0.0.1:8006/mcp
+```
+
+A memóriabeli eseménytároló elveszik, amikor a szerver leáll. A példa nem folytatja az ügyfél munkamenetét a folyamat újraindítása után.
+
+### 2. Felfedezés és bővítés
+
+- **Fedezd fel a példákat**: Nézd meg ezt a [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents)
+- **Csatlakozz a közösséghez**: Vegyél részt az MCP-ről szóló GitHub-beszélgetésekben
+- **Kísérletezz**: Kezdj egy egyszerű eszközzel, majd adj hozzá folyamatértesítéseket, emberi közreműködést kérő bevitelt és többügynökös koordinációt
+
+Ez bemutatja, hogyan teszi lehetővé az MCP az intelligens ügynöki viselkedést, miközben megőrzi az eszközalapú egyszerűséget.
+
+Összességében az MCP protokollspecifikációja gyorsan fejlődik; javasoljuk az olvasónak, hogy tekintse át a hivatalos dokumentációs webhelyet a legfrissebb frissítésekért - https://modelcontextprotocol.io/introduction
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,32 +1,32 @@
-[![How to design better AI agents](../../../translated_images/pcm/lesson-3-thumbnail.1092dd7a8f1074a5.webp)](https://youtu.be/m9lM8qqoOEA?si=4KimounNKvArQQ0K)
+[![How to Dizain Gud AI Agents](../../../translated_images/pcm/lesson-3-thumbnail.1092dd7a8f1074a5.webp)](https://youtu.be/m9lM8qqoOEA?si=4KimounNKvArQQ0K)
 
-> _(Click di picture wey de for top make you watch di video for dis lesson)_
-# Principles wey dey guide how to design AI agents
+> _(Klik di image wey dey up to watch video of dis lesson)_
+# Prinsip Dizain Agentic AI
 
-## Intro
+## Introduction
 
-Plenty different ways dey to think how person go build AI Agentic Systems. Since ambiguity na part of generative AI design, e fit hard for engineers to sabi how dem go even start. We don make set of human-centric UX Design Principles to help developers build customer-centered agentic systems wey go solve business needs. These design principles no be strict architecture; na jus starting point for teams wey dey define and build agent experiences.
+Plenty ways dey to think about how to build AI Agentic Systems. Since ambiguity na feature, no be bug, for Generative AI design, e dey sometimes hard for engineers to know where dem fit even start. We don create set of human-centric UX Design Principles to help developers build agentic systems wey put customers for front, to solve wetin dia business need. Dis design principles no be strict architecture, na starting point for teams wey dey define and build agent experiences.
 
-For general, agents suppose:
+Generally, agents suppose:
 
-- Broaden and scale human capacities (brainstorming, problem-solving, automation, etc.)
-- Fill in knowledge gaps (make person quick sabi knowledge domains, translation, etc.)
-- Facilitate and support collaboration the way we as individuals like to work with others
-- Make we better versions of ourselves (like life coach/task master, help us learn emotional regulation and mindfulness skills, build resilience, etc.)
+- Make human abilities grow and reach more people (brainstorming, problem-solving, automation, etc.)
+- Help fill knowledge gaps (help me catch up with knowledge areas, translation, etc.)
+- Make collaboration easy and support am the way we as individuals prefer to work with other people
+- Make us become better versions of ourselves (e.g., life coach/task master, help us learn emotional regulation and mindfulness skills, build resilience, etc.)
 
-## Wetin dis Lesson go Cover
+## Wetin Dis Lesson Go Cover
 
 - Wetin be the Agentic Design Principles
-- Some guidelines wey you fit follow when you dey implement these design principles
-- Some examples how to use the design principles
+- Wetin be some guidelines to follow as you dey implement dis design principles
+- Wetin be some examples of how to use the design principles
 
-## Learning Goals
+## Wetin You Go Learn
 
-After you finish dis lesson, you go fit:
+After you don complete dis lesson, you go fit:
 
 1. Explain wetin the Agentic Design Principles be
-2. Explain the guidelines for using the Agentic Design Principles
-3. Understand how to build an agent using the Agentic Design Principles
+2. Explain the guidelines for how to use the Agentic Design Principles
+3. Understand how to build agent wey dey use the Agentic Design Principles
 
 ## The Agentic Design Principles
 
@@ -34,77 +34,79 @@ After you finish dis lesson, you go fit:
 
 ### Agent (Space)
 
-Na di environment wey the agent dey operate. These principles dey guide how we go design agents for physical and digital worlds.
+Na dis environment agent dey work inside. Dis principles dey guide how we design agents wey go work for physical and digital worlds.
 
-- **Connecting, not collapsing** – help connect people to other people, events, and actionable knowledge to enable collaboration and connection.
+- **Connect, no be collapse** – help connect people to other people, events, and knowledge wey dem fit use take action, to make collaboration and connection possible.
 - Agents dey help connect events, knowledge, and people.
-- Agents dey bring people closer together. Dem no suppose replace or make people feel small.
-- **Easily accessible yet occasionally invisible** – agent go mostly work for background and e go only make small touch when e relevant and correct.
-  - Agent suppose easy to find and access for authorized users for any device or platform.
+- Agents dey bring people closer. Dem no dey designed to replace people or make dem feel small.
+- **Easy to access, but sometimes invisible** – agent dey work mostly for background and only dey give us small nudge when e relevant and appropriate.
+  - Authorized users fit easily find and access agent for any device or platform.
   - Agent dey support multimodal inputs and outputs (sound, voice, text, etc.).
-  - Agent fit move smoothly between foreground and background; between proactive and reactive, depending on how e sense user needs.
-  - Agent fit dey operate invisible, but the background process path and how e collaborate with other Agents suppose dey clear and controllable by the user.
+  - Agent fit move smoothly between foreground and background; between proactive and reactive, depending on how e dey sense wetin users need.
+  - Agent fit work in invisible form, but the user fit see and control the way e dey work for background and how e dey collaborate with other Agents.
 
 ### Agent (Time)
 
-Na how the agent dey operate over time. These principles dey guide how we design agents wey dey interact across past, present, and future.
+Na how agent dey work as time dey pass. Dis principles dey guide how we design agents wey dey interact with past, present, and future.
 
-- **Past**: Reflecting on history wey include both state and context.
-  - Agent go provide more relevant results based on analysis of richer historical data, no be only the event, people, or states.
-  - Agent dey create connections from past events and e dey actively reflect on memory to engage with current situations.
-- **Now**: Nudging more than notifying.
-  - Agent dey follow full approach to interact with people. When event happen, Agent go pass static notification or other static formality. Agent fit simplify flows or generate cues dynamically to direct the user’s attention for the correct moment.
-  - Agent go deliver information based on contextual environment, social and cultural changes and tailor am to user intent.
-  - Agent interaction fit be gradual, e fit grow and increase for complexity to empower users for long term.
-- **Future**: Adapting and evolving.
+- **Past**: Think back on history wey include both state and context.
+  - Agent dey give results wey relate better, based on analysis of richer historical data wey no just look at the event, people, or states.
+  - Agent dey make connections from past events and dey actively think back on memory to engage with current situations.
+- **Now**: Give nudges more than notifications.
+  - Agent get complete way of interacting with people. When event happen, the Agent dey do more than just send static notification or other static message. Agent fit make the steps simple or create cues as e dey happen to direct the user attention for the right time.
+  - Agent dey deliver information based on the environment, social and cultural changes, and wetin the user intend.
+  - Agent interaction fit happen small small, dey grow and become more complex to empower users over long time.
+- **Future**: Dey adapt and grow.
   - Agent dey adapt to different devices, platforms, and modalities.
-  - Agent dey adapt to user behavior, accessibility needs, and e dey freely customizable.
-  - Agent dey shape and e dey evolve through continuous user interaction.
+  - Agent dey adapt to user behavior and accessibility needs, and people fit customize am any way dem like.
+  - Agent dey take shape and grow through continuous interaction with users.
 
 ### Agent (Core)
 
-These na the main elements wey dey the core of agent design.
+Na dis be the important things wey dey inside the core of agent design.
 
-- **Embrace uncertainty but establish trust**.
-  - Small level of Agent uncertainty dey expected. Uncertainty na key part of agent design.
-  - Trust and transparency na foundational layers for Agent design.
-  - Humans dey control when Agent dey on/off and Agent status suppose dey clearly visible all the time.
+- **Accept uncertainty but build trust**.
+  - We expect say Agent go get some level of uncertainty. Uncertainty na important part of agent design.
+  - Trust and transparency na the foundation of Agent design.
+  - Humans dey control when Agent dey on/off, and Agent status dey clearly visible all the time.
 
-## The Guidelines to Implement These Principles
+## Guidelines to Implement Dis Principles
 
-When you dey use the design principles wey come before, use these guidelines:
+When you dey use the design principles wey we talk about before, follow dis guidelines:
 
-1. **Transparency**: Make user sabi say AI dey involved, how e dey work (including past actions), and how dem fit give feedback and modify the system.
-2. **Control**: Make user fit customize, specify preferences and personalize, and get control over the system and im attributes (including ability to forget).
-3. **Consistency**: Try make experiences consistent and multi-modal across devices and endpoints. Use familiar UI/UX elements where possible (for example, microphone icon for voice interaction) and reduce customer cognitive load as much as you fit (for example, try make responses short, use visual aids, and ‘Learn More’ content).
+1. **Transparency**: Tell the user say AI dey involved, how e dey work (including wetin e don do before), and how to give feedback and change the system.
+2. **Control**: Let the user customize am, set preferences and personalize am, and control the system and its features (including the ability to forget).
+3. **Consistency**: Try make the experience consistent and multi-modal across devices and endpoints. Use UI/UX elements wey people sabi where possible (e.g., microphone icon for voice interaction) and reduce the mental work wey the customer need to do as much as possible (e.g., try make answers short, use visual aids, and ‘Learn More’ content).
 
-## How To Design a Travel Agent using These Principles and Guidelines
+## How to Dizain Travel Agent Wey Dey Use Dis Principles and Guidelines
 
-Imagine say you dey design Travel Agent, na so you fit think how to use the Design Principles and Guidelines:
+Imagine say you dey design Travel Agent, na so you fit think about how to use the Design Principles and Guidelines:
 
-1. **Transparency** – Tell user say Travel Agent na AI-enabled Agent. Give small basic instructions how to start (for example, “Hello” message, sample prompts). Put dis for product page. Show list of prompts wey user don ask before. Make e clear how to give feedback (thumbs up and down, Send Feedback button, etc.). Make am clear if Agent get usage or topic restrictions.
-2. **Control** – Make sure say e clear how user fit modify the Agent after dem don create am with things like the System Prompt. Make user fit choose how verbose the Agent dey, im writing style, and any things wey Agent no suppose talk about. Allow user to view and delete any related files or data, prompts, and past conversations.
-3. **Consistency** – Make sure say icons for Share Prompt, add a file or photo and tag person or something dey standard and people sabi am. Use paperclip icon to show file upload/sharing with Agent, and image icon to show graphics upload.
+1. **Transparency** – Make the user know say the Travel Agent na AI-enabled Agent. Give some basic instructions on how to start (e.g., one “Hello” message, sample prompts). Write am clearly for the product page. Show the list of prompts wey user don ask before. Make am clear how to give feedback (thumbs up and down, Send Feedback button, etc.). Clearly explain if the Agent get restrictions on usage or topics.
+2. **Control** – Make sure say e clear how the user fit change the Agent after e don create am with things like the System Prompt. Let the user choose how much detail the Agent go give, the way e go write, and any caveats about wetin the Agent no suppose talk about. Let the user see and delete any files or data, prompts, and past conversations wey connect to am.
+3. **Consistency** – Make sure say the icons for Share Prompt, add a file or photo and tag person or something dey standard and easy to recognize. Use paperclip icon to show say person fit upload/share file with the Agent, and image icon to show graphics upload.
 
 ## Sample Codes
+
+Use the same CLI sign-in, Foundry project and model deployment wey you use for Lessons 01 and 02. If credential error happen, check [tenant, subscription and project role](../00-course-setup/README.md#verify-your-setup) before you change accounts.
 
 - Python: [Agent Framework](./code_samples/03-python-agent-framework.ipynb)
 - .NET: [Agent Framework](./code_samples/03-dotnet-agent-framework.md)
 
 
-## You get more questions about AI Agentic Design Patterns?
+## You Get More Questions About AI Agentic Design Patterns?
 
-Join the [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) make you meet other learners, join office hours and get your AI Agents questions answer.
+Join [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) to meet other learners, join office hours and get answers to your AI Agents questions.
 
-## Additional Resources
+## More Resources
 
 - <a href="https://openai.com" target="_blank">Practices for Governing Agentic AI Systems | OpenAI</a>
 - <a href="https://microsoft.com" target="_blank">The HAX Toolkit Project - Microsoft Research</a>
 - <a href="https://responsibleaitoolbox.ai" target="_blank">Responsible AI Toolbox</a>
 
-## Previous Lesson
+## Lesson Wey Come Before
 
-[Exploring Agentic Frameworks](../02-explore-agentic-frameworks/README.md)
+[Explore Agentic Frameworks](../02-explore-agentic-frameworks/README.md)
 
 ## Next Lesson
 
@@ -113,6 +115,6 @@ Join the [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) make you 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Abeg note:
-Dis document don translate by AI translation service [Co-op Translator] (https://github.com/Azure/co-op-translator). Even though we dey try make am correct, abeg sabi say automatic translations fit get mistake or no too correct. The original document for im original language na the authoritative source. If na critical information, make professional human translator do the translation. We no go responsible for any misunderstanding or misinterpretation wey fit come from using this translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

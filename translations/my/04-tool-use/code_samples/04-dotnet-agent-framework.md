@@ -1,41 +1,41 @@
-# 🛠️ GitHub Models (.NET) ကို အသုံးပြု၍ အဆင့်မြင့် Tool အသုံးပြုခြင်း
+# 🛠️ Microsoft Foundry (Responses API) (.NET) ဖြင့် အဆင့်မြင့်ကိရိယာအသုံးပြုမှု
 
-## 📋 သင်ယူရမည့် ရည်ရွယ်ချက်များ
+## 📋 သင်ယူရမည့် ရည်မှန်းချက်များ
 
-ဒီ notebook က Microsoft Agent Framework ကို .NET နဲ့ GitHub Models တွေကို အသုံးပြုပြီး အဆင့်မြင့် tool တွေကို ပေါင်းစပ်အသုံးပြုနိုင်တဲ့ enterprise-grade ပုံစံတွေကို ပြသပေးမှာပါ။ C# ရဲ့ strong typing နဲ့ .NET ရဲ့ enterprise features တွေကို အသုံးပြုပြီး အထူးပြု tool တွေစွမ်းဆောင်နိုင်တဲ့ agent တွေကို တည်ဆောက်ပုံကို သင်ယူနိုင်ပါမယ်။
+ဤ notebook သည် Microsoft Foundry (Responses API) နှင့် .NET ရှိ Microsoft Agent Framework ကို အသုံးပြု၍ လုပ်ငန်းအဆင့်ရှိ ကိရိယာပေါင်းစည်းမှုပုံစံများကို သရုပ်ပြထားသည်။ C# ၏ ခိုင်မာသောအမျိုးအစားသတ်မှတ်မှုနှင့် .NET ၏ လုပ်ငန်းသုံးအင်္ဂါရပ်များကို အသုံးချကာ အထူးပြုကိရိယာများစွာပါဝင်သော အဆင့်မြင့် agent များကို တည်ဆောက်နည်းကို သင်လေ့လာရမည်။
 
-### သင်ကျွမ်းကျင်ရမည့် အဆင့်မြင့် Tool စွမ်းဆောင်ရည်များ
+### သင်ကျွမ်းကျင်လာမည့် အဆင့်မြင့်ကိရိယာစွမ်းရည်များ
 
-- 🔧 **Multi-Tool Architecture**: အထူးပြုစွမ်းဆောင်ရည်များစွာပါဝင်တဲ့ agent တစ်ခုကို တည်ဆောက်ခြင်း
-- 🎯 **Type-Safe Tool Execution**: C# ရဲ့ compile-time validation ကို အသုံးပြုခြင်း
-- 📊 **Enterprise Tool Patterns**: ထုတ်လုပ်မှုအဆင့် tool ဒီဇိုင်းနဲ့ error ကို ကိုင်တွယ်ပုံ
-- 🔗 **Tool Composition**: အဆင့်မြင့် business workflows များအတွက် tool တွေကို ပေါင်းစပ်အသုံးပြုခြင်း
+- 🔧 **ကိရိယာများစွာပါဝင်သော ဗိသုကာပုံစံ**: အထူးပြုစွမ်းရည်များစွာပါဝင်သည့် agent များကို တည်ဆောက်ခြင်း
+- 🎯 **အမျိုးအစားလုံခြုံမှုရှိသော ကိရိယာလုပ်ဆောင်မှု**: C# ၏ compile လုပ်ချိန် စစ်ဆေးအတည်ပြုမှုကို အသုံးချခြင်း
+- 📊 **လုပ်ငန်းသုံးကိရိယာပုံစံများ**: ထုတ်လုပ်ရေးအတွက် အသင့်ဖြစ်သော ကိရိယာဒီဇိုင်းနှင့် အမှားကိုင်တွယ်မှု
+- 🔗 **ကိရိယာပေါင်းစပ်မှု**: ရှုပ်ထွေးသော လုပ်ငန်းလုပ်ငန်းစဉ်များအတွက် ကိရိယာများကို ပေါင်းစပ်အသုံးပြုခြင်း
 
-## 🎯 .NET Tool Architecture ရဲ့ အကျိုးကျေးဇူးများ
+## 🎯 .NET ကိရိယာဗိသုကာ၏ အကျိုးကျေးဇူးများ
 
-### Enterprise Tool Features
+### လုပ်ငန်းသုံးကိရိယာ အင်္ဂါရပ်များ
 
-- **Compile-Time Validation**: Strong typing က tool parameter မှန်ကန်မှုကို အာမခံပေးခြင်း
-- **Dependency Injection**: IoC container ကို tool management အတွက် ပေါင်းစပ်အသုံးပြုခြင်း
-- **Async/Await Patterns**: Non-blocking tool execution နဲ့ resource ကို သင့်တင့်စွာ စီမံခြင်း
-- **Structured Logging**: Tool execution ကို စောင့်ကြည့်နိုင်တဲ့ logging integration
+- **Compile လုပ်ချိန် စစ်ဆေးအတည်ပြုမှု**: ခိုင်မာသောအမျိုးအစားသတ်မှတ်မှုကြောင့် ကိရိယာပါရာမီတာများ မှန်ကန်ကြောင်း အာမခံသည်
+- **မှီခိုမှု ထည့်သွင်းခြင်း**: ကိရိယာစီမံခန့်ခွဲမှုအတွက် IoC container ပေါင်းစည်းမှု
+- **Async/Await ပုံစံများ**: အရင်းအမြစ်များကို သင့်လျော်စွာစီမံခန့်ခွဲပြီး ကိရိယာများကို မတားဆီးဘဲ လုပ်ဆောင်ခြင်း
+- **ဖွဲ့စည်းပုံကျသော မှတ်တမ်းတင်ခြင်း**: ကိရိယာလုပ်ဆောင်မှုကို စောင့်ကြည့်ရန် ပါဝင်ပြီးသား logging ပေါင်းစည်းမှု
 
-### Production-Ready Patterns
+### ထုတ်လုပ်ရေးအတွက် အသင့်ဖြစ်သော ပုံစံများ
 
-- **Exception Handling**: Typed exceptions နဲ့ error ကို စုံလင်စွာ ကိုင်တွယ်ခြင်း
-- **Resource Management**: Disposal patterns နဲ့ memory ကို သင့်တင့်စွာ စီမံခြင်း
-- **Performance Monitoring**: Built-in metrics နဲ့ performance counters
-- **Configuration Management**: Validation ပါဝင်တဲ့ type-safe configuration
+- **ခြွင်းချက်ကိုင်တွယ်မှု**: သတ်မှတ်အမျိုးအစားပါသော ခြွင်းချက်များဖြင့် ပြည့်စုံသော အမှားစီမံခန့်ခွဲမှု
+- **အရင်းအမြစ်စီမံခန့်ခွဲမှု**: သင့်လျော်သော စွန့်ပစ်မှု ပုံစံများနှင့် မှတ်ဉာဏ်စီမံခန့်ခွဲမှု
+- **စွမ်းဆောင်ရည် စောင့်ကြည့်ခြင်း**: ပါဝင်ပြီးသား မက်ထရစ်များနှင့် စွမ်းဆောင်ရည်ကောင်တာများ
+- **ဖွဲ့စည်းမှုပုံစံ စီမံခန့်ခွဲမှု**: စစ်ဆေးအတည်ပြုမှုပါဝင်သော အမျိုးအစားလုံခြုံမှုရှိသည့် ဖွဲ့စည်းမှုပုံစံ
 
-## 🔧 Technical Architecture
+## 🔧 နည်းပညာဆိုင်ရာ ဗိသုကာပုံစံ
 
-### Core .NET Tool Components
+### အဓိက .NET ကိရိယာအစိတ်အပိုင်းများ
 
-- **Microsoft.Extensions.AI**: Tool abstraction layer တစ်ခု
-- **Microsoft.Agents.AI**: Enterprise-grade tool orchestration
-- **GitHub Models Integration**: Connection pooling ပါဝင်တဲ့ high-performance API client
+- **Microsoft.Extensions.AI**: တစ်စုတစ်စည်းတည်းဖြစ်သော ကိရိယာ abstraction အလွှာ
+- **Microsoft.Agents.AI**: လုပ်ငန်းအဆင့်ရှိ ကိရိယာစီစဉ်ထိန်းချုပ်မှု
+- **Microsoft Foundry (Responses API)**: ချိတ်ဆက်မှုအစုလိုက်အသုံးပြုခြင်းပါဝင်သော စွမ်းဆောင်ရည်မြင့် API client
 
-### Tool Execution Pipeline
+### ကိရိယာလုပ်ဆောင်မှု လုပ်ငန်းစဉ်
 
 ```mermaid
 graph LR
@@ -50,57 +50,62 @@ graph LR
     G --> H[Response]
 ```
 
-## 🛠️ Tool Categories & Patterns
+## 🛠️ ကိရိယာအမျိုးအစားများနှင့် ပုံစံများ
 
-### 1. **Data Processing Tools**
+### 1. **ဒေတာလုပ်ဆောင်သည့် ကိရိယာများ**
 
-- **Input Validation**: Data annotations နဲ့ strong typing
-- **Transform Operations**: Type-safe data conversion နဲ့ formatting
-- **Business Logic**: Domain-specific calculation နဲ့ analysis tools
-- **Output Formatting**: Structured response generation
+- **ထည့်သွင်းဒေတာ စစ်ဆေးအတည်ပြုခြင်း**: ဒေတာအမှတ်အသားများဖြင့် ခိုင်မာသောအမျိုးအစားသတ်မှတ်မှု
+- **အသွင်ပြောင်းလုပ်ဆောင်မှုများ**: အမျိုးအစားလုံခြုံမှုရှိသော ဒေတာပြောင်းလဲခြင်းနှင့် ပုံစံချခြင်း
+- **လုပ်ငန်းဆိုင်ရာ ယုတ္တိဗေဒ**: သီးခြားဒိုမိန်းအလိုက် တွက်ချက်ခြင်းနှင့် ခွဲခြမ်းစိတ်ဖြာခြင်းကိရိယာများ
+- **ထွက်လာသည့်အရာ ပုံစံချခြင်း**: ဖွဲ့စည်းပုံကျသော တုံ့ပြန်ချက်များ ထုတ်ပေးခြင်း
 
-### 2. **Integration Tools** 
+### 2. **ပေါင်းစည်းရေးကိရိယာများ** 
 
-- **API Connectors**: RESTful service integration ကို HttpClient နဲ့
-- **Database Tools**: Entity Framework integration ကို data access အတွက်
-- **File Operations**: Validation ပါဝင်တဲ့ secure file system operations
-- **External Services**: Third-party service integration patterns
+- **API ချိတ်ဆက်ကိရိယာများ**: HttpClient ဖြင့် RESTful ဝန်ဆောင်မှုများကို ပေါင်းစည်းခြင်း
+- **ဒေတာဘေ့စ်ကိရိယာများ**: ဒေတာရယူသုံးစွဲရန် Entity Framework ပေါင်းစည်းမှု
+- **ဖိုင်လုပ်ဆောင်မှုများ**: စစ်ဆေးအတည်ပြုမှုပါဝင်သော လုံခြုံသည့် ဖိုင်စနစ်လုပ်ဆောင်မှုများ
+- **ပြင်ပဝန်ဆောင်မှုများ**: ပြင်ပအဖွဲ့အစည်းဝန်ဆောင်မှုများ ပေါင်းစည်းမှုပုံစံများ
 
-### 3. **Utility Tools**
+### 3. **အသုံးဝင်ကိရိယာများ**
 
-- **Text Processing**: String manipulation နဲ့ formatting utilities
-- **Date/Time Operations**: Culture-aware date/time calculations
-- **Mathematical Tools**: Precision calculations နဲ့ statistical operations
-- **Validation Tools**: Business rule validation နဲ့ data verification
+- **စာသားလုပ်ဆောင်ခြင်း**: စာကြောင်းပြင်ဆင်ခြင်းနှင့် ပုံစံချခြင်း အသုံးဝင်ကိရိယာများ
+- **ရက်စွဲ/အချိန်လုပ်ဆောင်မှုများ**: ဒေသသတ်မှတ်ချက်ကို ထည့်သွင်းစဉ်းစားသော ရက်စွဲ/အချိန်တွက်ချက်မှုများ
+- **သင်္ချာကိရိယာများ**: တိကျသောတွက်ချက်မှုများနှင့် စာရင်းအင်းဆိုင်ရာလုပ်ဆောင်မှုများ
+- **စစ်ဆေးအတည်ပြုရေးကိရိယာများ**: လုပ်ငန်းစည်းမျဉ်းများ စစ်ဆေးအတည်ပြုခြင်းနှင့် ဒေတာအတည်ပြုခြင်း
 
-Enterprise-grade agents တွေကို .NET နဲ့ type-safe tool စွမ်းဆောင်ရည်များနဲ့ တည်ဆောက်ဖို့ အဆင်သင့်ဖြစ်ပါပြီလား? အရည်အသွေးမြင့် solution တွေကို architect လုပ်ကြစို့! 🏢⚡
+.NET တွင် အစွမ်းထက်ပြီး အမျိုးအစားလုံခြုံမှုရှိသော ကိရိယာစွမ်းရည်များပါဝင်သည့် လုပ်ငန်းအဆင့် agent များကို တည်ဆောက်ရန် အသင့်ဖြစ်ပြီလား။ ပရော်ဖက်ရှင်နယ်အဆင့် ဖြေရှင်းချက်အချို့ကို အတူတကွ ဗိသုကာပုံစံရေးဆွဲကြရအောင်! 🏢⚡
 
 ## 🚀 စတင်အသုံးပြုခြင်း
 
-### လိုအပ်ချက်များ
+ဤနမူနာရှိ agent များသည် ပရိုဂရမ်လုပ်ငန်းစဉ်အတွင်းတွင် အလုပ်လုပ်သည်။ မော်ဒယ် inference အတွက် ပရောဂျက်၏ Responses API ကို ခေါ်ဆိုကြပြီး Foundry တွင် မှတ်ပုံတင်ထားသော agent ဗားရှင်းများ မဟုတ်ပါ။ ပင်ထိုးထားသော SDK ပက်ကေ့ဂျ်များတွင် Responses နှင့် tool အမျိုးအစားအချို့ကို စမ်းသပ်ဆဲအဖြစ် သတ်မှတ်ထားသည်။ ဤဥပမာများတွင် ထို diagnostic များကို အတိအလင်း လက်ခံအသုံးပြုထားသည်။
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) သို့မဟုတ် အထက်
-- [GitHub Models API access token](https://docs.github.com/github-models/github-models-at-scale/using-your-own-api-keys-in-github-models)
+### ကြိုတင်လိုအပ်ချက်များ
 
-### လိုအပ်သော Environment Variables
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) သို့မဟုတ် ထို့ထက်မြင့်သော ဗားရှင်း
+- Microsoft Foundry ပရောဂျက်နှင့် Responses ကို ပံ့ပိုးသော မော်ဒယ်ဖြန့်ချထားမှုရှိသည့် [Azure စာရင်းသွင်းမှု](https://azure.microsoft.com/free/)
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — `az login` ဖြင့် ဝင်ရောက်ပါ
+
+### လိုအပ်သော ပတ်ဝန်းကျင် ကိန်းရှင်များ
 
 ```bash
 # zsh/bash
-export GH_TOKEN=<your_github_token>
-export GH_ENDPOINT=https://models.github.ai/inference
-export GH_MODEL_ID=openai/gpt-5-mini
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ```powershell
 # PowerShell
-$env:GH_TOKEN = "<your_github_token>"
-$env:GH_ENDPOINT = "https://models.github.ai/inference"
-$env:GH_MODEL_ID = "openai/gpt-5-mini"
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
-### နမူနာ Code
+### နမူနာကုဒ်
 
-Code နမူနာကို run ဖို့,
+ကုဒ်နမူနာကို လုပ်ဆောင်ရန်၊
 
 ```bash
 # zsh/bash
@@ -108,146 +113,17 @@ chmod +x ./04-dotnet-agent-framework.cs
 ./04-dotnet-agent-framework.cs
 ```
 
-သို့မဟုတ် dotnet CLI ကို အသုံးပြု၍:
+သို့မဟုတ် dotnet CLI ကို အသုံးပြုပါ-
 
 ```bash
 dotnet run ./04-dotnet-agent-framework.cs
 ```
 
-[`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) မှာ အပြည့်အစုံ code ကို ကြည့်ရှုနိုင်ပါသည်။
-
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-
-using System.ClientModel;
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using OpenAI;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Extract configuration from environment variables
-// Retrieve the GitHub Models API endpoint, defaults to https://models.github.ai/inference if not specified
-// Retrieve the model ID, defaults to openai/gpt-5-mini if not specified
-// Retrieve the GitHub token for authentication, throws exception if not specified
-var github_endpoint = Environment.GetEnvironmentVariable("GH_ENDPOINT") ?? "https://models.github.ai/inference";
-var github_model_id = Environment.GetEnvironmentVariable("GH_MODEL_ID") ?? "openai/gpt-5-mini";
-var github_token = Environment.GetEnvironmentVariable("GH_TOKEN") ?? throw new InvalidOperationException("GH_TOKEN is not set.");
-
-// Configure OpenAI Client Options
-// Create configuration options to point to GitHub Models endpoint
-// This redirects OpenAI client calls to GitHub's model inference service
-var openAIOptions = new OpenAIClientOptions()
-{
-    Endpoint = new Uri(github_endpoint)
-};
-
-// Initialize OpenAI Client with GitHub Models Configuration
-// Create OpenAI client using GitHub token for authentication
-// Configure it to use GitHub Models endpoint instead of OpenAI directly
-var openAIClient = new OpenAIClient(new ApiKeyCredential(github_token), openAIOptions);
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Initialize complete agent pipeline: OpenAI client → Chat client → AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = openAIClient
-    .GetChatClient(github_model_id)
-    .CreateAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Thread for Context Management
-// Initialize a new conversation thread to maintain context across multiple interactions
-// Threads enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-AgentThread thread = agent.GetNewThread();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the thread parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation threads and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
+ကုဒ်အပြည့်အစုံအတွက် [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) ကို ကြည့်ပါ။
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း အလိုအလျောက် ဘာသာပြန်မှုများတွင် အမှားများ သို့မဟုတ် မမှန်ကန်မှုများ ပါဝင်နိုင်သည်ကို သတိပြုပါ။ မူရင်းဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာတရားရှိသော အရင်းအမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူက ဘာသာပြန်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်မှုကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအမှားများ သို့မဟုတ် အနားလွဲမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

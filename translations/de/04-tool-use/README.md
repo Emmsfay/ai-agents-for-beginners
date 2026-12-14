@@ -1,146 +1,144 @@
 [![Wie man gute KI-Agenten entwirft](../../../translated_images/de/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
 
-> _(Klicken Sie auf das obige Bild, um das Video zu dieser Lektion anzusehen)_
+> _(Klicke auf das Bild oben, um das Video zu dieser Lektion anzusehen)_
 
-# Tool Use Design Pattern
+# Entwurfsmuster für die Tool-Nutzung
 
-Werkzeuge sind interessant, weil sie KI-Agenten eine breitere Palette von Fähigkeiten ermöglichen. Anstatt dass der Agent über eine begrenzte Menge von Aktionen verfügt, die er ausführen kann, kann der Agent durch Hinzufügen eines Werkzeugs nun eine Vielzahl von Aktionen ausführen. In diesem Kapitel betrachten wir das Tool Use Design Pattern, das beschreibt, wie KI-Agenten bestimmte Werkzeuge nutzen können, um ihre Ziele zu erreichen.
+Tools sind interessant, weil sie KI-Agenten ein breiteres Spektrum an Fähigkeiten verleihen. Statt auf eine begrenzte Menge möglicher Aktionen beschränkt zu sein, kann ein Agent durch das Hinzufügen eines Tools eine Vielzahl von Aktionen ausführen. In diesem Kapitel betrachten wir das Entwurfsmuster für die Tool-Nutzung, das beschreibt, wie KI-Agenten bestimmte Tools einsetzen können, um ihre Ziele zu erreichen.
 
 ## Einführung
 
-In dieser Lektion wollen wir folgende Fragen beantworten:
+In dieser Lektion möchten wir die folgenden Fragen beantworten:
 
-- Was ist das Tool Use Design Pattern?
-- Für welche Anwendungsfälle kann es eingesetzt werden?
-- Welche Elemente/Bausteine werden benötigt, um das Design Pattern umzusetzen?
-- Welche besonderen Überlegungen sind bei der Verwendung des Tool Use Design Pattern zur Erstellung von vertrauenswürdigen KI-Agenten zu beachten?
+- Was ist das Entwurfsmuster für die Tool-Nutzung?
+- Auf welche Anwendungsfälle lässt es sich anwenden?
+- Welche Elemente/Bausteine werden zur Implementierung des Entwurfsmusters benötigt?
+- Was ist bei der Nutzung des Entwurfsmusters für die Tool-Nutzung zu beachten, um vertrauenswürdige KI-Agenten zu entwickeln?
 
 ## Lernziele
 
-Nach Abschluss dieser Lektion werden Sie in der Lage sein:
+Nach Abschluss dieser Lektion wirst du in der Lage sein:
 
-- Das Tool Use Design Pattern und dessen Zweck zu definieren.
-- Anwendungsfälle zu identifizieren, in denen das Tool Use Design Pattern angewendet werden kann.
-- Die Schlüsselelemente zu verstehen, die zur Implementierung des Design Patterns erforderlich sind.
-- Überlegungen zu erkennen, um Vertrauenswürdigkeit bei KI-Agenten zu gewährleisten, die dieses Design Pattern nutzen.
+- Das Entwurfsmuster für die Tool-Nutzung und seinen Zweck zu definieren.
+- Anwendungsfälle zu identifizieren, für die sich das Entwurfsmuster eignet.
+- Die wichtigsten Elemente zu verstehen, die für die Implementierung des Entwurfsmusters benötigt werden.
+- Aspekte zu erkennen, die bei der Verwendung dieses Entwurfsmusters für die Vertrauenswürdigkeit von KI-Agenten wichtig sind.
 
-## Was ist das Tool Use Design Pattern?
+## Was ist das Entwurfsmuster für die Tool-Nutzung?
 
-Das **Tool Use Design Pattern** konzentriert sich darauf, LLMs die Fähigkeit zu geben, mit externen Werkzeugen zu interagieren, um bestimmte Ziele zu erreichen. Werkzeuge sind Code, der von einem Agenten ausgeführt werden kann, um Aktionen durchzuführen. Ein Werkzeug kann eine einfache Funktion wie ein Taschenrechner oder ein API-Aufruf an einen Drittanbieterdienst wie die Abfrage von Aktienkursen oder Wettervorhersagen sein. Im Kontext von KI-Agenten sind Werkzeuge so konzipiert, dass sie von Agenten als Antwort auf **modellgenerierte Funktionsaufrufe** ausgeführt werden.
+Das **Entwurfsmuster für die Tool-Nutzung** konzentriert sich darauf, LLMs die Interaktion mit externen Tools zu ermöglichen, um bestimmte Ziele zu erreichen. Tools sind Code, den ein Agent ausführen kann, um Aktionen durchzuführen. Ein Tool kann eine einfache Funktion wie ein Taschenrechner oder ein API-Aufruf an einen Drittanbieterdienst sein, etwa zur Abfrage von Aktienkursen oder Wettervorhersagen. Im Kontext von KI-Agenten sind Tools dafür ausgelegt, als Reaktion auf **modellgenerierte Funktionsaufrufe von Agenten ausgeführt zu werden**.
 
-## Für welche Anwendungsfälle kann es eingesetzt werden?
+## Auf welche Anwendungsfälle lässt sich das Muster anwenden?
 
-KI-Agenten können Werkzeuge nutzen, um komplexe Aufgaben zu erledigen, Informationen abzurufen oder Entscheidungen zu treffen. Das Tool Use Design Pattern wird häufig in Szenarien verwendet, die eine dynamische Interaktion mit externen Systemen erfordern, wie Datenbanken, Webdienste oder Code-Interpreter. Diese Fähigkeit ist nützlich für eine Reihe verschiedener Anwendungsfälle, einschließlich:
+KI-Agenten können Tools nutzen, um komplexe Aufgaben zu erledigen, Informationen abzurufen oder Entscheidungen zu treffen. Das Entwurfsmuster für die Tool-Nutzung wird häufig in Szenarien eingesetzt, die eine dynamische Interaktion mit externen Systemen wie Datenbanken, Webdiensten oder Codeinterpretern erfordern. Diese Fähigkeit ist für zahlreiche Anwendungsfälle nützlich, darunter:
 
-- **Dynamische Informationsbeschaffung:** Agenten können externe APIs oder Datenbanken abfragen, um aktuelle Daten zu erhalten (z. B. Abfragen einer SQLite-Datenbank für Datenanalysen, Abrufen von Aktienkursen oder Wetterinformationen).
-- **Code-Ausführung und Interpretation:** Agenten können Code oder Skripte ausführen, um mathematische Probleme zu lösen, Berichte zu erstellen oder Simulationen durchzuführen.
-- **Automatisierung von Workflows:** Automatisierung sich wiederholender oder mehrstufiger Workflows durch Integration von Werkzeugen wie Aufgabenplanern, E-Mail-Diensten oder Datenpipelines.
-- **Kundensupport:** Agenten können mit CRM-Systemen, Ticketplattformen oder Wissensdatenbanken interagieren, um Benutzeranfragen zu lösen.
-- **Inhaltserstellung und -bearbeitung:** Agenten können Werkzeuge wie Grammatikprüfer, Textzusammenfasser oder Bewertungstools für Inhaltsicherheit nutzen, um bei der Inhaltserstellung zu helfen.
+- **Dynamischer Informationsabruf:** Agenten können externe APIs oder Datenbanken abfragen, um aktuelle Daten abzurufen (z. B. eine SQLite-Datenbank zur Datenanalyse abfragen oder Aktienkurse beziehungsweise Wetterinformationen abrufen).
+- **Codeausführung und -interpretation:** Agenten können Code oder Skripte ausführen, um mathematische Probleme zu lösen, Berichte zu erstellen oder Simulationen durchzuführen.
+- **Workflow-Automatisierung:** Automatisierung wiederkehrender oder mehrstufiger Workflows durch die Integration von Tools wie Aufgabenplanern, E-Mail-Diensten oder Datenpipelines.
+- **Kundensupport:** Agenten können mit CRM-Systemen, Ticketplattformen oder Wissensdatenbanken interagieren, um Nutzeranfragen zu lösen.
+- **Erstellung und Bearbeitung von Inhalten:** Agenten können Tools wie Grammatikprüfungen, Textzusammenfassungen oder Prüfungen der Inhaltssicherheit nutzen, um bei der Erstellung von Inhalten zu helfen.
 
-## Welche Elemente/Bausteine werden benötigt, um das Tool Use Design Pattern umzusetzen?
+## Welche Elemente/Bausteine werden zur Implementierung des Entwurfsmusters für die Tool-Nutzung benötigt?
 
-Diese Bausteine ermöglichen es dem KI-Agenten, eine breite Palette von Aufgaben auszuführen. Schauen wir uns die Schlüsselelemente an, die zur Implementierung des Tool Use Design Pattern benötigt werden:
+Diese Bausteine ermöglichen es dem KI-Agenten, eine Vielzahl von Aufgaben auszuführen. Sehen wir uns die wichtigsten Elemente an, die zur Implementierung des Entwurfsmusters für die Tool-Nutzung benötigt werden:
 
-- **Funktions-/Werkzeugschemata**: Detaillierte Definitionen der verfügbaren Werkzeuge, einschließlich Funktionsname, Zweck, erforderliche Parameter und erwartete Ausgaben. Diese Schemata ermöglichen es dem LLM zu verstehen, welche Werkzeuge verfügbar sind und wie gültige Anfragen konstruiert werden.
+- **Funktions/Tool-Schemas**: Detaillierte Definitionen der verfügbaren Tools, einschließlich Funktionsname, Zweck, erforderlicher Parameter und erwarteter Ausgaben. Diese Schemas ermöglichen es dem LLM zu verstehen, welche Tools verfügbar sind und wie gültige Anfragen erstellt werden.
 
-- **Logik zur Funktionsausführung**: Steuert, wie und wann Werkzeuge basierend auf der Absicht des Nutzers und dem Gesprächskontext aufgerufen werden. Dies kann Planermodule, Weiterleitungsmechanismen oder bedingte Abläufe umfassen, die die Werkzeugnutzung dynamisch festlegen.
+- **Logik zur Funktionsausführung**: Legt anhand der Nutzerabsicht und des Gesprächskontexts fest, wie und wann Tools aufgerufen werden. Dazu können Planungsmodule, Routingmechanismen oder bedingte Abläufe gehören, die die Tool-Nutzung dynamisch bestimmen.
 
-- **Nachrichtenverwaltungssystem**: Komponenten, die den Gesprächsfluss zwischen Benutzereingaben, LLM-Antworten, Werkzeugaufrufen und Werkzeugausgaben verwalten.
+- **Nachrichtenverarbeitungssystem**: Komponenten, die den Gesprächsablauf zwischen Nutzereingaben, LLM-Antworten, Tool-Aufrufen und Tool-Ausgaben steuern.
 
-- **Werkzeugintegrationsframework**: Infrastruktur, die den Agenten mit verschiedenen Werkzeugen verbindet, sei es einfache Funktionen oder komplexe externe Dienste.
+- **Framework zur Tool-Integration**: Infrastruktur, die den Agenten mit verschiedenen Tools verbindet, ob einfache Funktionen oder komplexe externe Dienste.
 
-- **Fehlerbehandlung & Validierung**: Mechanismen zur Handhabung von Fehlern bei der Ausführung von Werkzeugen, Validierung von Parametern und Umgang mit unerwarteten Antworten.
+- **Fehlerbehandlung und Validierung**: Mechanismen zur Behandlung von Fehlern bei der Tool-Ausführung, zur Validierung von Parametern und zum Umgang mit unerwarteten Antworten.
 
-- **Zustandsverwaltung**: Verfolgt den Gesprächskontext, vorherige Werkzeuginteraktionen und persistente Daten, um Konsistenz über mehrere Interaktionsrunden hinweg sicherzustellen.
+- **Zustandsverwaltung**: Verfolgt den Gesprächskontext, frühere Tool-Interaktionen und persistente Daten, um die Konsistenz über mehrere Gesprächsrunden hinweg sicherzustellen.
 
-Im Folgenden betrachten wir den Funktions-/Werkzeugaufruf im Detail.
+Als Nächstes sehen wir uns Funktions/Tool-Aufrufe genauer an.
  
-### Funktions-/Werkzeugaufruf
+### Funktions/Tool-Aufrufe
 
-Der Funktionsaufruf ist die primäre Methode, mit der wir Large Language Models (LLMs) die Interaktion mit Werkzeugen ermöglichen. Oft werden „Funktion“ und „Werkzeug“ austauschbar verwendet, weil „Funktionen“ (Blöcke wiederverwendbaren Codes) die „Werkzeuge“ sind, die Agenten zur Ausführung von Aufgaben verwenden. Damit der Code einer Funktion aufgerufen werden kann, muss ein LLM die Benutzeranfrage mit der Beschreibung der Funktion abgleichen. Dazu wird ein Schema, das die Beschreibungen aller verfügbaren Funktionen enthält, an das LLM gesendet. Das LLM wählt dann die am besten geeignete Funktion für die Aufgabe aus und gibt deren Namen sowie Argumente zurück. Die ausgewählte Funktion wird aufgerufen, ihre Antwort wird an das LLM zurückgesendet, welches die Informationen nutzt, um auf die Benutzeranfrage zu antworten.
+Funktionsaufrufe sind die wichtigste Methode, um großen Sprachmodellen (LLMs) die Interaktion mit Tools zu ermöglichen. Die Begriffe „Funktion“ und „Tool“ werden häufig austauschbar verwendet, weil „Funktionen“ (wiederverwendbare Codeblöcke) die „Tools“ sind, mit denen Agenten Aufgaben ausführen. Damit der Code einer Funktion aufgerufen werden kann, muss ein LLM die Nutzeranfrage mit der Funktionsbeschreibung vergleichen. Dazu wird dem LLM ein Schema mit den Beschreibungen aller verfügbaren Funktionen gesendet. Das LLM wählt dann die für die Aufgabe am besten geeignete Funktion aus und gibt deren Namen und Argumente zurück. Die ausgewählte Funktion wird aufgerufen und ihre Antwort an das LLM zurückgesendet, das die Informationen nutzt, um auf die Nutzeranfrage zu antworten.
 
-Damit Entwickler den Funktionsaufruf für Agenten implementieren können, benötigen sie:
+Um Funktionsaufrufe für Agenten zu implementieren, benötigen Entwickler:
 
 1. Ein LLM-Modell, das Funktionsaufrufe unterstützt
 2. Ein Schema mit Funktionsbeschreibungen
 3. Den Code für jede beschriebene Funktion
 
-Nutzen wir das Beispiel, um die aktuelle Uhrzeit in einer Stadt zu ermitteln, um dies zu veranschaulichen:
+Veranschaulichen wir dies am Beispiel der Abfrage der aktuellen Uhrzeit in einer Stadt:
 
-1. **Initialisieren eines LLM, das Funktionsaufrufe unterstützt:**
+1. **Ein LLM initialisieren, das Funktionsaufrufe unterstützt:**
 
-    Nicht alle Modelle unterstützen Funktionsaufrufe, daher ist es wichtig zu prüfen, ob das verwendete LLM dies tut. <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> unterstützt Funktionsaufrufe. Wir beginnen, indem wir den Azure OpenAI Client initialisieren.
+    Nicht alle Modelle unterstützen Funktionsaufrufe. Daher ist es wichtig zu prüfen, ob das verwendete LLM sie unterstützt.     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> unterstützt Funktionsaufrufe. Wir können damit beginnen, den OpenAI-Client für die Azure OpenAI **Responses API** (den stabilen `/openai/v1/` Endpunkt – kein `api_version` erforderlich). 
 
     ```python
-    # Initialisieren Sie den Azure OpenAI-Client
-    client = AzureOpenAI(
-        azure_endpoint = os.getenv("AZURE_AI_PROJECT_ENDPOINT"), 
-        api_key=os.getenv("AZURE_OPENAI_API_KEY"),  
-        api_version="2024-05-01-preview"
+    # Initialize the OpenAI client for Azure OpenAI (Responses API, v1 endpoint)
+    client = OpenAI(
+        base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/",
+        api_key=os.environ["AZURE_OPENAI_API_KEY"],
     )
+    deployment_name = os.environ["AZURE_OPENAI_DEPLOYMENT"]
     ```
 
-1. **Erstellen eines Funktionsschemas**:
+1. **Ein Funktionsschema erstellen**:
 
-    Als Nächstes definieren wir ein JSON-Schema, das den Funktionsnamen, eine Beschreibung dessen, was die Funktion tut, sowie die Namen und Beschreibungen der Funktionsparameter enthält.  
-    Dieses Schema übergeben wir dann zusammen mit der Benutzeranfrage, die die Uhrzeit in San Francisco abfragt, an den zuvor erstellten Client. Wichtig ist, dass ein **Werkzeugaufruf** zurückgegeben wird, **nicht** die finale Antwort auf die Frage. Wie oben erwähnt, gibt das LLM den Namen der Funktion zurück, die es für die Aufgabe ausgewählt hat, und die Argumente, die übergeben werden.
+    Als Nächstes definieren wir ein JSON-Schema, das den Funktionsnamen, eine Beschreibung der Funktion sowie die Namen und Beschreibungen der Funktionsparameter enthält.
+    Anschließend übergeben wir dieses Schema zusammen mit der Nutzeranfrage nach der Uhrzeit in San Francisco an den zuvor erstellten Client. Wichtig ist, dass ein **Tool-Aufruf** zurückgegeben wird, **nicht** die endgültige Antwort auf die Frage. Wie bereits erwähnt, gibt das LLM den Namen der für die Aufgabe ausgewählten Funktion und die an sie zu übergebenden Argumente zurück.
 
     ```python
-    # Funktionsbeschreibung für das Modell zum Lesen
+    # Function description for the model to read (Responses API flat tool format)
     tools = [
         {
             "type": "function",
-            "function": {
-                "name": "get_current_time",
-                "description": "Get the current time in a given location",
-                "parameters": {
-                    "type": "object",
-                    "properties": {
-                        "location": {
-                            "type": "string",
-                            "description": "The city name, e.g. San Francisco",
-                        },
+            "name": "get_current_time",
+            "description": "Get the current time in a given location",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "location": {
+                        "type": "string",
+                        "description": "The city name, e.g. San Francisco",
                     },
-                    "required": ["location"],
                 },
-            }
+                "required": ["location"],
+            },
         }
     ]
     ```
    
     ```python
   
-    # Initiale Benutzeranfrage
-    messages = [{"role": "user", "content": "What's the current time in San Francisco"}] 
-  
-    # Erster API-Aufruf: Das Modell auffordern, die Funktion zu verwenden
-      response = client.chat.completions.create(
-          model=deployment_name,
-          messages=messages,
-          tools=tools,
-          tool_choice="auto",
-      )
-  
-      # Die Antwort des Modells verarbeiten
-      response_message = response.choices[0].message
-      messages.append(response_message)
-  
-      print("Model's response:")  
+    # Initial user message
+    messages = [{"role": "user", "content": "What's the current time in San Francisco"}]
 
-      print(response_message)
+    # First API call: Ask the model to use the function
+    response = client.responses.create(
+        model=deployment_name,
+        input=messages,
+        tools=tools,
+        tool_choice="auto",
+        store=False,
+    )
+
+    # The Responses API returns tool calls as function_call items in response.output.
+    # Append them to the conversation so the model has full context on the next turn.
+    messages += response.output
+
+    print("Model's response:")
+    print(response.output)
   
     ```
 
     ```bash
     Model's response:
-    ChatCompletionMessage(content=None, role='assistant', function_call=None, tool_calls=[ChatCompletionMessageToolCall(id='call_pOsKdUlqvdyttYB67MOj434b', function=Function(arguments='{"location":"San Francisco"}', name='get_current_time'), type='function')])
+    [ResponseFunctionToolCall(arguments='{"location":"San Francisco"}', call_id='call_pOsKdUlqvdyttYB67MOj434b', name='get_current_time', type='function_call')]
     ```
   
-1. **Der erforderliche Funktionscode zur Durchführung der Aufgabe:**
+1. **Der zur Ausführung der Aufgabe erforderliche Funktionscode:**
 
-    Nun, da das LLM entschieden hat, welche Funktion ausgeführt wird, muss der Code, der die Aufgabe durchführt, implementiert und ausgeführt werden.  
-    Wir können den Code zur Ermittlung der aktuellen Uhrzeit in Python implementieren. Außerdem müssen wir den Code schreiben, der aus der response_message den Namen und die Argumente extrahiert, um das Endergebnis zu erhalten.
+    Nachdem das LLM die auszuführende Funktion ausgewählt hat, muss der Code zur Ausführung der Aufgabe implementiert und ausgeführt werden.
+    Wir können den Code zum Abrufen der aktuellen Uhrzeit in Python implementieren. Außerdem müssen wir den Code schreiben, um den Namen und die Argumente aus der response_message zu extrahieren und das endgültige Ergebnis zu erhalten.
 
     ```python
       def get_current_time(location):
@@ -162,33 +160,36 @@ Nutzen wir das Beispiel, um die aktuelle Uhrzeit in einer Stadt zu ermitteln, um
     ```
 
      ```python
-     # Funktionsaufrufe verarbeiten
-      if response_message.tool_calls:
-          for tool_call in response_message.tool_calls:
-              if tool_call.function.name == "get_current_time":
-     
-                  function_args = json.loads(tool_call.function.arguments)
-     
-                  time_response = get_current_time(
-                      location=function_args.get("location")
-                  )
-     
-                  messages.append({
-                      "tool_call_id": tool_call.id,
-                      "role": "tool",
-                      "name": "get_current_time",
-                      "content": time_response,
-                  })
-      else:
-          print("No tool calls were made by the model.")  
-  
-      # Zweiter API-Aufruf: Die endgültige Antwort vom Modell erhalten
-      final_response = client.chat.completions.create(
-          model=deployment_name,
-          messages=messages,
-      )
-  
-      return final_response.choices[0].message.content
+    # Handle function calls
+    tool_calls = [item for item in response.output if item.type == "function_call"]
+    if tool_calls:
+        for tool_call in tool_calls:
+            if tool_call.name == "get_current_time":
+
+                function_args = json.loads(tool_call.arguments)
+
+                time_response = get_current_time(
+                    location=function_args.get("location")
+                )
+
+                # Return the tool result as a function_call_output item
+                messages.append({
+                    "type": "function_call_output",
+                    "call_id": tool_call.call_id,
+                    "output": time_response,
+                })
+    else:
+        print("No tool calls were made by the model.")
+
+    # Second API call: Get the final response from the model
+    final_response = client.responses.create(
+        model=deployment_name,
+        input=messages,
+        tools=tools,
+        store=False,
+    )
+
+    return final_response.output_text
      ```
 
      ```bash
@@ -197,134 +198,140 @@ Nutzen wir das Beispiel, um die aktuelle Uhrzeit in einer Stadt zu ermitteln, um
       The current time in San Francisco is 09:24 AM.
      ```
 
-Funktionsaufrufe stehen im Zentrum der meisten, wenn nicht aller Agenten-Werkzeug-Nutzungsdesigns. Die Implementierung von Grund auf kann jedoch manchmal herausfordernd sein.  
-Wie wir in [Lesson 2](../../../02-explore-agentic-frameworks) gelernt haben, bieten agentische Frameworks vorgefertigte Bausteine zur Implementierung von Werkzeugnutzung.
+Funktionsaufrufe stehen im Mittelpunkt der meisten, wenn nicht aller Entwürfe für die Tool-Nutzung durch Agenten. Ihre Implementierung von Grund auf kann jedoch manchmal schwierig sein.
+Wie wir in [Lektion 2](../../../02-explore-agentic-frameworks) gelernt haben, stellen agentische Frameworks vorgefertigte Bausteine zur Implementierung der Tool-Nutzung bereit.
+ 
+## Beispiele für die Tool-Nutzung mit agentischen Frameworks
 
-## Beispiele für die Werkzeugnutzung mit agentischen Frameworks
-
-Hier sind einige Beispiele, wie Sie das Tool Use Design Pattern mit verschiedenen agentischen Frameworks implementieren können:
+Hier sind einige Beispiele dafür, wie du das Entwurfsmuster für die Tool-Nutzung mit verschiedenen agentischen Frameworks implementieren kannst:
 
 ### Microsoft Agent Framework
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agent Framework</a> ist ein Open-Source-KI-Framework zum Erstellen von KI-Agenten. Es vereinfacht den Prozess der Funktionsaufrufe, indem es erlaubt, Werkzeuge als Python-Funktionen mit dem `@tool` Dekorator zu definieren. Das Framework übernimmt die hin- und herlaufende Kommunikation zwischen dem Modell und Ihrem Code. Es bietet auch Zugriff auf vorgefertigte Werkzeuge wie Dateisuche und Code Interpreter über den `AzureAIProjectAgentProvider`.
+<a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a> ist ein Open-Source-KI-Framework zur Entwicklung von KI-Agenten. Es vereinfacht die Verwendung von Funktionsaufrufen, indem es dir ermöglicht, Tools als Python-Funktionen mit dem `@tool` Dekorator zu definieren. Das Framework übernimmt die Kommunikation zwischen dem Modell und deinem Code. Außerdem bietet es Zugriff auf vorgefertigte Tools wie File Search und Code Interpreter über `FoundryChatClient`.
 
 Das folgende Diagramm veranschaulicht den Ablauf von Funktionsaufrufen mit dem Microsoft Agent Framework:
 
-![function calling](../../../translated_images/de/functioncalling-diagram.a84006fc287f6014.webp)
+![Funktionsaufruf](../../../translated_images/de/functioncalling-diagram.a84006fc287f6014.webp)
 
-Im Microsoft Agent Framework werden Werkzeuge als dekorierte Funktionen definiert. Die zuvor dargestellte Funktion `get_current_time` kann in ein Werkzeug umgewandelt werden, indem der `@tool` Dekorator verwendet wird. Das Framework serialisiert die Funktion und deren Parameter automatisch und erzeugt das Schema, das an das LLM gesendet wird.
+Im Microsoft Agent Framework werden Tools als dekorierte Funktionen definiert. Wir können die zuvor gezeigte Funktion `get_current_time` mithilfe des `@tool` Dekorators in ein Tool umwandeln. Das Framework serialisiert die Funktion und ihre Parameter automatisch und erstellt so das Schema, das an das LLM gesendet wird.
 
 ```python
+import os
 from agent_framework import tool
-from agent_framework.azure import AzureAIProjectAgentProvider
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-@tool
+@tool(approval_mode="never_require")
 def get_current_time(location: str) -> str:
     """Get the current time for a given location"""
     ...
 
-# Erstelle den Client
-provider = AzureAIProjectAgentProvider(credential=AzureCliCredential())
+# Create the client
+provider = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
 
-# Erstelle einen Agenten und führe ihn mit dem Tool aus
-agent = await provider.create_agent(name="TimeAgent", instructions="Use available tools to answer questions.", tools=get_current_time)
+# Create an agent and run with the tool
+agent = provider.as_agent(name="TimeAgent", instructions="Use available tools to answer questions.", tools=get_current_time)
 response = await agent.run("What time is it?")
 ```
-  
-### Azure AI Agent Service
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Azure AI Agent Service</a> ist ein neueres agentisches Framework, das Entwicklern ermöglicht, sicher hochwertige und erweiterbare KI-Agenten zu erstellen, bereitzustellen und zu skalieren, ohne die zugrunde liegenden Compute- und Speicherressourcen verwalten zu müssen. Es ist besonders nützlich für Unternehmensanwendungen, da es sich um einen vollständig verwalteten Dienst mit Enterprise-Grade-Sicherheit handelt.
+#### Tools von einem MCP-Server
 
-Im Vergleich zur direkten Entwicklung mit der LLM-API bietet der Azure AI Agent Service einige Vorteile, darunter:
+Tools müssen keine Funktionen in deinem eigenen Code sein. Ein Server, der das Model Context Protocol unterstützt (MCP, behandelt in [Lektion 11](../11-agentic-protocols/README.md)) stellt seine Tools zusammen mit ihren Schemas bereit. Das Framework kann sie auf dieselbe Weise laden, wie es eine dekorierte Funktion serialisiert. `MCPStreamableHTTPTool` verbindet sich über HTTP mit einem solchen Server, liest die Tool-Schemas und bietet sie dem Modell neben allen lokalen Tools an.
 
-- Automatisches Tool-Calling – kein Parsen eines Werkzeugaufrufs, Aufrufen des Werkzeugs und Handhaben der Antwort mehr erforderlich; all das geschieht jetzt serverseitig
-- Sicher verwaltete Daten – statt eigene Gesprächszustände zu verwalten, können Threads genutzt werden, um alle benötigten Informationen zu speichern
-- Out-of-the-box-Werkzeuge – Werkzeuge, mit denen Sie mit Ihren Datenquellen interagieren können, wie Bing, Azure AI Search und Azure Functions.
+Das folgende Beispiel verwendet den Websuchserver, der von <a href="https://keenable.ai" target="_blank">Keenable</a>gehostet wird. Er kann kostenlos und ohne Konto oder API-Schlüssel genutzt werden (Anfragen sind pro IP-Adresse begrenzt), sodass du nur die Zugangsdaten für dein Modell benötigst. Wie bei jedem Remote-Tool werden die vom Modell formulierten Suchanfragen an diesen Server gesendet.
 
-Die im Azure AI Agent Service verfügbaren Werkzeuge lassen sich in zwei Kategorien unterteilen:
+```python
+from agent_framework import MCPStreamableHTTPTool
 
-1. Wissenswerkzeuge:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/bing-grounding?tabs=python&pivots=overview" target="_blank">Grounding mit Bing Search</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/file-search?tabs=python&pivots=overview" target="_blank">Dateisuche</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-ai-search?tabs=azurecli%2Cpython&pivots=overview-azure-ai-search" target="_blank">Azure AI Search</a>
-
-2. Aktionswerkzeuge:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/function-calling?tabs=python&pivots=overview" target="_blank">Funktionsaufrufe</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/code-interpreter?tabs=python&pivots=overview" target="_blank">Code Interpreter</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/openapi-spec?tabs=python&pivots=overview" target="_blank">OpenAPI definierte Werkzeuge</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-functions?pivots=overview" target="_blank">Azure Functions</a>
-
-Der Agent Service ermöglicht es uns, diese Werkzeuge als `toolset` gemeinsam zu verwenden. Außerdem nutzt er `threads`, die den Nachrichtenverlauf eines bestimmten Gesprächs verfolgen.
-
-Stellen Sie sich vor, Sie sind Vertriebsmitarbeiter bei einem Unternehmen namens Contoso. Sie möchten einen Konversationsagenten entwickeln, der Fragen zu Ihren Verkaufsdaten beantworten kann.
-
-Das folgende Bild zeigt, wie Sie den Azure AI Agent Service nutzen könnten, um Ihre Verkaufsdaten zu analysieren:
-
-![Agentic Service In Action](../../../translated_images/de/agent-service-in-action.34fb465c9a84659e.webp)
-
-Um eines dieser Werkzeuge mit dem Service zu verwenden, können wir einen Client erstellen und ein Werkzeug oder Werkzeugset definieren. Praktisch können wir dafür den folgenden Python-Code verwenden. Das LLM kann das Werkzeugset betrachten und entscheiden, ob die benutzerdefinierte Funktion `fetch_sales_data_using_sqlite_query` oder der vorgefertigte Code Interpreter abhängig von der Benutzeranfrage verwendet wird.
-
-```python 
-import os
-from azure.ai.projects import AIProjectClient
-from azure.identity import DefaultAzureCredential
-from fetch_sales_data_functions import fetch_sales_data_using_sqlite_query # Funktion fetch_sales_data_using_sqlite_query, die in einer Datei fetch_sales_data_functions.py zu finden ist.
-from azure.ai.projects.models import ToolSet, FunctionTool, CodeInterpreterTool
-
-project_client = AIProjectClient.from_connection_string(
-    credential=DefaultAzureCredential(),
-    conn_str=os.environ["PROJECT_CONNECTION_STRING"],
+web_search = MCPStreamableHTTPTool(
+    name="Keenable web search",
+    url="https://api.keenable.ai/mcp",
 )
 
-# Toolset initialisieren
-toolset = ToolSet()
-
-# Funktionsaufruf-Agent mit der Funktion fetch_sales_data_using_sqlite_query initialisieren und zum Toolset hinzufügen
-fetch_data_function = FunctionTool(fetch_sales_data_using_sqlite_query)
-toolset.add(fetch_data_function)
-
-# Code Interpreter Tool initialisieren und zum Toolset hinzufügen.
-code_interpreter = code_interpreter = CodeInterpreterTool()
-toolset.add(code_interpreter)
-
-agent = project_client.agents.create_agent(
-    model="gpt-4o-mini", name="my-agent", instructions="You are helpful agent", 
-    toolset=toolset
-)
+# Connecting loads the server's tool schemas; the agent decides when to call them
+async with web_search:
+    agent = provider.as_agent(
+        name="ResearchAgent",
+        instructions="Use available tools to answer questions.",
+        tools=[web_search],
+    )
+    response = await agent.run("What is new in the latest Python release?")
+    print(response.text)
 ```
 
-## Welche besonderen Überlegungen gibt es bei der Verwendung des Tool Use Design Pattern zur Erstellung vertrauenswürdiger KI-Agenten?
+Der Server stellt zwei Tools bereit, `search_web_pages` und `fetch_page_content`. Wenn für eine Frage aktuelle Informationen benötigt werden, ruft das Modell `search_web_pages`auf, erhält Titel, URLs und Textausschnitte zurück und formuliert daraus seine Antwort. Dies ist derselbe Ablauf wie im obigen `get_current_time` Beispiel.
+  
+### Microsoft Foundry Agent Service
 
-Ein häufiges Anliegen bei dynamisch von LLMs generiertem SQL ist die Sicherheit, insbesondere das Risiko von SQL-Injektionen oder böswilligen Aktionen wie dem Löschen oder Manipulieren der Datenbank. Obwohl diese Bedenken berechtigt sind, können sie durch ordnungsgemäße Konfiguration der Datenbankzugriffsrechte effektiv gemindert werden. Für die meisten Datenbanken bedeutet dies, die Datenbank als schreibgeschützt zu konfigurieren. Für Datenbankdienste wie PostgreSQL oder Azure SQL sollte der Anwendung eine schreibgeschützte (SELECT) Rolle zugewiesen werden.
+[Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) ist ein verwalteter Dienst und kein zweites Agenten-Framework. Es ist wichtig, wo ein Tool ausgeführt wird: Foundry führt gehostete Tools wie Code Interpreter aus, während deine Anwendung einen benutzerdefinierten Funktionsaufruf ausführen und dessen Ergebnis zurückgeben muss. Eine Konversation kann den Verlauf über mehrere Gesprächsrunden speichern; die klassische Thread/Run-API wird nicht benötigt.
 
-Das Ausführen der Anwendung in einer sicheren Umgebung erhöht den Schutz zusätzlich. In Unternehmensszenarien werden Daten typischerweise aus operativen Systemen extrahiert und in einer schreibgeschützten Datenbank oder einem Data Warehouse mit einem benutzerfreundlichen Schema transformiert. Dieser Ansatz stellt sicher, dass die Daten sicher, für Leistung und Zugänglichkeit optimiert sind und die Anwendung nur eingeschränkten, schreibgeschützten Zugriff hat.
+Stell dir einen Vertriebsanalysten bei Contoso vor. Eine lokale Funktion könnte freigegebene Verkaufszahlen abrufen. Ein gehostetes Tool könnte diese Zahlen anschließend analysieren, ohne modellgenerierten Code auf dem Arbeitsplatzrechner des Analysten auszuführen.
 
-## Beispielcodes
+![Agenten-Dienst in Aktion](../../../translated_images/de/agent-service-in-action.34fb465c9a84659e.webp)
+
+Das folgende Beispiel isoliert den Analyseschritt anhand synthetischer Zahlen. Es ruft die Responses API des Projekts direkt auf, ohne einen persistenten Agenten zu erstellen. [Code Interpreter](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/code-interpreter) erfordert ein unterstütztes Modell und eine unterstützte Region und kann zusätzliche Containerkosten verursachen. Er ist **nicht** für das Notebook dieser Lektion erforderlich.
+
+```python
+import os
+
+from azure.ai.projects import AIProjectClient
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
+
+load_dotenv()
+credential = AzureCliCredential(tenant_id=os.getenv("AZURE_TENANT_ID") or "")
+with AIProjectClient(endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"], credential=credential) as project:
+    with project.get_openai_client() as client:
+        response = client.responses.create(
+            model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+            tools=[{"type": "code_interpreter", "container": {"type": "auto"}}],
+            input="Use Python to calculate the mean of these quarterly sales figures: 120, 135, 128, 157.",
+        )
+        print(response.output_text)
+```
+
+## Was ist bei der Nutzung des Entwurfsmusters für die Tool-Nutzung zu beachten, um vertrauenswürdige KI-Agenten zu entwickeln?
+
+Ein häufiges Bedenken bei dynamisch von LLMs generiertem SQL ist die Sicherheit, insbesondere das Risiko von SQL-Injection oder schädlichen Aktionen wie dem Löschen oder Manipulieren der Datenbank. Diese Bedenken sind berechtigt, lassen sich aber durch die korrekte Konfiguration der Datenbankzugriffsrechte wirksam verringern. Bei den meisten Datenbanken bedeutet dies, sie schreibgeschützt zu konfigurieren. Bei Datenbankdiensten wie PostgreSQL oder Azure SQL sollte der Anwendung eine schreibgeschützte (SELECT) Rolle zugewiesen werden.
+
+Die Ausführung der Anwendung in einer sicheren Umgebung erhöht den Schutz zusätzlich. In Unternehmensszenarien werden Daten üblicherweise aus operativen Systemen extrahiert und in eine schreibgeschützte Datenbank oder ein Data Warehouse mit einem benutzerfreundlichen Schema transformiert. Dieser Ansatz stellt sicher, dass die Daten geschützt und für Leistung und Zugänglichkeit optimiert sind und dass die Anwendung nur eingeschränkten Lesezugriff hat.
+
+## Codebeispiele
+
+Schließe die [Einrichtung des Foundry-Notebooks](../00-course-setup/README.md#verify-your-setup)ab. Das Python-Notebook verwendet lokale Tool-Funktionen; es benötigt weder einen Remote-Tool-Server noch einen Modell-API-Schlüssel.
 
 - Python: [Agent Framework](./code_samples/04-python-agent-framework.ipynb)
 - .NET: [Agent Framework](./code_samples/04-dotnet-agent-framework.md)
 
-## Noch Fragen zum Tool Use Design Pattern?
+## Weitere Fragen zu den Entwurfsmustern für die Tool-Nutzung?
 
-Treten Sie dem [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) bei, um andere Lernende zu treffen, an Office Hours teilzunehmen und Ihre Fragen zu KI-Agenten beantwortet zu bekommen.
+Tritt dem [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) bei, um andere Lernende zu treffen, an Sprechstunden teilzunehmen und Antworten auf deine Fragen zu KI-Agenten zu erhalten.
 
-## Zusätzliche Ressourcen
+## Weitere Ressourcen
 
 - <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Azure AI Agents Service Workshop</a>
 - <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Contoso Creative Writer Multi-Agent Workshop</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agent Framework Übersicht</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Übersicht über das Microsoft Agent Framework</a>
+
+## Smoke-Test für diesen Agenten (Optional)
+
+Nachdem du in [Lektion 16](../16-deploying-scalable-agents/README.md)gelernt hast, Agenten bereitzustellen, kannst du den `TravelToolAgent` (ruft er seine Tools noch auf und antwortet er?) dieser Lektion mit [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json)einem Smoke-Test unterziehen. Siehe [`tests/README.md`](../tests/README.md) für die Anleitung zur Ausführung.
 
 ## Vorherige Lektion
 
-[Verstehen agentischer Design Patterns](../03-agentic-design-patterns/README.md)
+[Agentische Entwurfsmuster verstehen](../03-agentic-design-patterns/README.md)
 
 ## Nächste Lektion
+
 [Agentic RAG](../05-agentic-rag/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, weisen wir darauf hin, dass maschinelle Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ausgangssprache ist als maßgebliche Quelle zu betrachten. Für wichtige Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Nutzung dieser Übersetzung entstehen.
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

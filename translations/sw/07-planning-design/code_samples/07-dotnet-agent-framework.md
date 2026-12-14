@@ -1,33 +1,37 @@
-# 🎯 Mipango na Mitindo ya Ubunifu na GitHub Models (.NET)
+# 🎯 Miundo ya Upangaji na Usanifu kwa kutumia Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Malengo ya Kujifunza
 
-Notebook hii inaonyesha mipango ya kiwango cha biashara na mitindo ya ubunifu kwa ajili ya kujenga mawakala wenye akili kwa kutumia Microsoft Agent Framework katika .NET na GitHub Models. Utajifunza kuunda mawakala wanaoweza kugawa matatizo magumu, kupanga suluhisho za hatua nyingi, na kutekeleza mtiririko wa kazi wa hali ya juu kwa kutumia vipengele vya biashara vya .NET.
+Daftari hili linaonyesha miundo ya upangaji na usanifu ya kiwango cha biashara ya kuunda mawakala mahiri kwa kutumia Microsoft Agent Framework katika .NET pamoja na Microsoft Foundry (Responses API). Utajifunza kuunda mawakala wanaoweza kugawa matatizo changamano katika sehemu, kupanga suluhisho za hatua nyingi, na kutekeleza mtiririko changamano wa kazi kwa kutumia vipengele vya .NET vya biashara.
 
 ## ⚙️ Mahitaji ya Awali na Usanidi
 
-**Mazingira ya Maendeleo:**
-- .NET 9.0 SDK au zaidi
-- Visual Studio 2022 au VS Code na kiendelezi cha C#
-- Ufikiaji wa GitHub Models API
+Mawakala katika mfano huu huendeshwa ndani ya mchakato. Huita Responses API ya mradi kwa ajili ya ukisiaji wa modeli; si matoleo ya mawakala yaliyosajiliwa katika Foundry. Baadhi ya aina za Responses na zana katika vifurushi vya SDK vilivyobandikwa zimewekwa alama kuwa za majaribio; mifano hii hujijumuisha waziwazi ili kupokea uchunguzi huo.
 
-**Vitegemezi Vinavyohitajika:**
+**Mazingira ya Uendelezaji:**
+- .NET 10 SDK au matoleo ya juu zaidi
+- Visual Studio yenye usaidizi wa .NET 10 au VS Code yenye kiendelezi cha C#
+- Usajili wa Azure wenye mradi wa Microsoft Foundry na utumiaji wa modeli unaoweza kutumia Responses
+- Azure CLI — ingia kwa kutumia `az login`
+
+**Mategemeo Yanayohitajika:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="9.9.0" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="9.9.0-preview.1.25458.4" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Usanidi wa Mazingira (Faili ya .env):**
+**Usanidi wa Mazingira (faili ya .env):**
 ```env
-GITHUB_TOKEN=your_github_personal_access_token
-GITHUB_ENDPOINT=https://models.inference.ai.azure.com
-GITHUB_MODEL_ID=gpt-4o-mini
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
 ## Kuendesha Msimbo
 
-Somu hili linajumuisha utekelezaji wa Programu ya Faili Moja ya .NET. Ili kuiendesha:
+Somo hili linajumuisha utekelezaji wa .NET Single File App. Ili kuuendesha:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -45,19 +49,19 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## Utekelezaji wa Msimbo
 
-Utekelezaji kamili unapatikana katika `07-dotnet-agent-framework.cs`, ambayo inaonyesha:
+Utekelezaji kamili unapatikana katika `07-dotnet-agent-framework.cs`, unaoonyesha:
 
 - Kupakia usanidi wa mazingira kwa kutumia DotNetEnv
-- Kuseti mteja wa OpenAI kwa GitHub Models
-- Kufafanua mifano ya data iliyopangwa (Plan na TravelPlan) kwa kutumia serialization ya JSON
-- Kuunda wakala wa AI na matokeo yaliyopangwa kwa kutumia JSON schema
-- Kutekeleza maombi ya mipango na majibu salama kwa aina
+- Kusanidi kiteja cha Microsoft Foundry na kuunda wakala wa AI kwa kutumia `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
+- Kufafanua modeli za data zenye muundo (Plan na TravelPlan) kwa kutumia usanifishaji wa JSON
+- Kuunda wakala wa AI wenye matokeo yenye muundo kwa kutumia JSON schema
+- Kutekeleza maombi ya upangaji kwa majibu salama kwa aina
 
 ## Dhana Muhimu
 
-### Mipango Iliyopangwa na Mifano Salama kwa Aina
+### Upangaji Wenye Muundo kwa Kutumia Modeli Salama kwa Aina
 
-Wakala hutumia madarasa ya C# kufafanua muundo wa matokeo ya mipango:
+Wakala hutumia madarasa ya C# kufafanua muundo wa matokeo ya upangaji:
 
 ```csharp
 public class Plan
@@ -79,39 +83,46 @@ public class TravelPlan
 }
 ```
 
-### JSON Schema kwa Matokeo Yaliyopangwa
+### JSON Schema kwa Matokeo Yenye Muundo
 
-Wakala umesetiwa kurudisha majibu yanayolingana na schema ya TravelPlan:
+Wakala husanidiwa ili kurudisha majibu yanayolingana na schema ya TravelPlan:
 
 ```csharp
-ChatClientAgentOptions agentOptions = new(name: AGENT_NAME, instructions: AGENT_INSTRUCTIONS)
+ChatClientAgentOptions agentOptions = new()
 {
+    Name = AGENT_NAME,
     ChatOptions = new()
     {
+        Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
-            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
+            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan), inferenceOptions: new()
+            {
+                TransformOptions = new() { DisallowAdditionalProperties = true, RequireAllProperties = true }
+            }),
             schemaName: "TravelPlan",
             schemaDescription: "Travel Plan with main_task and subtasks")
     }
 };
 ```
 
-### Maelekezo ya Wakala wa Mipango
+### Maelekezo ya Wakala Mpangaji
 
-Wakala hufanya kama mratibu, akigawa kazi kwa mawakala maalum:
+Mpangaji hupokea maelekezo yake ya uelekezaji kupitia `ChatOptions.Instructions` na huyatumia kugawa kazi ndogo kwa mawakala walioorodheshwa hapa chini.
 
-- FlightBooking: Kwa kuweka nafasi za ndege na kutoa taarifa za ndege
+- FlightBooking: Kwa kuweka nafasi za safari za ndege na kutoa taarifa za safari hizo
 - HotelBooking: Kwa kuweka nafasi za hoteli na kutoa taarifa za hoteli
-- CarRental: Kwa kuweka nafasi za magari na kutoa taarifa za kukodisha magari
-- ActivitiesBooking: Kwa kuweka nafasi za shughuli na kutoa taarifa za shughuli
+- CarRental: Kwa kukodisha magari na kutoa taarifa za ukodishaji wa magari
+- ActivitiesBooking: Kwa kuweka nafasi za shughuli na kutoa taarifa zake
 - DestinationInfo: Kwa kutoa taarifa kuhusu maeneo ya safari
 - DefaultAgent: Kwa kushughulikia maombi ya jumla
 
 ## Matokeo Yanayotarajiwa
 
-Unapoendesha wakala na ombi la kupanga safari, itachambua ombi hilo na kutoa mpango uliopangwa na mgawanyo wa kazi kwa mawakala maalum, uliopangwa kama JSON inayolingana na schema ya TravelPlan.
+Unapoendesha wakala kwa ombi la kupanga safari, utachanganua ombi hilo na kuunda mpango wenye muundo, ukiwa na ugawaji unaofaa wa kazi kwa mawakala maalumu, uliopangiliwa kama JSON inayofuata schema ya TravelPlan.
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

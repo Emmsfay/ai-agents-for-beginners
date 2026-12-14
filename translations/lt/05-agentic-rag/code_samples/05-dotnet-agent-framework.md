@@ -1,135 +1,124 @@
-# 🔍 Įmonės RAG su Azure AI Foundry (.NET)
+# 🔍 Įmonės RAG su Microsoft Foundry (.NET)
 
 ## 📋 Mokymosi tikslai
 
-Šiame užrašų knygelėje parodoma, kaip sukurti įmonės lygio Retrieval-Augmented Generation (RAG) sistemas naudojant Microsoft Agent Framework .NET su Azure AI Foundry. Išmoksite kurti gamybai paruoštus agentus, kurie gali ieškoti dokumentuose ir pateikti tikslius, kontekstinius atsakymus su įmonės saugumu ir mastelio keitimu.
+Naudokite Microsoft Agent Framework ir versijuotą Microsoft Foundry agentą, kad atsakytumėte į kelionių draudimo klausimą pagal pateiktą `document.md`.
 
-**Įmonės RAG galimybės, kurias sukursite:**
-- 📚 **Dokumentų intelektas**: Pažangus dokumentų apdorojimas su Azure AI paslaugomis
-- 🔍 **Semantinė paieška**: Aukštos kokybės vektorinė paieška su įmonės funkcijomis
-- 🛡️ **Saugumo integracija**: Prieigos kontrolė pagal vaidmenis ir duomenų apsaugos modeliai
-- 🏢 **Mastelio keitimo architektūra**: Gamybai paruoštos RAG sistemos su stebėjimu
+- Įkelkite dokumentą ir palaukite, kol bus baigtas jo indeksavimas vektorių saugykloje.
+- Suteikite agentui File Search įrankį, apribotą šia saugykla.
+- Paprašykite atsakymo su citatomis. Pabandykite užduoti nesusijusį klausimą ir patikrinkite, ar agentas laikosi nurodymo atsisakyti atsakyti.
+- Atlikę pratimą pašalinkite įkeltą failą, saugyklą ir agento versiją.
 
 ## 🎯 Įmonės RAG architektūra
 
 ### Pagrindiniai įmonės komponentai
-- **Azure AI Foundry**: Valdoma įmonės AI platforma su saugumu ir atitiktimi
-- **Nuolatiniai agentai**: Agentai su pokalbių istorija ir konteksto valdymu
-- **Vektorinės saugyklos valdymas**: Įmonės lygio dokumentų indeksavimas ir paieška
-- **Tapatybės integracija**: Azure AD autentifikacija ir prieigos kontrolė pagal vaidmenis
+- **Microsoft Foundry**: valdoma įmonės DI platforma su saugumo ir atitikties funkcijomis
+- **Versijuoti agentai**: deklaratyvus Foundry agento aprašas susieja File Search su šio vykdymo vektorių saugykla
+- **Vektorių saugyklos valdymas**: įmonės lygio dokumentų indeksavimas ir paieška
+- **Tapatybės integravimas**: Microsoft Entra ID autentifikavimas ir vaidmenimis pagrįsta prieigos kontrolė
 
-### .NET įmonės privalumai
-- **Tipų saugumas**: Kompiliavimo metu tikrinamos RAG operacijos ir duomenų struktūros
-- **Asinchroninis našumas**: Neužblokuojantis dokumentų apdorojimas ir paieškos operacijos
-- **Atminties valdymas**: Efektyvus išteklių naudojimas dideliems dokumentų rinkiniams
-- **Integracijos modeliai**: Natūrali Azure paslaugų integracija su priklausomybių injekcija
+### .NET privalumai įmonėms
+- **Tipų sauga**: RAG operacijų ir duomenų struktūrų tikrinimas kompiliavimo metu
+- **Asinchroninis našumas**: neblokuojamas dokumentų apdorojimas ir paieškos operacijos
+- **Atminties valdymas**: efektyvus išteklių naudojimas dirbant su dideliais dokumentų rinkiniais
+- **Integravimo šablonai**: savasis Azure paslaugų integravimas naudojant priklausomybių įterpimą
 
 ## 🏗️ Techninė architektūra
 
-### Įmonės RAG procesas
+### Įmonės RAG konvejeris
 ```
-Document Upload → Security Validation → Vector Processing → Index Creation
-                      ↓                    ↓                  ↓
-User Query → Authentication → Semantic Search → Context Ranking → AI Response
+Upload document → Index in vector store → Bind store to agent version
+User question → Project Responses API → File Search → Grounded answer
 ```
 
 ### Pagrindiniai .NET komponentai
-- **Azure.AI.Agents.Persistent**: Įmonės agentų valdymas su būsenos išsaugojimu
-- **Azure.Identity**: Integruota autentifikacija saugiam Azure paslaugų naudojimui
-- **Microsoft.Agents.AI.AzureAI**: Optimizuotas Azure agentų sistemos įgyvendinimas
-- **System.Linq.Async**: Aukštos kokybės asinchroninės LINQ operacijos
+- **Azure.AI.Projects**: sukurkite versijuotą agentą ir gaukite su projektu susietus failų, vektorių saugyklos ir Responses klientus.
+- **Azure.Identity**: naudokite `AzureCliCredential` po `az login`.
+- **Microsoft Agent Framework**: pritaikykite su versija susietą Responses klientą prie `AIAgent` ir užduokite klausimą naudodami `AgentSession`.
 
 ## 🔧 Įmonės funkcijos ir privalumai
 
+Saugumo, mastelio keitimo ir diegimo skirsniuose aptariami aspektai, į kuriuos reikėtų atsižvelgti plečiant šį pavyzdį; demonstracinėje versijoje šios kontrolės priemonės neįdiegtos.
+
 ### Saugumas ir atitiktis
-- **Azure AD integracija**: Įmonės tapatybės valdymas ir autentifikacija
-- **Prieiga pagal vaidmenis**: Detali leidimų kontrolė dokumentų prieigai ir operacijoms
-- **Duomenų apsauga**: Šifravimas saugojimo metu ir perduodant jautrius dokumentus
-- **Audito žurnalai**: Išsamus veiklos stebėjimas atitikties reikalavimams
+- **Microsoft Entra ID integravimas**: įmonės tapatybės valdymas ir autentifikavimas
+- **Vaidmenimis pagrįsta prieiga**: detalūs dokumentų prieigos ir operacijų leidimai
+- **Duomenų apsauga**: saugomų ir perduodamų slaptų dokumentų šifravimas
+- **Audito žurnalai**: išsamus veiklos stebėjimas, atitinkantis atitikties reikalavimus
 
 ### Našumas ir mastelio keitimas
-- **Jungčių telkiniai**: Efektyvus Azure paslaugų jungčių valdymas
-- **Asinchroninis apdorojimas**: Neužblokuojančios operacijos didelio našumo scenarijams
-- **Talpyklos strategijos**: Protingas dažnai pasiekiamų dokumentų talpyklavimas
-- **Krovos balansavimas**: Paskirstytas apdorojimas didelio masto diegimams
+- **Ryšių telkiniai**: efektyvus ryšių su Azure paslaugomis valdymas
+- **Asinchroninis apdorojimas**: neblokuojamos operacijos didelio pralaidumo scenarijams
+- **Podėliavimo strategijos**: išmanus dažnai pasiekiamų dokumentų podėliavimas
+- **Apkrovos balansavimas**: paskirstytasis apdorojimas didelio masto diegimams
 
-### Valdymas ir stebėjimas
-- **Sveikatos patikrinimai**: Įmontuotas RAG sistemos komponentų stebėjimas
-- **Našumo metrika**: Išsami paieškos kokybės ir atsako laiko analizė
-- **Klaidų valdymas**: Išsamus išimčių valdymas su pakartojimo politikomis
-- **Konfigūracijos valdymas**: Aplinkai pritaikyti nustatymai su validacija
+### Valdymas ir stebėsena
+- **Sveikatos patikros**: integruota RAG sistemos komponentų stebėsena
+- **Našumo metrikos**: išsami paieškos kokybės ir atsakymo laiko analizė
+- **Klaidų apdorojimas**: išsamus išimčių valdymas su pakartojimo strategijomis
+- **Konfigūracijos valdymas**: konkrečiai aplinkai skirti parametrai su tikrinimu
 
-## ⚙️ Reikalavimai ir nustatymai
+## ⚙️ Būtinosios sąlygos ir sąranka
+
+Vykdykite iš `05-agentic-rag/code_samples`, kad būtų išspręstas `document.md`. Užrašinei naudokite C# (.NET Interactive) branduolį. Prisegtuose SDK paketuose kai kurie Responses ir įrankių tipai pažymėti kaip eksperimentiniai; pavyzdžiuose šie diagnostiniai pranešimai aiškiai patvirtinami.
 
 **Kūrimo aplinka:**
-- .NET 9.0 SDK arba naujesnė versija
-- Visual Studio 2022 arba VS Code su C# plėtiniu
-- Azure prenumerata su AI Foundry prieiga
+- .NET 10 SDK arba naujesnė versija
+- Visual Studio su .NET 10 palaikymu arba VS Code su C# plėtiniu
+- Azure prenumerata su prieiga prie Microsoft Foundry
 
-**Reikalingi NuGet paketai:**
+**Būtini NuGet paketai:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="9.9.0" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.5" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Azure autentifikacijos nustatymai:**
-```bash
-# Install Azure CLI and authenticate
-az login
-az account set --subscription "your-subscription-id"
+**Aplinka ir leidimai:** Prisijunkite naudodami `az login`. Kad galėtumėte sukurti agento versiją ir naudoti File Search, jūsų tapatybei projekte turi būti priskirtas **Foundry User** vaidmuo. Vykdykite [Kurso sąrankos](../../00-course-setup/README.md) instrukcijas ir patikrinkite prieigą prie projekto. Nustatykite šiuos apvalkalo kintamuosius arba įrašykite juos į nesekamą `.env`:
+
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-**Aplinkos konfigūracija:**
-* Azure AI Foundry konfigūracija (automatiškai tvarkoma per Azure CLI)
-* Įsitikinkite, kad esate autentifikuotas tinkamoje Azure prenumeratoje
+Diegimas turi palaikyti Responses ir File Search. Programa įkelia tik pateiktą `document.md`, palaukia, kol bus baigtas indeksavimas, ir tada pateikia užklausas savo sukurtai versijai. Ji bando ištrinti šią versiją, vektorių saugyklą ir įkeltą failą naudodama `finally`. Jei vykdymas nutrūksta, patikrinkite, ar projekte neliko šių išteklių.
 
-## 📊 Įmonės RAG modeliai
+## 📊 Įmonės RAG šablonai
 
-### Dokumentų valdymo modeliai
-- **Masinis įkėlimas**: Efektyvus didelių dokumentų rinkinių apdorojimas
-- **Inkrementiniai atnaujinimai**: Dokumentų pridėjimas ir keitimas realiu laiku
-- **Versijų kontrolė**: Dokumentų versijų valdymas ir pakeitimų stebėjimas
-- **Metaduomenų valdymas**: Turtingi dokumentų atributai ir taksonomija
+### Dokumentų valdymo šablonai
+- **Masinis įkėlimas**: efektyvus didelių dokumentų rinkinių apdorojimas
+- **Laipsniškas atnaujinimas**: dokumentų pridėjimas ir keitimas realiuoju laiku
+- **Versijų valdymas**: dokumentų versijavimas ir pakeitimų stebėjimas
+- **Metaduomenų valdymas**: išsamūs dokumentų atributai ir taksonomija
 
-### Paieškos ir gavimo modeliai
-- **Hibridinė paieška**: Semantinės ir raktažodžių paieškos derinimas optimaliems rezultatams
-- **Fasuota paieška**: Daugiamatė filtracija ir kategorijų nustatymas
-- **Relevancijos derinimas**: Individualizuoti vertinimo algoritmai specifiniams poreikiams
-- **Rezultatų reitingavimas**: Pažangus reitingavimas su verslo logikos integracija
+### Paieškos ir gavimo šablonai
+- **Mišri paieška**: semantinės ir raktažodžių paieškos derinimas siekiant geriausių rezultatų
+- **Paieška pagal aspektus**: daugiamatis filtravimas ir skirstymas į kategorijas
+- **Atitikties derinimas**: tinkintieji vertinimo algoritmai konkrečios srities poreikiams
+- **Rezultatų reitingavimas**: pažangus reitingavimas, integruotas su verslo logika
 
-### Saugumo modeliai
-- **Dokumentų lygio saugumas**: Detali prieigos kontrolė kiekvienam dokumentui
-- **Duomenų klasifikacija**: Automatinis jautrumo žymėjimas ir apsauga
-- **Audito pėdsakai**: Išsamus visų RAG operacijų žurnalavimas
-- **Privatumo apsauga**: PII aptikimas ir redagavimas
+### Saugumo šablonai
+- **Dokumentų lygmens sauga**: detali kiekvieno dokumento prieigos kontrolė
+- **Duomenų klasifikavimas**: automatinis slaptumo žymėjimas ir apsauga
+- **Audito pėdsakai**: išsamus visų RAG operacijų registravimas
+- **Privatumo apsauga**: asmens duomenų aptikimo ir slėpimo galimybės
 
 ## 🔒 Įmonės saugumo funkcijos
 
-### Autentifikacija ir autorizacija
-```csharp
-// Azure AD integrated authentication
-var credential = new AzureCliCredential();
-var agentsClient = new PersistentAgentsClient(endpoint, credential);
-
-// Role-based access validation
-if (!await ValidateUserPermissions(user, documentId))
-{
-    throw new UnauthorizedAccessException("Insufficient permissions");
-}
-```
+### Autentifikavimas ir autorizavimas
+`AIProjectClient` naudoja jūsų Azure CLI tapatybę. Prieigą prie agentų kūrimo ir įkeltų failų skaitymo kontroliuoja projektui priskirti vaidmenys, o ne raginimo instrukcijos.
 
 ### Duomenų apsauga
-- **Šifravimas**: Pilnas dokumentų ir paieškos indeksų šifravimas
-- **Prieigos kontrolė**: Integracija su Azure AD vartotojų ir grupių leidimams
-- **Duomenų buvimo vieta**: Geografinė duomenų vietos kontrolė atitikties reikalavimams
-- **Atsarginės kopijos ir atkūrimas**: Automatinės atsarginės kopijos ir atkūrimo galimybės
+- **Šifravimas**: visapusiškas dokumentų ir paieškos indeksų šifravimas
+- **Prieigos kontrolė**: integravimas su Microsoft Entra ID naudotojų ir grupių leidimams valdyti
+- **Duomenų rezidavimas**: geografinės duomenų vietos kontrolė, užtikrinanti atitiktį
+- **Atsarginės kopijos ir atkūrimas**: automatinių atsarginių kopijų kūrimo ir atkūrimo po nelaimių galimybės
 
 ## 📈 Našumo optimizavimas
 
-### Asinchroninio apdorojimo modeliai
+### Asinchroninio apdorojimo šablonai
 ```csharp
 // Efficient async document processing
 await foreach (var document in documentStream.AsAsyncEnumerable())
@@ -139,56 +128,56 @@ await foreach (var document in documentStream.AsAsyncEnumerable())
 ```
 
 ### Atminties valdymas
-- **Srautinio apdorojimo**: Didelių dokumentų apdorojimas be atminties problemų
-- **Išteklių telkiniai**: Efektyvus brangių išteklių pakartotinis naudojimas
-- **Šiukšlių surinkimas**: Optimizuoti atminties paskirstymo modeliai
-- **Jungčių valdymas**: Tinkamas Azure paslaugų jungčių gyvavimo ciklas
+- **Srautinis apdorojimas**: apdorokite didelius dokumentus nesusidurdami su atminties problemomis
+- **Išteklių telkiniai**: efektyvus brangių išteklių pakartotinis naudojimas
+- **Šiukšlių surinkimas**: optimizuoti atminties paskirstymo šablonai
+- **Ryšių valdymas**: tinkamas Azure paslaugų ryšių gyvavimo ciklo valdymas
 
-### Talpyklos strategijos
-- **Užklausų talpyklavimas**: Dažnai vykdomų paieškų talpyklavimas
-- **Dokumentų talpyklavimas**: Atminties talpyklavimas populiariems dokumentams
-- **Indeksų talpyklavimas**: Optimizuotas vektorinių indeksų talpyklavimas
-- **Rezultatų talpyklavimas**: Protingas sugeneruotų atsakymų talpyklavimas
+### Podėliavimo strategijos
+- **Užklausų podėliavimas**: dažnai vykdomų paieškų podėliavimas
+- **Dokumentų podėliavimas**: dažnai naudojamų dokumentų podėliavimas atmintyje
+- **Indeksų podėliavimas**: optimizuotas vektorių indeksų podėliavimas
+- **Rezultatų podėliavimas**: išmanus sugeneruotų atsakymų podėliavimas
 
 ## 📊 Įmonės naudojimo atvejai
 
 ### Žinių valdymas
-- **Įmonės wiki**: Išmanioji paieška per įmonės žinių bazes
-- **Politikos ir procedūros**: Automatinė atitikties ir procedūrų pagalba
-- **Mokymo medžiaga**: Išmanioji mokymosi ir tobulėjimo pagalba
-- **Tyrimų duomenų bazės**: Akademinių ir mokslinių straipsnių analizės sistemos
+- **Įmonės vikis**: išmanioji paieška įmonės žinių bazėse
+- **Politikos ir procedūros**: automatizuotos atitikties ir procedūrų gairės
+- **Mokymo medžiaga**: išmanioji pagalba mokymosi ir tobulėjimo srityje
+- **Mokslinių tyrimų duomenų bazės**: akademinių ir mokslinių straipsnių analizės sistemos
 
-### Klientų aptarnavimas
-- **Pagalbos žinių bazė**: Automatiniai klientų aptarnavimo atsakymai
-- **Produkto dokumentacija**: Išmanioji produkto informacijos paieška
-- **Trikčių šalinimo vadovai**: Kontekstinė problemų sprendimo pagalba
-- **DUK sistemos**: Dinaminis DUK generavimas iš dokumentų rinkinių
+### Pagalba klientams
+- **Pagalbos žinių bazė**: automatizuoti atsakymai klientų aptarnavimo klausimais
+- **Produktų dokumentacija**: išmanus produktų informacijos gavimas
+- **Trikčių šalinimo vadovai**: kontekstinė pagalba sprendžiant problemas
+- **DUK sistemos**: dinamiškas dažnai užduodamų klausimų generavimas iš dokumentų rinkinių
 
-### Reguliavimo atitiktis
-- **Teisinių dokumentų analizė**: Sutarčių ir teisinių dokumentų intelektas
-- **Atitikties stebėjimas**: Automatinis reguliavimo atitikties tikrinimas
-- **Rizikos vertinimas**: Dokumentais pagrįsta rizikos analizė ir ataskaitos
-- **Audito pagalba**: Išmanioji dokumentų paieška auditams
+### Teisės aktų reikalavimų laikymasis
+- **Teisinių dokumentų analizė**: sutarčių ir teisinių dokumentų analizė
+- **Atitikties stebėsena**: automatizuotas teisės aktų reikalavimų laikymosi tikrinimas
+- **Rizikos vertinimas**: dokumentais pagrįsta rizikos analizė ir ataskaitų rengimas
+- **Pagalba atliekant auditą**: išmanioji dokumentų paieška auditams
 
-## 🚀 Gamybos diegimas
+## 🚀 Diegimas gamybinėje aplinkoje
 
-### Stebėjimas ir stebimumas
-- **Application Insights**: Išsami telemetrija ir našumo stebėjimas
-- **Individuali metrika**: Verslo specifinių KPI stebėjimas ir įspėjimai
-- **Paskirstytas sekimas**: Pilnas užklausų sekimas per paslaugas
-- **Sveikatos skydeliai**: Realaus laiko sistemos sveikatos ir našumo vizualizacija
+### Stebėsena ir stebimumas
+- **Application Insights**: išsami telemetrija ir našumo stebėsena
+- **Pasirinktinė metrika**: konkretaus verslo KPI stebėjimas ir įspėjimai
+- **Paskirstytasis sekimas**: užklausų sekimas visuose paslaugų sluoksniuose
+- **Sveikatos skydeliai**: sistemos būklės ir našumo vizualizavimas realiuoju laiku
 
 ### Mastelio keitimas ir patikimumas
-- **Automatinis mastelio keitimas**: Automatinis mastelio keitimas pagal apkrovą ir našumo metriką
-- **Didelis prieinamumas**: Daugiaregioninis diegimas su perjungimo galimybėmis
-- **Krovos testavimas**: Našumo patvirtinimas esant įmonės apkrovai
-- **Avarinis atkūrimas**: Automatinės atsarginės kopijos ir atkūrimo procedūros
+- **Automatinis mastelio keitimas**: automatinis mastelio keitimas pagal apkrovą ir našumo metrikas
+- **Aukštas pasiekiamumas**: kelių regionų diegimas su perjungimo į atsarginę sistemą galimybėmis
+- **Apkrovos testavimas**: našumo tikrinimas esant įmonės masto apkrovai
+- **Atkūrimas po nelaimių**: automatinės atsarginių kopijų kūrimo ir atkūrimo procedūros
 
-Pasiruošę kurti įmonės lygio RAG sistemas, kurios gali tvarkyti jautrius dokumentus dideliu mastu? Sukurkime išmaniąsias žinių sistemas įmonei! 🏢📖✨
+Pasiruošę kurti įmonės lygio RAG sistemas, galinčias dideliu mastu apdoroti slaptus dokumentus? Kurkime įmonėms skirtas išmaniąsias žinių sistemas! 🏢📖✨
 
 ## Kodo įgyvendinimas
 
-Pilnas veikiančio kodo pavyzdys šiai pamokai yra `05-dotnet-agent-framework.cs`.
+[Užrašinės versija](./05-dotnet-agent-framework.ipynb) · [Failais pagrįsta programa](../../../../05-agentic-rag/code_samples/05-dotnet-agent-framework.cs)
 
 Norėdami paleisti pavyzdį:
 
@@ -200,22 +189,24 @@ chmod +x 05-dotnet-agent-framework.cs
 ./05-dotnet-agent-framework.cs
 ```
 
-Arba naudokite `dotnet run` tiesiogiai:
+Arba tiesiogiai naudokite `dotnet run`:
 
 ```bash
 dotnet run 05-dotnet-agent-framework.cs
 ```
 
-Kodas demonstruoja:
+Kode demonstruojama:
 
-1. **Paketų diegimas**: Reikalingų NuGet paketų diegimas Azure AI agentams
-2. **Aplinkos konfigūracija**: Azure AI Foundry galinių taškų ir modelio nustatymų įkėlimas
-3. **Dokumentų įkėlimas**: Dokumento įkėlimas RAG apdorojimui
-4. **Vektorinės saugyklos kūrimas**: Vektorinės saugyklos kūrimas semantinei paieškai
-5. **Agentų konfigūracija**: AI agento nustatymas su failų paieškos galimybėmis
-6. **Užklausų vykdymas**: Užklausų vykdymas prieš įkeltą dokumentą
+1. **Paketų diegimas**: būtinų NuGet paketų, skirtų Azure AI Agents, diegimas
+2. **Aplinkos konfigūravimas**: Microsoft Foundry galinio punkto ir modelio parametrų įkėlimas
+3. **Dokumento įkėlimas**: dokumento įkėlimas RAG apdorojimui
+4. **Vektorių saugyklos kūrimas**: vektorių saugyklos semantinei paieškai kūrimas
+5. **Agento konfigūravimas**: DI agento su failų paieškos galimybėmis sąranka
+6. **Užklausų vykdymas**: užklausų vykdymas pagal įkeltą dokumentą
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors stengiamės užtikrinti tikslumą, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius naudojant šį vertimą.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

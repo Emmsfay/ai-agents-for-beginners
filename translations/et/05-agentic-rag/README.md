@@ -1,138 +1,151 @@
-[![Agentic RAG](../../../translated_images/et/lesson-5-thumbnail.20ba9d0c0ae64fae.webp)](https://youtu.be/WcjAARvdL7I?si=BCgwjwFb2yCkEhR9)
+[![Agentne RAG](../../../translated_images/et/lesson-5-thumbnail.20ba9d0c0ae64fae.webp)](https://youtu.be/WcjAARvdL7I?si=BCgwjwFb2yCkEhR9)
 
-> _(Klikka ülaloleval pildil, et vaadata selle õppetunni videot)_
+> _(Selle tunni video vaatamiseks klõpsake ülaloleval pildil)_
 
-# Agentic RAG
+# Agentne RAG
 
-See õppetund annab põhjaliku ülevaate Agentic Retrieval-Augmented Generationist (Agentic RAG), uuest tehisintellekti paradigmast, kus suured keelemudelid (LLMid) planeerivad iseseisvalt oma järgmisi samme, samal ajal kui nad tõmbavad teavet välisallikatest. Erinevalt staatilistest päringupõhistest mustritest hõlmab Agentic RAG iteratiivseid LLM-kõnesid, vaheldumisi tööriista- või funktsiooniüleskutsete ning struktureeritud väljunditega. Süsteem hindab tulemusi, täpsustab päringuid, kutsub vajadusel täiendavaid tööriistu ning jätkab seda tsüklit, kuni saavutatakse rahuldav lahendus.
+Selles õppetunnis antakse põhjalik ülevaade agentsest otsinguga täiendatud genereerimisest (Agentic RAG) – esilekerkivast tehisintellekti paradigmast, kus suured keelemudelid (LLM-id) kavandavad välisest teabest pärides autonoomselt oma järgmisi samme. Erinevalt staatilistest otsi-ja-see-järel-loe mustritest hõlmab Agentic RAG korduvaid LLM-i väljakutseid, mille vahel kutsutakse tööriistu või funktsioone ning väljastatakse struktureeritud tulemusi. Süsteem hindab tulemusi, täpsustab päringuid, kutsub vajaduse korral täiendavaid tööriistu ja jätkab seda tsüklit, kuni saavutatakse rahuldav lahendus.
 
-## Introduction
+## Sissejuhatus
 
-See õppetund käsitleb
+[Pythoni märkmiku](./code_samples/05-python-agent-framework.ipynb) jaoks täitke [Foundry märkmiku seadistamine](../00-course-setup/README.md#verify-your-setup). Selle teadmistebaas asub mälus: Azure AI Searchi teenust, indeksit ega võtit pole vaja.
 
-- **Understand Agentic RAG:**  Õpi tundma uut AI-paradigmat, kus suured keelemudelid (LLMid) planeerivad iseseisvalt oma järgmisi samme, tõmmates teavet välisandmeallikatest.
-- **Grasp Iterative Maker-Checker Style:** Mõista iteratiivsete LLM-kõnede tsükli kontseptsiooni, mis vaheldub tööriista- või funktsioonikõnede ning struktureeritud väljunditega, et parandada korrektseid tulemusi ja käsitleda valesti vormistatud päringuid.
-- **Explore Practical Applications:** Tuvasta olukorrad, kus Agentic RAG paistab silma, nagu korrektsele tulemusele keskenduvad keskkonnad, keerukad andmebaasiinteraktsioonid ja pikemaajalised töövood.
+Selles õppetunnis käsitletakse järgmist
 
-## Learning Goals
+- **Mõistke agentset RAG-i:**  Tutvuge esilekerkiva tehisintellekti paradigmaga, kus suured keelemudelid (LLM-id) kavandavad välisest andmeallikast pärides autonoomselt oma järgmisi samme.
+- **Mõistke iteratiivset tegija-kontrollija stiili:** Saage aru LLM-i korduvate väljakutsete tsüklist, mille vahel kutsutakse tööriistu või funktsioone ning väljastatakse struktureeritud tulemusi; selle eesmärk on parandada õigsust ja käsitleda vigaselt vormistatud päringuid.
+- **Uurige praktilisi rakendusi:** Tehke kindlaks olukorrad, kus agentne RAG paistab silma, näiteks õigsust esikohale seadvad keskkonnad, keerukad andmebaasipäringud ja pikad töövood.
 
-Pärast selle õppetunni läbimist tead/saavutad:
+## Õpieesmärgid
 
-- **Understanding Agentic RAG:** Õpi tundma uut AI-paradigmat, kus suured keelemudelid (LLMid) planeerivad iseseisvalt oma järgmisi samme, tõmmates teavet välisandmeallikatest.
-- **Iterative Maker-Checker Style:** Mõista iteratiivsete LLM-kõnede tsükli kontseptsiooni, mis vaheldub tööriista- või funktsioonikõnede ning struktureeritud väljunditega, et parandada korrektseid tulemusi ja käsitleda valesti vormistatud päringuid.
-- **Owning the Reasoning Process:** Mõista süsteemi suutlikkust omada oma põhjendusprotsessi, tehes otsuseid selle kohta, kuidas probleemidega tegeleda, ilma et tugineks eelmääratletud radadele.
-- **Workflow:** Mõista, kuidas agentne mudel iseseisvalt otsustab pärida turusuundumuste raportid, tuvastada konkurentide andmed, korreleerida sisemisi müügimõõdikuid, sünteesida leidmisi ja hinnata strateegiat.
-- **Iterative Loops, Tool Integration, and Memory:** Õpi süsteemi sõltuvust silmusepõhisest interaktiivsest mustrist, säilitades seisundi ja mälurekordeid sammude vahel, et vältida korduvaid silmuseid ja teha teadlikumaid otsuseid.
-- **Handling Failure Modes and Self-Correction:** Uuri süsteemi tugevaid enesekorrektsiooni mehhanisme, sealhulgas iteratsiooni ja uuesti päringute tegemist, diagnostiliste tööriistade kasutamist ning vajadusel inimjärelevalvele tuginemist.
-- **Boundaries of Agency:** Mõista Agentic RAG piiranguid, keskendudes domeenispetsiifilisele autonoomiale, infrastruktuurisõltuvusele ja piirangute austamisele.
-- **Practical Use Cases and Value:** Tuvasta olukorrad, kus Agentic RAG paistab silma, nagu korrektsele tulemusele keskenduvad keskkonnad, keerukad andmebaasiinteraktsioonid ja pikemaajalised töövood.
-- **Governance, Transparency, and Trust:** Õpi halduse ja läbipaistvuse tähtsusest, sealhulgas seletatavast põhjendusest, eelarvamuste kontrollist ja inimjärelevalvest.
+Pärast selle õppetunni läbimist oskate/mõistate järgmist:
 
-## What is Agentic RAG?
+- **Agense RAG-i mõistmine:** Tutvuge esilekerkiva tehisintellekti paradigmaga, kus suured keelemudelid (LLM-id) kavandavad välisest andmeallikast pärides autonoomselt oma järgmisi samme.
+- **Iteratiivne tegija-kontrollija stiil:** Saage aru LLM-i korduvate väljakutsete tsükli kontseptsioonist, mille vahel kutsutakse tööriistu või funktsioone ning väljastatakse struktureeritud tulemusi; selle eesmärk on parandada õigsust ja käsitleda vigaselt vormistatud päringuid.
+- **Arutlusprotsessi omamine:** Saage aru süsteemi võimest oma arutlusprotsessi juhtida ja otsustada, kuidas probleemidele läheneda, ilma et tuginetaks etteantud tegevuskäikudele.
+- **Töövoog:** Mõistke, kuidas agentne mudel otsustab iseseisvalt hankida turusuundumuste aruandeid, leida teavet konkurentide kohta, võrrelda ettevõttesiseseid müügimõõdikuid, sünteesida leiud ja hinnata strateegiat.
+- **Iteratiivsed tsüklid, tööriistade integreerimine ja mälu:** Saage teada, kuidas süsteem kasutab korduvat suhtlusmustrit ning säilitab sammude vahel oleku ja mälu, et vältida korduvaid tsükleid ja teha teadlikke otsuseid.
+- **Tõrgete käsitlemine ja eneseparandus:** Uurige süsteemi töökindlaid eneseparandusmehhanisme, sealhulgas kordamist ja uue päringu tegemist, diagnostikatööriistade kasutamist ning vajaduse korral inimjärelevalvele üleminekut.
+- **Agentsuse piirid:** Mõistke agense RAG-i piiranguid, keskendudes valdkonnapõhisele autonoomiale, sõltuvusele taristust ja kaitsepiirete järgimisele.
+- **Praktilised kasutusjuhtumid ja väärtus:** Tehke kindlaks olukorrad, kus agentne RAG paistab silma, näiteks õigsust esikohale seadvad keskkonnad, keerukad andmebaasipäringud ja pikad töövood.
+- **Juhtimine, läbipaistvus ja usaldus:** Tutvuge juhtimise ja läbipaistvuse olulisusega, sealhulgas selgitatava arutluskäigu, kallutatuse ohjamise ja inimjärelevalvega.
 
-Agentic Retrieval-Augmented Generation (Agentic RAG) on uus AI-paradigm, kus suured keelemudelid (LLMid) mitte ainult ei tõmba andmeid välisallikatest, vaid planeerivad ka iseseisvalt järgmisi samme. Erinevalt staatilistest „päringu-then-lugemine“ mustritest või hoolikalt skriptitud prompt-sektsioonidest hõlmab Agentic RAG iteratiivset LLM-kõnede tsüklit, mis vaheldub tööriista- või funktsiooniüleskutsete ning struktureeritud väljunditega. Igal sammul hindab süsteem saadud tulemusi, otsustab, kas täpsustada päringuid, kutsub vajadusel täiendavaid tööriistu ja jätkab seda protsessi, kuni saavutatakse rahuldav lahendus.
+## Mis on agentne RAG?
 
-See iteratiivne „maker-checker“ tööstiil on loodud korrektuse parandamiseks, struktureeritud andmebaaside (nt NL2SQL) valesti vormistatud päringute käsitlemiseks ning tasakaalustatud, kvaliteetsete tulemuste tagamiseks. Selle asemel, et tugineda üksnes hoolikalt välja töötatud prompt-ahelatele, omab süsteem aktiivselt oma põhjendusprotsessi. See võib ümber kirjutada ebaõnnestunud päringuid, valida erinevaid päringumeetodeid ja integreerida mitmeid tööriistu—näiteks vektorotsing Azure AI Searchis, SQL-andmebaasid või kohandatud API-d—enne lõpliku vastuse andmist. See eemaldab vajaduse ülekomplekseeritud orkestreerimisraamistike järele. Selle asemel võib suhteliselt lihtne tsükkel „LLM call → tool use → LLM call → …“ toota keerukaid ja hästi põhjendatud väljundeid.
+Agentne otsinguga täiendatud genereerimine (Agentic RAG) on esilekerkiv tehisintellekti paradigma, kus suured keelemudelid (LLM-id) kavandavad välisest teabest pärides autonoomselt oma järgmisi samme. Erinevalt staatilistest otsi-ja-see-järel-loe mustritest hõlmab Agentic RAG korduvaid LLM-i väljakutseid, mille vahel kutsutakse tööriistu või funktsioone ning väljastatakse struktureeritud tulemusi. Süsteem hindab tulemusi, täpsustab päringuid, kutsub vajaduse korral täiendavaid tööriistu ja jätkab seda tsüklit, kuni saavutatakse rahuldav lahendus. See iteratiivne „tegija-kontrollija“ stiil parandab õigsust, käsitleb vigaselt vormistatud päringuid ja tagab kvaliteetsed tulemused.
 
-![Agentic RAG Core Loop](../../../translated_images/et/agentic-rag-core-loop.c8f4b85c26920f71.webp)
+Süsteem juhib aktiivselt oma arutlusprotsessi: kirjutab ebaõnnestunud päringud ümber, valib teistsuguseid otsingumeetodeid ja ühendab mitu tööriista – näiteks vektorotsingu Azure AI Searchis, SQL-andmebaase või kohandatud API-sid – enne vastuse lõplikku vormistamist. Agentse süsteemi eristab võime oma arutlusprotsessi ise juhtida. Traditsioonilised RAG-i teostused tuginevad etteantud tegevuskäikudele, kuid agentne süsteem määrab leitud teabe kvaliteedi põhjal autonoomselt sammude järjekorra.
 
-## Owning the Reasoning Process
+## Agense otsinguga täiendatud genereerimise (Agentic RAG) määratlus
 
-Erinevus, mis muudab süsteemi „agentseks“, on selle võime omada oma põhjendusprotsessi. Traditsioonilised RAG-implementatsioonid tuginevad sageli inimeste poolt eelnevalt määratletud teekonnale: mõttekäiguahelale, mis määratleb, mida ja millal pärida.
-Aga kui süsteem on tõeliselt agentne, otsustab see sisemiselt, kuidas probleemi läheneda. See ei täida lihtsalt skripti; see määrab autonoomselt sammude järjekorra vastavalt leiutud info kvaliteedile.
-Näiteks, kui temalt küsitakse tootega turuletoomise strateegia loomist, ei tugine see üksnes promptile, mis kirjeldab kogu uurimis- ja otsustusprotsessi. Selle asemel otsustab agentne mudel iseseisvalt:
+Agentne otsinguga täiendatud genereerimine (Agentic RAG) on tehisintellekti arenduses esilekerkiv paradigma, kus LLM-id ei piirdu välisest andmeallikast teabe hankimisega, vaid kavandavad autonoomselt ka oma järgmisi samme. Erinevalt staatilistest otsi-ja-see-järel-loe mustritest või hoolikalt skriptitud viibajajadadest hõlmab Agentic RAG LLM-i korduvate väljakutsete tsüklit, mille vahel kutsutakse tööriistu või funktsioone ning väljastatakse struktureeritud tulemusi. Igal sammul hindab süsteem saadud tulemusi, otsustab, kas päringuid täpsustada, kutsub vajaduse korral lisatööriistu ja jätkab seda tsüklit, kuni jõuab rahuldava lahenduseni.
 
-1. Retrieve current market trend reports using Bing Web Grounding
-2. Identify relevant competitor data using Azure AI Search.
-3.	Correlate historical internal sales metrics using Azure SQL Database.
-4. Synthesize the findings into a cohesive strategy orchestrated via Azure OpenAI Service.
-5. Evaluate the strategy for gaps or inconsistencies, prompting another round of retrieval if necessary.
-Kõik need sammud—päringute täpsustamine, allikate valimine, iteratsioon kuni vastuse „rahuloluni“—otsustab mudel, mitte inimene, kes seda ette skriptis.
+Selle iteratiivse „tegija-kontrollija“ tööstiili eesmärk on parandada õigsust, käsitleda struktureeritud andmebaasidele suunatud vigaselt vormistatud päringuid (nt NL2SQL) ning tagada tasakaalustatud ja kvaliteetsed tulemused. Selle asemel et tugineda üksnes hoolikalt kavandatud viibajadalatele, juhib süsteem aktiivselt oma arutlusprotsessi. See suudab ebaõnnestunud päringud ümber kirjutada, valida teistsuguseid otsingumeetodeid ja ühendada mitu tööriista – näiteks vektorotsingu Azure AI Searchis, SQL-andmebaase või kohandatud API-sid – enne vastuse lõplikku vormistamist. Nii pole vaja liialt keerukaid orkestreerimisraamistikke. Selle asemel võib suhteliselt lihtne tsükkel „LLM-i kutse → tööriista kasutamine → LLM-i kutse → …“ anda keerukaid ja hästi põhjendatud tulemusi.
 
-## Iterative Loops, Tool Integration, and Memory
+![Agense RAG-i põhitsükkel](../../../translated_images/et/agentic-rag-core-loop.c8f4b85c26920f71.webp)
 
-![Tool Integration Architecture](../../../translated_images/et/tool-integration.0f569710b5c17c10.webp)
+## Arutlusprotsessi omamine
 
-Agentne süsteem tugineb silmusepõhisele interaktsioonimustrile:
+Süsteemi „agentsena“ määratlev eripära on võime oma arutlusprotsessi ise juhtida. Traditsioonilised RAG-i teostused sõltuvad sageli sellest, et inimesed määravad mudelile tegevuskäigu ette: mõttekäigu, mis kirjeldab, mida ja millal otsida.
+Kui süsteem on aga tõeliselt agentne, otsustab see ise, kuidas probleemile läheneda. See ei täida lihtsalt skripti, vaid määrab leitud teabe kvaliteedi põhjal autonoomselt sammude järjekorra.
+Näiteks kui tal palutakse koostada toote turuletoomise strateegia, ei toetu see üksnes viibale, mis kirjeldab kogu uurimis- ja otsustusprotsessi. Selle asemel otsustab agentne mudel iseseisvalt teha järgmist:
 
-- **Initial Call:** Kasutaja eesmärk (nn kasutaja prompt) esitatakse LLMile.
-- **Tool Invocation:** Kui mudel tuvastab puuduvat infot või ebamääraseid juhiseid, valib ta tööriista või päringumeetodi—näiteks vektorandmebaasi päringu (nt Azure AI Search Hybrid search üle privaatsete andmete) või struktureeritud SQL-kutse—et koguda rohkem konteksti.
-- **Assessment & Refinement:** Pärast tagastatud andmete ülevaatamist otsustab mudel, kas informatsioon on piisav. Kui ei, täpsustab ta päringut, proovib erinevat tööriista või kohandab oma lähenemist.
-- **Repeat Until Satisfied:** See tsükkel jätkub, kuni mudel määrab, et tal on piisav selgus ja tõendusmaterjal lõpliku ja hästi põhjendatud vastuse andmiseks.
-- **Memory & State:** Kuna süsteem säilitab oleku ja mälu sammude vahel, suudab see meenutada varasemaid katseid ja nende tulemusi, vältides korduvaid silmuseid ning tehes sammude kaupa paremini informeeritud otsuseid.
+1. Hankida praegused turusuundumuste aruanded Bing Web Groundingi abil
+2. Leida Azure AI Searchi abil asjakohased konkurendiandmed.
+3.	Võrrelda Azure SQL Database'i abil ettevõttesiseseid ajaloolisi müügimõõdikuid.
+4. Sünteesida leiud terviklikuks strateegiaks, mida orkestreeritakse Azure OpenAI Service'i kaudu.
+5.	Hinnata strateegiat lünkade või vastuolude leidmiseks ning vajaduse korral algatada uus otsinguring.
+Kõik need sammud – päringute täpsustamine, allikate valimine ja kordamine, kuni vastusega ollakse „rahul“ – otsustab mudel, mitte inimene etteantud skripti põhjal.
 
-Aja jooksul loob see areneva arusaamise tunde, võimaldades mudelil navigeerida keerukate, mitmeastmeliste ülesannete läbi ilma, et inimene peaks pidevalt sekkuma või prompti ümber kujundama.
+## Iteratiivsed tsüklid, tööriistade integreerimine ja mälu
 
-## Handling Failure Modes and Self-Correction
+![Tööriistade integreerimise arhitektuur](../../../translated_images/et/tool-integration.0f569710b5c17c10.webp)
 
-Agentic RAG autonoomia hõlmab ka tugevaid enesekorrektsiooni mehhanisme. Kui süsteem satub ummikseisu—näiteks tõmbab ebaolulisi dokumente või kohtub valesti vormistatud päringutega—siis ta võib:
+Agentne süsteem tugineb korduvale suhtlusmustrile:
 
-- **Iterate and Re-Query:** Selle asemel, et tagastada madala väärtusega vastuseid, proovib mudel uusi otsingustrateegiaid, kirjutab andmebaasipäringuid ümber või vaatab alternatiivseid andmekogumeid.
-- **Use Diagnostic Tools:** Süsteem võib kutsuda täiendavaid funktsioone, mis aitavad tal oma põhjendusastmeid siluda või kontrollida tõlgendatud andmete õigsust. Tööriistad nagu Azure AI Tracing on olulised tugeva jälgitavuse ja monitooringu võimaldamiseks.
-- **Fallback on Human Oversight:** Kõrge panusega või korduvalt ebaõnnestuvate stsenaariumite korral võib mudel märgata ebakindlust ja paluda inimjuhendamist. Kui inimene annab parandava tagasiside, saab mudel selle õppetunni edaspidiseks kasutamiseks integreerida.
+- **Esialgne kutse:** LLM-ile esitatakse kasutaja eesmärk (ehk kasutaja viip).
+- **Tööriista käivitamine:** Kui mudel tuvastab puuduva teabe või mitmetimõistetavad juhised, valib see tööriista või otsingumeetodi – näiteks vektorandmebaasi päringu (nt privaatsete andmete hübriidotsing Azure AI Searchis) või struktureeritud SQL-päringu –, et koguda lisakonteksti.
+- **Hindamine ja täpsustamine:** Pärast tagastatud andmete ülevaatamist otsustab mudel, kas teabest piisab. Kui mitte, täpsustab see päringut, proovib teist tööriista või muudab lähenemisviisi.
+- **Kordamine, kuni tulemus rahuldab:** Tsükkel jätkub, kuni mudel leiab, et tal on lõpliku, hästi põhjendatud vastuse andmiseks piisavalt selgust ja tõendeid.
+- **Mälu ja olek:** Kuna süsteem säilitab sammude vahel oleku ja mälu, saab see meenutada varasemaid katseid ja nende tulemusi, vältida korduvaid tsükleid ning teha edenedes teadlikumaid otsuseid.
 
-See iteratiivne ja dünaamiline lähenemine võimaldab mudelil pidevalt paraneda, tagades, et see pole lihtsalt ühekordne süsteem, vaid õpib antud seansi jooksul tehtud eksimustest.
+Aja jooksul tekib nii areneva arusaamise tunne, mis võimaldab mudelil lahendada keerukaid, mitmest sammust koosnevaid ülesandeid, ilma et inimene peaks pidevalt sekkuma või viipa ümber kujundama.
 
-![Self Correction Mechanism](../../../translated_images/et/self-correction.da87f3783b7f174b.webp)
+## Tõrgete käsitlemine ja eneseparandus
 
-## Boundaries of Agency
+Agentse RAG-i autonoomsusega kaasnevad ka töökindlad eneseparandusmehhanismid. Kui süsteem satub ummikusse – näiteks hangib ebaolulisi dokumente või puutub kokku vigaselt vormistatud päringutega –, saab see teha järgmist:
 
-Vaatamata autonoomiale ülesande piires ei ole Agentic RAG sarnane üldintellektiga (Artificial General Intelligence). Selle „agentne“ suutlikkus piirneb inimarendajate poolt pakutavate tööriistade, andmeallikate ja poliitikatega. See ei saa välja mõelda oma tööriistu ega astuda väljapoole määratletud domeenipiire. Selle asemel on ta tugev olemasolevate ressursside dünaamilisel orkestreerimisel.
-Peamised erinevused võrreldes arenenumate AI-vormidega hõlmavad:
+- **Korrata ja teha uus päring:** Väheväärtuslike vastuste tagastamise asemel proovib mudel uusi otsingustrateegiaid, kirjutab andmebaasipäringud ümber või uurib alternatiivseid andmekogumeid.
+- **Kasutada diagnostikatööriistu:** Süsteem võib käivitada lisafunktsioone, mis aitavad arutluse etappe siluda või kontrollida hangitud andmete õigsust. Töökindla jälgitavuse ja seire võimaldamisel on tähtsad sellised tööriistad nagu Azure AI Tracing.
+- **Lülituda inimjärelevalvele:** Suure riskiga või korduvalt ebaõnnestuvate olukordade korral võib mudel anda märku ebakindlusest ja küsida inimeselt juhiseid. Kui inimene annab parandavat tagasisidet, saab mudel seda edaspidi arvesse võtta.
 
-1. **Domain-Specific Autonomy:** Agentic RAG süsteemid keskenduvad kasutaja määratletud eesmärkide saavutamisele teadaolevas domeenis, kasutades strateegiaid nagu päringu ümberkirjutamine või tööriista valik tulemuste parandamiseks.
-2. **Infrastructure-Dependent:** Süsteemi võimekus sõltub arendajate integreeritud tööriistadest ja andmetest. See ei saa neid piire ületada ilma inimsekkumiseta.
-3. **Respect for Guardrails:** Eetilised juhised, vastavusreeglid ja äripoliitikad jäävad väga oluliseks. Agendi vabadus on alati piiratud turvameetmete ja järelevalvega (loodetavasti?)
+Selline iteratiivne ja dünaamiline lähenemine võimaldab mudelil pidevalt paraneda, tagades, et tegemist pole ühekordse süsteemiga, vaid süsteemiga, mis õpib konkreetse seansi jooksul tehtud vigadest.
 
-## Practical Use Cases and Value
+![Eneseparanduse mehhanism](../../../translated_images/et/self-correction.da87f3783b7f174b.webp)
 
-Agentic RAG paistab silma olukordades, mis nõuavad iteratiivset täpsustamist ja täpsust:
+## Agensuse piirid
 
-1. **Correctness-First Environments:** Vastavuskontrollide, regulatiivsete analüüside või õigusuurimuste puhul saab agentne mudel korduvalt faktilisi väiteid kontrollida, konsulteerida mitme allikaga ja ümber kirjutada päringuid, kuni ta toodab põhjalikult kontrollitud vastuse.
-2. **Complex Database Interactions:** Töötades struktureeritud andmetega, kus päringud võivad sageli ebaõnnestuda või vajada kohandamist, saab süsteem iseseisvalt täpsustada päringuid, kasutades Azure SQLi või Microsoft Fabric OneLake’i, tagamaks, et lõplik päring vastab kasutaja kavatsusele.
-3. **Extended Workflows:** Pikemaajalised sessioonid võivad areneda, kui ilmneb uut infot. Agentic RAG suudab pidevalt integreerida uusi andmeid ja muuta strateegiaid, kui ta probleemi kohta rohkem teada saab.
+Hoolimata ülesande piires toimivast autonoomsusest ei ole agentne RAG võrreldav üldise tehisintellektiga. Selle „agentsed“ võimed piirduvad tööriistade, andmeallikate ja eeskirjadega, mille inimarendajad on ette andnud. See ei saa ise uusi tööriistu luua ega väljudes valdkonna piiridest tegutseda. Selle tugevus seisneb hoopis olemasolevate ressursside dünaamilises orkestreerimises.
+Peamised erinevused arenenumatest tehisintellekti vormidest on järgmised:
 
-## Governance, Transparency, and Trust
+1. **Valdkonnapõhine autonoomia:** Agense RAG-i süsteemid keskenduvad kasutaja määratud eesmärkide saavutamisele tuntud valdkonnas ning kasutavad tulemuste parandamiseks selliseid strateegiaid nagu päringute ümberkirjutamine või tööriistade valimine.
+2. **Sõltuvus taristust:** Süsteemi võimekus sõltub arendajate integreeritud tööriistadest ja andmetest. Ilma inimese sekkumiseta ei saa see neist piiridest kaugemale minna.
+3. **Kaitsepiirete järgimine:** Eetilised juhised, vastavusreeglid ja ärieeskirjad on endiselt väga olulised. Agendi vabadust piiravad alati turvameetmed ja järelevalvemehhanismid (loodetavasti?)
 
-Nende süsteemide muutudes mõistuspärasemaks oma põhjenduses on haldus ja läbipaistvus olulised:
+## Praktilised kasutusjuhtumid ja väärtus
 
-- **Explainable Reasoning:** Mudel saab anda auditeerimise jälje tehtud päringutest, kasutatud allikatest ja sammudest, mis viisid järelduseni. Tööriistad nagu Azure AI Content Safety ja Azure AI Tracing / GenAIOps aitavad säilitada läbipaistvust ja vähendada riske.
-- **Bias Control and Balanced Retrieval:** Arendajad saavad häälestada päringustrateegiaid, et tagada tasakaalustatud ja esinduslike andmeallikate kaasamine, ning regulaarselt auditeerida väljundeid eelarvamuste või kallutatud mustrite avastamiseks, kasutades kohandatud mudeleid edasijõudnud andmeteaduse organisatsioonidele Azure Machine Learningi abil.
-- **Human Oversight and Compliance:** Tundlike ülesannete puhul jääb inimkontroll hädavajalikuks. Agentic RAG ei asenda inimotsust kõrge panusega olukordades—see täiendab seda, pakkudes põhjalikumalt kontrollitud valikuid.
+Agentne RAG paistab silma olukordades, kus on vaja iteratiivset täpsustamist ja täpsust:
 
-Oluline on omada tööriistu, mis pakuvad tegevuste selget kirjet. Ilma nendeta võib mitmeastmelise protsessi silumine olla väga raske. Vaata järgmist näidet ettevõttelt Literal AI (Chainliti taga olev ettevõte) Agent-runist:
+1. **Õigsust esikohale seadvad keskkonnad:** Vastavuskontrollide, regulatiivse analüüsi või õigusuuringute puhul saab agentne mudel fakte korduvalt kontrollida, tutvuda mitme allikaga ja päringuid ümber kirjutada, kuni koostab põhjalikult kontrollitud vastuse.
+2. **Keerukad andmebaasipäringud:** Struktureeritud andmetega töötades, kui päringud võivad sageli ebaõnnestuda või vajada kohandamist, saab süsteem oma päringuid Azure SQL-i või Microsoft Fabric OneLake'i abil autonoomselt täpsustada ning tagada, et lõplikult hangitud teave vastab kasutaja kavatsusele.
+3. **Pikad töövood:** Pikemaajalised seansid võivad uue teabe ilmnemisel muutuda. Agentne RAG saab pidevalt uusi andmeid kaasata ja strateegiaid kohandada, kui ta probleemi kohta rohkem teada saab.
 
-![AgentRunExample](../../../translated_images/et/AgentRunExample.471a94bc40cbdc0c.webp)
+## Juhtimine, läbipaistvus ja usaldus
 
-## Conclusion
+Kuna need süsteemid muutuvad arutlemisel autonoomsemaks, on juhtimine ja läbipaistvus üliolulised:
 
-Agentic RAG esindab loomulikku evolutsiooni selles, kuidas AI-süsteemid käsitlevad keerukaid ja andmerohkeid ülesandeid. Võttes kasutusele silmusepõhise interaktsioonimustri, valides autonoomselt tööriistu ja täpsustades päringuid kuni kõrgekvaliteedilise tulemuse saavutamiseni, liigub süsteem edasi staatilisest prompti järgimisest kohanduvama ja kontekstiteadlikuma otsustajani. Kuigi see on endiselt inimmääratletud infrastruktuuri ja eetiliste juhiste piiratud, võimaldavad need agentse võimekuse kujunemised rikkalikumaid, dünaamilisemaid ja lõppkokkuvõttes kasulikumaid AI-interaktsioone nii ettevõtetele kui ka lõppkasutajatele.
+- **Selgitatav arutluskäik:** Mudel saab esitada kontrolljälje tehtud päringute, kasutatud allikate ja järelduseni jõudmiseks läbitud arutlusetappide kohta. Läbipaistvust aitavad säilitada ja riske maandada sellised tööriistad nagu Azure AI Content Safety ning Azure AI Tracing / GenAIOps.
+- **Kallutatuse ohjamine ja tasakaalustatud otsing:** Arendajad saavad otsingustrateegiaid kohandada, et arvesse võetaks tasakaalustatud ja esinduslikke andmeallikaid, ning kontrollida väljundeid regulaarselt kallutatuse või moonutatud mustrite tuvastamiseks, kasutades Azure Machine Learningut täiustatud andmeteadusega tegelevates organisatsioonides loodud kohandatud mudeleid.
+- **Inimjärelevalve ja vastavus:** Tundlike ülesannete puhul on inimeste ülevaatus endiselt hädavajalik. Agentne RAG ei asenda suure kaaluga otsustes inimese hinnangut, vaid täiendab seda, pakkudes põhjalikumalt kontrollitud valikuid.
 
-### Got More Questions about Agentic RAG?
+Selge tegevusjälje esitavate tööriistade olemasolu on hädavajalik. Ilma nendeta võib mitmest sammust koosneva protsessi silumine olla väga keeruline. Vaadake järgmist näidet ettevõttelt Literal AI (Chainliti taga olev ettevõte) agendi käivitamise kohta:
 
-Liitu [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord), et kohtuda teiste õppuritega, osaleda „office hours“ sessioonidel ja saada vastuseid oma AI Agents küsimustele.
+![Agendi käivitamise näide](../../../translated_images/et/AgentRunExample.471a94bc40cbdc0c.webp)
 
-## Additional Resources
-- <a href="https://learn.microsoft.com/training/modules/use-own-data-azure-openai" target="_blank">Retrieval Augmented Generationi (RAG) rakendamine Azure OpenAI teenusega: Õpi, kuidas kasutada oma andmeid Azure OpenAI teenusega. See Microsoft Learn moodul annab põhjaliku juhendi RAG-i elluviimiseks</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/concepts/evaluation-approach-gen-ai" target="_blank">Generatiivsete tehisintellekti rakenduste hindamine Microsoft Foundry abil: See artikkel käsitleb mudelite hindamist ja võrdlust avalikult kättesaadavate andmestike põhjal, sealhulgas agentsete tehisintellekti rakenduste ja RAG-arsitektuuride puhul</a>
+## Kokkuvõte
+
+Agentne RAG kujutab endast loomulikku arengut selles, kuidas tehisintellekti süsteemid keerukaid ja andmemahukaid ülesandeid käsitlevad. Korduvale suhtlusmustrile tuginedes, tööriistu autonoomselt valides ja päringuid kvaliteetse tulemuseni jõudmiseni täpsustades liigub süsteem staatilisest viibajärgimisest edasi kohanemisvõimelisemaks ja konteksti arvestavaks otsustajaks. Kuigi nende agentsed võimed on endiselt piiratud inimeste määratud taristu ja eetiliste juhistega, võimaldavad need ettevõtetele ja lõppkasutajatele rikkalikumat, dünaamilisemat ja lõpuks kasulikumat suhtlust tehisintellektiga.
+
+### Kas teil on agense RAG-i kohta veel küsimusi?
+
+Liituge [Microsoft Foundry Discordi serveriga](https://discord.com/invite/ATgtXmAS5D), et kohtuda teiste õppijatega, osaleda konsultatsiooniaegadel ja saada vastuseid oma tehisintellekti agentide kohta käivatele küsimustele.
+
+## Lisateave
+
+- <a href="https://learn.microsoft.com/training/modules/use-own-data-azure-openai" target="_blank">Otsinguga täiendatud genereerimise (RAG) rakendamine Azure OpenAI Service'i abil: õppige kasutama Azure OpenAI Service'is oma andmeid. See Microsoft Learn moodul annab põhjalikud juhised RAG-i rakendamiseks</a>
+- <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Hindamine ja jälgitavus Microsoft Foundrys</a>
 - <a href="https://weaviate.io/blog/what-is-agentic-rag" target="_blank">Mis on agentne RAG | Weaviate</a>
-- <a href="https://ragaboutit.com/agentic-rag-a-complete-guide-to-agent-based-retrieval-augmented-generation/" target="_blank">Agentne RAG: täielik juhend agentide-põhise Retrieval Augmented Generationi kohta – News from generation RAG</a>
-- <a href="https://huggingface.co/learn/cookbook/agent_rag" target="_blank">Agentne RAG: kiirenda oma RAG-i päringute ümbervormistamise ja enese-päringu abil! Hugging Face'i avatud lähtekoodiga AI-retseptiraamat</a>
+- <a href="https://ragaboutit.com/agentic-rag-a-complete-guide-to-agent-based-retrieval-augmented-generation/" target="_blank">Agentne RAG: täielik juhend agendipõhise otsinguga täiendatud genereerimise kohta – uudised RAG-i genereerimisest</a>
+- <a href="https://huggingface.co/learn/cookbook/agent_rag" target="_blank">Agentne RAG: täiusta oma RAG-i päringu ümberformuleerimise ja isepäringutega! Hugging Face'i avatud lähtekoodiga tehisintellekti kokaraamat</a>
 - <a href="https://youtu.be/aQ4yQXeB1Ss?si=2HUqBzHoeB5tR04U" target="_blank">Agentsete kihtide lisamine RAG-ile</a>
-- <a href="https://www.youtube.com/watch?v=zeAyuLc_f3Q&t=244s" target="_blank">Teadmiste assistentide tulevik: Jerry Liu</a>
-- <a href="https://www.youtube.com/watch?v=AOSjiXP1jmQ" target="_blank">Kuidas ehitada agentseid RAG-süsteeme</a>
-- <a href="https://ignite.microsoft.com/sessions/BRK102?source=sessions" target="_blank">Microsoft Foundry Agent Service'i kasutamine oma tehisintellekti agentide skaleerimiseks</a>
+- <a href="https://www.youtube.com/watch?v=zeAyuLc_f3Q&t=244s" target="_blank">Teadmuseassistentide tulevik: Jerry Liu</a>
+- <a href="https://www.youtube.com/watch?v=AOSjiXP1jmQ" target="_blank">Kuidas luua agentseid RAG-süsteeme</a>
+- <a href="https://ignite.microsoft.com/sessions/BRK102?source=sessions" target="_blank">Microsoft Foundry Agent Service'i kasutamine tehisintellekti agentide skaleerimiseks</a>
 
 ### Akadeemilised artiklid
 
 - <a href="https://arxiv.org/abs/2303.17651" target="_blank">2303.17651 Self-Refine: iteratiivne täiustamine enesetagasiside abil</a>
-- <a href="https://arxiv.org/abs/2303.11366" target="_blank">2303.11366 Reflexion: keeleagendid verbaalse tugevdamisõppega</a>
-- <a href="https://arxiv.org/abs/2305.11738" target="_blank">2305.11738 CRITIC: suured keelemudelid võivad iseennast parandada tööriistade interaktiivse kriitika abil</a>
-- <a href="https://arxiv.org/abs/2501.09136" target="_blank">2501.09136 Agentic Retrieval-Augmented Generation: ülevaade agentse RAG-i kohta</a>
+- <a href="https://arxiv.org/abs/2303.11366" target="_blank">2303.11366 Reflexion: keeleagendid verbaalse tugevdatud õppimisega</a>
+- <a href="https://arxiv.org/abs/2305.11738" target="_blank">2305.11738 CRITIC: suured keelemudelid saavad end tööriistade abil interaktiivse kriitika toel parandada</a>
+- <a href="https://arxiv.org/abs/2501.09136" target="_blank">2501.09136 Agentne otsinguga täiendatud genereerimine: ülevaade agentsest RAG-ist</a>
+
+## Selle agendi suitsutestimine (valikuline)
+
+Pärast seda, kui oled õppinud [16. õppetunnis](../16-deploying-scalable-agents/README.md) agente juurutama, saad selle õppetunni `TravelRAGAgent` suitsutestida — kontrollida, kas vastused põhinevad endiselt teadmusbaasil — kasutades [`tests/lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json). Vaata [`tests/README.md`](../tests/README.md), kuidas seda käivitada.
 
 ## Eelmine õppetund
 
-[Tööriista kasutamise disainimuster](../04-tool-use/README.md)
+[Tööriistade kasutamise kujundusmuster](../04-tool-use/README.md)
 
 ## Järgmine õppetund
 
@@ -141,6 +154,6 @@ Liitu [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord), et kohtuda 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Lahtiütlus:
-See dokument on tõlgitud tehisintellekti tõlketeenuse Co-op Translator (https://github.com/Azure/co-op-translator) abil. Kuigi me püüdleme täpsuse poole, palun arvestage, et automatiseeritud tõlked võivad sisaldada vigu või ebatäpsusi. Algset dokumenti selle algkeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste ega väärtõlgenduste eest.
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

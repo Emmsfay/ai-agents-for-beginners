@@ -1,140 +1,145 @@
 # AGENTS.md
 
-## Project Overview
+## ภาพรวมโครงการ
 
-This repository contains "AI Agents for Beginners" - a comprehensive educational course teaching everything needed to build AI Agents. The course consists of 15+ lessons covering fundamentals, design patterns, frameworks, and production deployment of AI agents.
+ที่เก็บนี้มี “AI Agents for Beginners” ซึ่งเป็นหลักสูตรการศึกษาที่ครอบคลุมทุกสิ่งที่จำเป็นสำหรับการสร้าง AI Agent หลักสูตรประกอบด้วยบทเรียน 18 บท (หมายเลข 00-18) ครอบคลุมพื้นฐาน รูปแบบการออกแบบ เฟรมเวิร์ก การนำขึ้นใช้งานจริง เอเจนต์ภายในเครื่อง/บนอุปกรณ์ และความปลอดภัยของ AI agent
 
-**Key Technologies:**
-- Python 3.12+
-- Jupyter Notebooks for interactive learning
-- AI Frameworks: Microsoft Agent Framework (MAF)
-- Azure AI Services: Microsoft Foundry, Azure AI Foundry Agent Service V2
+**เทคโนโลยีหลัก:**
+- Python 3.12 ขึ้นไป
+- Jupyter Notebook สำหรับการเรียนรู้แบบโต้ตอบ
+- เฟรมเวิร์ก AI: Microsoft Agent Framework (MAF)
+- แพลตฟอร์มคลาวด์: Microsoft Foundry และ Microsoft Foundry Agent Service
 
-**Architecture:**
-- Lesson-based structure (00-15+ directories)
-- Each lesson contains: README documentation, code samples (Jupyter notebooks), and images
-- Multi-language support via automated translation system
-- One Python notebook per lesson using Microsoft Agent Framework
+**สถาปัตยกรรม:**
+- โครงสร้างตามบทเรียน (ไดเรกทอรี 00-18)
+- แต่ละบทเรียนประกอบด้วย: เอกสาร README ตัวอย่างโค้ด (Jupyter Notebook)และรูปภาพ
+- รองรับหลายภาษาผ่านระบบแปลภาษาอัตโนมัติ
+- Notebook ของ Python ในบทเรียนต่าง ๆ ซึ่งส่วนใหญ่ใช้ Microsoft Agent Framework สำหรับตัวอย่างคลาวด์ โดยมีข้อยกเว้นสำหรับผู้ให้บริการและรันไทม์ภายในเครื่องบางรายการ
 
-## Setup Commands
+## คำสั่งการตั้งค่า
 
-### Prerequisites
-- Python 3.12 or higher
-- Azure subscription (for Azure AI Foundry)
-- Azure CLI installed and authenticated (`az login`)
+### ข้อกำหนดเบื้องต้น
+- Python 3.12 ขึ้นไป
+- การสมัครใช้งาน Azure (สำหรับ Microsoft Foundry)
+- ติดตั้งและยืนยันตัวตน Azure CLI แล้ว (`az login`)
 
-### Initial Setup
+### การตั้งค่าเริ่มต้น
 
-1. **Clone or fork the repository:**
+1. **โคลนหรือแยกที่เก็บนี้:**
    ```bash
    gh repo fork microsoft/ai-agents-for-beginners --clone
-   # หรือ
+   # OR
    git clone https://github.com/microsoft/ai-agents-for-beginners.git
    cd ai-agents-for-beginners
    ```
 
-2. **Create and activate Python virtual environment:**
+2. **สร้างและเปิดใช้งานสภาพแวดล้อมเสมือนของ Python:**
    ```bash
    python3 -m venv venv
-   source venv/bin/activate  # บน Windows: venv\Scripts\activate
+   source venv/bin/activate  # On Windows: venv\Scripts\activate
    ```
 
-3. **Install dependencies:**
+3. **ติดตั้งการพึ่งพา:**
    ```bash
    pip install -r requirements.txt
    ```
 
-4. **Set up environment variables:**
+4. **ตั้งค่าตัวแปรสภาพแวดล้อม:**
    ```bash
    cp .env.example .env
-   # แก้ไขไฟล์ .env ใส่คีย์ API และ endpoints ของคุณ
+   # Add the endpoints and deployment names needed by the sample you are running.
+   # Add API keys only for samples that explicitly use key-based authentication.
    ```
 
-### Required Environment Variables
+### ตัวแปรสภาพแวดล้อมที่จำเป็น
 
-For **Azure AI Foundry** (Required):
-- `AZURE_AI_PROJECT_ENDPOINT` - Azure AI Foundry project endpoint
-- `AZURE_AI_MODEL_DEPLOYMENT_NAME` - Model deployment name (e.g., gpt-4o)
+สำหรับ **Microsoft Foundry** (จำเป็น):
+- `AZURE_AI_PROJECT_ENDPOINT` - ปลายทางโครงการ Microsoft Foundry
+- `AZURE_AI_MODEL_DEPLOYMENT_NAME` - ชื่อการปรับใช้โมเดล (เช่น gpt-5-mini)
 
-For **Azure AI Search** (Lesson 05 - RAG):
-- `AZURE_SEARCH_SERVICE_ENDPOINT` - Azure AI Search endpoint
-- `AZURE_SEARCH_API_KEY` - Azure AI Search API key
+สำหรับ **การผสานการค้นหาแบบไม่บังคับในบทเรียน 16**:
+- `AZURE_SEARCH_SERVICE_ENDPOINT` - Foundry IQ (Azure AI Search) ปลายทางบริการ
+- `AZURE_SEARCH_API_KEY` - คีย์สำหรับคิวรีดัชนีที่มีอยู่ Notebook ของ Python ในบทเรียน 05 ใช้ข้อมูลในหน่วยความจำ
 
-Authentication: Run `az login` before running notebooks (uses `AzureCliCredential`).
+การยืนยันตัวตน: เรียกใช้ `az login` ก่อนเรียกใช้ Notebook (ใช้ `AzureCliCredential`).
 
-## Development Workflow
+## เวิร์กโฟลว์การพัฒนา
 
-### Running Jupyter Notebooks
+### การเรียกใช้ Jupyter Notebook
 
-Each lesson contains multiple Jupyter notebooks for different frameworks:
+แต่ละบทเรียนมี Jupyter Notebook หลายรายการสำหรับเฟรมเวิร์กที่แตกต่างกัน:
 
-1. **Start Jupyter:**
+1. **เริ่ม Jupyter:**
    ```bash
    jupyter notebook
    ```
 
-2. **Navigate to a lesson directory** (e.g., `01-intro-to-ai-agents/code_samples/`)
+2. **ไปยังไดเรกทอรีของบทเรียน** (เช่น `01-intro-to-ai-agents/code_samples/`)
 
-3. **Open and run notebooks:**
-   - `*-python-agent-framework.ipynb` - Using Microsoft Agent Framework (Python)
-   - `*-dotnet-agent-framework.ipynb` - Using Microsoft Agent Framework (.NET)
+3. **เปิดและเรียกใช้ Notebook:**
+   - `*-python-agent-framework.ipynb` - ใช้ Microsoft Agent Framework (Python)
+   - `*-dotnet-agent-framework.ipynb` - ใช้ Microsoft Agent Framework (.NET)
 
-### Working with Microsoft Agent Framework
+### การทำงานกับ Microsoft Agent Framework
 
-**Microsoft Agent Framework + Azure AI Foundry:**
-- Requires Azure subscription
-- Uses `AzureAIProjectAgentProvider` for Agent Service V2 (agents visible in Foundry portal)
-- Production-ready with built-in observability
-- File pattern: `*-python-agent-framework.ipynb`
+**Microsoft Agent Framework + Microsoft Foundry:**
+- ต้องมีการสมัครใช้งาน Azure
+- ใช้ `FoundryChatClient` สำหรับ Responses API ของโครงการ; `as_agent()` สร้าง agent ที่ทำงานในโพรเซส ไม่ใช่ทรัพยากรในพอร์ทัล
+- พร้อมใช้งานจริง พร้อมระบบสังเกตการณ์ในตัว
+- รูปแบบไฟล์: `*-python-agent-framework.ipynb`
 
-## Testing Instructions
+## คำแนะนำในการทดสอบ
 
-This is an educational repository with example code rather than production code with automated tests. To verify your setup and changes:
+นี่คือที่เก็บเพื่อการศึกษา ซึ่งมีโค้ดตัวอย่างแทนที่จะเป็นโค้ดสำหรับใช้งานจริงที่มีการทดสอบอัตโนมัติ วิธีตรวจสอบการตั้งค่าและการเปลี่ยนแปลงของคุณมีดังนี้:
 
-### Manual Testing
+### การทดสอบด้วยตนเอง
 
-1. **Test Python environment:**
+1. **ทดสอบสภาพแวดล้อม Python:**
    ```bash
-   python --version  # ควรเป็น 3.12 ขึ้นไป
+   python --version  # Should be 3.12+
    pip list | grep -E "(agent-framework|azure-ai|azure-identity)"
    ```
 
-2. **Test notebook execution:**
+2. **ทดสอบการเรียกใช้ Notebook:**
    ```bash
-   # แปลงโน้ตบุ๊กเป็นสคริปต์และรัน (ทดสอบการนำเข้า)
+   # Convert notebook to script and run (tests imports)
    jupyter nbconvert --to script <lesson-folder>/code_samples/<notebook>.ipynb --stdout | python
    ```
 
-3. **Verify environment variables:**
+3. **ตรวจสอบตัวแปรสภาพแวดล้อม:**
    ```bash
-   python -c "import os; from dotenv import load_dotenv; load_dotenv(); print('✓ GITHUB_TOKEN' if os.getenv('GITHUB_TOKEN') else '✗ GITHUB_TOKEN missing')"
+   python -c "import os; from dotenv import load_dotenv; load_dotenv(); print('✓ AZURE_AI_PROJECT_ENDPOINT' if os.getenv('AZURE_AI_PROJECT_ENDPOINT') else '✗ AZURE_AI_PROJECT_ENDPOINT missing')"
    ```
 
-### Running Individual Notebooks
+### การเรียกใช้ Notebook แต่ละรายการ
 
-Open notebooks in Jupyter and execute cells sequentially. Each notebook is self-contained and includes:
-- Import statements
-- Configuration loading
-- Example agent implementations
-- Expected outputs in markdown cells
+เปิด Notebook ใน Jupyter แล้วเรียกใช้เซลล์ตามลำดับ แต่ละ Notebook ทำงานได้ด้วยตัวเองและประกอบด้วย:
+- คำสั่งนำเข้า
+- การโหลดการกำหนดค่า
+- ตัวอย่างการใช้งาน agent
+- ผลลัพธ์ที่คาดหวังในเซลล์ Markdown
 
-## Code Style
+### การทดสอบเบื้องต้นของ Agent ที่นำไปใช้งาน
 
-### Python Conventions
+สำหรับบทเรียนที่นำ agent ไปใช้งานเป็น agent ที่โฮสต์บน Microsoft Foundry (01, 04, 05, 16)ที่เก็บนี้มีแค็ตตาล็อกการทดสอบเบื้องต้นอยู่ใน `tests/` ซึ่งเรียกใช้โดยเวิร์กโฟลว์ `.github/workflows/smoke-test.yml` ผ่านแอ็กชัน [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) นี่คือการตรวจสอบแบบเบื้องต้นหลังนำไปใช้งาน (ว่า agent เข้าถึงได้และทำตามข้อกำหนดพื้นฐานของพรอมป์ต์หรือไม่)ซึ่งทำงานเสริมกับไปป์ไลน์การประเมินในบทเรียน 10 และ 16 ดูที่ [tests/README.md](./tests/README.md) สำหรับการจับคู่แค็ตตาล็อกกับบทเรียนและ agent บทเรียน 17 ทำงานในเครื่องด้วย Foundry Local และไม่มีปลายทางที่โฮสต์ไว้ จึงตรวจสอบได้โดยเรียกใช้ Notebook โดยตรง
 
-- **Python Version**: 3.12+
-- **Code Style**: Follow standard Python PEP 8 conventions
-- **Notebooks**: Use clear markdown cells to explain concepts
-- **Imports**: Group by standard library, third-party, local imports
+## รูปแบบโค้ด
 
-### Jupyter Notebook Conventions
+### แนวทางการเขียน Python
 
-- Include descriptive markdown cells before code cells
-- Add output examples in notebooks for reference
-- Use clear variable names that match lesson concepts
-- Keep notebook execution order linear (cell 1 → 2 → 3...)
+- **เวอร์ชัน Python**: 3.12+
+- **รูปแบบโค้ด**: ปฏิบัติตามแนวทางมาตรฐาน Python PEP 8
+- **Notebook**: ใช้เซลล์ Markdown ที่ชัดเจนเพื่ออธิบายแนวคิด
+- **คำสั่งนำเข้า**: จัดกลุ่มตามไลบรารีมาตรฐาน ไลบรารีจากภายนอก และการนำเข้าภายในเครื่อง
 
-### File Organization
+### แนวทางการเขียน Jupyter Notebook
+
+- ใส่เซลล์ Markdown ที่อธิบายเนื้อหาก่อนเซลล์โค้ด
+- เพิ่มตัวอย่างผลลัพธ์ใน Notebook เพื่อใช้อ้างอิง
+- ใช้ชื่อตัวแปรที่ชัดเจนและสอดคล้องกับแนวคิดของบทเรียน
+- เรียงลำดับการเรียกใช้ Notebook ให้เป็นเส้นตรง (เซลล์ 1 → 2 → 3...)
+
+### การจัดระเบียบไฟล์
 
 ```
 <lesson-number>-<lesson-name>/
@@ -146,167 +151,171 @@ Open notebooks in Jupyter and execute cells sequentially. Each notebook is self-
     └── *.png
 ```
 
-## Build and Deployment
+## การสร้างและการนำไปใช้งาน
 
-### Building Documentation
+### การสร้างเอกสาร
 
-This repository uses Markdown for documentation:
-- README.md files in each lesson folder
-- Main README.md at repository root
-- Automated translation system via GitHub Actions
+ที่เก็บนี้ใช้ Markdown สำหรับเอกสารประกอบ:
+- ไฟล์ README.md ในแต่ละโฟลเดอร์บทเรียน
+- README.md หลักที่รูทของที่เก็บ
+- ระบบแปลภาษาอัตโนมัติผ่าน GitHub Actions
 
-### CI/CD Pipeline
+### CI/ไปป์ไลน์ CD
 
-Located in `.github/workflows/`:
+อยู่ใน `.github/workflows/`:
 
-1. **co-op-translator.yml** - Automatic translation to 50+ languages
-2. **welcome-issue.yml** - Welcomes new issue creators
-3. **welcome-pr.yml** - Welcomes new pull request contributors
+1. **co-op-translator.yml** - แปลเป็นภาษาต่าง ๆ มากกว่า 50 ภาษาโดยอัตโนมัติ
+2. **welcome-issue.yml** - ต้อนรับผู้สร้าง issue รายใหม่
+3. **welcome-pr.yml** - ต้อนรับผู้ร่วมส่ง pull request รายใหม่
 
-### Deployment
+### การนำไปใช้งาน
 
-This is an educational repository - no deployment process. Users:
-1. Fork or clone the repository
-2. Run notebooks locally or in GitHub Codespaces
-3. Learn by modifying and experimenting with examples
+นี่คือที่เก็บเพื่อการศึกษา จึงไม่มีกระบวนการนำไปใช้งาน ผู้ใช้สามารถ:
+1. แยกหรือโคลนที่เก็บนี้
+2. เรียกใช้ Notebook ในเครื่องหรือใน GitHub Codespaces
+3. เรียนรู้ด้วยการแก้ไขและทดลองตัวอย่าง
 
-## Pull Request Guidelines
+## แนวทางสำหรับ Pull Request
 
-### Before Submitting
+### ก่อนส่ง
 
-1. **Test your changes:**
-   - Run affected notebooks completely
-   - Verify all cells execute without errors
-   - Check that outputs are appropriate
+1. **ทดสอบการเปลี่ยนแปลงของคุณ:**
+   - เรียกใช้ Notebook ที่ได้รับผลกระทบให้ครบถ้วน
+   - ตรวจสอบว่าเซลล์ทั้งหมดทำงานได้โดยไม่มีข้อผิดพลาด
+   - ตรวจสอบว่าผลลัพธ์เหมาะสม
 
-2. **Documentation updates:**
-   - Update README.md if adding new concepts
-   - Add comments in notebooks for complex code
-   - Ensure markdown cells explain the purpose
+2. **การอัปเดตเอกสาร:**
+   - อัปเดต README.md หากเพิ่มแนวคิดใหม่
+   - เพิ่มความคิดเห็นใน Notebook สำหรับโค้ดที่ซับซ้อน
+   - ตรวจสอบว่าเซลล์ Markdown อธิบายจุดประสงค์
 
-3. **File changes:**
-   - Avoid committing `.env` files (use `.env.example`)
-   - Don't commit `venv/` or `__pycache__/` directories
-   - Keep notebook outputs when they demonstrate concepts
-   - Remove temporary files and backup notebooks (`*-backup.ipynb`)
+3. **การเปลี่ยนแปลงไฟล์:**
+   - หลีกเลี่ยงการคอมมิตไฟล์ `.env` ไฟล์ (ให้ใช้ `.env.example`)
+   - อย่าคอมมิต `venv/` หรือ `__pycache__/` ไดเรกทอรี
+   - เก็บผลลัพธ์ของ Notebook ไว้เมื่อช่วยสาธิตแนวคิด
+   - ลบไฟล์ชั่วคราวและ Notebook สำรอง (`*-backup.ipynb`)
 
-### PR Title Format
+### รูปแบบชื่อ PR
 
-Use descriptive titles:
+ใช้ชื่อที่สื่อความหมายชัดเจน:
 - `[Lesson-XX] Add new example for <concept>`
 - `[Fix] Correct typo in lesson-XX README`
 - `[Update] Improve code sample in lesson-XX`
 - `[Docs] Update setup instructions`
 
-### Required Checks
+### การตรวจสอบที่จำเป็น
 
-- Notebooks should execute without errors
-- README files should be clear and accurate
-- Follow existing code patterns in the repository
-- Maintain consistency with other lessons
+- Notebook ควรทำงานได้โดยไม่มีข้อผิดพลาด
+- ไฟล์ README ควรชัดเจนและถูกต้อง
+- ปฏิบัติตามรูปแบบโค้ดที่มีอยู่ในที่เก็บ
+- รักษาความสอดคล้องกับบทเรียนอื่น ๆ
 
-## Additional Notes
+## หมายเหตุเพิ่มเติม
 
-### Common Gotchas
+### ข้อผิดพลาดที่พบบ่อย
 
-1. **Python version mismatch:**
-   - Ensure Python 3.12+ is used
-   - Some packages may not work with older versions
-   - Use `python3 -m venv` to specify Python version explicitly
+1. **เวอร์ชัน Python ไม่ตรงกัน:**
+   - ตรวจสอบว่าใช้ Python 3.12 ขึ้นไป
+   - แพ็กเกจบางรายการอาจใช้กับเวอร์ชันเก่าไม่ได้
+   - ใช้ `python3 -m venv` เพื่อระบุเวอร์ชัน Python อย่างชัดเจน
 
-2. **Environment variables:**
-   - Always create `.env` from `.env.example`
-   - Don't commit `.env` file (it's in `.gitignore`)
-   - GitHub token needs appropriate permissions
+2. **ตัวแปรสภาพแวดล้อม:**
+   - สร้าง `.env` จาก `.env.example`
+   - อย่าคอมมิต `.env` ไฟล์ (ไฟล์นี้อยู่ใน `.gitignore`)
+   - ลงชื่อเข้าใช้ด้วย `az login` เพื่อยืนยันตัวตน Entra ID โดยไม่ใช้คีย์
 
-3. **Package conflicts:**
-   - Use a fresh virtual environment
-   - Install from `requirements.txt` rather than individual packages
-   - Some notebooks may require additional packages mentioned in their markdown cells
+3. **แพ็กเกจขัดแย้งกัน:**
+   - ใช้สภาพแวดล้อมเสมือนใหม่
+   - ติดตั้งจาก `requirements.txt` แทนการติดตั้งแพ็กเกจทีละรายการ
+   - Notebook บางรายการอาจต้องใช้แพ็กเกจเพิ่มเติมตามที่ระบุในเซลล์ Markdown
 
-4. **Azure services:**
-   - Azure AI services require active subscription
-   - Some features are region-specific
-   - Free tier limitations apply to GitHub Models
+4. **บริการ Azure:**
+   - บริการ Azure AI ต้องมีการสมัครใช้งานที่ยังใช้งานอยู่
+   - ฟีเจอร์บางอย่างมีให้บริการเฉพาะบางภูมิภาค
+   - ตรวจสอบว่าการปรับใช้โมเดล Azure OpenAI รองรับ Responses API
 
-### Learning Path
+### เส้นทางการเรียนรู้
 
-Recommended progression through lessons:
-1. **00-course-setup** - Start here for environment setup
-2. **01-intro-to-ai-agents** - Understand AI agent fundamentals
-3. **02-explore-agentic-frameworks** - Learn about different frameworks
-4. **03-agentic-design-patterns** - Core design patterns
-5. Continue through numbered lessons sequentially
+ลำดับการเรียนบทเรียนที่แนะนำ:
+1. **00-course-setup** - เริ่มที่นี่เพื่อตั้งค่าสภาพแวดล้อม
+2. **01-intro-to-ai-agents** - ทำความเข้าใจพื้นฐานของ AI agent
+3. **02-explore-agentic-frameworks** - เรียนรู้เกี่ยวกับเฟรมเวิร์กต่าง ๆ
+4. **03-agentic-design-patterns** - รูปแบบการออกแบบหลัก
+5. เรียนบทเรียนที่มีหมายเลขเรียงตามลำดับต่อไป
 
-### Framework Selection
+### การเลือกเฟรมเวิร์ก
 
-Choose framework based on your goals:
-- **All lessons**: Microsoft Agent Framework (MAF) with `AzureAIProjectAgentProvider`
-- **Agents register server-side** in Azure AI Foundry Agent Service V2 and are visible in the Foundry portal
+เลือกเฟรมเวิร์กและรันไทม์ตามเป้าหมายของคุณ:
+- **ตัวอย่าง Python บนคลาวด์ส่วนใหญ่**: Microsoft Agent Framework (MAF) ร่วมกับ `FoundryChatClient`; `as_agent()` จะสร้าง agent ที่ทำงานในโพรเซส
+- **ข้อยกเว้น**: ตัวอย่างบางรายการเรียกใช้ Azure OpenAI โดยตรง และบทเรียน 17 ใช้ Foundry Local โปรดดูข้อกำหนดเบื้องต้นใน README ของบทเรียนนั้น
+- **agent พรอมป์ต์ฝั่งเซิร์ฟเวอร์** ต้องเรียกใช้การสร้างเวอร์ชัน agent อย่างชัดเจน การโฮสต์โค้ดเฟรมเวิร์กเป็นขั้นตอนการนำไปใช้งานแยกต่างหาก ดูบทเรียน 02 และ 16
 
-### Getting Help
+### ขอความช่วยเหลือ
 
-- Join the [Microsoft Foundry Community Discord](https://aka.ms/ai-agents/discord)
-- Review lesson README files for specific guidance
-- Check the main [README.md](./README.md) for course overview
-- Refer to [Course Setup](./00-course-setup/README.md) for detailed setup instructions
+- เข้าร่วม [Microsoft Foundry Community Discord](https://aka.ms/ai-agents/discord)
+- ดูคำแนะนำเฉพาะในไฟล์ README ของแต่ละบทเรียน
+- ดู [README.md](./README.md) หลักสำหรับภาพรวมหลักสูตร
+- ดูที่ [การตั้งค่าหลักสูตร](./00-course-setup/README.md) สำหรับคำแนะนำการตั้งค่าโดยละเอียด
 
-### Contributing
+### การมีส่วนร่วม
 
-This is an open educational project. Contributions welcome:
-- Improve code examples
-- Fix typos or errors
-- Add clarifying comments
-- Suggest new lesson topics
-- Translate to additional languages
+นี่คือโครงการเพื่อการศึกษาแบบเปิด ยินดีรับการมีส่วนร่วม:
+- ปรับปรุงตัวอย่างโค้ด
+- แก้คำผิดหรือข้อผิดพลาด
+- เพิ่มความคิดเห็นเพื่ออธิบายให้ชัดเจนขึ้น
+- เสนอหัวข้อบทเรียนใหม่
+- แปลเป็นภาษาอื่นเพิ่มเติม
 
-See [GitHub Issues](https://github.com/microsoft/ai-agents-for-beginners/issues) for current needs.
+ดูที่ [GitHub Issues](https://github.com/microsoft/ai-agents-for-beginners/issues) สำหรับสิ่งที่ต้องการในขณะนี้
 
-## Project-Specific Context
+## บริบทเฉพาะของโครงการ
 
-### Multi-Language Support
+### การรองรับหลายภาษา
 
-This repository uses an automated translation system:
-- 50+ languages supported
-- Translations in `/translations/<lang-code>/` directories
-- GitHub Actions workflow handles translation updates
-- Source files are in English at repository root
+ที่เก็บนี้ใช้ระบบแปลภาษาอัตโนมัติ:
+- รองรับมากกว่า 50 ภาษา
+- คำแปลอยู่ในไดเรกทอรี `/translations/<lang-code>/` ไดเรกทอรี
+- เวิร์กโฟลว์ GitHub Actions จัดการการอัปเดตคำแปล
+- ไฟล์ต้นฉบับภาษาอังกฤษอยู่ที่รูทของที่เก็บ
 
-### Lesson Structure
+### โครงสร้างบทเรียน
 
-Each lesson follows a consistent pattern:
-1. Video thumbnail with link
-2. Written lesson content (README.md)
-3. Code samples in multiple frameworks
-4. Learning objectives and prerequisites
-5. Extra learning resources linked
+แต่ละบทเรียนมีรูปแบบที่สอดคล้องกัน:
+1. ภาพขนาดย่อของวิดีโอพร้อมลิงก์
+2. เนื้อหาบทเรียนในรูปแบบข้อความ (README.md)
+3. ตัวอย่างโค้ดในหลายเฟรมเวิร์ก
+4. วัตถุประสงค์การเรียนรู้และข้อกำหนดเบื้องต้น
+5. ลิงก์ไปยังแหล่งข้อมูลการเรียนรู้เพิ่มเติม
 
-### Code Sample Naming
+### การตั้งชื่อตัวอย่างโค้ด
 
-Format: `<lesson-number>-python-agent-framework.ipynb`
-- `01-python-agent-framework.ipynb` - Lesson 1, MAF Python
-- `14-sequential.ipynb` - Lesson 14, MAF advanced patterns
+รูปแบบ: `<lesson-number>-python-agent-framework.ipynb`
+- `01-python-agent-framework.ipynb` - บทเรียน 1, MAF Python
+- `14-sequential.ipynb` - บทเรียน 14, รูปแบบขั้นสูงของ MAF
+- `16-python-agent-framework.ipynb` - บทเรียน 16, agent ฝ่ายบริการลูกค้าสำหรับใช้งานจริง
+- `17-local-agent-foundry-local.ipynb` - บทเรียน 17, agent ภายในเครื่องที่ใช้ Foundry Local + Qwen
 
-### Special Directories
+### ไดเรกทอรีพิเศษ
 
-- `translated_images/` - Localized images for translations
-- `images/` - Original images for English content
-- `.devcontainer/` - VS Code development container configuration
-- `.github/` - GitHub Actions workflows and templates
+- `translated_images/` - รูปภาพที่ปรับให้เหมาะกับคำแปล
+- `images/` - รูปภาพต้นฉบับสำหรับเนื้อหาภาษาอังกฤษ
+- `.devcontainer/` - การกำหนดค่าคอนเทนเนอร์สำหรับพัฒนาใน VS Code
+- `.github/` - เวิร์กโฟลว์และเทมเพลต GitHub Actions
 
-### Dependencies
+### การพึ่งพา
 
-Key packages from `requirements.txt`:
-- `agent-framework` - Microsoft Agent Framework
-- `a2a-sdk` - Agent-to-Agent protocol support
-- `azure-ai-inference`, `azure-ai-projects` - Azure AI services
-- `azure-identity` - Azure authentication (AzureCliCredential)
-- `azure-search-documents` - Azure AI Search integration
-- `mcp[cli]` - Model Context Protocol support
+แพ็กเกจหลักจาก `requirements.txt`:
+- `agent-framework-core`, `agent-framework-foundry`, `agent-framework-openai`, `agent-framework-orchestrations` - Microsoft Agent Framework และส่วนผสานการทำงานของหลักสูตร
+- `azure-ai-projects` - โครงการ Microsoft Foundry และเวอร์ชัน agent
+- `azure-identity` - การยืนยันตัวตน Azure (AzureCliCredential)
+- `azure-search-documents` - การผสานการทำงานกับ Azure AI Search
+- `mcp[cli]` - การรองรับ Model Context Protocol
+
+ไคลเอ็นต์ A2A ระยะไกลแบบไม่บังคับใช้ `agent-framework-a2a` และ `a2a-sdk`ซึ่งปักหมุดเวอร์ชันแยกต่างหากใน `11-agentic-protocols/code_samples/requirements-a2a.txt`.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-ข้อจำกัดความรับผิดชอบ:
-เอกสารฉบับนี้ถูกแปลโดยใช้บริการแปลด้วย AI Co‑op Translator (https://github.com/Azure/co-op-translator) แม้ว่าเราจะมุ่งมั่นเพื่อความถูกต้อง โปรดทราบว่าการแปลอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้องได้ เอกสารต้นฉบับในภาษาต้นทางควรถือเป็นแหล่งข้อมูลที่เป็นทางการ สำหรับข้อมูลที่สำคัญ แนะนำให้ใช้บริการแปลโดยนักแปลมืออาชีพ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความที่คลาดเคลื่อนใด ๆ ที่เกิดขึ้นจากการใช้การแปลฉบับนี้
+**ปฏิเสธความรับผิดชอบ**:
+เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษา AI [Co-op Translator](https://github.com/Azure/co-op-translator) ขณะที่เราพยายามให้ความถูกต้อง โปรดทราบว่าการแปลโดยอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้อง เอกสารต้นฉบับในภาษาต้นทางควรถูกพิจารณาเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ แนะนำให้ใช้การแปลโดยมนุษย์มืออาชีพ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความที่ผิดพลาดที่เกิดขึ้นจากการใช้การแปลนี้
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

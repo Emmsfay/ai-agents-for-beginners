@@ -1,196 +1,209 @@
-[![멀티 에이전트 설계](../../../translated_images/ko/lesson-8-thumbnail.278a3e4a59137d62.webp)](https://youtu.be/V6HpE9hZEx0?si=A7K44uMCqgvLQVCa)
+[![다중 에이전트 설계](../../../translated_images/ko/lesson-8-thumbnail.278a3e4a59137d62.webp)](https://youtu.be/V6HpE9hZEx0?si=A7K44uMCqgvLQVCa)
 
-> _(위의 이미지를 클릭하여 이 수업의 비디오를 보세요)_
+> _(위 이미지를 클릭하면 이 강의의 동영상을 볼 수 있습니다)_
 
-# 멀티 에이전트 디자인 패턴
+# 다중 에이전트 설계 패턴
 
-As soon as you start working on a project that involves multiple agents, you will need to consider the multi-agent design pattern. However, it might not be immediately clear when to switch to multi-agents and what the advantages are.
+여러 에이전트가 포함된 프로젝트를 시작하는 순간, 다중 에이전트 설계 패턴을 고려해야 합니다. 하지만 언제 다중 에이전트로 전환해야 하는지, 그리고 어떤 이점이 있는지는 바로 명확하지 않을 수 있습니다.
 
 ## 소개
 
-In this lesson, we're looking to answer the following questions:
+[다중 에이전트 노트북](./code_samples/08-python-agent-framework.ipynb)은 모든 에이전트에 하나의 Foundry 배포를 사용합니다. [과정 설정](../00-course-setup/README.md#verify-your-setup)을 완료하세요. 이 노트북에는 Bing 연결이 필요하지 않습니다.
 
-- What are the scenarios where multi-agents are applicable to?
-- What are the advantages of using multi-agents over just one singular agent doing multiple tasks?
-- What are the building blocks of implementing the multi-agent design pattern?
-- How do we have visibility to how the multiple agents are interacting with each other?
+이번 강의에서는 다음 질문에 답하고자 합니다.
+
+- 다중 에이전트를 적용할 수 있는 시나리오는 무엇인가요?
+- 여러 작업을 수행하는 단일 에이전트만 사용하는 것보다 다중 에이전트를 사용하는 이점은 무엇인가요?
+- 다중 에이전트 설계 패턴을 구현하는 구성 요소는 무엇인가요?
+- 여러 에이전트가 서로 어떻게 상호 작용하는지 어떻게 파악할 수 있나요?
 
 ## 학습 목표
 
-After this lesson, you should be able to:
+이 강의를 마치면 다음을 할 수 있어야 합니다.
 
-- Identify scenarios where multi-agents are applicable
-- Recognize the advantages of using multi-agents over a singular agent.
-- Comprehend the building blocks of implementing the multi-agent design pattern.
+- 다중 에이전트를 적용할 수 있는 시나리오 파악하기
+- 단일 에이전트보다 다중 에이전트를 사용할 때의 이점 이해하기
+- 다중 에이전트 설계 패턴을 구현하는 구성 요소 이해하기
 
-What's the bigger picture?
+더 큰 그림은 무엇일까요?
 
-*멀티 에이전트는 여러 에이전트가 공동의 목표를 달성하기 위해 함께 작업할 수 있게 하는 디자인 패턴입니다*.
+*다중 에이전트는 여러 에이전트가 공동의 목표를 달성하기 위해 함께 작업하도록 하는 설계 패턴입니다.*
 
-This pattern is widely used in various fields, including robotics, autonomous systems, and distributed computing.
+이 패턴은 로봇 공학, 자율 시스템, 분산 컴퓨팅 등 다양한 분야에서 널리 사용됩니다.
 
-## 멀티 에이전트가 적용되는 시나리오
+## 다중 에이전트를 적용할 수 있는 시나리오
 
-So what scenarios are a good use case for using multi-agents? The answer is that there are many scenarios where employing multiple agents is beneficial especially in the following cases:
+그렇다면 어떤 시나리오에서 다중 에이전트를 사용하는 것이 좋을까요? 특히 다음과 같은 경우에는 여러 에이전트를 활용하는 것이 유리합니다.
 
-- **Large workloads**: Large workloads can be divided into smaller tasks and assigned to different agents, allowing for parallel processing and faster completion. An example of this is in the case of a large data processing task.
-- **Complex tasks**: Complex tasks, like large workloads, can be broken down into smaller subtasks and assigned to different agents, each specializing in a specific aspect of the task. A good example of this is in the case of autonomous vehicles where different agents manage navigation, obstacle detection, and communication with other vehicles.
-- **Diverse expertise**: Different agents can have diverse expertise, allowing them to handle different aspects of a task more effectively than a single agent. For this case, a good example is in the case of healthcare where agents can manage diagnostics, treatment plans, and patient monitoring.
+- **대규모 작업량**: 대규모 작업량은 더 작은 작업으로 나누어 여러 에이전트에 할당할 수 있으므로 병렬 처리와 더 빠른 완료가 가능합니다. 대규모 데이터 처리 작업이 그 예입니다.
+- **복잡한 작업**: 대규모 작업량과 마찬가지로 복잡한 작업도 더 작은 하위 작업으로 나누어 여러 에이전트에 할당할 수 있으며, 각 에이전트는 작업의 특정 측면을 전문적으로 처리합니다. 자율 주행 차량이 좋은 예입니다. 여기서는 여러 에이전트가 내비게이션, 장애물 감지, 다른 차량과의 통신을 관리합니다.
+- **다양한 전문성**: 여러 에이전트가 서로 다른 전문성을 갖출 수 있으므로 단일 에이전트보다 작업의 다양한 측면을 더 효과적으로 처리할 수 있습니다. 의료 분야가 좋은 예입니다. 에이전트는 진단, 치료 계획, 환자 모니터링을 관리할 수 있습니다.
 
-## 단일 에이전트보다 멀티 에이전트를 사용하는 장점
+## 단일 에이전트보다 다중 에이전트를 사용할 때의 이점
 
-A single agent system could work well for simple tasks, but for more complex tasks, using multiple agents can provide several advantages:
+단일 에이전트 시스템은 간단한 작업에 적합할 수 있지만, 더 복잡한 작업에는 여러 에이전트를 사용하는 것이 다음과 같은 이점을 제공합니다.
 
-- **Specialization**: Each agent can be specialized for a specific task. Lack of specialization in a single agent means you have an agent that can do everything but might get confused on what to do when faced with a complex task. It might for example end up doing a task that it is not best suited for.
-- **Scalability**: It is easier to scale systems by adding more agents rather than overloading a single agent.
-- **Fault Tolerance**: If one agent fails, others can continue functioning, ensuring system reliability.
+- <strong>전문화</strong>: 각 에이전트를 특정 작업에 맞게 전문화할 수 있습니다. 단일 에이전트가 전문화되어 있지 않으면 모든 작업을 처리할 수 있지만 복잡한 작업을 마주했을 때 무엇을 해야 할지 혼란스러워할 수 있습니다. 예를 들어, 자신에게 가장 적합하지 않은 작업을 수행하게 될 수도 있습니다.
+- <strong>확장성</strong>: 단일 에이전트에 과부하를 주는 것보다 에이전트를 더 추가하여 시스템을 확장하는 것이 더 쉽습니다.
+- <strong>내결함성</strong>: 에이전트 하나가 실패하더라도 다른 에이전트는 계속 작동할 수 있으므로 시스템의 신뢰성이 보장됩니다.
 
-Let's take an example, let's book a trip for a user. A single agent system would have to handle all aspects of the trip booking process, from finding flights to booking hotels and rental cars. To achieve this with a single agent, the agent would need to have tools for handling all these tasks. This could lead to a complex and monolithic system that is difficult to maintain and scale. A multi-agent system, on the other hand, could have different agents specialized in finding flights, booking hotels, and rental cars. This would make the system more modular, easier to maintain, and scalable.
+예를 들어, 사용자를 위한 여행을 예약해 보겠습니다. 단일 에이전트 시스템은 항공편 검색부터 호텔과 렌터카 예약까지 여행 예약 과정의 모든 측면을 처리해야 합니다. 이를 단일 에이전트로 구현하려면 에이전트가 이 모든 작업을 처리할 도구를 갖춰야 합니다. 그 결과 유지 관리와 확장이 어려운 복잡하고 모놀리식인 시스템이 될 수 있습니다. 반면 다중 에이전트 시스템에는 항공편 검색, 호텔 예약, 렌터카 예약을 각각 전문적으로 처리하는 에이전트가 있을 수 있습니다. 이렇게 하면 시스템이 더 모듈화되고 유지 관리와 확장이 쉬워집니다.
 
-Compare this to a travel bureau run as a mom-and-pop store versus a travel bureau run as a franchise. The mom-and-pop store would have a single agent handling all aspects of the trip booking process, while the franchise would have different agents handling different aspects of the trip booking process.
+이를 개인이 운영하는 여행사와 프랜차이즈 여행사에 비교해 보세요. 개인 여행사에서는 한 에이전트가 여행 예약 과정의 모든 측면을 처리하지만, 프랜차이즈 여행사에서는 여러 에이전트가 여행 예약 과정의 서로 다른 측면을 처리합니다.
 
-## 멀티 에이전트 디자인 패턴 구현의 구성 요소
+## 다중 에이전트 설계 패턴 구현을 위한 구성 요소
 
-Before you can implement the multi-agent design pattern, you need to understand the building blocks that make up the pattern.
+다중 에이전트 설계 패턴을 구현하기 전에, 이 패턴을 구성하는 요소를 이해해야 합니다.
 
-Let's make this more concrete by again looking at the example of booking a trip for a user. In this case, the building blocks would include:
+사용자를 위한 여행 예약 예시를 다시 살펴보면서 이를 구체적으로 알아보겠습니다. 이 경우 구성 요소에는 다음이 포함됩니다.
 
-- **Agent Communication**: Agents for finding flights, booking hotels, and rental cars need to communicate and share information about the user's preferences and constraints. You need to decide on the protocols and methods for this communication. What this means concretely is that the agent for finding flights needs to communicate with the agent for booking hotels to ensure that the hotel is booked for the same dates as the flight. That means that the agents need to share information about the user's travel dates, meaning that you need to decide *which agents are sharing info and how they are sharing info*.
-- **Coordination Mechanisms**: Agents need to coordinate their actions to ensure that the user's preferences and constraints are met. A user preference could be that they want a hotel close to the airport whereas a constraint could be that rental cars are only available at the airport. This means that the agent for booking hotels needs to coordinate with the agent for booking rental cars to ensure that the user's preferences and constraints are met. This means that you need to decide *how the agents are coordinating their actions*.
-- **Agent Architecture**: Agents need to have the internal structure to make decisions and learn from their interactions with the user. This means that the agent for finding flights needs to have the internal structure to make decisions about which flights to recommend to the user. This means that you need to decide *how the agents are making decisions and learning from their interactions with the user*. Examples of how an agent learns and improves could be that the agent for finding flights could use a machine learning model to recommend flights to the user based on their past preferences.
-- **Visibility into Multi-Agent Interactions**: You need to have visibility into how the multiple agents are interacting with each other. This means that you need to have tools and techniques for tracking agent activities and interactions. This could be in the form of logging and monitoring tools, visualization tools, and performance metrics.
-- **Multi-Agent Patterns**: There are different patterns for implementing multi-agent systems, such as centralized, decentralized, and hybrid architectures. You need to decide on the pattern that best fits your use case.
-- **Human in the loop**: In most cases, you will have a human in the loop and you need to instruct the agents when to ask for human intervention. This could be in the form of a user asking for a specific hotel or flight that the agents have not recommended or asking for confirmation before booking a flight or hotel.
+- **에이전트 간 통신**: 항공편 검색, 호텔 예약, 렌터카 예약을 담당하는 에이전트는 사용자의 선호 사항과 제약 조건에 관한 정보를 서로 전달하고 공유해야 합니다. 이 통신에 사용할 프로토콜과 방법을 결정해야 합니다. 구체적으로 말하면, 호텔이 항공편과 같은 날짜에 예약되도록 항공편 검색 에이전트가 호텔 예약 에이전트와 통신해야 합니다. 즉, 에이전트들은 사용자의 여행 날짜 정보를 공유해야 하므로 *어떤 에이전트끼리 정보를 공유하고 어떻게 공유할지* 결정해야 합니다.
+- **조정 메커니즘**: 에이전트는 사용자의 선호 사항과 제약 조건을 충족하도록 서로의 작업을 조정해야 합니다. 사용자의 선호 사항은 공항과 가까운 호텔을 원하는 것일 수 있고, 제약 조건은 렌터카를 공항에서만 이용할 수 있다는 것일 수 있습니다. 따라서 사용자의 선호 사항과 제약 조건을 충족하려면 호텔 예약 에이전트가 렌터카 예약 에이전트와 조정해야 합니다. 즉, *에이전트가 작업을 어떻게 조정할지* 결정해야 합니다.
+- **에이전트 아키텍처**: 에이전트는 의사 결정을 내리고 사용자와의 상호 작용을 통해 학습할 수 있는 내부 구조를 갖춰야 합니다. 즉, 항공편 검색 에이전트는 사용자에게 추천할 항공편을 결정할 수 있는 내부 구조를 갖춰야 합니다. 다시 말해, *에이전트가 어떻게 의사 결정을 내리고 사용자와의 상호 작용을 통해 학습할지* 결정해야 합니다. 에이전트가 학습하고 개선하는 방법의 예로, 항공편 검색 에이전트가 머신 러닝 모델을 사용해 사용자의 과거 선호 사항을 바탕으로 항공편을 추천할 수 있습니다.
+- **다중 에이전트 상호 작용 파악**: 여러 에이전트가 서로 어떻게 상호 작용하는지 파악할 수 있어야 합니다. 이를 위해 에이전트 활동과 상호 작용을 추적하는 도구와 기법이 필요합니다. 로깅 및 모니터링 도구, 시각화 도구, 성능 지표 등을 활용할 수 있습니다.
+- **다중 에이전트 패턴**: 중앙 집중형, 분산형, 하이브리드 아키텍처 등 다중 에이전트 시스템을 구현하는 데는 여러 패턴이 있습니다. 사용 사례에 가장 적합한 패턴을 결정해야 합니다.
+- **휴먼 인 더 루프**: 대부분의 경우 사람의 개입이 필요하므로 에이전트가 언제 사람의 개입을 요청할지 지시해야 합니다. 예를 들어, 에이전트가 추천하지 않은 특정 호텔이나 항공편을 사용자가 요청하거나, 항공편 또는 호텔을 예약하기 전에 확인을 요청할 수 있습니다.
 
-## 멀티 에이전트 상호작용에 대한 가시성
+## 다중 에이전트 상호 작용 파악
 
-It's important that you have visibility into how the multiple agents are interacting with each other. This visibility is essential for debugging, optimizing, and ensuring the overall system's effectiveness. To achieve this, you need to have tools and techniques for tracking agent activities and interactions. This could be in the form of logging and monitoring tools, visualization tools, and performance metrics.
+여러 에이전트가 서로 어떻게 상호 작용하는지 파악하는 것은 중요합니다. 이러한 가시성은 디버깅과 최적화, 전반적인 시스템 효율성 보장에 필수적입니다. 이를 위해 에이전트 활동과 상호 작용을 추적하는 도구와 기법이 필요합니다. 로깅 및 모니터링 도구, 시각화 도구, 성능 지표 등을 활용할 수 있습니다.
 
-For example, in the case of booking a trip for a user, you could have a dashboard that shows the status of each agent, the user's preferences and constraints, and the interactions between agents. This dashboard could show the user's travel dates, the flights recommended by the flight agent, the hotels recommended by the hotel agent, and the rental cars recommended by the rental car agent. This would give you a clear view of how the agents are interacting with each other and whether the user's preferences and constraints are being met.
+예를 들어, 사용자를 위한 여행을 예약하는 경우 각 에이전트의 상태, 사용자의 선호 사항과 제약 조건, 에이전트 간 상호 작용을 보여 주는 대시보드를 만들 수 있습니다. 이 대시보드에는 사용자의 여행 날짜, 항공편 에이전트가 추천한 항공편, 호텔 에이전트가 추천한 호텔, 렌터카 에이전트가 추천한 렌터카가 표시될 수 있습니다. 이를 통해 에이전트들이 서로 어떻게 상호 작용하는지, 사용자의 선호 사항과 제약 조건이 충족되고 있는지 명확히 파악할 수 있습니다.
 
-Let's look at each of these aspects more in detail.
+각 측면을 좀 더 자세히 살펴보겠습니다.
 
-- **Logging and Monitoring Tools**: You want to have logging done for each action taken by an agent. A log entry could store information on the agent that took the action, the action taken, the time the action was taken, and the outcome of the action. This information can then be used for debugging, optimizing and more.
+- **로깅 및 모니터링 도구**: 에이전트가 수행하는 각 작업을 기록해야 합니다. 로그 항목에는 작업을 수행한 에이전트, 수행한 작업, 작업이 수행된 시각, 작업 결과에 대한 정보를 저장할 수 있습니다. 이 정보는 디버깅과 최적화 등에 활용할 수 있습니다.
 
-- **Visualization Tools**: Visualization tools can help you see the interactions between agents in a more intuitive way. For example, you could have a graph that shows the flow of information between agents. This could help you identify bottlenecks, inefficiencies, and other issues in the system.
+- **시각화 도구**: 시각화 도구는 에이전트 간 상호 작용을 더 직관적으로 파악하는 데 도움이 됩니다. 예를 들어, 에이전트 간 정보 흐름을 보여 주는 그래프를 만들 수 있습니다. 이를 통해 시스템의 병목 현상, 비효율성 및 기타 문제를 식별할 수 있습니다.
 
-- **Performance Metrics**: Performance metrics can help you track the effectiveness of the multi-agent system. For example, you could track the time taken to complete a task, the number of tasks completed per unit of time, and the accuracy of the recommendations made by the agents. This information can help you identify areas for improvement and optimize the system.
+- **성능 지표**: 성능 지표를 통해 다중 에이전트 시스템의 효율성을 추적할 수 있습니다. 예를 들어, 작업 완료 시간, 단위 시간당 완료된 작업 수, 에이전트가 제공한 추천의 정확도를 추적할 수 있습니다. 이 정보를 통해 개선이 필요한 영역을 파악하고 시스템을 최적화할 수 있습니다.
 
-## 멀티 에이전트 패턴
+## 다중 에이전트 패턴
 
-Let's dive into some concrete patterns we can use to create multi-agent apps. Here are some interesting patterns worth considering:
+다중 에이전트 앱을 만드는 데 사용할 수 있는 구체적인 패턴을 살펴보겠습니다. 고려해 볼 만한 흥미로운 패턴은 다음과 같습니다.
 
 ### 그룹 채팅
 
-This pattern is useful when you want to create a group chat application where multiple agents can communicate with each other. Typical use cases for this pattern include team collaboration, customer support, and social networking.
+이 패턴은 여러 에이전트가 서로 소통할 수 있는 그룹 채팅 애플리케이션을 만들 때 유용합니다. 일반적인 사용 사례로는 팀 협업, 고객 지원, 소셜 네트워킹이 있습니다.
 
-In this pattern, each agent represents a user in the group chat, and messages are exchanged between agents using a messaging protocol. The agents can send messages to the group chat, receive messages from the group chat, and respond to messages from other agents.
+이 패턴에서 각 에이전트는 그룹 채팅의 사용자를 나타내며, 메시징 프로토콜을 사용해 에이전트 간에 메시지를 주고받습니다. 에이전트는 그룹 채팅에 메시지를 보내고, 그룹 채팅에서 메시지를 받고, 다른 에이전트의 메시지에 응답할 수 있습니다.
 
-This pattern can be implemented using a centralized architecture where all messages are routed through a central server, or a decentralized architecture where messages are exchanged directly.
+이 패턴은 모든 메시지가 중앙 서버를 거치는 중앙 집중형 아키텍처나 메시지를 직접 주고받는 분산형 아키텍처를 사용해 구현할 수 있습니다.
 
 ![그룹 채팅](../../../translated_images/ko/multi-agent-group-chat.ec10f4cde556babd.webp)
 
-### 핸드오프
+### 인계
 
-This pattern is useful when you want to create an application where multiple agents can hand off tasks to each other.
+이 패턴은 여러 에이전트가 서로에게 작업을 인계할 수 있는 애플리케이션을 만들 때 유용합니다.
 
-Typical use cases for this pattern include customer support, task management, and workflow automation.
+이 패턴의 일반적인 사용 사례로는 고객 지원, 작업 관리, 워크플로 자동화가 있습니다.
 
-In this pattern, each agent represents a task or a step in a workflow, and agents can hand off tasks to other agents based on predefined rules.
+이 패턴에서 각 에이전트는 워크플로의 작업이나 단계를 나타내며, 에이전트는 미리 정의된 규칙에 따라 다른 에이전트에게 작업을 인계할 수 있습니다.
 
-![핸드오프](../../../translated_images/ko/multi-agent-hand-off.4c5fb00ba6f8750a.webp)
+![인계](../../../translated_images/ko/multi-agent-hand-off.4c5fb00ba6f8750a.webp)
 
 ### 협업 필터링
 
-This pattern is useful when you want to create an application where multiple agents can collaborate to make recommendations to users.
+이 패턴은 여러 에이전트가 협력하여 사용자에게 추천을 제공하는 애플리케이션을 만들 때 유용합니다.
 
-Why you would want multiple agents to collaborate is because each agent can have different expertise and can contribute to the recommendation process in different ways.
+여러 에이전트가 협력해야 하는 이유는 각 에이전트가 서로 다른 전문성을 갖추고 추천 과정에 다양한 방식으로 기여할 수 있기 때문입니다.
 
-Let's take an example where a user wants a recommendation on the best stock to buy on the stock market.
+사용자가 주식 시장에서 매수할 최적의 종목을 추천받고 싶어 하는 경우를 예로 들어보겠습니다.
 
-- **Industry expert**:. One agent could be an expert in a specific industry.
-- **Technical analysis**: Another agent could be an expert in technical analysis.
-- **Fundamental analysis**: and another agent could be an expert in fundamental analysis. By collaborating, these agents can provide a more comprehensive recommendation to the user.
+- **산업 전문가**:. 한 에이전트는 특정 산업 분야의 전문가일 수 있습니다.
+- **기술적 분석**: 다른 에이전트는 기술적 분석 전문가일 수 있습니다.
+- **기본적 분석**: 또 다른 에이전트는 기본적 분석 전문가일 수 있습니다. 협력하면 이 에이전트들은 사용자에게 더 종합적인 추천을 제공할 수 있습니다.
 
 ![추천](../../../translated_images/ko/multi-agent-filtering.d959cb129dc9f608.webp)
 
-## 시나리오: 환불 프로세스
+## 시나리오: 환불 처리
 
-Consider a scenario where a customer is trying to get a refund for a product, there can be quite a few agents involved in this process but let's divide it up between agents specific for this process and general agents that can be used in other processes.
+고객이 제품 환불을 받으려는 상황을 생각해 보세요. 이 과정에는 상당히 많은 에이전트가 관여할 수 있지만, 이 과정에 특화된 에이전트와 다른 과정에서도 사용할 수 있는 일반 에이전트로 나누어 보겠습니다.
 
-**환불 프로세스에 특화된 에이전트**:
+**환불 처리 전용 에이전트**:
 
-Following are some agents that could be involved in the refund process:
+환불 처리에 관여할 수 있는 에이전트는 다음과 같습니다.
 
-- **Customer agent**: This agent represents the customer and is responsible for initiating the refund process.
-- **Seller agent**: This agent represents the seller and is responsible for processing the refund.
-- **Payment agent**: This agent represents the payment process and is responsible for refunding the customer's payment.
-- **Resolution agent**: This agent represents the resolution process and is responsible for resolving any issues that arise during the refund process.
-- **Compliance agent**: This agent represents the compliance process and is responsible for ensuring that the refund process complies with regulations and policies.
+- **고객 에이전트**: 고객을 나타내며 환불 처리를 시작하는 역할을 합니다.
+- **판매자 에이전트**: 판매자를 나타내며 환불을 처리하는 역할을 합니다.
+- **결제 에이전트**: 결제 처리를 나타내며 고객의 결제 금액을 환불하는 역할을 합니다.
+- **문제 해결 에이전트**: 문제 해결 과정을 나타내며 환불 처리 중 발생하는 문제를 해결하는 역할을 합니다.
+- **규정 준수 에이전트**: 규정 준수 과정을 나타내며 환불 처리가 규정과 정책을 준수하도록 보장하는 역할을 합니다.
 
 **일반 에이전트**:
 
-These agents can be used by other parts of your business.
+이러한 에이전트는 비즈니스의 다른 부분에서도 사용할 수 있습니다.
 
-- **Shipping agent**: This agent represents the shipping process and is responsible for shipping the product back to the seller. This agent can be used both for the refund process and for general shipping of a product via a purchase for example.
-- **Feedback agent**: This agent represents the feedback process and is responsible for collecting feedback from the customer. Feedback could be had at any time and not just during the refund process.
-- **Escalation agent**: This agent represents the escalation process and is responsible for escalating issues to a higher level of support. You can use this type of agent for any process where you need to escalate an issue.
-- **Notification agent**: This agent represents the notification process and is responsible for sending notifications to the customer at various stages of the refund process.
-- **Analytics agent**: This agent represents the analytics process and is responsible for analyzing data related to the refund process.
-- **Audit agent**: This agent represents the audit process and is responsible for auditing the refund process to ensure that it is being carried out correctly.
-- **Reporting agent**: This agent represents the reporting process and is responsible for generating reports on the refund process.
-- **Knowledge agent**: This agent represents the knowledge process and is responsible for maintaining a knowledge base of information related to the refund process. This agent could be knowledgeable both on refunds and other parts of your business.
-- **Security agent**: This agent represents the security process and is responsible for ensuring the security of the refund process.
-- **Quality agent**: This agent represents the quality process and is responsible for ensuring the quality of the refund process.
+- **배송 에이전트**: 배송 과정을 나타내며 제품을 판매자에게 반송하는 역할을 합니다. 예를 들어 이 에이전트는 환불 처리뿐 아니라 제품 구매 후 일반 배송에도 사용할 수 있습니다.
+- **피드백 에이전트**: 피드백 수집 과정을 나타내며 고객의 피드백을 수집하는 역할을 합니다. 피드백은 환불 처리 중에만이 아니라 언제든 수집할 수 있습니다.
+- **에스컬레이션 에이전트**: 에스컬레이션 과정을 나타내며 문제를 더 높은 수준의 지원으로 전달하는 역할을 합니다. 문제를 상위 단계로 전달해야 하는 모든 과정에서 이러한 유형의 에이전트를 사용할 수 있습니다.
+- **알림 에이전트**: 알림 전송 과정을 나타내며 환불 처리의 여러 단계에서 고객에게 알림을 보내는 역할을 합니다.
+- **분석 에이전트**: 분석 과정을 나타내며 환불 처리와 관련된 데이터를 분석하는 역할을 합니다.
+- **감사 에이전트**: 감사 과정을 나타내며 환불 처리가 올바르게 진행되는지 확인하기 위해 이를 감사하는 역할을 합니다.
+- **보고 에이전트**: 보고 과정을 나타내며 환불 처리에 관한 보고서를 생성하는 역할을 합니다.
+- **지식 에이전트**: 지식 관리 과정을 나타내며 환불 처리와 관련된 정보의 지식 기반을 유지 관리하는 역할을 합니다. 이 에이전트는 환불뿐 아니라 비즈니스의 다른 부분에 대해서도 지식을 보유할 수 있습니다.
+- **보안 에이전트**: 보안 과정을 나타내며 환불 처리의 보안을 보장하는 역할을 합니다.
+- **품질 에이전트**: 품질 관리 과정을 나타내며 환불 처리의 품질을 보장하는 역할을 합니다.
 
-There's quite a few agents listed previously both for the specific refund process but also for the general agents that can be used in other parts of your business. Hopefully this gives you an idea on how you can decide on which agents to use in your multi-agent system.
+앞서 환불 처리 전용 에이전트와 비즈니스의 다른 부분에서도 사용할 수 있는 일반 에이전트를 여러 개 살펴보았습니다. 이를 통해 다중 에이전트 시스템에서 어떤 에이전트를 사용할지 결정하는 방법에 대한 아이디어를 얻으셨기를 바랍니다.
 
 ## 과제
 
-Design a multi-agent system for a customer support process. Identify the agents involved in the process, their roles and responsibilities, and how they interact with each other. Consider both agents specific to the customer support process and general agents that can be used in other parts of your business.
-> 읽기 전에 잠시 생각해 보세요. 다음 해답을 읽기 전에, 생각보다 더 많은 에이전트가 필요할 수 있습니다.
+고객 지원 프로세스를 위한 다중 에이전트 시스템을 설계하세요. 프로세스에 참여하는 에이전트와 각 에이전트의 역할 및 책임, 그리고 서로 어떻게 상호 작용하는지 파악하세요. 고객 지원 프로세스에 특화된 에이전트와 비즈니스의 다른 부분에서도 사용할 수 있는 일반 에이전트를 모두 고려하세요.
 
-> 팁: 고객 지원 프로세스의 다양한 단계와 시스템에 필요한 에이전트를 고려해 보세요.
+> 다음 해결 방법을 읽기 전에 먼저 생각해 보세요. 생각보다 더 많은 에이전트가 필요할 수도 있습니다.
 
-## 솔루션
+> 팁: 고객 지원 프로세스의 여러 단계를 생각해 보고, 모든 시스템에 필요한 에이전트도 고려하세요.
 
-[솔루션](./solution/solution.md)
+## 해결 방법
 
-## 지식 점검
+[해결 방법](./solution/solution.md)
 
-Question: 멀티 에이전트를 언제 고려해야 하나요?
+## 지식 확인
 
-- [ ] A1: 작업량이 적고 작업이 단순할 때.
-- [ ] A2: 작업량이 많을 때
-- [ ] A3: 작업이 단순할 때.
+### 질문 1
 
-[솔루션 퀴즈](./solution/solution-quiz.md)
+다음 중 다중 에이전트 시스템에 가장 적합한 시나리오는 무엇인가요?
+
+- [ ] A1: 지원 봇이 하나의 지식 베이스와 소수의 도구를 사용해 자주 묻는 질문에 답합니다.
+- [ ] A2: 환불 워크플로에 각기 다른 도구를 사용하는 사기, 결제, 규정 준수 역할이 별도로 필요하며, 각 역할의 결과를 조정해야 합니다.
+- [ ] A3: 똑같은 간단한 분류 요청이 시간당 수천 건씩 들어옵니다.
+
+### 질문 2
+
+단일 에이전트가 일반적으로 더 나은 선택인 경우는 언제인가요?
+
+- [ ] A1: 전문 담당자에게 넘기지 않고 하나의 지침과 도구 모음으로 작업을 처리할 수 있습니다.
+- [ ] A2: 에이전트가 두 개 이상의 도구에 액세스할 수 있습니다.
+- [ ] A3: 워크플로에 서로 다른 권한과 독립적인 감사 추적을 가진 별도의 역할이 필요합니다.
+
+[퀴즈 정답](./solution/solution-quiz.md)
 
 ## 요약
 
-이 강의에서는 멀티-에이전트 설계 패턴을 살펴보았습니다. 멀티-에이전트가 적용되는 시나리오, 단일 에이전트보다 멀티-에이전트를 사용할 때의 이점, 멀티-에이전트 설계 패턴을 구현하는 구성 요소, 그리고 여러 에이전트가 서로 어떻게 상호작용하는지에 대한 가시성을 확보하는 방법을 다루었습니다.
+이번 강의에서는 다중 에이전트 설계 패턴을 살펴보았습니다. 여기에는 다중 에이전트를 적용할 수 있는 시나리오, 단일 에이전트 대신 다중 에이전트를 사용할 때의 이점, 다중 에이전트 설계 패턴 구현의 기본 구성 요소, 그리고 여러 에이전트가 서로 어떻게 상호 작용하는지 파악하는 방법이 포함됩니다.
 
-### 멀티-에이전트 설계 패턴에 대해 더 궁금한 점이 있나요?
+### 다중 에이전트 설계 패턴에 대해 궁금한 점이 더 있으신가요?
 
-다른 학습자들과 만나고, 오피스 아워에 참석하고, AI 에이전트 관련 질문에 답을 얻으려면 [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord)에 참여하세요.
+다른 학습자를 만나고, 오피스 아워에 참여하고, AI 에이전트에 관한 질문의 답을 얻으려면 [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D)에 참여하세요.
 
-## 추가 자료
+## 추가 리소스
 
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agent Framework 문서</a>
-- <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">에이전틱 설계 패턴</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework 설명서</a>
+- <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">에이전트 설계 패턴</a>
 
 
 ## 이전 강의
 
-[Planning Design](../07-planning-design/README.md)
+[계획 설계](../07-planning-design/README.md)
 
 ## 다음 강의
 
-[Metacognition in AI Agents](../09-metacognition/README.md)
+[AI 에이전트의 메타인지](../09-metacognition/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-면책사항:
-이 문서는 AI 번역 서비스 [Co-op Translator](https://github.com/Azure/co-op-translator)를 사용하여 번역되었습니다. 정확성을 위해 노력하고 있으나, 자동 번역에는 오류나 부정확성이 포함될 수 있음을 유의해 주십시오. 원문(원어로 된 문서)을 정본으로 간주해야 합니다. 중요한 정보의 경우 전문 번역가에 의한 번역을 권장합니다. 이 번역의 사용으로 인해 발생한 오해나 잘못된 해석에 대해서는 책임을 지지 않습니다.
+**면책 조항**:
+이 문서는 AI 번역 서비스 [Co-op Translator](https://github.com/Azure/co-op-translator)를 사용하여 번역되었습니다. 정확성을 기하기 위해 노력하고 있으나, 자동 번역은 오류나 부정확한 부분이 있을 수 있음을 유의하시기 바랍니다. 원본 문서의 원어본이 권위 있는 자료로 간주되어야 합니다. 중요한 정보의 경우, 전문가의 인간 번역을 권장합니다. 이 번역 사용으로 인해 발생하는 오해나 잘못된 해석에 대해 당사는 책임을 지지 않습니다.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

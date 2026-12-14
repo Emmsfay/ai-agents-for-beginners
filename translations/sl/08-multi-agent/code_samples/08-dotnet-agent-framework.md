@@ -1,31 +1,38 @@
-# 🤝 Sistemi za večagentne delovne tokove za podjetja (.NET)
+# 🤝 Sistemi potekov dela z več agenti za podjetja (.NET)
 
-## 📋 Cilji učenja
+## 📋 Učni cilji
 
-Ta zvezek prikazuje, kako zgraditi napredne večagentne sisteme na ravni podjetja z uporabo Microsoft Agent Framework v .NET in GitHub modelov. Naučili se boste orkestrirati več specializiranih agentov, ki sodelujejo prek strukturiranih delovnih tokov, pri čemer boste izkoristili funkcije .NET za rešitve, pripravljene za produkcijo.
+Ta zvezek prikazuje, kako z Microsoft Agent Framework v .NET in Microsoft Foundry (Responses API) zgraditi dovršene sisteme z več agenti za podjetja. Naučili se boste orkestrirati več specializiranih agentov, ki sodelujejo v strukturiranih potekih dela, ter izkoristiti funkcije .NET za podjetja za rešitve, pripravljene za produkcijsko okolje.
 
-**Zmožnosti večagentnih sistemov za podjetja, ki jih boste razvili:**
-- 👥 **Sodelovanje agentov**: Tipno varna koordinacija agentov z validacijo ob času prevajanja
-- 🔄 **Orkestracija delovnih tokov**: Deklarativna definicija delovnih tokov z asinhronimi vzorci .NET
-- 🎭 **Specializacija vlog**: Močno tipizirane osebnosti agentov in področja strokovnosti
-- 🏢 **Integracija v podjetje**: Vzorci, pripravljeni za produkcijo, z nadzorom in obravnavo napak
+**Zgradili boste sisteme z več agenti za podjetja, ki omogočajo:**
+- 👥 **Sodelovanje agentov**: tipsko varno usklajevanje agentov s preverjanjem med prevajanjem
+- 🔄 **Orkestracija potekov dela**: deklarativna opredelitev poteka dela z asinhronimi vzorci .NET
+- 🎭 **Specializacija vlog**: osebnosti agentov in področja strokovnega znanja z močno določenimi tipi
+- 🏢 **Integracija v podjetniška okolja**: vzorci, pripravljeni za produkcijsko okolje, z nadzorom in obravnavo napak
 
 ## ⚙️ Predpogoji in nastavitev
 
-**Razvojno okolje:**
-- .NET 9.0 SDK ali novejši
-- Visual Studio 2022 ali VS Code z razširitvijo za C#
-- Azure naročnina (za trajne agente)
+Agenti v tem vzorcu se izvajajo v procesu. Za sklepanje modela kličejo projektni Responses API; v Foundryju niso registrirane različice agentov. Pripete različice paketov SDK označujejo nekatere tipe Responses in orodij kot eksperimentalne; primeri se tem opozorilom izrecno odpovejo.
 
-**Potrebni NuGet paketi:**
+**Razvojno okolje:**
+- .NET 10 SDK ali novejši
+- Visual Studio s podporo za .NET 10 ali VS Code z razširitvijo C#
+- Projekt Microsoft Foundry z uvedbo modela, ki podpira Responses; prijavite se z `az login`
+
+**Zahtevani paketi NuGet:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="9.9.0" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.4" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="Microsoft.Extensions.AI" Version="9.8.0" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="9.9.0-preview.1.25458.4" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
+```
+
+**Konfiguracija okolja** (spremenljivke lupine ali datoteka `.env`, ki ni sledena):
+
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
 ## Vzorec kode
@@ -42,7 +49,7 @@ chmod +x 08-dotnet-agent-framework.cs
 ./08-dotnet-agent-framework.cs
 ```
 
-Ali z uporabo .NET CLI:
+Ali pa uporabite .NET CLI:
 
 ```bash
 dotnet run 08-dotnet-agent-framework.cs
@@ -50,35 +57,37 @@ dotnet run 08-dotnet-agent-framework.cs
 
 ## Kaj prikazuje ta vzorec
 
-Ta sistem za večagentne delovne tokove ustvarja storitev priporočil za hotelska potovanja z dvema specializiranima agentoma:
+Ta sistem poteka dela z več agenti ustvari storitev za priporočila hotelov in potovanj z dvema specializiranima agentoma:
 
-1. **Agent FrontDesk**: Potovalni agent, ki ponuja priporočila za aktivnosti in lokacije
-2. **Agent Concierge**: Pregleduje priporočila, da zagotovi pristne, ne-turistične izkušnje
+1. **Agent FrontDesk**: Potovalni agent, ki priporoča dejavnosti in lokacije
+2. **Agent Concierge**: Pregleduje priporočila in skrbi, da ponujajo pristna doživetja, ki niso turistična
 
-Agenti sodelujejo v delovnem toku, kjer:
-- Agent FrontDesk prejme začetno zahtevo za potovanje
-- Agent Concierge pregleda in izpopolni priporočilo
-- Delovni tok v realnem času pretaka odgovore
+Agenta sodelujeta v poteku dela, v katerem:
+- Agent FrontDesk prejme začetno potovalno zahtevo
+- Agent Concierge pregleda in izboljša priporočilo
+- Potek dela sproti pretaka odgovore
 
-## Ključni koncepti
+## Ključni pojmi
 
-### Koordinacija agentov
-Vzorec prikazuje tipno varno koordinacijo agentov z uporabo Microsoft Agent Framework z validacijo ob času prevajanja.
+### Usklajevanje agentov
+Vzorec prikazuje tipsko varno usklajevanje agentov z Microsoft Agent Framework s preverjanjem med prevajanjem.
 
-### Orkestracija delovnih tokov
-Uporablja deklarativno definicijo delovnih tokov z asinhronimi vzorci .NET za povezovanje več agentov v cevovod.
+### Orkestracija potekov dela
+Za povezovanje več agentov v cevovod uporablja deklarativno opredelitev poteka dela z asinhronimi vzorci .NET.
 
-### Pretakanje odgovorov
-Izvaja pretakanje odgovorov agentov v realnem času z uporabo asinhronih enumerabilnih in dogodkovno usmerjene arhitekture.
+### Pretočno podajanje odgovorov
+Uporablja asinhrone enumerabilne zbirke in arhitekturo, ki temelji na dogodkih, za sprotno pretočno podajanje odgovorov agentov.
 
-### Integracija v podjetje
-Prikazuje vzorce, pripravljene za produkcijo, vključno z:
-- Konfiguracijo okolijskih spremenljivk
-- Varnim upravljanjem poverilnic
+### Integracija v podjetniška okolja
+Prikazuje vzorce, pripravljene za produkcijsko okolje, vključno z:
+- Konfiguracija spremenljivk okolja
+- Varno upravljanje poverilnic
 - Obravnava napak
 - Asinhrona obdelava dogodkov
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku naj se šteje za avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne odgovarjamo za morebitne nesporazume ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

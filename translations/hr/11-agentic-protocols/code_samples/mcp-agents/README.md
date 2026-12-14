@@ -1,46 +1,48 @@
-# Izgradnja sustava komunikacije između agenata pomoću MCP-a
+# Izgradnja sustava komunikacije agent-agent pomoću MCP-a
 
-> Ukratko - Možete li izgraditi komunikaciju Agent2Agent na MCP-u? Da!
+> Ovaj primjer koristi MCP Python SDK 2.3.0 za demonstraciju Streamable HTTP-a, ažuriranja napretka, traženja ljudskog unosa i pohrane događaja u memoriji. Ne pohranjuje sesije klijenata nakon ponovnog pokretanja procesa. Uzorkovanje koje pokreće poslužitelj ne koristi se; izravno povežite pružatelja modela kada poslužitelju treba sadržaj generiran modelom.
 
-MCP se značajno razvio izvan svoje izvorne svrhe "pružanja konteksta LLM-ovima". S nedavnim poboljšanjima, uključujući [streamove koji se mogu nastaviti](https://modelcontextprotocol.io/docs/concepts/transports#resumability-and-redelivery), [elicitation](https://modelcontextprotocol.io/specification/2025-06-18/client/elicitation), [sampling](https://modelcontextprotocol.io/specification/2025-06-18/client/sampling) i obavijesti ([napredak](https://modelcontextprotocol.io/specification/2025-06-18/basic/utilities/progress) i [resursi](https://modelcontextprotocol.io/specification/2025-06-18/schema#resourceupdatednotification)), MCP sada pruža snažnu osnovu za izgradnju složenih sustava komunikacije između agenata.
+MCP omogućuje standardni način povezivanja domaćina s alatima i podacima. Ovaj se primjer usredotočuje na aktualne obrasce SDK-a za Streamable HTTP, obavijesti o napretku i traženje ljudskog unosa. Aktualne smjernice za integraciju s Agent Frameworkom potražite u [vodiču za migraciju na MCP SDK 2.x](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x).
+
+Samostalni klijent koristi `ClientSession` za izravnu demonstraciju povratnih poziva za napredak i traženje ljudskog unosa na razini protokola. To je odvojeno od ubrizgavanja sesije niske razine u alat MCP-a Agent Frameworka; za alate MCP-a kojima upravlja okvir koristite životni ciklus visoke razine `mcp.Client` opisan u vodiču za migraciju.
 
 ## Zabluda o agentima i alatima
 
-Kako sve više programera istražuje alate s agentnim ponašanjem (dugotrajno izvršavanje, potreba za dodatnim unosom tijekom izvršavanja itd.), često se javlja zabluda da MCP nije prikladan, uglavnom zbog ranih primjera njegovog primitivnog alata koji su se fokusirali na jednostavne obrasce zahtjev-odgovor.
+Kako sve više razvojnih inženjera istražuje alate s agentskim ponašanjem (rade dulje vrijeme, možda im je potreban dodatni unos tijekom izvođenja itd.), česta je zabluda da MCP nije prikladan prvenstveno zato što su se rani primjeri njegova primititiva alata usredotočili na jednostavne obrasce zahtjev-odgovor.
 
-Ova percepcija je zastarjela. MCP specifikacija značajno je poboljšana tijekom posljednjih nekoliko mjeseci s mogućnostima koje zatvaraju jaz za izgradnju dugotrajnih agentnih ponašanja:
+Alati MCP-a mogu podržavati dugotrajno agentsko ponašanje kada domaćin i poslužitelj implementiraju relevantne značajke protokola:
 
-- **Streaming i djelomični rezultati**: Ažuriranja napretka u stvarnom vremenu tijekom izvršavanja
-- **Mogućnost nastavka**: Klijenti se mogu ponovno povezati i nastaviti nakon prekida veze
-- **Trajnost**: Rezultati preživljavaju ponovno pokretanje servera (npr. putem poveznica na resurse)
-- **Višekratna interakcija**: Interaktivni unos tijekom izvršavanja putem elicitation i sampling
+- **Strujanje i djelomični rezultati**: ažuriranja napretka u stvarnom vremenu tijekom izvođenja
+- **Ponovna reprodukcija događaja**: poslužitelj može pružiti pohranu događaja za podržane tijekove ponovnog povezivanja; pohrana u ovom primjeru nalazi se u memoriji i nije trajna.
+- **Trajnost**: trajni resursi mogu čuvati stanje zadatka tijekom ponovnih pokretanja poslužitelja ako se pohranjuju na trajnom mediju.
+- **Višestruki krugovi**: traženje ljudskog unosa omogućuje poslužitelju da zatraži ljudski unos. Za sadržaj generiran modelom pozovite pružatelja izravno, umjesto da pokrećete nove integracije uzorkovanja koje pokreće poslužitelj.
 
-Ove značajke mogu se kombinirati kako bi omogućile složene aplikacije s agentima i više agenata, sve implementirane na MCP protokolu.
+Te se značajke mogu kombinirati kako bi se omogućile složene agentske aplikacije i aplikacije s više agenata, sve implementirane na protokolu MCP.
 
-Za referencu, agent ćemo nazvati "alatom" koji je dostupan na MCP serveru. To podrazumijeva postojanje host aplikacije koja implementira MCP klijent koji uspostavlja sesiju s MCP serverom i može pozvati agenta.
+U svrhu ovog primjera, agentom ćemo nazivati „alat” dostupan na MCP poslužitelju. To podrazumijeva postojanje aplikacije domaćina koja implementira MCP klijent, uspostavlja sesiju s MCP poslužiteljem i može pozivati agenta.
 
-## Što čini MCP alat "agentnim"?
+## Što MCP alat čini „agentskim”?
 
-Prije nego što se upustimo u implementaciju, definirajmo koje su infrastrukturne mogućnosti potrebne za podršku dugotrajnih agenata.
+Prije nego što prijeđemo na implementaciju, utvrdimo koje su mogućnosti infrastrukture potrebne za podršku dugotrajnih agenata.
 
-> Definirat ćemo agenta kao entitet koji može autonomno djelovati tijekom duljih vremenskih razdoblja, sposoban za obavljanje složenih zadataka koji mogu zahtijevati višestruke interakcije ili prilagodbe na temelju povratnih informacija u stvarnom vremenu.
+> Agenta ćemo definirati kao entitet koji može autonomno djelovati tijekom duljih razdoblja i obavljati složene zadatke koji mogu zahtijevati više interakcija ili prilagodbi na temelju povratnih informacija u stvarnom vremenu.
 
-### 1. Streaming i djelomični rezultati
+### 1. Strujanje i djelomični rezultati
 
-Tradicionalni obrasci zahtjev-odgovor ne funkcioniraju za dugotrajne zadatke. Agentima je potrebno omogućiti:
+Tradicionalni obrasci zahtjev-odgovor nisu prikladni za dugotrajne zadatke. Agenti trebaju pružati:
 
 - Ažuriranja napretka u stvarnom vremenu
-- Međurezultate
+- Privremene rezultate
 
-**Podrška MCP-a**: Obavijesti o ažuriranju resursa omogućuju streaming djelomičnih rezultata, iako to zahtijeva pažljiv dizajn kako bi se izbjegli sukobi s 1:1 modelom zahtjev/odgovor JSON-RPC-a.
+**Podrška MCP-a**: Obavijesti o ažuriranju resursa omogućuju strujanje djelomičnih rezultata, no to zahtijeva pažljivo osmišljavanje kako bi se izbjegli sukobi s modelom zahtjeva i odgovora 1:1 u JSON-RPC-u.
 
-| Značajka                  | Primjena                                                                                                                                                                       | Podrška MCP-a                                                                              |
+| Značajka                    | Slučaj upotrebe                                                                                                                                                                       | Podrška MCP-a                                                                                |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| Ažuriranja napretka u stvarnom vremenu | Korisnik zahtijeva zadatak migracije kodne baze. Agent streama napredak: "10% - Analiza ovisnosti... 25% - Pretvaranje TypeScript datoteka... 50% - Ažuriranje uvoza..."          | ✅ Obavijesti o napretku                                                                  |
-| Djelomični rezultati            | Zadatak "Generiraj knjigu" streama djelomične rezultate, npr. 1) Okvir priče, 2) Popis poglavlja, 3) Svako poglavlje kako se dovrši. Host može pregledati, otkazati ili preusmjeriti u bilo kojoj fazi. | ✅ Obavijesti se mogu "proširiti" kako bi uključile djelomične rezultate, vidi prijedloge na PR 383, 776 |
+| Ažuriranja napretka u stvarnom vremenu | Korisnik zatraži zadatak migracije baze koda. Agent šalje napredak: „10 % – Analiza ovisnosti... 25 % – Pretvorba datoteka TypeScripta... 50 % – Ažuriranje uvoza...”          | ✅ Obavijesti o napretku                                                                  |
+| Djelomični rezultati            | Zadatak „Generiraj knjigu” šalje djelomične rezultate, npr. 1) pregled radnje, 2) popis poglavlja, 3) svako poglavlje nakon dovršetka. Domaćin može pregledati, otkazati ili preusmjeriti zadatak u bilo kojoj fazi. | ✅ Obavijesti se mogu „proširiti” tako da uključuju djelomične rezultate; pogledajte prijedloge u PR-ovima 383 i 776 |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Slika 1:</strong> Ovaj dijagram ilustrira kako MCP agent streama ažuriranja napretka u stvarnom vremenu i djelomične rezultate host aplikaciji tijekom dugotrajnog zadatka, omogućujući korisniku praćenje izvršavanja u stvarnom vremenu.
+<strong>Slika 1:</strong> Ovaj dijagram prikazuje kako MCP agent šalje ažuriranja napretka i djelomične rezultate aplikaciji domaćina u stvarnom vremenu tijekom dugotrajnog zadatka, omogućujući korisniku praćenje izvođenja u stvarnom vremenu.
 </div>
 
 ```mermaid
@@ -63,20 +65,19 @@ sequenceDiagram
 
 ### 2. Mogućnost nastavka
 
-Agenti moraju elegantno upravljati prekidima mreže:
+Agenti moraju dobro podnositi prekide mrežne veze:
 
-- Ponovno povezivanje nakon prekida veze (klijent)
-- Nastavak od mjesta gdje su stali (ponovno slanje poruka)
+- Ponovno povezivanje nakon prekida veze (klijenta)
+- Nastavak od mjesta na kojem su stali (ponovna dostava poruka)
 
-**Podrška MCP-a**: MCP StreamableHTTP transport danas podržava nastavak sesije i ponovno slanje poruka s ID-ovima sesije i ID-ovima posljednjih događaja. Važno je napomenuti da server mora implementirati EventStore koji omogućuje ponovno slanje događaja pri ponovnom povezivanju klijenta.  
-Napomena: postoji prijedlog zajednice (PR #975) koji istražuje transportno neovisne streamove koji se mogu nastaviti.
+**Podrška MCP-a**: Streamable HTTP može ponovno reproducirati pohranjene događaje kada poslužitelj pruža pohranu događaja. `SimpleEventStore` u ovom repozitoriju nalazi se u memoriji pa se njezin sadržaj gubi kada se poslužitelj zaustavi. Primjeri klijenta za SDK 2.x ovdje obuhvaćaju aktivne veze; ne pohranjuju ID-jeve sesija klijenata niti nastavljaju rad klijentskog procesa nakon ponovnog pokretanja.
 
-| Značajka      | Primjena                                                                                                                                                   | Podrška MCP-a                                                                |
+| Značajka      | Slučaj upotrebe                                                                                                                                                   | Podrška MCP-a                                                                |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| Mogućnost nastavka | Klijent se prekida tijekom dugotrajnog zadatka. Pri ponovnom povezivanju, sesija se nastavlja s propuštenim događajima koji se ponovno šalju, nastavljajući bez prekida. | ✅ StreamableHTTP transport s ID-ovima sesije, ponovnim slanjem događaja i EventStore |
+| Ponovna reprodukcija događaja | Klijent se ponovno povezuje dok poslužitelj još radi i traži događaje nakon pohranjenog ID-a događaja. | ✅ Streamable HTTP može ponovno reproducirati događaje kada je konfigurirana pohrana događaja; ovaj primjer koristi pohranu u memoriji. |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Slika 2:</strong> Ovaj dijagram prikazuje kako MCP-ov StreamableHTTP transport i EventStore omogućuju besprijekoran nastavak sesije: ako se klijent prekine, može se ponovno povezati i ponovno poslati propuštene događaje, nastavljajući zadatak bez gubitka napretka.
+<strong>Slika 2:</strong> Ovaj dijagram prikazuje obrazac ponovne reprodukcije događaja na strani poslužitelja. Pohrana u memoriji u ovom primjeru ne preživljava ponovno pokretanje poslužitelja, a klijent ne pohranjuje stanje sesije.
 </div>
 
 ```mermaid
@@ -102,22 +103,22 @@ sequenceDiagram
 
 Dugotrajni agenti trebaju trajno stanje:
 
-- Rezultati preživljavaju ponovno pokretanje servera
-- Status se može dohvatiti izvan sesije
+- Rezultati se zadržavaju nakon ponovnog pokretanja poslužitelja
+- Status se može dohvatiti izvan tijeka rada
 - Praćenje napretka kroz sesije
 
-**Podrška MCP-a**: MCP sada podržava tip povratka Resource link za pozive alata. Danas je mogući obrazac dizajnirati alat koji stvara resurs i odmah vraća poveznicu na resurs. Alat može nastaviti rješavati zadatak u pozadini i ažurirati resurs. S druge strane, klijent može odabrati provjeru stanja ovog resursa kako bi dobio djelomične ili potpune rezultate (na temelju ažuriranja resursa koje server pruža) ili se pretplatiti na resurs za obavijesti o ažuriranju.
+**Podrška MCP-a**: MCP sada podržava vrstu povratne vrijednosti Resource link za pozive alata. Jedan mogući obrazac danas jest osmisliti alat koji stvara resurs i odmah vraća poveznicu na resurs. Alat može nastaviti obrađivati zadatak u pozadini i ažurirati resurs. Klijent zatim može odabrati ispitivanje stanja tog resursa radi dohvaćanja djelomičnih ili potpunih rezultata (ovisno o tome koja ažuriranja resursa pruža poslužitelj) ili se pretplatiti na resurs radi primanja obavijesti o ažuriranjima.
 
-Jedno ograničenje ovdje je da provjera resursa ili pretplata na ažuriranja može trošiti resurse s implikacijama na skalabilnost. Postoji otvoreni prijedlog zajednice (uključujući #992) koji istražuje mogućnost uključivanja webhooks ili okidača koje server može pozvati kako bi obavijestio klijenta/host aplikaciju o ažuriranjima.
+Jedno je ograničenje to što ispitivanje resursa ili pretplata na ažuriranja mogu trošiti resurse, što ima posljedice pri velikom opsegu. Postoji otvoreni prijedlog zajednice (uključujući #992) koji istražuje mogućnost uključivanja web-dojavnika ili okidača koje poslužitelj može pozvati kako bi obavijestio klijentsku aplikaciju/domaćina o ažuriranjima.
 
-| Značajka    | Primjena                                                                                                                                        | Podrška MCP-a                                                        |
+| Značajka    | Slučaj upotrebe                                                                                                                                        | Podrška MCP-a                                                        |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| Trajnost | Server se ruši tijekom zadatka migracije podataka. Rezultati i napredak preživljavaju ponovno pokretanje, klijent može provjeriti status i nastaviti iz trajnog resursa. | ✅ Poveznice na resurse s trajnim pohranom i obavijestima o statusu |
+| Trajnost | Poslužitelj se sruši tijekom zadatka migracije podataka. Rezultati i napredak zadržavaju se nakon ponovnog pokretanja; klijent može provjeriti status i nastaviti rad iz trajnog resursa. | ✅ Poveznice na resurse s trajnom pohranom i obavijestima o statusu |
 
-Danas je uobičajen obrazac dizajnirati alat koji stvara resurs i odmah vraća poveznicu na resurs. Alat može u pozadini rješavati zadatak, izdavati obavijesti o resursima koje služe kao ažuriranja napretka ili uključuju djelomične rezultate te ažurirati sadržaj u resursu prema potrebi.
+Danas je uobičajen obrazac osmisliti alat koji stvara resurs i odmah vraća poveznicu na resurs. Alat može obrađivati zadatak u pozadini, slati obavijesti o resursu koje služe kao ažuriranja napretka ili uključuju djelomične rezultate te prema potrebi ažurirati sadržaj resursa.
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Slika 3:</strong> Ovaj dijagram pokazuje kako MCP agenti koriste trajne resurse i obavijesti o statusu kako bi osigurali da dugotrajni zadaci prežive ponovno pokretanje servera, omogućujući klijentima provjeru napretka i dohvaćanje rezultata čak i nakon neuspjeha.
+<strong>Slika 3:</strong> Ovaj dijagram prikazuje kako MCP agenti koriste trajne resurse i obavijesti o statusu kako bi osigurali da dugotrajni zadaci prežive ponovna pokretanja poslužitelja, omogućujući klijentima da provjere napredak i dohvaćaju rezultate čak i nakon kvarova.
 </div>
 
 ```mermaid
@@ -142,22 +143,22 @@ sequenceDiagram
     Host-->>User: ✅ Complete
 ```
 
-### 4. Višekratne interakcije
+### 4. Interakcije u više krugova
 
-Agenti često trebaju dodatni unos tijekom izvršavanja:
+Agentima je često potreban dodatni unos tijekom izvođenja:
 
 - Ljudsko pojašnjenje ili odobrenje
-- AI pomoć za složene odluke
-- Dinamičko podešavanje parametara
+- Pomoć umjetne inteligencije pri složenim odlukama
+- Dinamička prilagodba parametara
 
-**Podrška MCP-a**: Potpuno podržano putem sampling (za AI unos) i elicitation (za ljudski unos).
+**Podrška MCP-a**: Traženje ljudskog unosa omogućuje unos od čovjeka. Vodič za migraciju na Agent Framework obustavlja uvođenje novih integracija uzorkovanja MCP-a koje pokreće poslužitelj; izravno pozovite pružatelja modela s poslužitelja kada je potreban sadržaj generiran umjetnom inteligencijom.
 
-| Značajka                 | Primjena                                                                                                                                     | Podrška MCP-a                                           |
+| Značajka                 | Slučaj upotrebe                                                                                                                                     | Podrška MCP-a                                           |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| Višekratne interakcije | Agent za rezervaciju putovanja traži potvrdu cijene od korisnika, zatim traži od AI-a da sažme podatke o putovanju prije dovršetka transakcije rezervacije. | ✅ Elicitation za ljudski unos, sampling za AI unos |
+| Interakcije u više krugova | Agent za rezervaciju putovanja traži od korisnika potvrdu cijene prije dovršetka transakcije rezervacije. | ✅ Traženje ljudskog unosa |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Slika 4:</strong> Ovaj dijagram prikazuje kako MCP agenti mogu interaktivno tražiti ljudski unos ili zatražiti AI pomoć tijekom izvršavanja, podržavajući složene, višekratne radne tokove poput potvrda i dinamičkog donošenja odluka.
+<strong>Slika 4:</strong> Ovaj dijagram prikazuje kako MCP poslužitelj može zatražiti ljudski unos tijekom izvođenja; pozivi modela ostaju odgovornost aplikacije/pružatelja.
 </div>
 
 ```mermaid
@@ -175,97 +176,71 @@ sequenceDiagram
     User->>Host: "Yes"
     Host->>Server: Confirmed
 
-    Server->>Host: Sampling: "Summarize data"
-    Note over Host: AI callback (if available)
-    Host->>Server: Report summary
-
     Server->>Host: ✅ Flight booked
 ```
 
-## Implementacija dugotrajnih agenata na MCP-u - Pregled koda
+## Implementacija dugotrajnih agenata na MCP-u – pregled koda
 
-Kao dio ovog članka, pružamo [repozitorij koda](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents) koji sadrži kompletnu implementaciju dugotrajnih agenata koristeći MCP Python SDK sa StreamableHTTP transportom za nastavak sesije i ponovno slanje poruka. Implementacija pokazuje kako se MCP mogućnosti mogu kombinirati za omogućavanje sofisticiranih ponašanja nalik agentima.
+Ovaj primjer koristi MCP Python SDK 2.3.0 sa Streamable HTTP-om. Prikazuje obavijesti o napretku i traženje ljudskog unosa; poslužitelj uključuje i pohranu događaja u memoriji radi ilustracije ponovne reprodukcije događaja. Interaktivni klijent ne pohranjuje ID-jeve sesija niti nastavlja rad nakon ponovnog pokretanja procesa.
 
-Konkretno, implementiramo server s dva primarna alata agenta:
+Konkretno, implementiramo poslužitelj s dva primarna agentska alata:
 
-- **Agent za putovanja** - Simulira uslugu rezervacije putovanja s potvrdom cijene putem elicitation
-- **Agent za istraživanje** - Obavlja istraživačke zadatke s AI-pomoćnim sažecima putem sampling
+- **Agent za putovanja** – simulira uslugu rezervacije putovanja s potvrdom cijene putem traženja ljudskog unosa
+- **Agent za istraživanje** – simulira tijek istraživanja i navodi da ne pretražuje izvore niti poziva model
 
-Oba agenta demonstriraju ažuriranja napretka u stvarnom vremenu, interaktivne potvrde i potpune mogućnosti nastavka sesije.
+Oba alata prikazuju ažuriranja napretka. Alat za putovanja također traži ljudsku potvrdu putem traženja ljudskog unosa. Alat za istraživanje namjerno izbjegava uzorkovanje koje pokreće poslužitelj; produkcijski poslužitelji trebaju izravno pozivati svojeg pružatelja modela.
 
 ### Ključni koncepti implementacije
 
-Sljedeći odjeljci prikazuju implementaciju agenta na strani servera i rukovanje hostom na strani klijenta za svaku mogućnost:
+Sljedeći odjeljci prikazuju implementaciju agenta na strani poslužitelja i rukovanje na strani klijenta/domaćina za svaku mogućnost:
 
-#### Streaming i ažuriranja napretka - Status zadatka u stvarnom vremenu
+#### Strujanje i ažuriranja napretka – status zadatka u stvarnom vremenu
 
-Streaming omogućuje agentima pružanje ažuriranja napretka u stvarnom vremenu tijekom dugotrajnih zadataka, informirajući korisnike o statusu zadatka i međurezultatima.
+Strujanje agentima omogućuje pružanje ažuriranja napretka u stvarnom vremenu tijekom dugotrajnih zadataka, čime se korisnici obavještavaju o statusu zadatka i privremenim rezultatima.
 
-**Implementacija na serveru (agent šalje obavijesti o napretku):**
+**Implementacija poslužitelja (agent šalje obavijesti o napretku):**
 
 ```python
 # From server/server.py - Travel agent sending progress updates
 for i, step in enumerate(steps):
-    await ctx.session.send_progress_notification(
-        progress_token=ctx.request_id,
-        progress=i * 25,
-        total=100,
-        message=step,
-        related_request_id=str(ctx.request_id)
-    )
+    await ctx.report_progress(i * 25, 100, step)
     await anyio.sleep(2)  # Simulate work
+```
 
-# Alternative: Log messages for detailed step-by-step updates
-await ctx.session.send_log_message(
-    level="info",
-    data=f"Processing step {current_step}/{steps} ({progress_percent}%)",
-    logger="long_running_agent",
-    related_request_id=ctx.request_id,
+**Implementacija klijenta (domaćin prima ažuriranja napretka):**
+
+```python
+async def progress_callback(progress, total, message):
+    print(f"{progress}/{total}: {message}")
+
+result = await session.call_tool(
+    "long_running_agent",
+    progress_callback=progress_callback,
 )
 ```
 
-**Implementacija na klijentu (host prima ažuriranja napretka):**
+#### Traženje ljudskog unosa – traženje unosa od korisnika
 
-```python
-# From client/client.py - Client handling real-time notifications
-async def message_handler(message) -> None:
-    if isinstance(message, types.ServerNotification):
-        if isinstance(message.root, types.LoggingMessageNotification):
-            console.print(f"📡 [dim]{message.root.params.data}[/dim]")
-        elif isinstance(message.root, types.ProgressNotification):
-            progress = message.root.params
-            console.print(f"🔄 [yellow]{progress.message} ({progress.progress}/{progress.total})[/yellow]")
+Traženje ljudskog unosa agentima omogućuje da zatraže unos od korisnika tijekom izvođenja. To je ključno za potvrde, pojašnjenja ili odobrenja tijekom dugotrajnih zadataka.
 
-# Register message handler when creating session
-async with ClientSession(
-    read_stream, write_stream,
-    message_handler=message_handler
-) as session:
-```
-
-#### Elicitation - Traženje korisničkog unosa
-
-Elicitation omogućuje agentima traženje korisničkog unosa tijekom izvršavanja. Ovo je ključno za potvrde, pojašnjenja ili odobrenja tijekom dugotrajnih zadataka.
-
-**Implementacija na serveru (agent traži potvrdu):**
+**Implementacija poslužitelja (agent traži potvrdu):**
 
 ```python
 # From server/server.py - Travel agent requesting price confirmation
-elicit_result = await ctx.session.elicit(
+elicit_result = await ctx.elicit(
     message=f"Please confirm the estimated price of $1200 for your trip to {destination}",
-    requestedSchema=PriceConfirmationSchema.model_json_schema(),
-    related_request_id=ctx.request_id,
+    schema=PriceConfirmationSchema,
 )
 
-if elicit_result and elicit_result.action == "accept":
+if elicit_result.action == "accept":
     # Continue with booking
-    logger.info(f"User confirmed price: {elicit_result.content}")
-elif elicit_result and elicit_result.action == "decline":
+    logger.info("User confirmed price: %s", elicit_result.data)
+elif elicit_result.action == "decline":
     # Cancel the booking
     booking_cancelled = True
 ```
 
-**Implementacija na klijentu (host pruža callback za elicitation):**
+**Implementacija klijenta (domaćin pruža povratni poziv za traženje ljudskog unosa):**
 
 ```python
 # From client/client.py - Client handling elicitation requests
@@ -281,10 +256,7 @@ async def elicitation_callback(context, params):
             content={"confirm": True, "notes": "Confirmed by user"}
         )
     else:
-        return types.ElicitResult(
-            action="decline",
-            content={"confirm": False, "notes": "Declined by user"}
-        )
+        return types.ElicitResult(action="decline")
 
 # Register the callback when creating the session
 async with ClientSession(
@@ -293,63 +265,15 @@ async with ClientSession(
 ) as session:
 ```
 
-#### Sampling - Traženje AI pomoći
+#### Pozivi modela
 
-Sampling omogućuje agentima traženje pomoći LLM-a za složene odluke ili generiranje sadržaja tijekom izvršavanja. Ovo omogućuje hibridne radne tokove čovjek-AI.
+Alat za istraživanje u ovom primjeru demonstracija je protokola, a ne istraživač s umjetnom inteligencijom: simulira napredak i izričito navodi da nije pretraživao izvore niti pozivao model. Kada poslužitelju treba sadržaj generiran modelom, izravno pozovite konfiguriranog pružatelja. Aktualni vodič za migraciju na Agent Framework obustavlja uvođenje novih integracija uzorkovanja MCP-a koje pokreće poslužitelj.
 
-**Implementacija na serveru (agent traži AI pomoć):**
+#### Ponovna reprodukcija događaja s pohranom događaja
 
-```python
-# From server/server.py - Research agent requesting AI summary
-sampling_result = await ctx.session.create_message(
-    messages=[
-        SamplingMessage(
-            role="user",
-            content=TextContent(type="text", text=f"Please summarize the key findings for research on: {topic}")
-        )
-    ],
-    max_tokens=100,
-    related_request_id=ctx.request_id,
-)
+Poslužitelj prosljeđuje `EventStore` funkciji `MCPServer.streamable_http_app` kako bi transport mogao ponovno reproducirati pohranjene događaje. `SimpleEventStore` nalazi se u memoriji i postoji samo dok traje proces poslužitelja. Klijenti SDK-a 2.x u ovom primjeru ne pohranjuju ID-jeve sesija niti nastavljaju rad nakon ponovnog pokretanja klijentskog procesa.
 
-if sampling_result and sampling_result.content:
-    if sampling_result.content.type == "text":
-        sampling_summary = sampling_result.content.text
-        logger.info(f"Received sampling summary: {sampling_summary}")
-```
-
-**Implementacija na klijentu (host pruža callback za sampling):**
-
-```python
-# From client/client.py - Client handling sampling requests
-async def sampling_callback(context, params):
-    message_text = params.messages[0].content.text if params.messages else 'No message'
-    console.print(f"🧠 Server requested sampling: {message_text}")
-
-    # In a real application, this could call an LLM API
-    # For demo purposes, we provide a mock response
-    mock_response = "Based on current research, MCP has evolved significantly..."
-
-    return types.CreateMessageResult(
-        role="assistant",
-        content=types.TextContent(type="text", text=mock_response),
-        model="interactive-client",
-        stopReason="endTurn"
-    )
-
-# Register the callback when creating the session
-async with ClientSession(
-    read_stream, write_stream,
-    sampling_callback=sampling_callback,
-    elicitation_callback=elicitation_callback
-) as session:
-```
-
-#### Mogućnost nastavka - Kontinuitet sesije tijekom prekida veze
-
-Mogućnost nastavka osigurava da dugotrajni zadaci agenta mogu preživjeti prekide veze klijenta i nastaviti besprijekorno pri ponovnom povezivanju. Ovo se implementira putem EventStore-a i tokena za nastavak.
-
-**Implementacija EventStore-a (server drži stanje sesije):**
+**Implementacija pohrane događaja (poslužitelj čuva stanje sesije):**
 
 ```python
 # From server/event_store.py - Simple in-memory event store
@@ -367,62 +291,40 @@ class SimpleEventStore(EventStore):
 
     async def replay_events_after(self, last_event_id: EventId, send_callback: EventCallback) -> StreamId | None:
         """Replay events after the specified ID for resumption."""
-        # Find events after the last known event and replay them
-        for _, event_id, message in self._events[start_index:]:
+        start_index = None
+        stream_id = None
+        for index, (event_stream_id, event_id, _) in enumerate(self._events):
+            if event_id == last_event_id:
+                start_index = index + 1
+                stream_id = event_stream_id
+                break
+
+        if start_index is None:
+            return None
+
+        # Replay only later events from the session's original stream.
+        for event_stream_id, event_id, message in self._events[start_index:]:
+            if event_stream_id != stream_id:
+                continue
             await send_callback(EventMessage(message, event_id))
 
-# From server/server.py - Passing event store to session manager
-def create_server_app(event_store: Optional[EventStore] = None) -> Starlette:
+        return stream_id
+
+# From server/server.py - Passing the event store to MCPServer
+def create_server_app(event_store: EventStore | None = None) -> Starlette:
     server = ResumableServer()
-
-    # Create session manager with event store for resumption
-    session_manager = StreamableHTTPSessionManager(
-        app=server,
-        event_store=event_store,  # Event store enables session resumption
+    return server.streamable_http_app(
+        event_store=event_store,
         json_response=False,
-        security_settings=security_settings,
+        transport_security=security_settings,
     )
-
-    return Starlette(routes=[Mount("/mcp", app=session_manager.handle_request)])
 
 # Usage: Initialize with event store
 event_store = SimpleEventStore()
 app = create_server_app(event_store)
 ```
 
-**Metapodaci klijenta s tokenom za nastavak (klijent se ponovno povezuje koristeći pohranjeno stanje):**
-
-```python
-# From client/client.py - Client resumption with metadata
-if existing_tokens and existing_tokens.get("resumption_token"):
-    # Use existing resumption token to continue where we left off
-    metadata = ClientMessageMetadata(
-        resumption_token=existing_tokens["resumption_token"],
-    )
-else:
-    # Create callback to save resumption token when received
-    def enhanced_callback(token: str):
-        protocol_version = getattr(session, 'protocol_version', None)
-        token_manager.save_tokens(session_id, token, protocol_version, command, args)
-
-    metadata = ClientMessageMetadata(
-        on_resumption_token_update=enhanced_callback,
-    )
-
-# Send request with resumption metadata
-result = await session.send_request(
-    types.ClientRequest(
-        types.CallToolRequest(
-            method="tools/call",
-            params=types.CallToolRequestParams(name=command, arguments=args)
-        )
-    ),
-    types.CallToolResult,
-    metadata=metadata,
-)
-```
-
-Host aplikacija lokalno održava ID-ove sesija i tokene za nastavak, omogućujući ponovno povezivanje s postojećim sesijama bez gubitka napretka ili stanja.
+Aplikacija domaćina može se ponovno povezati i zatražiti ponovnu reprodukciju ako zadrži potrebno stanje transporta. Ovaj primjer namjerno ne implementira trajnu pohranu stanja na strani klijenta; produkcijske aplikacije trebaju upotrebljavati aktualni životni ciklus SDK-a i trajnu pohranu zadataka, a ne kopirati naslijeđeni obrazac s datotekom tokena.
 
 ### Organizacija koda
 
@@ -448,64 +350,70 @@ graph LR
 
 **Ključne datoteke:**
 
-- **`server/server.py`** - MCP server s mogućnošću nastavka, s agentima za putovanja i istraživanje koji demonstriraju elicitation, sampling i ažuriranja napretka
-- **`client/client.py`** - Interaktivna host aplikacija s podrškom za nastavak, callback handlerima i upravljanjem tokenima
-- **`server/event_store.py`** - Implementacija EventStore-a koja omogućuje nastavak sesije i ponovno slanje poruka
+- **`server/server.py`** – MCP poslužitelj s potvrdom putovanja, simuliranim istraživanjem, ažuriranjima napretka i neobaveznom pohranom događaja
+- **`client/client.py`** – Interaktivni MCP SDK 2.x klijent s aktualnim sučeljima Streamable HTTP, napretka i traženja ljudskog unosa
+- **`client/long_running_client.py`** – Demonstracija obavijesti o napretku bez interakcije
+- **`server/event_store.py`** – Implementacije pohrane događaja u memoriji i SQLiteu
 
-## Proširenje na komunikaciju između više agenata na MCP-u
+## Proširenje na komunikaciju više agenata putem MCP-a
 
-Gore navedena implementacija može se proširiti na sustave s više agenata poboljšanjem inteligencije i opsega host aplikacije:
+Gornju je implementaciju moguće proširiti na sustave s više agenata tako da se poboljšaju inteligencija i opseg aplikacije domaćina:
 
-- **Inteligentna dekompozicija zadataka**: Host analizira složene korisničke zahtjeve i razlaže ih na podzadatke za različite specijalizirane agente
-- **Koordinacija više servera**: Host održava veze s više MCP servera, od kojih svaki izlaže različite mogućnosti agenata
-- **Upravljanje stanjem zadatka**: Host prati napredak kroz više istovremenih zadataka agenata, upravljajući ovisnostima i redoslijedom
-- **Otpornost i ponovni pokušaji**: Host upravlja neuspjesima, implementira logiku ponovnog pokušaja i preusmjerava zadatke kada agenti postanu nedostupni
-- **Sintetiziranje rezultata**: Host kombinira izlaze iz više agenata u koherentne konačne rezultate
+- **Inteligentna dekompozicija zadataka**: domaćin analizira složene korisničke zahtjeve i dijeli ih na podzadatke za različite specijalizirane agente
+- **Koordinacija više poslužitelja**: domaćin održava veze s više MCP poslužitelja, od kojih svaki izlaže različite mogućnosti agenata
+- **Upravljanje stanjem zadataka**: domaćin prati napredak više istodobnih zadataka agenata, upravlja ovisnostima i redoslijedom
+- **Otpornost i ponovni pokušaji**: domaćin upravlja kvarovima, implementira logiku ponovnih pokušaja i preusmjerava zadatke kada agenti postanu nedostupni
+- **Sinteza rezultata**: domaćin objedinjuje izlaze više agenata u smislene konačne rezultate
 
-Host se razvija od jednostavnog klijenta do inteligentnog orkestratora, koordinirajući distribuirane mogućnosti agenata dok održava istu MCP protokolnu osnovu.
+Domaćin se razvija od jednostavnog klijenta do inteligentnog orkestratora koji koordinira distribuirane mogućnosti agenata, a pritom zadržava iste temelje protokola MCP.
 
 ## Zaključak
 
-Poboljšane mogućnosti MCP-a - obavijesti o resursima, elicitation/sampling, streamovi koji se mogu nastaviti i trajni resursi - omogućuju složene interakcije između agenata uz održavanje jednostavnosti protokola.
+Alati MCP-a mogu izlagati napredak i tražiti unos od korisnika, a da pritom ne preuzimaju odgovornost domaćina za pružatelja modela. Stanje klijenta i poslužitelja držite jasno definiranim, a kada zadatak mora preživjeti ponovna pokretanja procesa, upotrebljavajte trajnu pohranu.
 
 ## Početak rada
 
-Spremni za izgradnju vlastitog sustava Agent2Agent? Slijedite ove korake:
+Spremni ste izgraditi vlastiti sustav agent-agent? Slijedite ove korake:
 
-### 1. Pokrenite demo
+### 1. Pokrenite demonstraciju
 
 ```bash
-# Start the server with event store for resumption
+# Start the server with an in-memory event store
 python -m server.server --port 8006
 
 # In another terminal, run the interactive client
 python -m client.client --url http://127.0.0.1:8006/mcp
 ```
 
-**Dostupne naredbe u interaktivnom načinu:**
+**Dostupne naredbe u interaktivnom načinu rada:**
 
-- `travel_agent` - Rezervirajte putovanje s potvrdom cijene putem elicitation
-- `research_agent` - Istražujte teme s AI-pomoćnim sažecima putem sampling
-- `list` - Prikaži sve dostupne alate
-- `clean-tokens` - Očistite tokene za nastavak
-- `help` - Prikaži detaljnu pomoć za naredbe
-- `quit` - Izađite iz klijenta
+- `travel_agent` – Rezervirajte putovanje uz potvrdu cijene putem traženja ljudskog unosa
+- `research_agent` – Simulirajte tijek istraživanja (ne pretražuju se izvori niti poziva model)
+- `list` – Prikažite sve dostupne alate
+- `help` – Prikažite detaljnu pomoć za naredbe
+- `quit` – Izađite iz klijenta
 
-### 2. Testirajte mogućnosti nastavka
+Pokrenite kratku demonstraciju napretka u drugom terminalu pomoću naredbe:
 
-- Pokrenite dugotrajni agent (npr. `travel_agent`)
-- Prekinite klijenta tijekom izvršavanja (Ctrl+C)
-- Ponovno pokrenite klijenta - automatski će nastaviti od mjesta gdje je stao
+```bash
+python -m client.long_running_client --url http://127.0.0.1:8006/mcp
+```
 
-### 3. Istražite i proširite
+Pohrana događaja u memoriji gubi se kada se poslužitelj zaustavi. Ovaj primjer ne nastavlja rad klijenta nakon ponovnog pokretanja procesa.
 
-- **Istražite primjere**: Pogledajte ovaj [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents)
-- **Pridružite se zajednici**: Sudjelujte u MCP raspravama na GitHubu
-- **Eksperimentirajte**: Započnite s jednostavnim dugotrajnim zadatkom i postupno dodajte streaming, mogućnost nastavka i koordinaciju više agenata
+### 2. Istražite i proširite
 
-Ovo pokazuje kako MCP omogućuje inteligentna ponašanja agenata uz održavanje jednostavnosti
+- **Istražite primjere**: pogledajte ovaj [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents)
+- **Pridružite se zajednici**: sudjelujte u raspravama o MCP-u na GitHubu
+- **Eksperimentirajte**: počnite s jednostavnim alatom i dodajte obavijesti o napretku, traženje ljudskog unosa i koordinaciju više agenata
+
+Ovo pokazuje kako MCP omogućuje inteligentno ponašanje agenata uz očuvanje jednostavnosti temeljene na alatima.
+
+Sveukupno, specifikacija protokola MCP brzo se razvija; čitatelja se potiče da provjeri službenu web-stranicu dokumentacije za najnovija ažuriranja - https://modelcontextprotocol.io/introduction
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane ljudskog prevoditelja. Ne preuzimamo odgovornost za nesporazume ili pogrešne interpretacije koje mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

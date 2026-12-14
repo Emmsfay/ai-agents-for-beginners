@@ -1,33 +1,37 @@
-# 🎯 পরিকল্পনা ও ডিজাইন প্যাটার্ন GitHub মডেল (.NET) এর সাথে
+# 🎯 Microsoft Foundry (Responses API) (.NET)-এর সঙ্গে পরিকল্পনা ও নকশার প্যাটার্ন
 
-## 📋 শেখার লক্ষ্যসমূহ
+## 📋 শেখার উদ্দেশ্য
 
-এই নোটবুকটি Microsoft Agent Framework ব্যবহার করে .NET-এ বুদ্ধিমান এজেন্ট তৈরি করার জন্য এন্টারপ্রাইজ-গ্রেড পরিকল্পনা ও ডিজাইন প্যাটার্ন প্রদর্শন করে। আপনি শিখবেন কীভাবে এজেন্ট তৈরি করতে হয় যা জটিল সমস্যাগুলোকে বিশ্লেষণ করতে পারে, বহু-ধাপের সমাধান পরিকল্পনা করতে পারে এবং .NET-এর এন্টারপ্রাইজ বৈশিষ্ট্য ব্যবহার করে উন্নত কর্মপ্রবাহ সম্পাদন করতে পারে।
+এই নোটবুকে Microsoft Foundry (Responses API)-এর সঙ্গে .NET-এ Microsoft Agent Framework ব্যবহার করে বুদ্ধিমান এজেন্ট তৈরির জন্য এন্টারপ্রাইজ-মানের পরিকল্পনা ও নকশার প্যাটার্ন দেখানো হয়েছে। জটিল সমস্যাকে ভাগ করা, একাধিক ধাপের সমাধানের পরিকল্পনা করা এবং .NET-এর এন্টারপ্রাইজ বৈশিষ্ট্য ব্যবহার করে অত্যাধুনিক ওয়ার্কফ্লো সম্পাদন করতে পারে—এমন এজেন্ট তৈরি করতে শিখবেন।
 
-## ⚙️ প্রয়োজনীয়তা ও সেটআপ
+## ⚙️ পূর্বশর্ত ও সেটআপ
+
+এই নমুনার এজেন্টগুলো প্রসেসের মধ্যে চলে। মডেল ইনফারেন্সের জন্য এগুলো প্রজেক্ট Responses API-কে কল করে; এগুলো Foundry-তে নিবন্ধিত এজেন্ট সংস্করণ নয়। নির্দিষ্ট SDK প্যাকেজগুলোর কিছু Responses ও টুলের ধরনকে পরীক্ষামূলক হিসেবে চিহ্নিত করা হয়েছে; উদাহরণগুলোতে স্পষ্টভাবে সেই ডায়াগনস্টিকগুলোর জন্য সম্মতি জানানো হয়েছে।
 
 **ডেভেলপমেন্ট পরিবেশ:**
-- .NET 9.0 SDK বা তার বেশি
-- Visual Studio 2022 অথবা VS Code C# এক্সটেনশনের সাথে
-- GitHub Models API অ্যাক্সেস
+- .NET 10 SDK বা তার পরের সংস্করণ
+- .NET 10 সমর্থনসহ Visual Studio অথবা C# এক্সটেনশনসহ VS Code
+- Microsoft Foundry প্রজেক্ট এবং Responses-সমর্থিত মডেল ডেপ্লয়মেন্টসহ একটি Azure সাবস্ক্রিপশন
+- Azure CLI — `az login` দিয়ে সাইন ইন করুন
 
-**প্রয়োজনীয় ডিপেন্ডেন্সি:**
+**প্রয়োজনীয় নির্ভরতা:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="9.9.0" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="9.9.0-preview.1.25458.4" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
 **পরিবেশ কনফিগারেশন (.env ফাইল):**
 ```env
-GITHUB_TOKEN=your_github_personal_access_token
-GITHUB_ENDPOINT=https://models.inference.ai.azure.com
-GITHUB_MODEL_ID=gpt-4o-mini
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
 ## কোড চালানো
 
-এই পাঠে একটি .NET Single File App বাস্তবায়ন অন্তর্ভুক্ত রয়েছে। এটি চালানোর জন্য:
+এই পাঠে একটি .NET Single File App ইমপ্লিমেন্টেশন রয়েছে। এটি চালাতে:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -43,21 +47,21 @@ chmod +x 07-dotnet-agent-framework.cs
 dotnet run 07-dotnet-agent-framework.cs
 ```
 
-## কোড বাস্তবায়ন
+## কোড ইমপ্লিমেন্টেশন
 
-সম্পূর্ণ বাস্তবায়ন `07-dotnet-agent-framework.cs` এ উপলব্ধ, যা প্রদর্শন করে:
+সম্পূর্ণ ইমপ্লিমেন্টেশনটি `07-dotnet-agent-framework.cs`-এ রয়েছে, যেখানে দেখানো হয়েছে:
 
-- DotNetEnv ব্যবহার করে পরিবেশ কনফিগারেশন লোড করা
-- GitHub Models এর জন্য OpenAI ক্লায়েন্ট কনফিগার করা
-- JSON সিরিয়ালাইজেশন সহ গঠিত ডেটা মডেল (Plan এবং TravelPlan) সংজ্ঞায়িত করা
-- JSON স্কিমা ব্যবহার করে গঠিত আউটপুট সহ একটি AI এজেন্ট তৈরি করা
-- টাইপ-সেফ রেসপন্স সহ পরিকল্পনা অনুরোধ সম্পাদন করা
+- DotNetEnv দিয়ে পরিবেশ কনফিগারেশন লোড করা
+- Microsoft Foundry ক্লায়েন্ট কনফিগার করা এবং `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()` ব্যবহার করে একটি AI এজেন্ট তৈরি করা
+- JSON সিরিয়ালাইজেশনসহ কাঠামোবদ্ধ ডেটা মডেল (Plan এবং TravelPlan) সংজ্ঞায়িত করা
+- JSON schema ব্যবহার করে কাঠামোবদ্ধ আউটপুটসহ একটি AI এজেন্ট তৈরি করা
+- টাইপ-সেফ রেসপন্সসহ পরিকল্পনার অনুরোধ সম্পাদন করা
 
 ## মূল ধারণা
 
-### টাইপ-সেফ মডেলের সাথে গঠিত পরিকল্পনা
+### টাইপ-সেফ মডেল দিয়ে কাঠামোবদ্ধ পরিকল্পনা
 
-এজেন্টটি পরিকল্পনার আউটপুটের গঠন সংজ্ঞায়িত করতে C# ক্লাস ব্যবহার করে:
+পরিকল্পনার আউটপুটের কাঠামো নির্ধারণ করতে এজেন্টটি C# ক্লাস ব্যবহার করে:
 
 ```csharp
 public class Plan
@@ -79,39 +83,46 @@ public class TravelPlan
 }
 ```
 
-### গঠিত আউটপুটের জন্য JSON স্কিমা
+### কাঠামোবদ্ধ আউটপুটের জন্য JSON Schema
 
-এজেন্টটি TravelPlan স্কিমার সাথে মিল রেখে রেসপন্স প্রদান করতে কনফিগার করা হয়েছে:
+TravelPlan schema-র সঙ্গে মেলে এমন রেসপন্স ফেরত দেওয়ার জন্য এজেন্টটি কনফিগার করা হয়েছে:
 
 ```csharp
-ChatClientAgentOptions agentOptions = new(name: AGENT_NAME, instructions: AGENT_INSTRUCTIONS)
+ChatClientAgentOptions agentOptions = new()
 {
+    Name = AGENT_NAME,
     ChatOptions = new()
     {
+        Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
-            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
+            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan), inferenceOptions: new()
+            {
+                TransformOptions = new() { DisallowAdditionalProperties = true, RequireAllProperties = true }
+            }),
             schemaName: "TravelPlan",
             schemaDescription: "Travel Plan with main_task and subtasks")
     }
 };
 ```
 
-### পরিকল্পনা এজেন্টের নির্দেশনা
+### পরিকল্পনা এজেন্টের নির্দেশাবলি
 
-এজেন্টটি একজন সমন্বয়কারী হিসেবে কাজ করে, বিশেষায়িত সাব-এজেন্টদের কাছে কাজগুলো অর্পণ করে:
+প্ল্যানারটি `ChatOptions.Instructions`-এর মাধ্যমে রাউটিং নির্দেশাবলি পায় এবং সেগুলো ব্যবহার করে নিচে তালিকাভুক্ত এজেন্টদের উপকাজ বরাদ্দ করে।
 
-- FlightBooking: ফ্লাইট বুকিং এবং ফ্লাইট তথ্য প্রদান করার জন্য
-- HotelBooking: হোটেল বুকিং এবং হোটেল তথ্য প্রদান করার জন্য
-- CarRental: গাড়ি বুকিং এবং গাড়ি ভাড়া তথ্য প্রদান করার জন্য
-- ActivitiesBooking: কার্যক্রম বুকিং এবং কার্যক্রম তথ্য প্রদান করার জন্য
-- DestinationInfo: গন্তব্য সম্পর্কে তথ্য প্রদান করার জন্য
-- DefaultAgent: সাধারণ অনুরোধ পরিচালনার জন্য
+- FlightBooking: ফ্লাইট বুক করা এবং ফ্লাইট সম্পর্কিত তথ্য দেওয়ার জন্য
+- HotelBooking: হোটেল বুক করা এবং হোটেল সম্পর্কিত তথ্য দেওয়ার জন্য
+- CarRental: গাড়ি বুক করা এবং গাড়ি ভাড়া সম্পর্কিত তথ্য দেওয়ার জন্য
+- ActivitiesBooking: কার্যকলাপ বুক করা এবং কার্যকলাপ সম্পর্কিত তথ্য দেওয়ার জন্য
+- DestinationInfo: গন্তব্য সম্পর্কে তথ্য দেওয়ার জন্য
+- DefaultAgent: সাধারণ অনুরোধ সামলানোর জন্য
 
 ## প্রত্যাশিত আউটপুট
 
-যখন আপনি একটি ভ্রমণ পরিকল্পনার অনুরোধ নিয়ে এজেন্ট চালাবেন, এটি অনুরোধ বিশ্লেষণ করবে এবং TravelPlan স্কিমার সাথে মিল রেখে JSON-এ গঠিত পরিকল্পনা তৈরি করবে, যেখানে বিশেষায়িত এজেন্টদের উপযুক্ত কাজের দায়িত্ব অর্পণ করা হবে।
+ভ্রমণ পরিকল্পনার অনুরোধসহ এজেন্টটি চালালে, এটি অনুরোধটি বিশ্লেষণ করবে এবং TravelPlan schema-র সঙ্গে সামঞ্জস্যপূর্ণ JSON আকারে বিশেষায়িত এজেন্টদের জন্য উপযুক্ত কাজ বরাদ্দসহ একটি কাঠামোবদ্ধ পরিকল্পনা তৈরি করবে।
 
 ---
 
-**অস্বীকৃতি**:  
-এই নথিটি AI অনুবাদ পরিষেবা [Co-op Translator](https://github.com/Azure/co-op-translator) ব্যবহার করে অনুবাদ করা হয়েছে। আমরা যথাসাধ্য সঠিকতা নিশ্চিত করার চেষ্টা করি, তবে অনুগ্রহ করে মনে রাখবেন যে স্বয়ংক্রিয় অনুবাদে ত্রুটি বা অসঙ্গতি থাকতে পারে। নথিটির মূল ভাষায় থাকা আসল সংস্করণকে প্রামাণিক উৎস হিসেবে বিবেচনা করা উচিত। গুরুত্বপূর্ণ তথ্যের জন্য, পেশাদার মানব অনুবাদ সুপারিশ করা হয়। এই অনুবাদ ব্যবহারের ফলে কোনো ভুল বোঝাবুঝি বা ভুল ব্যাখ্যার জন্য আমরা দায়বদ্ধ নই।
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**অস্বীকৃতি**:
+এই নথিটি AI অনুবাদ পরিষেবা [Co-op Translator](https://github.com/Azure/co-op-translator) ব্যবহার করে অনূদিত হয়েছে। যদিও আমরা শুদ্ধতার জন্য চেষ্টা করি, অনুগ্রহ করে মনে রাখবেন যে স্বয়ংক্রিয় অনুবাদে ত্রুটি বা অসঙ্গতি থাকতে পারে। মূল নথিটি তার স্বভাষায় কর্তৃত্বপূর্ণ উৎস হিসেবে বিবেচিত হওয়া উচিত। গুরুত্বপূর্ণ তথ্যের জন্য পেশাদার মানব অনুবাদ সুপারিশ করা হয়। এই অনুবাদের ব্যবহারে প্রয়োজনীয় ভুল বোঝাবুঝি বা ভুল ব্যাখ্যার জন্য আমরা দায়বদ্ধ নই।
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

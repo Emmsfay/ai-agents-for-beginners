@@ -1,249 +1,123 @@
-# 🔍 A Microsoft Agent Framework felfedezése - Alapvető ügynök (.NET)
+# 🔍 A Microsoft Agent Framework felfedezése – Alapügynök (.NET)
 
 ## 📋 Tanulási célok
 
-Ez a példa bemutatja a Microsoft Agent Framework alapvető koncepcióit egy egyszerű ügynök implementációján keresztül .NET-ben. Megismerheted az alapvető ügynöki mintákat, és megértheted, hogyan működnek az intelligens ügynökök a háttérben C# és a .NET ökoszisztéma segítségével.
+Ez a példa a Microsoft Agent Framework alapvető fogalmait mutatja be egy egyszerű .NET-es ügynök megvalósításán keresztül. Megismerheted az alapvető ügynökalapú mintákat, és megértheted, hogyan működnek a háttérben az intelligens ügynökök a C# és a .NET ökoszisztéma használatával.
 
-### Amit felfedezhetsz
+### Mit fogsz felfedezni?
 
-- 🏗️ **Ügynök architektúra**: Az AI ügynökök alapvető felépítésének megértése .NET-ben  
-- 🛠️ **Eszközintegráció**: Hogyan használják az ügynökök a külső funkciókat képességeik bővítésére  
-- 💬 **Beszélgetési folyamat**: Többfordulós beszélgetések és kontextus kezelése szálkezeléssel  
-- 🔧 **Konfigurációs minták**: Legjobb gyakorlatok az ügynök beállításához és kezeléséhez .NET-ben  
+- 🏗️ **Ügynökarchitektúra**: A .NET-es MI-ügynökök alapvető felépítésének megismerése
+- 🛠️ **Eszközintegráció**: Hogyan bővítik az ügynökök képességeiket külső függvények használatával  
+- 💬 **Párbeszédfolyamat**: Többfordulós párbeszédek és kontextus kezelése munkamenet-kezeléssel
+- 🔧 **Konfigurációs minták**: Ajánlott eljárások az ügynökök .NET-es beállításához és kezeléséhez
 
-## 🎯 Főbb lefedett koncepciók
+## 🎯 Tárgyalt alapfogalmak
 
-### Ügynöki keretrendszer alapelvei
+### Az ügynökalapú keretrendszerek alapelvei
 
-- **Autonómia**: Hogyan hoznak az ügynökök önálló döntéseket a .NET AI absztrakciók segítségével  
-- **Reaktivitás**: Környezeti változásokra és felhasználói bemenetekre való reagálás  
-- **Proaktivitás**: Kezdeményezés vállalása célok és kontextus alapján  
-- **Társas képesség**: Természetes nyelvű interakció beszélgetési szálakon keresztül  
+- **Autonómia**: Hogyan hoznak az ügynökök önálló döntéseket a .NET MI-absztrakcióinak használatával
+- **Reaktivitás**: Reagálás a környezet változásaira és a felhasználói bevitelekre
+- **Proaktivitás**: Kezdeményezés a célok és a kontextus alapján
+- **Társas képesség**: Természetes nyelvű kommunikáció az ügynökmunkameneteken keresztül
 
 ### Technikai összetevők
 
-- **AIAgent**: Az ügynökök alapvető irányítása és beszélgetéskezelése (.NET)  
-- **Eszközfunkciók**: Az ügynök képességeinek bővítése C# metódusokkal és attribútumokkal  
-- **OpenAI integráció**: Nyelvi modellek használata szabványosított .NET API-kon keresztül  
-- **Biztonságos konfiguráció**: API-kulcsok kezelése környezetalapú beállításokkal  
+- **AIAgent**: Az ügynökök központi vezérlése és a párbeszédek kezelése (.NET)
+- **Eszközfüggvények**: Az ügynökképességek bővítése C#-metódusokkal és attribútumokkal
+- **Microsoft Foundry-integráció**: Nyelvi modellek használata a Microsoft Foundry Responses API-n keresztül
+- **Biztonságos konfiguráció**: Végpontok kezelése környezeti változók használatával
 
-## 🔧 Technikai háttér
+## 🔧 Technológiai stack
 
-### Alapvető technológiák
+### Alaptechnológiák
 
-- Microsoft Agent Framework (.NET)  
-- GitHub Models API integráció  
-- OpenAI-kompatibilis kliens minták  
-- Környezetalapú konfiguráció DotNetEnv segítségével  
+- Microsoft Agent Framework (.NET)
+- Microsoft Foundry-integráció (Responses API)
+- Azure.AI.Projects kliensminták
+- Környezeti változókon alapuló konfiguráció a folyamat környezetéből
 
-### Ügynöki képességek
+### Ügynökképességek
 
-- Természetes nyelv megértése és generálása  
-- Funkcióhívás és eszközhasználat C# attribútumokkal  
-- Kontextusérzékeny válaszok beszélgetési szálakkal  
-- Bővíthető architektúra függőséginjektálási mintákkal  
+- Természetes nyelv megértése és létrehozása
+- Függvényhívás és eszközhasználat C#-attribútumokkal
+- Kontextusfüggő válaszok párbeszéd-munkamenetekkel
+- Bővíthető architektúra függőséginjektálási mintákkal
 
 ## 📚 Keretrendszerek összehasonlítása
 
-Ez a példa bemutatja a Microsoft Agent Framework megközelítését más ügynöki keretrendszerekkel összehasonlítva:
+Ez a példa a Microsoft Agent Framework megközelítését szemlélteti más ügynökalapú keretrendszerekkel összehasonlítva:
 
 | Funkció | Microsoft Agent Framework | Egyéb keretrendszerek |
-|---------|---------------------------|-----------------------|
-| **Integráció** | Natív Microsoft ökoszisztéma | Változó kompatibilitás |
-| **Egyszerűség** | Tiszta, intuitív API | Gyakran bonyolult beállítás |
-| **Bővíthetőség** | Könnyű eszközintegráció | Keretrendszerfüggő |
-| **Vállalati szintű** | Gyártásra tervezve | Keretrendszertől függően változó |
+|---------|-------------------------|------------------|
+| **Integráció** | Natív Microsoft-ökoszisztéma | Változó kompatibilitás |
+| **Egyszerűség** | Letisztult, intuitív API | Gyakran bonyolult beállítás |
+| **Bővíthetőség** | Egyszerű eszközintegráció | Keretrendszertől függ |
+| **Vállalati használatra kész** | Éles környezetre készült | Keretrendszerenként változó |
 
-## 🚀 Első lépések
+## 🚀 Bevezetés
+
+Ebben a mintában az ügynökök a folyamaton belül futnak. A modellkövetkeztetéshez a projekt Responses API-ját hívják meg; nem a Foundryban regisztrált ügynökverziók. A rögzített SDK-csomagok egyes Responses- és eszköztípusokat kísérletiként jelölnek; a példák ezekre a diagnosztikákra kifejezetten feliratkoznak.
 
 ### Előfeltételek
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) vagy újabb  
-- [GitHub Models API hozzáférési token](https://docs.github.com/github-models/github-models-at-scale/using-your-own-api-keys-in-github-models)  
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) vagy újabb
+- Egy [Azure-előfizetés](https://azure.microsoft.com/free/), amelyhez Microsoft Foundry-projekt és Responses-kompatibilis modelltelepítés tartozik
+- Az [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — jelentkezz be ezzel: `az login`
 
 ### Szükséges környezeti változók
 
 ```bash
 # zsh/bash
-export GH_TOKEN=<your_github_token>
-export GH_ENDPOINT=https://models.github.ai/inference
-export GH_MODEL_ID=openai/gpt-5-mini
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
-  
+
 ```powershell
 # PowerShell
-$env:GH_TOKEN = "<your_github_token>"
-$env:GH_ENDPOINT = "https://models.github.ai/inference"
-$env:GH_MODEL_ID = "openai/gpt-5-mini"
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
-  
 
-### Példakód
+### Mintakód
 
-A kód futtatásához:
+A kódpélda futtatásához
 
 ```bash
 # zsh/bash
 chmod +x ./02-dotnet-agent-framework.cs
 ./02-dotnet-agent-framework.cs
 ```
-  
+
 Vagy a dotnet CLI használatával:
 
 ```bash
 dotnet run ./02-dotnet-agent-framework.cs
 ```
-  
-A teljes kódot lásd itt: [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs).
 
-```csharp
-#!/usr/bin/dotnet run
+A teljes kódért lásd: [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs).
 
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
+## 🎓 Legfontosabb tanulságok
 
-using System.ClientModel;
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using OpenAI;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Extract configuration from environment variables
-// Retrieve the GitHub Models API endpoint, defaults to https://models.github.ai/inference if not specified
-// Retrieve the model ID, defaults to openai/gpt-5-mini if not specified
-// Retrieve the GitHub token for authentication, throws exception if not specified
-var github_endpoint = Environment.GetEnvironmentVariable("GH_ENDPOINT") ?? "https://models.github.ai/inference";
-var github_model_id = Environment.GetEnvironmentVariable("GH_MODEL_ID") ?? "openai/gpt-5-mini";
-var github_token = Environment.GetEnvironmentVariable("GH_TOKEN") ?? throw new InvalidOperationException("GH_TOKEN is not set.");
-
-// Configure OpenAI Client Options
-// Create configuration options to point to GitHub Models endpoint
-// This redirects OpenAI client calls to GitHub's model inference service
-var openAIOptions = new OpenAIClientOptions()
-{
-    Endpoint = new Uri(github_endpoint)
-};
-
-// Initialize OpenAI Client with GitHub Models Configuration
-// Create OpenAI client using GitHub token for authentication
-// Configure it to use GitHub Models endpoint instead of OpenAI directly
-var openAIClient = new OpenAIClient(new ApiKeyCredential(github_token), openAIOptions);
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Initialize complete agent pipeline: OpenAI client → Chat client → AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = openAIClient
-    .GetChatClient(github_model_id)
-    .CreateAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Thread for Context Management
-// Initialize a new conversation thread to maintain context across multiple interactions
-// Threads enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-AgentThread thread = agent.GetNewThread();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the thread parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation threads and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
-  
-
-## 🎓 Főbb tanulságok
-
-1. **Ügynök architektúra**: A Microsoft Agent Framework tiszta, típusbiztos megközelítést kínál AI ügynökök építéséhez .NET-ben  
-2. **Eszközintegráció**: A `[Description]` attribútummal ellátott funkciók elérhető eszközökké válnak az ügynök számára  
-3. **Beszélgetési kontextus**: A szálkezelés lehetővé teszi a többfordulós beszélgetéseket teljes kontextusérzékenységgel  
-4. **Konfigurációkezelés**: A környezeti változók és a biztonságos hitelesítő adatok kezelése a .NET legjobb gyakorlatait követi  
-5. **OpenAI kompatibilitás**: A GitHub Models integráció zökkenőmentesen működik az OpenAI-kompatibilis API-kon keresztül  
+1. **Ügynökarchitektúra**: A Microsoft Agent Framework letisztult, típusbiztos módszert kínál MI-ügynökök .NET-ben történő létrehozásához
+2. **Eszközintegráció**: A `[Description]` attribútummal megjelölt függvények elérhető eszközökké válnak az ügynök számára
+3. **Párbeszédkontextus**: A munkamenet-kezelés lehetővé teszi a teljes kontextust figyelembe vevő, többfordulós párbeszédeket
+4. **Konfigurációkezelés**: A környezeti változók és a biztonságos hitelesítőadat-kezelés követi a .NET ajánlott eljárásait
+5. **Microsoft Foundry Responses API**: Az ügynök az Azure.AI.Projects SDK-n keresztül használja a Microsoft Foundry Responses API-t
 
 ## 🔗 További források
 
-- [Microsoft Agent Framework dokumentáció](https://learn.microsoft.com/agent-framework)  
-- [GitHub Models piactér](https://github.com/marketplace?type=models)  
-- [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)  
-- [.NET Egyszerű fájlalkalmazások](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)  
+- [A Microsoft Agent Framework dokumentációja](https://learn.microsoft.com/agent-framework)
+- [Microsoft Foundry SDK-k](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
+- [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
+- [.NET-es egyfájlos alkalmazások](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Felelősség kizárása**:  
-Ez a dokumentum az [Co-op Translator](https://github.com/Azure/co-op-translator) AI fordítási szolgáltatás segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Fontos információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

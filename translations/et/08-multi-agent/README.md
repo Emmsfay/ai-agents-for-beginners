@@ -1,153 +1,159 @@
-[![Mitmeagendi kujundus](../../../translated_images/et/lesson-8-thumbnail.278a3e4a59137d62.webp)](https://youtu.be/V6HpE9hZEx0?si=A7K44uMCqgvLQVCa)
+[![Mitme agendi disain](../../../translated_images/et/lesson-8-thumbnail.278a3e4a59137d62.webp)](https://youtu.be/V6HpE9hZEx0?si=A7K44uMCqgvLQVCa)
 
-> _(Klõpsa ülaloleval pildil, et vaadata selle tunni videot)_
+> _(Selle õppetunni video vaatamiseks klõpsake ülaloleval pildil)_
 
-# Mitmeagendi kujundusmustrid
+# Mitme agendi disainimustrid
 
-Niipea kui hakkate töötama projektiga, mis hõlmab mitut agenti, peate kaaluma mitmeagendi kujundusmustrit. Kuid ei pruugi olla kohe selge, millal üle minna mitme agenti kasutamisele ja millised on selle eelised.
+Niipea, kui hakkate töötama projektiga, mis hõlmab mitut agenti, peate arvestama mitme agendi disainimustriga. Siiski ei pruugi kohe selge olla, millal mitmele agendile üle minna ja mis eelised sellega kaasnevad.
 
 ## Sissejuhatus
 
-Selles tunnis püüame vastata järgmistele küsimustele:
+[Mitme agendi märkmik](./code_samples/08-python-agent-framework.ipynb) kasutab kõigi agentide jaoks üht Foundry juurutust. Tehke [kursuse seadistus](../00-course-setup/README.md#verify-your-setup); selle märkmiku jaoks pole Bingi ühendust vaja.
 
-- Millistes olukordades on mitmeagente mõistlik kasutada?
-- Millised on mitmeagentide kasutamise eelised võrreldes üheainsa agendiga, kes teeb mitut ülesannet?
-- Millised on mitmeagendi kujundusmustri rakendamise komponendid?
-- Kuidas omada nähtavust selle üle, kuidas mitmed agendid omavahel suhtlevad?
+Selles õppetunnis püüame vastata järgmistele küsimustele:
+
+- Millistes olukordades on mitme agendi kasutamine asjakohane?
+- Millised eelised on mitme agendi kasutamisel võrreldes üheainsa agendiga, kes täidab mitut ülesannet?
+- Millised on mitme agendi disainimustri rakendamise põhikomponendid?
+- Kuidas saame jälgida, kuidas mitu agenti omavahel suhtlevad?
 
 ## Õpieesmärgid
 
-Pärast seda tundi peaksite olema võimeline:
+Pärast seda õppetundi peaksite suutma:
 
-- Tuvastama olukordi, kus mitmeagente on mõistlik kasutada
-- Tuvastama mitmeagentide kasutamise eeliseid võrreldes üheainsa agendiga
-- Mõistma mitmeagendi kujundusmustri rakendamise põhikomponente
+- Tuvastada olukordi, kus mitme agendi kasutamine on asjakohane
+- Mõista mitme agendi kasutamise eeliseid võrreldes ühe agendiga.
+- Mõista mitme agendi disainimustri rakendamise põhikomponente.
 
-Mis on suurem pilt?
+Milline on laiem pilt?
 
-*Mitmeagentne kujundusmuster võimaldab mitmel agendil töötada koos ühise eesmärgi saavutamiseks*.
+*Mitu agenti on disainimuster, mis võimaldab mitmel agendil ühise eesmärgi nimel koostööd teha*.
 
-Seda mustrit kasutatakse laialdaselt erinevates valdkondades, kaasa arvatud robotitehnika, autonoomsed süsteemid ja hajutatud arvutustehnika.
+Seda mustrit kasutatakse laialdaselt mitmes valdkonnas, sealhulgas robootikas, autonoomsetes süsteemides ja hajusarvutuses.
 
-## Situatsioonid, kus mitmeagente on mõistlik kasutada
+## Olukorrad, kus mitme agendi kasutamine on asjakohane
 
-Millised olukorrad on hea kasutada mitmeagente? Vastus on, et on palju olukordi, kus mitmeagentide kasutamine on kasulik, eriti järgmistes juhtumites:
+Millistes olukordades on mitme agendi kasutamine hea lahendus? Vastus on, et neid olukordi on palju, eriti kasulik on kasutada mitut agenti järgmistel juhtudel:
 
-- **Suured töömahud**: Suured töömahud saab jagada väiksemateks ülesanneteks ja määrata erinevatele agentidele, võimaldades paralleelset töötlemist ja kiiremat lõpetamist. Hea näide on suurandmete töötlemise ülesanne.
-- **Kompleksed ülesanded**: Nagu suurte töömahude puhul, saab ka keerukad ülesanded jagada väiksemateks alaupustusteks ja määrata erinevatele agentidele, kellest igaüks spetsialiseerub ülesande konkreetsele aspektile. Hea näide on autonoomsete sõidukite puhul, kus erinevad agendid haldavad navigeerimist, takistuste tuvastamist ja suhtlust teiste sõidukitega.
-- **Mitmekesine erialane oskus**: Erinevatel agentidel võib olla erinev ekspertteadmiste pagas, mis võimaldab neil töödelda ülesande erinevaid aspekte tõhusamalt kui üks agent. Näiteks tervishoius võivad agendid hallata diagnostikat, raviplaane ja patsientide jälgimist.
+- **Suured töökoormused**: Suured töökoormused saab jagada väiksemateks ülesanneteks ja määrata eri agentidele, mis võimaldab paralleelset töötlemist ja kiiremat lõpetamist. Näiteks võib tuua suure andmetöötlusülesande.
+- **Keerukad ülesanded**: Keerukad ülesanded saab sarnaselt suurte töökoormustega jagada väiksemateks alamülesanneteks ja määrata eri agentidele, kellest igaüks spetsialiseerub ülesande kindlale aspektile. Hea näide on autonoomsed sõidukid, kus eri agendid tegelevad navigeerimise, takistuste tuvastamise ja teiste sõidukitega suhtlemisega.
+- **Mitmekesine asjatundlikkus**: Eri agentidel võib olla mitmekesine asjatundlikkus, mis võimaldab neil käsitleda ülesande eri aspekte tõhusamalt kui ühel agendil. Hea näide on tervishoid, kus agendid saavad tegeleda diagnoosimise, raviplaanide ja patsientide jälgimisega.
 
-## Mitmeagentide kasutamise eelised võrreldes üheainsa agendiga
+## Mitme agendi kasutamise eelised võrreldes ühe agendiga
 
-Üksikagentne süsteem võib toimida hästi lihtsate ülesannete puhul, kuid keerukamate ülesannete puhul võib mitmeagentne lähenemine anda mitmeid eeliseid:
+Ühe agendiga süsteem võib lihtsate ülesannete puhul hästi toimida, kuid keerukamate ülesannete korral võib mitme agendi kasutamine pakkuda mitmeid eeliseid:
 
-- **Spetsialiseerumine**: Iga agent võib olla spetsialiseerunud konkreetsele ülesandele. Kui ühes agendis puudub spetsialiseerumine, võib teil olla agent, kes oskab kõike, kuid võib keerulise ülesande korral segadusse sattuda. Näiteks võib ta lõpuks teha ülesande, milleks ta ei ole kõige paremini sobitatud.
-- **Skaleeritavus**: Süsteemi on lihtsam skaleerida, lisades rohkem agente, kui koormata üht agenti üle.
-- **Veakindlus**: Kui üks agent ebaõnnestub, võivad teised jätkata, tagades süsteemi usaldusväärsuse.
+- **Spetsialiseerumine**: Iga agent saab spetsialiseeruda kindlale ülesandele. Kui üks agent pole spetsialiseerunud, on tulemuseks agent, kes suudab kõike teha, kuid võib keeruka ülesandega silmitsi seistes segadusse sattuda. Näiteks võib juhtuda, et ta võtab ette ülesande, milleks ta kõige sobivam ei ole.
+- **Skaleeritavus**: Süsteeme on lihtsam skaleerida, lisades agente, selle asemel et üht agenti üle koormata.
+- **Tõrketaluvus**: Kui üks agent tõrgub, saavad teised tööd jätkata, tagades süsteemi töökindluse.
 
-Vaatame ühte näidet: broneerime kasutajale reisi. Üksikagentne süsteem peaks tegelema kõigi reisi broneerimise protsesside aspektidega — alates lendude leidmisest kuni hotellide ja rendiautode broneerimiseni. Selle saavutamiseks peaks agendil olema tööriistad kõigi nende ülesannete käsitlemiseks. See võib viia keeruka ja monoliitse süsteemi tekkeni, mida on raske hooldada ja skaleerida. Mitmeagentne süsteem seevastu võiks omada erinevaid agente, kes on spetsialiseerunud lendude leidmisele, hotellide broneerimisele ja rendiautodele. See muudaks süsteemi modulaarsemaks, hooldatavamaks ja skaleeritavamaks.
+Võtame näiteks kasutajale reisi broneerimise. Ühe agendiga süsteem peaks tegelema reisi broneerimise kõigi aspektidega alates lendude leidmisest kuni hotellide ja rendiautode broneerimiseni. Selle saavutamiseks peaks ühel agendil olema tööriistad kõigi nende ülesannetega tegelemiseks. Selle tulemusena võib tekkida keerukas ja monoliitne süsteem, mida on raske hooldada ja skaleerida. Mitme agendiga süsteemis võiksid seevastu olla eri agendid, kes on spetsialiseerunud lendude leidmisele, hotellide broneerimisele ja rendiautode broneerimisele. Nii oleks süsteem modulaarsem, hõlpsamini hooldatav ja skaleeritav.
 
-Võrrelge seda reisibürooga, mida haldab väike pereettevõte, ja frantsiisiga. Pereettevõttes tegeleb üks agent kõigi reisi broneerimise aspektidega, samas kui frantsiisis oleks erinevaid agente, kes tegelevad reisi erinevate aspektidega.
+Võrdleme seda reisibürooga, mida juhib pereettevõte, ja reisibürooga, mis tegutseb frantsiisina. Pereettevõttes tegeleks üks agent reisi broneerimise kõigi aspektidega, frantsiisis aga tegeleksid reisi broneerimise eri aspektidega eri agendid.
 
-## Mitmeagendi kujundusmustri rakendamise põhikomponendid
+## Mitme agendi disainimustri rakendamise põhikomponendid
 
-Enne kui saate rakendada mitmeagendi kujundusmustri, peate mõistma, millest see muster koosneb.
+Enne mitme agendi disainimustri rakendamist peate mõistma selle põhikomponente.
 
-Teeme selle konkreetsemaks, vaadates taas näidet kasutajale reisi broneerimisest. Sellisel juhul hõlmavad põhikomponendid järgmist:
+Teeme selle konkreetsemaks ja vaatame taas näiteks kasutajale reisi broneerimist. Sel juhul kuuluksid põhikomponentide hulka:
 
-- **Agentidevaheline suhtlus**: Agentidel, kes tegelevad lendude leidmise, hotellide ja rendiautode broneerimisega, tuleb suhelda ja jagada teavet kasutaja eelistuste ja piirangute kohta. Peate otsustama suhtlusprotokollide ja -meetodite üle. Konkreetsemalt tähendab see seda, et lendude leidmise agent peab suhtlema hotellide broneerimise agendiga, et tagada hotelli broneerimine samadel kuupäevadel kui lend. See tähendab, et agentide vahel tuleb jagada teavet kasutaja reisi kuupäevade kohta — peate otsustama *millised agendid infot jagavad ja kuidas nad infot jagavad*.
-- **Koordineerimismehhanismid**: Agendid peavad koordineerima oma tegevusi, et tagada kasutaja eelistuste ja piirangute täitmine. Näiteks võib kasutaja eelistada hotelli, mis asub lennujaama lähedal, samas kui piiranguks võib olla, et rendiautod on saadaval ainult lennujaamas. See tähendab, et hotellide broneerimise agent peab koordineerima rendiautode broneerimise agendiga, et tagada kasutaja eelistuste ja piirangute täitmine. See tähendab, et peate otsustama *kuidas agendid oma tegevusi koordineerivad*.
-- **Agendi arhitektuur**: Agentidel peab olema sisemine struktuur otsuste tegemiseks ja õppimiseks oma interaktsioonidest kasutajaga. See tähendab, et lendude leidmise agendil peab olema sisemine struktuur otsustamiseks, milliseid lende kasutajale soovitada. See tähendab, et peate otsustama *kuidas agendid otsuseid teevad ja õpivad oma interaktsioonidest kasutajaga*. Näiteks võib lendude leidmise agent kasutada masinaõppemudelit, et soovitada lende kasutaja varasemate eelistuste alusel.
-- **Nähtavus mitmeagendi interaktsioonides**: Peate omama ülevaadet sellest, kuidas mitmed agendid omavahel suhtlevad. See tähendab, et teil peavad olema tööriistad ja tehnikad agentide tegevuste ja interaktsioonide jälgimiseks. See võib olla logimise ja jälgimise tööriistade, visualiseerimistööriistade ja jõudlusmõõdikute kujul.
-- **Mitmeagendi mustrid**: Mitmeagendisüsteemide rakendamiseks on erinevaid mustreid, näiteks tsentraliseeritud, detsentraliseeritud ja hübriidarhitektuurid. Peate otsustama mustri, mis sobib kõige paremini teie kasutusjuhtumile.
-- **Inimene tsüklis**: Enamiku juhtude puhul on inimesel roll protsessis ja peate määrama, millal agendid peaksid küsima inimsekkumist. See võib olla näiteks siis, kui kasutaja soovib konkreetset hotelli või lendu, mida agendid ei ole soovitanud, või kui kasutaja soovib kinnitust enne lennu või hotelli broneerimist.
+- **Agentidevaheline suhtlus**: Lendude leidmise, hotellide broneerimise ja rendiautode broneerimisega tegelevad agendid peavad kasutaja eelistuste ja piirangute kohta suhtlema ning teavet jagama. Peate otsustama, milliseid protokolle ja meetodeid selleks kasutada. Konkreetsemalt tähendab see, et lendude leidmise agent peab suhtlema hotellide broneerimise agendiga, et tagada hotelli broneerimine lendudega samadeks kuupäevadeks. See tähendab, et agendid peavad jagama teavet kasutaja reisikuupäevade kohta; seega peate otsustama, *millised agendid teavet jagavad ja kuidas nad seda teevad*.
+- **Koordineerimismehhanismid**: Agendid peavad oma tegevust koordineerima, et kasutaja eelistused ja piirangud oleksid täidetud. Kasutaja eelistus võib olla soov peatuda lennujaama lähedal asuvas hotellis, piiranguks aga asjaolu, et rendiautosid saab kätte ainult lennujaamast. See tähendab, et hotellide broneerimise agent peab tegema koostööd rendiautode broneerimise agendiga, et kasutaja eelistused ja piirangud oleksid täidetud. Seega peate otsustama, *kuidas agendid oma tegevust koordineerivad*.
+- **Agendi arhitektuur**: Agentidel peab olema sisemine struktuur, mis võimaldab otsuseid langetada ja kasutajaga suhtlemisest õppida. See tähendab, et lendude leidmise agendil peab olema sisemine struktuur, mis võimaldab otsustada, milliseid lende kasutajale soovitada. Seega peate otsustama, *kuidas agendid otsuseid langetavad ja kasutajaga suhtlemisest õpivad*. Näiteks võib agent õppida ja areneda nii, et lendude leidmise agent kasutab masinõppemudelit, mis soovitab kasutajale lende varasemate eelistuste põhjal.
+- **Ülevaade mitme agendi suhtlusest**: Peate saama jälgida, kuidas mitu agenti omavahel suhtlevad. Selleks on vaja tööriistu ja tehnikaid agentide tegevuse ning suhtluse jälgimiseks. Need võivad olla logimis- ja seiretööriistad, visualiseerimistööriistad ning jõudlusmõõdikud.
+- **Mitme agendi mustrid**: Mitme agendiga süsteemide rakendamiseks on erinevaid mustreid, näiteks tsentraliseeritud, detsentraliseeritud ja hübriidarhitektuurid. Peate valima mustri, mis sobib teie kasutusjuhtumiga kõige paremini.
+- **Inimese kaasamine**: Enamasti kaasatakse protsessi inimene ning peate andma agentidele juhised, millal inimese sekkumist küsida. Näiteks võib kasutaja küsida kindlat hotelli või lendu, mida agendid pole soovitanud, või paluda enne lennu või hotelli broneerimist kinnitust.
 
-## Nähtavus mitmeagendi interaktsioonides
+## Ülevaade mitme agendi suhtlusest
 
-On oluline, et teil oleks nähtavus selle üle, kuidas mitmed agendid omavahel suhtlevad. See nähtavus on oluline veaotsinguks, optimeerimiseks ja kogu süsteemi tõhususe tagamiseks. Selle saavutamiseks vajate tööriistu ja tehnikaid agentide tegevuste ja interaktsioonide jälgimiseks. See võib väljenduda logimise ja jälgimise tööriistade, visualiseerimistööriistade ja jõudlusmõõdikute kaudu.
+Oluline on, et saaksite jälgida, kuidas mitu agenti omavahel suhtlevad. See ülevaade on hädavajalik silumiseks, optimeerimiseks ja süsteemi üldise tõhususe tagamiseks. Selleks on vaja tööriistu ja tehnikaid agentide tegevuse ning suhtluse jälgimiseks. Need võivad olla logimis- ja seiretööriistad, visualiseerimistööriistad ning jõudlusmõõdikud.
 
-Näiteks reisi broneerimise puhul võiksite omada juhtpaneeli, mis näitab iga agendi staatust, kasutaja eelistusi ja piiranguid ning agentidevahelisi interaktsioone. See juhtpaneel võiks kuvada kasutaja reisi kuupäevad, lendude soovitused lendude agendilt, hotellisoovitused hotellide agendilt ja rendiautode soovitused rendiautode agendilt. See annaks selge ülevaate sellest, kuidas agendid omavahel suhtlevad ja kas kasutaja eelistusi ning piiranguid täidetakse.
+Näiteks kasutajale reisi broneerimisel võiksite kasutada armatuurlauda, kus kuvatakse iga agendi olek, kasutaja eelistused ja piirangud ning agentidevaheline suhtlus. Armatuurlaual võiks näha kasutaja reisikuupäevi, lennuagendi soovitatud lende, hotelliagendi soovitatud hotelle ning rendiautoagendi soovitatud rendiautosid. See annaks selge ülevaate agentidevahelisest suhtlusest ning sellest, kas kasutaja eelistused ja piirangud on täidetud.
 
-Vaatame neid aspekte üksikasjalikumalt.
+Vaatame kõiki neid aspekte lähemalt.
 
-- **Logimise ja jälgimise tööriistad**: Tahate, et iga agendi tehtud tegevus oleks logitud. Logikirje võib salvestada teavet selle agendi kohta, kes tegevuse tegi, tehtud tegevuse, tegevuse aja ja tegevuse tulemuse kohta. Seda teavet saab seejärel kasutada veaotsinguks, optimeerimiseks ja muuks.
-- **Visualiseerimistööriistad**: Visualiseerimistööriistad võivad aidata teil agentide vahelisi interaktsioone intuitiivsemalt näha. Näiteks võiksite omada graafikut, mis näitab informatsiooni voogu agentide vahel. See võib aidata tuvastada kitsaskohti, ebatõhususi ja muid probleeme süsteemis.
-- **Tulemuslikkuse mõõdikud**: Tulemuslikkuse mõõdikud aitavad jälgida mitmeagendisüsteemi tõhusust. Näiteks võite jälgida ülesande täitmiseks kulunud aega, ühe ajaühiku kohta lõpetatud ülesannete arvu ning agentide soovituste täpsust. See teave võib aidata tuvastada parenduskohti ja süsteemi optimeerida.
+- **Logimis- ja seiretööriistad**: Iga agendi tehtud toimingu kohta tuleks logi pidada. Logikirje võib sisaldada teavet toimingu teinud agendi, tehtud toimingu, selle tegemise aja ja tulemuse kohta. Seda teavet saab seejärel kasutada silumiseks, optimeerimiseks ja muuks.
 
-## Mitmeagendi mustrid
+- **Visualiseerimistööriistad**: Visualiseerimistööriistad aitavad agentidevahelist suhtlust intuitiivsemalt mõista. Näiteks võiksite kasutada graafikut, mis näitab teabevoogu agentide vahel. See võib aidata tuvastada süsteemi kitsaskohti, ebatõhusust ja muid probleeme.
 
-Uurime mõningaid konkreetseid mustreid, mida saab kasutada mitmeagendi rakenduste loomiseks. Siin on mõned huvitavad mustrid, mida tasub kaaluda:
+- **Jõudlusmõõdikud**: Jõudlusmõõdikud aitavad jälgida mitme agendiga süsteemi tõhusust. Näiteks võiksite jälgida ülesande täitmiseks kulunud aega, ajaühikus täidetud ülesannete arvu ja agentide soovituste täpsust. See teave aitab leida parendusvõimalusi ja süsteemi optimeerida.
 
-### Rühmavestlus
+## Mitme agendi mustrid
 
-See muster on kasulik, kui soovite luua rühma vestluse rakendust, kus mitu agenti saavad omavahel suhelda. Selle mustri tüüpilised kasutusjuhtumid hõlmavad meeskonnatööd, kliendituge ja sotsiaalvõrgustikke.
+Vaatame lähemalt konkreetseid mustreid, mida saame kasutada mitme agendiga rakenduste loomiseks. Siin on mõned huvitavad mustrid, mida tasub kaaluda:
 
-Selles mustris esindab iga agent rühma vestluse kasutajat ning sõnumeid vahetatakse agentide vahel sõnumiprotoooli abil. Agendid saavad saata sõnumeid rühma vestlusele, vastu võtta sõnumeid rühma vestlusest ja vastata teiste agentide sõnumitele.
+### Grupivestlus
 
-Seda mustrit saab rakendada tsentraliseeritud arhitektuuri abil, kus kõik sõnumid suunatakse läbi keskse serveri, või detsentraliseeritud arhitektuuri abil, kus sõnumeid vahetatakse otse.
+See muster sobib grupivestlusrakenduse loomiseks, kus mitu agenti saavad omavahel suhelda. Selle mustri tüüpilised kasutusjuhud on meeskonnatöö, klienditugi ja suhtlusvõrgustikud.
 
-![Group chat](../../../translated_images/et/multi-agent-group-chat.ec10f4cde556babd.webp)
+Selle mustri korral esindab iga agent grupivestluses üht kasutajat ning agentide vahel vahetatakse sõnumeid sõnumsideprotokolli abil. Agendid saavad grupivestluses sõnumeid saata ja vastu võtta ning teiste agentide sõnumitele vastata.
+
+Seda mustrit saab rakendada tsentraliseeritud arhitektuuriga, kus kõik sõnumid suunatakse keskserveri kaudu, või detsentraliseeritud arhitektuuriga, kus sõnumeid vahetatakse otse.
+
+![Grupivestlus](../../../translated_images/et/multi-agent-group-chat.ec10f4cde556babd.webp)
 
 ### Üleandmine
 
-See muster on kasulik, kui soovite luua rakenduse, kus mitu agenti saavad omavahel ülesandeid üle anda.
+See muster sobib rakenduse loomiseks, kus mitu agenti saavad ülesandeid üksteisele üle anda.
 
-Selle mustri tüüpilised kasutusjuhtumid hõlmavad kliendituge, ülesannete haldust ja töövoo automatiseerimist.
+Selle mustri tüüpilised kasutusjuhud on klienditugi, ülesannete haldamine ja töövoo automatiseerimine.
 
-Selles mustris esindab iga agent ülesannet või sammu töövoos ning agendid saavad eeldefineeritud reeglite alusel ülesandeid teistele agentidele üle anda.
+Selle mustri korral esindab iga agent ülesannet või töövoo etappi ning agendid saavad eelmääratud reeglite alusel ülesandeid teistele agentidele üle anda.
 
-![Hand off](../../../translated_images/et/multi-agent-hand-off.4c5fb00ba6f8750a.webp)
+![Üleandmine](../../../translated_images/et/multi-agent-hand-off.4c5fb00ba6f8750a.webp)
 
 ### Koostööpõhine filtreerimine
 
-See muster on kasulik, kui soovite luua rakenduse, kus mitu agenti saavad koostööd teha, et teha kasutajatele soovitusi.
+See muster sobib rakenduse loomiseks, kus mitu agenti saavad kasutajatele soovituste tegemisel koostööd teha.
 
-Miks soovite mitme agenti koostööd teha? Sest iga agent võib omada erinevat ekspertteadmiste valdkonda ja panustada soovitusprotsessi erinevatel viisidel.
+Mitme agendi koostöö on kasulik, sest igal agendil võib olla erinev asjatundlikkus ning nad saavad soovituste tegemisse eri viisidel panustada.
 
-Võtame näiteks olukorra, kus kasutaja soovib soovitust parima aktsia kohta, mida börsil osta.
+Võtame näiteks olukorra, kus kasutaja soovib soovitust, millist aktsiat börsilt osta.
 
-- **Tööstuse ekspert**:. Üks agent võib olla konkreetse tööstusharu ekspert.
+- **Valdkonnaekspert**:. Üks agent võib olla konkreetse valdkonna ekspert.
 - **Tehniline analüüs**: Teine agent võib olla tehnilise analüüsi ekspert.
-- **Fundamentaalne analüüs**: Ja kolmas agent võib olla fundamentaalse analüüsi ekspert. Koostöös suudavad need agendid anda kasutajale põhjalikuma soovituse.
+- **Fundamentaalanalüüs**: ja veel üks agent võib olla fundamentaalanalüüsi ekspert. Koostööd tehes saavad need agendid anda kasutajale põhjalikuma soovituse.
 
-![Recommendation](../../../translated_images/et/multi-agent-filtering.d959cb129dc9f608.webp)
+![Soovitus](../../../translated_images/et/multi-agent-filtering.d959cb129dc9f608.webp)
 
-## Stsenaarium: tagasimakse protsess
+## Stsenaarium: tagasimakseprotsess
 
-Võtame olukorra, kus klient proovib saada toote eest tagasimakset — selles protsessis võib osaleda üsna palju agente, kuid jagame need agentideks, mis on spetsiifilised sellele protsessile, ja üldisteks agentideks, mida saab kasutada ka teistes protsessides.
+Mõelge olukorrale, kus klient taotleb toote eest raha tagastamist. Selles protsessis võib osaleda üsna mitu agenti, kuid jagame need selle protsessi jaoks mõeldud eriagentideks ja üldagentideks, mida saab kasutada ka muudes protsessides.
 
-**Tagasimakseprotsessile spetsiifilised agendid**:
+**Tagasimakseprotsessi eriagendid**:
 
-Järgnevad on mõned agendid, kes võiksid osaleda tagasimakse protsessis:
+Järgnevalt on toodud mõned agendid, kes võivad tagasimakseprotsessis osaleda:
 
-- **Kliendiagent**: See agent esindab klienti ja vastutab tagasimakse protsessi algatamise eest.
+- **Kliendiagent**: See agent esindab klienti ja vastutab tagasimakseprotsessi algatamise eest.
 - **Müüjaagent**: See agent esindab müüjat ja vastutab tagasimakse töötlemise eest.
-- **Makseagent**: See agent esindab makseprotsessi ja vastutab kliendi makse tagasimaksmise eest.
-- **Lahendusagent**: See agent esindab lahenduse protsessi ja vastutab tagasimakse protsessi käigus tekkivate probleemide lahendamise eest.
-- **Vastavusagent**: See agent esindab vastavuse protsessi ja vastutab selle eest, et tagasimakse protsess vastab regulatsioonidele ja poliitikatele.
+- **Maksetöötluse agent**: See agent esindab makseprotsessi ja vastutab kliendi makse tagastamise eest.
+- **Lahendusagent**: See agent esindab probleemide lahendamise protsessi ja vastutab tagasimakseprotsessi käigus tekkivate probleemide lahendamise eest.
+- **Vastavusagent**: See agent esindab vastavusprotsessi ja vastutab selle eest, et tagasimakseprotsess vastaks eeskirjadele ja põhimõtetele.
 
-**Üldised agendid**:
+**Üldagendid**:
 
-Neid agente saab kasutada teie ettevõtte muudes osades.
+Neid agente saavad kasutada teie ettevõtte muud osad.
 
-- **Saatmisagent**: See agent esindab saatmisprotsessi ja vastutab toote tagasisaatmise eest müüjale. Seda agenti saab kasutada nii tagasimakse protsessis kui ka toote üldises saatmises ostu puhul.
-- **Tagasisideagent**: See agent esindab tagasiside protsessi ja vastutab kliendi tagasiside kogumise eest. Tagasisidet võidakse küsida igal ajal, mitte ainult tagasimakse protsessi ajal.
-- **Eskalatsiooniagent**: See agent esindab eskalatsiooni protsessi ja vastutab probleemide tõstmise eest kõrgemale tasemele. Seda tüüpi agenti saab kasutada igas protsessis, kus on vaja probleemi eskaleerida.
-- **Teavituseagent**: See agent esindab teavituste protsessi ja vastutab kliendi teavitamise eest tagasimakse erinevates etappides.
-- **Analüütikaagent**: See agent esindab analüütika protsessi ja vastutab tagasimakse protsessiga seotud andmete analüüsi eest.
-- **Auditagent**: See agent esindab auditeerimise protsessi ja vastutab tagasimakse protsessi auditeerimise eest, et tagada protsessi nõuetekohasus.
-- **Aruandlusagent**: See agent esindab aruandluse protsessi ja vastutab aruannete genereerimise eest tagasimakse protsessi kohta.
-- **Teadmusagent**: See agent esindab teadmisteprotsessi ja vastutab tagasimakse protsessiga seotud teadmistebaasi haldamise eest. See agent võib olla kursis nii tagasimaksete kui ka teie äri muude osadega.
-- **Turvaagent**: See agent esindab turvaprotsessi ja vastutab tagasimakse protsessi turvalisuse tagamise eest.
-- **Kvaliteediagent**: See agent esindab kvaliteediprotsessi ja vastutab tagasimakse protsessi kvaliteedi tagamise eest.
+- **Tarneagent**: See agent esindab tarneprotsessi ja vastutab toote müüjale tagasi saatmise eest. Seda agenti saab kasutada nii tagasimakseprotsessis kui ka näiteks toote tavapäraseks kohaletoimetamiseks pärast ostu.
+- **Tagasisideagent**: See agent esindab tagasiside kogumise protsessi ja vastutab kliendilt tagasiside kogumise eest. Tagasisidet võib koguda igal ajal, mitte ainult tagasimakseprotsessi käigus.
+- **Eskaleerimisagent**: See agent esindab eskaleerimisprotsessi ja vastutab probleemide kõrgema taseme toele edastamise eest. Seda tüüpi agenti saab kasutada igas protsessis, kus probleem tuleb eskaleerida.
+- **Teavitusagent**: See agent esindab teavitusprotsessi ja vastutab kliendile tagasimakseprotsessi eri etappides teadete saatmise eest.
+- **Analüütikaagent**: See agent esindab analüütikaprotsessi ja vastutab tagasimakseprotsessiga seotud andmete analüüsimise eest.
+- **Auditiagent**: See agent esindab auditiprotsessi ja vastutab tagasimakseprotsessi auditeerimise eest, et tagada selle korrektne läbiviimine.
+- **Aruandlusagent**: See agent esindab aruandlusprotsessi ja vastutab tagasimakseprotsessi kohta aruannete koostamise eest.
+- **Teadmiste agent**: See agent esindab teadmiste haldamise protsessi ja vastutab tagasimakseprotsessiga seotud teabebaasi hooldamise eest. See agent võib olla kursis nii tagasimaksete kui ka teie ettevõtte muude osadega.
+- **Turbeagent**: See agent esindab turbeprotsessi ja vastutab tagasimakseprotsessi turvalisuse tagamise eest.
+- **Kvaliteediagent**: See agent esindab kvaliteediprotsessi ja vastutab tagasimakseprotsessi kvaliteedi tagamise eest.
 
-Eelnevalt loetlesime üsna palju agente — nii tagasimakse protsessi spetsiifilisi agente kui ka üldisi agente, keda saab kasutada teie äri muudes osades. Loodetavasti annab see teile ettekujutuse selle kohta, kuidas otsustada, milliseid agente kasutada teie mitmeagendilise süsteemi puhul.
+Eelnevalt loetlesime üsna mitu agenti nii konkreetse tagasimakseprotsessi kui ka üldiste ülesannete jaoks, mida saab kasutada teie ettevõtte muudes osades. Loodetavasti annab see teile ettekujutuse, kuidas otsustada, milliseid agente mitme agendiga süsteemis kasutada.
 
 ## Ülesanne
 
-Disainige mitmeagendiline süsteem klienditoe protsessi jaoks. Tuvastage protsessis osalevad agendid, nende rollid ja vastutused ning kuidas nad omavahel suhtlevad. Kaasake nii klienditoega seotud spetsiifilised agendid kui ka üldised agendid, keda saab kasutada teie äri muudes osades.
-> Mõtle enne, kui loed järgmist lahendust — sul võib vaja minna rohkem agente, kui arvad.
-> VIHJE: Mõtle klienditoe protsessi erinevatele etappidele ning ka süsteemis vajalikele agentidele.
+Kavanda klienditoe protsessi jaoks mitmeagendiline süsteem. Määra kindlaks protsessis osalevad agendid, nende rollid ja vastutusalad ning see, kuidas nad omavahel suhtlevad. Arvesta nii klienditoe protsessile eriomaste agentidega kui ka üldiste agentidega, mida saab kasutada sinu ettevõtte muudes osades.
+
+> Mõtle enne järgmise lahenduse lugemist järele; võib juhtuda, et vajad rohkem agente, kui arvad.
+
+> NÕUANNE: Mõtle klienditoe protsessi eri etappidele ning arvesta ka agentidega, mida on vaja mis tahes süsteemi jaoks.
 
 ## Lahendus
 
@@ -155,26 +161,36 @@ Disainige mitmeagendiline süsteem klienditoe protsessi jaoks. Tuvastage protses
 
 ## Teadmiste kontroll
 
-Küsimus: Millal tuleks kaaluda mitme agendi kasutamist?
+### Küsimus 1
 
-- [ ] A1: Kui sul on väike töökoormus ja lihtne ülesanne.
-- [ ] A2: Kui sul on suur töökoormus.
-- [ ] A3: Kui sul on lihtne ülesanne.
+Milline stsenaarium sobib kõige paremini mitmeagendilise süsteemiga?
 
-[Lahenduse viktoriin](./solution/solution-quiz.md)
+- [ ] A1: Tugibot vastab levinud küsimustele, kasutades üht teadmistebaasi ja väikest hulka tööriistu.
+- [ ] A2: Tagasimakse töövoog vajab eraldi pettuse, maksete ja nõuetelevastavuse rolle, millest igaühel on oma tööriistad, ning nende tulemused tuleb omavahel kooskõlastada.
+- [ ] A3: Sama lihtne liigitamistaotlus saabub tuhandeid kordi tunnis.
+
+### Küsimus 2
+
+Millal on tavaliselt parem valida üks agent?
+
+- [ ] A1: Ülesande saab täita ühe juhiste ja tööriistade komplektiga, ilma et spetsialistidele oleks vaja ülesandeid üle anda.
+- [ ] A2: Agendil on juurdepääs rohkem kui ühele tööriistale.
+- [ ] A3: Töövoog nõuab eraldi rolle, millel on erinevad õigused ja sõltumatud auditeerimisjäljed.
+
+[Viktoriini lahendus](./solution/solution-quiz.md)
 
 ## Kokkuvõte
 
-Selles õppetükis vaatlesime mitme agendi disainimustrit, sealhulgas olukordi, kus mitme agendi kasutamine on sobiv, mitme agendi eeliseid võrreldes ühe agendiga, mitme agendi disainimustri rakendamise põhielemente ning seda, kuidas saavutada ülevaade sellest, kuidas mitmed agendid omavahel suhtlevad.
+Selles õppetükis tutvusime mitmeagendilise disainimustriga, sealhulgas olukordadega, mille puhul mitme agendi kasutamine sobib, mitme agendi eelistega võrreldes ühe agendiga, mitmeagendilise disainimustri rakendamise ehitusplokkidega ning sellega, kuidas saada ülevaade agentide omavahelisest suhtlusest.
 
-### Kas sul on veel küsimusi mitme agendi disainimustri kohta?
+### Kas sul on mitmeagendilise disainimustri kohta veel küsimusi?
 
-Liitu [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord), et kohtuda teiste õppuritega, osaleda konsultatsioonitundidel ning saada vastuseid oma AI agentide küsimustele.
+Liitu [Microsoft Foundry Discordi serveriga](https://discord.com/invite/ATgtXmAS5D), et kohtuda teiste õppijatega, osaleda konsultatsioonitundides ja saada vastused oma tehisintellekti agentidega seotud küsimustele.
 
-## Täiendavad ressursid
+## Lisamaterjalid
 
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agent Frameworki dokumentatsioon</a>
-- <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">Agentsete disainimustrid</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Frameworki dokumentatsioon</a>
+- <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">Agentipõhise disaini mustrid</a>
 
 
 ## Eelmine õppetund
@@ -183,11 +199,11 @@ Liitu [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord), et kohtuda 
 
 ## Järgmine õppetund
 
-[Metakognitsioon AI agentides](../09-metacognition/README.md)
+[Metakognitsioon tehisintellekti agentides](../09-metacognition/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Vastutusest loobumine:
-See dokument on tõlgitud tehisintellekti tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi me püüame tagada täpsust, palun pange tähele, et automatiseeritud tõlked võivad sisaldada vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või väärtõlgenduste eest.
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

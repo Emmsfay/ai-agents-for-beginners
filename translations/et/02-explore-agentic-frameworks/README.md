@@ -1,91 +1,98 @@
-[![Tehisintellekti agendi raamistikud](../../../translated_images/et/lesson-2-thumbnail.c65f44c93b8558df.webp)](https://youtu.be/ODwF-EZo_O8?si=1xoy_B9RNQfrYdF7)
+[![Tehisintellekti agentide raamistike uurimine](../../../translated_images/et/lesson-2-thumbnail.c65f44c93b8558df.webp)](https://youtu.be/ODwF-EZo_O8?si=1xoy_B9RNQfrYdF7)
 
-> _(Klõpsake ülaloleval pildil, et vaadata selle õppetunni videot)_
+> _(Selle õppetunni video vaatamiseks klõpsake ülaloleval pildil)_
 
-# Avasta tehisintellekti agendi raamistikud
+# Tutvuge tehisintellekti agentide raamistikega
 
-Tehisintellekti agendi raamistikud on tarkvaraplatvormid, mis on loodud tehisintellekti agentide loomise, juurutamise ja haldamise lihtsustamiseks. Need raamistikud pakuvad arendajatele eelvalmis komponente, abstraktsioone ja tööriistu, mis aitavad sujuvamaks muuta keerukate tehisintellektilahenduste arendamise.
+Tehisintellekti agentide raamistikud on tarkvaraplatvormid, mis on loodud tehisintellekti agentide loomise, juurutamise ja haldamise lihtsustamiseks. Need raamistikud pakuvad arendajatele valmiskomponente, abstraktsioone ja tööriistu, mis muudavad keerukate tehisintellektisüsteemide arendamise sujuvamaks.
 
-Need raamistikud aitavad arendajatel keskenduda oma rakenduste unikaalsetele aspektidele, pakkudes standardiseeritud lähenemisviise tehisintellekti agentide arendamise üldistele väljakutsetele. Nad parandavad skaleeritavust, ligipääsetavust ja tõhusust tehisintellektisüsteemide ehitamisel.
+Need raamistikud aitavad arendajatel keskenduda oma rakenduste ainulaadsetele aspektidele, pakkudes tehisintellekti agentide arendamise levinud probleemidele standardiseeritud lahendusi. Need parandavad tehisintellektisüsteemide loomise skaleeritavust, ligipääsetavust ja tõhusust.
 
-## Sissejuhatus
+## Sissejuhatus 
 
-Selles õppetunnis käsitletakse:
+Selles õppetunnis käsitleme järgmist:
 
-- Mis on tehisintellekti agendi raamistikud ja mida need arendajatele võimaldavad?
-- Kuidas saavad meeskonnad neid kiiresti prototüüpida, iteratiivseid versioone teha ja agentide võimeid parandada?
-- Millised on Microsofti loodud raamistikute ja tööriistade (<a href="https://aka.ms/ai-agents-beginners/ai-agent-service" target="_blank">Azure AI Agent Service</a> ja <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/responses" target="_blank">Microsoft Agent Framework</a>) erinevused?
-- Kas ma saan oma olemasolevaid Azure'i ökosüsteemi tööriistu otse integreerida või on vaja iseseisvaid lahendusi?
-- Mis on Azure AI Agent Service ja kuidas see mind aitab?
+- Mis on tehisintellekti agentide raamistikud ja mida need võimaldavad arendajatel teha?
+- Kuidas saavad meeskonnad neid kasutada oma agendi võimaluste kiireks prototüüpimiseks, korduvaks täiustamiseks ja arendamiseks?
+- Mille poolest erinevad Microsofti loodud raamistikud ja tööriistad (<a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service</a> ja <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a>)?
+- Kas ma saan oma olemasolevaid Azure’i ökosüsteemi tööriistu otse integreerida või vajan eraldiseisvaid lahendusi?
+- Mis on Microsoft Foundry Agent Service ja kuidas see mind aitab?
+- Millised Microsofti agenditüübid vastavad teie vajadustele ja kuidas muudab Microsoft Copiloti käituskiht (eelversioon) käituskeskkonda?
 
 ## Õpieesmärgid
 
-Selle õppetunni eesmärk on aidata teil mõista:
+Selle õppetunni eesmärk on aidata teil mõista järgmist:
 
-- Tehisintellekti agendi raamistikute rolli tehisintellekti arenduses.
-- Kuidas kasutada tehisintellekti agendi raamistikuid intellektuaalsete agentide loomiseks.
-- Olulisi funktsionaalsusi, mida tehisintellekti agendi raamistikud võimaldavad.
-- Erinevusi Microsoft Agent Frameworki ja Azure AI Agent Service vahel.
+- Tehisintellekti agentide raamistike roll tehisintellekti arendamisel.
+- Kuidas kasutada tehisintellekti agentide raamistikke intelligentsete agentide loomiseks.
+- Tehisintellekti agentide raamistike võimaldatavad põhivõimalused.
+- Microsoft Agent Frameworki ja Microsoft Foundry Agent Service’i erinevused.
+- Kuidas valida Microsofti agenditüüpe orkestreerimise ja käituskeskkonna haldaja järgi ning eristada agenditüüpi Microsoft Copiloti käituskihist (eelversioon).
 
-## Mis on tehisintellekti agendi raamistikud ja mida nad arendajatele võimaldavad?
+## Mis on tehisintellekti agentide raamistikud ja mida need võimaldavad arendajatel teha?
 
-Traditsioonilised tehisintellekti raamistikud võivad aidata teil integreerida tehisintellekti oma rakendustesse ning muuta need rakendused paremaks järgmistes valdkondades:
+Traditsioonilised tehisintellekti raamistikud aitavad teil integreerida tehisintellekti oma rakendustesse ja muuta need järgmistel viisidel paremaks:
 
-- **Isikupärastamine**: Tehisintellekt võib analüüsida kasutaja käitumist ja eelistusi, et pakkuda isikupärastatud soovitusi, sisu ja kogemusi.  
-Näide: voogedastusplatvormid nagu Netflix kasutavad tehisintellekti filmide ja saadete soovitamiseks vaatajaloo põhjal, parandades kasutajate kaasatust ja rahulolu.
-- **Automatiseerimine ja tõhusus**: Tehisintellekt võib automatiseerida rutiinseid ülesandeid, sujuvamaks muuta töövooge ja parandada tegevuste efektiivsust.  
-Näide: klienditeenindusrakendused kasutavad tehisintellektil põhinevaid vestlusroboteid korduvate päringute käsitlemiseks, vähendades reageerimisaegu ja vabastades inimagente keerukamate probleemide jaoks.
-- **Täiustatud kasutajakogemus**: Tehisintellekt võib parandada üldist kasutajakogemust, pakkudes nutikaid funktsioone nagu hääl- ja kõnetuvastus, loomuliku keele töötlemine ja ennustav tekstisisestus.  
-Näide: virtuaalsed assistendid nagu Siri ja Google Assistant kasutavad tehisintellekti häälkäskluste mõistmiseks ja neile vastamiseks, muutes kasutajate seadmetega suhtlemise lihtsamaks.
+- **Isikupärastamine**: tehisintellekt saab analüüsida kasutajate käitumist ja eelistusi, et pakkuda isikupärastatud soovitusi, sisu ja kasutuskogemusi.
+Näide: voogedastusteenused, näiteks Netflix, kasutavad tehisintellekti filmide ja saadete soovitamiseks vaatamisajaloo põhjal, suurendades kasutajate kaasatust ja rahulolu.
+- **Automatiseerimine ja tõhusus**: tehisintellekt saab automatiseerida korduvaid ülesandeid, muuta töövooge sujuvamaks ja parandada tegevuse tõhusust.
+Näide: klienditeeninduse rakendused kasutavad levinud päringutele vastamiseks tehisintellektil põhinevaid vestlusroboteid, mis lühendavad vastamisaega ja vabastavad inimagendid keerukamate probleemide lahendamiseks.
+- **Parem kasutuskogemus**: tehisintellekt saab parandada üldist kasutuskogemust, pakkudes intelligentseid funktsioone, nagu hääletuvastus, loomuliku keele töötlemine ja ennustav tekst.
+Näide: virtuaalassistendid, nagu Siri ja Google Assistant, kasutavad tehisintellekti häälkäskluste mõistmiseks ja neile vastamiseks, muutes kasutajate jaoks seadmetega suhtlemise lihtsamaks.
 
-### See kõik kõlab ju suurepäraselt, miks siis on meil vaja AI Agent Frameworki?
+### Kõik see kõlab ju suurepäraselt, aga miks me siis tehisintellekti agentide raamistikku vajame?
 
-Tehisintellekti agendi raamistikud on rohkem kui lihtsalt tehisintellekti raamistikud. Need on loodud võimaldama nutikate agentide loomist, kes saavad suhelda kasutajate, teiste agentide ja keskkonnaga kindlate eesmärkide saavutamiseks. Need agentid võivad avaldada autonoomset käitumist, teha otsuseid ja kohaneda muutuvate oludega. Vaatame mõningaid AI Agent Frameworkide peamisi funktsionaalsusi:
+Tehisintellekti agentide raamistikud pakuvad enamat kui lihtsalt tehisintellekti raamistikud. Need on loodud intelligentsete agentide loomiseks, kes suudavad konkreetsete eesmärkide saavutamiseks suhelda kasutajate, teiste agentide ja keskkonnaga. Need agendid võivad tegutseda autonoomselt, teha otsuseid ja kohaneda muutuvate tingimustega. Vaatame mõningaid tehisintellekti agentide raamistike võimaldatavaid põhivõimalusi:
 
-- **Agentide koostöö ja koordineerimine**: Võimaldab luua mitut tehisintellekti agenti, kes saavad omavahel koostööd teha, suhelda ja keerukaid ülesandeid koordineerida.
-- **Ülesannete automatiseerimine ja haldamine**: Pakub mehhanisme mitmeastmeliste tööprotsesside automatiseerimiseks, ülesannete delegeerimiseks ja dünaamiliseks haldamiseks agentide vahel.
-- **Kontekstitunnetus ja kohanemine**: Varustab agente võimega mõista konteksti, kohaneda muutuvate keskkondadega ja teha otsuseid reaalajas saadud teabe põhjal.
+- **Agentide koostöö ja koordineerimine**: võimaldab luua mitu tehisintellekti agenti, kes saavad keerukate ülesannete lahendamiseks koos töötada, suhelda ja oma tegevust koordineerida.
+- **Ülesannete automatiseerimine ja haldamine**: pakub vahendeid mitmeetapiliste töövoogude automatiseerimiseks, ülesannete delegeerimiseks ning agentide ülesannete dünaamiliseks haldamiseks.
+- **Konteksti mõistmine ja kohanemine**: võimaldab agentidel mõista konteksti, kohaneda muutuvate keskkondadega ja teha otsuseid reaalajas saadud teabe põhjal.
 
-Seega kokkuvõttes võimaldavad agentide raamistikud teil teha rohkem, viia automatiseerimine uuele tasemele, luua nutikamaid süsteeme, mis suudavad keskkonnast õppida ja kohaneda.
+Kokkuvõttes võimaldavad agendid teil teha rohkem, viia automatiseerimine järgmisele tasemele ning luua intelligentsemaid süsteeme, mis suudavad oma keskkonnaga kohaneda ja sellest õppida.
 
-## Kuidas kiiresti prototüüpida, iteratiivseid versioone teha ja agentide võimeid parandada?
+## Kuidas agendi võimalusi kiiresti prototüüpida, täiustada ja arendada?
 
-See valdkond areneb kiiresti, kuid enamikul tehisintellekti agendi raamistikutel on mõningaid ühiseid omadusi, mis aitavad teil kiiresti prototüüpe luua ja iteratsioone teha, nimelt moodulkomponendid, koostöövahendid ja reaalajas õppimine. Vaatame neid lähemalt:
+See valdkond areneb kiiresti, kuid enamikul tehisintellekti agentide raamistikest on mõned ühised omadused, mis aitavad kiiresti prototüüpe luua ja neid täiustada: moodulkomponendid, koostöövahendid ja reaalajas õppimine. Vaatame neid lähemalt:
 
-- **Kasuta moodulkomponente**: AI SDK-d pakuvad eelvalmis komponente nagu tehisintellekti ja mäluga ühendused, funktsioonikutsed loomulikus keeles või koodipistikprogrammidega, püsivormid jms.
-- **Kasuta koostöövahendeid**: Kujunda agentidele konkreetsed rollid ja ülesanded, võimaldades neil testida ja täiustada koostöövooge.
-- **Õpi reaalajas**: Rakenda tagasisidetsükleid, kus agent õpib suhtlemisest ja kohandab oma käitumist dünaamiliselt.
+- **Kasutage modulaarseid komponente**: tehisintellekti SDK-d pakuvad valmiskomponente, näiteks tehisintellekti ja mäluühendusi, loomuliku keele või koodipluginate abil funktsioonide kutsumist, viibamalle ja muud.
+- **Kasutage koostöövahendeid**: kujundage kindlate rollide ja ülesannetega agente, et saaksite koostööpõhiseid töövooge katsetada ja täiustada.
+- **Õppige reaalajas**: rakendage tagasisideahelaid, kus agendid õpivad suhtlusest ja kohandavad oma käitumist dünaamiliselt.
 
-### Kasuta moodulkomponente
+### Kasutage modulaarseid komponente
 
-SDK-d nagu Microsoft Agent Framework pakuvad eelvalmis komponente nagu tehisintellekti ühendajad, tööriistade definitsioonid ja agentide haldus.
+SDK-d, näiteks Microsoft Agent Framework, pakuvad valmiskomponente, nagu tehisintellekti ühendused, tööriistade määratlused ja agentide haldus.
 
-**Kuidas meeskonnad võivad neid kasutada**: Meeskonnad saavad kiiresti kokkupanekuga luua funktsionaalse prototüübi ilma nullist alustamata, võimaldades kiiret eksperimenteerimist ja iteratsiooni.
+**Kuidas meeskonnad neid kasutada saavad**: meeskonnad saavad need komponendid kiiresti kokku panna ja luua toimiva prototüübi nullist alustamata, mis võimaldab kiiresti katsetada ja iteratiivselt täiustada.
 
-**Kuidas see praktikas toimib**: Võite kasutada eelvalmis parserit kasutaja sisendi võtmetähtsusega info väljavõtmiseks, mälumoodulit andmete salvestamiseks ja tagasivõtmiseks ning püsivormi genereerijat kasutajatega suhtlemiseks, ilma et peaksite neid komponente nullist ehitama.
+**Kuidas see praktikas toimib**: saate kasutada valmiskomponentide loomise asemel valmisparserit, et eraldada kasutaja sisendist teavet, mälumoodulit andmete salvestamiseks ja hankimiseks ning viipade generaatorit kasutajatega suhtlemiseks.
 
-**Näidiskood**. Vaatame näidet, kuidas kasutada Microsoft Agent Frameworki koos `AzureAIProjectAgentProvider`-ga, et mudel reageeriks kasutaja sisendile tööriista kutsumisega:
+**Näidiskood**. Vaatame näidet, kuidas kasutada Microsoft Agent Frameworki koos `FoundryChatClient`-iga, et mudel vastaks kasutaja sisendile tööriistade kutsumise abil:
 
 ``` python
-# Microsoft Agent Frameworki Pythoni näide
+# Microsoft Agent Framework Python Example
 
 import asyncio
 import os
-from typing import Annotated
 
-from agent_framework.azure import AzureAIProjectAgentProvider
+from agent_framework import tool
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
 
-# Määratle näidistööriista funktsioon reisi broneerimiseks
+# Define a sample tool function to book travel
+@tool(approval_mode="never_require")
 def book_flight(date: str, location: str) -> str:
     """Book travel given location and date."""
     return f"Travel was booked to {location} on {date}"
 
 
 async def main():
-    provider = AzureAIProjectAgentProvider(credential=AzureCliCredential())
-    agent = await provider.create_agent(
+    provider = FoundryChatClient(
+        project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+        model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+        credential=AzureCliCredential(),
+    )
+    agent = provider.as_agent(
         name="travel_agent",
         instructions="Help the user book travel. Use the book_flight tool when ready.",
         tools=[book_flight],
@@ -93,121 +100,133 @@ async def main():
 
     response = await agent.run("I'd like to go to New York on January 1, 2025")
     print(response)
-    # Näidisväljund: Teie lend New Yorki 1. jaanuaril 2025 on edukalt broneeritud. Head reisi! ✈️🗽
+    # Example output: Your flight to New York on January 1, 2025, has been successfully booked. Safe travels! ✈️🗽
 
 
 if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-Selles näites näete, kuidas saab kasutada eelvalmis parserit võtmetähtsusega teabe (näiteks lennupileti broneerimise päritolu, sihtpunkti ja kuupäeva) väljavõtmiseks kasutaja sisendist. See moodulpõhine lähenemine võimaldab teil keskenduda kõrgetasemelisele loogikale.
+Sellest näitest näete, kuidas kasutada valmisparserit, et eraldada kasutaja sisendist põhiteavet, näiteks lennubroneeringu päringu lähtekoht, sihtkoht ja kuupäev. See modulaarne lähenemine võimaldab teil keskenduda kõrgetasemelisele loogikale.
 
-### Kasuta koostöövahendeid
+### Kasutage koostöövahendeid
 
-Raamistikud nagu Microsoft Agent Framework võimaldavad luua mitut agenti, kes saavad omavahel koostööd teha.
+Sellised raamistikud nagu Microsoft Agent Framework hõlbustavad mitme koos töötava agendi loomist.
 
-**Kuidas meeskonnad võivad neid kasutada**: Meeskonnad saavad kujundada agentidele spetsiifilised rollid ja ülesanded, võimaldades neil testida ja täiustada koostööprotsesse ning parandada süsteemi üldist tõhusust.
+**Kuidas meeskonnad neid kasutada saavad**: meeskonnad saavad luua kindlate rollide ja ülesannetega agente, et katsetada ja täiustada koostööpõhiseid töövooge ning parandada süsteemi üldist tõhusust.
 
-**Kuidas see praktikas toimib**: Võite luua agentide tiimi, kus iga agent täidab spetsialiseerunud funktsiooni, näiteks andmete toomine, analüüs või otsuste tegemine. Need agentid saavad omavahel suhelda ja infot jagada ühise eesmärgi saavutamiseks, näiteks kasutajapäringule vastamiseks või ülesande täitmiseks.
+**Kuidas see praktikas toimib**: saate luua agentide meeskonna, kus igal agendil on kindel ülesanne, näiteks andmete hankimine, analüüsimine või otsuste tegemine. Need agendid saavad ühise eesmärgi saavutamiseks suhelda ja teavet jagada, näiteks kasutaja päringule vastata või ülesande täita.
 
 **Näidiskood (Microsoft Agent Framework)**:
 
 ```python
-# Mitme agendi loomine, kes töötavad koos Microsoft Agent Frameworki abil
+# Creating multiple agents that work together using the Microsoft Agent Framework
 
 import os
-from agent_framework.azure import AzureAIProjectAgentProvider
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-provider = AzureAIProjectAgentProvider(credential=AzureCliCredential())
+provider = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
 
-# Andmete hankimise agent
-agent_retrieve = await provider.create_agent(
+# Data Retrieval Agent
+agent_retrieve = provider.as_agent(
     name="dataretrieval",
     instructions="Retrieve relevant data using available tools.",
     tools=[retrieve_tool],
 )
 
-# Andmeanalüüsi agent
-agent_analyze = await provider.create_agent(
+# Data Analysis Agent
+agent_analyze = provider.as_agent(
     name="dataanalysis",
     instructions="Analyze the retrieved data and provide insights.",
     tools=[analyze_tool],
 )
 
-# Käivita agendid ülesande täitmiseks järjestikku
+# Run agents in sequence on a task
 retrieval_result = await agent_retrieve.run("Retrieve sales data for Q4")
 analysis_result = await agent_analyze.run(f"Analyze this data: {retrieval_result}")
 print(analysis_result)
 ```
 
-Eelnevas koodis näete, kuidas luua ülesanne mitme agenti kaasamisega andmete analüüsimiseks. Iga agent täidab konkreetset funktsiooni ja ülesanne täidetakse agentide koordineerimise kaudu soovitud tulemuse saavutamiseks. Pühendatud agentide loomine spetsialiseerunud rollidega võimaldab parandada ülesannete tõhusust ja tulemuslikkust.
+Eelmisest koodist näete, kuidas luua ülesanne, mille käigus mitu agenti teevad andmete analüüsimiseks koostööd. Iga agent täidab kindlat ülesannet ja soovitud tulemuse saavutamiseks koordineeritakse agentide tööd. Spetsialiseerunud rollidega agentide loomine aitab parandada ülesannete täitmise tõhusust ja tulemuslikkust.
 
-### Õpi reaalajas
+### Õppige reaalajas
 
-Taas keerukamad raamistikud pakuvad võimalusi reaalajas kontekstitundlikuks mõistmiseks ja kohandamiseks.
+Täiustatud raamistikud võimaldavad mõista konteksti ja sellega reaalajas kohaneda.
 
-**Kuidas meeskonnad võivad neid kasutada**: Meeskonnad saavad rakendada tagasisidetsükleid, kus agent õpib suhtlemisest ja kohandab dünaamiliselt oma käitumist, mis võimaldab pidevat arengut ja võimete täiustamist.
+**Kuidas meeskonnad neid kasutada saavad**: meeskonnad saavad rakendada tagasisideahelaid, kus agendid õpivad suhtlusest ja kohandavad oma käitumist dünaamiliselt, mis võimaldab pidevalt oma võimeid täiustada ja arendada.
 
-**Kuidas see praktikas toimib**: Agentidel on võime analüüsida kasutajate tagasisidet, keskkonnaandmeid ja ülesannete tulemusi, et uuendada oma teadmistebaasi, kohandada otsustusalgoritme ja parandada tulemusi aja jooksul. See iteratiivne õppimisprotsess võimaldab agentidel kohaneda muutuvate tingimuste ja kasutajapreferentsidega, parandades süsteemi üldist efektiivsust.
+**Kuidas see praktikas toimib**: agendid saavad analüüsida kasutajate tagasisidet, keskkonnaandmeid ja ülesannete tulemusi, et uuendada oma teadmistebaasi, kohandada otsustusalgoritme ja aja jooksul tulemuslikkust parandada. Selline iteratiivne õppimisprotsess võimaldab agentidel kohaneda muutuvate tingimuste ja kasutajate eelistustega, parandades süsteemi üldist tõhusust.
 
-## Millised on Microsoft Agent Frameworki ja Azure AI Agent Service erinevused?
+## Mille poolest erinevad Microsoft Agent Framework ja Microsoft Foundry Agent Service?
 
-Neid lähenemisi saab võrrelda mitmeti, kuid vaatame mõned olulised erinevused disaini, funktsionaalsuste ja sihtkasutuse osas:
+Nende lähenemisviiside võrdlemiseks on palju võimalusi, kuid vaatame mõningaid peamisi erinevusi nende ülesehituse, võimaluste ja kasutusjuhtude osas:
 
 ## Microsoft Agent Framework (MAF)
 
-Microsoft Agent Framework pakub lihtsustatud SDK-d AI agentide loomiseks `AzureAIProjectAgentProvider` abil. See võimaldab arendajatel luua agente, kes kasutavad Azure OpenAI mudeleid koos sisseehitatud tööriistakutsumise, vestluse halduse ja ettevõtte turvalisusega Azure identiteedi kaudu.
+Microsoft Agent Framework pakub SDK-sid agentide ja mitme agendiga töövoogude loomiseks. `FoundryChatClient` ühendab teie rakenduse Foundry projekti mudelijuurutusega; see ei loo ega avalda Foundry hallatavat agenti. Kood ja tööriistad töötavad kutsuvas protsessis ning Azure’i identiteet võimaldab juurdepääsu võtmeta.
 
-**Kasutusjuhtumid**: Tootmiskõlblike tehisintellekti agentide ehitamine tööriistakasutusega, mitmeastmeliste töövoogude ja ettevõtte integratsioonistsenaarioidega.
+**Kasutusjuhud**: tootmiskasutuseks valmis tehisintellekti agentide loomine, kus kasutatakse tööriistu, mitmeetapilisi töövooge ja ettevõtteintegratsioone.
 
-Siin on mõned Microsoft Agent Frameworki olulised põhimõisted:
+Siin on mõned Microsoft Agent Frameworki olulised põhikontseptsioonid:
 
-- **Agendid**. Agent luuakse `AzureAIProjectAgentProvider` kaudu ja konfigureeritakse nime, juhiste ja tööriistadega. Agent saab:
-  - **Töödelda kasutaja sõnumeid** ja genereerida vastuseid Azure OpenAI mudelite abil.
-  - **Kutsuda tööriistu** automaatselt vestluse konteksti alusel.
-  - **Hooldada vestluse olekut** mitme suhtluse jooksul.
+- **Agendid**. `FoundryChatClient` on mudeliklient. `provider.as_agent()` kutsumine loob teie rakenduses Agent Frameworki agendi, millele on määratud nimi, juhised ja tööriistad. Agent saab teha järgmist:
+  - **Töödelda kasutaja sõnumeid** ja koostada vastuseid, kasutades teie Foundry projekti mudelijuurutust.
+  - **Kutsuda tööriistu** automaatselt vestluse konteksti põhjal.
+  - **Jätkata vestlust**, kui teie rakendus kasutab uuesti sama lõime.
 
-  Siin on koodinäide, kuidas agenti luua:
+  Siin on koodinäide, mis näitab, kuidas agenti luua:
 
     ```python
     import os
-    from agent_framework.azure import AzureAIProjectAgentProvider
+    from agent_framework.foundry import FoundryChatClient
     from azure.identity import AzureCliCredential
 
-    provider = AzureAIProjectAgentProvider(credential=AzureCliCredential())
-    agent = await provider.create_agent(
+    provider = FoundryChatClient(
+        project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+        model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+        credential=AzureCliCredential(),
+    )
+    agent = provider.as_agent(
         name="my_agent",
         instructions="You are a helpful assistant.",
     )
 
-    response = await agent.run("Hello, World!")
-    print(response)
+    thread = agent.get_new_thread()
+    response = await agent.run("Hello, World!", thread=thread)
+    print(response.text)
+
+    follow_up = await agent.run("Can you expand on that?", thread=thread)
+    print(follow_up.text)
     ```
 
-- **Tööriistad**. Raamistik toetab tööriistade defineerimist Python funktsioonidena, mida agent saab automaatselt kutsuda. Tööriistad registreeritakse agendi loomisel:
+- **Tööriistad**. Raamistik toetab tööriistade määratlemist Pythoni funktsioonidena, mida agent saab automaatselt käivitada. Tööriistad registreeritakse agendi loomisel:
 
     ```python
     def get_weather(location: str) -> str:
         """Get the current weather for a location."""
         return f"The weather in {location} is sunny, 72\u00b0F."
 
-    agent = await provider.create_agent(
+    agent = provider.as_agent(
         name="weather_agent",
         instructions="Help users check the weather.",
         tools=[get_weather],
     )
     ```
 
-- **Mitme agendi koordineerimine**. Võite luua mitu agenti erinevate spetsialiseerumistega ja koordineerida nende tööd:
+- **Mitme agendi koordineerimine**. Saate luua erineva spetsialiseerumisega agente ja nende tööd koordineerida:
 
     ```python
-    planner = await provider.create_agent(
+    planner = provider.as_agent(
         name="planner",
         instructions="Break down complex tasks into steps.",
     )
 
-    executor = await provider.create_agent(
+    executor = provider.as_agent(
         name="executor",
         instructions="Execute the planned steps using available tools.",
         tools=[execute_tool],
@@ -217,185 +236,250 @@ Siin on mõned Microsoft Agent Frameworki olulised põhimõisted:
     result = await executor.run(f"Execute this plan: {plan}")
     ```
 
-- **Azure identiteedi integratsioon**. Raamistik kasutab turvaliseks ja võtmeta autentimiseks `AzureCliCredential` (või `DefaultAzureCredential`), mis kõrvaldab API võtmete käsitsi haldamise vajaduse.
+- **Azure’i identiteedi integreerimine**. Raamistik kasutab turvaliseks võtmeta autentimiseks `AzureCliCredential` (või `DefaultAzureCredential`), nii et API-võtmeid pole vaja otse hallata.
 
-## Azure AI Agent Service
+## Microsoft Foundry Agent Service
 
-Azure AI Agent Service on hiljutine täiendus, mis esitleti Microsoft Ignite 2024 üritusel. See võimaldab AI agentide arendust ja juurutamist paindlikumate mudelitega, näiteks otse avatud lähtekoodiga LLM-ide (nagu Llama 3, Mistral ja Cohere) kutsumise kaudu.
+Microsoft Foundry Agent Service (endine Azure AI Agent Service) on hallatav platvorm agentide loomiseks, juurutamiseks ja skaleerimiseks. See toetab viibaagente, häälepõhiseid viibaagente ja majutatud agente ning Microsoft Foundry toetatud mudeleid ja tööriistu.
 
-Azure AI Agent Service pakub tugevamaid ettevõtte turvamehhanisme ja andmete talletamise meetodeid, sobides hästi ettevõtte rakendusteks.
+Foundry pakub identiteedihaldust, skaleerimist ja jälgitavust. Agenditüübi valik määrab, kas Foundry haldab orkestreerimist või käitab teie enda agendikoodi.
 
-See töötab vahetult koos Microsoft Agent Frameworkiga agentide ehitamiseks ja juurutamiseks.
+Peamine Pythoni märkmik käitab agenti teie tuumas ja saadab päringuid projekti Responses API-le. Agendi käitamiseks Foundrys looge hallatav viibaagent või juurutage oma raamistiku kood majutatud agendina.
 
-Teenust toetatakse praegu Avalikus eelvaates ning see toetab agentide loomist Pythonis ja C#-s.
+### Hallatava viibaagendi loomine
 
-Azure AI Agent Service Python SDK abil saame luua agendi kasutajamääratud tööriistaga:
+Erinevalt `provider.as_agent()`-ist salvestab `project.agents.create_version()` teie projekti versioonitud määratluse. Selles näites kasutatakse jaotise [Kursuse seadistamine](../00-course-setup/README.md) konfiguratsiooni. Näide esitab menüüassistendile samas vestluses kaks küsimust ning seejärel kustutab vestluse ja loodud versiooni.
 
 ```python
-import asyncio
-from azure.identity import DefaultAzureCredential
+import os
+from uuid import uuid4
+
 from azure.ai.projects import AIProjectClient
+from azure.ai.projects.models import PromptAgentDefinition
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
 
-# Määra tööriista funktsioonid
-def get_specials() -> str:
-    """Provides a list of specials from the menu."""
-    return """
-    Special Soup: Clam Chowder
-    Special Salad: Cobb Salad
-    Special Drink: Chai Tea
-    """
-
-def get_item_price(menu_item: str) -> str:
-    """Provides the price of the requested menu item."""
-    return "$9.99"
-
-
-async def main() -> None:
-    credential = DefaultAzureCredential()
-    project_client = AIProjectClient.from_connection_string(
-        credential=credential,
-        conn_str="your-connection-string",
+load_dotenv()
+tenant_id = os.getenv("AZURE_TENANT_ID", "").strip()
+credential = AzureCliCredential(tenant_id=tenant_id) if tenant_id else AzureCliCredential()
+with AIProjectClient(endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"], credential=credential) as project:
+    agent = project.agents.create_version(
+        agent_name=f"menu-host-{uuid4().hex[:8]}",
+        definition=PromptAgentDefinition(
+            model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+            instructions="Answer questions about today's menu: clam chowder, Cobb salad and chai tea.",
+        ),
     )
-
-    agent = project_client.agents.create_agent(
-        model="gpt-4o-mini",
-        name="Host",
-        instructions="Answer questions about the menu.",
-        tools=[get_specials, get_item_price],
-    )
-
-    thread = project_client.agents.create_thread()
-
-    user_inputs = [
-        "Hello",
-        "What is the special soup?",
-        "How much does that cost?",
-        "Thank you",
-    ]
-
-    for user_input in user_inputs:
-        print(f"# User: '{user_input}'")
-        message = project_client.agents.create_message(
-            thread_id=thread.id,
-            role="user",
-            content=user_input,
-        )
-        run = project_client.agents.create_and_process_run(
-            thread_id=thread.id, agent_id=agent.id
-        )
-        messages = project_client.agents.list_messages(thread_id=thread.id)
-        print(f"# Agent: {messages.data[0].content[0].text.value}")
-
-
-if __name__ == "__main__":
-    asyncio.run(main())
+    try:
+        with project.get_openai_client(agent_name=agent.name) as client:
+            conversation = client.conversations.create()
+            try:
+                for question in ("What is today's soup?", "Which drink goes with it?"):
+                    reply = client.responses.create(
+                        input=question,
+                        conversation=conversation.id,
+                    )
+                    print(reply.output_text)
+            finally:
+                client.conversations.delete(conversation.id)
+    finally:
+        project.agents.delete(agent_name=agent.name)
 ```
 
-### Põhimõisted
+### Viibaagendi loomine Microsoft Copiloti käituskihiga (eelversioon)
 
-Azure AI Agent Service põhikontseptsioonid on järgmised:
+Käituskiht on valikuline käituskeskkond **uue viibaagendi** jaoks, mitte eraldi agenditüüp. Käivitage [käituskihi loomise ja kutsumise näidis](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py) hoidla juurkaustast pärast jaotise [Kursuse seadistamine](../00-course-setup/README.md) läbimist. See kasutab projekti lõpp-punkti ja mudelijuurutust asukohas `.env`, loob kordumatu nimega viibaagendi, kutsub seda agendipõhise Responses-kliendi kaudu ning kustutab seejärel vestluse ja agendi.
 
-- **Agent**. Azure AI Agent Service integreerub Microsoft Foundry-ga. AI Foundry's tegutseb AI Agent kui "nutikas" mikroteenus, mida saab kasutada küsimustele vastamiseks (RAG), tegevuste sooritamiseks või töövoogude täielikuks automatiseerimiseks. See saavutatakse generatiivsete tehisintellekti mudelite ja tööriistade kombineerimisega, mis võimaldavad juurdepääsu ja suhtlemist reaalse maailma andmeallikatega. Näide agendist:
+Näites palutakse käituskihil luua ja lugeda fiktiivset reisikava eraldatud tööruumis. Sisseehitatud tööruumi tööriistad on vaikimisi lubatud, kuid mudelite ja tööriistade saadavus sõltub projekti regioonist ja teenusepoliitikast. Projekt vajab rolli **Foundry User** ning mudel peab toetama arutlusvõimet ja tööriistade kutsumist regioonis, kus käituskiht on toetatud. Eelversiooni funktsioonid võivad muutuda ja Microsoft ei soovita Foundry käituskihi eelversiooni tootmiskasutuseks. Käituskiht nõuab selgesõnalist vestlust ja agendipõhist lõpp-punkti; ärge asendage seda projekti taseme Responses-lõpp-punkti ega `previous_response_id`-ga.
 
-    ```python
-    agent = project_client.agents.create_agent(
-        model="gpt-4o-mini",
-        name="my-agent",
-        instructions="You are helpful agent",
-        tools=code_interpreter.definitions,
-        tool_resources=code_interpreter.resources,
-    )
-    ```
+### Majutatud agendi juurutamine
 
-    Selles näites luuakse agent mudeliga `gpt-4o-mini`, nimega `my-agent` ja juhistega `Sa oled abivalmis agent`. Agendile on varustatud tööriistad ja ressursid koodi tõlgendamise ülesannete täitmiseks.
+Majutatud agent käitab teie raamistiku koodi Foundrys. Erinevalt ülaltoodud viibaagendi näitest pakendab ja juurutab see lahendus rakenduse koodi ning eeldab rolli **Foundry Project Manager**, ühilduvat projekti ja mudelit ning majutatud agendi eeltingimusi, näiteks Application Insightsi. Järgige ajakohase algusest lõpuni loomise, juurutamise, kutsumise ja puhastamise töövoo jaoks [majutatud agendi kiirjuhendit](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) ja selle [Microsoft Agent Frameworki Responses-näidist](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic).
 
-- **Vestlusteema ja sõnumid**. Vestlusteema on teine oluline mõiste. See esindab vestlust või suhtlust agendi ja kasutaja vahel. Vestlusteemasid saab kasutada vestluse edenemise jälgimiseks, konteksti informatsiooni salvestamiseks ja suhtluse oleku haldamiseks. Näide vestlusteemast:
+Olemasolev [Lesson 14 LangGraph Responsesi host](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py) näitab, kuidas raamistikukood saab Responses-protokolli kohalikult teenindada; see ei ole iseenesest Foundry juurutus. Tootmiskeskkonna juurutusmustrite kohta vt [Lesson 16](../16-deploying-scalable-agents/README.md).
 
-    ```python
-    thread = project_client.agents.create_thread()
-    message = project_client.agents.create_message(
-        thread_id=thread.id,
-        role="user",
-        content="Could you please create a bar chart for the operating profit using the following data and provide the file to me? Company A: $1.2 million, Company B: $2.5 million, Company C: $3.0 million, Company D: $1.8 million",
-    )
-    
-    # Ask the agent to perform work on the thread
-    run = project_client.agents.create_and_process_run(thread_id=thread.id, agent_id=agent.id)
-    
-    # Fetch and log all messages to see the agent's response
-    messages = project_client.agents.list_messages(thread_id=thread.id)
-    print(f"Messages: {messages}")
-    ```
+### Põhikontseptsioonid
 
-    Eelnevas koodis luuakse vestlusteema. Seejärel saadetakse sõnum vestlusteemale. `create_and_process_run` kutsumisega palutakse agendil vestlusteemaga tööd teha. Lõpuks hangitakse ja logitakse sõnumid, et näha agendi vastust. Sõnumid näitavad vestluse edenemist kasutaja ja agendi vahel. Samuti on oluline mõista, et sõnumid võivad olla erinevat tüüpi, näiteks tekst, pilt või fail, mis on agendi töö tulemus, näiteks pilt või tekstivastus. Arendajana saate neid andmeid kasutada vastuse edasiseks töötlemiseks või kasutajale esitamiseks.
+- **Agendi versioon**: Foundrys salvestatud mudel, juhised ja tööriistad. Agendile nime järgi viitamine võimaldab teenusel kasutada seda määratlust igal käigul.
+- **Vestlus**: teenuse poolel salvestatud ajalugu, mida mõlemad kutsed jagavad. Selle ID korduskasutamine võimaldab menüüassistendil mõista, millele „see” viitab.
+- **Vastus**: ühe käigu tulemus, mis võib sisaldada teksti ja tööriistade kutseid. Tekstilise vastuse saamiseks lugege `output_text`.
 
-- **Integratsioon Microsoft Agent Frameworkiga**. Azure AI Agent Service töötab sujuvalt koos Microsoft Agent Frameworkiga, mis tähendab, et saate ehitada agente `AzureAIProjectAgentProvider` abil ja juurutada neid tootmiskeskkonnas Agent Service kaudu.
+Teenuse elutsükli ja muudes keeltes näidete kohta vaadake [Microsoft Foundry viibaagendi kiirjuhendit](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent).
 
-**Kasutusjuhtumid**: Azure AI Agent Service on mõeldud ettevõtte rakendustele, mis nõuavad turvalist, skaleeritavat ja paindlikku AI agentide juurutamist.
+**Kasutusjuhud**: Microsoft Foundry Agent Service on loodud ettevõtterakenduste jaoks, mis vajavad turvalist, skaleeritavat ja paindlikku tehisintellekti agentide juurutamist.
 
-## Mis erinevused on nende lähenemiste vahel?
+## Mis vahe on neil lähenemisviisidel?
+ 
+Kuigi need võivad tunduda kattuvat, on nende ülesehituses, võimalustes ja kasutusjuhtudes olulisi erinevusi:
+ 
+- **Microsoft Agent Framework (MAF)**: tootmiskasutuseks valmis SDK tehisintellekti agentide loomiseks. See pakub lihtsustatud API-t agentide loomiseks, millel on tööriistade kutsumise, vestluste haldamise ja Azure’i identiteedi integreerimise võimalused.
+- **Microsoft Foundry Agent Service**: Microsoft Foundry platvorm ja juurutusteenus agentide jaoks. See pakub sisseehitatud ühenduvust selliste teenustega nagu Azure OpenAI, Azure AI Search, Bing Search ja koodi käitamine.
+ 
+Ikka pole kindel, kumba valida?
 
-Tundub, et kattuvust on, kuid disaini, funktsionaalsuse ja sihtotstarbe osas on olulisi erinevusi:
+### Kasutusjuhud
+ 
+Vaatame mõningaid levinud kasutusjuhtusid, et saaksime teid aidata:
+ 
+> K: Arendan tootmiskasutuseks mõeldud tehisintellekti agendirakendusi ja soovin kiiresti alustada
+>
 
-- **Microsoft Agent Framework (MAF)**: Tootmiskõlbulik SDK tehisintellekti agentide loomiseks. Pakub lihtsustatud API-d agentide loomiseks tööriistakutsumise, vestluse halduse ja Azure identiteedi integratsiooniga.
-- **Azure AI Agent Service**: Platvorm ja juurutusteenus Azure Foundry keskkonnas agentidele. Pakub sisseehitatud ühenduvust teenustega nagu Azure OpenAI, Azure AI Search, Bing Search ja koodi täitmine.
+>V: Microsoft Agent Framework on suurepärane valik. See pakub `FoundryChatClient` kaudu lihtsat, Pythonile omast API-t, mis võimaldab teil vaid mõne koodireaga määratleda tööriistade ja juhistega agente.
 
-Kas ikka ei tea, kumba valida?
+>K: Vajan ettevõttetasemel juurutust Azure’i integratsioonidega, näiteks Searchi ja koodi käitamisega
 
-### Kasutusjuhtumid
+> V: Microsoft Foundry Agent Service sobib kõige paremini. See on platvormiteenus, mis pakub mitme mudeli, Azure AI Searchi, Bing Searchi ja Azure Functionsi sisseehitatud võimalusi. See muudab agentide loomise Foundry portaalis ja nende mastaapimise lihtsaks.
+ 
+> K: Olen endiselt segaduses, anna mulle lihtsalt üks võimalus
+>
+> V: Alusta agentide loomisest Microsoft Agent Frameworkiga ja kasuta seejärel Microsoft Foundry Agent Service'i, kui pead need tootmiskeskkonnas juurutama ja mastaapima. Selline lähenemine võimaldab sul agendi loogikat kiiresti täiustada, säilitades samal ajal selge tee ettevõttekeskkonda juurutamiseks.
+ 
+Võtame peamised erinevused tabelis kokku:
 
-Vaatame, kas saame aidata mõningate tavapäraste kasutusjuhtumite põhjal:
-
-> K: Ehitan tootmiskõlblikke tehisintellekti agentide rakendusi ja soovin kiiresti alustada  
->  
-> V: Microsoft Agent Framework on suurepärane valik. See pakub lihtsat, Pythonilikku API-d `AzureAIProjectAgentProvider` kaudu, mis võimaldab vaid mõne koodirea abil defineerida agente tööriistade ja juhistega.
-
-> K: Vajan ettevõtte tasemel juurutust Azure integratsioonidega nagu Search ja koodi täitmine  
->  
-> V: Azure AI Agent Service on kõige sobivam. See on platvormiteenus, mis pakub mitme mudeli, Azure AI Searchi, Bing Searchi ja Azure Functionsi sisseehitatud funktsioone. See teeb agentide ehitamise Foundry portaalis lihtsaks ja võimaldab neid suuremas mahus juurutada.
-
-> K: Olen endiselt segaduses, anna üks valik  
->  
-> V: Alusta Microsoft Agent Frameworkist agentide loomiseks ja kasuta seejärel Azure AI Agent Service’i, kui vajad agentide tootmiskeskkonnas juurutamist ja skaleerimist. See lähenemine võimaldab teil kiiresti agentide loogikat arendada, säilitades selge tee ettevõtte juurutuseks.
-
-Kokkuvõtame peamised erinevused tabelis:
-
-| Raamistik | Keskendumine | Põhimõisted | Kasutusjuhtumid |
+| Raamistik | Fookus | Põhimõisted | Kasutusjuhtumid |
 | --- | --- | --- | --- |
-| Microsoft Agent Framework | Lihtsustatud agendi SDK tööriistakutsumisega | Agendid, Tööriistad, Azure identiteet | AI agentide loomine, tööriistakasutus, mitmeastmelised töövood |
-| Azure AI Agent Service | Paindlikud mudelid, ettevõtte turvalisus, koodigeneratsioon, tööriistakutsumine | Moodulsus, Koostöö, Protsesside orkestreerimine | Turvaline, skaleeritav ja paindlik AI agentide juurutus |
+| Microsoft Agent Framework | Tööriistakutseid toetav lihtsustatud agendi SDK | Agendid, tööriistad, Azure Identity | Tehisintellekti agentide loomine, tööriistade kasutamine, mitmeetapilised töövood |
+| Microsoft Foundry Agent Service | Paindlikud mudelid, ettevõttetasemel turve, koodi genereerimine, tööriistakutsed | Modulaarsus, koostöö, protsesside orkestreerimine | Turvaline, mastaabitav ja paindlik tehisintellekti agentide juurutamine |
 
-## Kas saan oma olemasolevaid Azure'i ökosüsteemi tööriistu otse integreerida või on vaja iseseisvaid lahendusi?
-Vastus on jaatav, saate oma olemasolevaid Azure'i ökosüsteemi tööriistu integreerida otse Azure AI Agent teenusega, eriti kuna see on ehitatud sujuvaks koostööks teiste Azure'i teenustega. Näiteks võite integreerida Bingi, Azure AI Otsingu ja Azure Funktsioonid. Samuti on olemas sügav integratsioon Microsoft Foundryga.
+## Microsofti agenditüübid lühidalt
 
-Microsoft Agent raamistiku saab samuti integreerida Azure'i teenustega läbi `AzureAIProjectAgentProvider` ja Azure identiteedi, mis võimaldab teil oma agente tööriistadest Azure'i teenuseid otse kutsuda.
+Microsoft liigitab agendid platvormi järgi, mistõttu võib sama sõna tähistada erinevaid valikuid. Alusta ühest küsimusest: **kellele kuuluvad orkestreerimine ja käituskeskkond — Microsoftile või sulle?** Orkestreerimine tähendab otsustamist, mis juhtub järgmisena: kas kutsutakse mudel, kasutatakse tööriista või delegeeritakse töö. Käituskeskkond on keskkond, mis need toimingud ellu viib.
 
-## Näidiskoodid
+Käsitle seda küsimust lahus 01. õppetunnis käsitletud käitumispõhistest agenditüüpidest. Eesmärgipõhine reisiassistent võib kasutada mitut erinevat Microsofti platvormi. Siin valid, kuidas agenti luua ja käitada, mitte ei muuda selle eesmärki. Kõigepealt otsusta, kui palju agendi käitamisest pead enda hallata võtma, ja seejärel võrdle platvormivalikuid.
 
-- Python: [Agent Framework](./code_samples/02-python-agent-framework.ipynb)
+### Microsoft 365 Copilot
+
+Kui su kasutajad töötavad Microsoft 365 Copilotis, vali Copiloti enda mootori laiendamise ja oma mootoriga agendi ühendamise vahel. Mõlemad lähenemisviisid võimaldavad tuua agendi sinna, kus inimesed töötavad; oluline erinevus on see, kes juhib selle mudeleid ja orkestreerimist.
+
+| Tüüp | Mis see on | Kes seda käitab | Loo järgmiste vahenditega |
+| --- | --- | --- | --- |
+| Deklaratiivne agent | Lisab sinu juhised, teadmised ja toimingud Copiloti orkestreerijale ja mudelitele. Pärib Microsoft 365 turbe-, vastavus- ja vastutustundliku tehisintellekti nõuded. | Microsoft käitab mootorit Microsoft 365 keskkonnas. Eraldi agendi majutust pole vaja. | Agent Builder või Copilot Studio; toetatud pro-koodi stsenaariumide puhul on praegu soovitatav Work IQ Dev Tools. |
+| Kohandatud mootoriga agent | Võimaldab valida mudeleid, orkestreerimist, teadmisi ja oskusi keerukateks, autonoomseteks või agentidevahelisteks stsenaariumideks. | Sinu valitud mootor töötab väljaspool Copiloti sisseehitatud orkestreerimist. Kohandatud lahendusi tuleb majutada väljaspool Microsoft 365 keskkonda; Copilot Studio pakub hallatud võimalust. | Copilot Studio, Microsoft 365 Agents SDK/Toolkit, Microsoft Agent Framework. |
+
+Ära vali ainult selle põhjal, millises rakenduses agent kuvatakse. Teamsi või Outlooki kasutuskogemus ei tähenda automaatselt, et tegu on deklaratiivse agendiga. Kui vajad selle kasutuskogemuse taustal enda mudeleid ja orkestreerimist, kaalu selle asemel kohandatud mootoriga agenti. Kohandatud mootori puhul vastutad ka selle eest, et sinu lahendus vastaks turbe-, vastavus- ja vastutustundliku tehisintellekti nõuetele.
+
+### Microsoft Foundry Agent Service
+
+Azure'is pakub Foundry Agent Service sarnast valikut seadistamise ja koodi kirjutamise vahel. Vali viibaagent, kui vajadust kirjeldavad juhised, mudel ja tööriistad. Vali majutatud agent, kui sinu rakendus peab tagama raamistiku ja orkestreerimise.
+
+| Tüüp | Mis see on | Kes seda käitab | Vali see, kui |
+| --- | --- | --- | --- |
+| Viibaagent | Mudeli, juhiste ja tööriistade versioonihaldusega konfiguratsioon, mida käivitatakse Responses API kaudu. | Foundry käitab orkestreerimist ja käituskeskkonda. | Soovid kiireimat lahendust ega taha orkestreerimiskoodi juurutada. |
+| Microsoft Copiloti käitusraamistikuga viibaagent (eelversioon) | Sama viibaagendi tüüp valikulise hallatava käitusraamistikuga. | Foundry käitab käitusraamistikku ja selle eraldatud tööruumi. | Vajad toetatud mitmeetapilist tööd failide, tööriistade või oskustega ning aktsepteerid eelversiooni piiranguid. |
+| Häälepõhine viibaagent | Reaalajas häälagent, mis on ühendatud Voice Live'i kaudu. | Foundry haldab hääle orkestreerimist. | Vajad kõnel põhinevat suhtlust ega taha hääle orkestreerimist ise majutada. |
+| Majutatud agent | Sinu kood ja raamistik, näiteks Microsoft Agent Framework või LangGraph, mis töötab konteineris. | Sulle kuulub agendi loogika; Foundry pakub lõpp-punkti, identiteedi, mastaapimise ja jälgitavuse. | Vajad oma raamistikku, olekut, vahevara või mitme agendi orkestreerimist. See on kursuse Agent Frameworki koodi juurutustee. |
+
+Foundry kasutamiseks ei pea sul olema salvestatud agenti. Kutsu otse Responses API-t, kui sinu rakendus edastab mudeli, juhised ja tööriistad iga päringuga. Erista seda valikut salvestatud viibaagendist: agendi määratlus asub sinu rakenduses, mitte versioonihaldusega Foundry agendiressursis.
+
+> [!NOTE]
+> Foundry deklaratiivsed töövood (eelversioon) lõpetati 1. detsembril 2026. Kasuta selle asemel koodipõhist orkestreerimist Microsoft Agent Frameworkiga. See lõpetamine ei mõjuta koodipõhist orkestreerimist majutatud agentides. Vt [töövoogude migratsioonijuhiseid](https://learn.microsoft.com/azure/foundry/how-to/develop/vs-code-agents-workflow-low-code).
+
+### Microsoft Copiloti käitusraamistik — käituskeskkond, mitte uus agenditüüp
+
+Käitusraamistik on mudelit ümbritsev mootor, mis käitab agendi tsüklit. **Microsoft Copiloti käitusraamistik (eelversioon)** otsustab käitamise ajal, mis on järgmine samm, kutsub tööriistu, rakendab oskusi, töötab liivakastis failidega ja delegeerib ülesandeid alaagentidele. Microsoft käitab seda tsüklit ja liivakasti; sina annad teadmised, oskused ja tööriistad.
+
+**Foundrys (avalik eelversioon)**, millest teatati 28. oktoobril 2026, on käitusraamistik viibaagentide valikuline käituskeskkond. Sinu ressurss jääb viibaagendiks ja käivitad selle endiselt Responses API kaudu. Selle käituskeskkonna valimine ei muuda sinu agenti majutatud agendiks.
+
+See lisab sisseehitatud failisüsteemi-, shelli-, veebiandmete toomise ja alaagendi tööriistad ning toetatud MCP-tööriistad ja korduvkasutatavad oskused, mis on pakendatud kaustadena koos `SKILL.md`. Iga vestlus saab eraldi liivakastiga tööruumi. Seosta see [konteksti kujundamisega 12. õppetunnis](../12-context-engineering/README.md): oskused annavad agendile töö tegemiseks korduvkasutatavad protseduurid ja toetava konteksti.
+
+**Copilot Studios (eelversioon)** on käitusraamistik standardse käitusraamistiku alternatiiv. Kirjelda agenti loomulikus keeles, mitte ära koosta selgesõnalisi vestlusteemasid. Oskused asendavad viiba tööriistu, hook'id asendavad teemasid ja kooditõlgendaja on sisseehitatud. Mälu (eelversioon) lisab eelmiste vestluste konteksti; tutvu [13. õppetunniga](../13-agent-memory/README.md), et saada teavet mälu aluseks olevate mõistete kohta. Nende agentide loomine, testimine, hindamine ja kasutamine võib kasutuspõhise arvelduse kaudu tarbida Copilot Creditsi.
+
+Enne valimist kontrolli eelversiooni piiranguid. Foundrys vali käitusraamistik ainult agendi loomisel; olemasoleva agendi käitusraamistikku muuta ei saa ja oma mudeli kasutamist ei toetata. Copilot Studios valid selle samuti loomisel, kuid praegused dokumendid toetavad käitusraamistikul põhineva agendi loomist standardse käitusraamistikuga agendist; tagasiteisendust ei toetata. Ära eelda, et mõlema platvormi migratsioonivõimalused on samad. Microsoft ei soovita Foundry käitusraamistiku eelversiooni tootmiskoormuste jaoks.
+
+### Millise peaksin valima?
+
+> K: Minu agent töötab Teamsis või Outlookis ja tahan, et Microsoft käitaks kõike.
+>
+> V: Vali Microsoft 365 Copiloti mootorit kasutav deklaratiivne agent.
+
+> K: Tahan Azure'is võimalikult kiiresti kasutusele võtta hallatud agendi.
+>
+> V: Alusta Foundry viibaagendiga.
+
+> K: Minu viibaagent peab tegema mitmeetapilist tööd failide, tööriistade ja oskustega ning eelversioon sobib.
+>
+> V: Kaalu Microsoft Copiloti käitusraamistikuga viibaagenti (eelversioon).
+
+> K: Mul on vaja oma raamistikku, olekut, vahevara või mitme agendi orkestreerimist.
+>
+> V: Vali Foundry majutatud agent.
+
+> K: Mul on vaja oma mudeleid ja orkestreerimist, kuid kasutajad suhtlevad agendiga Microsoft 365 Copilotis.
+>
+> V: Vali kohandatud mootoriga agent.
+
+Rusikareegel: **Tahad, et Microsoft juhiks aju? Deklaratiivne või viibaagent. Pead aju ise haldama? Kohandatud mootoriga või majutatud agent.** Siin tähendab „aju” orkestreerimist, mitte ainult mudeli valimist.
+
+### Teadmiste kontroll
+
+**1. Kas Microsoft Copiloti käitusraamistik on uus agenditüüp?**
+
+<details>
+<summary>Vastus</summary>
+
+Ei. See on käituskeskkonna valik; Foundry viibaagent jääb viibaagendiks.
+</details>
+
+**2. Milline Foundry agenditüüp juurutab Microsoft Agent Frameworki koodi?**
+
+<details>
+<summary>Vastus</summary>
+
+Majutatud agent.
+</details>
+
+**3. Milline Microsoft 365 agenditüüp kasutab Copiloti enda orkestreerijat?**
+
+<details>
+<summary>Vastus</summary>
+
+Deklaratiivne agent.
+</details>
+
+## Kas saan oma olemasolevad Azure'i ökosüsteemi tööriistad otse integreerida või vajan eraldiseisvaid lahendusi?
+
+Vastus on jah: olemasolevaid Azure'i ökosüsteemi tööriistu saab otse integreerida, eriti Microsoft Foundry Agent Service'iga, mis on loodud teiste Azure'i teenustega sujuvalt töötama. Näiteks saab integreerida Bingi, Azure AI Searchi ja Azure Functionsi. Samuti on see tihedalt integreeritud Microsoft Foundryga.
+
+Microsoft Agent Framework integreerub Azure'i teenustega samuti `FoundryChatClient` ja Azure'i identiteedi kaudu, võimaldades Azure'i teenuseid otse agendi tööriistadest kutsuda.
+
+## Näidiskood
+
+Foundry märkmiku puhul tee läbi [kursuse seadistus- ja sisselogimiskontrollid](../00-course-setup/README.md#verify-your-setup). Eraldi Azure OpenAI märkmik kutsub mudelit otse; selle edukas käivitamine ei kontrolli sinu Foundry projektile juurdepääsu.
+
+- Portaali harjutus: [Loo agent Microsoft Foundrys](./azure-ai-foundry-agent-creation.md)
+- Python: [Agent Framework (Microsoft Foundry)](./code_samples/02-python-agent-framework.ipynb)
+- Python: [Loo ja käivita Foundry viibaagent Copiloti käitusraamistikuga (eelversioon)](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py)
+- Python: [Juuruta majutatud Agent Frameworki agent](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic)
+- Python: [Agent Framework (Azure OpenAI Responses API)](./code_samples/02-python-agent-framework-azure-openai.ipynb)
 - .NET: [Agent Framework](./code_samples/02-dotnet-agent-framework.md)
 
-## Veel küsimusi AI Agent Frameworkside kohta?
+## Kas sul on AI agendiraamistike kohta veel küsimusi?
 
-Liituge [Microsoft Foundry Discordiga](https://aka.ms/ai-agents/discord), et kohtuda teiste õppuritega, osaleda kantselei aegadel ja saada vastuseid oma AI Agentide küsimustele.
+Liitu [Microsoft Foundry Discordiga](https://discord.com/invite/ATgtXmAS5D), et kohtuda teiste õppijatega, osaleda konsultatsioonitundides ja saada vastused oma tehisintellekti agentide küsimustele.
 
 ## Viited
 
-- <a href="https://techcommunity.microsoft.com/blog/azure-ai-services-blog/introducing-azure-ai-agent-service/4298357" target="_blank">Azure Agent Service</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/responses" target="_blank">Microsoft Agent Framework - Azure OpenAI vastused</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Azure AI Agent teenus</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Frameworki ülevaade</a>
+- <a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agents-overview" target="_blank">Microsoft 365 Copiloti deklaratiivsete ja kohandatud mootoriga agentide võrdlus</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service'i ülevaade</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents" target="_blank">Viibaagendid Microsoft Foundrys</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent" target="_blank">Majutatud agendi juurutamine</a>
+- <a href="https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic" target="_blank">Microsoft Agent Frameworki majutatud agendi näidis</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness" target="_blank">Microsoft Copiloti käitusraamistiku kasutamine viibaagentidega (eelversioon)</a>
+- <a href="https://devblogs.microsoft.com/foundry/microsoft-copilot-harness-in-foundry/" target="_blank">Microsoft Copiloti käitusraamistiku teadaanne Foundrys (28. oktoober 2026)</a>
+- <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview" target="_blank">Microsoft Copiloti käitusraamistik Copilot Studios (eelversioon)</a>
 
 ## Eelmine õppetund
 
-[Introduction to AI Agents and Agent Use Cases](../01-intro-to-ai-agents/README.md)
+[Tehisintellekti agentide ja nende kasutusjuhtumite tutvustus](../01-intro-to-ai-agents/README.md)
 
 ## Järgmine õppetund
 
-[Understanding Agentic Design Patterns](../03-agentic-design-patterns/README.md)
+[Agentse disaini mustrite mõistmine](../03-agentic-design-patterns/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Vastutusest loobumine**:
-See dokument on tõlgitud kasutades tehisintellekti tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame täpsust, tuleb arvestada, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument oma algkeeles on autoriteetne allikas. Olulise teabe puhul soovitatakse professionaalset inimtõlget. Me ei vastuta tõlke kasutamisest tulenevate arusaamatuste ega valesti tõlgendamise eest.
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,95 +1,97 @@
-[![Multi-Agent Design](../../../translated_images/tr/lesson-9-thumbnail.38059e8af1a5b71d.webp)](https://youtu.be/His9R6gw6Ec?si=3_RMb8VprNvdLRhX)
+[![Çoklu Aracı Tasarımı](../../../translated_images/tr/lesson-9-thumbnail.38059e8af1a5b71d.webp)](https://youtu.be/His9R6gw6Ec?si=3_RMb8VprNvdLRhX)
 
-> _(Bu dersin videosunu izlemek için yukarıdaki resme tıklayın)_
-# Yapay Zeka Ajanlarında Metabiliş
+> _(Bu dersin videosunu izlemek için yukarıdaki görsele tıklayın)_
+# Yapay Zekâ Ajanlarında Üstbiliş
 
 ## Giriş
 
-Yapay zeka ajanlarında metabiliş dersine hoş geldiniz! Bu bölüm, yapay zeka ajanlarının kendi düşünme süreçleri hakkında nasıl düşünebildiğini merak eden yeni başlayanlar için tasarlanmıştır. Bu dersin sonunda, temel kavramları anlayacak ve metabilişi yapay zeka ajan tasarımında uygulamanız için pratik örneklerle donanmış olacaksınız.
+[Python not defteri](./code_samples/09-python-agent-framework.ipynb), CLI oturum açma bilgilerinizi kullanarak bir Foundry projesinde çalışır. [Kurs kurulumunu](../00-course-setup/README.md#verify-your-setup) izleyin; aşağıdaki ayrı bir örnekte gösterilen API anahtarı not defteri için gerekli değildir.
+
+Yapay zekâ ajanlarında üstbiliş dersine hoş geldiniz! Bu bölüm, yapay zekâ ajanlarının kendi düşünme süreçleri hakkında nasıl düşünebildiğini merak eden yeni başlayanlar için tasarlanmıştır. Bu dersin sonunda temel kavramları anlayacak ve yapay zekâ ajanı tasarımında üstbilişi uygulamak için pratik örneklerle donanmış olacaksınız.
 
 ## Öğrenme Hedefleri
 
-Bu dersi tamamladıktan sonra, şunları yapabileceksiniz:
+Bu dersi tamamladıktan sonra şunları yapabileceksiniz:
 
-1. Ajan tanımlarındaki muhakeme döngülerinin etkilerini anlamak.
-2. Kendini düzeltebilen ajanlara yardımcı olmak için planlama ve değerlendirme tekniklerini kullanmak.
-3. Görevleri gerçekleştirmek için kodu manipüle edebilen kendi ajanlarınızı oluşturmak.
+1. Ajan tanımlarındaki akıl yürütme döngülerinin sonuçlarını anlamak.
+2. Kendi kendini düzelten ajanlara yardımcı olmak için planlama ve değerlendirme tekniklerini kullanmak.
+3. Görevleri tamamlamak için kodu değiştirebilen kendi ajanlarınızı oluşturmak.
 
-## Metabilişe Giriş
+## Üstbilişe Giriş
 
-Metabiliş, kişinin kendi düşüncesi hakkında düşünmeyi içeren daha yüksek düzeyde bilişsel süreçleri ifade eder. Yapay zeka ajanları için bu, kendi farkındalıkları ve geçmiş deneyimlerine dayanarak eylemlerini değerlendirebilmek ve ayarlayabilmek anlamına gelir. Metabiliş, yani "düşünme üzerine düşünme", ajanik yapay zeka sistemlerinin geliştirilmesinde önemli bir kavramdır. Bu, yapay zeka sistemlerinin kendi iç süreçlerinin farkında olması ve davranışlarını izleyip, düzenleyip, uyarlayabilmesi anlamına gelir. Tıpkı bizim ortamı değerlendirirken veya bir probleme bakarken yaptığımız gibi. Bu öz-farkındalık, yapay zeka sistemlerinin daha iyi kararlar almasına, hataları tanımlamasına ve zaman içinde performanslarını geliştirmesine yardımcı olabilir — yine Turing testi ve yapay zekanın kontrolü ele alması tartışmasına bağlanıyor.
+Üstbiliş, kişinin kendi düşünme süreçleri hakkında düşünmesini içeren üst düzey bilişsel süreçleri ifade eder. Yapay zekâ ajanları için bu, öz farkındalık ve geçmiş deneyimlere dayanarak eylemlerini değerlendirebilmek ve ayarlayabilmek anlamına gelir. Üstbiliş ya da "düşünme üzerine düşünme", etmen tabanlı yapay zekâ sistemlerinin geliştirilmesinde önemli bir kavramdır. Yapay zekâ sistemlerinin kendi iç süreçlerinin farkında olmasını ve davranışlarını buna göre izleyip düzenleyerek uyarlayabilmesini içerir. Tıpkı ortamı gözlemlediğimizde ya da bir probleme baktığımızda yaptığımız gibi. Bu öz farkındalık, yapay zekâ sistemlerinin daha iyi kararlar almasına, hataları belirlemesine ve zaman içinde performansını artırmasına yardımcı olabilir; yine Turing testine ve yapay zekânın kontrolü ele geçirip geçirmeyeceği tartışmasına bağlanır.
 
-Ajanik yapay zeka sistemleri bağlamında, metabiliş şu zorlukların üstesinden gelmeye yardımcı olabilir:
-- Şeffaflık: Yapay zeka sistemlerinin muhakemesini ve kararlarını açıklayabilmesini sağlamak.
-- Muhakeme: Yapay zeka sistemlerinin bilgiyi sentezleme ve sağlam kararlar alma yeteneğini artırmak.
-- Uyarlanabilirlik: Yapay zeka sistemlerinin yeni ortamlar ve değişen koşullara uyum sağlamasına izin vermek.
-- Algılama: Yapay zeka sistemlerinin ortamından aldığı verileri tanıma ve yorumlama doğruluğunu iyileştirmek.
+Etmen tabanlı yapay zekâ sistemleri bağlamında üstbiliş, aşağıdakiler gibi çeşitli zorlukların üstesinden gelmeye yardımcı olabilir:
+- Şeffaflık: Yapay zekâ sistemlerinin akıl yürütmelerini ve kararlarını açıklayabilmesini sağlamak.
+- Akıl yürütme: Yapay zekâ sistemlerinin bilgileri sentezleme ve sağlam kararlar alma becerisini geliştirmek.
+- Uyarlama: Yapay zekâ sistemlerinin yeni ortamlara ve değişen koşullara uyum sağlamasına olanak tanımak.
+- Algılama: Yapay zekâ sistemlerinin ortamlarından gelen verileri tanıma ve yorumlama doğruluğunu artırmak.
 
-### Metabiliş Nedir?
+### Üstbiliş Nedir?
 
-Metabiliş, yani "düşünme üzerine düşünme", kişinin bilişsel süreçlerine dair öz-farkındalık ve öz-düzenlemeyi içeren daha yüksek düzeyde bir bilişsel süreçtir. Yapay zeka alanında, metabiliş ajanların stratejilerini ve eylemlerini değerlendirmesine ve uyarlamasına olanak tanır; bu da problem çözme ve karar verme yeteneklerinin geliştirilmesini sağlar. Metabilişi anlayarak, sadece daha zeki değil, aynı zamanda daha uyarlanabilir ve verimli olan yapay zeka ajanları tasarlayabilirsiniz. Gerçek bir metabilişte, yapay zekanın kendi muhakemesi üzerine açıkça muhakeme yaptığını görürsünüz.
+Üstbiliş ya da "düşünme üzerine düşünme", kişinin bilişsel süreçlerine ilişkin öz farkındalık ve öz düzenlemeyi içeren üst düzey bir bilişsel süreçtir. Yapay zekâ alanında üstbiliş, ajanların stratejilerini ve eylemlerini değerlendirip uyarlamasını sağlayarak problem çözme ve karar verme becerilerini geliştirir. Üstbilişi anlayarak yalnızca daha akıllı değil, aynı zamanda daha uyarlanabilir ve verimli yapay zekâ ajanları tasarlayabilirsiniz. Gerçek üstbilişte, yapay zekânın kendi akıl yürütmesi hakkında açıkça akıl yürüttüğünü görürsünüz.
 
-Örnek: "Daha ucuz uçuşları önceliklendirdim çünkü... doğrudan uçuşları kaçırıyor olabilirim, o yüzden tekrar kontrol edeyim."
-Belirli bir rotayı neden veya nasıl seçtiğinin takibini yapmak.
-- Geçen seferki kullanıcı tercihlerine fazla güvenmeyi hatalı bulup, sadece son öneriyi değil karar verme stratejisini değiştirmek.
-- "Kullanıcı 'çok kalabalık' dediğinde, sadece bazı atraksiyonları kaldırmakla kalmayıp, 'en iyi atraksiyonlar' seçme yöntemimin eğer hep popülerliği baz alıyorsa hatalı olduğunu da düşünmek" gibi kalıpları tanımlamak.
+Örnek: “Daha ucuz uçuşlara öncelik verdim çünkü… Direkt uçuşları kaçırıyor olabilirim, o yüzden tekrar kontrol edeyim.”.
+Belirli bir rotayı nasıl ya da neden seçtiğini takip etmek.
+- Geçen sefer kullanıcının tercihlerini gereğinden fazla dikkate aldığı için hata yaptığını fark edip yalnızca son öneriyi değil, karar verme stratejisini de değiştirmek.
+- “Kullanıcının ‘çok kalabalık’ dediğini her gördüğümde yalnızca bazı turistik yerleri listeden çıkarmamalı, aynı zamanda ‘en gözde turistik yerleri’ her zaman popülerliğe göre sıralıyorsam, seçim yöntemimin kusurlu olduğunu da düşünmeliyim.” gibi örüntüleri teşhis etmek.
 
-### Yapay Zeka Ajanlarında Metabilişin Önemi
+### Yapay Zekâ Ajanlarında Üstbilişin Önemi
 
-Metabiliş, yapay zeka ajan tasarımında şu nedenlerle kritik bir rol oynar:
+Üstbiliş, çeşitli nedenlerle yapay zekâ ajanı tasarımında çok önemli bir rol oynar:
 
-![Importance of Metacognition](../../../translated_images/tr/importance-of-metacognition.b381afe9aae352f7.webp)
+![Üstbilişin Önemi](../../../translated_images/tr/importance-of-metacognition.b381afe9aae352f7.webp)
 
-- Öz-Yansıma: Ajanlar kendi performanslarını değerlendirebilir ve geliştirilecek alanları belirleyebilir.
-- Uyarlanabilirlik: Ajanlar stratejilerini geçmiş deneyimler ve değişen ortamlar temelinde değiştirebilir.
-- Hata Düzeltme: Ajanlar hataları özerk olarak tespit edip düzeltebilir, böylece daha doğru sonuçlar elde eder.
-- Kaynak Yönetimi: Ajanlar eylemlerini planlayarak ve değerlendirerek zaman ve hesaplama gücü gibi kaynakları optimize edebilir.
+- Öz Değerlendirme: Ajanlar kendi performanslarını değerlendirebilir ve geliştirilmesi gereken alanları belirleyebilir.
+- Uyarlanabilirlik: Ajanlar geçmiş deneyimlere ve değişen ortamlara dayanarak stratejilerini değiştirebilir.
+- Hata Düzeltme: Ajanlar hataları bağımsız olarak tespit edip düzelterek daha doğru sonuçlar elde edebilir.
+- Kaynak Yönetimi: Ajanlar, eylemlerini planlayıp değerlendirerek zaman ve hesaplama gücü gibi kaynakların kullanımını optimize edebilir.
 
-## Bir Yapay Zeka Ajanının Bileşenleri
+## Yapay Zekâ Ajanının Bileşenleri
 
-Metabiliş süreçlerine dalmadan önce, bir yapay zeka ajanının temel bileşenlerini anlamak önemlidir. Bir yapay zeka ajanı genellikle şunlardan oluşur:
+Üstbilişsel süreçlere geçmeden önce, bir yapay zekâ ajanının temel bileşenlerini anlamak önemlidir. Bir yapay zekâ ajanı genellikle şunlardan oluşur:
 
-- Persona: Ajanın kullanıcılarla nasıl etkileşimde bulunduğunu tanımlayan kişilik ve karakteristik özellikler.
-- Araçlar: Ajanın gerçekleştirebileceği yetenekler ve fonksiyonlar.
+- Kişilik: Ajanın kullanıcılarla nasıl etkileşim kuracağını belirleyen kişiliği ve özellikleri.
+- Araçlar: Ajanın gerçekleştirebileceği yetenekler ve işlevler.
 - Beceriler: Ajanın sahip olduğu bilgi ve uzmanlık.
 
-Bu bileşenler birlikte belirli görevleri gerçekleştirebilen bir "uzmanlık birimi" oluşturmak için çalışır.
+Bu bileşenler, belirli görevleri yerine getirebilen bir "uzmanlık birimi" oluşturmak için birlikte çalışır.
 
 **Örnek**:
-Sizin tatilinizi planlamakla kalmayıp, gerçek zamanlı veriler ve geçmiş müşteri deneyimlerine dayanarak yolunu ayarlayan bir seyahat acentesini düşünün.
+Tatilinizi yalnızca planlamakla kalmayıp gerçek zamanlı verilere ve müşterilerin geçmiş seyahat deneyimlerine göre rotasını da ayarlayan bir seyahat acentesi hizmetini düşünün.
 
-### Örnek: Bir Seyahat Acentesi Hizmetinde Metabiliş
+### Örnek: Seyahat Acentesi Hizmetinde Üstbiliş
 
-Yapay zeka gücüyle çalışan bir seyahat acentesi hizmeti tasarladığınızı hayal edin. Bu ajan, "Seyahat Acentesi," kullanıcılara tatillerini planlama konusunda yardımcı olur. Metabilişi dahil etmek için Seyahat Acentesi, kendi farkındalığına ve geçmiş deneyimlerine dayanarak eylemlerini değerlendirmeli ve ayarlamalıdır. İşte metabilişin oynayabileceği rol:
+Yapay zekâ destekli bir seyahat acentesi hizmeti tasarladığınızı düşünün. "Seyahat Acentesi" adlı bu ajan, kullanıcıların tatillerini planlamalarına yardımcı olur. Üstbilişi dahil etmek için Seyahat Acentelerinin öz farkındalık ve geçmiş deneyimlere dayanarak eylemlerini değerlendirmesi ve ayarlaması gerekir. Üstbiliş şu şekillerde rol oynayabilir:
 
 #### Mevcut Görev
 
-Şu anki görev, bir kullanıcının Paris seyahati planlamasına yardımcı olmaktır.
+Mevcut görev, bir kullanıcının Paris seyahatini planlamasına yardımcı olmaktır.
 
-#### Görevi Tamamlamak İçin Adımlar
+#### Görevi Tamamlama Adımları
 
-1. **Kullanıcı Tercihlerini Toplama**: Kullanıcının seyahat tarihleri, bütçesi, ilgi alanları (örneğin, müzeler, mutfak, alışveriş) ve özel gereksinimleri hakkında sorular sorun.
-2. **Bilgi Toplama**: Kullanıcının tercihleriyle eşleşen uçuş seçenekleri, konaklamalar, gezilecek yerler ve restoranlar arayın.
-3. **Öneriler Oluşturma**: Uçuş detayları, otel rezervasyonları ve önerilen aktivitelerle kişiselleştirilmiş bir program sunun.
+1. **Kullanıcı Tercihlerini Toplama**: Kullanıcıya seyahat tarihlerini, bütçesini, ilgi alanlarını (ör. müzeler, yemek, alışveriş) ve özel gereksinimlerini sorun.
+2. **Bilgi Alma**: Kullanıcının tercihleriyle eşleşen uçuş seçeneklerini, konaklama yerlerini, turistik yerleri ve restoranları arayın.
+3. **Öneriler Oluşturma**: Uçuş ayrıntıları, otel rezervasyonları ve önerilen etkinlikleri içeren kişiselleştirilmiş bir gezi programı sunun.
 4. **Geri Bildirime Göre Ayarlama**: Kullanıcıdan öneriler hakkında geri bildirim isteyin ve gerekli düzenlemeleri yapın.
 
 #### Gerekli Kaynaklar
 
-- Uçuş ve otel rezervasyon veritabanlarına erişim.
-- Paris'teki gezilecek yerler ve restoranlar hakkında bilgi.
-- Önceki etkileşimlerden kullanıcı geri bildirim verileri.
+- Uçuş ve otel rezervasyonu veri tabanlarına erişim.
+- Paris'teki turistik yerler ve restoranlar hakkında bilgi.
+- Önceki etkileşimlerden elde edilen kullanıcı geri bildirim verileri.
 
-#### Deneyim ve Öz-Yansıma
+#### Deneyim ve Öz Değerlendirme
 
-Seyahat Acentesi, performansını değerlendirmek ve geçmiş deneyimlerden öğrenmek için metabilişi kullanır. Örneğin:
+Seyahat Acentesi, performansını değerlendirmek ve geçmiş deneyimlerden öğrenmek için üstbilişi kullanır. Örneğin:
 
-1. **Kullanıcı Geri Bildirimini Analiz Etme**: Seyahat Acentesi, hangi önerilerin iyi karşılandığını, hangilerinin olmadığını belirlemek için kullanıcı geri bildirimlerini inceler. Gelecekteki önerilerini buna göre ayarlar.
-2. **Uyarlanabilirlik**: Eğer bir kullanıcı daha önce kalabalık yerleri sevmediğini belirtmişse, Seyahat Acentesi gelecekte popüler turistik yerleri yoğun saatlerde önermekten kaçınır.
-3. **Hata Düzeltme**: Seyahat Acentesi geçmişte tam dolu bir oteli önermişse, önerilerde bulunmadan önce uygunluğu daha titiz kontrol etmeyi öğrenir.
+1. **Kullanıcı Geri Bildirimini Analiz Etme**: Seyahat Acentesi, hangi önerilerin beğenildiğini, hangilerinin beğenilmediğini belirlemek için kullanıcı geri bildirimlerini inceler. Gelecekteki önerilerini buna göre ayarlar.
+2. **Uyarlanabilirlik**: Bir kullanıcı daha önce kalabalık yerlerden hoşlanmadığını belirttiyse Seyahat Acentesi, gelecekte yoğun saatlerde popüler turistik yerler önermekten kaçınır.
+3. **Hata Düzeltme**: Seyahat Acentesi geçmişte, örneğin tamamen dolu bir otel önererek hata yaptıysa, öneride bulunmadan önce müsaitlik durumunu daha titiz bir şekilde kontrol etmeyi öğrenir.
 
-#### Pratik Geliştirici Örneği
+#### Geliştiriciler İçin Pratik Örnek
 
-Seyahat Acentesi kodunda metabilişin dahil edilmesine dair basitleştirilmiş bir örnek aşağıdadır:
+Üstbiliş içeren Seyahat Acentesi kodunun basitleştirilmiş bir örneği şöyle görünebilir:
 
 ```python
 class Travel_Agent:
@@ -101,7 +103,7 @@ class Travel_Agent:
         self.user_preferences = preferences
 
     def retrieve_information(self):
-        # Tercihlere göre uçuşlar, oteller ve gezilecek yerler ara
+        # Search for flights, hotels, and attractions based on preferences
         flights = search_flights(self.user_preferences)
         hotels = search_hotels(self.user_preferences)
         attractions = search_attractions(self.user_preferences)
@@ -114,10 +116,10 @@ class Travel_Agent:
 
     def adjust_based_on_feedback(self, feedback):
         self.experience_data.append(feedback)
-        # Geri bildirimi analiz et ve gelecekteki önerileri ayarla
+        # Analyze feedback and adjust future recommendations
         self.user_preferences = adjust_preferences(self.user_preferences, feedback)
 
-# Örnek kullanım
+# Example usage
 travel_agent = Travel_Agent()
 preferences = {
     "destination": "Paris",
@@ -132,70 +134,70 @@ feedback = {"liked": ["Louvre Museum"], "disliked": ["Eiffel Tower (too crowded)
 travel_agent.adjust_based_on_feedback(feedback)
 ```
 
-#### Neden Metabiliş Önemlidir
+#### Üstbiliş Neden Önemlidir?
 
-- **Öz-Yansıma**: Ajanlar performanslarını analiz edip geliştirme alanlarını belirleyebilir.
-- **Uyarlanabilirlik**: Geri bildirimlere ve değişen koşullara göre stratejilerini değiştirebilirler.
-- **Hata Düzeltme**: Hataları özerk olarak tespit edip düzeltebilirler.
-- **Kaynak Yönetimi**: Zaman ve hesaplama gücü gibi kaynakların kullanımını optimize edebilirler.
+- **Öz Değerlendirme**: Ajanlar performanslarını analiz edebilir ve geliştirilmesi gereken alanları belirleyebilir.
+- **Uyarlanabilirlik**: Ajanlar geri bildirimlere ve değişen koşullara dayanarak stratejilerini değiştirebilir.
+- **Hata Düzeltme**: Ajanlar hataları bağımsız olarak tespit edip düzeltebilir.
+- **Kaynak Yönetimi**: Ajanlar zaman ve hesaplama gücü gibi kaynakların kullanımını optimize edebilir.
 
-Metabilişi dahil ederek Seyahat Acentesi, daha kişiselleştirilmiş ve doğru seyahat önerileri sunabilir, böylece genel kullanıcı deneyimini artırır.
+Seyahat Acentesi, üstbilişi dahil ederek daha kişiselleştirilmiş ve doğru seyahat önerileri sunabilir ve genel kullanıcı deneyimini iyileştirebilir.
 
 ---
 
 ## 2. Ajanlarda Planlama
 
-Planlama, yapay zeka ajan davranışının kritik bir bileşenidir. Mevcut durumu, kaynakları ve olası engelleri göz önünde bulundurarak bir hedefe ulaşmak için gerekli adımları belirlemeyi içerir.
+Planlama, yapay zekâ ajanı davranışının kritik bir bileşenidir. Bir hedefe ulaşmak için gereken adımları belirlemeyi; mevcut durumu, kaynakları ve olası engelleri göz önünde bulundurmayı içerir.
 
 ### Planlamanın Unsurları
 
 - **Mevcut Görev**: Görevi açıkça tanımlayın.
-- **Görevi Tamamlamak İçin Adımlar**: Görevi yönetilebilir adımlara ayırın.
+- **Görevi Tamamlama Adımları**: Görevi yönetilebilir adımlara bölün.
 - **Gerekli Kaynaklar**: Gerekli kaynakları belirleyin.
-- **Deneyim**: Planlamada geçmiş deneyimleri kullanın.
+- **Deneyim**: Planlamaya yön vermek için geçmiş deneyimlerden yararlanın.
 
 **Örnek**:
-Seyahat Acentesinin bir kullanıcının seyahatini etkili şekilde planlamasına yardımcı olmak için izlemesi gereken adımlar şunlardır:
+Seyahat Acentesinin, bir kullanıcının seyahatini etkili bir şekilde planlamasına yardımcı olmak için atması gereken adımlar şunlardır:
 
-### Seyahat Acentesinin Adımları
+### Seyahat Acentesi İçin Adımlar
 
-1. **Kullanıcı Tercihlerini Topla**
-   - Kullanıcıdan seyahat tarihleri, bütçe, ilgi alanları ve özel gereksinimler hakkında bilgi isteyin.
-   - Örnekler: "Ne zaman seyahat etmeyi planlıyorsunuz?" "Bütçe aralığınız nedir?" "Tatilde hangi aktiviteleri seviyorsunuz?"
+1. **Kullanıcı Tercihlerini Toplama**
+   - Kullanıcıdan seyahat tarihleri, bütçe, ilgi alanları ve özel gereksinimleri hakkında ayrıntıları isteyin.
+   - Örnekler: "Ne zaman seyahat etmeyi planlıyorsunuz?" "Bütçe aralığınız nedir?" "Tatilde hangi etkinliklerden hoşlanırsınız?"
 
-2. **Bilgi Topla**
-   - Kullanıcı tercihleri doğrultusunda uygun seyahat seçeneklerini araştırın.
-   - **Uçuşlar**: Kullanıcının bütçesi ve tercih ettiği seyahat tarihleri içinde mevcut uçuşları bulun.
-   - **Konaklama**: Konum, fiyat ve olanaklar bakımından kullanıcının tercihine uyan oteller veya kiralık mülkler bulun.
-   - **Gezilecek Yerler ve Restoranlar**: Kullanıcının ilgi alanlarına uygun popüler gezilecek yerler, aktiviteler ve yemek seçenekleri belirleyin.
+2. **Bilgi Alma**
+   - Kullanıcının tercihlerine göre uygun seyahat seçeneklerini arayın.
+   - **Uçuşlar**: Kullanıcının bütçesine ve tercih ettiği seyahat tarihlerine uygun uçuşları arayın.
+   - **Konaklama**: Kullanıcının konum, fiyat ve olanak tercihleriyle eşleşen otelleri veya kiralık mülkleri bulun.
+   - **Turistik Yerler ve Restoranlar**: Kullanıcının ilgi alanlarına uygun popüler turistik yerleri, etkinlikleri ve yemek seçeneklerini belirleyin.
 
-3. **Öneriler Oluştur**
-   - Toplanan bilgileri kişiselleştirilmiş bir program haline getirin.
-   - Uçuş seçenekleri, otel rezervasyonları ve önerilen aktiviteler gibi detayları, kullanıcının tercihine uygun şekilde sunun.
+3. **Öneriler Oluşturma**
+   - Alınan bilgileri kişiselleştirilmiş bir gezi programında derleyin.
+   - Önerileri kullanıcının tercihlerine göre uyarladığınızdan emin olarak uçuş seçenekleri, otel rezervasyonları ve önerilen etkinlikler gibi ayrıntıları sunun.
 
-4. **Programı Kullanıcıya Sun**
-   - Önerilen programı kullanıcıya incelemesi için gösterin.
-   - Örnek: "Paris seyahatiniz için önerilen program burada. Uçuş detayları, otel rezervasyonları ve önerilen aktiviteler ve restoran listesi var. Görüşlerinizi paylaşır mısınız?"
+4. **Gezi Programını Kullanıcıya Sunma**
+   - Önerilen gezi programını incelemesi için kullanıcıyla paylaşın.
+   - Örnek: "Paris seyahatiniz için önerilen gezi programı burada. Uçuş ayrıntılarını, otel rezervasyonlarını ve önerilen etkinliklerle restoranların listesini içeriyor. Düşüncelerinizi bana bildirin!"
 
-5. **Geri Bildirim Topla**
-   - Kullanıcıdan önerilen program ile ilgili geri bildirim isteyin.
-   - Örnekler: "Uçuş seçeneklerini beğendiniz mi?" "Otel ihtiyaçlarınıza uygun mu?" "Eklemek veya çıkarmak istediğiniz aktiviteler var mı?"
+5. **Geri Bildirim Toplama**
+   - Kullanıcıdan önerilen gezi programı hakkında geri bildirim isteyin.
+   - Örnekler: "Uçuş seçeneklerini beğendiniz mi?" "Otel ihtiyaçlarınıza uygun mu?" "Eklemek veya çıkarmak istediğiniz etkinlikler var mı?"
 
-6. **Geri Bildirime Göre Ayarla**
-   - Kullanıcı geri bildirimine göre programda değişiklikler yapın.
-   - Kullanıcının tercihleriyle daha uyumlu olacak şekilde uçuş, konaklama ve aktivite önerilerini değiştirin.
+6. **Geri Bildirime Göre Ayarlama**
+   - Gezi programını kullanıcının geri bildirimlerine göre değiştirin.
+   - Kullanıcının tercihleriyle daha iyi eşleşmesi için uçuş, konaklama ve etkinlik önerilerinde gerekli değişiklikleri yapın.
 
 7. **Son Onay**
-   - Güncellenen programı kullanıcıya son onay için sunun.
-   - Örnek: "Geri bildiriminiz doğrultusunda değişiklikler yaptım. İşte güncellenmiş program. Her şey istediğiniz gibi mi?"
+   - Güncellenmiş gezi programını son onay için kullanıcıya sunun.
+   - Örnek: "Geri bildiriminize göre düzenlemeleri yaptım. Güncellenmiş gezi programı burada. Her şey istediğiniz gibi görünüyor mu?"
 
-8. **Rezervasyonları Yap ve Onayla**
-   - Kullanıcı programı onayladıktan sonra uçuş, konaklama ve önceden planlanan aktiviteleri rezerve edin.
-   - Onay bilgilerini kullanıcıya iletin.
+8. **Rezervasyonları Yapma ve Onaylama**
+   - Kullanıcı gezi programını onayladıktan sonra uçuşları, konaklama yerlerini ve önceden planlanan etkinlikleri rezerve etmeye başlayın.
+   - Onay ayrıntılarını kullanıcıya gönderin.
 
-9. **Destek Vermeye Devam Et**
-   - Seyahat öncesi ve sırasında herhangi bir değişiklik veya ek talep için kullanıcıya destek olmaya devam edin.
-   - Örnek: "Seyahatiniz sırasında herhangi bir konuda yardıma ihtiyacınız olursa, bana istediğiniz zaman ulaşabilirsiniz!"
+9. **Sürekli Destek Sağlama**
+   - Seyahat öncesinde ve sırasında kullanıcının değişiklik veya ek isteklerine yardımcı olmak için hazır bulunun.
+   - Örnek: "Seyahatiniz sırasında daha fazla yardıma ihtiyacınız olursa istediğiniz zaman bana ulaşabilirsiniz!"
 
 ### Örnek Etkileşim
 
@@ -223,7 +225,7 @@ class Travel_Agent:
         self.experience_data.append(feedback)
         self.user_preferences = adjust_preferences(self.user_preferences, feedback)
 
-# Bir iptal talebi içindeki örnek kullanım
+# Example usage within a booing request
 travel_agent = Travel_Agent()
 preferences = {
     "destination": "Paris",
@@ -240,46 +242,46 @@ travel_agent.adjust_based_on_feedback(feedback)
 
 ## 3. Düzeltici RAG Sistemi
 
-Öncelikle RAG Aracı ile Önleyici Bağlam Yükleme arasındaki farkı anlayarak başlayalım.
+Öncelikle RAG Aracı ile Önceden Yüklenen Bağlam arasındaki farkı anlayarak başlayalım
 
-![RAG vs Context Loading](../../../translated_images/tr/rag-vs-context.9eae588520c00921.webp)
+![RAG ve Bağlam Yükleme](../../../translated_images/tr/rag-vs-context.9eae588520c00921.webp)
 
-### Retrieval-Augmented Generation (RAG — Bilgi Çağırarak Üretme)
+### Geri Getirimle Artırılmış Üretim (RAG)
 
-RAG, bir arama sistemi ile üretici modeli birleştirir. Sorgu yapıldığında, arama sistemi dış bir kaynaktan ilgili belgeleri veya verileri getirir ve bu bilgi üretici modelin girdisini artırmak için kullanılır. Bu, modelin daha doğru ve bağlama uygun yanıtlar üretmesine yardımcı olur.
+RAG, bir geri getirim sistemini üretken bir modelle birleştirir. Bir sorgu yapıldığında geri getirim sistemi harici bir kaynaktan ilgili belgeleri veya verileri alır ve bu alınan bilgiler, üretken modele sağlanan girdiyi zenginleştirmek için kullanılır. Bu, modelin daha doğru ve bağlama daha uygun yanıtlar üretmesine yardımcı olur.
 
-Bir RAG sisteminde, ajan bilgi tabanından ilgili bilgileri çağırır ve uygun yanıtlar veya eylemler üretmek için kullanır.
+Bir RAG sisteminde ajan, bir bilgi tabanından ilgili bilgileri alır ve uygun yanıtlar ya da eylemler oluşturmak için bunları kullanır.
 
 ### Düzeltici RAG Yaklaşımı
 
-Düzeltici RAG yaklaşımı, hataları düzeltmek ve yapay zeka ajanlarının doğruluğunu artırmak için RAG tekniklerini kullanmaya odaklanır. Bu şu adımları içerir:
+Düzeltici RAG yaklaşımı, yapay zekâ ajanlarının hatalarını düzeltmek ve doğruluğunu artırmak için RAG tekniklerini kullanmaya odaklanır. Bu yaklaşım şunları içerir:
 
-1. **İstem Tekniği**: Ajanı ilgili bilgiyi çağırmaya yönlendirecek özel istemler kullanmak.
-2. **Araç**: Getirilen bilginin alaka düzeyini değerlendiren ve doğru yanıtlar üreten algoritmalar ve mekanizmalar uygulamak.
-3. **Değerlendirme**: Ajanın performansını sürekli izlemek ve doğruluk ve verimliliği artırmak için ayarlamalar yapmak.
+1. **İstem Tekniği**: Ajanı ilgili bilgileri almaya yönlendirmek için belirli istemleri kullanmak.
+2. **Araç**: Ajanın alınan bilgilerin uygunluğunu değerlendirmesini ve doğru yanıtlar oluşturmasını sağlayan algoritmalar ve mekanizmalar uygulamak.
+3. **Değerlendirme**: Ajanın performansını sürekli olarak değerlendirmek ve doğruluğunu ve verimliliğini artırmak için ayarlamalar yapmak.
 
-#### Örnek: Bir Arama Ajanında Düzeltici RAG
+#### Örnek: Arama Ajanında Düzeltici RAG
 
-Web’den bilgi çekerek kullanıcı sorgularını yanıtlayan bir arama ajanını düşünün. Düzeltici RAG yaklaşımı şöyle olabilir:
+Kullanıcı sorgularını yanıtlamak için web'den bilgi alan bir arama ajanını ele alalım. Düzeltici RAG yaklaşımı şunları içerebilir:
 
 1. **İstem Tekniği**: Kullanıcının girdisine göre arama sorguları oluşturmak.
-2. **Araç**: Arama sonuçlarını sıralamak ve filtrelemek için doğal dil işleme ve makine öğrenimi algoritmaları kullanmak.
-3. **Değerlendirme**: Kullanıcı geri bildirimi analiz ederek getirilen bilgilerdeki hataları tanımlamak ve düzeltmek.
+2. **Araç**: Arama sonuçlarını sıralamak ve filtrelemek için doğal dil işleme ve makine öğrenimi algoritmalarını kullanmak.
+3. **Değerlendirme**: Alınan bilgilerdeki yanlışlıkları belirlemek ve düzeltmek için kullanıcı geri bildirimlerini analiz etmek.
 
 ### Seyahat Acentesinde Düzeltici RAG
 
-Düzeltici RAG (Retrieval-Augmented Generation), bir yapay zekanın bilgiyi çağırma ve üretme yeteneğini geliştirirken hataları da düzeltir. Seyahat Acentesinin, daha doğru ve alakalı seyahat önerileri sunmak için Düzeltici RAG yaklaşımını nasıl kullanabileceğini görelim.
+Düzeltici RAG (Geri Getirimle Artırılmış Üretim), yanlışlıkları düzeltirken yapay zekânın bilgi alma ve üretme becerisini geliştirir. Seyahat Acentesinin daha doğru ve uygun seyahat önerileri sunmak için Düzeltici RAG yaklaşımını nasıl kullanabileceğine bakalım.
 
-Bu şunları içerir:
+Bu yaklaşım şunları içerir:
 
-- **İstem Tekniği:** Ajanı ilgili bilgiyi çağırmaya yönlendiren özel istemler kullanma.
-- **Araç:** Getirilen bilginin alakasını değerlendiren ve doğru yanıtlar üreten algoritmalar ve mekanizmalar uygulama.
-- **Değerlendirme:** Ajanın performansını sürekli izleyip doğruluk ve verimliliği artırmak için ayarlamalar yapma.
+- **İstem Tekniği:** Ajanı ilgili bilgileri almaya yönlendirmek için belirli istemleri kullanmak.
+- **Araç:** Ajanın alınan bilgilerin uygunluğunu değerlendirmesini ve doğru yanıtlar oluşturmasını sağlayan algoritmalar ve mekanizmalar uygulamak.
+- **Değerlendirme:** Ajanın performansını sürekli olarak değerlendirmek ve doğruluğunu ve verimliliğini artırmak için ayarlamalar yapmak.
 
 #### Seyahat Acentesinde Düzeltici RAG Uygulama Adımları
 
 1. **İlk Kullanıcı Etkileşimi**
-   - Seyahat Acentesi, destinasyon, seyahat tarihleri, bütçe ve ilgi alanları gibi ilk tercihleri kullanıcıdan toplar.
+   - Seyahat Acentesi kullanıcıdan varış noktası, seyahat tarihleri, bütçe ve ilgi alanları gibi ilk tercihleri alır.
    - Örnek:
 
      ```python
@@ -291,8 +293,8 @@ Bu şunları içerir:
      }
      ```
 
-2. **Bilgi Getirme**
-   - Seyahat Acentesi, kullanıcı tercihleri temelinde uçuşlar, konaklamalar, gezilecek yerler ve restoranlar hakkında bilgi getirir.
+2. **Bilgi Alma**
+   - Seyahat Acentesi kullanıcının tercihlerine göre uçuşlar, konaklama yerleri, turistik yerler ve restoranlar hakkında bilgi alır.
    - Örnek:
 
      ```python
@@ -302,7 +304,7 @@ Bu şunları içerir:
      ```
 
 3. **İlk Önerileri Oluşturma**
-   - Getirilen bilgileri kullanarak kişiye özel bir program oluşturur.
+   - Seyahat Acentesi, kişiselleştirilmiş bir gezi programı oluşturmak için alınan bilgileri kullanır.
    - Örnek:
 
      ```python
@@ -310,8 +312,8 @@ Bu şunları içerir:
      print("Suggested Itinerary:", itinerary)
      ```
 
-4. **Kullanıcı Geri Bildirimini Toplama**
-   - Seyahat Acentesi, ilk öneriler hakkında kullanıcıdan geri bildirim ister.
+4. **Kullanıcı Geri Bildirimlerini Toplama**
+   - Seyahat Acentesi kullanıcıdan ilk öneriler hakkında geri bildirim ister.
    - Örnek:
 
      ```python
@@ -322,7 +324,7 @@ Bu şunları içerir:
      ```
 
 5. **Düzeltici RAG Süreci**
-   - **İstem Tekniği**: Seyahat Acentesi, kullanıcı geri bildirimine dayanarak yeni arama sorguları formüle eder.
+   - **İstem Tekniği**: Seyahat Acentesi, kullanıcı geri bildirimlerine göre yeni arama sorguları oluşturur.
      - Örnek:
 
        ```python
@@ -330,7 +332,7 @@ Bu şunları içerir:
            preferences["avoid"] = feedback["disliked"]
        ```
 
-   - **Araç**: Seyahat Acentesi, yeni arama sonuçlarını sıralamak ve filtrelemek için algoritmalar kullanır, kullanıcı geri bildirimine göre alaka düzeyini vurgular.
+   - **Araç**: Seyahat Acentesi, yeni arama sonuçlarını sıralamak ve filtrelemek için algoritmalar kullanır ve kullanıcı geri bildirimlerine göre uygun olanları öne çıkarır.
      - Örnek:
 
        ```python
@@ -339,7 +341,7 @@ Bu şunları içerir:
        print("Updated Itinerary:", new_itinerary)
        ```
 
-   - **Değerlendirme**: Seyahat Acentesi, önerilerinin alaka düzeyini ve doğruluğunu kullanıcı geri bildirimlerini analiz ederek sürekli değerlendirir ve gerekli ayarlamaları yapar.
+   - **Değerlendirme**: Seyahat Acentesi, kullanıcı geri bildirimlerini analiz ederek ve gerekli ayarlamaları yaparak önerilerinin uygunluğunu ve doğruluğunu sürekli olarak değerlendirir.
      - Örnek:
 
        ```python
@@ -355,7 +357,7 @@ Bu şunları içerir:
 
 #### Pratik Örnek
 
-Düzeltici RAG yaklaşımını Seyahat Acentesinde kapsayan basitleştirilmiş bir Python kod örneği:
+Seyahat Acentesinde Düzeltici RAG yaklaşımını içeren basitleştirilmiş bir Python kodu örneği şöyledir:
 
 ```python
 class Travel_Agent:
@@ -383,7 +385,7 @@ class Travel_Agent:
         new_itinerary = self.generate_recommendations()
         return new_itinerary
 
-# Örnek kullanım
+# Example usage
 travel_agent = Travel_Agent()
 preferences = {
     "destination": "Paris",
@@ -399,15 +401,16 @@ new_itinerary = travel_agent.adjust_based_on_feedback(feedback)
 print("Updated Itinerary:", new_itinerary)
 ```
 
-### Önleyici Bağlam Yükleme
-Önleyici Bağlam Yükleme, bir sorguyu işlemeye başlamadan önce ilgili bağlam veya arka plan bilgisinin modele yüklenmesini içerir. Bu, modelin bu bilgiye baştan erişimi olduğu anlamına gelir ve süreç sırasında ek veri getirmeye gerek kalmadan daha bilgili yanıtlar oluşturmasına yardımcı olabilir.
+### Önceden Bağlam Yükleme
 
-Bir seyahat acentesi uygulaması için Python'da önleyici bağlam yüklemenin basitleştirilmiş bir örneği şöyle olabilir:
+Önceden Bağlam Yükleme, bir sorguyu işlemeden önce modele ilgili bağlamın veya arka plan bilgilerinin yüklenmesini içerir. Bu, modelin bu bilgilere en başından itibaren erişebilmesi anlamına gelir; böylece işlem sırasında ek veri almasına gerek kalmadan daha bilinçli yanıtlar oluşturabilir.
+
+Python'da bir seyahat acentesi uygulaması için önceden bağlam yüklemenin nasıl görünebileceğine dair basitleştirilmiş bir örnek:
 
 ```python
 class TravelAgent:
     def __init__(self):
-        # Popüler destinasyonları ve bilgilerini önceden yükle
+        # Pre-load popular destinations and their information
         self.context = {
             "Paris": {"country": "France", "currency": "Euro", "language": "French", "attractions": ["Eiffel Tower", "Louvre Museum"]},
             "Tokyo": {"country": "Japan", "currency": "Yen", "language": "Japanese", "attractions": ["Tokyo Tower", "Shibuya Crossing"]},
@@ -416,14 +419,14 @@ class TravelAgent:
         }
 
     def get_destination_info(self, destination):
-        # Önceden yüklenmiş bağlamdan destinasyon bilgilerini alma
+        # Fetch destination information from pre-loaded context
         info = self.context.get(destination)
         if info:
             return f"{destination}:\nCountry: {info['country']}\nCurrency: {info['currency']}\nLanguage: {info['language']}\nAttractions: {', '.join(info['attractions'])}"
         else:
             return f"Sorry, we don't have information on {destination}."
 
-# Örnek kullanım
+# Example usage
 travel_agent = TravelAgent()
 print(travel_agent.get_destination_info("Paris"))
 print(travel_agent.get_destination_info("Tokyo"))
@@ -431,27 +434,27 @@ print(travel_agent.get_destination_info("Tokyo"))
 
 #### Açıklama
 
-1. **Başlatma (`__init__` yöntemi)**: `TravelAgent` sınıfı, Paris, Tokyo, New York ve Sidney gibi popüler destinasyonlar hakkında bilgileri içeren bir sözlüğü önceden yükler. Bu sözlük her destinasyon için ülke, para birimi, dil ve başlıca turistik yerler gibi detayları içerir.
+1. **Başlatma (`__init__` yöntemi)**: `TravelAgent` sınıfı, Paris, Tokyo, New York ve Sydney gibi popüler destinasyonlar hakkında bilgiler içeren bir sözlüğü önceden yükler. Bu sözlük, her destinasyon için ülke, para birimi, dil ve başlıca turistik yerler gibi ayrıntıları içerir.
 
-2. **Bilgi Alma (`get_destination_info` yöntemi)**: Kullanıcı belirli bir destinasyon hakkında sorgu yaptığında, `get_destination_info` yöntemi önceden yüklenen bağlam sözlüğünden ilgili bilgileri alır.
+2. **Bilgi Alma (`get_destination_info` yöntemi)**: Bir kullanıcı belirli bir destinasyon hakkında sorgu yaptığında, `get_destination_info` yöntemi ilgili bilgileri önceden yüklenmiş bağlam sözlüğünden getirir.
 
-Bağlamı önceden yükleyerek, seyahat acentesi uygulaması kullanıcı sorgularına bu bilgiyi gerçek zamanlı dış kaynaktan getirmeye gerek kalmadan hızlıca yanıt verebilir. Bu da uygulamanın daha verimli ve hızlı yanıt vermesini sağlar.
+Bağlamı önceden yükleyerek seyahat acentesi uygulaması, bu bilgileri gerçek zamanlı olarak harici bir kaynaktan almak zorunda kalmadan kullanıcı sorgularına hızlıca yanıt verebilir. Bu, uygulamayı daha verimli ve duyarlı hâle getirir.
 
-### Tekrarlamadan Önce Bir Hedefle Planı Başlatma
+### Yinelemeye Başlamadan Önce Bir Hedefle Planı Başlatma
 
-Bir hedefle plan başlatmak, açık bir amaç veya hedef sonuç belirleyerek sürece başlamayı ifade eder. Bu hedef önceden tanımlandığında, model bunu yinelemeli süreç boyunca rehber ilke olarak kullanabilir. Bu da her yinelemenin istenen sonuca daha da yaklaşmasını sağlar ve süreci daha verimli ve odaklı yapar.
+Bir planı hedefle başlatmak, açık bir amacı veya hedeflenen sonucu akılda tutarak işe koyulmayı içerir. Bu hedefi baştan belirleyerek model, yinelemeli süreç boyunca bunu yol gösterici bir ilke olarak kullanabilir. Bu, her yinelemenin istenen sonuca ulaşmaya yaklaşmasını sağlayarak süreci daha verimli ve odaklı hâle getirir.
 
-Bir seyahat acentesi için Python'da hedefle bir seyahat planını başlatıp ardından yineleme ile geliştirme örneği şöyle:
+Python'da bir seyahat acentesi için yinelemeye başlamadan önce bir seyahat planını hedefle başlatmanın bir örneği:
 
 ### Senaryo
 
-Bir seyahat acentesi, bir müşteri için kişiselleştirilmiş bir tatil planlamak istiyor. Amaç, müşterinin tercihleri ve bütçesine göre memnuniyetini en üst düzeye çıkaran bir seyahat programı oluşturmaktır.
+Bir seyahat acentesi, müşterisi için kişiselleştirilmiş bir tatil planlamak istiyor. Amaç, müşterinin tercihleri ve bütçesine göre memnuniyetini en üst düzeye çıkaran bir seyahat programı oluşturmaktır.
 
 ### Adımlar
 
-1. Müşterinin tercihlerini ve bütçesini belirle.
-2. Bu tercihlere dayanarak ilk planı başlat.
-3. Planı yineleyerek müşterinin memnuniyetini optimize et.
+1. Müşterinin tercihlerini ve bütçesini belirleyin.
+2. Bu tercihlere göre başlangıç planını oluşturun.
+3. Müşteri memnuniyetini en üst düzeye çıkaracak şekilde planı iyileştirmek için yineleyin.
 
 #### Python Kodu
 
@@ -488,7 +491,7 @@ class TravelAgent:
     def calculate_cost(self, plan, new_destination):
         return sum(destination['cost'] for destination in plan) + new_destination['cost']
 
-# Örnek kullanım
+# Example usage
 destinations = [
     {"name": "Paris", "cost": 1000, "activity": "sightseeing"},
     {"name": "Tokyo", "cost": 1200, "activity": "shopping"},
@@ -509,53 +512,53 @@ print("Refined Plan:", refined_plan)
 
 #### Kod Açıklaması
 
-1. **Başlatma (`__init__` yöntemi)**: `TravelAgent` sınıfı, isim, maliyet ve aktivite türü gibi özelliklere sahip potansiyel destinasyonların bir listesi ile başlatılır.
+1. **Başlatma (`__init__` yöntemi)**: `TravelAgent` sınıfı; her birinin ad, maliyet ve etkinlik türü gibi özelliklere sahip olduğu olası destinasyonların listesiyle başlatılır.
 
-2. **Planı Başlatma (`bootstrap_plan` yöntemi)**: Bu yöntem, müşterinin tercihleri ve bütçesine dayanarak ilk seyahat planını oluşturur. Destinasyon listesinde dönerek, tercihlerle uyuşan ve bütçeye uygun olanları plana ekler.
+2. **Planı Başlatma (`bootstrap_plan` yöntemi)**: Bu yöntem, müşterinin tercihleri ve bütçesine göre başlangıç niteliğinde bir seyahat planı oluşturur. Destinasyon listesini yineler ve müşterinin tercihleriyle eşleşip bütçeye uyuyorlarsa bunları plana ekler.
 
-3. **Tercih Eşleştirme (`match_preferences` yöntemi)**: Bir destinasyonun müşterinin tercihleriyle uyuşup uyuşmadığını kontrol eder.
+3. **Tercihleri Eşleştirme (`match_preferences` yöntemi)**: Bu yöntem, bir destinasyonun müşterinin tercihleriyle eşleşip eşleşmediğini denetler.
 
-4. **Planı Yineleme (`iterate_plan` yöntemi)**: Mevcut planı, müşterinin tercihleri ve bütçe kısıtlamalarını dikkate alarak daha iyi eşleşen destinasyonlarla değiştirmeye çalışarak iyileştirir.
+4. **Planı Yineleme (`iterate_plan` yöntemi)**: Bu yöntem, müşterinin tercihlerini ve bütçe kısıtlamalarını göz önünde bulundurarak plandaki her destinasyonu daha uygun bir seçenekle değiştirmeye çalışıp başlangıç planını iyileştirir.
 
-5. **Maliyet Hesaplama (`calculate_cost` yöntemi)**: Mevcut plana potansiyel yeni bir destinasyon dahil edilerek toplam maliyeti hesaplar.
+5. **Maliyeti Hesaplama (`calculate_cost` yöntemi)**: Bu yöntem, olası yeni bir destinasyon da dâhil olmak üzere mevcut planın toplam maliyetini hesaplar.
 
-#### Örnek Kullanım
+#### Kullanım Örneği
 
-- **İlk Plan**: Seyahat acentesi, müşteri tercihlerine (örneğin, gezilecek yerler ve $2000 bütçe) dayanarak bir ilk plan oluşturur.
-- **İyileştirilmiş Plan**: Seyahat acentesi, müşteri tercihleri ve bütçesine göre planı yineleyerek optimize eder.
+- **Başlangıç Planı**: Seyahat acentesi, müşterinin gezi görme tercihine ve 2000 dolarlık bütçesine göre başlangıç planı oluşturur.
+- **İyileştirilmiş Plan**: Seyahat acentesi, müşterinin tercihlerini ve bütçesini en iyi hâle getirecek şekilde planı yineler.
 
-Planı açık bir hedefle (örn. müşteri memnuniyetini maksimize etmek) başlatıp yineleyerek geliştirmek, seyahat acentesinin müşteriye özel ve optimize edilmiş bir seyahat programı oluşturmasını sağlar. Bu yaklaşım, seyahat planının baştan müşterinin tercihlerine ve bütçesine uyumlu olmasını ve her yineleme ile iyileşmesini garanti eder.
+Seyahat acentesi, planı açık bir hedefle (ör. müşteri memnuniyetini en üst düzeye çıkarmak) başlatarak ve iyileştirmek için yineleyerek müşteriye özel ve optimize edilmiş bir seyahat programı oluşturabilir. Bu yaklaşım, seyahat planının en başından itibaren müşterinin tercihleri ve bütçesiyle uyumlu olmasını ve her yinelemede iyileşmesini sağlar.
 
 ### Yeniden Sıralama ve Puanlama için LLM'den Yararlanma
 
-Büyük Dil Modelleri (LLM'ler), getirilen belgelerin veya oluşturulan yanıtların uygunluğu ve kalitesini değerlendirerek yeniden sıralama ve puanlama için kullanılabilir. İşleyiş şekli şöyledir:
+Büyük Dil Modelleri (LLM'ler), getirilen belgelerin veya oluşturulan yanıtların uygunluğunu ve kalitesini değerlendirerek yeniden sıralama ve puanlama için kullanılabilir. İşleyişi şöyledir:
 
-**Getirme:** İlk getirme aşaması, sorguya göre olası aday belgeler veya yanıtlar setini elde eder.
+**Getirme:** İlk getirme adımı, sorguya göre aday belge veya yanıt kümesini getirir.
 
-**Yeniden Sıralama:** LLM, bu adayları değerlendirir ve uygunlukları ile kalitelerine bağlı olarak yeniden sıralar. Bu aşama, en alakalı ve yüksek kaliteli bilgilerin önce sunulmasını sağlar.
+**Yeniden sıralama:** LLM bu adayları değerlendirir ve uygunluklarına ve kalitelerine göre yeniden sıralar. Bu adım, en uygun ve yüksek kaliteli bilgilerin ilk sırada sunulmasını sağlar.
 
-**Puanlama:** LLM her adaya, uygunluğunu ve kalitesini yansıtan puanlar verir. Bu, kullanıcı için en iyi yanıtın veya belgenin seçilmesine yardımcı olur.
+**Puanlama:** LLM her adaya uygunluğunu ve kalitesini yansıtan puanlar atar. Bu, kullanıcı için en iyi yanıtın veya belgenin seçilmesine yardımcı olur.
 
-LLM'yi yeniden sıralama ve puanlama için kullanarak, sistem daha doğru ve bağlama uygun bilgi sunabilir, böylece genel kullanıcı deneyimi iyileşir.
+LLM'lerden yeniden sıralama ve puanlama için yararlanarak sistem, daha doğru ve bağlamla daha ilgili bilgiler sunabilir ve genel kullanıcı deneyimini iyileştirebilir.
 
-Bir seyahat acentesinin, kullanıcının tercihleri doğrultusunda seyahat destinasyonlarını yeniden sıralamak ve puanlamak için Büyük Dil Modeli (LLM) kullandığı Python örneği şöyle:
+Bir seyahat acentesinin, Python'da kullanıcı tercihlerini temel alarak seyahat destinasyonlarını yeniden sıralamak ve puanlamak için Büyük Dil Modeli'ni (LLM) nasıl kullanabileceğine dair bir örnek:
 
-#### Senaryo - Tercihlere Dayalı Seyahat
+#### Senaryo - Tercihlere Göre Seyahat
 
-Bir seyahat acentesi, bir müşteriye tercihleri doğrultusunda en iyi seyahat destinasyonlarını önerilmek istiyor. LLM, destinasyonları yeniden sıralayıp puanlayarak en uygun seçeneklerin sunulmasını sağlar.
+Bir seyahat acentesi, müşterisinin tercihlerine göre en iyi seyahat destinasyonlarını önermek istiyor. LLM, en uygun seçeneklerin sunulmasını sağlamak için destinasyonların yeniden sıralanmasına ve puanlanmasına yardımcı olacaktır.
 
 #### Adımlar:
 
-1. Kullanıcı tercihlerini topla.
-2. Potansiyel seyahat destinasyonları listesini getir.
-3. Kullanıcı tercihlerine göre destinasyonları yeniden sıralamak ve puanlamak için LLM kullan.
+1. Kullanıcı tercihlerini toplayın.
+2. Olası seyahat destinasyonlarının listesini getirin.
+3. Kullanıcı tercihlerini temel alarak destinasyonları yeniden sıralamak ve puanlamak için LLM'yi kullanın.
 
-Önceki örneği Azure OpenAI Hizmetleri kullanacak şekilde güncelleme:
+Önceki örneği Azure OpenAI Hizmetleri'ni kullanacak şekilde şu şekilde güncelleyebilirsiniz:
 
 #### Gereksinimler
 
-1. Bir Azure aboneliğiniz olmalı.
-2. Azure OpenAI kaynağı oluşturup API anahtarınızı almalı.
+1. Bir Azure aboneliğiniz olmalıdır.
+2. Bir Azure OpenAI kaynağı oluşturun ve API anahtarınızı alın.
 
 #### Örnek Python Kodu
 
@@ -568,10 +571,10 @@ class TravelAgent:
         self.destinations = destinations
 
     def get_recommendations(self, preferences, api_key, endpoint):
-        # Azure OpenAI için bir istem oluşturun
+        # Generate a prompt for the Azure OpenAI
         prompt = self.generate_prompt(preferences)
         
-        # İstek için başlıkları ve yükü tanımlayın
+        # Define headers and payload for the request
         headers = {
             'Content-Type': 'application/json',
             'Authorization': f'Bearer {api_key}'
@@ -582,11 +585,11 @@ class TravelAgent:
             "temperature": 0.7
         }
         
-        # Azure OpenAI API'sini çağırarak yeniden sıralanmış ve puanlanmış destinasyonları alın
+        # Call the Azure OpenAI API to get the re-ranked and scored destinations
         response = requests.post(endpoint, headers=headers, json=payload)
         response_data = response.json()
         
-        # Önerileri çıkarın ve döndürün
+        # Extract and return the recommendations
         recommendations = response_data['choices'][0]['text'].strip().split('\n')
         return recommendations
 
@@ -599,7 +602,7 @@ class TravelAgent:
             prompt += f"- {destination['name']}: {destination['description']}\n"
         return prompt
 
-# Örnek kullanım
+# Example usage
 destinations = [
     {"name": "Paris", "description": "City of lights, known for its art, fashion, and culture."},
     {"name": "Tokyo", "description": "Vibrant city, famous for its modernity and traditional temples."},
@@ -618,75 +621,75 @@ for rec in recommendations:
     print(rec)
 ```
 
-#### Kod Açıklaması - Tercih Kitapçısı
+#### Kod Açıklaması - Tercih Seçici
 
-1. **Başlatma**: `TravelAgent` sınıfı, isim ve açıklama gibi özelliklere sahip potansiyel seyahat destinasyonlarından oluşan bir liste ile başlatılır.
+1. **Başlatma**: `TravelAgent` sınıfı, her birinin ad ve açıklama gibi özelliklere sahip olduğu olası seyahat destinasyonlarının listesiyle başlatılır.
 
-2. **Öneri Alma (`get_recommendations` yöntemi)**: Bu yöntem, kullanıcının tercihleri temelinde Azure OpenAI servisi için bir prompt oluşturur ve yeniden sıralanmış ve puanlanmış destinasyonları almak için Azure OpenAI API'sine HTTP POST isteği yapar.
+2. **Önerileri Alma (`get_recommendations` yöntemi)**: Bu yöntem, kullanıcının tercihlerine göre Azure OpenAI hizmeti için bir istem oluşturur ve yeniden sıralanmış, puanlanmış destinasyonları almak üzere Azure OpenAI API'sine bir HTTP POST isteği gönderir.
 
-3. **Prompt Oluşturma (`generate_prompt` yöntemi)**: Kullanıcının tercihleri ve destinasyon listesi içeren bir prompt yapar. Prompt, modeli verilen tercihlere göre destinasyonları yeniden sıralamaya ve puanlamaya yönlendirir.
+3. **İstem Oluşturma (`generate_prompt` yöntemi)**: Bu yöntem, kullanıcının tercihlerini ve destinasyon listesini içeren bir Azure OpenAI istemi oluşturur. İstem, modele sağlanan tercihlere göre destinasyonları yeniden sıralama ve puanlama konusunda rehberlik eder.
 
-4. **API Çağrısı**: `requests` kütüphanesi kullanılarak Azure OpenAI API uç noktasına HTTP POST isteği yapılır. Gelen yanıt, yeniden sıralanmış ve puanlanmış destinasyonları içerir.
+4. **API Çağrısı**: Azure OpenAI API uç noktasına HTTP POST isteği göndermek için `requests` kütüphanesi kullanılır. Yanıt, yeniden sıralanmış ve puanlanmış destinasyonları içerir.
 
-5. **Örnek Kullanım**: Seyahat acentesi, kullanıcı tercihlerini toplar (örneğin, gezilecek yerler ve çeşitli kültürlere ilgi) ve Azure OpenAI servisini kullanarak yeniden sıralanmış ve puanlanmış seyahat önerileri alır.
+5. **Kullanım Örneği**: Seyahat acentesi kullanıcı tercihlerini (ör. gezi görmeye ilgi ve farklı kültürlere merak) toplar ve seyahat destinasyonları için yeniden sıralanmış, puanlanmış öneriler almak üzere Azure OpenAI hizmetini kullanır.
 
-`your_azure_openai_api_key` kısmını gerçek Azure OpenAI API anahtarınızla, `https://your-endpoint.com/...` kısmını Azure OpenAI dağıtımınızın gerçek uç nokta URL'si ile değiştirmeyi unutmayın.
+`your_azure_openai_api_key` yerine gerçek Azure OpenAI API anahtarınızı, `https://your-endpoint.com/...` yerine de Azure OpenAI dağıtımınızın gerçek uç nokta URL'sini yazdığınızdan emin olun.
 
-LLM'yi yeniden sıralama ve puanlama için kullanmak, seyahat acentesinin müşterilere daha kişiselleştirilmiş ve uygun seyahat önerileri sunmasına imkan vererek genel deneyimi artırır.
+Seyahat acentesi, yeniden sıralama ve puanlama için LLM'den yararlanarak müşterilere daha kişiselleştirilmiş ve ilgili seyahat önerileri sunabilir ve genel deneyimlerini iyileştirebilir.
 
-### RAG: Promptlama Tekniği ve Araç
+### RAG: İstem Tekniği mi, Araç mı?
 
-Retrieval-Augmented Generation (RAG), hem bir promptlama tekniği hem de AI ajanlarının geliştirilmesinde bir araç olabilir. İkisi arasındaki farkı anlamak, RAG'i projelerinizde daha etkili kullanmanıza yardımcı olur.
+Getirme Destekli Üretim (RAG), yapay zekâ ajanlarının geliştirilmesinde hem bir istem tekniği hem de bir araç olabilir. Bu ikisi arasındaki farkı anlamak, projelerinizde RAG'den daha etkili biçimde yararlanmanıza yardımcı olabilir.
 
-#### Promptlama Tekniği Olarak RAG
+#### İstem Tekniği Olarak RAG
 
 **Nedir?**
 
-- Bir promptlama tekniği olarak, RAG, büyük bir metin koleksiyonundan veya veritabanından ilgili bilgiyi getirmeyi yönlendirmek için özel sorgular veya promptlar oluşturmayı içerir. Bu bilgi daha sonra yanıt ya da işlem üretmek için kullanılır.
+- Bir istem tekniği olarak RAG, büyük bir derlem veya veritabanından ilgili bilgilerin getirilmesine yön vermek için belirli sorgular veya istemler oluşturmayı içerir. Bu bilgiler daha sonra yanıtlar veya eylemler oluşturmak için kullanılır.
 
 **Nasıl çalışır:**
 
-1. **Prompt Oluşturma**: Göreve ya da kullanıcı girdisine göre iyi yapılandırılmış sorgular veya promptlar hazırlanır.
-2. **Bilgi Getirme**: Promptlar kullanılarak önceden var olan bilgi tabanından ilgili veriler aranır.
-3. **Yanıt Üretme**: Getirilen bilgiler, üretken AI modelleri ile birleştirilip kapsamlı ve tutarlı bir yanıt oluşturulur.
+1. **İstemleri Oluşturun**: Eldeki göreve veya kullanıcının girdisine göre iyi yapılandırılmış istemler ya da sorgular oluşturun.
+2. **Bilgileri Getirin**: Önceden var olan bir bilgi tabanında veya veri kümesinde ilgili verileri aramak için istemleri kullanın.
+3. **Yanıt Oluşturun**: Kapsamlı ve tutarlı bir yanıt üretmek için getirilen bilgileri üretken yapay zekâ modelleriyle birleştirin.
 
 **Seyahat Acentesi Örneği**:
 
 - Kullanıcı Girdisi: "Paris'teki müzeleri ziyaret etmek istiyorum."
-- Prompt: "Paris'teki en iyi müzeleri bul."
-- Getirilen Bilgi: Louvre Müzesi, Musée d'Orsay vb. hakkında detaylar.
-- Üretilen Yanıt: "Paris'teki başlıca müzeler şunlardır: Louvre Müzesi, Musée d'Orsay ve Centre Pompidou."
+- İstem: "Paris'teki en iyi müzeleri bul."
+- Getirilen Bilgiler: Louvre Müzesi, Musée d'Orsay vb. hakkında ayrıntılar.
+- Oluşturulan Yanıt: "İşte Paris'teki en iyi müzelerden bazıları: Louvre Müzesi, Musée d'Orsay ve Centre Pompidou."
 
 #### Araç Olarak RAG
 
 **Nedir?**
 
-- Bir araç olarak, RAG, getirip üretme işlemlerini otomatikleştiren entegre bir sistemdir. Geliştiricilerin her sorgu için manuel promptlar oluşturmadan karmaşık AI işlevlerini uygulamasını kolaylaştırır.
+- Bir araç olarak RAG, getirme ve üretim sürecini otomatikleştiren entegre bir sistemdir; geliştiricilerin her sorgu için elle istem oluşturmasına gerek kalmadan karmaşık yapay zekâ işlevlerini uygulamasını kolaylaştırır.
 
 **Nasıl çalışır:**
 
-1. **Entegrasyon**: RAG, AI ajanının mimarisine gömülür ve getirip üretme görevlerini otomatik olarak yönetir.
-2. **Otomasyon**: Araç, kullanıcı girdisini almaktan nihai yanıtı üretmeye kadar tüm süreci açık promptlar olmadan otomatik yapar.
-3. **Verimlilik**: Getirme ve üretme sürecini hızlandırarak daha hızlı ve doğru yanıt üretimini sağlar.
+1. **Entegrasyon**: RAG'yi yapay zekâ ajanının mimarisine yerleştirerek getirme ve üretim görevlerini otomatik olarak yürütmesini sağlayın.
+2. **Otomasyon**: Araç, her adım için açık istemler gerektirmeden kullanıcı girdisini almaktan son yanıtı oluşturmaya kadar tüm süreci yönetir.
+3. **Verimlilik**: Getirme ve üretim sürecini kolaylaştırarak ajanın performansını artırır ve daha hızlı, daha doğru yanıtlar verilmesini sağlar.
 
 **Seyahat Acentesi Örneği**:
 
 - Kullanıcı Girdisi: "Paris'teki müzeleri ziyaret etmek istiyorum."
-- RAG Aracı: Müze bilgilerini otomatik getirip yanıt oluşturur.
-- Üretilen Yanıt: "Paris'teki başlıca müzeler şunlardır: Louvre Müzesi, Musée d'Orsay ve Centre Pompidou."
+- RAG Aracı: Müzeler hakkındaki bilgileri otomatik olarak getirir ve bir yanıt oluşturur.
+- Oluşturulan Yanıt: "İşte Paris'teki en iyi müzelerden bazıları: Louvre Müzesi, Musée d'Orsay ve Centre Pompidou."
 
 ### Karşılaştırma
 
-| Özellik                | Promptlama Tekniği                                        | Araç                                                    |
-|------------------------|----------------------------------------------------------|---------------------------------------------------------|
-| **Manuel vs Otomatik** | Her sorgu için manuel prompt oluşturma.                  | Getirme ve üretme işlemi otomatik.                       |
-| **Kontrol**            | Getirme süreci üzerinde daha fazla kontrol sağlar.      | Getirme ve üretme sürecini otomatikleştirir.            |
-| **Esneklik**           | Özel ihtiyaçlara göre uyarlanabilir promptlar sunar.     | Büyük ölçekli uygulamalar için daha verimli.             |
-| **Karmaşıklık**        | Prompt hazırlama ve ayar gerektirir.                      | AI ajanı mimarisine kolayca entegre edilir.              |
+| Boyut                  | İstem Tekniği                                             | Araç                                                  |
+|------------------------|-------------------------------------------------------------|-------------------------------------------------------|
+| **Elle ve Otomatik**   | Her sorgu için istemlerin elle oluşturulması.               | Getirme ve üretim için otomatik süreç.                 |
+| **Denetim**            | Getirme süreci üzerinde daha fazla denetim sağlar.           | Getirme ve üretim süreçlerini kolaylaştırır ve otomatikleştirir.|
+| **Esneklik**           | Belirli ihtiyaçlara göre özelleştirilmiş istemlere olanak tanır. | Büyük ölçekli uygulamalar için daha verimlidir.        |
+| **Karmaşıklık**        | İstemlerin oluşturulmasını ve ayarlanmasını gerektirir.      | Yapay zekâ ajanının mimarisine entegre edilmesi daha kolaydır. |
 
-### Pratik Örnekler
+### Uygulamalı Örnekler
 
-**Promptlama Tekniği Örneği:**
+**İstem Tekniği Örneği:**
 
 ```python
 def search_museums_in_paris():
@@ -715,32 +718,32 @@ museums = travel_agent.get_museums_in_paris()
 print("Top Museums in Paris:", museums)
 ```
 
-### Alakalı Olmanın Değerlendirilmesi
+### İlgililiği Değerlendirme
 
-Alakalı olmanın değerlendirilmesi, AI ajanlarının performansında kritik bir unsurdur. Bu, ajanın getirdiği ve oluşturduğu bilgilerin kullanıcı için uygun, doğru ve faydalı olmasını sağlar. AI ajanlarında alakalı olmanın nasıl değerlendirileceğini, pratik örnekler ve tekniklerle inceleyelim.
+İlgililiği değerlendirmek, yapay zekâ ajanı performansının önemli bir unsurudur. Ajanın getirdiği ve oluşturduğu bilgilerin kullanıcı için uygun, doğru ve yararlı olmasını sağlar. Uygulamalı örnekler ve teknikler de dâhil olmak üzere, yapay zekâ ajanlarında ilgililiğin nasıl değerlendirileceğini inceleyelim.
 
-#### Alakalı Olmanın Değerlendirilmesinde Anahtar Kavramlar
+#### İlgililiği Değerlendirmedeki Temel Kavramlar
 
 1. **Bağlam Farkındalığı**:
-   - Ajan, kullanıcının sorgusunun bağlamını anlamalı ve ona uygun bilgi getirmeli ve üretmelidir.
-   - Örnek: Kullanıcı "Paris'teki en iyi restoranlar" dediğinde, aşçılık türü ve bütçe gibi kullanıcı tercihlerini dikkate almalı.
+   - Ajanın, ilgili bilgileri getirmek ve oluşturmak için kullanıcının sorgusunun bağlamını anlaması gerekir.
+   - Örnek: Kullanıcı "Paris'teki en iyi restoranlar" diye sorarsa ajan, mutfak türü ve bütçe gibi kullanıcının tercihlerini göz önünde bulundurmalıdır.
 
 2. **Doğruluk**:
-   - Sağlanan bilgi gerçeklere uygun ve güncel olmalıdır.
-   - Örnek: Güncel açık restoranları ve iyi yorumları önerirken, kapanmış ya da eski seçeneklerden kaçınmak.
+   - Ajanın sunduğu bilgiler olgusal açıdan doğru ve güncel olmalıdır.
+   - Örnek: Eski veya kapalı seçenekler yerine şu anda açık olan ve iyi değerlendirmelere sahip restoranları önermek.
 
-3. **Kullanıcı Niyeti**:
-   - Ajan, kullanıcının sorgusundaki niyeti çıkarabilmelidir.
-   - Örnek: "Bütçe dostu oteller" diyen kullanıcı için uygun fiyatlı alternatifleri önceliklendirmek.
+3. **Kullanıcı Amacı**:
+   - Ajan, en ilgili bilgileri sunmak için kullanıcının sorgusunun ardındaki amacı çıkarsamalıdır.
+   - Örnek: Kullanıcı "uygun fiyatlı oteller" diye sorarsa ajan, uygun fiyatlı seçeneklere öncelik vermelidir.
 
 4. **Geri Bildirim Döngüsü**:
-   - Sürekli kullanıcı geri bildirimi toplayıp analiz ederek değerlendirme sürecini iyileştirmek.
-   - Örnek: Önceki önerilere verilen kullanıcı puanlarını ve yorumlarını yeni yanıtların geliştirilmesinde kullanmak.
+   - Kullanıcı geri bildirimlerini sürekli toplamak ve analiz etmek, ajanın ilgililik değerlendirme sürecini iyileştirmesine yardımcı olur.
+   - Örnek: Gelecekteki yanıtları iyileştirmek için önceki önerilere ilişkin kullanıcı puanlarını ve geri bildirimlerini dâhil etmek.
 
-#### Alakalı Olmanın Değerlendirilmesi için Pratik Teknikler
+#### İlgililiği Değerlendirmeye Yönelik Uygulamalı Teknikler
 
-1. **Uygunluk Puanlaması**:
-   - Her getirilen öğeye, kullanıcının sorgusu ve tercihleri ile ne kadar iyi eşleştiğine göre bir uygunluk puanı verilir.
+1. **İlgililik Puanlaması**:
+   - Her getirilen öğeye, kullanıcının sorgusu ve tercihleriyle ne kadar iyi eşleştiğine göre bir ilgililik puanı atayın.
    - Örnek:
 
      ```python
@@ -756,28 +759,28 @@ Alakalı olmanın değerlendirilmesi, AI ajanlarının performansında kritik bi
      ```
 
 2. **Filtreleme ve Sıralama**:
-   - İlgisiz öğeler filtrelenir ve kalanlar uygunluk puanlarına göre sıralanır.
+   - İlgisiz öğeleri filtreleyin ve kalanları ilgililik puanlarına göre sıralayın.
    - Örnek:
 
      ```python
      def filter_and_rank(items, query):
          ranked_items = sorted(items, key=lambda item: relevance_score(item, query), reverse=True)
-         return ranked_items[:10]  # En alakalı ilk 10 öğeyi döndür
+         return ranked_items[:10]  # Return top 10 relevant items
      ```
 
 3. **Doğal Dil İşleme (NLP)**:
-   - Kullanıcının sorgusunu anlamak ve alakalı bilgiyi getirmek için NLP teknikleri kullanılır.
+   - Kullanıcının sorgusunu anlamak ve ilgili bilgileri getirmek için NLP tekniklerini kullanın.
    - Örnek:
 
      ```python
      def process_query(query):
-         # Kullanıcının sorgusundan ana bilgileri çıkarmak için NLP kullanın
+         # Use NLP to extract key information from the user's query
          processed_query = nlp(query)
          return processed_query
      ```
 
-4. **Kullanıcı Geri Bildirim Entegrasyonu**:
-   - Sunulan önerilerle ilgili kullanıcı geri bildirimleri toplanıp, gelecekteki uygunluk değerlendirmelerini ayarlamak için kullanılır.
+4. **Kullanıcı Geri Bildirimini Entegre Etme**:
+   - Sunulan önerilere ilişkin kullanıcı geri bildirimlerini toplayın ve gelecekteki ilgililik değerlendirmelerini ayarlamak için kullanın.
    - Örnek:
 
      ```python
@@ -790,9 +793,9 @@ Alakalı olmanın değerlendirilmesi, AI ajanlarının performansında kritik bi
          return items
      ```
 
-#### Örnek: Seyahat Acentesinde Alakalı Olmanın Değerlendirilmesi
+#### Örnek: Seyahat Acentesindeki İlgililiği Değerlendirme
 
-Seyahat Acentesi'nin seyahat önerilerinin uygunluğunu nasıl değerlendirebileceğine dair pratik örnek:
+Travel Agent'ın seyahat önerilerinin ilgililiğini nasıl değerlendirebileceğine dair uygulamalı bir örnek:
 
 ```python
 class Travel_Agent:
@@ -817,7 +820,7 @@ class Travel_Agent:
 
     def filter_and_rank(self, items, query):
         ranked_items = sorted(items, key=lambda item: self.relevance_score(item, query), reverse=True)
-        return ranked_items[:10]  # İlk 10 ilgili öğeyi döndür
+        return ranked_items[:10]  # Return top 10 relevant items
 
     def relevance_score(self, item, query):
         score = 0
@@ -837,7 +840,7 @@ class Travel_Agent:
                 item['relevance'] -= 1
         return items
 
-# Örnek kullanım
+# Example usage
 travel_agent = Travel_Agent()
 preferences = {
     "destination": "Paris",
@@ -853,32 +856,32 @@ updated_items = travel_agent.adjust_based_on_feedback(feedback, itinerary['hotel
 print("Updated Itinerary with Feedback:", updated_items)
 ```
 
-### Niyetle Arama
+### Amaca Göre Arama
 
-Niyetle arama, kullanıcının sorgusunun altında yatan amaç veya hedefi anlamak ve yorumlayarak en alakalı ve faydalı bilgiyi getirmek ve üretmeyi ifade eder. Bu yaklaşım, anahtar kelime eşleşmesinin ötesine geçip kullanıcının gerçek ihtiyaç ve bağlamını kavrar.
+Amaca göre arama, en ilgili ve yararlı bilgileri getirmek ve oluşturmak için kullanıcının sorgusunun ardındaki temel amacı veya hedefi anlamayı ve yorumlamayı içerir. Bu yaklaşım, anahtar sözcükleri eşleştirmenin ötesine geçer ve kullanıcının gerçek ihtiyaçlarını ve bağlamını kavramaya odaklanır.
 
-#### Niyetle Aramada Anahtar Kavramlar
+#### Amaca Göre Aramadaki Temel Kavramlar
 
-1. **Kullanıcı Niyetini Anlama**:
-   - Kullanıcı niyeti üç ana kategoriye ayrılabilir: bilgi edinme, gezinme ve işlem yapma.
-     - **Bilgi Edinme Niyeti**: Kullanıcı bir konu hakkında bilgi arar (örn. "Paris'teki en iyi müzeler nelerdir?").
-     - **Gezinme Niyeti**: Kullanıcı belirli bir web sitesi veya sayfaya gitmek ister (örn. "Louvre Müzesi resmi web sitesi").
-     - **İşlem Niyeti**: Kullanıcı işlem yapmayı hedefler, örneğin uçak bileti rezervasyonu veya satın alma (örn. "Parise uçak bileti rezervasyonu").
+1. **Kullanıcı Amacını Anlama**:
+   - Kullanıcı amacı üç ana türe ayrılabilir: bilgi edinme, gezinme ve işlem yapma.
+     - **Bilgi Edinme Amacı**: Kullanıcı bir konu hakkında bilgi arar (ör. "Paris'teki en iyi müzeler hangileri?").
+     - **Gezinme Amacı**: Kullanıcı belirli bir web sitesine veya sayfaya gitmek ister (ör. "Louvre Müzesi resmî web sitesi").
+     - **İşlem Yapma Amacı**: Kullanıcı, uçak bileti ayırtmak veya alışveriş yapmak gibi bir işlem gerçekleştirmeyi hedefler (ör. "Paris'e uçak bileti ayırt").
 
 2. **Bağlam Farkındalığı**:
-   - Kullanıcının sorgusunun bağlamını analiz etmek, niyetini doğru belirlemede yardımcı olur. Önceki etkileşimler, kullanıcı tercihleri ve mevcut sorgunun ayrıntıları dikkate alınır.
+   - Kullanıcının sorgusunun bağlamını analiz etmek, amacını doğru belirlemeye yardımcı olur. Buna önceki etkileşimleri, kullanıcı tercihlerini ve mevcut sorgunun belirli ayrıntılarını göz önünde bulundurmak da dâhildir.
 
 3. **Doğal Dil İşleme (NLP)**:
-   - Kullanıcıların doğal dilde verdiği sorguları anlamak ve yorumlamak için NLP teknikleri kullanılır. Bu, varlık tanıma, duygu analizi ve sorgu ayrıştırma gibi görevleri içerir.
+   - Kullanıcıların doğal dilde ilettiği sorguları anlamak ve yorumlamak için NLP tekniklerinden yararlanılır. Buna varlık tanıma, duygu analizi ve sorgu ayrıştırma gibi görevler dâhildir.
 
 4. **Kişiselleştirme**:
-   - Kullanıcının geçmişi, tercihleri ve geri bildirimlerine göre arama sonuçlarının kişiselleştirilmesi, getirilen bilgi ilgiliğini artırır.
+   - Arama sonuçlarının kullanıcının geçmişine, tercihlerine ve geri bildirimlerine göre kişiselleştirilmesi, getirilen bilgilerin ilgililiğini artırır.
 
-#### Pratik Örnek: Seyahat Acentesinde Niyetle Arama
+#### Uygulamalı Örnek: Seyahat Acentesinde Amaca Göre Arama
 
-Seyahat Acentesini örnek alarak niyetle aramanın nasıl uygulanacağını görelim.
+Amaca göre aramanın nasıl uygulanabileceğini görmek için Travel Agent'ı örnek alalım.
 
-1. **Kullanıcı Tercihlerini Toplama**
+1. **Kullanıcı Tercihlerinin Toplanması**
 
    ```python
    class Travel_Agent:
@@ -889,7 +892,7 @@ Seyahat Acentesini örnek alarak niyetle aramanın nasıl uygulanacağını gör
            self.user_preferences = preferences
    ```
 
-2. **Kullanıcı Niyetini Anlama**
+2. **Kullanıcı Niyetinin Anlaşılması**
 
    ```python
    def identify_intent(query):
@@ -902,9 +905,10 @@ Seyahat Acentesini örnek alarak niyetle aramanın nasıl uygulanacağını gör
    ```
 
 3. **Bağlam Farkındalığı**
+
    ```python
    def analyze_context(query, user_history):
-       # Bağlamı anlamak için mevcut sorguyu kullanıcı geçmişiyle birleştiriniz
+       # Combine current query with user history to understand context
        context = {
            "current_query": query,
            "user_history": user_history
@@ -912,7 +916,7 @@ Seyahat Acentesini örnek alarak niyetle aramanın nasıl uygulanacağını gör
        return context
    ```
 
-4. **Sonuçları Ara ve Kişiselleştir**
+4. **Sonuçları Arama ve Kişiselleştirme**
 
    ```python
    def search_with_intent(query, preferences, user_history):
@@ -928,27 +932,27 @@ Seyahat Acentesini örnek alarak niyetle aramanın nasıl uygulanacağını gör
        return personalized_results
 
    def search_information(query, preferences):
-       # Bilgilendirici niyet için örnek arama mantığı
+       # Example search logic for informational intent
        results = search_web(f"best {preferences['interests']} in {preferences['destination']}")
        return results
 
    def search_navigation(query):
-       # Yönlendirici niyet için örnek arama mantığı
+       # Example search logic for navigational intent
        results = search_web(query)
        return results
 
    def search_transaction(query, preferences):
-       # İşlemsel niyet için örnek arama mantığı
+       # Example search logic for transactional intent
        results = search_web(f"book {query} to {preferences['destination']}")
        return results
 
    def personalize_results(results, user_history):
-       # Örnek kişiselleştirme mantığı
+       # Example personalization logic
        personalized = [result for result in results if result not in user_history]
-       return personalized[:10]  # İlk 10 kişiselleştirilmiş sonucu döndürür
+       return personalized[:10]  # Return top 10 personalized results
    ```
 
-5. **Örnek Kullanım**
+5. **Kullanım Örneği**
 
    ```python
    travel_agent = Travel_Agent()
@@ -965,48 +969,48 @@ Seyahat Acentesini örnek alarak niyetle aramanın nasıl uygulanacağını gör
 
 ---
 
-## 4. Araç Olarak Kod Üretimi
+## 4. Bir Araç Olarak Kod Üretme
 
-Kod üreten ajanlar, karmaşık problemleri çözmek ve görevleri otomatikleştirmek için kod yazmak ve çalıştırmak üzere yapay zeka modellerini kullanır.
+Kod üreten ajanlar, karmaşık sorunları çözmek ve görevleri otomatikleştirmek için kod yazıp çalıştıran yapay zekâ modelleri kullanır.
 
 ### Kod Üreten Ajanlar
 
-Kod üreten ajanlar, kod yazmak ve çalıştırmak için üretken yapay zeka modellerini kullanır. Bu ajanlar, çeşitli programlama dillerinde kod üreterek ve çalıştırarak karmaşık problemleri çözebilir, görevleri otomatikleştirebilir ve değerli içgörüler sağlayabilir.
+Kod üreten ajanlar, kod yazıp çalıştırmak için üretken yapay zekâ modelleri kullanır. Bu ajanlar, çeşitli programlama dillerinde kod üreterek ve çalıştırarak karmaşık sorunları çözebilir, görevleri otomatikleştirebilir ve değerli içgörüler sağlayabilir.
 
 #### Pratik Uygulamalar
 
-1. **Otomatik Kod Üretimi**: Veri analizi, web kazıma veya makine öğrenimi gibi belirli görevler için kod parçacıkları üretmek.
-2. **SQL’i RAG Olarak Kullanma**: Veritabanlarından veri almak ve manipüle etmek için SQL sorguları kullanmak.
-3. **Problem Çözme**: Algoritmaları optimize etmek veya verileri analiz etmek gibi belirli problemleri çözmek için kod oluşturmak ve çalıştırmak.
+1. **Otomatik Kod Üretimi**: Veri analizi, web'den veri kazıma veya makine öğrenimi gibi belirli görevler için kod parçacıkları üretme.
+2. **RAG Olarak SQL**: Veritabanlarından veri almak ve üzerinde işlem yapmak için SQL sorguları kullanma.
+3. **Problem Çözme**: Algoritmaları optimize etmek veya verileri analiz etmek gibi belirli sorunları çözmek için kod oluşturma ve çalıştırma.
 
 #### Örnek: Veri Analizi için Kod Üreten Ajan
 
-Bir kod üreten ajan tasarladığınızı hayal edin. İşte nasıl çalışabileceği:
+Bir kod üreten ajan tasarladığınızı düşünün. Şöyle çalışabilir:
 
-1. **Görev**: Bir veri setini analiz ederek eğilimleri ve desenleri tespit etmek.
+1. **Görev**: Eğilimleri ve örüntüleri belirlemek için bir veri kümesini analiz etme.
 2. **Adımlar**:
-   - Veri setini bir veri analizi aracına yükle.
-   - Veriyi filtrelemek ve toplamak için SQL sorguları üret.
-   - Sorguları çalıştır ve sonuçları al.
-   - Sonuçları kullanarak görselleştirmeler ve içgörüler oluştur.
-3. **Gerekli Kaynaklar**: Veri setine erişim, veri analizi araçları ve SQL yetenekleri.
-4. **Deneyim**: Geçmiş analiz sonuçlarını kullanarak gelecekteki analizlerin doğruluğunu ve alaka düzeyini artır.
+   - Veri kümesini bir veri analizi aracına yükleme.
+   - Verileri filtrelemek ve toplulaştırmak için SQL sorguları üretme.
+   - Sorguları çalıştırma ve sonuçları alma.
+   - Görselleştirmeler ve içgörüler oluşturmak için sonuçları kullanma.
+3. **Gerekli Kaynaklar**: Veri kümesine, veri analizi araçlarına ve SQL özelliklerine erişim.
+4. **Deneyim**: Gelecekteki analizlerin doğruluğunu ve uygunluğunu artırmak için geçmiş analiz sonuçlarını kullanma.
 
 ### Örnek: Seyahat Acentesi için Kod Üreten Ajan
 
-Bu örnekte, kullanıcılara seyahat planlamalarında yardımcı olmak için kod üreten ve çalıştıran bir ajan olan Seyahat Acentesi’ni tasarlayacağız. Bu ajan, seyahat seçeneklerini getirme, sonuçları filtreleme ve üretken yapay zeka kullanarak bir güzergah derleme gibi görevleri ele alabilir.
+Bu örnekte, kullanıcıların seyahatlerini planlamalarına yardımcı olmak için kod üretip çalıştıran Travel Agent adlı bir kod üreten ajan tasarlayacağız. Bu ajan, üretken yapay zekâyı kullanarak seyahat seçeneklerini getirme, sonuçları filtreleme ve bir gezi planı oluşturma gibi görevleri yerine getirebilir.
 
-#### Kod Üreten Ajanın Genel Görünümü
+#### Kod Üreten Ajanın Genel Bakışı
 
-1. **Kullanıcı Tercihlerini Toplama**: Gidecekleri yer, seyahat tarihleri, bütçe ve ilgi alanları gibi kullanıcı girdilerini toplar.
-2. **Veri Getirmek İçin Kod Üretme**: Uçuşlar, oteller ve gezilecek yerler hakkında veri almak için kod parçacıkları oluşturur.
-3. **Üretilen Kodu Çalıştırma**: Gerçek zamanlı bilgileri almak için oluşturulan kodu çalıştırır.
-4. **Güzergah Üretme**: Alınan verileri kişiselleştirilmiş bir seyahat planına derler.
-5. **Geribildirme Üzerinden Ayarlama**: Kullanıcı geribildirimlerini alır ve gerekirse sonuçları iyileştirmek için kodu yeniden üretir.
+1. **Kullanıcı Tercihlerinin Toplanması**: Varış noktası, seyahat tarihleri, bütçe ve ilgi alanları gibi kullanıcı girdilerini toplar.
+2. **Verileri Getirmek için Kod Üretme**: Uçuşlar, oteller ve turistik yerler hakkındaki verileri almak için kod parçacıkları üretir.
+3. **Üretilen Kodu Çalıştırma**: Gerçek zamanlı bilgileri almak için üretilen kodu çalıştırır.
+4. **Gezi Planı Oluşturma**: Getirilen verileri kişiselleştirilmiş bir seyahat planında bir araya getirir.
+5. **Geri Bildirime Göre Ayarlama**: Kullanıcı geri bildirimini alır ve sonuçları iyileştirmek için gerekirse kodu yeniden üretir.
 
 #### Adım Adım Uygulama
 
-1. **Kullanıcı Tercihlerini Toplama**
+1. **Kullanıcı Tercihlerinin Toplanması**
 
    ```python
    class Travel_Agent:
@@ -1017,11 +1021,11 @@ Bu örnekte, kullanıcılara seyahat planlamalarında yardımcı olmak için kod
            self.user_preferences = preferences
    ```
 
-2. **Veri Getirmek İçin Kod Üretme**
+2. **Verileri Getirmek için Kod Üretme**
 
    ```python
    def generate_code_to_fetch_data(preferences):
-       # Örnek: Kullanıcı tercihlerine göre uçuş aramak için kod oluştur
+       # Example: Generate code to search for flights based on user preferences
        code = f"""
        def search_flights():
            import requests
@@ -1031,7 +1035,7 @@ Bu örnekte, kullanıcılara seyahat planlamalarında yardımcı olmak için kod
        return code
 
    def generate_code_to_fetch_hotels(preferences):
-       # Örnek: Otel aramak için kod oluştur
+       # Example: Generate code to search for hotels
        code = f"""
        def search_hotels():
            import requests
@@ -1045,7 +1049,7 @@ Bu örnekte, kullanıcılara seyahat planlamalarında yardımcı olmak için kod
 
    ```python
    def execute_code(code):
-       # Oluşturulan kodu exec ile çalıştırın
+       # Execute the generated code using exec
        exec(code)
        result = locals()
        return result
@@ -1069,7 +1073,7 @@ Bu örnekte, kullanıcılara seyahat planlamalarında yardımcı olmak için kod
    print("Hotel Options:", hotels)
    ```
 
-4. **Güzergah Üretme**
+4. **Gezi Planı Oluşturma**
 
    ```python
    def generate_itinerary(flights, hotels, attractions):
@@ -1085,11 +1089,11 @@ Bu örnekte, kullanıcılara seyahat planlamalarında yardımcı olmak için kod
    print("Suggested Itinerary:", itinerary)
    ```
 
-5. **Geribildirme Üzerinden Ayarlama**
+5. **Geri Bildirime Göre Ayarlama**
 
    ```python
    def adjust_based_on_feedback(feedback, preferences):
-       # Kullanıcı geri bildirimlerine göre tercihleri ayarla
+       # Adjust preferences based on user feedback
        if "liked" in feedback:
            preferences["favorites"] = feedback["liked"]
        if "disliked" in feedback:
@@ -1099,7 +1103,7 @@ Bu örnekte, kullanıcılara seyahat planlamalarında yardımcı olmak için kod
    feedback = {"liked": ["Louvre Museum"], "disliked": ["Eiffel Tower (too crowded)"]}
    updated_preferences = adjust_based_on_feedback(feedback, preferences)
    
-   # Güncellenmiş tercihlerle kodu yeniden oluştur ve çalıştır
+   # Regenerate and execute code with updated preferences
    updated_flight_code = generate_code_to_fetch_data(updated_preferences)
    updated_hotel_code = generate_code_to_fetch_hotels(updated_preferences)
    
@@ -1110,33 +1114,33 @@ Bu örnekte, kullanıcılara seyahat planlamalarında yardımcı olmak için kod
    print("Updated Itinerary:", updated_itinerary)
    ```
 
-### Çevresel farkındalık ve muhakeme kullanımı
+### Çevresel farkındalıktan ve akıl yürütmeden yararlanma
 
-Tablonun şemasına dayalı olarak sorgu üretim süreci çevresel farkındalık ve muhakeme kullanılarak geliştirilebilir.
+Tablo şemasını temel almak, çevresel farkındalıktan ve akıl yürütmeden yararlanarak sorgu oluşturma sürecini gerçekten iyileştirebilir.
 
-İşte bunun nasıl yapılabileceğine dair bir örnek:
+Bunun nasıl yapılabileceğine dair bir örnek:
 
-1. **Şemayı Anlamak**: Sistem, tablonun şemasını anlayacak ve bu bilgiyi sorgu üretimini temellendirmek için kullanacak.
-2. **Geribildirme Üzerinden Ayarlama**: Sistem, kullanıcı tercihlerini geribildirme ışığında ayarlayacak ve güncellenmesi gereken şema alanları hakkında muhakeme yürütecek.
-3. **Sorgu Üretimi ve Çalıştırma**: Sistem, yeni tercihlere dayalı olarak güncellenmiş uçuş ve otel verilerini almak için sorgular oluşturacak ve çalıştıracak.
+1. **Şemayı Anlama**: Sistem tablonun şemasını anlar ve bu bilgiyi sorgu oluşturma sürecini temellendirmek için kullanır.
+2. **Geri Bildirime Göre Ayarlama**: Sistem, geri bildirime göre kullanıcı tercihlerini ayarlar ve şemadaki hangi alanların güncellenmesi gerektiği konusunda akıl yürütür.
+3. **Sorguları Oluşturma ve Çalıştırma**: Sistem, yeni tercihlere göre güncellenmiş uçuş ve otel verilerini getirmek için sorgular oluşturup çalıştırır.
 
-İşte bu kavramları içeren güncellenmiş bir Python kod örneği:
+Bu kavramları içeren güncellenmiş bir Python kodu örneği:
 
 ```python
 def adjust_based_on_feedback(feedback, preferences, schema):
-    # Kullanıcı geri bildirimlerine göre tercihleri ayarla
+    # Adjust preferences based on user feedback
     if "liked" in feedback:
         preferences["favorites"] = feedback["liked"]
     if "disliked" in feedback:
         preferences["avoid"] = feedback["disliked"]
-    # Diğer ilgili tercihleri ayarlamak için şemaya dayalı akıl yürütme
+    # Reasoning based on schema to adjust other related preferences
     for field in schema:
         if field in preferences:
             preferences[field] = adjust_based_on_environment(feedback, field, schema)
     return preferences
 
 def adjust_based_on_environment(feedback, field, schema):
-    # Şema ve geri bildirimlere göre tercihleri ayarlamak için özel mantık
+    # Custom logic to adjust preferences based on schema and feedback
     if field in feedback["liked"]:
         return schema[field]["positive_adjustment"]
     elif field in feedback["disliked"]:
@@ -1144,33 +1148,33 @@ def adjust_based_on_environment(feedback, field, schema):
     return schema[field]["default"]
 
 def generate_code_to_fetch_data(preferences):
-    # Güncellenen tercihlere göre uçuş verilerini almak için kod oluştur
+    # Generate code to fetch flight data based on updated preferences
     return f"fetch_flights(preferences={preferences})"
 
 def generate_code_to_fetch_hotels(preferences):
-    # Güncellenen tercihlere göre otel verilerini almak için kod oluştur
+    # Generate code to fetch hotel data based on updated preferences
     return f"fetch_hotels(preferences={preferences})"
 
 def execute_code(code):
-    # Kodun yürütülmesini simüle et ve sahte veri döndür
+    # Simulate execution of code and return mock data
     return {"data": f"Executed: {code}"}
 
 def generate_itinerary(flights, hotels, attractions):
-    # Uçuşlar, oteller ve turistik yerler bazında gezi planı oluştur
+    # Generate itinerary based on flights, hotels, and attractions
     return {"flights": flights, "hotels": hotels, "attractions": attractions}
 
-# Örnek şema
+# Example schema
 schema = {
     "favorites": {"positive_adjustment": "increase", "negative_adjustment": "decrease", "default": "neutral"},
     "avoid": {"positive_adjustment": "decrease", "negative_adjustment": "increase", "default": "neutral"}
 }
 
-# Örnek kullanım
+# Example usage
 preferences = {"favorites": "sightseeing", "avoid": "crowded places"}
 feedback = {"liked": ["Louvre Museum"], "disliked": ["Eiffel Tower (too crowded)"]}
 updated_preferences = adjust_based_on_feedback(feedback, preferences, schema)
 
-# Güncellenen tercihlerle kodu yeniden oluştur ve çalıştır
+# Regenerate and execute code with updated preferences
 updated_flight_code = generate_code_to_fetch_data(updated_preferences)
 updated_hotel_code = generate_code_to_fetch_hotels(updated_preferences)
 
@@ -1181,55 +1185,55 @@ updated_itinerary = generate_itinerary(updated_flights, updated_hotels, feedback
 print("Updated Itinerary:", updated_itinerary)
 ```
 
-#### Açıklama - Geribildirmeye Dayalı Rezervasyon
+#### Açıklama - Geri Bildirime Göre Rezervasyon
 
-1. **Şema Farkındalığı**: `schema` sözlüğü, tercihlerin geribildirme temelinde nasıl ayarlanması gerektiğini tanımlar. İçinde `favorites` ve `avoid` gibi alanlar ve karşılık gelen ayarlamalar vardır.
-2. **Tercihleri Ayarlama (`adjust_based_on_feedback` metodu)**: Bu metod, kullanıcı geribildirmesine ve şemaya göre tercihleri ayarlar.
-3. **Çevre Bazlı Ayarlamalar (`adjust_based_on_environment` metodu)**: Bu metod, şema ve geribildirmeye dayalı olarak ayarlamaları özelleştirir.
-4. **Sorgu Üretimi ve Çalıştırma**: Sistem, ayarlanmış tercihlere dayanarak güncellenmiş uçuş ve otel verilerini almak için kod üretir ve bu sorguların çalıştırılmasını simüle eder.
-5. **Güzergah Üretme**: Sistem, yeni uçuş, otel ve gezi verilerine dayalı güncellenmiş bir güzergah oluşturur.
+1. **Şema Farkındalığı**: `schema` sözlüğü, geri bildirime göre tercihlerin nasıl ayarlanması gerektiğini tanımlar. İlgili ayarlamalarla birlikte `favorites` ve `avoid` gibi alanları içerir.
+2. **Tercihleri Ayarlama (`adjust_based_on_feedback` yöntemi)**: Bu yöntem, kullanıcı geri bildirimine ve şemaya göre tercihleri ayarlar.
+3. **Ortam Temelli Ayarlamalar (`adjust_based_on_environment` yöntemi)**: Bu yöntem, ayarlamaları şemaya ve geri bildirime göre özelleştirir.
+4. **Sorguları Oluşturma ve Çalıştırma**: Sistem, ayarlanmış tercihlere göre güncellenmiş uçuş ve otel verilerini getirmek için kod üretir ve bu sorguların çalıştırılmasını simüle eder.
+5. **Gezi Planı Oluşturma**: Sistem, yeni uçuş, otel ve turistik yer verilerine göre güncellenmiş bir gezi planı oluşturur.
 
-Sistemi çevresel farkındalıklı hale getirip şemaya göre muhakeme yaptırarak daha doğru ve ilgili sorgular üretebilir, böylece daha iyi seyahat önerileri ve daha kişiselleştirilmiş kullanıcı deneyimi sunabilir.
+Sistemi ortam farkındalığına sahip hâle getirip şemaya göre akıl yürüterek daha doğru ve uygun sorgular oluşturabilir, böylece daha iyi seyahat önerileri ve daha kişiselleştirilmiş bir kullanıcı deneyimi sunabilirsiniz.
 
-### SQL’in Retrieval-Augmented Generation (RAG) Tekniği Olarak Kullanımı
+### SQL'i Getirimle Artırılmış Üretim (RAG) Tekniği Olarak Kullanma
 
-SQL (Yapılandırılmış Sorgu Dili), veritabanlarıyla etkileşimde kullanılan güçlü bir araçtır. Retrieval-Augmented Generation (RAG) yaklaşımının parçası olarak kullanıldığında, SQL veritabanlarından ilgili verileri alarak yapay zeka ajanlarının yanıtları veya işlemleri oluşturmasına olanak tanır. Seyahat Acentesi bağlamında SQL’in RAG tekniği olarak nasıl kullanılacağına bakalım.
+SQL (Yapılandırılmış Sorgu Dili), veritabanlarıyla etkileşim kurmak için güçlü bir araçtır. Getirimle Artırılmış Üretim (RAG) yaklaşımının bir parçası olarak kullanıldığında SQL, yapay zekâ ajanlarında yanıtlar veya eylemler oluşturmak ve bunlara bilgi sağlamak amacıyla veritabanlarından ilgili verileri getirebilir. Travel Agent bağlamında SQL'in bir RAG tekniği olarak nasıl kullanılabileceğini inceleyelim.
 
 #### Temel Kavramlar
 
-1. **Veritabanı Etkileşimi**:
-   - SQL, veritabanlarını sorgulamak, ilgili bilgileri almak ve veriyi manipüle etmek için kullanılır.
-   - Örnek: Seyahat veritabanından uçuş detayları, otel bilgileri ve gezilecek yerleri getirmek.
+1. **Veritabanıyla Etkileşim**:
+   - SQL, veritabanlarını sorgulamak, ilgili bilgileri almak ve veriler üzerinde işlem yapmak için kullanılır.
+   - Örnek: Bir seyahat veritabanından uçuş ayrıntılarını, otel bilgilerini ve turistik yerleri getirme.
 
 2. **RAG ile Entegrasyon**:
-   - SQL sorguları kullanıcı girdisi ve tercihlerine göre oluşturulur.
-   - Alınan veriler kişiselleştirilmiş öneriler veya işlemler oluşturmak için kullanılır.
+   - SQL sorguları, kullanıcı girdisi ve tercihlerine göre oluşturulur.
+   - Getirilen veriler daha sonra kişiselleştirilmiş öneriler veya eylemler oluşturmak için kullanılır.
 
-3. **Dinamik Sorgu Üretimi**:
-   - Yapay zeka ajanı, bağlama ve kullanıcı ihtiyacına göre dinamik SQL sorguları oluşturur.
-   - Örnek: Bütçe, tarihler ve ilgi alanlarına göre sonuçları filtrelemek için SQL sorgularını özelleştirme.
+3. **Dinamik Sorgu Oluşturma**:
+   - Yapay zekâ ajanı, bağlama ve kullanıcı ihtiyaçlarına göre dinamik SQL sorguları oluşturur.
+   - Örnek: Sonuçları bütçeye, tarihlere ve ilgi alanlarına göre filtrelemek için SQL sorgularını özelleştirme.
 
 #### Uygulamalar
 
-- **Otomatik Kod Üretimi**: Belirli görevler için kod parçacıkları üretmek.
-- **SQL’i RAG Olarak Kullanma**: Veri manipülasyonu için SQL sorguları oluşturmak.
-- **Problem Çözme**: Problemleri çözmek için kod oluşturup çalıştırmak.
+- **Otomatik Kod Üretimi**: Belirli görevler için kod parçacıkları üretme.
+- **RAG Olarak SQL**: Veriler üzerinde işlem yapmak için SQL sorguları kullanma.
+- **Problem Çözme**: Sorunları çözmek için kod oluşturma ve çalıştırma.
 
 **Örnek**:
-Bir veri analizi ajanı:
+Veri analizi ajanı:
 
-1. **Görev**: Eğilimleri bulmak için bir veri setini analiz etmek.
+1. **Görev**: Eğilimleri bulmak için bir veri kümesini analiz etme.
 2. **Adımlar**:
-   - Veri setini yükle.
-   - Veriyi filtrelemek için SQL sorguları oluştur.
-   - Sorguları çalıştır ve sonuçları al.
-   - Görselleştirmeler ve içgörüler oluştur.
-3. **Kaynaklar**: Veri setine erişim, SQL yetenekleri.
-4. **Deneyim**: Geçmiş sonuçları kullanarak gelecekteki analizleri iyileştir.
+   - Veri kümesini yükleme.
+   - Verileri filtrelemek için SQL sorguları oluşturma.
+   - Sorguları çalıştırma ve sonuçları alma.
+   - Görselleştirmeler ve içgörüler oluşturma.
+3. **Kaynaklar**: Veri kümesine erişim, SQL özellikleri.
+4. **Deneyim**: Gelecekteki analizleri iyileştirmek için geçmiş sonuçları kullanma.
 
-#### Pratik Örnek: Seyahat Acentesinde SQL Kullanımı
+#### Pratik Örnek: Travel Agent'ta SQL Kullanımı
 
-1. **Kullanıcı Tercihlerini Toplama**
+1. **Kullanıcı Tercihlerinin Toplanması**
 
    ```python
    class Travel_Agent:
@@ -1240,7 +1244,7 @@ Bir veri analizi ajanı:
            self.user_preferences = preferences
    ```
 
-2. **SQL Sorguları Üretme**
+2. **SQL Sorguları Oluşturma**
 
    ```python
    def generate_sql_query(table, preferences):
@@ -1266,7 +1270,7 @@ Bir veri analizi ajanı:
        return results
    ```
 
-4. **Öneriler Üretme**
+4. **Öneriler Oluşturma**
 
    ```python
    def generate_recommendations(preferences):
@@ -1311,34 +1315,34 @@ Bir veri analizi ajanı:
    SELECT * FROM hotels WHERE destination='Paris' AND budget='moderate';
    ```
 
-3. **Gezilecek Yerler Sorgusu**
+3. **Turistik Yer Sorgusu**
 
    ```sql
    SELECT * FROM attractions WHERE destination='Paris' AND interests='museums, cuisine';
    ```
 
-Retrieval-Augmented Generation (RAG) tekniğinin bir parçası olarak SQL kullanarak, Seyahat Acentesi gibi yapay zeka ajanları dinamik şekilde ilgili verileri alabilir ve kullanarak doğru ve kişiselleştirilmiş öneriler sunabilir.
+Getirimle Artırılmış Üretim (RAG) tekniğinin bir parçası olarak SQL'den yararlanan Travel Agent gibi yapay zekâ ajanları, doğru ve kişiselleştirilmiş öneriler sunmak için ilgili verileri dinamik olarak getirip kullanabilir.
 
-### Metabiliş Örneği
+### Üstbiliş Örneği
 
-Metabiliş uygulamasını göstermek için, bir problemin çözümü sırasında *karar verme süreci üzerine düşünen* basit bir ajan yaratalım. Bu örnekte, bir otel seçimini optimize etmeye çalışan, ancak hatalar veya alt optimal seçimler yaptığında kendi muhakemesini değerlendiren ve stratejisini ayarlayan bir sistem oluşturacağız.
+Üstbiliş uygulamasını göstermek için, bir sorunu çözerken *karar verme süreci üzerine düşünen* basit bir ajan oluşturalım. Bu örnekte, ajanın otel seçimini en iyi hâle getirmeye çalıştığı, ancak daha sonra kendi akıl yürütmesini değerlendirdiği ve hata yaptığında ya da en uygun olmayan seçimleri yaptığında stratejisini değiştirdiği bir sistem kuracağız.
 
-Bu durumu fiyat ve kaliteyi birleştirerek otel seçen basit bir örnekle simüle edeceğiz, ancak ajan kararlarını "düşünüp" buna göre ayarlama yapacak.
+Bunu, ajanın fiyat ve kalite bileşimine göre otel seçtiği, ancak kararları üzerine "düşünüp" uygun şekilde ayarlama yaptığı temel bir örnekle simüle edeceğiz.
 
-#### Bu nasıl metabilişi gösteriyor:
+#### Bunun üstbilişi açıklama biçimi:
 
-1. **İlk Karar**: Ajan, kalite etkisini anlamadan en ucuz oteli seçer.
-2. **Yansıtma ve Değerlendirme**: İlk seçimden sonra, kullanıcı geribildirimi kullanarak otelin "kötü" bir seçim olup olmadığını kontrol eder. Otelin kalitesi çok düşükse, muhakemesinde yeniden düşünür.
-3. **Stratejiyi Ayarlama**: Ajan, yansımasına göre stratejisini ayarlar ve seçim kriterini "en ucuz"dan "en yüksek kalite"ye değiştirir; böylece sonraki kararlarında daha iyi kararlar verir.
+1. **İlk Karar**: Ajan, kalitenin etkisini anlamadan en ucuz oteli seçecektir.
+2. **Üzerine Düşünme ve Değerlendirme**: İlk seçimden sonra ajan, kullanıcı geri bildirimini kullanarak otelin "kötü" bir seçim olup olmadığını kontrol edecektir. Otelin kalitesinin çok düşük olduğunu fark ederse, akıl yürütmesi üzerine düşünecektir.
+3. **Stratejiyi Ayarlama**: Ajan, üzerine düşünme sonucuna göre stratejisini ayarlayarak "en ucuz" seçeneğinden "en yüksek kalite" seçeneğine geçer; böylece sonraki yinelemelerde karar verme sürecini iyileştirir.
 
 İşte bir örnek:
 
 ```python
 class HotelRecommendationAgent:
     def __init__(self):
-        self.previous_choices = []  # Önceden seçilen otelleri depolar
-        self.corrected_choices = []  # Düzeltildiği tercihleri depolar
-        self.recommendation_strategies = ['cheapest', 'highest_quality']  # Mevcut stratejiler
+        self.previous_choices = []  # Stores the hotels chosen previously
+        self.corrected_choices = []  # Stores the corrected choices
+        self.recommendation_strategies = ['cheapest', 'highest_quality']  # Available strategies
 
     def recommend_hotel(self, hotels, strategy):
         """
@@ -1363,11 +1367,11 @@ class HotelRecommendationAgent:
             return "No choices made yet."
 
         last_choice_strategy, last_choice = self.previous_choices[-1]
-        # Son seçimin iyi olup olmadığını bize söyleyen kullanıcı geri bildirimimiz olduğunu varsayalım
+        # Let's assume we have some user feedback that tells us whether the last choice was good or not
         user_feedback = self.get_user_feedback(last_choice)
 
         if user_feedback == "bad":
-            # Önceki seçim tatmin edici değilse stratejiyi ayarla
+            # Adjust strategy if the previous choice was unsatisfactory
             new_strategy = 'highest_quality' if last_choice_strategy == 'cheapest' else 'cheapest'
             self.corrected_choices.append((new_strategy, last_choice))
             return f"Reflecting on choice. Adjusting strategy to {new_strategy}."
@@ -1384,44 +1388,44 @@ class HotelRecommendationAgent:
             return "bad"
         return "good"
 
-# Bir otel listesi simüle et (fiyat ve kalite)
+# Simulate a list of hotels (price and quality)
 hotels = [
     {'name': 'Budget Inn', 'price': 80, 'quality': 6},
     {'name': 'Comfort Suites', 'price': 120, 'quality': 8},
     {'name': 'Luxury Stay', 'price': 200, 'quality': 9}
 ]
 
-# Bir ajan oluştur
+# Create an agent
 agent = HotelRecommendationAgent()
 
-# Adım 1: Ajan "en ucuz" stratejisini kullanarak bir otel önerir
+# Step 1: The agent recommends a hotel using the "cheapest" strategy
 recommended_hotel = agent.recommend_hotel(hotels, 'cheapest')
 print(f"Recommended hotel (cheapest): {recommended_hotel['name']}")
 
-# Adım 2: Ajan seçimi değerlendirir ve gerekirse stratejiyi ayarlar
+# Step 2: The agent reflects on the choice and adjusts strategy if necessary
 reflection_result = agent.reflect_on_choice()
 print(reflection_result)
 
-# Adım 3: Ajan tekrar önerir, bu sefer ayarlanmış stratejiyi kullanarak
+# Step 3: The agent recommends again, this time using the adjusted strategy
 adjusted_recommendation = agent.recommend_hotel(hotels, 'highest_quality')
 print(f"Adjusted hotel recommendation (highest_quality): {adjusted_recommendation['name']}")
 ```
 
-#### Ajanların Metabilgi Yetkinlikleri
+#### Ajanların Üstbiliş Yetenekleri
 
-Buradaki kritik nokta, ajanın:
-- Önceki seçimlerini ve karar verme sürecini değerlendirebilme,
-- Bu değerlendirmeye dayanarak stratejisini ayarlama yani aktif metabiliş sergilemesi.
+Buradaki önemli noktalar, ajanın şu yetenekleridir:
+- Önceki seçimlerini ve karar verme sürecini değerlendirme.
+- Bu değerlendirmeye göre stratejisini ayarlama; başka bir deyişle, üstbilişi uygulama.
 
-Bu, sistemin iç geribildirime dayanarak muhakeme sürecini ayarlayabildiği basit bir metabiliş formudur.
+Bu, sistemin iç geri bildirime dayanarak akıl yürütme sürecini ayarlayabildiği basit bir üstbiliş biçimidir.
 
 ### Sonuç
 
-Metabiliş, yapay zeka ajanlarının yeteneklerini önemli ölçüde artırabilen güçlü bir araçtır. Metabiliş süreçlerini dahil ederek, daha zeki, uyarlanabilir ve verimli ajanlar tasarlayabilirsiniz. Ek kaynakları kullanarak yapay zeka ajanlarında metabiliş dünyasını daha derin keşfedebilirsiniz.
+Üstbiliş, yapay zekâ ajanlarının yeteneklerini önemli ölçüde geliştirebilecek güçlü bir araçtır. Üstbilişsel süreçleri dâhil ederek daha zeki, uyarlanabilir ve verimli ajanlar tasarlayabilirsiniz. Yapay zekâ ajanlarında üstbilişin büyüleyici dünyasını daha ayrıntılı keşfetmek için ek kaynakları kullanın.
 
-### Metabiliş Tasarım Deseni Hakkında Daha Fazla Sorunuz mu Var?
+### Üstbiliş Tasarım Deseni Hakkında Daha Fazla Sorunuz mu Var?
 
-Başka öğrenenlerle tanışmak, çalışma saatlerine katılmak ve Yapay Zeka Ajanları ile ilgili sorularınızı sormak için [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord)’a katılın.
+Diğer öğrenenlerle tanışmak, danışma saatlerine katılmak ve yapay zekâ ajanlarıyla ilgili sorularınıza yanıt almak için [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) kanalına katılın.
 
 ## Önceki Ders
 
@@ -1429,11 +1433,11 @@ Başka öğrenenlerle tanışmak, çalışma saatlerine katılmak ve Yapay Zeka 
 
 ## Sonraki Ders
 
-[Üretimde Yapay Zeka Ajanları](../10-ai-agents-production/README.md)
+[Üretimde Yapay Zekâ Ajanları](../10-ai-agents-production/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstermemize rağmen, otomatik çevirilerin hatalar veya yanlışlıklar içerebileceğini lütfen unutmayınız. Orijinal belge, kendi ana dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi tavsiye edilir. Bu çevirinin kullanımı sonucunda oluşabilecek yanlış anlamalar veya yorumlamalar nedeniyle sorumluluk kabul edilmemektedir.
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

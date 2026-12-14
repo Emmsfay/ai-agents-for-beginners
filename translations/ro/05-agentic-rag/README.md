@@ -4,136 +4,144 @@
 
 # Agentic RAG
 
-Această lecție oferă o prezentare cuprinzătoare a Agentic Retrieval-Augmented Generation (Agentic RAG), un paradigme emergentă în AI în care modelele lingvistice mari (LLM) își planifică în mod autonom pașii următori în timp ce extrag informații din surse externe. Spre deosebire de modelele statice de tip retrieval-then-read, Agentic RAG implică apeluri iterative către LLM, presărate cu apeluri către instrumente sau funcții și output-uri structurate. Sistemul evaluează rezultatele, rafinează interogările, invocă instrumente suplimentare dacă este necesar și continuă acest ciclu până când se obține o soluție satisfăcătoare.
+Această lecție oferă o prezentare cuprinzătoare a Generării augmentate prin recuperare agentică (Agentic RAG), o paradigmă emergentă de inteligență artificială în care modelele lingvistice mari (LLM-uri) își planifică autonom următorii pași în timp ce extrag informații din surse externe. Spre deosebire de tiparele statice de recuperare urmată de citire, Agentic RAG implică apeluri iterative către LLM, întrerupte de apeluri de instrumente sau funcții și de rezultate structurate. Sistemul evaluează rezultatele, rafinează interogările, apelează instrumente suplimentare dacă este necesar și continuă acest ciclu până când obține o soluție satisfăcătoare.
 
-## Introduction
+## Introducere
 
-Această lecție va acoperi
+Pentru [notebookul Python](./code_samples/05-python-agent-framework.ipynb), completați [configurarea notebookului Foundry](../00-course-setup/README.md#verify-your-setup). Baza sa de cunoștințe este în memorie: nu este necesar niciun serviciu, index sau cheie Azure AI Search.
 
-- **Understand Agentic RAG:**  Aflați despre paradigma emergentă în AI în care modelele lingvistice mari (LLM) își planifică în mod autonom pașii următori în timp ce extrag informații din surse de date externe.
-- **Grasp Iterative Maker-Checker Style:** Înțelegeți bucla apelurilor iterative către LLM, presărate cu apeluri către instrumente sau funcții și output-uri structurate, concepută pentru a îmbunătăți corectitudinea și a gestiona interogările malformate.
-- **Explore Practical Applications:** Identificați scenarii în care Agentic RAG strălucește, cum ar fi medii în care corectitudinea este esențială, interacțiuni complexe cu baze de date și fluxuri de lucru extinse.
+Această lecție va aborda
 
-## Learning Goals
+- **Înțelegerea Agentic RAG:** Aflați despre paradigma emergentă din inteligența artificială în care modelele lingvistice mari (LLM-uri) își planifică autonom următorii pași în timp ce extrag informații din surse de date externe.
+- **Înțelegerea stilului iterativ maker-checker:** Înțelegeți bucla de apeluri iterative către LLM, întrerupte de apeluri de instrumente sau funcții și de rezultate structurate, concepute pentru a îmbunătăți corectitudinea și a gestiona interogările incorecte.
+- **Explorarea aplicațiilor practice:** Identificați scenarii în care Agentic RAG excelează, precum mediile în care corectitudinea este prioritară, interacțiunile complexe cu bazele de date și fluxurile de lucru extinse.
 
-După finalizarea acestei lecții, veți ști cum să/înțelegeți:
+## Obiective de învățare
 
-- **Understanding Agentic RAG:** Aflați despre paradigma emergentă în AI în care modelele lingvistice mari (LLM) își planifică în mod autonom pașii următori în timp ce extrag informații din surse de date externe.
-- **Iterative Maker-Checker Style:** Înțelegeți conceptul unei bucle de apeluri iterative către LLM, presărate cu apeluri către instrumente sau funcții și output-uri structurate, concepută pentru a îmbunătăți corectitudinea și a gestiona interogările malformate.
-- **Owning the Reasoning Process:** Înțelegeți capacitatea sistemului de a-și asuma procesul de raționament, luând decizii asupra modului de abordare a problemelor fără a se baza pe căi predefinite.
-- **Workflow:** Înțelegeți cum un model agentic decide în mod independent să recupereze rapoarte despre trendurile pieței, să identifice date despre concurenți, să coreleze metrici interne de vânzări, să sintetizeze concluziile și să evalueze strategia.
-- **Iterative Loops, Tool Integration, and Memory:** Aflați despre dependența sistemului de un model de interacțiune în buclă, menținând stare și memorie pe tot parcursul pașilor pentru a evita bucle repetitive și pentru a lua decizii bine informate.
-- **Handling Failure Modes and Self-Correction:** Explorați mecanismele robuste de autocorecție ale sistemului, inclusiv iterarea și re-interogarea, utilizarea instrumentelor de diagnostic și revenirea la supravegherea umană.
-- **Boundaries of Agency:** Înțelegeți limitele Agentic RAG, concentrându-vă pe autonomie specifică domeniului, dependența de infrastructură și respectarea ghidurilor.
-- **Practical Use Cases and Value:** Identificați scenarii în care Agentic RAG strălucește, cum ar fi medii în care corectitudinea este prioritară, interacțiuni complexe cu baze de date și fluxuri de lucru extinse.
-- **Governance, Transparency, and Trust:** Aflați despre importanța guvernanței și transparenței, inclusiv raționamentul explicabil, controlul biasului și supravegherea umană.
+După finalizarea acestei lecții, veți ști cum să/veți înțelege:
 
-## What is Agentic RAG?
+- **Înțelegerea Agentic RAG:** Aflați despre paradigma emergentă din inteligența artificială în care modelele lingvistice mari (LLM-uri) își planifică autonom următorii pași în timp ce extrag informații din surse de date externe.
+- **Stilul iterativ maker-checker:** Înțelegeți conceptul unei bucle de apeluri iterative către LLM, întrerupte de apeluri de instrumente sau funcții și de rezultate structurate, concepute pentru a îmbunătăți corectitudinea și a gestiona interogările incorecte.
+- **Asumarea procesului de raționament:** Înțelegeți capacitatea sistemului de a-și asuma propriul proces de raționament, luând decizii despre modul de abordare a problemelor fără a se baza pe trasee predefinite.
+- **Flux de lucru:** Înțelegeți cum un model agentic decide în mod independent să recupereze rapoarte despre tendințele pieței, să identifice date despre concurenți, să coreleze indicatorii interni de vânzări, să sintetizeze constatările și să evalueze strategia.
+- **Bucle iterative, integrarea instrumentelor și memoria:** Aflați despre dependența sistemului de un tipar de interacțiune în buclă, care menține starea și memoria de-a lungul pașilor pentru a evita buclele repetitive și a lua decizii în cunoștință de cauză.
+- **Gestionarea modurilor de eșec și autocorectarea:** Explorați mecanismele robuste de autocorectare ale sistemului, inclusiv iterarea și reluarea interogărilor, utilizarea instrumentelor de diagnosticare și recurgerea la supravegherea umană.
+- **Limitele agenției:** Înțelegeți limitările Agentic RAG, concentrându-vă pe autonomia specifică domeniului, dependența de infrastructură și respectarea măsurilor de protecție.
+- **Cazuri de utilizare practice și valoare:** Identificați scenarii în care Agentic RAG excelează, precum mediile în care corectitudinea este prioritară, interacțiunile complexe cu bazele de date și fluxurile de lucru extinse.
+- **Guvernanță, transparență și încredere:** Aflați despre importanța guvernanței și transparenței, inclusiv raționamentul explicabil, controlul prejudecăților și supravegherea umană.
 
-Agentic Retrieval-Augmented Generation (Agentic RAG) este un paradigm emergent în AI în care modelele lingvistice mari (LLM) își planifică în mod autonom pașii următori în timp ce extrag informații din surse externe. Spre deosebire de modelele statice de tip retrieval-then-read, Agentic RAG implică apeluri iterative către LLM, presărate cu apeluri către instrumente sau funcții și output-uri structurate. Sistemul evaluează rezultatele, rafinează interogările, invocă instrumente suplimentare dacă este necesar și continuă acest ciclu până când se obține o soluție satisfăcătoare. Acest stil iterativ „maker-checker” îmbunătățește corectitudinea, gestionează interogările malformate și asigură rezultate de înaltă calitate.
+## Ce este Agentic RAG?
 
-Sistemul își asumă în mod activ procesul de raționament, rescriind interogările eșuate, alegând metode diferite de recuperare și integrând multiple instrumente — cum ar fi vector search în Azure AI Search, baze de date SQL sau API-uri personalizate — înainte de a-și finaliza răspunsul. Calitatea distinctivă a unui sistem agentic este capacitatea sa de a-și asuma propriul proces de raționament. Implementările tradiționale RAG se bazează pe căi predefinite, dar un sistem agentic determină în mod autonom secvența de pași pe baza calității informațiilor pe care le găsește.
+Generarea augmentată prin recuperare agentică (Agentic RAG) este o paradigmă emergentă de inteligență artificială în care modelele lingvistice mari (LLM-uri) își planifică autonom următorii pași în timp ce extrag informații din surse externe. Spre deosebire de tiparele statice de recuperare urmată de citire, Agentic RAG implică apeluri iterative către LLM, întrerupte de apeluri de instrumente sau funcții și de rezultate structurate. Sistemul evaluează rezultatele, rafinează interogările, apelează instrumente suplimentare dacă este necesar și continuă acest ciclu până când obține o soluție satisfăcătoare. Acest stil iterativ „maker-checker” îmbunătățește corectitudinea, gestionează interogările incorecte și asigură rezultate de înaltă calitate.
 
-## Defining Agentic Retrieval-Augmented Generation (Agentic RAG)
+Sistemul își asumă activ propriul proces de raționament, rescriind interogările eșuate, alegând metode diferite de recuperare și integrând mai multe instrumente — precum căutarea vectorială în Azure AI Search, baze de date SQL sau API-uri personalizate — înainte de a-și finaliza răspunsul. Calitatea distinctivă a unui sistem agentic este capacitatea sa de a-și asuma propriul proces de raționament. Implementările RAG tradiționale se bazează pe trasee predefinite, însă un sistem agentic determină autonom succesiunea pașilor în funcție de calitatea informațiilor pe care le găsește.
 
-Agentic Retrieval-Augmented Generation (Agentic RAG) este un paradigm emergent în dezvoltarea AI în care LLM-urile nu doar extrag informații din surse de date externe, ci și își planifică în mod autonom pașii următori. Spre deosebire de modelele statice retrieval-then-read sau de secvențele de prompturi atent scriptate, Agentic RAG implică o buclă de apeluri iterative către LLM, presărate cu apeluri către instrumente sau funcții și output-uri structurate. La fiecare pas, sistemul evaluează rezultatele obținute, decide dacă trebuie să rafineze interogările, invocă instrumente suplimentare dacă este nevoie și continuă acest ciclu până când obține o soluție satisfăcătoare.
+## Definirea Generării augmentate prin recuperare agentică (Agentic RAG)
 
-Acest stil iterativ „maker-checker” este conceput pentru a îmbunătăți corectitudinea, a gestiona interogările malformate către baze de date structurate (de ex. NL2SQL) și a asigura rezultate echilibrate și de înaltă calitate. În loc să se bazeze exclusiv pe lanțuri de prompturi atent proiectate, sistemul își asumă activ procesul de raționament. Poate rescrie interogările care eșuează, alege metode de recuperare diferite și integrează multiple instrumente — cum ar fi vector search în Azure AI Search, baze de date SQL sau API-uri personalizate — înainte de a finaliza răspunsul. Aceasta elimină necesitatea unor cadre de orchestrare excesiv de complexe. În schimb, o buclă relativ simplă de „apel LLM → utilizare instrument → apel LLM → …” poate genera output-uri sofisticate și bine fundamentate.
+Generarea augmentată prin recuperare agentică (Agentic RAG) este o paradigmă emergentă în dezvoltarea inteligenței artificiale, în care LLM-urile nu doar extrag informații din surse de date externe, ci își planifică și autonom următorii pași. Spre deosebire de tiparele statice de recuperare urmată de citire sau de secvențele de prompturi atent programate, Agentic RAG implică o buclă de apeluri iterative către LLM, întrerupte de apeluri de instrumente sau funcții și de rezultate structurate. La fiecare pas, sistemul evaluează rezultatele obținute, decide dacă să-și rafineze interogările, apelează instrumente suplimentare dacă este necesar și continuă acest ciclu până când obține o soluție satisfăcătoare.
 
-![Agentic RAG Core Loop](../../../translated_images/ro/agentic-rag-core-loop.c8f4b85c26920f71.webp)
+Acest stil iterativ de operare „maker-checker” este conceput pentru a îmbunătăți corectitudinea, a gestiona interogările incorecte către baze de date structurate (de exemplu, NL2SQL) și a asigura rezultate echilibrate și de înaltă calitate. În loc să se bazeze exclusiv pe lanțuri de prompturi proiectate cu atenție, sistemul își asumă activ propriul proces de raționament. Poate rescrie interogările care eșuează, poate alege metode diferite de recuperare și poate integra mai multe instrumente — precum căutarea vectorială în Azure AI Search, baze de date SQL sau API-uri personalizate — înainte de a-și finaliza răspunsul. Astfel, nu mai sunt necesare cadre de orchestrare excesiv de complexe. În schimb, o buclă relativ simplă de tipul „apel LLM → utilizarea instrumentului → apel LLM → …” poate produce rezultate sofisticate și bine fundamentate.
 
-## Owning the Reasoning Process
+![Bucla de bază Agentic RAG](../../../translated_images/ro/agentic-rag-core-loop.c8f4b85c26920f71.webp)
 
-Calitatea distinctivă care face un sistem „agentic” este capacitatea sa de a-și asuma procesul de raționament. Implementările tradiționale RAG depind adesea de oameni care predefiniesc o cale pentru model: un chain-of-thought care descrie ce să recupereze și când. Dar atunci când un sistem este cu adevărat agentic, acesta decide intern cum să abordeze problema. Nu execută doar un script; determină în mod autonom secvența de pași pe baza calității informațiilor pe care le găsește.
-De exemplu, dacă i se cere să creeze o strategie de lansare a unui produs, nu se bazează exclusiv pe un prompt care descrie întregul flux de lucru pentru cercetare și luarea deciziilor. În schimb, modelul agentic decide independent să:
+## Asumarea procesului de raționament
 
-1. Retrieve current market trend reports using Bing Web Grounding
-2. Identify relevant competitor data using Azure AI Search.
-3.	Correlate historical internal sales metrics using Azure SQL Database.
-4. Synthesize the findings into a cohesive strategy orchestrated via Azure OpenAI Service.
-5.	Evaluate the strategy for gaps or inconsistencies, prompting another round of retrieval if necessary.
-Toate aceste etape — rafinarea interogărilor, alegerea surselor, iterarea până când este „mulțumit” de răspuns — sunt decise de model, nu pre-scriptate de un om.
+Calitatea distinctivă care face un sistem „agentic” este capacitatea sa de a-și asuma propriul proces de raționament. Implementările RAG tradiționale depind adesea de oameni care definesc în prealabil un traseu pentru model: un lanț de gândire care specifică ce trebuie recuperat și când.
+Dar, atunci când un sistem este cu adevărat agentic, acesta decide intern cum să abordeze problema. Nu execută doar un script; determină autonom succesiunea pașilor în funcție de calitatea informațiilor pe care le găsește.
+De exemplu, dacă i se cere să creeze o strategie de lansare a unui produs, nu se bazează exclusiv pe un prompt care specifică întregul flux de lucru pentru cercetare și luarea deciziilor. În schimb, modelul agentic decide în mod independent să:
 
-## Iterative Loops, Tool Integration, and Memory
+1. Recupereze rapoarte actuale despre tendințele pieței folosind Bing Web Grounding
+2. Identifice date relevante despre concurenți folosind Azure AI Search.
+3.	Coreleze indicatorii istorici interni de vânzări folosind Azure SQL Database.
+4. Sintetizeze constatările într-o strategie coerentă, orchestrată prin Azure OpenAI Service.
+5.	Evalueze strategia pentru a identifica lacune sau inconsecvențe și să solicite o nouă rundă de recuperare, dacă este necesar.
+Toți acești pași — rafinarea interogărilor, alegerea surselor și iterarea până când este „mulțumit” de răspuns — sunt deciși de model, nu programați în prealabil de un om.
 
-![Tool Integration Architecture](../../../translated_images/ro/tool-integration.0f569710b5c17c10.webp)
+## Bucle iterative, integrarea instrumentelor și memoria
 
-Un sistem agentic se bazează pe un model de interacțiune în buclă:
+![Arhitectura integrării instrumentelor](../../../translated_images/ro/tool-integration.0f569710b5c17c10.webp)
 
-- **Initial Call:** Scopul utilizatorului (aka. promptul utilizatorului) este prezentat LLM-ului.
-- **Tool Invocation:** Dacă modelul identifică informații lipsă sau instrucțiuni ambigue, selectează un instrument sau o metodă de recuperare — cum ar fi o interogare într-o bază de date vectorială (de ex. Azure AI Search Hybrid search over private data) sau un apel SQL structurat — pentru a aduna mai mult context.
-- **Assessment & Refinement:** După revizuirea datelor returnate, modelul decide dacă informațiile sunt suficiente. Dacă nu, rafinează interogarea, încearcă un instrument diferit sau își ajustează abordarea.
-- **Repeat Until Satisfied:** Acest ciclu continuă până când modelul determină că are suficientă claritate și dovezi pentru a oferi un răspuns final, bine fundamentat.
-- **Memory & State:** Deoarece sistemul menține stare și memorie pe parcursul pașilor, poate reține încercările anterioare și rezultatele acestora, evitând buclele repetitive și luând decizii mai bine informate pe măsură ce avansează.
+Un sistem agentic se bazează pe un tipar de interacțiune în buclă:
 
-În timp, aceasta creează un sentiment de înțelegere în evoluție, permițând modelului să navigheze sarcini complexe în mai mulți pași fără a necesita intervenția constantă a unui om sau remodelarea promptului.
+- **Apel inițial:** Obiectivul utilizatorului (adică promptul utilizatorului) este prezentat LLM-ului.
+- **Apelarea unui instrument:** Dacă modelul identifică informații lipsă sau instrucțiuni ambigue, selectează un instrument sau o metodă de recuperare — precum o interogare către o bază de date vectorială (de exemplu, căutarea hibridă Azure AI Search în date private) sau un apel SQL structurat — pentru a aduna mai mult context.
+- **Evaluare și rafinare:** După ce examinează datele returnate, modelul decide dacă informațiile sunt suficiente. Dacă nu, rafinează interogarea, încearcă un alt instrument sau își ajustează abordarea.
+- **Repetare până la obținerea unui rezultat satisfăcător:** Acest ciclu continuă până când modelul stabilește că are suficientă claritate și dovezi pentru a oferi un răspuns final, bine argumentat.
+- **Memorie și stare:** Deoarece sistemul menține starea și memoria de-a lungul pașilor, își poate aminti încercările anterioare și rezultatele acestora, evitând buclele repetitive și luând decizii mai bine informate pe măsură ce avansează.
 
-## Handling Failure Modes and Self-Correction
+În timp, acest lucru creează impresia unei înțelegeri în evoluție, permițând modelului să gestioneze sarcini complexe, cu mai mulți pași, fără a fi nevoie ca un om să intervină constant sau să reformuleze promptul.
 
-Autonomia Agentic RAG implică, de asemenea, mecanisme robuste de autocorecție. Când sistemul întâmpină impasuri — cum ar fi recuperarea unor documente irelevante sau întâlnirea unor interogări malformate — acesta poate:
+## Gestionarea modurilor de eșec și autocorectarea
 
-- **Iterate and Re-Query:** În loc să returneze răspunsuri cu valoare scăzută, modelul încearcă noi strategii de căutare, rescrie interogările bazei de date sau consultă seturi de date alternative.
-- **Use Diagnostic Tools:** Sistemul poate invoca funcții suplimentare concepute pentru a-l ajuta să depaneze pașii de raționament sau să confirme corectitudinea datelor recuperate. Instrumente precum Azure AI Tracing vor fi importante pentru a permite observabilitate și monitorizare robuste.
-- **Fallback on Human Oversight:** Pentru scenarii cu miză mare sau care eșuează repetat, modelul poate semnala incertitudinea și solicita ghidare umană. Odată ce persoana oferă feedback corectiv, modelul poate încorpora acea lecție pe viitor.
+Autonomia Agentic RAG include și mecanisme robuste de autocorectare. Când sistemul ajunge într-un impas — de exemplu, recuperează documente irelevante sau întâlnește interogări incorecte — poate:
 
-Această abordare iterativă și dinamică permite modelului să se îmbunătățească continuu, asigurând că nu este doar un sistem one-shot, ci unul care învață din greșelile sale în timpul unei sesiuni date.
+- **Itera și relua interogările:** În loc să returneze răspunsuri de mică valoare, modelul încearcă noi strategii de căutare, rescrie interogări către baze de date sau analizează seturi de date alternative.
+- **Utiliza instrumente de diagnosticare:** Sistemul poate apela funcții suplimentare concepute pentru a-l ajuta să depaneze pașii de raționament sau să confirme corectitudinea datelor recuperate. Instrumente precum Azure AI Tracing vor fi importante pentru a asigura o observabilitate și o monitorizare solide.
+- **Recurge la supravegherea umană:** În situații cu risc ridicat sau în care eșecurile se repetă, modelul poate semnala incertitudinea și poate solicita îndrumare umană. După ce omul oferă feedback corectiv, modelul poate integra acea lecție în continuare.
 
-![Self Correction Mechanism](../../../translated_images/ro/self-correction.da87f3783b7f174b.webp)
+Această abordare iterativă și dinamică permite modelului să se îmbunătățească în mod continuu, asigurându-se că nu este doar un sistem cu o singură încercare, ci unul care învață din greșelile făcute în cadrul unei sesiuni.
 
-## Boundaries of Agency
+![Mecanism de autocorectare](../../../translated_images/ro/self-correction.da87f3783b7f174b.webp)
 
-În ciuda autonomiei sale în cadrul unei sarcini, Agentic RAG nu este analog cu Inteligența Artificială Generală. Capacitățile sale „agentice” sunt limitate la instrumentele, sursele de date și politicile furnizate de dezvoltatorii umani. Nu își poate inventa propriile instrumente sau ieși în afara limitelor domeniului stabilite. În schimb, excelează în orchestrarea dinamică a resurselor la dispoziție.
-Diferențe cheie față de formele mai avansate de AI includ:
+## Limitele agenției
 
-1. **Domain-Specific Autonomy:** Sistemele Agentic RAG sunt concentrate pe atingerea obiectivelor definite de utilizator în cadrul unui domeniu cunoscut, folosind strategii precum rescrierea interogărilor sau selecția instrumentelor pentru a îmbunătăți rezultatele.
-2. **Infrastructure-Dependent:** Capacitățile sistemului depind de instrumentele și datele integrate de dezvoltatori. Nu poate depăși aceste limite fără intervenție umană.
-3. **Respect for Guardrails:** Ghidurile etice, regulile de conformitate și politicile de business rămân foarte importante. Libertatea agentului este întotdeauna constrânsă de măsurile de siguranță și mecanismele de supraveghere (sperăm).
+În ciuda autonomiei sale în cadrul unei sarcini, Agentic RAG nu este echivalent cu inteligența artificială generală. Capacitățile sale „agentice” sunt limitate la instrumentele, sursele de date și politicile furnizate de dezvoltatorii umani. Nu poate inventa propriile instrumente și nici nu poate depăși limitele domeniului stabilit. În schimb, excelează în orchestrarea dinamică a resurselor disponibile.
+Diferențele esențiale față de forme mai avansate de inteligență artificială includ:
 
-## Practical Use Cases and Value
+1. **Autonomie specifică domeniului:** Sistemele Agentic RAG urmăresc atingerea obiectivelor definite de utilizator într-un domeniu cunoscut, folosind strategii precum rescrierea interogărilor sau selectarea instrumentelor pentru a îmbunătăți rezultatele.
+2. **Dependență de infrastructură:** Capacitățile sistemului depind de instrumentele și datele integrate de dezvoltatori. Fără intervenția umană, acesta nu poate depăși aceste limite.
+3. **Respectarea măsurilor de protecție:** Ghidurile etice, regulile de conformitate și politicile de afaceri rămân foarte importante. Libertatea agentului este întotdeauna limitată de măsurile de siguranță și de mecanismele de supraveghere (sperăm?)
 
-Agentic RAG strălucește în scenarii care necesită rafinare iterativă și precizie:
+## Cazuri de utilizare practice și valoare
 
-1. **Correctness-First Environments:** În verificări de conformitate, analize reglamentare sau cercetare juridică, modelul agentic poate verifica repetat faptele, consulta multiple surse și rescrie interogările până când produce un răspuns complet verificat.
-2. **Complex Database Interactions:** Când se lucrează cu date structurate unde interogările pot eșua frecvent sau necesita ajustări, sistemul poate rafina autonom interogările folosind Azure SQL sau Microsoft Fabric OneLake, asigurând că recuperarea finală se aliniază cu intenția utilizatorului.
-3. **Extended Workflows:** Sesiunile cu durată mai lungă se pot transforma pe măsură ce apar informații noi. Agentic RAG poate încorpora continuu date noi, schimbând strategiile pe măsură ce învață mai multe despre domeniul problemei.
+Agentic RAG excelează în scenariile care necesită rafinare iterativă și precizie:
 
-## Governance, Transparency, and Trust
+1. **Medii în care corectitudinea este prioritară:** În verificări de conformitate, analize de reglementare sau cercetări juridice, modelul agentic poate verifica în mod repetat faptele, consulta mai multe surse și rescrie interogările până când produce un răspuns verificat în detaliu.
+2. **Interacțiuni complexe cu bazele de date:** Atunci când lucrează cu date structurate, pentru care interogările pot eșua frecvent sau pot necesita ajustări, sistemul își poate rafina autonom interogările folosind Azure SQL sau Microsoft Fabric OneLake, asigurându-se că rezultatul final al recuperării corespunde intenției utilizatorului.
+3. **Fluxuri de lucru extinse:** Sesiunile mai lungi pot evolua pe măsură ce apar informații noi. Agentic RAG poate integra continuu date noi și își poate schimba strategiile pe măsură ce află mai multe despre domeniul problemei.
 
-Pe măsură ce aceste sisteme devin mai autonome în raționamentul lor, guvernanța și transparența devin cruciale:
+## Guvernanță, transparență și încredere
 
-- **Explainable Reasoning:** Modelul poate oferi o pistă de audit a interogărilor pe care le-a făcut, a surselor consultate și a pașilor de raționament pe care i-a urmat pentru a ajunge la concluzie. Instrumente precum Azure AI Content Safety și Azure AI Tracing / GenAIOps pot ajuta la menținerea transparenței și la diminuarea riscurilor.
-- **Bias Control and Balanced Retrieval:** Dezvoltatorii pot ajusta strategiile de recuperare pentru a asigura luarea în considerare a surselor de date echilibrate și reprezentative și pot audita periodic output-urile pentru a detecta bias sau tipare distorsionate folosind modele personalizate pentru organizații avansate de data science care utilizează Azure Machine Learning.
-- **Human Oversight and Compliance:** Pentru sarcinile sensibile, revizuirea umană rămâne esențială. Agentic RAG nu înlocuiește judecata umană în deciziile cu miză mare — o completează prin furnizarea de opțiuni mai bine verificate.
+Pe măsură ce aceste sisteme devin mai autonome în raționamentul lor, guvernanța și transparența sunt esențiale:
 
-A avea instrumente care oferă un registru clar al acțiunilor este esențial. Fără ele, depanarea unui proces în mai mulți pași poate fi foarte dificilă. Vezi exemplul următor de la Literal AI (company behind Chainlit) pentru o rulare a agentului:
+- **Raționament explicabil:** Modelul poate furniza o pistă de audit a interogărilor efectuate, a surselor consultate și a pașilor de raționament urmați pentru a ajunge la concluzie. Instrumente precum Azure AI Content Safety și Azure AI Tracing / GenAIOps pot contribui la menținerea transparenței și la atenuarea riscurilor.
+- **Controlul prejudecăților și recuperare echilibrată:** Dezvoltatorii pot ajusta strategiile de recuperare pentru a se asigura că sunt luate în considerare surse de date echilibrate și reprezentative și pot audita periodic rezultatele pentru a detecta prejudecăți sau tipare distorsionate, folosind modele personalizate pentru organizațiile avansate în știința datelor care utilizează Azure Machine Learning.
+- **Supraveghere umană și conformitate:** Pentru sarcinile sensibile, revizuirea umană rămâne esențială. Agentic RAG nu înlocuiește judecata umană în deciziile cu risc ridicat — o completează, oferind opțiuni verificate mai amănunțit.
 
-![AgentRunExample](../../../translated_images/ro/AgentRunExample.471a94bc40cbdc0c.webp)
+Este esențial să existe instrumente care oferă o evidență clară a acțiunilor. Fără ele, depanarea unui proces cu mai mulți pași poate fi foarte dificilă. Vedeți exemplul următor al unei rulări de agent de la Literal AI (compania din spatele Chainlit):
 
-## Conclusion
+![Exemplu de rulare a agentului](../../../translated_images/ro/AgentRunExample.471a94bc40cbdc0c.webp)
 
-Agentic RAG reprezintă o evoluție naturală în modul în care sistemele AI gestionează sarcini complexe, intensive în date. Prin adoptarea unui model de interacțiune în buclă, selectarea autonomă a instrumentelor și rafinarea interogărilor până la obținerea unui rezultat de înaltă calitate, sistemul trece dincolo de urmarea statică a prompturilor spre un factor de decizie mai adaptiv și conștient de context. Deși rămâne încadrat de infrastructuri și ghiduri etice definite de oameni, aceste capabilități agentice permit interacțiuni AI mai bogate, mai dinamice și, în final, mai utile pentru întreprinderi și utilizatori finali.
+## Concluzie
 
-### Got More Questions about Agentic RAG?
+Agentic RAG reprezintă o evoluție firească în modul în care sistemele de inteligență artificială gestionează sarcinile complexe, care necesită multe date. Adoptând un tipar de interacțiune în buclă, selectând autonom instrumentele și rafinând interogările până la obținerea unui rezultat de înaltă calitate, sistemul depășește simpla urmărire statică a prompturilor și devine un factor de decizie mai adaptabil și mai conștient de context. Deși rămân limitate de infrastructurile definite de oameni și de ghidurile etice, aceste capacități agentice permit interacțiuni cu inteligența artificială mai bogate, mai dinamice și, în cele din urmă, mai utile atât pentru companii, cât și pentru utilizatorii finali.
 
-Join the [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) to meet with other learners, attend office hours and get your AI Agents questions answered.
+### Mai aveți întrebări despre Agentic RAG?
 
-## Additional Resources
-- <a href="https://learn.microsoft.com/training/modules/use-own-data-azure-openai" target="_blank">Implementați Retrieval Augmented Generation (RAG) cu Azure OpenAI Service: Aflați cum să utilizați propriile date cu Azure OpenAI Service. Acest modul Microsoft Learn oferă un ghid cuprinzător privind implementarea RAG</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/concepts/evaluation-approach-gen-ai" target="_blank">Evaluarea aplicațiilor AI generative cu Microsoft Foundry: Acest articol acoperă evaluarea și compararea modelelor pe seturi de date disponibile public, inclusiv aplicații AI agentice și arhitecturi RAG</a>
+Alăturați-vă [Discordului Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) pentru a întâlni alți cursanți, a participa la sesiuni de întrebări și răspunsuri și a primi răspunsuri la întrebările despre agenții AI.
+
+## Resurse suplimentare
+
+- <a href="https://learn.microsoft.com/training/modules/use-own-data-azure-openai" target="_blank">Implementarea generării augmentate prin recuperare (RAG) cu Azure OpenAI Service: Aflați cum să vă folosiți propriile date cu Azure OpenAI Service. Acest modul Microsoft Learn oferă un ghid cuprinzător pentru implementarea RAG</a>
+- <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Evaluarea și observabilitatea în Microsoft Foundry</a>
 - <a href="https://weaviate.io/blog/what-is-agentic-rag" target="_blank">Ce este Agentic RAG | Weaviate</a>
-- <a href="https://ragaboutit.com/agentic-rag-a-complete-guide-to-agent-based-retrieval-augmented-generation/" target="_blank">Agentic RAG: Un ghid complet pentru Retrieval Augmented Generation bazat pe agenți – Noutăți de la generation RAG</a>
-- <a href="https://huggingface.co/learn/cookbook/agent_rag" target="_blank">Agentic RAG: turbocharge your RAG with query reformulation and self-query! Hugging Face Open-Source AI Cookbook</a>
+- <a href="https://ragaboutit.com/agentic-rag-a-complete-guide-to-agent-based-retrieval-augmented-generation/" target="_blank">Agentic RAG: Un ghid complet pentru generarea augmentată prin recuperare bazată pe agenți – Noutăți din domeniul RAG generativ</a>
+- <a href="https://huggingface.co/learn/cookbook/agent_rag" target="_blank">RAG agentic: îmbunătățește-ți RAG-ul cu reformularea interogărilor și interogarea autonomă! Cartea de bucate AI open-source Hugging Face</a>
 - <a href="https://youtu.be/aQ4yQXeB1Ss?si=2HUqBzHoeB5tR04U" target="_blank">Adăugarea unor straturi agentice la RAG</a>
-- <a href="https://www.youtube.com/watch?v=zeAyuLc_f3Q&t=244s" target="_blank">Viitorul asistenților de cunoaștere: Jerry Liu</a>
-- <a href="https://www.youtube.com/watch?v=AOSjiXP1jmQ" target="_blank">Cum să construiești sisteme Agentic RAG</a>
-- <a href="https://ignite.microsoft.com/sessions/BRK102?source=sessions" target="_blank">Utilizarea Microsoft Foundry Agent Service pentru a scala agenții AI</a>
+- <a href="https://www.youtube.com/watch?v=zeAyuLc_f3Q&t=244s" target="_blank">Viitorul asistenților pentru cunoaștere: Jerry Liu</a>
+- <a href="https://www.youtube.com/watch?v=AOSjiXP1jmQ" target="_blank">Cum să construiești sisteme RAG agentice</a>
+- <a href="https://ignite.microsoft.com/sessions/BRK102?source=sessions" target="_blank">Folosirea Microsoft Foundry Agent Service pentru a scala agenții AI</a>
 
 ### Lucrări academice
 
-- <a href="https://arxiv.org/abs/2303.17651" target="_blank">2303.17651 Self-Refine: Rafinare iterativă cu auto-feedback</a>
-- <a href="https://arxiv.org/abs/2303.11366" target="_blank">2303.11366 Reflexion: Agenți de limbaj cu învățare prin întărire verbală</a>
-- <a href="https://arxiv.org/abs/2305.11738" target="_blank">2305.11738 CRITIC: Modelele mari de limbaj se pot autocorecta prin criticare interactivă cu instrumente</a>
-- <a href="https://arxiv.org/abs/2501.09136" target="_blank">2501.09136 Agentic Retrieval-Augmented Generation: O sinteză asupra Agentic RAG</a>
+- <a href="https://arxiv.org/abs/2303.17651" target="_blank">2303.17651 Self-Refine: Rafinare iterativă cu feedback propriu</a>
+- <a href="https://arxiv.org/abs/2303.11366" target="_blank">2303.11366 Reflexion: Agenți lingvistici cu învățare prin consolidare verbală</a>
+- <a href="https://arxiv.org/abs/2305.11738" target="_blank">2305.11738 CRITIC: Modelele lingvistice mari se pot autocorecta prin evaluare interactivă cu instrumente</a>
+- <a href="https://arxiv.org/abs/2501.09136" target="_blank">2501.09136 Generarea augmentată prin recuperare agentică: o analiză a RAG-ului agentic</a>
+
+## Testarea rapidă a acestui agent (opțional)
+
+După ce înveți să implementezi agenți în [Lecția 16](../16-deploying-scalable-agents/README.md), poți testa rapid `TravelRAGAgent` din această lecție — verificând dacă răspunsurile sale rămân ancorate în baza de cunoștințe — cu [`tests/lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json). Consultă [`tests/README.md`](../tests/README.md) pentru a afla cum să-l rulezi.
 
 ## Lecția anterioară
 
@@ -141,11 +149,11 @@ Join the [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) to meet w
 
 ## Lecția următoare
 
-[Construirea agenților AI de încredere](../06-building-trustworthy-agents/README.md)
+[Construirea unor agenți AI de încredere](../06-building-trustworthy-agents/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autoritativă. Pentru informații critice, se recomandă o traducere profesională efectuată de un traducător uman. Nu ne asumăm răspunderea pentru eventualele neînțelegeri sau interpretări greșite care rezultă din utilizarea acestei traduceri.
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

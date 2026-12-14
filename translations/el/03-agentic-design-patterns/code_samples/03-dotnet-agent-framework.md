@@ -1,42 +1,42 @@
-# 🎨 Σχέδια Σχεδίασης Πρακτόρων με Μοντέλα GitHub (.NET)
+# 🎨 Πρότυπα σχεδίασης πρακτόρων με το Microsoft Foundry (Responses API) (.NET)
 
-## 📋 Στόχοι Μάθησης
+## 📋 Μαθησιακοί στόχοι
 
-Αυτό το παράδειγμα παρουσιάζει σχέδια σχεδίασης επιπέδου επιχείρησης για τη δημιουργία έξυπνων πρακτόρων χρησιμοποιώντας το Microsoft Agent Framework σε .NET με ενσωμάτωση Μοντέλων GitHub. Θα μάθετε επαγγελματικά σχέδια και αρχιτεκτονικές προσεγγίσεις που καθιστούν τους πράκτορες έτοιμους για παραγωγή, συντηρήσιμους και επεκτάσιμους.
+Αυτό το παράδειγμα παρουσιάζει πρότυπα σχεδίασης επιχειρησιακού επιπέδου για τη δημιουργία ευφυών πρακτόρων με χρήση του Microsoft Agent Framework σε .NET και ενσωμάτωση με το Microsoft Foundry (Responses API). Θα μάθετε επαγγελματικά πρότυπα και αρχιτεκτονικές προσεγγίσεις που καθιστούν τους πράκτορες έτοιμους για παραγωγή, εύκολους στη συντήρηση και επεκτάσιμους.
 
-### Σχέδια Σχεδίασης Επιπέδου Επιχείρησης
+### Πρότυπα επιχειρησιακής σχεδίασης
 
-- 🏭 **Factory Pattern**: Τυποποιημένη δημιουργία πρακτόρων με εξάρτηση από injection
-- 🔧 **Builder Pattern**: Ρευστή διαμόρφωση και ρύθμιση πρακτόρων
-- 🧵 **Thread-Safe Patterns**: Διαχείριση συνομιλιών με ταυτόχρονη εκτέλεση
-- 📋 **Repository Pattern**: Οργανωμένη διαχείριση εργαλείων και δυνατοτήτων
+- 🏭 **Πρότυπο Factory**: Τυποποιημένη δημιουργία πρακτόρων με έγχυση εξαρτήσεων
+- 🔧 **Πρότυπο Builder**: Ευέλικτη διαμόρφωση και ρύθμιση πρακτόρων
+- 🧵 **Πρότυπα ασφαλή για νήματα**: Διαχείριση ταυτόχρονων συνομιλιών
+- 📋 **Πρότυπο Repository**: Οργανωμένη διαχείριση εργαλείων και δυνατοτήτων
 
-## 🎯 Αρχιτεκτονικά Οφέλη του .NET
+## 🎯 Αρχιτεκτονικά πλεονεκτήματα ειδικά για .NET
 
-### Χαρακτηριστικά Επιπέδου Επιχείρησης
+### Επιχειρησιακές λειτουργίες
 
-- **Ισχυρή Τυποποίηση**: Επικύρωση κατά τη μεταγλώττιση και υποστήριξη IntelliSense
-- **Dependency Injection**: Ενσωμάτωση ενσωματωμένου DI container
-- **Διαχείριση Διαμόρφωσης**: Μοτίβα IConfiguration και Options
+- **Ισχυρή τυποποίηση**: Επικύρωση κατά τη μεταγλώττιση και υποστήριξη IntelliSense
+- **Έγχυση εξαρτήσεων**: Ενσωμάτωση με το ενσωματωμένο κοντέινερ DI
+- **Διαχείριση ρυθμίσεων**: Πρότυπα IConfiguration και Options
 - **Async/Await**: Υποστήριξη ασύγχρονου προγραμματισμού πρώτης κατηγορίας
 
-### Μοτίβα Έτοιμα για Παραγωγή
+### Πρότυπα έτοιμα για παραγωγή
 
-- **Ενσωμάτωση Καταγραφής**: Υποστήριξη ILogger και δομημένης καταγραφής
-- **Έλεγχοι Υγείας**: Ενσωματωμένη παρακολούθηση και διαγνωστικά
-- **Επικύρωση Διαμόρφωσης**: Ισχυρή τυποποίηση με σχολιασμούς δεδομένων
-- **Διαχείριση Σφαλμάτων**: Δομημένη διαχείριση εξαιρέσεων
+- **Ενσωμάτωση καταγραφής**: Υποστήριξη ILogger και δομημένης καταγραφής
+- **Έλεγχοι εύρυθμης λειτουργίας**: Ενσωματωμένη παρακολούθηση και διαγνωστικά
+- **Επικύρωση ρυθμίσεων**: Ισχυρή τυποποίηση με σχολιασμούς δεδομένων
+- **Διαχείριση σφαλμάτων**: Δομημένη διαχείριση εξαιρέσεων
 
-## 🔧 Τεχνική Αρχιτεκτονική
+## 🔧 Τεχνική αρχιτεκτονική
 
-### Κύρια Συστατικά του .NET
+### Βασικά στοιχεία .NET
 
 - **Microsoft.Extensions.AI**: Ενοποιημένες αφαιρέσεις υπηρεσιών AI
-- **Microsoft.Agents.AI**: Πλαίσιο ορχήστρας πρακτόρων επιπέδου επιχείρησης
-- **Ενσωμάτωση Μοντέλων GitHub**: Μοτίβα API πελάτη υψηλής απόδοσης
-- **Σύστημα Διαμόρφωσης**: Ενσωμάτωση appsettings.json και περιβάλλοντος
+- **Microsoft.Agents.AI**: Πλαίσιο ενορχήστρωσης πρακτόρων επιχειρησιακού επιπέδου
+- **Microsoft Foundry (Responses API)**: Πρότυπα προγράμματος-πελάτη API υψηλών επιδόσεων
+- **Σύστημα ρυθμίσεων**: Ενσωμάτωση του appsettings.json και περιβάλλοντος
 
-### Υλοποίηση Σχεδίων Σχεδίασης
+### Υλοποίηση προτύπων σχεδίασης
 
 ```mermaid
 graph LR
@@ -46,103 +46,108 @@ graph LR
     D --> E[AI Agent]
 ```
 
-## 🏗️ Επιδεικνυόμενα Σχέδια Επιπέδου Επιχείρησης
+## 🏗️ Παρουσίαση επιχειρησιακών προτύπων
 
-### 1. **Δημιουργικά Σχέδια**
+### 1. **Δημιουργικά πρότυπα**
 
-- **Agent Factory**: Κεντρική δημιουργία πρακτόρων με συνεπή διαμόρφωση
-- **Builder Pattern**: Ρευστό API για σύνθετη διαμόρφωση πρακτόρων
-- **Singleton Pattern**: Διαχείριση κοινών πόρων και διαμόρφωσης
-- **Dependency Injection**: Χαλαρή σύζευξη και δυνατότητα δοκιμών
+- **Εργοστάσιο πρακτόρων**: Κεντρικοποιημένη δημιουργία πρακτόρων με συνεπή διαμόρφωση
+- **Πρότυπο Builder**: Ευέλικτο API για σύνθετη διαμόρφωση πρακτόρων
+- **Πρότυπο Singleton**: Κοινόχρηστοι πόροι και διαχείριση ρυθμίσεων
+- **Έγχυση εξαρτήσεων**: Χαλαρή σύζευξη και δυνατότητα δοκιμών
 
-### 2. **Συμπεριφορικά Σχέδια**
+### 2. **Συμπεριφορικά πρότυπα**
 
-- **Strategy Pattern**: Εναλλάξιμες στρατηγικές εκτέλεσης εργαλείων
-- **Command Pattern**: Ενθυλακωμένες λειτουργίες πρακτόρων με undo/redo
-- **Observer Pattern**: Διαχείριση κύκλου ζωής πρακτόρων με βάση τα γεγονότα
-- **Template Method**: Τυποποιημένες ροές εργασίας εκτέλεσης πρακτόρων
+- **Πρότυπο Strategy**: Εναλλάξιμες στρατηγικές εκτέλεσης εργαλείων
+- **Πρότυπο Command**: Ενθυλακωμένες λειτουργίες πρακτόρων με αναίρεση/επανάληψη
+- **Πρότυπο Observer**: Διαχείριση του κύκλου ζωής πρακτόρων βάσει συμβάντων
+- **Πρότυπο Template Method**: Τυποποιημένες ροές εργασιών εκτέλεσης πρακτόρων
 
-### 3. **Δομικά Σχέδια**
+### 3. **Δομικά πρότυπα**
 
-- **Adapter Pattern**: Επίπεδο ενσωμάτωσης API Μοντέλων GitHub
-- **Decorator Pattern**: Ενίσχυση δυνατοτήτων πρακτόρων
-- **Facade Pattern**: Απλοποιημένες διεπαφές αλληλεπίδρασης πρακτόρων
-- **Proxy Pattern**: Lazy loading και caching για απόδοση
+- **Πρότυπο Adapter**: Επίπεδο ενσωμάτωσης του Microsoft Foundry (Responses API)
+- **Πρότυπο Decorator**: Ενίσχυση δυνατοτήτων πρακτόρων
+- **Πρότυπο Facade**: Απλοποιημένες διεπαφές αλληλεπίδρασης με πράκτορες
+- **Πρότυπο Proxy**: Τεμπέλικη φόρτωση και προσωρινή αποθήκευση για βελτιωμένη απόδοση
 
-## 📚 Αρχές Σχεδίασης .NET
+## 📚 Αρχές σχεδίασης .NET
 
 ### Αρχές SOLID
 
-- **Single Responsibility**: Κάθε συστατικό έχει έναν σαφή σκοπό
-- **Open/Closed**: Επεκτάσιμο χωρίς τροποποίηση
-- **Liskov Substitution**: Υλοποιήσεις εργαλείων βασισμένες σε διεπαφές
-- **Interface Segregation**: Εστιασμένες, συνεκτικές διεπαφές
-- **Dependency Inversion**: Εξάρτηση από αφαιρέσεις, όχι από συγκεκριμένα
+- **Μοναδική ευθύνη**: Κάθε στοιχείο έχει έναν σαφή σκοπό
+- **Ανοικτό/Κλειστό**: Επεκτάσιμο χωρίς τροποποίηση
+- **Υποκατάσταση Liskov**: Υλοποιήσεις εργαλείων βασισμένες σε διεπαφές
+- **Διαχωρισμός διεπαφών**: Εστιασμένες, συνεκτικές διεπαφές
+- **Αντιστροφή εξαρτήσεων**: Εξάρτηση από αφαιρέσεις, όχι από συγκεκριμένες υλοποιήσεις
 
-### Καθαρή Αρχιτεκτονική
+### Καθαρή αρχιτεκτονική
 
-- **Επίπεδο Τομέα**: Βασικές αφαιρέσεις πρακτόρων και εργαλείων
-- **Επίπεδο Εφαρμογής**: Ορχήστρα πρακτόρων και ροές εργασίας
-- **Επίπεδο Υποδομής**: Ενσωμάτωση Μοντέλων GitHub και εξωτερικών υπηρεσιών
-- **Επίπεδο Παρουσίασης**: Αλληλεπίδραση χρήστη και μορφοποίηση απαντήσεων
+- **Επίπεδο τομέα**: Βασικές αφαιρέσεις πρακτόρων και εργαλείων
+- **Επίπεδο εφαρμογής**: Ενορχήστρωση πρακτόρων και ροές εργασιών
+- **Επίπεδο υποδομής**: Ενσωμάτωση του Microsoft Foundry (Responses API) και εξωτερικών υπηρεσιών
+- **Επίπεδο παρουσίασης**: Αλληλεπίδραση με τον χρήστη και μορφοποίηση αποκρίσεων
 
-## 🔒 Σκέψεις Επιπέδου Επιχείρησης
+## 🔒 Επιχειρησιακά ζητήματα
 
 ### Ασφάλεια
 
-- **Διαχείριση Διαπιστευτηρίων**: Ασφαλής χειρισμός API key με IConfiguration
-- **Επικύρωση Εισόδου**: Ισχυρή τυποποίηση και επικύρωση σχολιασμών δεδομένων
-- **Καθαρισμός Εξόδου**: Ασφαλής επεξεργασία και φιλτράρισμα απαντήσεων
-- **Καταγραφή Ελέγχου**: Ολοκληρωμένη παρακολούθηση λειτουργιών
+- **Διαχείριση διαπιστευτηρίων**: Ασφαλής χειρισμός κλειδιών API με το IConfiguration
+- **Επικύρωση εισόδου**: Ισχυρή τυποποίηση και επικύρωση σχολιασμών δεδομένων
+- **Εξυγίανση εξόδου**: Ασφαλής επεξεργασία και φιλτράρισμα αποκρίσεων
+- **Καταγραφή ελέγχου**: Ολοκληρωμένη παρακολούθηση λειτουργιών
 
 ### Απόδοση
 
-- **Ασύγχρονα Μοτίβα**: Μη μπλοκαρισμένες λειτουργίες I/O
-- **Pooling Συνδέσεων**: Αποτελεσματική διαχείριση HTTP client
-- **Caching**: Cache απαντήσεων για βελτιωμένη απόδοση
-- **Διαχείριση Πόρων**: Σωστή διάθεση και καθαρισμός
+- **Ασύγχρονα πρότυπα**: Μη αποκλειστικές λειτουργίες I/O
+- **Συγκέντρωση συνδέσεων**: Αποδοτική διαχείριση προγραμμάτων-πελατών HTTP
+- **Προσωρινή αποθήκευση**: Αποθήκευση αποκρίσεων στην προσωρινή μνήμη για βελτιωμένη απόδοση
+- **Διαχείριση πόρων**: Ορθά πρότυπα αποδέσμευσης και εκκαθάρισης
 
 ### Επεκτασιμότητα
 
-- **Ασφάλεια Νημάτων**: Υποστήριξη ταυτόχρονης εκτέλεσης πρακτόρων
-- **Pooling Πόρων**: Αποτελεσματική αξιοποίηση πόρων
-- **Διαχείριση Φορτίου**: Περιορισμός ρυθμού και διαχείριση πίεσης
-- **Παρακολούθηση**: Μετρήσεις απόδοσης και έλεγχοι υγείας
+- **Ασφάλεια νημάτων**: Υποστήριξη ταυτόχρονης εκτέλεσης πρακτόρων
+- **Συγκέντρωση πόρων**: Αποδοτική αξιοποίηση πόρων
+- **Διαχείριση φόρτου**: Περιορισμός ρυθμού και διαχείριση ελέγχου ροής προς τα πίσω
+- **Παρακολούθηση**: Μετρικές απόδοσης και έλεγχοι εύρυθμης λειτουργίας
 
-## 🚀 Ανάπτυξη σε Παραγωγή
+## 🚀 Ανάπτυξη σε παραγωγή
 
-- **Διαχείριση Διαμόρφωσης**: Ρυθμίσεις συγκεκριμένες για το περιβάλλον
-- **Στρατηγική Καταγραφής**: Δομημένη καταγραφή με αναγνωριστικά συσχέτισης
-- **Διαχείριση Σφαλμάτων**: Παγκόσμια διαχείριση εξαιρέσεων με σωστή ανάκτηση
-- **Παρακολούθηση**: Application insights και μετρητές απόδοσης
-- **Δοκιμές**: Μοτίβα μονάδων, ολοκλήρωσης και δοκιμών φόρτωσης
+- **Διαχείριση ρυθμίσεων**: Ρυθμίσεις ειδικές για κάθε περιβάλλον
+- **Στρατηγική καταγραφής**: Δομημένη καταγραφή με αναγνωριστικά συσχέτισης
+- **Διαχείριση σφαλμάτων**: Καθολικός χειρισμός εξαιρέσεων με κατάλληλη αποκατάσταση
+- **Παρακολούθηση**: Application Insights και μετρητές επιδόσεων
+- **Δοκιμές**: Μοτίβα δοκιμών μονάδας, δοκιμών ενσωμάτωσης και δοκιμών φόρτου
 
-Έτοιμοι να δημιουργήσετε έξυπνους πράκτορες επιπέδου επιχείρησης με .NET; Ας σχεδιάσουμε κάτι ανθεκτικό! 🏢✨
+Είστε έτοιμοι να δημιουργήσετε ευφυείς πράκτορες επιχειρησιακού επιπέδου με .NET; Ας σχεδιάσουμε κάτι ανθεκτικό! 🏢✨
 
 ## 🚀 Ξεκινώντας
 
+Οι πράκτορες αυτού του δείγματος εκτελούνται εντός της διεργασίας. Καλούν το Responses API του έργου για συμπερασμό μοντέλου· δεν είναι καταχωρισμένες εκδόσεις πρακτόρων στο Foundry. Τα καρφιτσωμένα πακέτα SDK χαρακτηρίζουν ορισμένους τύπους Responses και εργαλείων ως πειραματικούς· τα παραδείγματα ενεργοποιούν ρητά αυτές τις διαγνώσεις.
+
 ### Προαπαιτούμενα
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) ή νεότερο
-- [GitHub Models API access token](https://docs.github.com/github-models/github-models-at-scale/using-your-own-api-keys-in-github-models)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) ή νεότερη έκδοση
+- Μια [συνδρομή Azure](https://azure.microsoft.com/free/) με έργο Microsoft Foundry και ανάπτυξη μοντέλου συμβατή με το Responses API
+- Το [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — συνδεθείτε με `az login`
 
-### Απαιτούμενες Μεταβλητές Περιβάλλοντος
+### Απαιτούμενες μεταβλητές περιβάλλοντος
 
 ```bash
 # zsh/bash
-export GH_TOKEN=<your_github_token>
-export GH_ENDPOINT=https://models.github.ai/inference
-export GH_MODEL_ID=openai/gpt-5-mini
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ```powershell
 # PowerShell
-$env:GH_TOKEN = "<your_github_token>"
-$env:GH_ENDPOINT = "https://models.github.ai/inference"
-$env:GH_MODEL_ID = "openai/gpt-5-mini"
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
-### Παράδειγμα Κώδικα
+### Δείγμα κώδικα
 
 Για να εκτελέσετε το παράδειγμα κώδικα,
 
@@ -160,138 +165,9 @@ dotnet run ./03-dotnet-agent-framework.cs
 
 Δείτε το [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) για τον πλήρη κώδικα.
 
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-
-using System.ClientModel;
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using OpenAI;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Extract configuration from environment variables
-// Retrieve the GitHub Models API endpoint, defaults to https://models.github.ai/inference if not specified
-// Retrieve the model ID, defaults to openai/gpt-5-mini if not specified
-// Retrieve the GitHub token for authentication, throws exception if not specified
-var github_endpoint = Environment.GetEnvironmentVariable("GH_ENDPOINT") ?? "https://models.github.ai/inference";
-var github_model_id = Environment.GetEnvironmentVariable("GH_MODEL_ID") ?? "openai/gpt-5-mini";
-var github_token = Environment.GetEnvironmentVariable("GH_TOKEN") ?? throw new InvalidOperationException("GH_TOKEN is not set.");
-
-// Configure OpenAI Client Options
-// Create configuration options to point to GitHub Models endpoint
-// This redirects OpenAI client calls to GitHub's model inference service
-var openAIOptions = new OpenAIClientOptions()
-{
-    Endpoint = new Uri(github_endpoint)
-};
-
-// Initialize OpenAI Client with GitHub Models Configuration
-// Create OpenAI client using GitHub token for authentication
-// Configure it to use GitHub Models endpoint instead of OpenAI directly
-var openAIClient = new OpenAIClient(new ApiKeyCredential(github_token), openAIOptions);
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Initialize complete agent pipeline: OpenAI client → Chat client → AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = openAIClient
-    .GetChatClient(github_model_id)
-    .CreateAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Thread for Context Management
-// Initialize a new conversation thread to maintain context across multiple interactions
-// Threads enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-AgentThread thread = agent.GetNewThread();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the thread parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation threads and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
-
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Αποποίηση ευθυνών**:  
-Αυτό το έγγραφο έχει μεταφραστεί χρησιμοποιώντας την υπηρεσία αυτόματης μετάφρασης AI [Co-op Translator](https://github.com/Azure/co-op-translator). Παρόλο που καταβάλλουμε προσπάθειες για ακρίβεια, παρακαλούμε να έχετε υπόψη ότι οι αυτόματες μεταφράσεις ενδέχεται να περιέχουν λάθη ή ανακρίβειες. Το πρωτότυπο έγγραφο στη μητρική του γλώσσα θα πρέπει να θεωρείται η αυθεντική πηγή. Για κρίσιμες πληροφορίες, συνιστάται επαγγελματική ανθρώπινη μετάφραση. Δεν φέρουμε ευθύνη για τυχόν παρεξηγήσεις ή εσφαλμένες ερμηνείες που προκύπτουν από τη χρήση αυτής της μετάφρασης.
+**Αποποίηση ευθυνών**:
+Αυτό το έγγραφο έχει μεταφραστεί χρησιμοποιώντας την υπηρεσία μετάφρασης με τεχνητή νοημοσύνη [Co-op Translator](https://github.com/Azure/co-op-translator). Ενώ επιδιώκουμε την ακρίβεια, παρακαλούμε να έχετε υπόψη ότι οι αυτοματοποιημένες μεταφράσεις ενδέχεται να περιέχουν λάθη ή ανακρίβειες. Το πρωτότυπο έγγραφο στη μητρική του γλώσσα πρέπει να θεωρείται η αυθεντική πηγή. Για κρίσιμες πληροφορίες, συνιστάται επαγγελματική ανθρώπινη μετάφραση. Δεν φέρουμε ευθύνη για τυχόν παρεξηγήσεις ή λανθασμένες ερμηνείες που προκύπτουν από τη χρήση αυτής της μετάφρασης.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

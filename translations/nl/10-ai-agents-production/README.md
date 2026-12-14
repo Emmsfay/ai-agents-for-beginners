@@ -1,72 +1,72 @@
-# AI-agents in productie: Observeerbaarheid & Evaluatie
+# AI-agents in productie: observeerbaarheid en evaluatie
 
 [![AI-agents in productie](../../../translated_images/nl/lesson-10-thumbnail.2b79a30773db093e.webp)](https://youtu.be/l4TP6IyJxmQ?si=reGOyeqjxFevyDq9)
 
-Naarmate AI-agents evolueren van experimentele prototypes naar toepassingen in de echte wereld, wordt het belangrijk om hun gedrag te begrijpen, hun prestaties te monitoren en hun uitkomsten systematisch te evalueren.
+Nu AI-agents zich ontwikkelen van experimentele prototypes tot toepassingen in de praktijk, wordt het belangrijk om hun gedrag te begrijpen, hun prestaties te monitoren en hun uitvoer systematisch te evalueren.
 
 ## Leerdoelen
 
-Na het voltooien van deze les weet je hoe/begrijp je:
-- Kernconcepten van observeerbaarheid en evaluatie van agents
+Na het voltooien van deze les weet je hoe je/kunt begrijpen:
+- Kernbegrippen van observeerbaarheid en evaluatie van agents
 - Technieken om de prestaties, kosten en effectiviteit van agents te verbeteren
 - Wat en hoe je je AI-agents systematisch evalueert
-- Hoe je kosten kunt beheersen bij het in productie nemen van AI-agents
-- Hoe je agents kunt instrumenteren die zijn gebouwd met Microsoft Agent Framework
+- Hoe je de kosten beheerst wanneer je AI-agents naar productie uitrolt
+- Hoe je agents instrumenteert die zijn gebouwd met Microsoft Agent Framework
 
-Het doel is je de kennis te geven om je "black box" agents te transformeren naar transparante, beheersbare en betrouwbare systemen.
+Het doel is je de kennis te bieden waarmee je je 'blackbox'-agents kunt omvormen tot transparante, beheersbare en betrouwbare systemen.
 
-_**Opmerking:** Het is belangrijk om AI-agents te implementeren die veilig en betrouwbaar zijn. Bekijk ook de les [Building Trustworthy AI Agents](./06-building-trustworthy-agents/README.md)._
+_**Opmerking:** Het is belangrijk om veilige en betrouwbare AI-agents in te zetten. Bekijk ook de les [Betrouwbare AI-agents bouwen](../06-building-trustworthy-agents/README.md) .._
 
-## Traces en Spans
+## Traces en spans
 
-Observeerbaarheidstools zoals [Langfuse](https://langfuse.com/) of [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-azure-ai-foundry) stellen agent-runs meestal voor als traces en spans.
+Hulpmiddelen voor observeerbaarheid, zoals [Langfuse](https://langfuse.com/) of [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/what-is-foundry) geven agentuitvoeringen doorgaans weer als traces en spans.
 
-- **Trace** vertegenwoordigt een volledige agenttaak van begin tot eind (zoals het afhandelen van een gebruikersvraag).
-- **Spans** zijn individuele stappen binnen de trace (zoals het aanroepen van een taalmodel of het ophalen van gegevens).
+- **Een trace** staat voor een volledige agenttaak, van begin tot eind (zoals het afhandelen van een gebruikersvraag).
+- **Spans** zijn afzonderlijke stappen binnen de trace (zoals een taalmodel aanroepen of gegevens ophalen).
 
-![Traceboom in Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/trace-tree.png)
+![Tracediagram in Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/trace-tree.png)
 <!-- Image URL retained for illustration purposes -->
 
-Zonder observeerbaarheid kan een AI-agent aanvoelen als een "black box" – de interne staat en redenering zijn ondoorzichtig, wat het moeilijk maakt om problemen te diagnosticeren of prestaties te optimaliseren. Met observeerbaarheid veranderen agents in "glass boxes" en bieden ze de transparantie die essentieel is voor het opbouwen van vertrouwen en ervoor te zorgen dat ze werken zoals bedoeld. 
+Zonder observeerbaarheid kan een AI-agent aanvoelen als een 'black box': de interne toestand en redenering zijn ondoorzichtig, waardoor problemen moeilijk te diagnosticeren zijn en de prestaties lastig te optimaliseren zijn. Met observeerbaarheid worden agents 'glazen dozen': ze bieden transparantie, wat essentieel is om vertrouwen op te bouwen en ervoor te zorgen dat ze werken zoals bedoeld. 
 
 ## Waarom observeerbaarheid belangrijk is in productieomgevingen
 
-Het overbrengen van AI-agents naar productieomgevingen brengt een nieuwe reeks uitdagingen en vereisten met zich mee. Observeerbaarheid is niet langer een "nice-to-have" maar een kritische capaciteit:
+De overgang van AI-agents naar productieomgevingen brengt nieuwe uitdagingen en vereisten met zich mee. Observeerbaarheid is niet langer iets wat je er 'mooi bij hebt', maar een essentiële mogelijkheid:
 
-*   **Foutopsporing en oorzaakanalyse**: Wanneer een agent faalt of een onverwacht resultaat produceert, bieden observeerbaarheidstools de traces die nodig zijn om de bron van de fout te achterhalen. Dit is vooral belangrijk bij complexe agents die meerdere LLM-aanroepen, toolinteracties en conditionele logica kunnen omvatten.
-*   **Latentie- en kostenbeheer**: AI-agents vertrouwen vaak op LLM's en andere externe API's die per token of per oproep worden gefactureerd. Observeerbaarheid maakt nauwkeurige tracking van deze oproepen mogelijk, zodat je operaties kunt identificeren die onnodig traag of duur zijn. Dit stelt teams in staat prompts te optimaliseren, efficiëntere modellen te kiezen of workflows te herontwerpen om operationele kosten te beheersen en een goede gebruikerservaring te waarborgen.
-*   **Vertrouwen, veiligheid en naleving**: In veel toepassingen is het belangrijk te zorgen dat agents veilig en ethisch handelen. Observeerbaarheid levert een audittrail van agentacties en -beslissingen. Dit kan worden gebruikt om problemen zoals promptinjectie, het genereren van schadelijke inhoud of het onjuist omgaan met persoonsidentificeerbare informatie (PII) te detecteren en te mitigeren. Je kunt bijvoorbeeld traces bekijken om te begrijpen waarom een agent een bepaald antwoord gaf of een specifieke tool gebruikte.
-*   **Continue verbeteringslussen**: Observeerbaarheidsdata vormt de basis voor een iteratief ontwikkelproces. Door te monitoren hoe agents presteren in de echte wereld, kunnen teams verbeterpunten identificeren, data verzamelen voor het fijnslijpen van modellen en de impact van wijzigingen valideren. Dit creëert een feedbackloop waarbij inzichten uit online evaluatie offline experimenten en verfijning informeren, wat leidt tot steeds betere agentprestaties.
+*   **Fouten opsporen en de hoofdoorzaak analyseren**: Wanneer een agent faalt of onverwachte uitvoer produceert, bieden hulpmiddelen voor observeerbaarheid de traces die nodig zijn om de bron van de fout te vinden. Dit is vooral belangrijk bij complexe agents die meerdere LLM-aanroepen, interacties met tools en voorwaardelijke logica kunnen bevatten.
+*   **Latentie en kosten beheren**: AI-agents zijn vaak afhankelijk van LLM's en andere externe API's waarvoor per token of per aanroep kosten in rekening worden gebracht. Observeerbaarheid maakt het mogelijk deze aanroepen nauwkeurig bij te houden en bewerkingen te identificeren die buitensporig traag of duur zijn. Zo kunnen teams prompts optimaliseren, efficiëntere modellen kiezen of workflows opnieuw ontwerpen om de operationele kosten te beheersen en een goede gebruikerservaring te waarborgen.
+*   **Vertrouwen, veiligheid en naleving**: In veel toepassingen is het belangrijk ervoor te zorgen dat agents zich veilig en ethisch gedragen. Observeerbaarheid biedt een audittrail van agentacties en -beslissingen. Die kan worden gebruikt om problemen op te sporen en te beperken, zoals promptinjectie, het genereren van schadelijke inhoud of het verkeerd omgaan met persoonlijk identificeerbare informatie (PII). Je kunt bijvoorbeeld traces bekijken om te begrijpen waarom een agent een bepaald antwoord gaf of een specifieke tool gebruikte.
+*   **Voortdurende verbetercycli**: Gegevens over observeerbaarheid vormen de basis voor een iteratief ontwikkelingsproces. Door te monitoren hoe agents in de praktijk presteren, kunnen teams verbeterpunten vaststellen, gegevens verzamelen voor het finetunen van modellen en de impact van wijzigingen valideren. Zo ontstaat een feedbacklus waarin inzichten uit online evaluaties in productie offline experimenten en verfijningen informeren, wat leidt tot steeds betere agentprestaties.
 
-## Belangrijke metrics om te volgen
+## Belangrijke meetwaarden om bij te houden
 
-Om het gedrag van agents te monitoren en te begrijpen, moet een reeks metrics en signalen worden bijgehouden. Hoewel de specifieke metrics kunnen variëren afhankelijk van het doel van de agent, zijn sommige universeel belangrijk.
+Om het gedrag van agents te monitoren en te begrijpen, moet je uiteenlopende meetwaarden en signalen bijhouden. Welke meetwaarden precies relevant zijn, hangt mogelijk af van het doel van de agent, maar sommige zijn altijd belangrijk.
 
-Hier zijn enkele van de meest voorkomende metrics die observeerbaarheidstools monitoren:
+Hier zijn enkele van de meestgebruikte meetwaarden die hulpmiddelen voor observeerbaarheid monitoren:
 
-**Latentie:** Hoe snel reageert de agent? Lange wachttijden hebben een negatieve invloed op de gebruikerservaring. Je zou latentie voor taken en individuele stappen moeten meten door agent-runs te traceren. Bijvoorbeeld, een agent die 20 seconden nodig heeft voor alle modelaanroepen kan worden versneld door een sneller model te gebruiken of modelaanroepen parallel uit te voeren.
+**Latentie:** Hoe snel reageert de agent? Lange wachttijden hebben een negatieve invloed op de gebruikerservaring. Meet de latentie van taken en afzonderlijke stappen door agentuitvoeringen te traceren. Een agent die bijvoorbeeld in totaal 20 seconden nodig heeft voor alle modelaanroepen, kan worden versneld door een sneller model te gebruiken of modelaanroepen parallel uit te voeren.
 
-**Kosten:** Wat zijn de kosten per agent-run? AI-agents vertrouwen op LLM-aanroepen die per token worden gefactureerd of op externe API's. Frequent gebruik van tools of meerdere prompts kan de kosten snel verhogen. Als een agent bijvoorbeeld een LLM vijf keer aanroept voor een marginale kwaliteitsverbetering, moet je beoordelen of die kosten gerechtvaardigd zijn of dat je het aantal oproepen kunt verminderen of een goedkoper model kunt gebruiken. Realtime monitoring kan ook onverwachte pieken identificeren (bijv. bugs die leiden tot excessieve API-lussen).
+**Kosten:** Wat kost één agentuitvoering? AI-agents zijn afhankelijk van LLM-aanroepen waarvoor per token kosten in rekening worden gebracht, of van externe API's. Regelmatig toolgebruik of meerdere prompts kunnen de kosten snel opdrijven. Als een agent bijvoorbeeld vijf keer een LLM aanroept voor een marginale kwaliteitsverbetering, moet je beoordelen of die kosten gerechtvaardigd zijn, of dat je het aantal aanroepen kunt verminderen of een goedkoper model kunt gebruiken. Realtime monitoring kan ook helpen onverwachte pieken te herkennen (bijvoorbeeld bugs die buitensporig veel API-lussen veroorzaken).
 
-**Verzoekfouten:** Hoeveel verzoeken zijn er mislukt? Dit kan API-fouten of mislukte toolaanroepen omvatten. Om je agent robuuster te maken in productie, kun je dan fallback- of retry-mechanismen instellen. Bijv. als LLM-provider A uitvalt, schakel je over naar LLM-provider B als reserve.
+**Fouten bij aanvragen:** Hoeveel aanvragen heeft de agent niet kunnen verwerken? Dit kunnen API-fouten of mislukte toolaanroepen zijn. Om je agent in productie hier beter tegen bestand te maken, kun je terugvalopties of nieuwe pogingen instellen. Als LLM-provider A bijvoorbeeld niet beschikbaar is, schakel je over op LLM-provider B als back-up.
 
-**Gebruikersfeedback:** Het implementeren van directe gebruikersbeoordelingen levert waardevolle inzichten op. Dit kan expliciete beoordelingen omvatten (👍thumbs-up/👎down, ⭐1-5 sterren) of tekstuele opmerkingen. Aanhoudend negatieve feedback moet een waarschuwing zijn dat de agent niet werkt zoals verwacht. 
+**Feedback van gebruikers:** Rechtstreekse evaluaties door gebruikers leveren waardevolle inzichten op. Dit kunnen expliciete beoordelingen zijn (👍duimpje omhoog/👎omlaag, ⭐1-5 sterren) of tekstuele opmerkingen. Aanhoudend negatieve feedback moet je alert maken, want die wijst erop dat de agent niet naar verwachting werkt. 
 
-**Impliciete gebruikersfeedback:** Gebruikersgedrag biedt indirecte feedback, zelfs zonder expliciete beoordelingen. Dit kan onmiddellijke herformulering van vragen, herhaalde queries of het klikken op een retry-knop omvatten. Bijv. als je ziet dat gebruikers herhaaldelijk dezelfde vraag stellen, is dat een teken dat de agent niet functioneert zoals verwacht.
+**Impliciete feedback van gebruikers:** Gebruikersgedrag levert indirecte feedback op, ook zonder expliciete beoordelingen. Dit kan bestaan uit het direct anders formuleren van een vraag, herhaalde vragen of het klikken op een knop om het opnieuw te proberen. Als je bijvoorbeeld ziet dat gebruikers steeds dezelfde vraag stellen, wijst dat erop dat de agent niet naar verwachting werkt.
 
-**Nauwkeurigheid:** Hoe vaak produceert de agent correcte of gewenste outputs? Definities van nauwkeurigheid variëren (bijv. correctheid van probleemoplossing, nauwkeurigheid van informatieopvraging, gebruikerstevredenheid). De eerste stap is te definiëren hoe succes eruitziet voor jouw agent. Je kunt nauwkeurigheid volgen via geautomatiseerde controles, evaluatiescores of taakvoltooiingslabels. Bijvoorbeeld, traces markeren als "geslaagd" of "mislukt". 
+**Nauwkeurigheid:** Hoe vaak produceert de agent correcte of gewenste uitvoer? De definitie van nauwkeurigheid verschilt (bijvoorbeeld correctheid bij het oplossen van problemen, nauwkeurigheid bij het ophalen van informatie, gebruikerstevredenheid). De eerste stap is vaststellen hoe succes eruitziet voor je agent. Je kunt nauwkeurigheid bijhouden met geautomatiseerde controles, evaluatiescores of labels voor taakvoltooiing. Je kunt traces bijvoorbeeld markeren als 'geslaagd' of 'mislukt'. 
 
-**Geautomatiseerde evaluatiemetrics:** Je kunt ook geautomatiseerde evaluaties opzetten. Bijvoorbeeld, je kunt een LLM gebruiken om de output van de agent te scoren, bijv. of deze behulpzaam of nauwkeurig is. Er zijn ook verschillende open-sourcebibliotheken die helpen verschillende aspecten van de agent te scoren, bijv. [RAGAS](https://docs.ragas.io/) voor RAG-agents of [LLM Guard](https://llm-guard.com/) om schadelijke taal of promptinjectie te detecteren. 
+**Geautomatiseerde evaluatiemeetwaarden:** Je kunt ook geautomatiseerde evaluaties instellen. Je kunt bijvoorbeeld een LLM gebruiken om de uitvoer van de agent te beoordelen, bijvoorbeeld op behulpzaamheid en nauwkeurigheid. Er zijn ook verschillende open-sourcelibraries waarmee je uiteenlopende aspecten van de agent kunt beoordelen. Bijvoorbeeld [RAGAS](https://docs.ragas.io/) voor RAG-agents of [LLM Guard](https://github.com/protectai/llm-guard) om schadelijke taal of promptinjectie op te sporen. 
 
-In de praktijk geeft een combinatie van deze metrics de beste dekking van de gezondheid van een AI-agent. In het [voorbeeldnotebook](./code_samples/10-expense_claim-demo.ipynb) van dit hoofdstuk laten we zien hoe deze metrics eruitzien in echte voorbeelden, maar eerst leren we hoe een typische evaluatieworkflow eruitziet.
+In de praktijk geeft een combinatie van deze meetwaarden het beste beeld van de gezondheid van een AI-agent. In het [voorbeeldnotebook](./code_samples/10-expense_claim-demo.ipynb)van dit hoofdstuk laten we zien hoe deze meetwaarden er in praktijkvoorbeelden uitzien. Maar eerst bekijken we hoe een typische evaluatieworkflow eruitziet.
 
-## Instrumenteer je agent
+## Je agent instrumenteren
 
-Om tracegegevens te verzamelen, moet je je code instrumenteren. Het doel is de agentcode te instrumenteren zodat deze traces en metrics genereert die door een observeerbaarheidsplatform kunnen worden vastgelegd, verwerkt en gevisualiseerd.
+Om tracingsgegevens te verzamelen, moet je je code instrumenteren. Het doel is de agentcode zo te instrumenteren dat deze traces en meetwaarden genereert die door een platform voor observeerbaarheid kunnen worden vastgelegd, verwerkt en gevisualiseerd.
 
-**OpenTelemetry (OTel):** [OpenTelemetry](https://opentelemetry.io/) is uitgegroeid tot een industrieel standaard voor LLM-observeerbaarheid. Het biedt een set API's, SDK's en tools voor het genereren, verzamelen en exporteren van telemetriedata. 
+**OpenTelemetry (OTel):** [OpenTelemetry](https://opentelemetry.io/) is uitgegroeid tot een industriestandaard voor observeerbaarheid van LLM's. Het biedt een reeks API's, SDK's en tools om telemetriegegevens te genereren, verzamelen en exporteren. 
 
-Er zijn veel instrumentatielibraries die bestaande agentframeworks omhullen en het eenvoudig maken om OpenTelemetry-spans naar een observeerbaarheidstool te exporteren. Microsoft Agent Framework integreert native met OpenTelemetry. Hieronder een voorbeeld van het instrumenteren van een MAF-agent:
+Er zijn veel instrumentatiebibliotheken die bestaande agentframeworks omhullen en het eenvoudig maken om OpenTelemetry-spans naar een hulpmiddel voor observeerbaarheid te exporteren. Microsoft Agent Framework is standaard geïntegreerd met OpenTelemetry. Hieronder zie je een voorbeeld van het instrumenteren van een MAF-agent:
 
 ```python
 from agent_framework.observability import get_tracer, get_meter
@@ -75,15 +75,15 @@ tracer = get_tracer()
 meter = get_meter()
 
 with tracer.start_as_current_span("agent_run"):
-    # De uitvoering van de agent wordt automatisch gevolgd
+    # Agent execution is traced automatically
     pass
 ```
 
-Het [voorbeeldnotebook](./code_samples/10-expense_claim-demo.ipynb) in dit hoofdstuk demonstreert hoe je je MAF-agent kunt instrumenteren.
+Het [voorbeeldnotebook](./code_samples/10-expense_claim-demo.ipynb) in dit hoofdstuk laat zien hoe je je MAF-agent instrumenteert.
 
-**Handmatig aanmaken van spans:** Hoewel instrumentatielibraries een goede basis bieden, zijn er vaak gevallen waarin meer gedetailleerde of aangepaste informatie nodig is. Je kunt handmatig spans aanmaken om aangepaste applicatielogica toe te voegen. Belangrijker nog, je kunt automatisch of handmatig aangemaakte spans verrijken met aangepaste attributen (ook bekend als tags of metadata). Deze attributen kunnen bedrijfsspecifieke gegevens, tussentijdse berekeningen of elke context bevatten die nuttig kan zijn voor debugging of analyse, zoals `user_id`, `session_id` of `model_version`.
+**Handmatig spans aanmaken:** Instrumentatiebibliotheken bieden een goede basis, maar soms is meer gedetailleerde of aangepaste informatie nodig. Je kunt handmatig spans aanmaken om aangepaste toepassingslogica toe te voegen. Belangrijker nog: je kunt automatisch of handmatig aangemaakte spans uitbreiden met aangepaste kenmerken (ook wel tags of metagegevens genoemd). Deze kenmerken kunnen bedrijfsspecifieke gegevens, tussentijdse berekeningen of context bevatten die nuttig kan zijn voor foutopsporing of analyse, zoals `user_id`, `session_id`, of `model_version`.
 
-Example on creating traces and spans manually with the [Langfuse Python SDK](https://langfuse.com/docs/sdk/python/sdk-v3): 
+Voorbeeld van het handmatig aanmaken van traces en spans met de [Langfuse Python SDK](https://langfuse.com/docs/sdk/python/sdk-v3): 
 
 ```python
 from langfuse import get_client
@@ -95,83 +95,99 @@ span = langfuse.start_span(name="my-span")
 span.end()
 ```
 
-## Agent-evaluatie
+## Agent evalueren
 
-Observeerbaarheid levert ons metrics, maar evaluatie is het proces van het analyseren van die data (en het uitvoeren van tests) om te bepalen hoe goed een AI-agent presteert en hoe deze kan worden verbeterd. Met andere woorden, zodra je die traces en metrics hebt, hoe gebruik je ze om de agent te beoordelen en beslissingen te nemen? 
+Observeerbaarheid levert ons meetwaarden op, maar evaluatie is het proces waarbij we die gegevens analyseren (en tests uitvoeren) om te bepalen hoe goed een AI-agent presteert en hoe deze kan worden verbeterd. Met andere woorden: zodra je die traces en meetwaarden hebt, hoe gebruik je die dan om de agent te beoordelen en beslissingen te nemen? 
 
-Regelmatige evaluatie is belangrijk omdat AI-agents vaak niet-deterministisch zijn en kunnen evolueren (door updates of drift in modelgedrag) – zonder evaluatie zou je niet weten of je "slimme agent" zijn werk goed doet of is teruggevallen.
+Regelmatige evaluatie is belangrijk omdat AI-agents vaak niet-deterministisch zijn en zich kunnen ontwikkelen (door updates of veranderend modelgedrag) — zonder evaluatie weet je niet of je 'slimme agent' zijn werk daadwerkelijk goed doet of achteruit is gegaan.
 
-Er zijn twee categorieën evaluaties voor AI-agents: **online-evaluatie** en **offline-evaluatie**. Beide zijn waardevol en vullen elkaar aan. We beginnen meestal met offline-evaluatie, omdat dit de minimale noodzakelijke stap is voordat je een agent in productie neemt.
+Er zijn twee categorieën evaluaties voor AI-agents: **online evaluatie** en **offline evaluatie**. Beide zijn waardevol en vullen elkaar aan. Meestal beginnen we met offline evaluatie, omdat dit de minimale vereiste stap is voordat je een agent uitrolt.
 
-### Offline-evaluatie
+### Offline evaluatie
 
 ![Datasetitems in Langfuse](https://langfuse.com/images/cookbook/example-autogen-evaluation/example-dataset.png)
 
-Dit houdt in dat je de agent in een gecontroleerde omgeving evalueert, doorgaans met testdatasets en niet met live gebruikersqueries. Je gebruikt samengestelde datasets waarbij je weet wat de verwachte output of het correcte gedrag is en voert je agent daarop uit. 
+Hierbij evalueer je de agent in een gecontroleerde omgeving, doorgaans met testdatasets en niet met live gebruikersvragen. Je gebruikt zorgvuldig samengestelde datasets waarvan je de verwachte uitvoer of het juiste gedrag kent, en voert je agent daarop uit. 
 
-Als je bijvoorbeeld een agent hebt gebouwd voor wiskundige verhaaltjessommen, kun je een [testdataset](https://huggingface.co/datasets/gsm8k) hebben van 100 problemen met bekende antwoorden. Offline-evaluatie wordt vaak tijdens de ontwikkeling gedaan (en kan deel uitmaken van CI/CD-pijplijnen) om verbeteringen te controleren of regressies te voorkomen. Het voordeel is dat het **herhaalbaar is en je heldere nauwkeurigheidsmetrics kunt krijgen omdat je grondwaarheid hebt**. Je kunt ook gebruikersqueries simuleren en de reacties van de agent meten aan de hand van ideale antwoorden of geautomatiseerde metrics zoals hierboven beschreven. 
+Als je bijvoorbeeld een agent hebt gebouwd die verhaalsommen oplost, kun je een [testdataset](https://huggingface.co/datasets/openai/gsm8k) hebben met 100 opgaven waarvan de antwoorden bekend zijn. Offline evaluatie vindt vaak plaats tijdens de ontwikkeling (en kan onderdeel zijn van CI/CD-pijplijnen) om verbeteringen te controleren of regressies te voorkomen. Het voordeel is dat deze evaluatie **herhaalbaar is en duidelijke nauwkeurigheidsmetingen oplevert, omdat je over de juiste antwoorden beschikt**. Je kunt ook gebruikersvragen simuleren en de reacties van de agent vergelijken met ideale antwoorden, of de hierboven beschreven geautomatiseerde meetwaarden gebruiken. 
 
-De belangrijkste uitdaging bij offline-evaluatie is ervoor te zorgen dat je testdataset volledig is en relevant blijft – de agent kan goed presteren op een vaste testset maar heel andere queries tegenkomen in productie. Daarom moet je testsets bijwerken met nieuwe randgevallen en voorbeelden die echte scenario's weerspiegelen​. Een mix van kleine "smoke-test" gevallen en grotere evaluatiesets is nuttig: kleine sets voor snelle controles en grotere voor bredere prestatiestatistieken​.
+De belangrijkste uitdaging bij offline evaluatie is ervoor zorgen dat je testdataset volledig en relevant blijft: de agent kan goed presteren op een vaste testset, maar in productie heel andere vragen tegenkomen. Werk testsets daarom bij met nieuwe randgevallen en voorbeelden die praktijksituaties weerspiegelen. Een combinatie van kleine 'smoketests' en grotere evaluatiesets is nuttig: kleine sets voor snelle controles en grotere sets voor bredere prestatiemetingen.
 
-### Online-evaluatie 
+### Online evaluatie 
 
-![Overzicht van observeerbaarheidsmetrics](https://langfuse.com/images/cookbook/example-autogen-evaluation/dashboard.png)
+![Overzicht van meetwaarden voor observeerbaarheid](https://langfuse.com/images/cookbook/example-autogen-evaluation/dashboard.png)
 
-Dit verwijst naar het evalueren van de agent in een live, echte omgeving, d.w.z. tijdens daadwerkelijk gebruik in productie. Online-evaluatie omvat het monitoren van de prestaties van de agent bij echte gebruikersinteracties en het continu analyseren van uitkomsten. 
+Hierbij evalueer je de agent in een live omgeving in de praktijk, dus tijdens daadwerkelijk gebruik in productie. Bij online evaluatie monitor je de prestaties van de agent bij echte interacties met gebruikers en analyseer je voortdurend de resultaten. 
 
-Bijvoorbeeld, je kunt slagingspercentages, gebruikerstevredenheidsscores of andere metrics op live verkeer bijhouden. Het voordeel van online-evaluatie is dat het **dingen vastlegt die je mogelijk niet in een labsetting voorziet** – je kunt modeldrift in de loop van de tijd waarnemen (als de effectiviteit van de agent afneemt doordat invoerpatronen veranderen) en onverwachte queries of situaties opvangen die niet in je testdata stonden​. Het geeft een waarheidsgetrouw beeld van hoe de agent zich in het wild gedraagt. 
+Je kunt bijvoorbeeld succespercentages, gebruikerstevredenheidsscores of andere meetwaarden voor live verkeer bijhouden. Het voordeel van online evaluatie is dat deze **zaken aan het licht brengt die je in een testomgeving misschien niet had voorzien** — je kunt modeldrift in de loop van de tijd waarnemen (als de effectiviteit van de agent afneemt doordat invoerpatronen veranderen) en onverwachte vragen of situaties opsporen die niet in je testgegevens voorkwamen. Zo krijg je een waarheidsgetrouw beeld van het gedrag van de agent in de praktijk. 
 
-Online-evaluatie omvat vaak het verzamelen van impliciete en expliciete gebruikersfeedback, zoals eerder besproken, en het eventueel uitvoeren van shadow-tests of A/B-tests (waarbij een nieuwe versie van de agent parallel draait om te vergelijken met de oude). De uitdaging is dat het lastig kan zijn om betrouwbare labels of scores voor live-interacties te krijgen – je moet mogelijk vertrouwen op gebruikersfeedback of downstream-metrics (zoals heeft de gebruiker op het resultaat geklikt).
+Bij online evaluatie verzamel je vaak impliciete en expliciete feedback van gebruikers, zoals besproken, en voer je mogelijk schaduwtests of A/B-tests (uit, waarbij een nieuwe versie van de agent parallel draait om die met de oude te vergelijken). De uitdaging is dat het lastig kan zijn om betrouwbare labels of scores voor live interacties te verkrijgen: je bent mogelijk afhankelijk van feedback van gebruikers of downstreammeetwaarden (zoals of de gebruiker op het resultaat heeft geklikt). 
 
-### Combineren van beide
+### Beide combineren
 
-Online- en offline-evaluaties sluiten elkaar niet uit; ze vullen elkaar juist goed aan. Inzichten uit online monitoring (bijv. nieuwe typen gebruikersqueries waarbij de agent slecht presteert) kunnen worden gebruikt om offline testdatasets aan te vullen en te verbeteren. Omgekeerd kunnen agents die goed presteren in offline-tests vervolgens met meer vertrouwen worden uitgerold en online worden gemonitord. 
+Online en offline evaluaties sluiten elkaar niet uit; ze vullen elkaar juist goed aan. Inzichten uit online monitoring (bijvoorbeeld nieuwe soorten gebruikersvragen waarop de agent slecht presteert) kunnen worden gebruikt om offline testdatasets uit te breiden en te verbeteren. Omgekeerd kunnen agents die goed presteren in offline tests met meer vertrouwen worden uitgerold en online worden gemonitord. 
 
-Veel teams hanteren in feite een lus:
+Veel teams hanteren zelfs een cyclus: 
 
-_evalueer offline -> implementeer -> monitor online -> verzamel nieuwe faalgevallen -> voeg toe aan offline dataset -> verfijn agent -> herhaal_.
+_offline evalueren -> uitrollen -> online monitoren -> nieuwe foutgevallen verzamelen -> toevoegen aan de offline dataset -> agent verfijnen -> herhalen_.
 
 ## Veelvoorkomende problemen
 
-Bij het uitrollen van AI-agents naar productie kun je verschillende uitdagingen tegenkomen. Hier zijn enkele veelvoorkomende problemen en mogelijke oplossingen:
+Wanneer je AI-agents naar productie uitrolt, kun je verschillende uitdagingen tegenkomen. Hier zijn enkele veelvoorkomende problemen en mogelijke oplossingen:
 
-| **Issue**    | **Potential Solution**   |
+| **Probleem**    | **Mogelijke oplossing**   |
 | ------------- | ------------------ |
-| AI Agent not performing tasks consistently | - Verfijn de prompt die aan de AI-agent wordt gegeven; wees duidelijk over de doelstellingen.<br>- Identificeer waar het opsplitsen van taken in subtaken en het laten afhandelen door meerdere agents kan helpen. |
-| AI Agent running into continuous loops  | - Zorg dat je duidelijke terminatievoorwaarden hebt zodat de Agent weet wanneer het proces moet stoppen.<br>- Voor complexe taken die redeneren en plannen vereisen, gebruik een groter model dat gespecialiseerd is in redeneertaken. |
-| AI Agent tool calls are not performing well   | - Test en valideer de output van de tool buiten het agentsysteem.<br>- Verfijn de gedefinieerde parameters, prompts en de naamgeving van tools.  |
-| Multi-Agent system not performing consistently | - Verfijn de prompts die aan elke agent worden gegeven zodat ze specifiek zijn en van elkaar te onderscheiden.<br>- Bouw een hiërarchisch systeem met een "routing" of controller-agent om te bepalen welke agent de juiste is. |
+| AI-agent voert taken niet consistent uit | - Verfijn de prompt voor de AI-agent; wees duidelijk over de doelstellingen.<br>- Bepaal waar het opdelen van taken in subtaken en het uitvoeren ervan door meerdere agents kan helpen. |
+| AI-agent blijft in lussen vastzitten  | - Zorg voor duidelijke beëindigingsvoorwaarden, zodat de agent weet wanneer het proces moet stoppen.<br>- Gebruik voor complexe taken die redeneren en plannen vereisen een groter model dat gespecialiseerd is in redeneertaken. |
+| Toolaanroepen van de AI-agent werken niet goed   | - Test en valideer de uitvoer van de tool buiten het agentsysteem.<br>- Verfijn de gedefinieerde parameters, prompts en naamgeving van tools.  |
+| Multi-agentsysteem presteert niet consistent | - Verfijn de prompts voor elke agent en zorg ervoor dat ze specifiek zijn en onderling van elkaar verschillen.<br>- Bouw een hiërarchisch systeem met een 'routeringsagent' of controlleragent om te bepalen welke agent geschikt is. |
 
-Veel van deze problemen kunnen effectiever worden geïdentificeerd met observeerbaarheid op zijn plaats. De traces en metrics die we eerder bespraken helpen precies te bepalen waar in de agentworkflow problemen optreden, waardoor debugging en optimalisatie veel efficiënter worden.
+Veel van deze problemen zijn effectiever op te sporen wanneer observeerbaarheid is ingericht. De traces en meetwaarden die we eerder bespraken, helpen precies vast te stellen waar in de agentworkflow problemen optreden, waardoor foutopsporing en optimalisatie veel efficiënter worden.
 
 ## Kosten beheren
-Hier zijn enkele strategieën om de kosten van het inzetten van AI-agenten in productie te beheersen:
 
-**Het gebruik van kleinere modellen:** Kleine taalmodellen (SLMs) kunnen goed presteren bij bepaalde agentische use-cases en zullen de kosten aanzienlijk verlagen. Zoals eerder vermeld, is het bouwen van een evaluatiesysteem om prestaties te bepalen en te vergelijken met grotere modellen de beste manier om te begrijpen hoe goed een SLM zal presteren voor jouw use-case. Overweeg SLMs te gebruiken voor eenvoudigere taken zoals intentieclassificatie of parameterextractie, en reserveer grotere modellen voor complexere redenering.
+Hier zijn enkele strategieën om de kosten van het uitrollen van AI-agents naar productie te beheersen:
 
-**Het gebruik van een routermodel:** Een vergelijkbare strategie is het gebruik van een diversiteit aan modellen en groottes. Je kunt een LLM/SLM of een serverless-functie gebruiken om verzoeken op basis van complexiteit naar de meest geschikte modellen te routeren. Dit helpt ook de kosten te verlagen en zorgt ervoor dat prestaties optimaal zijn voor de juiste taken. Route bijvoorbeeld eenvoudige vragen naar kleinere, snellere modellen, en gebruik dure grote modellen alleen voor complexe redeneringstaken.
+**Kleinere modellen gebruiken:** Kleine taalmodellen (SLM's) kunnen goed presteren bij bepaalde agentische toepassingen en de kosten aanzienlijk verlagen. Zoals eerder vermeld, is het opzetten van een evaluatiesysteem om de prestaties te bepalen en te vergelijken met die van grotere modellen de beste manier om te begrijpen hoe goed een SLM presteert voor jouw toepassing. Overweeg SLM's te gebruiken voor eenvoudigere taken, zoals intentieclassificatie of parameterextractie, en grotere modellen in te zetten voor complexe redeneringen.
 
-**Caching van antwoorden:** Het identificeren van veelvoorkomende verzoeken en taken en het vooraf leveren van de antwoorden voordat ze door je agentische systeem gaan, is een goede manier om het volume van vergelijkbare verzoeken te verminderen. Je kunt zelfs een stroom implementeren om te bepalen hoe vergelijkbaar een verzoek is met je gecachte verzoeken met behulp van meer basale AI-modellen. Deze strategie kan de kosten aanzienlijk verlagen voor veelgestelde vragen of veelvoorkomende workflows.
+**Een routermodel gebruiken:** Een vergelijkbare strategie is om verschillende modellen van uiteenlopende groottes te gebruiken. Je kunt een LLM/SLM of serverlessfunctie gebruiken om aanvragen op basis van hun complexiteit naar de meest geschikte modellen te routeren. Dit helpt ook de kosten te verlagen en zorgt tegelijkertijd voor goede prestaties bij de juiste taken. Routeer bijvoorbeeld eenvoudige vragen naar kleinere, snellere modellen en gebruik dure, grote modellen alleen voor complexe redeneertaken.
 
-## Laten we eens kijken hoe dit in de praktijk werkt
+**Antwoorden cachen:** Veelvoorkomende aanvragen en taken herkennen en de antwoorden geven voordat ze door je agentische systeem gaan, is een goede manier om het aantal vergelijkbare aanvragen te verminderen. Je kunt zelfs een stroom implementeren die met eenvoudigere AI-modellen bepaalt hoe sterk een aanvraag lijkt op aanvragen in je cache. Deze strategie kan de kosten voor veelgestelde vragen of veelvoorkomende workflows aanzienlijk verlagen.
 
-In de [voorbeeldnotebook van deze sectie](./code_samples/10-expense_claim-demo.ipynb) zullen we voorbeelden zien van hoe we observability-tools kunnen gebruiken om onze agent te monitoren en te evalueren.
+## Laten we zien hoe dit in de praktijk werkt
 
-### Meer vragen over AI-agenten in productie?
+Om het [evaluatienotebook van Foundry](./code_samples/10-python-agent-framework.ipynb)uit te voeren, voltooi je de [cursusconfiguratie](../00-course-setup/README.md#verify-your-setup). De evaluator gebruikt dezelfde modelimplementatie en vereist geen externe telemetrieservice.
 
-Sluit je aan bij de [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) om andere deelnemers te ontmoeten, spreekuren bij te wonen en antwoorden op je vragen over AI-agenten te krijgen.
+In het [voorbeeldnotebook van deze sectie](./code_samples/10-expense_claim-demo.ipynb)zien we voorbeelden van hoe we observabiliteitstools kunnen gebruiken om onze agent te monitoren en te evalueren.
 
-## Previous Lesson
 
-[Ontwerppatroon metacognitie](../09-metacognition/README.md)
+### Heb je nog meer vragen over AI-agenten in productie?
 
-## Next Lesson
+Word lid van de [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) om andere cursisten te ontmoeten, deel te nemen aan inloopspreekuren en antwoord te krijgen op je vragen over AI-agenten.
+
+## Klaar om te lanceren?
+
+Je weet nu hoe je een agent kunt observeren met traces, spans en meetwaarden, en hoe je deze offline en online kunt evalueren. In latere lessen bouwen we hierop voort, waaronder les 16 over implementatie op schaal. Volg voor een aparte, end-to-endcursus waarin productiepraktijken samenkomen rond één agent:
+
+**[AI-agenten bouwen: van nul tot productie](https://github.com/microsoft/Building-AI-Agents-From-Zero-To-Production)** is opgezet om in volgorde te volgen, aan de hand van één voorbeeld: een **agent voor onboarding van ontwikkelaars**. De agent doorloopt de volledige levenscyclus:
+
+- **Ontwerp**, en vervolgens **bouw** met Microsoft Agent Framework.
+- **Evalueer** in Microsoft Foundry, waarbij je de offline en online evaluatieconcepten uit deze les toepast.
+- **Implementeer** als gehoste agent en maak deze klaar voor productie: governance, geheugen, een gereedschapskist via MCP en A2A.
+
+Deze cursus introduceert productieconcepten in meerdere lessen; Zero To Production brengt ze samen in een end-to-endtraject met één agent.
+
+## Vorige les
+
+[Ontwerppatroon voor metacognitie](../09-metacognition/README.md)
+
+## Volgende les
 
 [Agentische protocollen](../11-agentic-protocols/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Disclaimer:
-Dit document is vertaald met behulp van de AI-vertalingsservice Co-op Translator (https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onjuistheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet als de gezaghebbende bron worden beschouwd. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

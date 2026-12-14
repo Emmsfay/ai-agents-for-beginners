@@ -1,84 +1,88 @@
-# 🔍 Kuchunguza Mfumo wa Microsoft Agent - Wakala wa Msingi (.NET)
+# 🔍 Kuchunguza Microsoft Agent Framework - Wakala Rahisi (.NET)
 
 ## 📋 Malengo ya Kujifunza
 
-Mfano huu unachunguza dhana za msingi za Mfumo wa Microsoft Agent kupitia utekelezaji wa wakala wa msingi katika .NET. Utajifunza mifumo ya msingi ya wakala na kuelewa jinsi mawakala wenye akili hufanya kazi kwa undani kwa kutumia C# na mfumo wa .NET.
+Mfano huu unachunguza dhana za msingi za Microsoft Agent Framework kupitia utekelezaji wa wakala rahisi katika .NET. Utajifunza mifumo msingi ya mawakala na kuelewa jinsi mawakala mahiri wanavyofanya kazi ndani kwa kutumia C# na mfumo ikolojia wa .NET.
 
-### Kile Utakachogundua
+### Utakayogundua
 
-- 🏗️ **Muundo wa Wakala**: Kuelewa muundo wa msingi wa mawakala wa AI katika .NET  
-- 🛠️ **Ujumuishaji wa Zana**: Jinsi mawakala hutumia kazi za nje kupanua uwezo  
-- 💬 **Mtiririko wa Mazungumzo**: Kusimamia mazungumzo ya mizunguko mingi na muktadha kwa usimamizi wa nyuzi  
-- 🔧 **Mifumo ya Usanidi**: Mbinu bora za usanidi wa wakala na usimamizi katika .NET  
+- 🏗️ **Usanifu wa Wakala**: Kuelewa muundo msingi wa mawakala wa AI katika .NET
+- 🛠️ **Ujumuishaji wa Zana**: Jinsi mawakala wanavyotumia vitendaji vya nje kupanua uwezo  
+- 💬 **Mtiririko wa Mazungumzo**: Kusimamia mazungumzo ya zamu nyingi na muktadha kwa kutumia usimamizi wa vipindi
+- 🔧 **Miundo ya Usanidi**: Mbinu bora za kusanidi na kusimamia mawakala katika .NET
 
-## 🎯 Dhana Muhimu Zinazoshughulikiwa
+## 🎯 Dhana Muhimu Zinazozungumziwa
 
-### Kanuni za Mfumo wa Wakala
+### Kanuni za Mfumo wa Mawakala
 
-- **Uhuru**: Jinsi mawakala wanavyofanya maamuzi huru kwa kutumia dhana za AI za .NET  
-- **Uchangamfu**: Kujibu mabadiliko ya mazingira na pembejeo za mtumiaji  
-- **Uchukuaji Hatua**: Kuchukua hatua kulingana na malengo na muktadha  
-- **Uwezo wa Kijamii**: Kuingiliana kupitia lugha ya asili na nyuzi za mazungumzo  
+- **Kujitegemea**: Jinsi mawakala wanavyofanya maamuzi huru kwa kutumia dhahania za AI za .NET
+- **Kuitikia**: Kujibu mabadiliko ya mazingira na ingizo za mtumiaji
+- **Kuchukua Hatua**: Kuchukua hatua kwa kuzingatia malengo na muktadha
+- **Uwezo wa Kijamii**: Kuingiliana kwa lugha ya kawaida kupitia vipindi vya wakala
 
 ### Vipengele vya Kiufundi
 
-- **AIAgent**: Usimamizi wa wakala wa msingi na mazungumzo (.NET)  
-- **Kazi za Zana**: Kupanua uwezo wa wakala kwa kutumia mbinu na sifa za C#  
-- **Ujumuishaji wa OpenAI**: Kutumia mifano ya lugha kupitia API za kawaida za .NET  
-- **Usanidi Salama**: Usimamizi wa funguo za API kulingana na mazingira  
+- **AIAgent**: Upangaji wa msingi wa wakala na usimamizi wa mazungumzo (.NET)
+- **Vitendaji vya Zana**: Kupanua uwezo wa wakala kwa kutumia mbinu na sifa za C#
+- **Ujumuishaji wa Microsoft Foundry**: Kutumia miundo ya lugha kupitia Responses API ya Microsoft Foundry
+- **Usanidi Salama**: Usimamizi wa endpoint unaotegemea mazingira
 
-## 🔧 Mfumo wa Kiufundi
+## 🔧 Teknolojia Zinazotumika
 
-### Teknolojia za Msingi
+### Teknolojia Msingi
 
-- Mfumo wa Microsoft Agent (.NET)  
-- Ujumuishaji wa API ya GitHub Models  
-- Mifumo inayolingana na OpenAI  
-- Usanidi kulingana na mazingira kwa kutumia DotNetEnv  
+- Microsoft Agent Framework (.NET)
+- Ujumuishaji wa Microsoft Foundry (Responses API)
+- Miundo ya mteja ya Azure.AI.Projects
+- Usanidi unaotegemea mazingira kutoka kwenye mazingira ya mchakato
 
 ### Uwezo wa Wakala
 
-- Uelewa wa lugha ya asili na uzalishaji  
-- Kuita kazi na kutumia zana kwa sifa za C#  
-- Majibu yanayojali muktadha na nyuzi za mazungumzo  
-- Muundo unaoweza kupanuliwa kwa mifumo ya sindano ya utegemezi  
+- Kuelewa na kuzalisha lugha ya kawaida
+- Kuita vitendaji na kutumia zana kwa kutumia sifa za C#
+- Majibu yanayozingatia muktadha kupitia vipindi vya mazungumzo
+- Usanifu unaoweza kupanuliwa kwa kutumia miundo ya uwekaji wa vitegemezi
 
-## 📚 Ulinganisho wa Mfumo
+## 📚 Ulinganisho wa Mifumo
 
-Mfano huu unaonyesha mbinu ya Mfumo wa Microsoft Agent ikilinganishwa na mifumo mingine ya wakala:
+Mfano huu unaonyesha mbinu ya Microsoft Agent Framework ikilinganishwa na mifumo mingine ya mawakala:
 
-| Kipengele | Mfumo wa Microsoft Agent | Mifumo Mingine |
-|-----------|--------------------------|----------------|
-| **Ujumuishaji** | Mfumo wa Microsoft wa asili | Ulinganifu tofauti |
-| **Urahisi** | API safi, rahisi kuelewa | Mara nyingi usanidi mgumu |
-| **Uwezo wa Kupanua** | Ujumuishaji rahisi wa zana | Hutegemea mfumo |
-| **Tayari kwa Biashara** | Imejengwa kwa uzalishaji | Inategemea mfumo |
+| Kipengele | Microsoft Agent Framework | Mifumo Mingine |
+|---------|-------------------------|------------------|
+| **Ujumuishaji** | Mfumo ikolojia asilia wa Microsoft | Utangamano wa aina mbalimbali |
+| **Urahisi** | API safi na rahisi kuelewa | Mara nyingi usanidi mgumu |
+| **Uwezo wa Kupanuka** | Ujumuishaji rahisi wa zana | Hutegemea mfumo |
+| **Tayari kwa Biashara** | Imeundwa kwa ajili ya uzalishaji | Hutofautiana kulingana na mfumo |
 
 ## 🚀 Kuanza
 
-### Mahitaji
+Mawakala katika sampuli hii huendeshwa ndani ya mchakato. Huitisha Responses API ya mradi ili kufanya makisio ya modeli; si matoleo ya mawakala yaliyosajiliwa katika Foundry. Vifurushi vya SDK vilivyobainishwa vinaashiria baadhi ya aina za Responses na zana kuwa za majaribio; mifano hujumuisha ruhusa kwa uchunguzi huo waziwazi.
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) au ya juu zaidi  
-- [Token ya ufikiaji wa API ya GitHub Models](https://docs.github.com/github-models/github-models-at-scale/using-your-own-api-keys-in-github-models)  
+### Mahitaji ya Awali
+
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) au toleo jipya zaidi
+- [Usajili wa Azure](https://azure.microsoft.com/free/) wenye mradi wa Microsoft Foundry na utumaji wa modeli inayotumia Responses
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — ingia kwa kutumia `az login`
 
 ### Vigezo vya Mazingira Vinavyohitajika
 
 ```bash
 # zsh/bash
-export GH_TOKEN=<your_github_token>
-export GH_ENDPOINT=https://models.github.ai/inference
-export GH_MODEL_ID=openai/gpt-5-mini
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
-  
+
 ```powershell
 # PowerShell
-$env:GH_TOKEN = "<your_github_token>"
-$env:GH_ENDPOINT = "https://models.github.ai/inference"
-$env:GH_MODEL_ID = "openai/gpt-5-mini"
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
-  
 
-### Mfano wa Msimbo
+### Msimbo wa Mfano
 
 Ili kuendesha mfano wa msimbo,
 
@@ -87,163 +91,33 @@ Ili kuendesha mfano wa msimbo,
 chmod +x ./02-dotnet-agent-framework.cs
 ./02-dotnet-agent-framework.cs
 ```
-  
-Au kwa kutumia CLI ya dotnet:
+
+Au kwa kutumia dotnet CLI:
 
 ```bash
 dotnet run ./02-dotnet-agent-framework.cs
 ```
-  
-Angalia [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs) kwa msimbo kamili.
 
-```csharp
-#!/usr/bin/dotnet run
+Tazama [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs) kwa msimbo kamili.
 
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
+## 🎓 Mambo Muhimu ya Kukumbuka
 
-using System.ClientModel;
-using System.ComponentModel;
+1. **Usanifu wa Wakala**: Microsoft Agent Framework hutoa mbinu safi na salama kwa aina za data ya kuunda mawakala wa AI katika .NET
+2. **Ujumuishaji wa Zana**: Vitendaji vilivyopambwa kwa sifa za `[Description]` huwa zana zinazopatikana kwa wakala
+3. **Muktadha wa Mazungumzo**: Usimamizi wa vipindi huwezesha mazungumzo ya zamu nyingi yanayozingatia muktadha kikamilifu
+4. **Usimamizi wa Usanidi**: Vigezo vya mazingira na utunzaji salama wa kitambulisho hufuata mbinu bora za .NET
+5. **Microsoft Foundry Responses API**: Wakala hutumia Microsoft Foundry Responses API kupitia SDK ya Azure.AI.Projects
 
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
+## 🔗 Nyenzo za Ziada
 
-using OpenAI;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Extract configuration from environment variables
-// Retrieve the GitHub Models API endpoint, defaults to https://models.github.ai/inference if not specified
-// Retrieve the model ID, defaults to openai/gpt-5-mini if not specified
-// Retrieve the GitHub token for authentication, throws exception if not specified
-var github_endpoint = Environment.GetEnvironmentVariable("GH_ENDPOINT") ?? "https://models.github.ai/inference";
-var github_model_id = Environment.GetEnvironmentVariable("GH_MODEL_ID") ?? "openai/gpt-5-mini";
-var github_token = Environment.GetEnvironmentVariable("GH_TOKEN") ?? throw new InvalidOperationException("GH_TOKEN is not set.");
-
-// Configure OpenAI Client Options
-// Create configuration options to point to GitHub Models endpoint
-// This redirects OpenAI client calls to GitHub's model inference service
-var openAIOptions = new OpenAIClientOptions()
-{
-    Endpoint = new Uri(github_endpoint)
-};
-
-// Initialize OpenAI Client with GitHub Models Configuration
-// Create OpenAI client using GitHub token for authentication
-// Configure it to use GitHub Models endpoint instead of OpenAI directly
-var openAIClient = new OpenAIClient(new ApiKeyCredential(github_token), openAIOptions);
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Initialize complete agent pipeline: OpenAI client → Chat client → AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = openAIClient
-    .GetChatClient(github_model_id)
-    .CreateAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Thread for Context Management
-// Initialize a new conversation thread to maintain context across multiple interactions
-// Threads enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-AgentThread thread = agent.GetNewThread();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the thread parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation threads and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
-  
-
-## 🎓 Mambo Muhimu ya Kujifunza
-
-1. **Muundo wa Wakala**: Mfumo wa Microsoft Agent unatoa mbinu safi, salama kwa aina za kujenga mawakala wa AI katika .NET  
-2. **Ujumuishaji wa Zana**: Kazi zilizopambwa na sifa za `[Description]` zinakuwa zana zinazopatikana kwa wakala  
-3. **Muktadha wa Mazungumzo**: Usimamizi wa nyuzi unaruhusu mazungumzo ya mizunguko mingi yenye ufahamu kamili wa muktadha  
-4. **Usimamizi wa Usanidi**: Vigezo vya mazingira na usimamizi salama wa hati vinazingatia mbinu bora za .NET  
-5. **Ulinganifu wa OpenAI**: Ujumuishaji wa GitHub Models unafanya kazi bila matatizo kupitia API zinazolingana na OpenAI  
-
-## 🔗 Rasilimali za Ziada
-
-- [Nyaraka za Mfumo wa Microsoft Agent](https://learn.microsoft.com/agent-framework)  
-- [Soko la GitHub Models](https://github.com/marketplace?type=models)  
-- [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)  
-- [.NET Single File Apps](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)  
+- [Nyaraka za Microsoft Agent Framework](https://learn.microsoft.com/agent-framework)
+- [SDK za Microsoft Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
+- [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
+- [Programu za Faili Moja za .NET](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya asili inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

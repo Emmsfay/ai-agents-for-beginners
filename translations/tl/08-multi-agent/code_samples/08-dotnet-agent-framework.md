@@ -1,38 +1,45 @@
-# 🤝 Enterprise Multi-Agent Workflow Systems (.NET)
+# 🤝 Mga Enterprise Multi-Agent Workflow System (.NET)
 
-## 📋 Mga Layunin sa Pag-aaral
+## 📋 Mga Layunin sa Pagkatuto
 
-Ang notebook na ito ay nagpapakita kung paano bumuo ng mga sopistikadong enterprise-grade multi-agent systems gamit ang Microsoft Agent Framework sa .NET na may GitHub Models. Matutunan mong mag-orchestrate ng maraming specialized agents na nagtutulungan sa pamamagitan ng mga structured workflows, gamit ang mga enterprise features ng .NET para sa mga production-ready na solusyon.
+Ipinapakita ng notebook na ito kung paano bumuo ng mga sopistikadong multi-agent system na pang-enterprise gamit ang Microsoft Agent Framework sa .NET at Microsoft Foundry (Responses API). Matututuhan mong i-orchestrate ang maraming espesyalisadong agent na nagtutulungan sa pamamagitan ng mga nakaayos na workflow, gamit ang mga enterprise feature ng .NET para sa mga solusyong handa nang gamitin sa produksyon.
 
-**Mga Kakayahan ng Enterprise Multi-Agent na Iyong Mabubuo:**
-- 👥 **Pakikipagtulungan ng Agent**: Type-safe na koordinasyon ng agent na may compile-time validation
-- 🔄 **Workflow Orchestration**: Deklaratibong pagdedepina ng workflow gamit ang async patterns ng .NET
-- 🎭 **Role Specialization**: Malakas na uri ng personalidad ng agent at mga domain ng expertise
-- 🏢 **Enterprise Integration**: Mga production-ready na pattern na may monitoring at error handling
+**Mga Kakayahan ng Enterprise Multi-Agent na Bubuuin Mo:**
+- 👥 **Pagtutulungan ng mga Agent**: Koordinasyon ng mga agent na may type safety at compile-time validation
+- 🔄 **Orkestrasyon ng Workflow**: Deklaratibong depinisyon ng workflow gamit ang mga async pattern ng .NET
+- 🎭 **Espesyalisasyon ng mga Tungkulin**: Mga personalidad at larangan ng kadalubhasaan ng mga agent na may mahigpit na pagtukoy ng uri
+- 🏢 **Integrasyon sa Enterprise**: Mga pattern na handa nang gamitin sa produksyon, may monitoring at paghawak ng error
 
-## ⚙️ Mga Kinakailangan at Setup
+## ⚙️ Mga Kinakailangan at Pag-setup
 
-**Kapaligiran ng Pag-develop:**
-- .NET 9.0 SDK o mas mataas
-- Visual Studio 2022 o VS Code na may C# extension
-- Azure subscription (para sa mga persistent agents)
+Tumatakbo sa loob ng proseso ang mga agent sa sample na ito. Tinatawag nila ang Responses API ng proyekto para sa inference ng modelo; hindi sila mga nakarehistrong bersyon ng agent sa Foundry. Minamarkahan ng mga naka-pin na SDK package ang ilang Responses at tool type bilang experimental; tahasang pinipili ng mga halimbawa na payagan ang mga diagnostic na iyon.
 
-**Mga Kinakailangang NuGet Packages:**
+**Kapaligiran sa Pag-develop:**
+- .NET 10 SDK o mas mataas
+- Visual Studio na may suporta sa .NET 10 o VS Code na may C# extension
+- Proyektong Microsoft Foundry na may deployment ng modelong sumusuporta sa Responses; mag-sign in gamit ang `az login`
+
+**Mga Kinakailangang NuGet Package:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="9.9.0" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.4" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="Microsoft.Extensions.AI" Version="9.8.0" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="9.9.0-preview.1.25458.4" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
+```
+
+**Konpigurasyon ng kapaligiran** (mga variable ng shell o isang hindi sinusubaybayang `.env`):
+
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
 ## Halimbawa ng Code
 
-Ang kumpletong gumaganang code para sa araling ito ay makikita sa kasamang C# file: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+Makikita ang kumpletong gumaganang code para sa araling ito sa kasamang C# file: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
 
-Para patakbuhin ang halimbawa:
+Para patakbuhin ang sample:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -48,37 +55,39 @@ O gamit ang .NET CLI:
 dotnet run 08-dotnet-agent-framework.cs
 ```
 
-## Ano ang Ipinapakita ng Halimbawang Ito
+## Ipinapakita ng Sample na Ito
 
-Ang multi-agent workflow system na ito ay lumilikha ng hotel travel recommendation service na may dalawang specialized agents:
+Lumilikha ang multi-agent workflow system na ito ng serbisyo sa rekomendasyon ng paglalakbay sa hotel na may dalawang espesyalisadong agent:
 
-1. **FrontDesk Agent**: Isang travel agent na nagbibigay ng mga rekomendasyon sa aktibidad at lokasyon
-2. **Concierge Agent**: Sinusuri ang mga rekomendasyon upang matiyak na authentic at hindi pangkaraniwang karanasan
+1. **FrontDesk Agent**: Isang travel agent na nagbibigay ng mga rekomendasyon para sa mga aktibidad at lokasyon
+2. **Concierge Agent**: Sinusuri ang mga rekomendasyon upang matiyak na tunay at hindi pangturista ang mga karanasan
 
-Ang mga agents ay nagtutulungan sa isang workflow kung saan:
-- Tumatanggap ang FrontDesk agent ng paunang travel request
-- Sinusuri at pinapaganda ng Concierge agent ang rekomendasyon
-- Ang workflow ay nag-stream ng mga tugon nang real-time
+Nagtutulungan ang mga agent sa isang workflow kung saan:
+- Tinatanggap ng FrontDesk agent ang paunang kahilingan sa paglalakbay
+- Sinusuri at pinipino ng Concierge agent ang rekomendasyon
+- Nag-i-stream ng mga tugon ang workflow nang real-time
 
-## Mga Pangunahing Konsepto
+## Mahahalagang Konsepto
 
-### Koordinasyon ng Agent
-Ipinapakita ng halimbawa ang type-safe na koordinasyon ng agent gamit ang Microsoft Agent Framework na may compile-time validation.
+### Koordinasyon ng mga Agent
+Ipinapakita ng sample ang koordinasyon ng mga agent na may type safety gamit ang Microsoft Agent Framework at compile-time validation.
 
-### Workflow Orchestration
-Gumagamit ng deklaratibong pagdedepina ng workflow gamit ang async patterns ng .NET upang ikonekta ang maraming agents sa isang pipeline.
+### Orkestrasyon ng Workflow
+Gumagamit ito ng deklaratibong depinisyon ng workflow at mga async pattern ng .NET upang ikonekta ang maraming agent sa isang pipeline.
 
-### Streaming Responses
-Nagpapatupad ng real-time na pag-stream ng mga tugon ng agent gamit ang async enumerables at event-driven architecture.
+### Mga Streaming na Tugon
+Ipinatutupad nito ang real-time na streaming ng mga tugon ng agent gamit ang mga async enumerable at arkitekturang pinapatakbo ng mga event.
 
-### Enterprise Integration
-Ipinapakita ang mga production-ready na pattern kabilang ang:
-- Configuration ng environment variable
-- Secure na pamamahala ng credentials
-- Error handling
+### Integrasyon sa Enterprise
+Ipinapakita nito ang mga pattern na handa nang gamitin sa produksyon, kabilang ang:
+- Konpigurasyon ng mga variable ng kapaligiran
+- Ligtas na pamamahala ng mga kredensyal
+- Paghawak ng error
 - Asynchronous na pagproseso ng event
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagamat sinisikap naming maging tumpak, pakitandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

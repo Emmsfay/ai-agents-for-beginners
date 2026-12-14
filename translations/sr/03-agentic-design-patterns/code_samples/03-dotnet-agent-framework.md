@@ -1,42 +1,42 @@
-# 🎨 Агентски дизајн шаблони са GitHub моделима (.NET)
+# 🎨 Агентски обрасци дизајна са Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Циљеви учења
 
-Овај пример демонстрира дизајн шаблоне на нивоу предузећа за изградњу интелигентних агената користећи Microsoft Agent Framework у .NET-у са интеграцијом GitHub модела. Научићете професионалне шаблоне и архитектонске приступе који чине агенте спремним за продукцију, одрживим и скалабилним.
+Овај пример приказује обрасце дизајна на нивоу предузећа за изградњу интелигентних агената помоћу Microsoft Agent Framework-а у .NET-у, уз интеграцију са Microsoft Foundry-јем (Responses API). Научићете професионалне обрасце и архитектонске приступе који агенте чине спремним за продукционо окружење, лаким за одржавање и скалабилним.
 
-### Дизајн шаблони за предузећа
+### Обрасци дизајна за предузећа
 
-- 🏭 **Фабрички шаблон**: Стандардизовано креирање агената са убризгавањем зависности
-- 🔧 **Градитељски шаблон**: Флуентна конфигурација и подешавање агената
-- 🧵 **Шаблони за безбедност нити**: Управљање конверзацијама у исто време
-- 📋 **Репозиторијум шаблон**: Организовано управљање алатима и могућностима
+- 🏭 **Фабрички образац**: Стандардизовано креирање агената уз убризгавање зависности
+- 🔧 **Образац градитеља**: Флуентна конфигурација и подешавање агената
+- 🧵 **Обрасци безбедни за нити**: Истовремено управљање разговорима
+- 📋 **Образац репозиторијума**: Организовано управљање алатима и могућностима
 
-## 🎯 Архитектонске предности .NET-а
+## 🎯 Архитектонске предности специфичне за .NET
 
-### Карактеристике за предузећа
+### Функције за предузећа
 
-- **Јака типизација**: Валидација у време компилације и подршка за IntelliSense
+- **Статичка типизација**: Провера током компајлирања и подршка за IntelliSense
 - **Убризгавање зависности**: Интеграција са уграђеним DI контејнером
-- **Управљање конфигурацијом**: IConfiguration и Options шаблони
+- **Управљање конфигурацијом**: Обрасци IConfiguration и Options
 - **Async/Await**: Првокласна подршка за асинхроно програмирање
 
-### Шаблони спремни за продукцију
+### Обрасци спремни за продукционо окружење
 
-- **Интеграција логовања**: ILogger и подршка за структурирано логовање
-- **Провере здравља**: Уграђено праћење и дијагностика
-- **Валидација конфигурације**: Јака типизација са анотацијама података
-- **Руковање грешкама**: Структурирано управљање изузецима
+- **Интеграција евидентирања**: Подршка за ILogger и структурирано евидентирање
+- **Провере исправности**: Уграђено праћење и дијагностика
+- **Провера конфигурације**: Статичка типизација уз анотације података
+- **Обрада грешака**: Структурирано управљање изузецима
 
 ## 🔧 Техничка архитектура
 
 ### Основне .NET компоненте
 
-- **Microsoft.Extensions.AI**: Уједињене апстракције AI услуга
-- **Microsoft.Agents.AI**: Оквир за оркестрацију агената на нивоу предузећа
-- **Интеграција GitHub модела**: Шаблони за API клијенте високих перформанси
-- **Систем конфигурације**: Интеграција appsettings.json и окружења
+- **Microsoft.Extensions.AI**: Обједињене апстракције AI услуга
+- **Microsoft.Agents.AI**: Оквир за оркестрацију агената за предузећа
+- **Microsoft Foundry (Responses API)**: Обрасци API клијента високих перформанси
+- **Систем конфигурације**: Интеграција са appsettings.json и окружењем
 
-### Имплементација дизајн шаблона
+### Имплементација образаца дизајна
 
 ```mermaid
 graph LR
@@ -46,100 +46,105 @@ graph LR
     D --> E[AI Agent]
 ```
 
-## 🏗️ Демонстрирани шаблони за предузећа
+## 🏗️ Приказани обрасци за предузећа
 
-### 1. **Креациони шаблони**
+### 1. **Креациони обрасци**
 
-- **Фабрика агената**: Централизовано креирање агената са конзистентном конфигурацијом
-- **Градитељски шаблон**: Флуентни API за сложену конфигурацију агената
-- **Шаблон синглтона**: Управљање заједничким ресурсима и конфигурацијом
-- **Убризгавање зависности**: Слабо повезивање и тестабилност
+- **Фабрика агената**: Централизовано креирање агената са доследном конфигурацијом
+- **Образац градитеља**: Флуентни API за сложену конфигурацију агената
+- **Синглтон образац**: Дељени ресурси и управљање конфигурацијом
+- **Убризгавање зависности**: Слаба спрегнутост и могућност тестирања
 
-### 2. **Понашалачки шаблони**
+### 2. **Обрасци понашања**
 
-- **Стратегијски шаблон**: Заменљиве стратегије извршавања алата
-- **Командни шаблон**: Инкапсулиране операције агената са undo/redo
-- **Шаблон посматрача**: Управљање животним циклусом агента засновано на догађајима
-- **Шаблон методе шаблона**: Стандардизовани токови извршавања агената
+- **Стратегијски образац**: Заменљиве стратегије извршавања алата
+- **Командни образац**: Инкапсулиране операције агента са поништавањем/поновним извршавањем
+- **Образац посматрача**: Управљање животним циклусом агента засновано на догађајима
+- **Шаблонски метод**: Стандардизовани токови рада за извршавање агената
 
-### 3. **Структурални шаблони**
+### 3. **Структурни обрасци**
 
-- **Адаптер шаблон**: Слој интеграције GitHub Models API-ја
-- **Декоратор шаблон**: Унапређење могућности агента
-- **Фасадни шаблон**: Поједностављени интерфејси за интеракцију са агентима
-- **Прокси шаблон**: Лењо учитавање и кеширање ради перформанси
+- **Адаптерски образац**: Интеграциони слој за Microsoft Foundry (Responses API)
+- **Декораторски образац**: Проширивање могућности агента
+- **Фасадни образац**: Поједностављени интерфејси за интеракцију са агентима
+- **Прокси образац**: Лењо учитавање и кеширање ради бољих перформанси
 
-## 📚 Дизајнерски принципи .NET-а
+## 📚 .NET принципи дизајна
 
 ### SOLID принципи
 
-- **Једна одговорност**: Свака компонента има јасну сврху
-- **Отворено/затворено**: Прошириво без модификације
-- **Лисковљева супституција**: Имплементације алата засноване на интерфејсима
-- **Сегрегација интерфејса**: Фокусирани, кохезивни интерфејси
+- **Једна одговорност**: Свака компонента има једну јасну намену
+- **Отворено/затворено**: Прошириво без измена
+- **Лисковљева замена**: Имплементације алата засноване на интерфејсима
+- **Сегрегација интерфејса**: Усмерени, кохезивни интерфејси
 - **Инверзија зависности**: Ослањање на апстракције, а не на конкретне имплементације
 
 ### Чиста архитектура
 
-- **Слој домена**: Основне апстракције агената и алата
-- **Слој апликације**: Оркестрација агената и токови рада
-- **Слој инфраструктуре**: Интеграција GitHub модела и спољашњих услуга
-- **Слој презентације**: Интеракција са корисником и форматирање одговора
+- **Доменски слој**: Основне апстракције агената и алата
+- **Апликациони слој**: Оркестрација агената и токови рада
+- **Инфраструктурни слој**: Интеграција са Microsoft Foundry-јем (Responses API) и спољним услугама
+- **Презентациони слој**: Интеракција са корисником и форматирање одговора
 
 ## 🔒 Разматрања за предузећа
 
 ### Безбедност
 
-- **Управљање акредитивима**: Сигурно руковање API кључевима са IConfiguration
-- **Валидација уноса**: Јака типизација и валидација са анотацијама података
-- **Санитизација излаза**: Сигурна обрада и филтрирање одговора
-- **Логовање ревизије**: Свеобухватно праћење операција
+- **Управљање акредитивима**: Безбедно руковање API кључевима помоћу IConfiguration
+- **Валидација уноса**: Статичка типизација и валидација помоћу анотација података
+- **Санитизација излаза**: Безбедна обрада и филтрирање одговора
+- **Ревизорско евидентирање**: Свеобухватно праћење операција
 
 ### Перформансе
 
-- **Асинхрони шаблони**: Неблокирајуће I/O операције
-- **Пул конекција**: Ефикасно управљање HTTP клијентима
-- **Кеширање**: Кеширање одговора ради побољшања перформанси
-- **Управљање ресурсима**: Правилно ослобађање и чишћење ресурса
+- **Асинхрони обрасци**: Неблокирајуће I/O операције
+- **Обједињавање веза**: Ефикасно управљање HTTP клијентима
+- **Кеширање**: Кеширање одговора ради бољих перформанси
+- **Управљање ресурсима**: Исправни обрасци ослобађања и чишћења ресурса
 
 ### Скалабилност
 
 - **Безбедност нити**: Подршка за истовремено извршавање агената
-- **Пул ресурса**: Ефикасно коришћење ресурса
-- **Управљање оптерећењем**: Ограничење брзине и руковање притиском
-- **Мониторинг**: Метрике перформанси и провере здравља
+- **Обједињавање ресурса**: Ефикасно коришћење ресурса
+- **Управљање оптерећењем**: Ограничење брзине захтева и обрада повратног притиска
+- **Надгледање**: Метрике перформанси и провере исправности
 
-## 🚀 Продукционо распоређивање
+## 🚀 Продукционо постављање
 
 - **Управљање конфигурацијом**: Подешавања специфична за окружење
-- **Стратегија логовања**: Структурирано логовање са ID-јевима корелације
-- **Руковање грешкама**: Глобално руковање изузецима са правилним опоравком
-- **Мониторинг**: Application Insights и бројачи перформанси
-- **Тестирање**: Шаблони за јединичне тестове, интеграционе тестове и тестове оптерећења
+- **Стратегија евидентирања**: Структурирано евидентирање са ID-овима корелације
+- **Обрада грешака**: Глобална обрада изузетака уз правилан опоравак
+- **Надгледање**: Application Insights и бројачи перформанси
+- **Тестирање**: Јединични тестови, интеграциони тестови и обрасци тестирања оптерећења
 
-Спремни да изградите интелигентне агенте на нивоу предузећа са .NET-ом? Хајде да архитектујемо нешто робусно! 🏢✨
+Спремни сте да изградите интелигентне агенте за предузећа помоћу .NET-а? Хајде да осмислимо нешто робусно! 🏢✨
 
-## 🚀 Почетак
+## 🚀 Почетак рада
+
+Агенти у овом примеру покрећу се унутар процеса. За закључивање модела позивају Responses API пројекта; они нису регистроване верзије агената у Foundry-ју. Закачени SDK пакети означавају неке типове Responses и алата као експерименталне; примери изричито прихватају те дијагностичке поруке.
 
 ### Предуслови
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) или новији
-- [GitHub Models API приступни токен](https://docs.github.com/github-models/github-models-at-scale/using-your-own-api-keys-in-github-models)
+- [Azure претплата](https://azure.microsoft.com/free/) са Microsoft Foundry пројектом и применом модела који подржава Responses
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — пријавите се помоћу `az login`
 
-### Потребне променљиве окружења
+### Обавезне променљиве окружења
 
 ```bash
 # zsh/bash
-export GH_TOKEN=<your_github_token>
-export GH_ENDPOINT=https://models.github.ai/inference
-export GH_MODEL_ID=openai/gpt-5-mini
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ```powershell
 # PowerShell
-$env:GH_TOKEN = "<your_github_token>"
-$env:GH_ENDPOINT = "https://models.github.ai/inference"
-$env:GH_MODEL_ID = "openai/gpt-5-mini"
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ### Пример кода
@@ -152,7 +157,7 @@ chmod +x ./03-dotnet-agent-framework.cs
 ./03-dotnet-agent-framework.cs
 ```
 
-Или користећи dotnet CLI:
+Или помоћу dotnet CLI-ја:
 
 ```bash
 dotnet run ./03-dotnet-agent-framework.cs
@@ -160,138 +165,9 @@ dotnet run ./03-dotnet-agent-framework.cs
 
 Погледајте [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) за комплетан код.
 
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-
-using System.ClientModel;
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using OpenAI;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Extract configuration from environment variables
-// Retrieve the GitHub Models API endpoint, defaults to https://models.github.ai/inference if not specified
-// Retrieve the model ID, defaults to openai/gpt-5-mini if not specified
-// Retrieve the GitHub token for authentication, throws exception if not specified
-var github_endpoint = Environment.GetEnvironmentVariable("GH_ENDPOINT") ?? "https://models.github.ai/inference";
-var github_model_id = Environment.GetEnvironmentVariable("GH_MODEL_ID") ?? "openai/gpt-5-mini";
-var github_token = Environment.GetEnvironmentVariable("GH_TOKEN") ?? throw new InvalidOperationException("GH_TOKEN is not set.");
-
-// Configure OpenAI Client Options
-// Create configuration options to point to GitHub Models endpoint
-// This redirects OpenAI client calls to GitHub's model inference service
-var openAIOptions = new OpenAIClientOptions()
-{
-    Endpoint = new Uri(github_endpoint)
-};
-
-// Initialize OpenAI Client with GitHub Models Configuration
-// Create OpenAI client using GitHub token for authentication
-// Configure it to use GitHub Models endpoint instead of OpenAI directly
-var openAIClient = new OpenAIClient(new ApiKeyCredential(github_token), openAIOptions);
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Initialize complete agent pipeline: OpenAI client → Chat client → AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = openAIClient
-    .GetChatClient(github_model_id)
-    .CreateAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Thread for Context Management
-// Initialize a new conversation thread to maintain context across multiple interactions
-// Threads enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-AgentThread thread = agent.GetNewThread();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the thread parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation threads and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
-
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Одрицање од одговорности**:  
-Овај документ је преведен помоћу услуге за превођење вештачке интелигенције [Co-op Translator](https://github.com/Azure/co-op-translator). Иако настојимо да обезбедимо тачност, молимо вас да имате у виду да аутоматски преводи могу садржати грешке или нетачности. Оригинални документ на његовом изворном језику треба сматрати ауторитативним извором. За критичне информације препоручује се професионални превод од стране људи. Не преузимамо одговорност за било каква погрешна тумачења или неспоразуме који могу настати услед коришћења овог превода.
+**Изјава о одрицању одговорности**:
+Овај документ је преведен коришћењем услуге за аутоматски превод [Co-op Translator](https://github.com/Azure/co-op-translator). Иако тежимо тачности, имајте у виду да аутоматски преводи могу садржати грешке или нетачности. Оригинални документ на његовом изворном језику треба сматрати ауторитативним извором. За критичне информације препоручује се професионални људски превод. Нисмо одговорни за било каква неспоразума или погрешна тумачења која произилазе из коришћења овог превода.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

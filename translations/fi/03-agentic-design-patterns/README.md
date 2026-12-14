@@ -1,32 +1,32 @@
-[![Kuinka suunnitella hyviä tekoälyagentteja](../../../translated_images/fi/lesson-3-thumbnail.1092dd7a8f1074a5.webp)](https://youtu.be/m9lM8qqoOEA?si=4KimounNKvArQQ0K)
+[![Näin suunnittelet hyviä tekoälyagentteja](../../../translated_images/fi/lesson-3-thumbnail.1092dd7a8f1074a5.webp)](https://youtu.be/m9lM8qqoOEA?si=4KimounNKvArQQ0K)
 
-> _(Napsauta ylläolevaa kuvaa katsoaksesi tämän oppitunnin videon)_
-# AI-agenttien suunnitteluperiaatteet
+> _(Katso tämän oppitunnin video napsauttamalla yllä olevaa kuvaa)_
+# Tekoälyagenttien suunnitteluperiaatteet
 
 ## Johdanto
 
-On monia tapoja ajatella agenttisten tekoälyjärjestelmien rakentamista. Koska epäselvyys on ominaisuus eikä virhe generatiivisen tekoälyn suunnittelussa, insinööreille voi joskus olla vaikeaa tietää, mistä edes aloittaa. Olemme luoneet joukko ihmiskeskeisiä käyttökokemuksen suunnitteluperiaatteita, jotka mahdollistavat kehittäjien rakentaa asiakaskeskeisiä agenttijärjestelmiä liiketoimintatarpeidensa ratkaisemiseksi. Nämä suunnitteluperiaatteet eivät ole määräilevä arkkitehtuuri, vaan lähtökohta tiimeille, jotka määrittelevät ja rakentavat agenttikokemuksia.
+Tekoälyagenttisten järjestelmien rakentamista voi lähestyä monella tavalla. Koska monitulkintaisuus on generatiivisen tekoälyn suunnittelussa ominaisuus eikä virhe, insinöörien on joskus vaikea tietää, mistä edes aloittaa. Olemme luoneet joukon ihmiskeskeisiä UX-suunnitteluperiaatteita, joiden avulla kehittäjät voivat rakentaa asiakaskeskeisiä agenttisia järjestelmiä liiketoiminnan tarpeisiin. Nämä suunnitteluperiaatteet eivät ole määräävä arkkitehtuuri vaan lähtökohta tiimeille, jotka määrittelevät ja rakentavat agenttikokemuksia.
 
-Yleisesti ottaen agenttien pitäisi:
+Yleisesti agenttien tulisi:
 
-- Laajentaa ja skaalata inhimillisiä kykyjä (ideointi, ongelmanratkaisu, automaatio jne.)
-- Täyttää tietovajeita (tuoda minut ajan tasalle tietämysalueilla, käännökset jne.)
-- Mahdollistaa ja tukea yhteistyötä tavoilla, joilla yksilöinä haluamme työskennellä muiden kanssa
-- Tehdä meistä parempia versioita itsestämme (esim. elämänohjaaja/tehtävien käskijä, auttaen oppimaan tunnesäätelyn ja tietoisuustaitoja, rakentamaan resilienssiä jne.)
+- Laajentaa ja skaalata ihmisten kykyjä (ideointi, ongelmanratkaisu, automatisointi jne.)
+- Täyttää tietämyksen aukkoja (auttaa pääsemään ajan tasalle tietämysalueilla, kääntämisessä jne.)
+- Helpottaa yhteistyötä ja tukea sitä tavoilla, joilla me yksilöinä haluamme työskennellä muiden kanssa
+- Auttaa meitä kehittymään paremmiksi versioiksi itsestämme (esim. elämänvalmentaja/tehtävien valvoja, joka auttaa meitä oppimaan tunteiden säätelyä ja tietoisuustaitoja, kehittämään joustavuutta jne.)
 
 ## Tämä oppitunti käsittelee
 
 - Mitä agenttisen suunnittelun periaatteet ovat
-- Mitä ohjeita noudattaa näitä suunnitteluperiaatteita toteutettaessa
-- Joitakin esimerkkejä suunnitteluperiaatteiden käytöstä
+- Mitä ohjeita näiden suunnitteluperiaatteiden toteuttamisessa kannattaa noudattaa
+- Esimerkkejä suunnitteluperiaatteiden käytöstä
 
 ## Oppimistavoitteet
 
-Oppitunnin suorittamisen jälkeen osaat:
+Tämän oppitunnin suoritettuasi osaat:
 
 1. Selittää, mitä agenttisen suunnittelun periaatteet ovat
-2. Selittää ohjeet agenttisen suunnittelun periaatteiden käyttämiseen
-3. Ymmärtää, miten rakentaa agentti käyttäen agenttisen suunnittelun periaatteita
+2. Selittää agenttisen suunnittelun periaatteiden käyttöä koskevat ohjeet
+3. Ymmärtää, miten agentti rakennetaan agenttisen suunnittelun periaatteiden mukaisesti
 
 ## Agenttisen suunnittelun periaatteet
 
@@ -34,85 +34,87 @@ Oppitunnin suorittamisen jälkeen osaat:
 
 ### Agentti (tila)
 
-Tämä on ympäristö, jossa agentti toimii. Nämä periaatteet ohjaavat, miten suunnittelemme agentteja osallistumaan fyysisiin ja digitaalisiin maailmoihin.
+Tämä on ympäristö, jossa agentti toimii. Nämä periaatteet ohjaavat sitä, miten suunnittelemme agentteja toimimaan fyysisissä ja digitaalisissa maailmoissa.
 
-- **Yhdistäminen, ei korvaaminen** – auta yhdistämään ihmiset toisiin ihmisiin, tapahtumiin ja toiminnalliseen tietoon yhteistyön ja yhteyksien mahdollistamiseksi.
+- **Yhdistäminen, ei eristäminen** – auta yhdistämään ihmisiä toisiin ihmisiin, tapahtumiin ja hyödynnettävissä olevaan tietoon yhteistyön ja yhteyksien mahdollistamiseksi.
 - Agentit auttavat yhdistämään tapahtumia, tietoa ja ihmisiä.
 - Agentit tuovat ihmisiä lähemmäs toisiaan. Niitä ei ole suunniteltu korvaamaan tai vähättelemään ihmisiä.
-- **Helposti saatavilla mutta ajoittain näkymätön** – agentti toimii suurelta osin taustalla ja huomauttaa meitä vain silloin, kun se on merkityksellistä ja sopivaa.
-  - Agentti on helposti löydettävissä ja saatavilla valtuutetuille käyttäjille millä tahansa laitteella tai alustalla.
-  - Agentti tukee multimodaalisia syötteitä ja tulosteita (ääni, puhe, teksti jne.).
-  - Agentti voi saumattomasti siirtyä etualan ja taustakäytön välillä; proaktiivisen ja reaktiivisen välillä riippuen sen havaitsemista käyttäjän tarpeista.
-  - Agentti voi toimia näkymättömässä muodossa, mutta sen taustaprosessin polku ja yhteistyö muiden agenttien kanssa ovat käyttäjän kannalta läpinäkyviä ja hallittavissa.
+- **Helposti käytettävissä mutta toisinaan näkymättömissä** – agentti toimii pääosin taustalla ja muistuttaa meitä vain silloin, kun se on olennaista ja asianmukaista.
+  - Valtuutetut käyttäjät löytävät agentin helposti ja voivat käyttää sitä millä tahansa laitteella tai alustalla.
+  - Agentti tukee monimuotoisia syötteitä ja tulosteita (ääni, puhe, teksti jne.).
+  - Agentti voi siirtyä saumattomasti etualan ja taustan sekä ennakoivan ja reagoivan toiminnan välillä sen mukaan, millaisia tarpeita se havaitsee käyttäjällä.
+  - Agentti voi toimia näkymättömässä muodossa, mutta sen taustaprosessien kulku ja yhteistyö muiden agenttien kanssa ovat käyttäjälle läpinäkyviä ja käyttäjän hallittavissa.
 
 ### Agentti (aika)
 
-Tämä kuvaa, miten agentti toimii ajan kuluessa. Nämä periaatteet ohjaavat agenttien suunnittelua, jotka vuorovaikuttavat menneisyyden, nykyisyyden ja tulevaisuuden kanssa.
+Tämä kuvaa sitä, miten agentti toimii ajan kuluessa. Nämä periaatteet ohjaavat sitä, miten suunnittelemme menneisyyteen, nykyhetkeen ja tulevaisuuteen liittyvien agenttien toimintaa.
 
-- **Menneisyys**: Heijastelua historiasta, joka sisältää sekä tilan että kontekstin.
-  - Agentti tarjoaa relevantimpia tuloksia analysoimalla rikkaampia historiallisia tietoja pelkän tapahtuman, ihmisten tai tilojen sijaan.
-  - Agentti luo yhteyksiä menneistä tapahtumista ja peilaa muistia aktiivisesti osallistuakseen nykytilanteisiin.
-- **Nyt**: Kehoittaa enemmän kuin ilmoittaa.
-  - Agentti edustaa kokonaisvaltaista lähestymistapaa ihmisten kanssa vuorovaikutukseen. Kun tapahtuma tapahtuu, agentti ylittää staattisen ilmoituksen tai muun muodollisuuden. Agentti voi yksinkertaistaa kulkuja tai dynaamisesti luoda vihjeitä ohjatakseen käyttäjän huomion oikeaan aikaan.
-  - Agentti toimittaa tietoa kontekstuaalisen ympäristön, sosiaalisten ja kulttuuristen muutosten sekä käyttäjän tarkoituksen mukaisesti.
-  - Agentin vuorovaikutus voi olla asteittaista, kehittyvää/monimutkaistuvaa voimaannuttaakseen käyttäjiä pitkällä aikavälillä.
-- **Tulevaisuus**: Sopeutuminen ja kehittyminen.
-  - Agentti sopeutuu erilaisiin laitteisiin, alustoihin ja modaliteetteihin.
-  - Agentti mukautuu käyttäjän käyttäytymiseen, saavutettavuustarpeisiin ja on vapaasti muokattavissa.
+- **Menneisyys**: historian tarkastelu sekä tilan että kontekstin huomioiden.
+  - Agentti antaa osuvampia tuloksia analysoimalla kattavampia historiatietoja, jotka eivät rajoitu vain tapahtumiin, ihmisiin tai tiloihin.
+  - Agentti muodostaa yhteyksiä menneiden tapahtumien välille ja tarkastelee aktiivisesti muistiinpanoja voidakseen käsitellä nykytilanteita.
+- **Nykyhetki**: muistuttaminen pelkän ilmoittamisen sijaan.
+  - Agentti tarjoaa kattavan tavan olla vuorovaikutuksessa ihmisten kanssa. Tapahtuman sattuessa agentti tekee enemmän kuin näyttää staattisen ilmoituksen tai muun muodollisen viestin. Agentti voi sujuvoittaa toimintaketjuja tai luoda dynaamisesti vihjeitä, jotka ohjaavat käyttäjän huomion oikeaan asiaan oikealla hetkellä.
+  - Agentti tarjoaa tietoa kontekstuaalisen ympäristön sekä sosiaalisten ja kulttuuristen muutosten perusteella ja räätälöi sen käyttäjän tarkoituksen mukaan.
+  - Agentin kanssa voi olla vuorovaikutuksessa asteittain, ja vuorovaikutus voi kehittyä tai monimutkaistua ajan myötä käyttäjien kyvykkyyden vahvistamiseksi.
+- **Tulevaisuus**: mukautuminen ja kehittyminen.
+  - Agentti mukautuu erilaisiin laitteisiin, alustoihin ja toimintatapoihin.
+  - Agentti mukautuu käyttäjän toimintaan ja saavutettavuustarpeisiin, ja sitä voi mukauttaa vapaasti.
   - Agentti muotoutuu ja kehittyy jatkuvan käyttäjävuorovaikutuksen kautta.
 
 ### Agentti (ydin)
 
-Nämä ovat agentin suunnittelun ydinosa-alueita.
+Nämä ovat agentin suunnittelun keskeisiä osatekijöitä.
 
-- **Hyväksy epävarmuus mutta rakenna luottamus**.
-  - Tietty epävarmuuden taso agentissa on odotettavissa. Epävarmuus on keskeinen osa agentin suunnittelua.
-  - Luottamus ja läpinäkyvyys ovat agentin suunnittelun perustavia kerroksia.
-  - Ihmiset hallitsevat, milloin agentti on päällä/pois, ja agentin tila on selvästi nähtävissä koko ajan.
+- **Hyväksy epävarmuus mutta rakenna luottamusta**.
+  - Agentin odotetaan olevan jossain määrin epävarma. Epävarmuus on agentin suunnittelun keskeinen osa.
+  - Luottamus ja läpinäkyvyys ovat agentin suunnittelun perustekijöitä.
+  - Ihmiset päättävät, milloin agentti on päällä tai pois päältä, ja agentin tila näkyy selvästi koko ajan.
 
-## Ohjeet näiden periaatteiden toteuttamiseksi
+## Näiden periaatteiden toteuttamista koskevat ohjeet
 
-Kun käytät edellä mainittuja suunnitteluperiaatteita, noudata seuraavia ohjeita:
+Kun sovellat edellä esitettyjä suunnitteluperiaatteita, noudata seuraavia ohjeita:
 
-1. **Läpinäkyvyys**: Ilmoita käyttäjälle, että tekoäly on mukana, miten se toimii (mukaan lukien aiemmat toimet) ja miten antaa palautetta ja muokata järjestelmää.
-2. **Hallinta**: Mahdollista käyttäjän mukauttaa, määrittää mieltymyksiä ja personoida sekä hallita järjestelmää ja sen ominaisuuksia (mukaan lukien mahdollisuus unohtaa).
-3. **Johdonmukaisuus**: Tavoittele johdonmukaisia, monimodaalisia kokemuksia laitteiden ja päätelaitteiden välillä. Käytä mahdollisuuksien mukaan tuttuja UI/UX-elementtejä (esim. mikrofonikuvake puhevuorovaikutusta varten) ja vähennä asiakkaan kognitiivista kuormitusta mahdollisimman paljon (esim. pyri ytimekkäisiin vastauksiin, visuaalisiin apuihin ja Lisätietoja-sisältöön).
+1. **Läpinäkyvyys**: Kerro käyttäjälle, että tekoälyä käytetään, miten se toimii (myös aiemmat toiminnot) sekä miten järjestelmälle voi antaa palautetta ja miten sitä voi muokata.
+2. **Hallinta**: Anna käyttäjälle mahdollisuus mukauttaa järjestelmää, määrittää asetuksia ja personoida sitä sekä hallita järjestelmää ja sen ominaisuuksia (mukaan lukien mahdollisuus unohtamiseen).
+3. **Johdonmukaisuus**: Pyri tarjoamaan johdonmukaisia monimuotoisia kokemuksia eri laitteilla ja päätepisteissä. Käytä mahdollisuuksien mukaan tuttuja käyttöliittymä- ja käyttökokemuselementtejä (esim. mikrofonikuvaketta äänivuorovaikutukseen) ja kevennä asiakkaan kognitiivista kuormaa mahdollisimman paljon (esim. pyri antamaan ytimekkäitä vastauksia, käyttämään visuaalisia apuvälineitä ja tarjoamaan ”Lue lisää” -sisältöä).
 
-## Miten suunnitella matkatoimistoagentti käyttäen näitä periaatteita ja ohjeita
+## Matkailuagentin suunnittelu näitä periaatteita ja ohjeita käyttäen
 
-Kuvittele, että suunnittelet Matka-agenttia; näin voit ajatella suunnitteluperiaatteiden ja ohjeiden soveltamista:
+Kuvittele, että suunnittelet matkailuagenttia. Näin voit soveltaa suunnitteluperiaatteita ja ohjeita:
 
-1. **Läpinäkyvyys** – Kerro käyttäjälle, että Matka-agentti on tekoälyllä varustettu agentti. Tarjoa perustason ohjeet aloittamiseen (esim. tervehdysviesti, esimerkkikehotteita). Dokumentoi tämä selkeästi tuotesivulla. Näytä luettelo kehotteista, joita käyttäjä on pyytänyt aiemmin. Kerro selkeästi, miten antaa palautetta (peukku ylös ja alas, Send Feedback -painike jne.). Ilmoita selkeästi, onko agentilla käytön tai aiheiden rajoituksia.
-2. **Hallinta** – Varmista, että on selvää, miten käyttäjä voi muokata agenttia sen luomisen jälkeen esimerkiksi System Promptin kaltaisilla asetuksilla. Mahdollista käyttäjän valita, kuinka sanallinen agentin tulee olla, sen kirjoitustyyli ja mitkäkin rajoitukset siitä, mistä agentti ei saa keskustella. Salli käyttäjän tarkastella ja poistaa kaikki siihen liittyvät tiedostot tai tiedot, kehotteet ja aiemmat keskustelut.
-3. **Johdonmukaisuus** – Varmista, että kuvakkeet kuten Share Prompt, tiedoston tai valokuvan lisääminen sekä jonkun merkitseminen ovat standardoituja ja tunnistettavia. Käytä paperiliitin-kuvaketta ilmaistaaksesi tiedoston latauksen/jakamisen agentin kanssa ja kuva-kuvaketta ilmaistaaksesi grafiikan latauksen.
+1. **Läpinäkyvyys** – Kerro käyttäjälle, että matkailuagentti on tekoälypohjainen agentti. Anna perusohjeet aloittamiseen (esim. ”Hei”-viesti ja esimerkkikehotteita). Dokumentoi nämä asiat selkeästi tuotesivulla. Näytä luettelo kehotteista, joita käyttäjä on aiemmin esittänyt. Kerro selkeästi, miten palautetta voi antaa (peukku ylös- ja alas -painikkeet, Lähetä palautetta -painike jne.). Ilmaise selkeästi, onko agentin käytölle tai aiheille rajoituksia.
+2. **Hallinta** – Varmista, että käyttäjälle on selvää, miten agenttia voi muokata sen luomisen jälkeen esimerkiksi järjestelmäkehotteella. Anna käyttäjän valita, kuinka yksityiskohtainen agentti on, millainen sen kirjoitustyyli on ja mistä asioista agentin ei pidä puhua. Anna käyttäjän tarkastella ja poistaa agenttiin liittyviä tiedostoja tai tietoja, kehotteita ja aiempia keskusteluja.
+3. **Johdonmukaisuus** – Varmista, että Jaa kehote-, lisää tiedosto tai valokuva- ja merkitse henkilö tai asia -kuvakkeet ovat vakiintuneita ja helposti tunnistettavia. Käytä paperiliitinkuvaketta ilmaisemaan tiedoston lataamista tai jakamista agentin kanssa ja kuvaketta ilmaisemaan kuvan lataamista.
 
 ## Esimerkkikoodit
+
+Käytä samaa CLI-kirjautumista, Foundry-projektia ja mallin käyttöönottoa kuin oppitunneilla 01 ja 02. Jos tunnistetietoihin liittyy virhe, tarkista [vuokraajan, tilauksen ja projektin rooli](../00-course-setup/README.md#verify-your-setup) ennen tilien vaihtamista.
 
 - Python: [Agent Framework](./code_samples/03-python-agent-framework.ipynb)
 - .NET: [Agent Framework](./code_samples/03-dotnet-agent-framework.md)
 
 
-## Onko sinulla lisää kysymyksiä AI-agenttien suunnittelumalleista?
+## Lisää kysyttävää tekoälyagenttien suunnittelumalleista?
 
-Liity [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) -kanavalle tapaamaan muita oppijoita, osallistumaan office hourseihin ja saamaan vastauksia AI-agentteja koskeviin kysymyksiisi.
+Liity [Microsoft Foundry Discordiin](https://discord.com/invite/ATgtXmAS5D), niin voit tavata muita oppijoita, osallistua avoimiin vastaanottoaikoihin ja saada vastauksia tekoälyagentteja koskeviin kysymyksiisi.
 
 ## Lisäresurssit
 
-- <a href="https://openai.com" target="_blank">Agenttisten tekoälyjärjestelmien hallinnan käytännöt | OpenAI</a>
-- <a href="https://microsoft.com" target="_blank">HAX Toolkit Project - Microsoft Research</a>
-- <a href="https://responsibleaitoolbox.ai" target="_blank">Responsible AI Toolbox</a>
+- <a href="https://openai.com" target="_blank">Agenttisten tekoälyjärjestelmien hallintakäytännöt | OpenAI</a>
+- <a href="https://microsoft.com" target="_blank">HAX Toolkit -projekti – Microsoft Research</a>
+- <a href="https://responsibleaitoolbox.ai" target="_blank">Vastuullisen tekoälyn työkalupakki</a>
 
 ## Edellinen oppitunti
 
-[Exploring Agentic Frameworks](../02-explore-agentic-frameworks/README.md)
+[Agenttikehysten tarkastelu](../02-explore-agentic-frameworks/README.md)
 
 ## Seuraava oppitunti
 
-[Tool Use Design Pattern](../04-tool-use/README.md)
+[Työkalujen käytön suunnittelumalli](../04-tool-use/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Vastuuvapauslauseke:
-Tämä asiakirja on käännetty käyttämällä tekoälykäännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Pyrimme tarkkuuteen, mutta huomioithan, että automaattikäännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja alkuperäisellä kielellään on pidettävä ensisijaisena lähteenä. Kriittisten tietojen osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä johtuvista väärinymmärryksistä tai virheellisistä tulkinnoista.
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

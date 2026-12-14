@@ -1,36 +1,43 @@
-# 🤝 Enterprise sustavi za rad s više agenata (.NET)
+# 🤝 Sustavi poslovnih tijekova rada s više agenata (.NET)
 
 ## 📋 Ciljevi učenja
 
-Ovaj priručnik pokazuje kako izgraditi sofisticirane sustave za rad s više agenata na razini poduzeća koristeći Microsoft Agent Framework u .NET-u s GitHub modelima. Naučit ćete orkestrirati rad više specijaliziranih agenata koji surađuju kroz strukturirane tijekove rada, koristeći značajke .NET-a za rješenja spremna za proizvodnju.
+Ova bilježnica pokazuje kako izraditi sofisticirane sustave s više agenata poslovne razine pomoću okvira Microsoft Agent Framework u .NET-u i usluge Microsoft Foundry (Responses API). Naučit ćete orkestrirati više specijaliziranih agenata koji surađuju kroz strukturirane tijekove rada, koristeći .NET-ove poslovne značajke za rješenja spremna za produkciju.
 
-**Sposobnosti sustava za rad s više agenata koje ćete izgraditi:**
-- 👥 **Suradnja agenata**: Sigurna koordinacija agenata s provjerom u vrijeme kompajliranja
-- 🔄 **Orkestracija tijeka rada**: Deklarativno definiranje tijeka rada uz asinkrone obrasce .NET-a
-- 🎭 **Specijalizacija uloga**: Strogo tipizirane osobnosti agenata i područja stručnosti
-- 🏢 **Integracija u poduzeće**: Obrasci spremni za proizvodnju s praćenjem i rukovanjem greškama
+**Mogućnosti sustava s više agenata za poslovnu upotrebu koje ćete izraditi:**
+- 👥 **Suradnja agenata**: Koordinacija agenata s provjerom tipova i validacijom tijekom kompilacije
+- 🔄 **Orkestracija tijekova rada**: Deklarativna definicija tijeka rada s asinkronim obrascima .NET-a
+- 🎭 **Specijalizacija uloga**: Osobnosti agenata i područja stručnosti s jakom tipizacijom
+- 🏢 **Poslovna integracija**: Obrasci spremni za produkciju s nadzorom i obradom pogrešaka
 
 ## ⚙️ Preduvjeti i postavljanje
 
+Agenti u ovom primjeru izvode se unutar procesa. Za zaključivanje modela pozivaju API projekta Responses; nisu registrirane verzije agenata u usluzi Foundry. Prikvačeni paketi SDK-a označavaju neke vrste Responses i alata kao eksperimentalne; u primjerima se za tu dijagnostiku izričito daje privola.
+
 **Razvojno okruženje:**
-- .NET 9.0 SDK ili noviji
-- Visual Studio 2022 ili VS Code s C# ekstenzijom
-- Azure pretplata (za trajne agente)
+- .NET 10 SDK ili noviji
+- Visual Studio s podrškom za .NET 10 ili VS Code s proširenjem C#
+- Projekt Microsoft Foundry s implementacijom modela koja podržava Responses; prijavite se pomoću `az login`
 
 **Potrebni NuGet paketi:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="9.9.0" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.4" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="Microsoft.Extensions.AI" Version="9.8.0" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="9.9.0-preview.1.25458.4" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
+```
+
+**Konfiguracija okruženja** (varijable ljuske ili datoteka `.env` koja nije pod nadzorom verzija):
+
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
 ## Primjer koda
 
-Kompletan radni kod za ovu lekciju dostupan je u pratećoj C# datoteci: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+Cjelovit funkcionalni kod za ovu lekciju dostupan je u priloženoj datoteci C#: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
 
 Za pokretanje primjera:
 
@@ -42,43 +49,45 @@ chmod +x 08-dotnet-agent-framework.cs
 ./08-dotnet-agent-framework.cs
 ```
 
-Ili koristeći .NET CLI:
+Ili pomoću .NET CLI-ja:
 
 ```bash
 dotnet run 08-dotnet-agent-framework.cs
 ```
 
-## Što ovaj primjer pokazuje
+## Što ovaj primjer prikazuje
 
-Ovaj sustav za rad s više agenata stvara uslugu preporuka za hotelska putovanja s dva specijalizirana agenta:
+Ovaj sustav tijeka rada s više agenata pruža uslugu preporuka za putovanja i hotele s dva specijalizirana agenta:
 
-1. **Agent recepcije**: Putnički agent koji pruža preporuke za aktivnosti i lokacije
-2. **Agent conciergea**: Pregledava preporuke kako bi osigurao autentična, neturistička iskustva
+1. **Agent FrontDesk**: Putnički agent koji preporučuje aktivnosti i lokacije
+2. **Agent Concierge**: Pregledava preporuke kako bi osigurao autentična iskustva koja nisu turističke zamke
 
-Agenti surađuju u tijeku rada gdje:
-- Agent recepcije prima početni zahtjev za putovanje
-- Agent conciergea pregledava i poboljšava preporuku
+Agenti surađuju u tijeku rada u kojem:
+- Agent FrontDesk prima početni zahtjev za putovanje
+- Agent Concierge pregledava i dorađuje preporuku
 - Tijek rada prenosi odgovore u stvarnom vremenu
 
 ## Ključni koncepti
 
 ### Koordinacija agenata
-Primjer pokazuje sigurnu koordinaciju agenata koristeći Microsoft Agent Framework s provjerom u vrijeme kompajliranja.
+Primjer prikazuje koordinaciju agenata s provjerom tipova pomoću okvira Microsoft Agent Framework uz validaciju tijekom kompilacije.
 
-### Orkestracija tijeka rada
-Koristi deklarativno definiranje tijeka rada uz asinkrone obrasce .NET-a za povezivanje više agenata u cjevovod.
+### Orkestracija tijekova rada
+Koristi deklarativnu definiciju tijeka rada s asinkronim obrascima .NET-a za povezivanje više agenata u cjevovod.
 
-### Prijenos odgovora
-Implementira prijenos odgovora agenata u stvarnom vremenu koristeći asinkrone enumeracije i arhitekturu temeljenu na događajima.
+### Odgovori u strujanju
+Implementira strujanje odgovora agenata u stvarnom vremenu pomoću asinkronih enumerabilnih kolekcija i arhitekture vođene događajima.
 
-### Integracija u poduzeće
-Prikazuje obrasce spremne za proizvodnju, uključujući:
+### Poslovna integracija
+Prikazuje obrasce spremne za produkciju, uključujući:
 - Konfiguraciju varijabli okruženja
 - Sigurno upravljanje vjerodajnicama
-- Rukovanje greškama
+- Obradu pogrešaka
 - Asinkronu obradu događaja
 
 ---
 
-**Izjava o odricanju odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

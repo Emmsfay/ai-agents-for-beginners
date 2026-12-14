@@ -4,51 +4,53 @@
 
 ### Johdanto
 
-Tässä oppitunnissa käsitellään:
+Tässä oppitunnissa käsitellään seuraavia aiheita:
 
-- Microsoft Agent Frameworkin ymmärtäminen: Keskeiset ominaisuudet ja arvo  
-- Microsoft Agent Frameworkin keskeisten käsitteiden tarkastelu
-- Edistyneet MAF-mallit: työnkulut, middleware ja muisti
+- Microsoft Agent Frameworkin ymmärtäminen: tärkeimmät ominaisuudet ja hyödyt  
+- Microsoft Agent Frameworkin tärkeimpien käsitteiden tutkiminen
+- Edistyneet MAF-mallit: työnkulut, väliohjelmistot ja muisti
 
 ## Oppimistavoitteet
 
-Oppitunnin suorittamisen jälkeen osaat:
+Tämän oppitunnin suoritettuasi osaat:
 
 - Rakentaa tuotantovalmiita tekoälyagentteja Microsoft Agent Frameworkin avulla
-- Soveltaa Microsoft Agent Frameworkin ydintoimintoja agenttikäyttötapauksiisi
-- Käyttää edistyneitä malleja, kuten työnkulkuja, middlewarea ja havainnointia
+- Soveltaa Microsoft Agent Frameworkin keskeisiä ominaisuuksia agenttipohjaisiin käyttötapauksiisi
+- Käyttää edistyneitä malleja, kuten työnkulkuja, väliohjelmistoja ja havainnoitavuutta
 
-## Koodiesimerkit
+## Koodiesimerkit 
 
-[Microsoft Agent Frameworkin (MAF)](https://aka.ms/ai-agents-beginners/agent-framewrok) koodiesimerkit löytyvät tästä arkistosta tiedostoista `xx-python-agent-framework` ja `xx-dotnet-agent-framework`.
+[Microsoft Agent Frameworkin (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) koodiesimerkit löytyvät tästä repositoriosta tiedostoista `xx-python-agent-framework` ja `xx-dotnet-agent-framework`.
 
 ## Microsoft Agent Frameworkin ymmärtäminen
 
 ![Framework Intro](../../../translated_images/fi/framework-intro.077af16617cf130c.webp)
 
-[Microsoft Agent Framework (MAF)](https://aka.ms/ai-agents-beginners/agent-framewrok) on Microsoftin yhtenäinen kehys tekoälyagenttien rakentamiseen. Se tarjoaa joustavuutta käsitellä monenlaisia agenttikäyttötapauksia sekä tuotanto- että tutkimusympäristöissä, mukaan lukien:
+[Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) on Microsoftin yhtenäinen kehys tekoälyagenttien rakentamiseen. Se tarjoaa joustavuutta monenlaisiin agenttipohjaisiin käyttötapauksiin, joita esiintyy sekä tuotanto- että tutkimusympäristöissä, kuten:
 
-- **Peräkkäinen agenttien orkestrointi**, kun tarvitaan vaiheittaisia työnkulkuja.
-- **Samanaikainen orkestrointi**, kun agenttien täytyy suorittaa tehtäviä samaan aikaan.
-- **Ryhmäkeskustelun orkestrointi**, kun agentit voivat tehdä yhteistyötä yhden tehtävän parissa.
-- **Tehtävän siirtojen orkestrointi**, kun agentit siirtävät tehtävän toisilleen, kun alitehtävät valmistuvat.
-- **Magnetinen orkestrointi**, jossa johtava agentti luo ja muokkaa tehtävälistaa ja koordinoi avustavia agentteja tehtävän suorittamiseksi.
+- **Peräkkäinen agenttien orkestrointi** tilanteissa, joissa tarvitaan vaiheittaisia työnkulkuja.
+- **Samanaikainen orkestrointi** tilanteissa, joissa agenttien on suoritettava tehtäviä samanaikaisesti.
+- **Ryhmäkeskustelun orkestrointi** tilanteissa, joissa agentit voivat tehdä yhteistyötä saman tehtävän parissa.
+- **Luovutusorkestrointi** tilanteissa, joissa agentit luovuttavat tehtävän toisilleen alitehtävien valmistuessa.
+- **Magneettinen orkestrointi** tilanteissa, joissa hallinta-agentti luo ja muokkaa tehtäväluetteloa sekä koordinoi aliagenttien toimintaa tehtävän suorittamiseksi.
 
-Tuotantovalmiiden tekoälyagenttien toimittamiseksi MAF sisältää myös ominaisuuksia kuten:
+Tekoälyagenttien tuottamiseksi tuotantokäyttöön MAF sisältää myös seuraavat ominaisuudet:
 
-- **Havainnointi** OpenTelemetryn avulla, jossa jokainen tekoälyagentin toimenpide kuten työkalukutsu, orkestrointivaiheet, päättelyvirrat ja suorituskyvyn seuranta Microsoft Foundry -hallintapaneeleissa on seurattavissa.
-- **Turvallisuus**: agentit isännöidään natiivisti Microsoft Foundryssa, joka sisältää turvallisuuskontrolleja kuten roolipohjaisen pääsynhallinnan, yksityisen datan käsittelyn ja sisäänrakennetun sisällön turvallisuuden.
-- **Kestävyys**: agenttiketjut ja työnkulut voivat keskeytyä, jatkua ja toipua virheistä, mikä mahdollistaa pidemmät suoritukset.
-- **Hallinta**: ihmisen osallistuminen työnkulkuun on tuettu, jolloin tehtävät voidaan merkitä ihmisen hyväksyntää vaativiksi.
+- **Havainnoitavuus** OpenTelemetryn avulla. Tällöin tekoälyagentin kaikkia toimintoja, kuten työkalukutsuja, orkestrointivaiheita, päättelyketjuja ja suorituskyvyn seurantaa, voidaan tarkastella Microsoft Foundryn koontinäytöissä.
+- **Tietoturva**: Agentit voidaan isännöidä natiivisti Microsoft Foundryssä, joka sisältää tietoturvakontrolleja, kuten roolipohjaisen käyttöoikeuksien hallinnan, yksityisten tietojen käsittelyn ja sisäänrakennetun sisällön turvallisuuden.
+- **Vikasietoisuus**: Agenttisäikeet ja työnkulut voidaan keskeyttää, käynnistää uudelleen ja palauttaa virheistä, mikä mahdollistaa pitkäkestoisemmat prosessit.
+- **Hallinta**: Ihminen voi osallistua työnkulkuihin, joissa tehtävät merkitään ihmisen hyväksyntää vaativiksi.
 
-Microsoft Agent Framework keskittyy myös yhteentoimivuuteen:
+Microsoft Agent Framework keskittyy myös yhteentoimivuuteen seuraavasti:
 
-- **Pilvi-riippumattomuus** – agentit voivat toimia konttien sisällä, paikallisissa ympäristöissä ja useissa pilvissä.
-- **Toimittajariippumattomuus** – agentit voidaan luoda suosimallasi SDK:lla, kuten Azure OpenAI:lla ja OpenAI:lla.
-- **Avoimien standardien integrointi** – agentit voivat käyttää protokollia kuten Agent-to-Agent (A2A) ja Model Context Protocol (MCP) löytääkseen ja käyttääkseen muita agentteja ja työkaluja.
-- **Plugin- ja liittimet** – yhteydet voidaan muodostaa datan ja muistin palveluihin kuten Microsoft Fabric, SharePoint, Pinecone ja Qdrant.
+- **Pilviriippumattomuus** - Agentit voivat toimia säilöissä, paikallisissa ympäristöissä ja useissa eri pilvipalveluissa.
+- **Palveluntarjoajariippumattomuus** - Agentteja voidaan luoda haluamallasi SDK:lla, kuten Azure OpenAIlla ja OpenAIlla
+- **Avoimien standardien integrointi** - Agentit voivat käyttää protokollia, kuten Agent-to-Agent(A2A) ja Model Context Protocol (MCP), löytääkseen ja käyttääkseen muita agentteja ja työkaluja.
+- **Laajennukset ja yhdistimet** - Yhteyksiä voidaan muodostaa tieto- ja muistipalveluihin, kuten Microsoft Fabriciin, SharePointiin, Pineconeen ja Qdrantiin.
 
-Katsotaan, miten näitä ominaisuuksia sovelletaan Microsoft Agent Frameworkin keskeisiin käsitteisiin.
+Tarkastellaan, miten näitä ominaisuuksia sovelletaan joihinkin Microsoft Agent Frameworkin keskeisiin käsitteisiin.
+
+Suorita Microsoft Agent Framework -koodiasi paikallisesti, ota se käyttöön Microsoft Foundryssä isännöitynä agenttina tai yhdistä se Foundry-kehoteagenttiin. Kehoteagenttia käytettäessä Foundry suorittaa kyseisen agentin orkestroinnin; isännöidyn agentin käyttöönotossa taas koodisi vastaa orkestroinnista ja Foundry huolehtii isännöinnistä. Lue [Microsoft-agenttityypit yhdellä silmäyksellä oppitunnissa 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance), jotta voit erottaa kehysvalintasi suoritusympäristöä ja isännöintiä koskevista valinnoista.
 
 ## Microsoft Agent Frameworkin keskeiset käsitteet
 
@@ -58,119 +60,144 @@ Katsotaan, miten näitä ominaisuuksia sovelletaan Microsoft Agent Frameworkin k
 
 **Agenttien luominen**
 
-Agentin luominen tapahtuu määrittelemällä päättelypalvelu (LLM-tarjoaja), joukko ohjeita, joita tekoälyagentin tulee noudattaa, ja nimi (`name`):
+Agentti luodaan määrittämällä päättelypalvelu (LLM-palveluntarjoaja),
+tekoälyagentin noudatettavat ohjeet ja sille määritetty `name`.
+Asenna kurssin riippuvuudet ja määritä Microsoft Foundry -projektisi
+[kurssin asennusoppaan](../00-course-setup/README.md) avulla ennen
+näiden esimerkkien suorittamista.
 
 ```python
-agent = AzureOpenAIChatClient(credential=AzureCliCredential()).create_agent( instructions="You are good at recommending trips to customers based on their preferences.", name="TripRecommender" )
+import os
+
+from agent_framework.foundry import FoundryChatClient
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
+
+load_dotenv()
+
+client = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
+agent = client.as_agent(
+    name="TripRecommender",
+    instructions="Recommend destinations based on the traveler's preferences.",
+)
 ```
-  
-Yllä käytetään `Azure OpenAI`:ta, mutta agentteja voidaan luoda monilla eri palveluilla, kuten `Microsoft Foundry Agent Service`:
+
+Katso itsenäisen Azure OpenAI -päätepisteen käyttöä varten [oppitunnin 2 Azure OpenAI -esimerkki](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb).
+Jos käytät myös OpenAIta, määritä ympäristössäsi `OPENAI_API_KEY`. `OpenAIChatClient`
+käyttää Responses-rajapintaa ja `OpenAIChatCompletionClient` käyttää Chat Completions -rajapintaa.
 
 ```python
-AzureAIAgentClient(async_credential=credential).create_agent( name="HelperAgent", instructions="You are a helpful assistant." ) as agent
+from agent_framework.openai import OpenAIChatClient, OpenAIChatCompletionClient
+
+responses_agent = OpenAIChatClient(model="gpt-5-mini").as_agent(
+    name="WeatherBot", instructions="You are a helpful weather assistant."
+)
+chat_agent = OpenAIChatCompletionClient(model="gpt-5-mini").as_agent(
+    name="HelpfulAssistant", instructions="You are a helpful assistant."
+)
 ```
-  
-OpenAI:n `Responses`, `ChatCompletion` API:t
+
+Määritä OpenAI-yhteensopivan Chat Completions -päätepisteen perus-URL-osoite ja malli.
+Tämä [MiniMax](https://platform.minimaxi.com/)-esimerkki edellyttää myös määritystä `MINIMAX_API_KEY`.
 
 ```python
-agent = OpenAIResponsesClient().create_agent( name="WeatherBot", instructions="You are a helpful weather assistant.", )
+minimax_agent = OpenAIChatCompletionClient(
+    base_url="https://api.minimax.io/v1",
+    api_key=os.environ["MINIMAX_API_KEY"],
+    model="MiniMax-M3",
+).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
-  
-```python
-agent = OpenAIChatClient().create_agent( name="HelpfulAssistant", instructions="You are a helpful assistant.", )
-```
-  
-tai etäagentteja käyttäen A2A-protokollaa:
 
-```python
-agent = A2AAgent( name=agent_card.name, description=agent_card.description, agent_card=agent_card, url="https://your-a2a-agent-host" )
-```
-  
-**Agenttien ajaminen**
+A2A-protokollaa käyttävien etäagenttien esimerkki löytyy [oppitunnin 11 A2A-esimerkistä](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb).
 
-Agenteja käytetään kutsumalla `.run`- tai `.run_stream`-metodeja, riippuen siitä, halutaanko ei-suoratoistavaa vai suoratoistavaa vastausta.
+**Agenttien suorittaminen**
+
+Käytä `agent.run()` saadaksesi täydellisen vastauksen. Voit vastaanottaa päivityksiä sitä mukaa kuin niitä saapuu
+käymällä läpi `agent.run(..., stream=True)`.
 
 ```python
 result = await agent.run("What are good places to visit in Amsterdam?")
 print(result.text)
 ```
-  
+
 ```python
-async for update in agent.run_stream("What are the good places to visit in Amsterdam?"):
+async for update in agent.run("What are good places to visit in Amsterdam?", stream=True):
     if update.text:
         print(update.text, end="", flush=True)
-
 ```
-  
-Jokaisella agenttikutsulla voi myös olla parametreja, kuten agentin käyttämä `max_tokens`, agentin käyttämät `tools` eli työkalut, tai jopa agentissa käytettävä `model`.
 
-Tämä on hyödyllistä, kun tehtävään vaaditaan tiettyjä malleja tai työkaluja.
+Jokaiselle agentin suorituskerralle voi myös määrittää asetuksia esimerkiksi seuraaville parametreille: agentin käyttämä `max_tokens`, agentin kutsuttavissa oleva `tools` ja jopa itse agentin käyttämä `model`.
+
+Tämä on hyödyllistä silloin, kun käyttäjän tehtävän suorittamiseen tarvitaan tiettyjä malleja tai työkaluja.
 
 **Työkalut**
 
-Työkaluja voidaan määritellä sekä agenttia luotaessa:
+Työkaluja voidaan määrittää sekä agenttia määritettäessä:
 
 ```python
-def get_attractions( location: Annotated[str, Field(description="The location to get the top tourist attractions for")], ) -> str: """Get the top tourist attractions for a given location.""" return f"The top attractions for {location} are." 
+from typing import Annotated
+
+from agent_framework import tool
+from pydantic import Field
 
 
-# Kun luodaan ChatAgent suoraan
+@tool
+def get_attractions(
+    location: Annotated[str, Field(description="The city to look up")],
+) -> str:
+    """Look up attractions in a small example directory."""
+    attractions = {"seattle": "Pike Place Market and the Space Needle"}
+    return attractions.get(location.strip().lower(), f"No attractions listed for {location}.")
 
-agent = ChatAgent( chat_client=OpenAIChatClient(), instructions="You are a helpful assistant", tools=[get_attractions]
 
+agent_with_tools = client.as_agent(
+    instructions="Use the directory to recommend attractions.",
+    tools=[get_attractions],
+)
 ```
-  
-että agenttia ajettaessa:
+
+että myös agenttia suoritettaessa:
 
 ```python
-
-result1 = await agent.run( "What's the best place to visit in Seattle?", tools=[get_attractions] # Työkalu, joka on tarjottu vain tätä ajoa varten )
+result = await agent.run("What's the best place to visit in Seattle?", tools=[get_attractions])
+print(result.text)
 ```
-  
-**Agenttiketjut**
 
-Agenttiketjuja käytetään monikierroksisten keskustelujen käsittelyyn. Ketju voidaan luoda:
+**Agentti-istunnot**
 
-- Käyttämällä `get_new_thread()`, jolloin ketju tallentuu ajan saatossa
-- Luomalla ketju automaattisesti agentin suorittamisen aikana, jolloin ketju on voimassa vain kyseisen ajon ajan.
-
-Ketjun luonti näyttää tältä:
+Käytä `agent.create_session()` ja välitä sama istunto jokaiselle suorituskerralle, jotta
+keskustelun tila säilyy vuorojen välillä. Istuntoa käyttämätön suoritus ei jaa kontekstia
+myöhempien suoritusten kanssa.
 
 ```python
-# Luo uusi säie.
-thread = agent.get_new_thread() # Käynnistä agentti säikeen kanssa.
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", thread=thread)
-
+session = agent.create_session()
+await agent.run("I am planning a trip to Amsterdam.", session=session)
+response = await agent.run("What should I see on the first day?", session=session)
+print(response.text)
 ```
-  
-Ketjun voi sen jälkeen sarjoittaa tallennettavaksi myöhempää käyttöä varten:
+
+Voit sitten sarjoittaa istunnon tallentaaksesi sen myöhempää käyttöä varten:
 
 ```python
-# Luo uusi säie.
-thread = agent.get_new_thread() 
+from agent_framework import AgentSession
 
-# Suorita agentti säikeellä.
-
-response = await agent.run("Hello, how are you?", thread=thread) 
-
-# Sarjoita säie tallennusta varten.
-
-serialized_thread = await thread.serialize() 
-
-# Desarjoita säikeen tila latauksen jälkeen.
-
-resumed_thread = await agent.deserialize_thread(serialized_thread)
+saved_session = session.to_dict()
+resumed_session = AgentSession.from_dict(saved_session)
 ```
-  
-**Agentin middleware**
 
-Agentit tekevät vuorovaikutusta työkalujen ja LLM:ien kanssa käyttäjien tehtävien suorittamiseksi. Joissain tilanteissa haluamme suorittaa tai seurata näiden välistä toimintaa. Agentin middleware mahdollistaa tämän seuraavasti:
+**Agenttien väliohjelmistot**
 
-*Funktio-middleware*
+Agentit käyttävät työkaluja ja LLM-malleja käyttäjien tehtävien suorittamiseen. Joissakin tilanteissa haluamme suorittaa tai seurata toimintoja näiden vuorovaikutusten välissä. Agenttien väliohjelmistot mahdollistavat tämän seuraavasti:
 
-Tämä middleware suorittaa toiminnon agentin ja kutsuttavan funktion/työkalun välillä. Esimerkkinä voisi olla lokitus funktion kutsusta.
+*Funktioväliohjelmisto*
 
-Alla olevassa koodissa `next` määrittää, kutsutaanko seuraavaa middlewarea vai varsinaista funktiota.
+Tämän väliohjelmiston avulla voimme suorittaa toiminnon agentin ja sen kutsuman funktion/työkalun välissä. Esimerkiksi funktiokutsujen lokitietojen kirjaaminen on yksi käyttötapa.
+
+Alla olevassa koodissa `next` määrittää, kutsutaanko seuraavaa väliohjelmistoa vai varsinaista funktiota.
 
 ```python
 async def logging_function_middleware(
@@ -178,21 +205,21 @@ async def logging_function_middleware(
     next: Callable[[FunctionInvocationContext], Awaitable[None]],
 ) -> None:
     """Function middleware that logs function execution."""
-    # Esikäsittely: Kirjaa lokiin ennen funktion suoritusta
+    # Pre-processing: Log before function execution
     print(f"[Function] Calling {context.function.name}")
 
-    # Jatka seuraavaan middlewareen tai funktion suoritukseen
+    # Continue to next middleware or function execution
     await next(context)
 
-    # Jälkikäsittely: Kirjaa lokiin funktion suorituksen jälkeen
+    # Post-processing: Log after function execution
     print(f"[Function] {context.function.name} completed")
 ```
-  
-*Chatti-middleware*
 
-Tämän middleware mahdollistaa toiminnon suorittamisen tai lokituksen agentin ja LLM:lle lähetettyjen pyyntöjen välillä.
+*Keskusteluväliohjelmisto*
 
-Sisältää tärkeää tietoa, kuten AI-palvelulle lähetettävät `messages`.
+Tämän väliohjelmiston avulla voimme suorittaa toiminnon tai kirjata sen lokiin agentin ja LLM:lle lähetettävien pyyntöjen välissä.
+
+Se sisältää tärkeitä tietoja, kuten tekoälypalveluun lähetettävän `messages`.
 
 ```python
 async def logging_chat_middleware(
@@ -200,39 +227,38 @@ async def logging_chat_middleware(
     next: Callable[[ChatContext], Awaitable[None]],
 ) -> None:
     """Chat middleware that logs AI interactions."""
-    # Esikäsittely: Kirjaa lokiin ennen AI-kutsua
+    # Pre-processing: Log before AI call
     print(f"[Chat] Sending {len(context.messages)} messages to AI")
 
-    # Jatka seuraavaan middlewareen tai AI-palveluun
+    # Continue to next middleware or AI service
     await next(context)
 
-    # Jälkikäsittely: Kirjaa lokiin AI-vastauksen jälkeen
+    # Post-processing: Log after AI response
     print("[Chat] AI response received")
 
 ```
-  
-**Agentin muisti**
 
-Kuten `Agentic Memory` -oppitunnissa käsiteltiin, muisti on tärkeä osa agentin kykyä toimia eri konteksteissa. MAF tarjoaa useita muistityyppejä:
+**Agenttimuisti**
 
-*Muisti sovelluksen ajon aikana*
+Kuten `Agentic Memory`-oppitunnissa käsiteltiin, muisti on tärkeä osa agentin toimintaa eri konteksteissa. MAF tarjoaa useita erilaisia muistityyppejä:
 
-Muisti, joka tallennetaan ketjuihin sovelluksen käynnin aikana.
+*Muistissa säilytettävä tallennus*
+
+Tämä muisti tallennetaan istuntoihin sovelluksen suorituksen aikana.
 
 ```python
-# Luo uusi säie.
-thread = agent.get_new_thread() # Suorita agentti säikeellä.
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", thread=thread)
+session = agent.create_session()
+response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", session=session)
 ```
-  
+
 *Pysyvät viestit*
 
-Tätä muistia käytetään, kun halutaan tallentaa keskusteluhistoria eri istuntojen välillä. Määritellään käyttäen `chat_message_store_factory`:
+Tätä muistia käytetään keskusteluhistorian tallentamiseen eri istuntojen välillä. Se määritetään käyttämällä `chat_message_store_factory`:
 
 ```python
 from agent_framework import ChatMessageStore
 
-# Luo mukautettu viestivarasto
+# Create a custom message store
 def create_message_store():
     return ChatMessageStore()
 
@@ -243,15 +269,15 @@ agent = ChatAgent(
 )
 
 ```
-  
+
 *Dynaaminen muisti*
 
-Tämä muisti lisätään kontekstiin ennen agenttien ajoa. Näitä muisteja voidaan tallentaa ulkoisiin palveluihin, kuten mem0:
+Tämä muisti lisätään kontekstiin ennen agenttien suorittamista. Muistit voidaan tallentaa ulkoisiin palveluihin, kuten mem0:aan:
 
 ```python
 from agent_framework.mem0 import Mem0Provider
 
-# Käytetään Mem0:n kehittyneitä muistitoimintoja
+# Using Mem0 for advanced memory capabilities
 memory_provider = Mem0Provider(
     api_key="your-mem0-api-key",
     user_id="user_123",
@@ -265,10 +291,10 @@ agent = ChatAgent(
 )
 
 ```
-  
-**Agentin havainnointi**
 
-Havainnointi on tärkeää luotettavien ja ylläpidettävien agenttijärjestelmien rakentamisessa. MAF integroituu OpenTelemetryyn tarjoamaan jäljitystä ja mittareita parempaa havainnointia varten.
+**Agenttien havainnoitavuus**
+
+Havainnoitavuus on tärkeää luotettavien ja ylläpidettävien agenttipohjaisten järjestelmien rakentamisessa. MAF integroituu OpenTelemetryyn ja tarjoaa jäljitystietoja ja mittareita havainnoitavuuden parantamiseksi.
 
 ```python
 from agent_framework.observability import get_tracer, get_meter
@@ -276,29 +302,29 @@ from agent_framework.observability import get_tracer, get_meter
 tracer = get_tracer()
 meter = get_meter()
 with tracer.start_as_current_span("my_custom_span"):
-    # tee jotain
+    # do something
     pass
 counter = meter.create_counter("my_custom_counter")
 counter.add(1, {"key": "value"})
 ```
-  
+
 ### Työnkulut
 
-MAF tarjoaa työnkulkuja, jotka ovat ennalta määriteltyjä vaiheita tehtävän suorittamiseksi ja sisältävät tekoälyagentteja osina näitä vaiheita.
+MAF tarjoaa ennalta määritettyjä työvaiheita sisältäviä työnkulkuja tehtävien suorittamiseen. Näissä vaiheissa voidaan käyttää komponentteina tekoälyagentteja.
 
-Työnkulut koostuvat erilaisista komponenteista, jotka mahdollistavat paremman ohjauksen. Työnkulut mahdollistavat myös **moniagenttiorkestroinnin** ja **tarkistuspisteet**, joilla tallennetaan työnkulun tilat.
+Työnkulut koostuvat erilaisista komponenteista, jotka mahdollistavat ohjausvirran paremman hallinnan. Työnkulut mahdollistavat myös **usean agentin orkestroinnin** ja **tarkistuspisteiden tallentamisen** työnkulun tilojen tallentamiseksi.
 
-Työnkulun ydinkomponentit ovat:
+Työnkulun keskeiset komponentit ovat:
 
 **Suorittajat**
 
-Suorittajat vastaanottavat syöteviestejä, suorittavat niille määritellyt tehtävät ja tuottavat tulosviestin. Tämä vie työnkulkua eteenpäin kohti suuremman tehtävän valmistumista. Suorittaja voi olla tekoälyagentti tai mukautettu logiikka.
+Suorittajat vastaanottavat syöteviestejä, suorittavat niille määritetyt tehtävät ja tuottavat sitten tulosteviestin. Tämä vie työnkulkua eteenpäin kohti laajemman tehtävän suorittamista. Suorittajat voivat olla joko tekoälyagentteja tai mukautettua logiikkaa.
 
-**Kaarteet**
+**Reunat**
 
-Kaarteilla määritellään viestien kulku työnkulussa. Ne voivat olla:
+Reunoilla määritetään viestien kulku työnkulussa. Ne voivat olla seuraavanlaisia:
 
-*Suorat kaarteet* – Yksinkertaiset yhdistykset suorittajien välillä yksi-yhteen:
+*Suorat reunat* - Yksinkertaiset yksi yhteen -yhteydet suorittajien välillä:
 
 ```python
 from agent_framework import WorkflowBuilder
@@ -308,46 +334,135 @@ builder.add_edge(source_executor, target_executor)
 builder.set_start_executor(source_executor)
 workflow = builder.build()
 ```
-  
-*Ehdolliset kaarteet* – Aktivoituvat tietyn ehdon täyttyessä. Esimerkiksi, hotellihuoneiden ollessa loppu, suorittaja voi ehdottaa muita vaihtoehtoja.
 
-*Valintaehdot (switch-case) -kaarteet* – Reitittävät viestit eri suorittajille määriteltyjen ehtojen perusteella. Esim. jos matkustajalla on prioriteettioikeus, hänen tehtävänsä käsitellään toisessa työnkulussa.
+*Ehdolliset reunat* - Aktivoituvat, kun tietty ehto täyttyy. Jos esimerkiksi hotellihuoneita ei ole saatavilla, suorittaja voi ehdottaa muita vaihtoehtoja.
 
-*Monikohdekarkaisu (fan-out) -kaarteet* – Lähettävät yhden viestin monille kohteille.
+*Switch-case-reunat* - Ohjaavat viestit eri suorittajille määritettyjen ehtojen perusteella. Jos esimerkiksi matkustusasiakkaalla on etuoikeutettu pääsy, hänen tehtävänsä käsitellään toisessa työnkulussa.
 
-*Monilähtökarkaisu (fan-in) -kaarteet* – Keräävät useita viestejä eri suorittajilta ja lähettävät yhden viestin yhdelle kohteelle.
+*Haarautuvat reunat* - Lähettävät yhden viestin useisiin kohteisiin.
+
+*Yhdistävät reunat* - Keräävät useita viestejä eri suorittajilta ja lähettävät ne yhteen kohteeseen.
 
 **Tapahtumat**
 
-Työnkulkujen havainnollisuuden parantamiseksi MAF tarjoaa sisäänrakennettuja tapahtumia suoritusprosessiin, kuten:
+Työnkulkujen havainnoitavuuden parantamiseksi MAF tarjoaa suorituksen seurantaan sisäänrakennettuja tapahtumia, kuten:
 
 - `WorkflowStartedEvent`  - Työnkulun suoritus alkaa
-- `WorkflowOutputEvent` - Työnkulu tuottaa tuloksen
-- `WorkflowErrorEvent` - Työnkulku kohtaa virheen
-- `ExecutorInvokeEvent`  - Suorittaja aloittaa prosessoinnin
-- `ExecutorCompleteEvent`  - Suorittaja lopettaa prosessoinnin
+- `WorkflowOutputEvent` - Työnkulku tuottaa tulosteen
+- `WorkflowErrorEvent` - Työnkulussa tapahtuu virhe
+- `ExecutorInvokeEvent`  - Suorittaja aloittaa käsittelyn
+- `ExecutorCompleteEvent`  -  Suorittaja lopettaa käsittelyn
 - `RequestInfoEvent` - Pyyntö lähetetään
 
 ## Edistyneet MAF-mallit
 
-Yllä olevat osiot käsittelevät Microsoft Agent Frameworkin keskeisiä käsitteitä. Kun rakennat monimutkaisempia agenteja, tässä muutamia edistyneitä malleja harkittavaksi:
+Yllä olevissa osioissa käsiteltiin Microsoft Agent Frameworkin keskeisiä käsitteitä. Kun rakennat monimutkaisempia agentteja, kannattaa harkita seuraavia edistyneitä malleja:
 
-- **Middleware-yhdistelmät**: ketjuta useita middleware-käsittelijöitä (lokitus, autentikointi, nopeudenrajoitus) käyttämällä funktio- ja chatti-middlewarea tarkkaan kontrolliin agentin käytöksestä.
-- **Työnkulun tarkistuspisteet**: käytä työnkulun tapahtumia ja sarjallistusta pitkien agenttiprosessien tallentamiseen ja jatkamiseen.
-- **Dynaaminen työkalujen valinta**: yhdistä työkalumäärittelyjen RAG ja MAF:n työkalurekisteröinti esitelläksesi vain relevantit työkalut kuhunkin kyselyyn.
-- **Moniagenttien tehtävien siirrot**: käytä työnkulun kaarteita ja ehdollista reititystä orkestroidaksesi tehtävien siirrot erikoistuneiden agenttien välillä.
+- **Väliohjelmistojen yhdistäminen**: Ketjuta useita väliohjelmistokäsittelijöitä (lokitus, todentaminen, nopeusrajoitukset) funktio- ja keskusteluväliohjelmistojen avulla, jotta voit hallita agentin toimintaa tarkasti.
+- **Työnkulun tarkistuspisteiden tallentaminen**: Tallenna ja jatka pitkäkestoisia agenttiprosesseja työnkulun tapahtumien ja sarjoituksen avulla.
+- **Dynaaminen työkalujen valinta**: Yhdistä työkalukuvausten RAG-haku MAF:n työkalujen rekisteröintiin, jotta kullakin kyselyllä näytetään vain oleelliset työkalut.
+- **Usean agentin väliset tehtävänluovutukset**: Orkestroi erikoistuneiden agenttien välisiä tehtävänluovutuksia työnkulun reunojen ja ehdollisen reitityksen avulla.
 
-## Koodiesimerkit
+## LangChain- ja LangGraph-agenttien isännöinti Microsoft Foundryssä
 
-Microsoft Agent Frameworkin koodiesimerkit löytyvät tästä arkistosta tiedostoista `xx-python-agent-framework` ja `xx-dotnet-agent-framework`.
+Microsoft Agent Framework on **kehysten välillä yhteentoimiva** — et ole rajoittunut MAF:lla kirjoitettuihin agentteihin. Jos sinulla on jo **LangChainilla** tai **LangGraphilla** rakennettu agentti, voit suorittaa sen **Microsoft Foundryn isännöitynä agenttina**. Tällöin Foundry hallitsee suoritusympäristöä, istuntoja, skaalausta, identiteettiä ja protokollien päätepisteitä, mutta agenttisi logiikka pysyy LangGraphissa.
 
-## Lisäkysymyksiä Microsoft Agent Frameworkista?
+Tämä tehdään `langchain_azure_ai.agents.hosting`-paketilla, joka tuo käännetyn LangGraph-kaavion käyttöön samoilla protokollilla, joita Foundryn isännöidyt agentit käyttävät.
 
-Liity [Microsoft Foundry Discordiin](https://aka.ms/ai-agents/discord) tapaamaan muita oppijoita, osallistumaan toimistoaikoihin ja saamaan vastauksia tekoälyagentteihin liittyviin kysymyksiisi.
+**1. Asenna isännöintilisäosa:**
+
+```bash
+pip install -U "langchain-azure-ai[hosting]>=1.2.4" azure-identity
+```
+
+`hosting`-lisäosa asentaa Foundryn protokollakirjastot: `azure-ai-agentserver-responses` (OpenAI-yhteensopiva `/responses`-päätepiste) ja `azure-ai-agentserver-invocations` (yleiskäyttöinen `/invocations`-päätepiste).
+
+**2. Valitse isännöintiprotokolla:**
+
+| Protokolla | Isäntäluokka | Päätepiste | Käytä, kun |
+|----------|-----------|----------|----------|
+| **Responses** | `ResponsesHostServer` | `/responses` | Tarvitset OpenAI-yhteensopivaa keskustelua, suoratoistoa, vastaushistoriaa ja keskustelusäikeitä — suositeltu oletusvalinta keskusteluagenteille. |
+| **Invocations** | `InvocationsHostServer` | `/invocations` | Tarvitset mukautetun JSON-rakenteen, webhook-tyyppisen päätepisteen tai muuta kuin keskustelupohjaista käsittelyä. |
+
+Koska **Responses-rajapinta on Foundryn ensisijainen rajapinta agenttityyppiseen kehitykseen**, aloita useimpien agenttien kohdalla käyttämällä `ResponsesHostServer`.
+
+**3. Määritä ympäristömuuttujat** (`az login` ensin, jotta `DefaultAzureCredential` voi todentaa):
+
+```bash
+export FOUNDRY_PROJECT_ENDPOINT="https://<resource>.services.ai.azure.com/api/projects/<project>"
+export FOUNDRY_MODEL_NAME="gpt-5-mini"
+```
+
+Kun agentti myöhemmin suoritetaan isännöitynä agenttina Foundryssä, alusta lisää `FOUNDRY_PROJECT_ENDPOINT`-muuttujan automaattisesti.
+
+**4. Aseta LangGraph-agentti käytettäväksi Responses-protokollan kautta:**
+
+```python
+import os
+
+from azure.ai.projects import AIProjectClient
+from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+from langchain.agents import create_agent
+from langchain_openai import ChatOpenAI
+from langchain_azure_ai.agents.hosting import ResponsesHostServer
+
+_AZURE_AI_SCOPE = "https://ai.azure.com/.default"
+
+
+def build_chat_model() -> ChatOpenAI:
+    project_endpoint = os.environ["FOUNDRY_PROJECT_ENDPOINT"].rstrip("/")
+    deployment = os.environ.get("FOUNDRY_MODEL_NAME", "gpt-5-mini")
+    credential = DefaultAzureCredential()
+    project = AIProjectClient(endpoint=project_endpoint, credential=credential)
+    openai_client = project.get_openai_client()
+    token_provider = get_bearer_token_provider(credential, _AZURE_AI_SCOPE)
+
+    # ChatOpenAI here targets the Foundry project's OpenAI-compatible (Responses) endpoint.
+    return ChatOpenAI(
+        model=deployment,
+        base_url=str(openai_client.base_url),
+        api_key=token_provider,
+    )
+
+
+def main() -> None:
+    graph = create_agent(build_chat_model(), tools=[])
+    port = int(os.environ.get("PORT", "8088"))
+    ResponsesHostServer(graph).run(port=port)
+
+
+if __name__ == "__main__":
+    main()
+```
+
+Suorita agentti paikallisesti komennolla `python main.py` ja lähetä sitten Responses-pyyntö osoitteeseen `http://localhost:8088/responses`.
+
+**Tärkeimmät toimintatavat:**
+
+- **Keskustelut**: Asiakkaat jatkavat keskustelua välittämällä `previous_response_id`-tunnuksen tai `conversation`-tunnuksen. Jos kaaviosi on käännetty LangGraph-tarkistuspisteiden tallentajalla, Foundry liittää keskustelun tilan tarkistuspisteeseen (käytä tuotannossa pysyvää tarkistuspisteiden tallentajaa; `MemorySaver` sopii paikalliseen testaukseen).
+- **Ihmisen osallistuminen**: Jos kaaviosi käyttää LangGraphin `interrupt()`-toimintoa, `ResponsesHostServer` tuo odottavan keskeytyksen näkyviin Responses-kohteena `function_call` / `mcp_approval_request`, ja asiakkaat jatkavat vastaavalla kohteella `function_call_output` / `mcp_approval_response`.
+- **Käyttöönotto Foundryssä**: Tämä paikallinen `ResponsesHostServer`-esimerkki ei itsessään ole Foundryn käyttöönottomalli. Oikeaa käyttöönottoa varten noudata ajantasaista [isännöidyn agentin pika-aloitusopasta](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent), valitse sen LangChain/LangGraph-polku ja käytä ylläpidettyä [Foundryn isännöidyn agentin esimerkkiä](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). Käyttöönotto edellyttää **Foundry Project Manager** -roolia sekä muita projektin ennakkovaatimuksia; tutustu malliin ennen resurssien käyttöönottoa.
+
+Tästä esimerkistä on suoritettavissa oleva paikallinen versio tiedostossa [code-samples/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py). Katso LangGraphin isännöinnin täydellinen opas, joka sisältää Invocations-protokollan, mukautetut pyyntökaaviot ja vianmäärityksen: [LangGraph-agenttien isännöinti Foundryn isännöityinä agentteina](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
+
+## Koodiesimerkit 
+
+Microsoft Agent Frameworkin koodiesimerkit löytyvät tästä repositoriosta `xx-python-agent-framework`- ja `xx-dotnet-agent-framework`-tiedostoista.
+
+## Lisää kysymyksiä Microsoft Agent Frameworkista?
+
+Liity [Microsoft Foundry Discordiin](https://discord.com/invite/ATgtXmAS5D) tapaamaan muita oppijoita, osallistumaan vastaanottoajoille ja saamaan vastauksia tekoälyagentteja koskeviin kysymyksiisi.
+## Edellinen oppitunti
+
+[Tekoälyagenttien muisti](../13-agent-memory/README.md)
+
+## Seuraava oppitunti
+
+[Tietokoneen käyttöagenttien rakentaminen (CUA)](../15-browser-use/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Vastuuvapauslauseke**:
-Tämä asiakirja on käännetty käyttäen tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Pyrimme tarkkuuteen, mutta huomioithan, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaisen ihmiskääntäjän käyttöä. Emme ole vastuussa tästä käännöksestä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

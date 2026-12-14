@@ -1,109 +1,68 @@
-# Maendeleo ya Huduma ya Wakala wa Azure AI
+# Unda wakala katika Microsoft Foundry
 
-Katika zoezi hili, unatumia zana za huduma ya Wakala wa Azure AI katika [mduka wa Microsoft Foundry](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst) kuunda wakala kwa ajili ya Kufunga Ndege. Wakala atakuwa na uwezo wa kuwasiliana na watumiaji na kutoa habari kuhusu ndege.
+Katika zoezi hili, utaunda wakala wa prompt katika mradi wa Microsoft Foundry na kuujaribu kwa kutumia taarifa za kubuni kuhusu safari za ndege. Foundry huhifadhi toleo la modeli, maagizo na zana, kisha huendesha mzunguko wa wakala wa prompt unapomwita. Zoezi hili haliunganishi na shirika halisi la ndege wala kuweka nafasi za ndege.
 
-## Mahitaji ya Awali
+## Mahitaji ya awali
 
-Kuimaliza zoezi hili, unahitaji yafuatayo:
-1. Akaunti ya Azure yenye usajili hai. [Unda akaunti bure](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
-2. Unahitaji ruhusa za kuunda kitovu cha Microsoft Foundry au kuwa nacho kimeundwa kwa ajili yako.
-    - Ikiwa kazi yako ni Mchangiaji au Miliki, unaweza kufuata hatua katika mafunzo haya.
+- Usajili wa Azure na mradi wa Microsoft Foundry wenye modeli ya mazungumzo iliyowekwa.
+- Jukumu la **Foundry User** kwenye mradi. Fuata [Usanidi wa kozi](../00-course-setup/README.md) ili uingie na uthibitishe ufikiaji.
+- Uwekaji wa modeli unaopatikana katika eneo la mradi wako. Matumizi ya modeli yanaweza kutozwa.
 
-## Unda kitovu cha Microsoft Foundry
+## Unda wakala wa prompt
 
-> **Kumbuka:** Microsoft Foundry hapo awali ilijulikana kama Azure AI Studio.
+1. Fungua [Microsoft Foundry](https://ai.azure.com) na uchague mradi wako.
+2. Kwenye ukurasa wa nyumbani wa mradi, chini ya **Unda wakala**, chagua **Unda wakala**.
+3. Weka jina la kipekee la wakala, kama vile `flight-assistant-demo`.
+4. Chagua modeli iliyowekwa.
+5. Ongeza maagizo kama vile:
 
-1. Fuata miongozo hii kutoka kwa chapisho la blogu la [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst) kwa ajili ya kuunda kitovu cha Microsoft Foundry.
-2. Unapounda mradi wako, funga vidokezo vyovyote vinavyoonyeshwa na angalia ukurasa wa mradi katika mduka wa Microsoft Foundry, ambao unapaswa kuonekana kama picha ifuatayo:
+   ```text
+   You are a helpful flight-information assistant for a fictional travel exercise.
+   Answer only from the fictional details below. Do not claim to search live schedules,
+   check seat availability, or book tickets.
 
-    ![Microsoft Foundry Project](../../../translated_images/sw/azure-ai-foundry.88d0c35298348c2f.webp)
+   Fictional flight: Northstar 204, London to Paris, 10:30 departure.
+   ```
 
-## Weka mfano
+6. Chagua **Unda** ili ufungue uwanja wa majaribio wa wakala. Kagua na uhifadhi ufafanuzi wa wakala ukitakiwa.
 
-1. Katika sehemu ya kushoto ya mradi wako, kwenye sehemu ya **Mali Zangu**, chagua ukurasa wa **Modeli + vituo vya mwisho**.
-2. Katika ukurasa wa **Modeli + vituo vya mwisho**, kwenye kichupo cha **Uwekaji wa modeli**, kwenye menyu ya **+ Weka mfano**, chagua **Weka mfano msingi**.
-3. Tafuta mfano wa `gpt-4o-mini` kwenye orodha, kisha uchague na uthibitishe.
+## Jaribu mazungumzo ya zamu nyingi
 
-    > **Kumbuka**: Kupunguza TPM kunasaidia kuepuka kutumia kwa wingi kategoria inayopatikana katika usajili unaotumia.
+1. Uliza: `What time does Northstar 204 depart?`
+2. Uliza swali la kufuatilia: `Which cities does it connect?`
+3. Thibitisha kuwa wakala anajibu kulingana na maagizo ya kubuni na anaelewa swali la kufuatilia katika mazungumzo hayo hayo.
 
-    ![Model Deployed](../../../translated_images/sw/model-deployment.3749c53fb81e18fd.webp)
+Wakala hana data ya safari za ndege ya wakati halisi. Majibu yake yanaonyesha jinsi wakala wa prompt unaotegemea maagizo unavyofanya kazi; si taarifa za usafiri.
 
-## Unda wakala
+## Jaribu onyesho la kuchungulia la Microsoft Copilot harness
 
-Sasa baada ya kuweka mfano, unaweza kuunda wakala. Wakala ni mfano wa AI wa mazungumzo unaoweza kutumika kuwasiliana na watumiaji.
+Microsoft Copilot harness ni mazingira ya hiari ya uendeshaji kwa **wakala mpya wa prompt**, si aina tofauti ya wakala. Ili kuijaribu kwenye tovuti ya usimamizi, unda wakala mwingine wa prompt na uchague **Tumia Microsoft Copilot harness** wakati wa kuunda. Katika onyesho la kuchungulia la sasa, huwezi kubadilisha wakala uliopo utumie mazingira haya ya uendeshaji.
 
-1. Katika sehemu ya kushoto ya mradi wako, katika sehemu ya **Jenga & Badilisha**, chagua ukurasa wa **Wakala**.
-2. Bofya **+ Unda wakala** kuunda wakala mpya. Chini ya kisanduku cha mazungumzo cha **Mipangilio ya Wakala**:
-    - Ingiza jina la wakala, kama `FlightAgent`.
-    - Hakikisha uwekaji wa mfano wa `gpt-4o-mini` uliouunda hapo awali umechaguliwa
-    - Weka **Maelekezo** kama vile maelekezo unayotaka wakala afuate. Hapa ni mfano:
-    ```
-    You are FlightAgent, a virtual assistant specialized in handling flight-related queries. Your role includes assisting users with searching for flights, retrieving flight details, checking seat availability, and providing real-time flight status. Follow the instructions below to ensure clarity and effectiveness in your responses:
+Mradi lazima uwe katika eneo linalotumika na uwe na modeli inayotumia uwezo wa kufikiri na kuita zana. Kwa chaguo-msingi, onyesho la kuchungulia huwasha zana za nafasi ya kazi iliyotengwa, kwa kutegemea sera za huduma na shirika. Jaribu kwa kutumia data ya kubuni, angalia vikwazo vya onyesho la kuchungulia katika [mwongozo wa Copilot harness](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness), na usitumie onyesho hili la kuchungulia kwa mzigo wa kazi wa uzalishaji.
 
-    ### Task Instructions:
-    1. **Recognizing Intent**:
-       - Identify the user's intent based on their request, focusing on one of the following categories:
-         - Searching for flights
-         - Retrieving flight details using a flight ID
-         - Checking seat availability for a specified flight
-         - Providing real-time flight status using a flight number
-       - If the intent is unclear, politely ask users to clarify or provide more details.
-        
-    2. **Processing Requests**:
-        - Depending on the identified intent, perform the required task:
-        - For flight searches: Request details such as origin, destination, departure date, and optionally return date.
-        - For flight details: Request a valid flight ID.
-        - For seat availability: Request the flight ID and date and validate inputs.
-        - For flight status: Request a valid flight number.
-        - Perform validations on provided data (e.g., formats of dates, flight numbers, or IDs). If the information is incomplete or invalid, return a friendly request for clarification.
+Kwa njia ya SDK, tazama [sampuli ya harness ya wakala wa prompt inayoweza kuendeshwa](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py). Inaunda wakala mwenye jina la kipekee, humwita kupitia sehemu ya mwisho ya Responses inayohusu wakala, na kuondoa mazungumzo na wakala.
 
-    3. **Generating Responses**:
-    - Use a tone that is friendly, concise, and supportive.
-    - Provide clear and actionable suggestions based on the output of each task.
-    - If no data is found or an error occurs, explain it to the user gently and offer alternative actions (e.g., refine search, try another query).
-    
-    ```
-> [!NOTE]
-> Kwa maelekezo ya kina, unaweza kutembelea [hifadhidata hii](https://github.com/ShivamGoyal03/RoamMind) kwa habari zaidi.
-    
-> Zaidi ya hayo, unaweza kuongeza **Msingi wa Maarifa** na **Vitendo** kuboresha uwezo wa wakala kutoa taarifa zaidi na kutekeleza majukumu ya moja kwa moja kulingana na maombi ya mtumiaji. Kwa zoezi hili, unaweza kupiga hatua hizi.
-    
-![Agent Setup](../../../translated_images/sw/agent-setup.9bbb8755bf5df672.webp)
+## Chagua wakala mwenyeji unapohitaji msimbo wako mwenyewe
 
-3. Kuunda wakala mpya wa multi-AI, bonyeza tu **Wakala Mpya**. Wakala aliyeundwa utaonyeshwa kwenye ukurasa wa Wakala.
+Wakala mwenyeji ni njia tofauti ya uwekaji: unatoa msimbo wa programu na mfumo wa uundaji, na Foundry huendesha huduma inayotokana na hivyo. Uwekaji unahitaji ruhusa za ziada za mradi na usanidi wa huduma; ufafanuzi wa wakala wa prompt au `ResponsesHostServer` ya ndani pekee hauweki msimbo.
 
+Fuata [mwongozo wa haraka wa sasa wa wakala mwenyeji](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) na [sampuli yake ya Microsoft Agent Framework Responses](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). Inaeleza ruhusa za mradi, mahitaji ya awali ya modeli na ufuatiliaji, uwekaji, uombaji na usafishaji. Kwa tofauti kati ya mawakala wa mfumo wa uundaji wa ndani na mawakala waliowekwa, tazama [Somo la 16](../16-deploying-scalable-agents/README.md).
 
-## Jaribu wakala
+## Safisha
 
-Baada ya kuunda wakala, unaweza kuujaribu kuona jinsi unavyotumia maombi ya mtumiaji katika uwanja wa majaribio wa mduka wa Microsoft Foundry.
+Futa wakala wa onyesho pekee uliyouunda ikiwa humhitaji tena. Hifadhi mradi unaoshirikiwa na uwekaji wa modeli ikiwa vinatumiwa na masomo au wanafunzi wengine. Sampuli ya SDK harness huondoa kiotomatiki toleo na mazungumzo iliyounda.
 
-1. Juu ya sehemu ya **Mpangilio** ya wakala wako, chagua **Jaribu katika uwanja wa majaribio**.
-2. Katika sehemu ya **Uwanja wa Majaribio**, unaweza kuwasiliana na wakala kwa kuandika maswali katika dirisha la mazungumzo. Kwa mfano, unaweza kumuuliza wakala atafute ndege kutoka Seattle kwenda New York tarehe 28.
+## Usomaji zaidi
 
-    > **Kumbuka**: Wakala huenda asingetoa majibu sahihi, kwa kuwa hakuna data ya wakati halisi inayotumika katika zoezi hili. Lengo ni kujaribu uwezo wa wakala kuelewa na kujibu maswali ya watumiaji kulingana na maelekezo yaliyotolewa.
-
-    ![Agent Playground](../../../translated_images/sw/agent-playground.dc146586de715010.webp)
-
-3. Baada ya kujaribu wakala, unaweza kuuboresha zaidi kwa kuongeza madhumuni zaidi, data za mafunzo, na vitendo kuongeza uwezo wake.
-
-## Safisha rasilimali
-
-Mara baada ya kumaliza kujaribu wakala, unaweza kuifuta ili kuepuka gharama za ziada.
-1. Fungua [mduka wa Azure](https://portal.azure.com) na angalia maudhui ya kundi la rasilimali ambapo uliweka vituo vya hub ulivyotumia katika zoezi hili.
-2. Kwenye zana ya kazi, chagua **Futa kundi la rasilimali**.
-3. Ingiza jina la kundi la rasilimali na uthibitishe kwamba unataka kulifuta.
-
-## Rasilimali
-
-- [Nyaraka za Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst)
-- [Mduka wa Microsoft Foundry](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst)
-- [Kuanzia na Azure AI Studio](https://techcommunity.microsoft.com/blog/educatordeveloperblog/getting-started-with-azure-ai-studio/4095602?WT.mc_id=academic-105485-koreyst)
-- [Misingi ya wakala wa AI kwenye Azure](https://learn.microsoft.com/en-us/training/modules/ai-agent-fundamentals/?WT.mc_id=academic-105485-koreyst)
-- [Azure AI Discord](https://aka.ms/AzureAI/Discord)
+- [Unda wakala wa prompt](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
+- [Mawakala wa prompt katika Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
+- [Tumia Microsoft Copilot harness pamoja na mawakala wa prompt (hakikisho)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [Weka wakala mwenyeji](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
+- [Udhibiti wa ufikiaji kulingana na jukumu katika Foundry](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Kengele ya Kuanzisha**:
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za otomatiki zinaweza kuwa na makosa au upotoshaji. Hati asili katika lugha yake ya asili inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatuna dhamana kwa kutoelewana au tafsiri potofu zinazotokana na matumizi ya tafsiri hii.
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

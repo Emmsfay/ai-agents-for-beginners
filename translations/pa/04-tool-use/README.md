@@ -1,148 +1,144 @@
-[![How to Design Good AI Agents](../../../translated_images/pa/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
+[![ਚੰਗੇ AI ਏਜੰਟ ਕਿਵੇਂ ਡਿਜ਼ਾਈਨ ਕਰੀਏ](../../../translated_images/pa/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
 
-> _(ਇਸ ਪਾਠ ਦਾ ਵੀਡੀਓ ਦੇਖਣ ਲਈ ਉੱਪਰ ਦੀ ਚਿੱਤਰ 'ਤੇ ਕਲਿੱਕ ਕਰੋ)_
+> _(ਇਸ ਪਾਠ ਦਾ ਵੀਡੀਓ ਦੇਖਣ ਲਈ ਉੱਪਰ ਦਿੱਤੀ ਤਸਵੀਰ ’ਤੇ ਕਲਿੱਕ ਕਰੋ)_
 
-# ਟੁਲ ਯੂਜ਼ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ
+# ਟੂਲ ਵਰਤੋਂ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ
 
-ਟੁਲ ਦਿਲਚਸਪ ਹਨ ਕਿਉਂਕਿ ਉਹ AI ਏਜੰਟਸ ਨੂੰ ਵਿਆਪਕ ਸਖਮਤਾ ਵਾਲੇ ਬਣਾਉਂਦੇ ਹਨ। ਏਜੰਟ ਕੋਲ ਜਦ ਜੋ ਹੱਦਬੰਦੀ ਸਿਟ ਲਈ ਕਾਰਵਾਈਆਂ ਹੋਣ ਦੀ ਥਾਂ, ਟੁਲ ਸ਼ਾਮਲ ਕਰਨ ਨਾਲ, ਏਜੰਟ ਹੁਣ ਕਈ ਕਿਸਮ ਦੀਆਂ ਕਾਰਵਾਈਆਂ ਕਰ ਸਕਦਾ ਹੈ। ਇਸ ਅਧਿਆਇ ਵਿੱਚ ਅਸੀਂ ਟੁਲ ਯੂਜ਼ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ ਨੂੰ ਦੇਖਾਂਗੇ, ਜੋ ਵਰਨਨ ਕਰਦਾ ਹੈ ਕਿ ਕਿਵੇਂ AI ਏਜੰਟ ਕੁਝ ਖਾਸ ਟੁਲਾਂ ਦੀ ਵਰਤੋਂ ਆਪਣੇ ਲਕੜੀਆਂ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ ਕਰ ਸਕਦੇ ਹਨ।
+ਟੂਲ ਦਿਲਚਸਪ ਹਨ ਕਿਉਂਕਿ ਇਹ AI ਏਜੰਟਾਂ ਨੂੰ ਹੋਰ ਵਿਆਪਕ ਸਮਰੱਥਾਵਾਂ ਦਿੰਦੇ ਹਨ। ਏਜੰਟ ਕੋਲ ਕਾਰਵਾਈਆਂ ਦਾ ਸੀਮਿਤ ਸਮੂਹ ਹੋਣ ਦੀ ਬਜਾਏ, ਟੂਲ ਜੋੜ ਕੇ ਉਹ ਕਈ ਤਰ੍ਹਾਂ ਦੀਆਂ ਕਾਰਵਾਈਆਂ ਕਰ ਸਕਦਾ ਹੈ। ਇਸ ਅਧਿਆਇ ਵਿੱਚ ਅਸੀਂ ਟੂਲ ਵਰਤੋਂ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ ਬਾਰੇ ਜਾਣਾਂਗੇ, ਜੋ ਦੱਸਦਾ ਹੈ ਕਿ AI ਏਜੰਟ ਆਪਣੇ ਟੀਚੇ ਹਾਸਲ ਕਰਨ ਲਈ ਖਾਸ ਟੂਲ ਕਿਵੇਂ ਵਰਤ ਸਕਦੇ ਹਨ।
 
-## ਪਰਿਚय
+## ਜਾਣ-ਪਛਾਣ
 
-ਇਸ ਪਾਠ ਵਿੱਚ, ਅਸੀਂ ਹੇਠਲੇ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ ਲੱਭਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰ ਰਹੇ ਹਾਂ:
+ਇਸ ਪਾਠ ਵਿੱਚ ਅਸੀਂ ਹੇਠਾਂ ਦਿੱਤੇ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ ਲੱਭਾਂਗੇ:
 
-- ਟੁਲ ਯੂਜ਼ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ ਕੀ ਹੈ?
-- ਇਹ ਕਿਹੜੇ ਵਰਤੋਂ ਦੇ ਕੇਸਾਂ ਤੇ ਲਾਗੂ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ?
-- ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ ਨੂੰ ਲਾਗੂ ਕਰਨ ਲਈ ਕਿਹੜੇ ਤੱਤ/ਬਿਲਡਿੰਗ ਬਲਾਕਾਂ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ?
-- ਭਰੋਸੇਯੋਗ AI ਏਜੰਟ ਬਣਾਉਣ ਲਈ ਟੁਲ ਯੂਜ਼ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ ਦੀ ਵਰਤੋਂ ਦੇ ਕਿਸ ਖਾਸ ਧਿਆਨ ਵਿੱਚ ਰੱਖਣ ਵਾਲੇ ਮੁੱਦੇ ਕੀ ਹਨ?
+- ਟੂਲ ਵਰਤੋਂ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ ਕੀ ਹੈ?
+- ਇਸਨੂੰ ਕਿਹੜੇ ਵਰਤੋਂ ਮਾਮਲਿਆਂ ਵਿੱਚ ਲਾਗੂ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ?
+- ਕਿਹੜੇ ਤੱਤ ਹਨ/ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ ਲਾਗੂ ਕਰਨ ਲਈ ਲੋੜੀਂਦੇ ਬੁਨਿਆਦੀ ਹਿੱਸੇ?
+- ਭਰੋਸੇਯੋਗ AI ਏਜੰਟ ਬਣਾਉਣ ਲਈ ਟੂਲ ਵਰਤੋਂ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ ਦੀ ਵਰਤੋਂ ਕਰਦੇ ਸਮੇਂ ਕਿਹੜੀਆਂ ਖਾਸ ਗੱਲਾਂ ਦਾ ਧਿਆਨ ਰੱਖਣਾ ਚਾਹੀਦਾ ਹੈ?
 
-## ਸਿੱਖਣ ਦੇ ਲਕੜ
+## ਸਿੱਖਣ ਦੇ ਟੀਚੇ
 
-ਇਸ ਪਾਠ ਨੂੰ ਪੂਰਾ ਕਰਨ ਤੋਂ ਬਾਅਦ, ਤੁਸੀਂ ਸਮਰੱਥ ਹੋਵੋਗੇ:
+ਇਹ ਪਾਠ ਪੂਰਾ ਕਰਨ ਤੋਂ ਬਾਅਦ, ਤੁਸੀਂ ਇਹ ਕਰ ਸਕੋਗੇ:
 
-- ਟੁਲ ਯੂਜ਼ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ ਅਤੇ ਇਸਦੇ ਮਕਸਦ ਦੀ ਪਰਿਭਾਸ਼ਾ ਕਰਨ ਲਈ।
-- ਉਹ ਵਰਤੋਂ ਦੇ ਕੇਸਾਂ ਪਛਾਣਨ ਲਈ ਜਿੱਥੇ ਟੁਲ ਯੂਜ਼ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ ਲਾਗੂ ਹੁੰਦਾ ਹੈ।
-- ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ ਨੂੰ ਲਾਗੂ ਕਰਨ ਲਈ ਜਰੂਰੀ ਮੁੱਖ ਤੱਤ ਸਮਝਣ ਲਈ।
-- ਇਸ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ ਦੀ ਵਰਤੋਂ ਨਾਲ ਭਰੋਸੇਯੋਗਤਾ ਯਕੀਨੀ ਕਰਨ ਲਈ ਧਿਆਨ ਵਿੱਚ ਰੱਖਣ ਵਾਲੀਆਂ ਗੱਲਾਂ ਦੀ ਪਛਾਣ ਕਰਨ ਲਈ।
+- ਟੂਲ ਵਰਤੋਂ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ ਅਤੇ ਇਸਦੇ ਉਦੇਸ਼ ਨੂੰ ਪਰਿਭਾਸ਼ਿਤ ਕਰਨਾ।
+- ਉਹ ਵਰਤੋਂ ਮਾਮਲੇ ਪਛਾਣਨਾ ਜਿੱਥੇ ਟੂਲ ਵਰਤੋਂ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ ਲਾਗੂ ਹੁੰਦਾ ਹੈ।
+- ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ ਲਾਗੂ ਕਰਨ ਲਈ ਲੋੜੀਂਦੇ ਮੁੱਖ ਤੱਤਾਂ ਨੂੰ ਸਮਝਣਾ।
+- ਇਸ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ ਦੀ ਵਰਤੋਂ ਕਰਨ ਵਾਲੇ AI ਏਜੰਟਾਂ ਦੀ ਭਰੋਸੇਯੋਗਤਾ ਯਕੀਨੀ ਬਣਾਉਣ ਲਈ ਲੋੜੀਂਦੀਆਂ ਗੱਲਾਂ ਨੂੰ ਪਛਾਣਨਾ।
 
-## ਟੁਲ ਯੂਜ਼ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ ਕੀ ਹੈ?
+## ਟੂਲ ਵਰਤੋਂ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ ਕੀ ਹੈ?
 
-**ਟੁਲ ਯੂਜ਼ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ** LLM ਨੂੰ ਬਾਹਰੀ ਟੁਲਾਂ ਨਾਲ ਮੁਲਾਕਾਤ ਕਰਨ ਦੀ ਸਮਰੱਥਾ ਦਿੰਦਾ ਹੈ ਤਾਂ ਜੋ ਖਾਸ ਲਕੜੀਆਂ ਹਾਸਲ ਕੀਤੀਆਂ ਜਾ ਸਕਣ। ਟੁਲ ਉਹ ਕੋਡ ਹਨ ਜੋ ਕਿਸੇ ਏਜੰਟ ਵੱਲੋਂ ਚਲਾਏ ਜਾ ਸਕਦੇ ਹਨ ਕਾਰਵਾਈਆਂ ਕਰਨ ਲਈ। ਇੱਕ ਟੁਲ ਇੱਕ ਸਧਾਰਣ ਫੰਕਸ਼ਨ ਜਿਵੇਂ ਕਿ ਕੈਲਕੂਲੇਟਰ ਹੋ ਸਕਦਾ ਹੈ, ਜਾਂ ਤੀਜੀ-ਪੱਖੀ ਸੇਵਾ ਦੇ API ਕਾਲ ਜਿਵੇਂ ਕਿ ਸਟਾਕ ਕੀਮਤ ਦੀ ਖੋਜ ਜਾਂ ਮੌਸਮ ਦਾ ਅੰਦਾਜ਼ਾ। AI ਏਜੰਟਾਂ ਦੇ ਸੰਦਰਭ ਵਿੱਚ, ਟੁਲਾਂ ਨੂੰ ਏਜੰਟ ਵੱਲੋਂ **ਮਾਡਲ-ਤਿਆਰ ਕੀਤੀਆਂ ਫੰਕਸ਼ਨ ਕਾਲਾਂ** ਦੇ ਜਵਾਬ ਵਿੱਚ ਚਲਾਉਣ ਲਈ ਡਿਜ਼ਾਈਨ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।
+ਇਹ **ਟੂਲ ਵਰਤੋਂ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ** LLMs ਨੂੰ ਖਾਸ ਟੀਚੇ ਹਾਸਲ ਕਰਨ ਲਈ ਬਾਹਰੀ ਟੂਲਾਂ ਨਾਲ ਸੰਪਰਕ ਕਰਨ ਦੀ ਸਮਰੱਥਾ ਦੇਣ ’ਤੇ ਕੇਂਦਰਿਤ ਹੈ। ਟੂਲ ਉਹ ਕੋਡ ਹੁੰਦੇ ਹਨ ਜਿਨ੍ਹਾਂ ਨੂੰ ਏਜੰਟ ਕਾਰਵਾਈਆਂ ਕਰਨ ਲਈ ਚਲਾ ਸਕਦਾ ਹੈ। ਟੂਲ ਇੱਕ ਸਧਾਰਨ ਫੰਕਸ਼ਨ ਹੋ ਸਕਦਾ ਹੈ, ਜਿਵੇਂ ਕਿ ਕੈਲਕੁਲੇਟਰ, ਜਾਂ ਕਿਸੇ ਤੀਜੀ-ਧਿਰ ਸੇਵਾ ਲਈ API ਕਾਲ, ਜਿਵੇਂ ਕਿ ਸ਼ੇਅਰ ਕੀਮਤਾਂ ਜਾਂ ਮੌਸਮ ਦੀ ਜਾਣਕਾਰੀ ਲੱਭਣਾ। AI ਏਜੰਟਾਂ ਦੇ ਸੰਦਰਭ ਵਿੱਚ, ਟੂਲਾਂ ਨੂੰ ਏਜੰਟਾਂ ਵੱਲੋਂ ਇਹਨਾਂ ਦੇ ਜਵਾਬ ਵਿੱਚ ਚਲਾਏ ਜਾਣ ਲਈ ਬਣਾਇਆ ਜਾਂਦਾ ਹੈ **ਮਾਡਲ ਵੱਲੋਂ ਬਣਾਈਆਂ ਫੰਕਸ਼ਨ ਕਾਲਾਂ**.
 
-## ਇਹ ਕਿਹੜੇ ਵਰਤੋਂ ਦੇ ਕੇਸਾਂ ਤੇ ਲਾਗੂ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ?
+## ਇਸਨੂੰ ਕਿਹੜੇ ਵਰਤੋਂ ਮਾਮਲਿਆਂ ਵਿੱਚ ਲਾਗੂ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ?
 
-AI ਏਜੰਟ ਟੁਲਾਂ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਮੁਸ਼ਕਲ ਕੰਮ ਪੂਰੇ ਕਰ ਸਕਦੇ ਹਨ, ਜਾਣਕਾਰੀ ਪ੍ਰਾਪਤ ਕਰ ਸਕਦੇ ਹਨ, ਜਾਂ ਫੈਸਲੇ ਕਰ ਸਕਦੇ ਹਨ। ਟੁਲ ਯੂਜ਼ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ ਅਕਸਰ ਬਾਹਰੀ ਪ੍ਰਣਾਲੀਆਂ ਨਾਲ ਡਾਇਨਾਮਿਕ ਇੰਟਰਐਕਸ਼ਨ ਦੀ ਲੋੜ ਵਾਲੇ ਸਥਿਤੀਆਂ ਵਿੱਚ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ, ਜਿਵੇਂ ਡੇਟਾਬੇਸ, ਵੈੱਬ ਸੇਵਾਵਾਂ, ਜਾਂ ਕੋਡ ਇੰਟਰਪ੍ਰੀਟਰ। ਇਹ ਸਮਰੱਥਾ ਕਈ ਅਲੱਗ-ਅਲੱਗ ਵਰਤੋਂ ਦੇ ਕੇਸਾਂ ਲਈ ਲਾਭਦਾਇਕ ਹੈ ਜਿਸ ਵਿੱਚ ਸ਼ਾਮਿਲ ਹਨ:
+AI ਏਜੰਟ ਗੁੰਝਲਦਾਰ ਕੰਮ ਪੂਰੇ ਕਰਨ, ਜਾਣਕਾਰੀ ਪ੍ਰਾਪਤ ਕਰਨ ਜਾਂ ਫੈਸਲੇ ਲੈਣ ਲਈ ਟੂਲਾਂ ਦੀ ਵਰਤੋਂ ਕਰ ਸਕਦੇ ਹਨ। ਟੂਲ ਵਰਤੋਂ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ ਅਕਸਰ ਉਹਨਾਂ ਹਾਲਾਤਾਂ ਵਿੱਚ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ ਜਿੱਥੇ ਬਾਹਰੀ ਸਿਸਟਮਾਂ, ਜਿਵੇਂ ਡੇਟਾਬੇਸ, ਵੈੱਬ ਸੇਵਾਵਾਂ ਜਾਂ ਕੋਡ ਇੰਟਰਪ੍ਰੀਟਰਾਂ ਨਾਲ ਗਤੀਸ਼ੀਲ ਸੰਪਰਕ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ। ਇਹ ਸਮਰੱਥਾ ਕਈ ਵੱਖ-ਵੱਖ ਵਰਤੋਂ ਮਾਮਲਿਆਂ ਲਈ ਲਾਭਦਾਇਕ ਹੈ, ਜਿਨ੍ਹਾਂ ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ:
 
-- **ਡਾਇਨਾਮਿਕ ਜਾਣਕਾਰੀ ਪ੍ਰਾਪਤੀ:** ਏਜੰਟ ਬਾਹਰੀ API ਜਾਂ ਡੇਟਾਬੇਸ ਨੂੰ ਪੁੱਛਕੇ ਅਪ-ਟੂ-ਡੇਟ ਡੇਟਾ ਲੈ ਸਕਦੇ ਹਨ (ਜਿਵੇਂ SQLite ਡੇਟਾਬੇਸ ਵਿਚਾਲੇ ਡੇਟਾ ਵਿਸ਼ਲੇਸ਼ਣ ਲਈ ਪੁੱਛਗਿੱਛ, ਸਟਾਕ ਕੀਮਤਾਂ ਜਾਂ ਮੌਸਮ ਦੀ ਜਾਣਕਾਰੀ ਲੈਣਾ)।
-- **ਕੋਡ ਚਲਾਉਣਾ ਅਤੇ ਵਿਆਖਿਆ ਕਰਨਾ:** ਏਜੰਟ ਗਣਿਤੀ ਸਮੱਸਿਆਵਾਂ ਹੱਲ ਕਰਨ, ਰਿਪੋਰਟ ਤਿਆਰ ਕਰਨ ਜਾਂ ਸਮੂਲੀਕਰਨ ਕਰਨ ਲਈ ਕੋਡ ਜਾਂ ਸਕ੍ਰਿਪਟ ਚਲਾ ਸਕਦੇ ਹਨ।
-- **ਵਰਕਫਲੋ ਆਟੋਮੇਸ਼ਨ:** ਟਾਸਕ ਸ਼ੈਡਿਊਲਰ, ਈਮੇਲ ਸੇਵਾਵਾਂ ਜਾਂ ਡੇਟਾ ਪਾਈਪਲਾਈਨਾਂ ਵਰਗੇ ਟੁਲਾਂ ਨੂੰ ਜੋੜਕੇ ਦੁਹਰਾਏ ਜਾਣ ਵਾਲੇ ਜਾਂ ਬਹੁ-ਕਦਮੀ ਵਰਕਫਲੋਜ਼ ਆਟੋਮੇਟ ਕਰਨਾ।
-- **ਗਾਹਕ ਸਹਾਇਤਾ:** ਏਜੰਟ CRM ਪ੍ਰਣਾਲੀਆਂ, ਟਿਕਟਿੰਗ ਪਲੇਟਫਾਰਮਾਂ ਜਾਂ ਨੋਲੇਜ਼ ਬੇਸ ਨਾਲ ਇੰਟਰੈਕਟ ਕਰ ਕੇ ਯੂਜ਼ਰਾਂ ਦੇ ਪ੍ਰਸ਼ਨਾਂ ਦਾ ਹੱਲ ਕਰ ਸਕਦੇ ਹਨ।
-- **ਸਮੱਗਰੀ ਤਿਆਰ ਕਰਨਾ ਅਤੇ ਸੰਪਾਦਨ:** ਐਜੰਟ ਗ੍ਰੈਮਰ ਚੈਕਰ, ਟੈਕਸਟ ਸਮਰੀ ਵਿੱਚਕਾਰਨਾ, ਜਾਂ ਸਮੱਗਰੀ ਸੁਰੱਖਿਆ ਮੁਲਾਂਕਣ ਜਿਹੇ ਟੁਲਾਂ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਮਦਦ ਕਰ ਸਕਦੇ ਹਨ।
+- **ਗਤੀਸ਼ੀਲ ਜਾਣਕਾਰੀ ਪ੍ਰਾਪਤੀ:** ਏਜੰਟ ਤਾਜ਼ਾ ਡੇਟਾ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ ਬਾਹਰੀ APIs ਜਾਂ ਡੇਟਾਬੇਸਾਂ ਨੂੰ ਪੁੱਛਗਿੱਛ ਭੇਜ ਸਕਦੇ ਹਨ (ਉਦਾਹਰਨ ਲਈ, ਡੇਟਾ ਵਿਸ਼ਲੇਸ਼ਣ ਲਈ SQLite ਡੇਟਾਬੇਸ ਨੂੰ ਪੁੱਛਗਿੱਛ ਭੇਜਣਾ, ਸ਼ੇਅਰ ਕੀਮਤਾਂ ਜਾਂ ਮੌਸਮ ਦੀ ਜਾਣਕਾਰੀ ਪ੍ਰਾਪਤ ਕਰਨਾ).
+- **ਕੋਡ ਚਲਾਉਣਾ ਅਤੇ ਵਿਆਖਿਆ ਕਰਨਾ:** ਏਜੰਟ ਗਣਿਤ ਦੀਆਂ ਸਮੱਸਿਆਵਾਂ ਹੱਲ ਕਰਨ, ਰਿਪੋਰਟਾਂ ਬਣਾਉਣ ਜਾਂ ਸਿਮੂਲੇਸ਼ਨ ਕਰਨ ਲਈ ਕੋਡ ਜਾਂ ਸਕ੍ਰਿਪਟਾਂ ਚਲਾ ਸਕਦੇ ਹਨ।
+- **ਵਰਕਫਲੋ ਆਟੋਮੇਸ਼ਨ:** ਟਾਸਕ ਸ਼ਡਿਊਲਰਾਂ, ਈਮੇਲ ਸੇਵਾਵਾਂ ਜਾਂ ਡੇਟਾ ਪਾਈਪਲਾਈਨਾਂ ਵਰਗੇ ਟੂਲ ਜੋੜ ਕੇ ਦੁਹਰਾਏ ਜਾਣ ਵਾਲੇ ਜਾਂ ਕਈ ਪੜਾਵਾਂ ਵਾਲੇ ਵਰਕਫਲੋ ਨੂੰ ਸਵੈਚਾਲਿਤ ਕਰਨਾ।
+- **ਗਾਹਕ ਸਹਾਇਤਾ:** ਏਜੰਟ ਵਰਤੋਂਕਾਰਾਂ ਦੇ ਸਵਾਲਾਂ ਦਾ ਹੱਲ ਕਰਨ ਲਈ CRM ਸਿਸਟਮਾਂ, ਟਿਕਟਿੰਗ ਪਲੇਟਫਾਰਮਾਂ ਜਾਂ ਗਿਆਨ ਅਧਾਰਾਂ ਨਾਲ ਸੰਪਰਕ ਕਰ ਸਕਦੇ ਹਨ।
+- **ਸਮੱਗਰੀ ਬਣਾਉਣਾ ਅਤੇ ਸੰਪਾਦਿਤ ਕਰਨਾ:** ਏਜੰਟ ਸਮੱਗਰੀ ਬਣਾਉਣ ਦੇ ਕੰਮਾਂ ਵਿੱਚ ਸਹਾਇਤਾ ਲਈ ਵਿਆਕਰਣ ਜਾਂਚਕਰਤਿਆਂ, ਲਿਖਤ ਸੰਖੇਪਕਰਤਿਆਂ ਜਾਂ ਸਮੱਗਰੀ ਸੁਰੱਖਿਆ ਮੁਲਾਂਕਣਕਰਤਿਆਂ ਵਰਗੇ ਟੂਲ ਵਰਤ ਸਕਦੇ ਹਨ।
 
-## ਟੁਲ ਯੂਜ਼ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ ਨੂੰ ਲਾਗੂ ਕਰਨ ਲਈ ਜਰੂਰੀ ਤੱਤ/ਬਿਲਡਿੰਗ ਬਲਾਕ ਕੀ ਹਨ?
+## ਕਿਹੜੇ ਤੱਤ ਹਨ/ਟੂਲ ਵਰਤੋਂ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ ਲਾਗੂ ਕਰਨ ਲਈ ਲੋੜੀਂਦੇ ਬੁਨਿਆਦੀ ਹਿੱਸੇ?
 
-ਇਹ ਬਿਲਡਿੰਗ ਬਲਾਕ AI ਏਜੰਟ ਨੂੰ ਕਈ ਤਰ੍ਹਾਂ ਦੇ ਕਾਰਜ ਕਰਨ ਦੇ ਯੋਗ ਬਣਾਉਂਦੇ ਹਨ। ਆਓ ਮੁੱਖ ਤੱਤ ਵੇਖੀਏ ਜੋ ਟੁਲ ਯੂਜ਼ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ ਨੂੰ ਲਾਗੂ ਕਰਨ ਲਈ ਜ਼ਰੂਰੀ ਹਨ:
+ਇਹ ਬੁਨਿਆਦੀ ਹਿੱਸੇ AI ਏਜੰਟ ਨੂੰ ਕਈ ਤਰ੍ਹਾਂ ਦੇ ਕੰਮ ਕਰਨ ਦੇ ਯੋਗ ਬਣਾਉਂਦੇ ਹਨ। ਆਓ ਟੂਲ ਵਰਤੋਂ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ ਲਾਗੂ ਕਰਨ ਲਈ ਲੋੜੀਂਦੇ ਮੁੱਖ ਤੱਤਾਂ ਬਾਰੇ ਜਾਣੀਏ:
 
-- **ਫੰਕਸ਼ਨ/ਟੁਲ ਸਕੀਮਾਕਾਰ:** ਉਪਲੱਬਧ ਟੁਲਾਂ ਦੇ ਵਿਸਥਾਰਿਤ ਪਰਿਭਾਸ਼ਾ, ਜਿਸ ਵਿੱਚ ਫੰਕਸ਼ਨ ਨਾਮ, ਮਕਸਦ, ਜ਼ਰੂਰੀ ਪੈਰਾਮੀਟਰ, ਅਤੇ ਉਮੀਦ ਕੀਤੇ ਨਤੀਜੇ ਸ਼ਾਮਿਲ ਹਨ। ਇਹ ਸਕੀਮਾਵਾਂ LLM ਨੂੰ ਇਹ ਸਮਝਣ ਵਿੱਚ ਮਦਦ ਕਰਦੀਆਂ ਹਨ ਕਿ ਕਿਹੜੇ ਟੁਲ ਉਪਲੱਬਧ ਹਨ ਅਤੇ ਕਿਵੇਂ ਸਹੀ ਬੇਨਤੀ ਤਿਆਰ ਕੀਤੀ ਜਾਵੇ।
+- **ਫੰਕਸ਼ਨ/ਟੂਲ ਸਕੀਮਾਵਾਂ**: ਉਪਲਬਧ ਟੂਲਾਂ ਦੀਆਂ ਵਿਸਤ੍ਰਿਤ ਪਰਿਭਾਸ਼ਾਵਾਂ, ਜਿਨ੍ਹਾਂ ਵਿੱਚ ਫੰਕਸ਼ਨ ਦਾ ਨਾਮ, ਉਦੇਸ਼, ਲੋੜੀਂਦੇ ਪੈਰਾਮੀਟਰ ਅਤੇ ਉਮੀਦ ਕੀਤੇ ਨਤੀਜੇ ਸ਼ਾਮਲ ਹਨ। ਇਹ ਸਕੀਮਾਵਾਂ LLM ਨੂੰ ਸਮਝਣ ਵਿੱਚ ਮਦਦ ਕਰਦੀਆਂ ਹਨ ਕਿ ਕਿਹੜੇ ਟੂਲ ਉਪਲਬਧ ਹਨ ਅਤੇ ਵੈਧ ਬੇਨਤੀਆਂ ਕਿਵੇਂ ਬਣਾਉਣੀਆਂ ਹਨ।
 
-- **ਫੰਕਸ਼ਨ ਚਲਾਉਣ ਵਾਲਾ ਤਰਤੀਬ-ਵਿਧੀ:** ਇਸਦਾ ਨਿਯੰਤਰਣ ਹੁੰਦਾ ਹੈ ਕਿ ਟੁਲ ਕਦੋਂ ਅਤੇ ਕਿਵੇਂ ਕਾਲ ਕੀਤੇ ਜਾਣ, ਉਪਭੋਗਤਾ ਦੀ ਨੀਅਤ ਅਤੇ ਵਿਚਾਰ-ਵਟਾਂਦਰੇ ਦੇ ਸੰਦਰਭ ਦੇ ਆਧਾਰ 'ਤੇ। ਇਸ ਵਿੱਚ ਯੋਜਨਾ ਮੌਡੀਊਲ, ਰੂਟਿੰਗ ਮੇਕੈਨੀਜ਼ਮ, ਜਾਂ ਸ਼ਰਤੀ ਫਲੋ ਸ਼ਾਮਿਲ ਹੋ ਸਕਦੇ ਹਨ ਜੋ ਟੁਲ ਦੀ ਵਰਤੋਂ ਡਾਇਨਾਮਿਕ ਤੌਰ ਤੇ ਨਿਰਧਾਰਿਤ ਕਰਦੇ ਹਨ।
+- **ਫੰਕਸ਼ਨ ਚਲਾਉਣ ਦਾ ਤਰਕ**: ਇਹ ਵਰਤੋਂਕਾਰ ਦੇ ਇਰਾਦੇ ਅਤੇ ਗੱਲਬਾਤ ਦੇ ਸੰਦਰਭ ਦੇ ਆਧਾਰ ’ਤੇ ਇਹ ਨਿਰਧਾਰਤ ਕਰਦਾ ਹੈ ਕਿ ਟੂਲ ਕਿਵੇਂ ਅਤੇ ਕਦੋਂ ਚਲਾਏ ਜਾਣ। ਇਸ ਵਿੱਚ ਪਲੈਨਰ ਮੋਡੀਊਲ, ਰੂਟਿੰਗ ਵਿਧੀਆਂ ਜਾਂ ਸ਼ਰਤਾਂ ਅਨੁਸਾਰ ਚੱਲਣ ਵਾਲੇ ਪ੍ਰਵਾਹ ਸ਼ਾਮਲ ਹੋ ਸਕਦੇ ਹਨ, ਜੋ ਗਤੀਸ਼ੀਲ ਢੰਗ ਨਾਲ ਟੂਲ ਦੀ ਵਰਤੋਂ ਨਿਰਧਾਰਤ ਕਰਦੇ ਹਨ।
 
-- **ਸੰਦੇਸ਼ ਸੰਭਾਲਣ ਪ੍ਰਣਾਲੀ:** ਉਹ ਹਿੱਸੇ ਜੋ ਉਪਭੋਗਤਾ ਦੇ ਇਨਪੁੱਟ, LLM ਦੇ ਜਵਾਬ, ਟੁਲ ਕਾਲਾਂ ਅਤੇ ਟੁਲ ਆਉਟਪੁੱਟ ਵਿਚਕਾਰ ਗੱਲਬਾਤ ਦਾ ਪ੍ਰਵਾਹ ਸੰਭਾਲਦੇ ਹਨ।
+- **ਸੁਨੇਹਾ ਸੰਭਾਲਣ ਦੀ ਪ੍ਰਣਾਲੀ**: ਉਹ ਹਿੱਸੇ ਜੋ ਵਰਤੋਂਕਾਰ ਦੇ ਇਨਪੁੱਟ, LLM ਦੇ ਜਵਾਬਾਂ, ਟੂਲ ਕਾਲਾਂ ਅਤੇ ਟੂਲ ਦੇ ਨਤੀਜਿਆਂ ਵਿਚਕਾਰ ਗੱਲਬਾਤ ਦੇ ਪ੍ਰਵਾਹ ਨੂੰ ਸੰਭਾਲਦੇ ਹਨ।
 
-- **ਟੁਲ ਇੰਟੀਗਰੇਸ਼ਨ ਫਰੇਮਵਰਕ:** ਢਾਂਚਾ ਜੋ ਏਜੰਟ ਨੂੰ ਵੱਖ-ਵੱਖ ਟੁਲਾਂ ਨਾਲ ਜੋੜਦਾ ਹੈ, ਚਾਹੇ ਉਹ ਸਧਾਰਣ ਫੰਕਸ਼ਨ ਹਨ ਜਾਂ ਜਟਿਲ ਬਾਹਰੀ ਸੇਵਾਵਾਂ।
+- **ਟੂਲ ਏਕੀਕਰਨ ਫਰੇਮਵਰਕ**: ਉਹ ਬੁਨਿਆਦੀ ਢਾਂਚਾ ਜੋ ਏਜੰਟ ਨੂੰ ਵੱਖ-ਵੱਖ ਟੂਲਾਂ ਨਾਲ ਜੋੜਦਾ ਹੈ, ਭਾਵੇਂ ਉਹ ਸਧਾਰਨ ਫੰਕਸ਼ਨ ਹੋਣ ਜਾਂ ਗੁੰਝਲਦਾਰ ਬਾਹਰੀ ਸੇਵਾਵਾਂ।
 
-- **ਗਲਤੀ ਸੰਭਾਲ ਅਤੇ ਵੈਰੀਫਿਕੇਸ਼ਨ:** ਟੁਲ ਚਲਾਉਣ ਵਿੱਚ ਨਾਕਾਮੀਆਂ ਨੂੰ ਹੈਂਡਲ ਕਰਨ, ਪੈਰਾਮੀਟਰਾਂ ਨੂੰ ਵੈਧ ਕਰਨ, ਅਤੇ ਅਣਉਮੀਦੀਂ ਜਵਾਬਾਂ ਨੂੰ ਮੈਨੇਜ ਕਰਨ ਵਾਲੀ ਯੰਤ੍ਰणा।
+- **ਗਲਤੀ ਸੰਭਾਲਣਾ ਅਤੇ ਪ੍ਰਮਾਣਿਕਤਾ**: ਟੂਲ ਚਲਾਉਣ ਦੌਰਾਨ ਅਸਫਲਤਾਵਾਂ ਸੰਭਾਲਣ, ਪੈਰਾਮੀਟਰਾਂ ਦੀ ਪੁਸ਼ਟੀ ਕਰਨ ਅਤੇ ਅਣਕਿਆਸੇ ਜਵਾਬਾਂ ਦਾ ਪ੍ਰਬੰਧ ਕਰਨ ਦੇ ਤਰੀਕੇ।
 
-- **ਸਟੇਟ ਪ੍ਰਬੰਧਨ:** ਗੱਲਬਾਤ ਦਾ ਸੰਦਰਭ, ਪਹਿਲਾਂ ਟੁਲ ਇੰਟਰਐਕਸ਼ਨ, ਅਤੇ ਲਗਾਤਾਰ ਡੇਟਾ ਨੂੰ ਟ੍ਰੈਕ ਕਰਦਾ ਹੈ ਤਾਂ ਕਿ ਬਹੁ-ਚਰਣ ਇੰਟਰਐਕਸ਼ਨਾਂ ਵਿਚ ਸਥਿਰਤਾ ਬਣੀ ਰਹੇ।
+- **ਸਥਿਤੀ ਪ੍ਰਬੰਧਨ**: ਕਈ ਵਾਰੀ ਦੀ ਗੱਲਬਾਤ ਦੌਰਾਨ ਇਕਸਾਰਤਾ ਯਕੀਨੀ ਬਣਾਉਣ ਲਈ ਗੱਲਬਾਤ ਦਾ ਸੰਦਰਭ, ਟੂਲ ਨਾਲ ਪਿਛਲੀਆਂ ਕਿਰਿਆਵਾਂ ਅਤੇ ਸਥਾਈ ਡੇਟਾ ਦਰਜ ਰੱਖਦਾ ਹੈ।
 
-ਹੁਣ, ਆਓ ਫੰਕਸ਼ਨ/ਟੁਲ ਕਾਲਿੰਗ ਦੀ ਵਧੇਰੇ ਵਿਸਥਾਰ ਵਿੱਚ ਚਰਚਾ ਕਰੀਏ।
+ਅੱਗੇ, ਆਓ ਫੰਕਸ਼ਨ/ਟੂਲ ਕਾਲਿੰਗ ਬਾਰੇ ਹੋਰ ਵਿਸਥਾਰ ਨਾਲ ਜਾਣੀਏ।
+ 
+### ਫੰਕਸ਼ਨ/ਟੂਲ ਕਾਲਿੰਗ
 
-### ਫੰਕਸ਼ਨ/ਟੁਲ ਕਾਲਿੰਗ
+ਫੰਕਸ਼ਨ ਕਾਲਿੰਗ ਉਹ ਮੁੱਖ ਤਰੀਕਾ ਹੈ ਜਿਸ ਨਾਲ ਅਸੀਂ ਵੱਡੇ ਭਾਸ਼ਾ ਮਾਡਲਾਂ (LLMs) ਨੂੰ ਟੂਲਾਂ ਨਾਲ ਸੰਪਰਕ ਕਰਨ ਦੇ ਯੋਗ ਬਣਾਉਂਦੇ ਹਾਂ। ਤੁਸੀਂ ਅਕਸਰ ‘Function’ ਅਤੇ ‘Tool’ ਸ਼ਬਦਾਂ ਨੂੰ ਇੱਕ ਦੂਜੇ ਦੇ ਬਦਲੇ ਵਰਤਿਆ ਜਾਂਦਾ ਵੇਖੋਗੇ, ਕਿਉਂਕਿ ‘functions’ (ਮੁੜ ਵਰਤੇ ਜਾ ਸਕਣ ਵਾਲੇ ਕੋਡ ਬਲਾਕ) ਉਹ ‘ਟੂਲ’ ਹਨ ਜਿਨ੍ਹਾਂ ਦੀ ਵਰਤੋਂ ਏਜੰਟ ਕੰਮ ਪੂਰੇ ਕਰਨ ਲਈ ਕਰਦੇ ਹਨ। ਕਿਸੇ ਫੰਕਸ਼ਨ ਦਾ ਕੋਡ ਚਲਾਉਣ ਲਈ, LLM ਨੂੰ ਵਰਤੋਂਕਾਰ ਦੀ ਬੇਨਤੀ ਦੀ ਤੁਲਨਾ ਫੰਕਸ਼ਨ ਦੇ ਵੇਰਵੇ ਨਾਲ ਕਰਨੀ ਪੈਂਦੀ ਹੈ। ਇਸ ਲਈ, ਸਾਰੇ ਉਪਲਬਧ ਫੰਕਸ਼ਨਾਂ ਦੇ ਵੇਰਵਿਆਂ ਵਾਲੀ ਇੱਕ ਸਕੀਮਾ LLM ਨੂੰ ਭੇਜੀ ਜਾਂਦੀ ਹੈ। ਫਿਰ LLM ਕੰਮ ਲਈ ਸਭ ਤੋਂ ਢੁੱਕਵਾਂ ਫੰਕਸ਼ਨ ਚੁਣਦਾ ਹੈ ਅਤੇ ਉਸਦਾ ਨਾਮ ਤੇ ਆਰਗੂਮੈਂਟ ਵਾਪਸ ਕਰਦਾ ਹੈ। ਚੁਣਿਆ ਹੋਇਆ ਫੰਕਸ਼ਨ ਚਲਾਇਆ ਜਾਂਦਾ ਹੈ ਅਤੇ ਉਸਦਾ ਜਵਾਬ LLM ਨੂੰ ਵਾਪਸ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ, ਜੋ ਉਸ ਜਾਣਕਾਰੀ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਵਰਤੋਂਕਾਰ ਦੀ ਬੇਨਤੀ ਦਾ ਜਵਾਬ ਦਿੰਦਾ ਹੈ।
 
-ਫੰਕਸ਼ਨ ਕਾਲਿੰਗ ਮੁੱਖ ਤਰੀਕਾ ਹੈ ਜਿਸ ਨਾਲ ਅਸੀਂ ਵੱਡੇ ਭਾਸ਼ਾ ਮਾਡਲਾਂ (LLMs) ਨੂੰ ਟੁੱਲਾਂ ਨਾਲ ਇੰਟਰਐਕਟ ਕਰਨ ਦੇ ਯੋਗ ਬਣਾਉਂਦੇ ਹਾਂ। ਤੁਸੀਂ ਅਕਸਰ 'ਫੰਕਸ਼ਨ' ਅਤੇ 'ਟੁਲ' ਨੂੰ ਬਰਾਬਰ ਵੇਖੋਂਗੇ ਕਿਉਂਕਿ 'ਫੰਕਸ਼ਨ' (ਪੁਨਰਵਰਤਨੀਯ ਕੋਡ ਬਲਾਕ) ਉਹ 'ਟੁਲ' ਹਨ ਜਿਨ੍ਹਾਂ ਦੀ ਵਰਤੋਂ ਏਜੰਟ ਕਾਰਜ ਕਰਨ ਲਈ ਕਰਦੇ ਹਨ। ਇੱਕ ਫੰਕਸ਼ਨ ਦੇ ਕੋਡ ਨੂੰ ਚਲਾਉਣ ਲਈ, LLM ਨੂੰ ਉਪਭੋਗਤਾ ਦੀ ਬੇਨਤੀ ਨਾਲ ਫੰਕਸ਼ਨ ਦੀ ਵਰਣਨਾ ਦੀ ਤੁਲਨਾ ਕਰਨੀ ਪੈਂਦੀ ਹੈ। ਇਸ ਲਈ, ਸਾਰੇ ਉਪਲੱਬਧ ਫੰਕਸ਼ਨਾਂ ਦੀ ਵਰਣਨਾ ਵਾਲਾ ਇੱਕ ਸਕੀਮਾ LLM ਨੂੰ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ। ਫਿਰ LLM ਸਭ ਤੋਂ ਉਚਿਤ ਫੰਕ਼ਸ਼ਨ ਚੁਣਦਾ ਹੈ ਅਤੇ ਇਸਦੇ ਨਾਮ ਅਤੇ ਆਰਗੁਮੈਂਟ ਬਿਜ਼ੁਆਉਂਦਾ ਹੈ। ਚੁਣਿਆ ਗਿਆ ਫੰਕਸ਼ਨ ਚਲਾਇਆ ਜਾਂਦਾ ਹੈ, ਇਸਦਾ ਜਵਾਬ LLM ਨੂੰ ਵਾਪਸ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ, ਜੋ ਜਾਣਕਾਰੀ ਨੂੰ ਉਪਭੋਗਤਾ ਦੀ ਬੇਨਤੀ ਦਾ ਜਵਾਬ ਦੇਣ ਲਈ ਵਰਤਦਾ ਹੈ।
+ਏਜੰਟਾਂ ਲਈ ਫੰਕਸ਼ਨ ਕਾਲਿੰਗ ਲਾਗੂ ਕਰਨ ਵਾਸਤੇ ਡਿਵੈਲਪਰਾਂ ਨੂੰ ਇਹਨਾਂ ਦੀ ਲੋੜ ਹੋਵੇਗੀ:
 
-ਡਿਵੈਲਪਰਾਂ ਲਈ ਫੰਕਸ਼ਨ ਕਾਲਿੰਗ ਨੂੰ ਏਜੰਟ ਲਈ ਲਾਗੂ ਕਰਨ ਲਈ, ਤੁਹਾਨੂੰ ਲੋੜ ਹੋਵੇਗੀ:
+1. ਇੱਕ LLM ਮਾਡਲ ਜੋ ਫੰਕਸ਼ਨ ਕਾਲਿੰਗ ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੋਵੇ
+2. ਫੰਕਸ਼ਨ ਦੇ ਵੇਰਵਿਆਂ ਵਾਲੀ ਇੱਕ ਸਕੀਮਾ
+3. ਦੱਸੇ ਗਏ ਹਰ ਫੰਕਸ਼ਨ ਲਈ ਕੋਡ
 
-1. ਫੰਕਸ਼ਨ ਕਾਲਿੰਗ ਸਹਾਇਕ LLM ਮਾਡਲ
-2. ਫੰਕਸ਼ਨ ਵਰਣਨ ਵਾਲਾ ਸਕੀਮਾ
-3. ਹਰ ਫੰਕਸ਼ਨ ਦਾ ਕੋਡ ਜਿਸਨੂੰ ਵੇਰਵਾ ਦਿੱਤਾ ਗਿਆ ਹੈ
+ਇਸਦੀ ਉਦਾਹਰਨ ਦੇਣ ਲਈ ਕਿ ਕਿਸੇ ਸ਼ਹਿਰ ਵਿੱਚ ਮੌਜੂਦਾ ਸਮਾਂ ਕਿਵੇਂ ਪ੍ਰਾਪਤ ਕਰਨਾ ਹੈ, ਆਓ ਇਹ ਉਦਾਹਰਨ ਵੇਖੀਏ:
 
-ਚਲੋ ਇੱਕ ਉਦਾਹਰਨ ਦੇਖੀਏ ਜਿੱਥੇ ਸ਼ਹਿਰ ਵਿੱਚ ਮੌਜੂਦਾ ਸਮਾਂ ਲੈਣਾ ਹੈ:
+1. **ਫੰਕਸ਼ਨ ਕਾਲਿੰਗ ਦਾ ਸਮਰਥਨ ਕਰਨ ਵਾਲਾ LLM ਸ਼ੁਰੂ ਕਰੋ:**
 
-1. **ਫੰਕਸ਼ਨ ਕਾਲਿੰਗ ਨੂੰ ਸਹਾਇਕ ਕਰਦਾ LLM ਇਨੀਸ਼ੀਅਲਾਈਜ਼ ਕਰੋ:**
-
-    ਸਾਰੇ ਮਾਡਲ ਫੰਕਸ਼ਨ ਕਾਲਿੰਗ ਸਹਾਇਕ ਨਹੀਂ ਹੁੰਦੇ, ਇਸ ਲਈ ਇਹ ਜਾਂਚਣਾ ਜ਼ਰੂਰੀ ਹੈ ਕਿ ਤੁਸੀਂ ਜੋ LLM ਵਰਤ ਰਹੇ ਹੋ ਉਹ ਇਹ ਕਰਦਾ ਹੈ ਜਾਂ ਨਹੀਂ। <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> ਫੰਕਸ਼ਨ ਕਾਲਿੰਗ ਨੂੰ ਸਹਾਰਦਾ ਹੈ। ਅਸੀਂ Azure OpenAI ਕਲਾਇੰਟ ਨੂੰ ਸ਼ੁਰੂ ਕਰਕੇ ਸ਼ੁਰੂ ਕਰ ਸਕਦੇ ਹਾਂ।
+    ਸਾਰੇ ਮਾਡਲ ਫੰਕਸ਼ਨ ਕਾਲਿੰਗ ਦਾ ਸਮਰਥਨ ਨਹੀਂ ਕਰਦੇ, ਇਸ ਲਈ ਇਹ ਜਾਂਚਣਾ ਮਹੱਤਵਪੂਰਨ ਹੈ ਕਿ ਤੁਹਾਡੇ ਵੱਲੋਂ ਵਰਤੇ ਜਾ ਰਹੇ LLM ਵਿੱਚ ਇਹ ਸਮਰੱਥਾ ਹੈ।     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> ਫੰਕਸ਼ਨ ਕਾਲਿੰਗ ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ। ਅਸੀਂ Azure OpenAI ਨਾਲ OpenAI ਕਲਾਇੰਟ ਸ਼ੁਰੂ ਕਰਕੇ ਇਹ ਕੰਮ ਕਰ ਸਕਦੇ ਹਾਂ **Responses API** (ਸਥਿਰ `/openai/v1/` ਐਂਡਪੌਇੰਟ — ਕਿਸੇ `api_version` ਦੀ ਲੋੜ ਨਹੀਂ). 
 
     ```python
-    # Azure OpenAI ਕਲਾਇੰਟ ਨੂੰ ਸ਼ੁਰੂ ਕਰੋ
-    client = AzureOpenAI(
-        azure_endpoint = os.getenv("AZURE_AI_PROJECT_ENDPOINT"), 
-        api_key=os.getenv("AZURE_OPENAI_API_KEY"),  
-        api_version="2024-05-01-preview"
+    # Initialize the OpenAI client for Azure OpenAI (Responses API, v1 endpoint)
+    client = OpenAI(
+        base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/",
+        api_key=os.environ["AZURE_OPENAI_API_KEY"],
     )
+    deployment_name = os.environ["AZURE_OPENAI_DEPLOYMENT"]
     ```
 
-1. **ਫੰਕਸ਼ਨ ਸਕੀਮਾ ਬਣਾਓ:**
+1. **ਫੰਕਸ਼ਨ ਸਕੀਮਾ ਬਣਾਓ**:
 
-    ਅੱਗੇ ਅਸੀਂ ਇੱਕ JSON ਸਕੀਮਾ	define ਕਰਾਂਗੇ ਜਿਸ ਵਿੱਚ ਫੰਕਸ਼ਨ ਦਾ ਨਾਮ, ਇਸਦਾ ਵਰਣਨ ਅਤੇ ਫੰਕਸ਼ਨ ਦੇ ਪੈਰਾਮੀਟਰਾਂ ਦੇ ਨਾਮ ਅਤੇ ਵਰਣਨ ਸ਼ਾਮਿਲ ਹੋਵੇਗਾ।
-
-    ਫਿਰ ਅਸੀਂ ਇਸ ਸਕੀਮਾ ਨੂੰ ਪਿਛਲੀ ਵਾਰ ਬਣਾਏ ਗਏ ਕਲਾਇੰਟ ਨੂੰ ਦੇਵਾਂਗੇ, ਨਾਲ ਹੀ ਉਪਭੋਗਤਾ ਦੀ ਬੇਨਤੀ "San Francisco ਵਿੱਚ ਸਮਾਂ ਲੱਭੋ" ਵੀ ਭੇਜਾਂਗੇ। ਜ਼ਰੂਰੀ ਗੱਲ ਇਹ ਹੈ ਕਿ ਜੋ ਵਾਪਸੀ ਹੁੰਦੀ ਹੈ, ਉਹ ਇੱਕ **ਟੁਲ ਕਾਲ** ਹੁੰਦਾ ਹੈ, ਪ੍ਰਸ਼ਨ ਦਾ ਅੰਤਿਮ ਜਵਾਬ ਨਹੀਂ। ਜਿਵੇਂ ਪਹਿਲਾਂ ਦੱਸਿਆ, LLM ਕੰਮ ਲਈ ਚੁਣੇ ਗਏ ਫੰਕਸ਼ਨ ਦਾ ਨਾਮ ਅਤੇ ਉਨ੍ਹਾਂ ਨੂੰ ਦਿੱਤੇ ਜਾਣ ਵਾਲੇ ਆਰਗੁਮੈਂਟ ਵਾਪਸ ਕਰਦਾ ਹੈ।
+    ਅੱਗੇ ਅਸੀਂ ਇੱਕ JSON ਸਕੀਮਾ ਪਰਿਭਾਸ਼ਿਤ ਕਰਾਂਗੇ, ਜਿਸ ਵਿੱਚ ਫੰਕਸ਼ਨ ਦਾ ਨਾਮ, ਇਹ ਕੀ ਕਰਦਾ ਹੈ ਉਸਦਾ ਵੇਰਵਾ ਅਤੇ ਫੰਕਸ਼ਨ ਦੇ ਪੈਰਾਮੀਟਰਾਂ ਦੇ ਨਾਮ ਤੇ ਵੇਰਵੇ ਸ਼ਾਮਲ ਹੋਣਗੇ।
+    ਫਿਰ ਅਸੀਂ ਇਹ ਸਕੀਮਾ ਪਹਿਲਾਂ ਬਣਾਏ ਕਲਾਇੰਟ ਨੂੰ ਦੇਵਾਂਗੇ, ਨਾਲ ਹੀ ਸੈਨ ਫ੍ਰਾਂਸਿਸਕੋ ਵਿੱਚ ਸਮਾਂ ਲੱਭਣ ਲਈ ਵਰਤੋਂਕਾਰ ਦੀ ਬੇਨਤੀ ਵੀ। ਧਿਆਨ ਦੇਣ ਵਾਲੀ ਮਹੱਤਵਪੂਰਨ ਗੱਲ ਇਹ ਹੈ ਕਿ **ਟੂਲ ਕਾਲ** ਵਾਪਸ ਮਿਲਦੀ ਹੈ, **ਨਾ ਕਿ** ਸਵਾਲ ਦਾ ਅੰਤਿਮ ਜਵਾਬ। ਜਿਵੇਂ ਪਹਿਲਾਂ ਦੱਸਿਆ ਗਿਆ ਹੈ, LLM ਕੰਮ ਲਈ ਚੁਣੇ ਗਏ ਫੰਕਸ਼ਨ ਦਾ ਨਾਮ ਅਤੇ ਉਸਨੂੰ ਦਿੱਤੇ ਜਾਣ ਵਾਲੇ ਆਰਗੂਮੈਂਟ ਵਾਪਸ ਕਰਦਾ ਹੈ।
 
     ```python
-    # ਮਾਡਲ ਲਈ ਫੰਕਸ਼ਨ ਦਾ ਵੇਰਵਾ ਪੜ੍ਹਨ ਲਈ
+    # Function description for the model to read (Responses API flat tool format)
     tools = [
         {
             "type": "function",
-            "function": {
-                "name": "get_current_time",
-                "description": "Get the current time in a given location",
-                "parameters": {
-                    "type": "object",
-                    "properties": {
-                        "location": {
-                            "type": "string",
-                            "description": "The city name, e.g. San Francisco",
-                        },
+            "name": "get_current_time",
+            "description": "Get the current time in a given location",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "location": {
+                        "type": "string",
+                        "description": "The city name, e.g. San Francisco",
                     },
-                    "required": ["location"],
                 },
-            }
+                "required": ["location"],
+            },
         }
     ]
     ```
    
     ```python
   
-    # ਸ਼ੁਰੂਆਤੀ ਉਪਭੋक्ता ਸੁਨੇਹਾ
-    messages = [{"role": "user", "content": "What's the current time in San Francisco"}] 
-  
-    # ਪਹਿਲਾ API ਕਾਲ: ਮਾਡਲ ਨੂੰ ਫੰਕਸ਼ਨ ਵਰਤਣ ਲਈ ਕਹੋ
-      response = client.chat.completions.create(
-          model=deployment_name,
-          messages=messages,
-          tools=tools,
-          tool_choice="auto",
-      )
-  
-      # ਮਾਡਲ ਦੀ ਪ੍ਰਤੀਕ੍ਰਿਆ ਨੂੰ ਪ੍ਰਕਿਰਿਆਵੱਧ ਕਰੋ
-      response_message = response.choices[0].message
-      messages.append(response_message)
-  
-      print("Model's response:")  
+    # Initial user message
+    messages = [{"role": "user", "content": "What's the current time in San Francisco"}]
 
-      print(response_message)
+    # First API call: Ask the model to use the function
+    response = client.responses.create(
+        model=deployment_name,
+        input=messages,
+        tools=tools,
+        tool_choice="auto",
+        store=False,
+    )
+
+    # The Responses API returns tool calls as function_call items in response.output.
+    # Append them to the conversation so the model has full context on the next turn.
+    messages += response.output
+
+    print("Model's response:")
+    print(response.output)
   
     ```
 
     ```bash
     Model's response:
-    ChatCompletionMessage(content=None, role='assistant', function_call=None, tool_calls=[ChatCompletionMessageToolCall(id='call_pOsKdUlqvdyttYB67MOj434b', function=Function(arguments='{"location":"San Francisco"}', name='get_current_time'), type='function')])
+    [ResponseFunctionToolCall(arguments='{"location":"San Francisco"}', call_id='call_pOsKdUlqvdyttYB67MOj434b', name='get_current_time', type='function_call')]
     ```
   
-1. **ਟਾਸਕ ਕਰਨ ਲਈ ਜਰੂਰੀ ਫੰਕਸ਼ਨ ਕੋਡ:**
+1. **ਕੰਮ ਕਰਨ ਲਈ ਲੋੜੀਂਦਾ ਫੰਕਸ਼ਨ ਕੋਡ:**
 
-    ਹੁਣ ਜਦੋਂ LLM ਨੇ ਚੁਣ ਲਿਆ ਕਿ ਕਿਸ ਫੰਕਸ਼ਨ ਨੂੰ ਚਲਾਉਣਾ ਹੈ, ਉਸ ਆਮਲੀ ਟਾਸਕ ਦਾ ਕੋਡ ਲਿਖਣਾ ਅਤੇ ਚਲਾਉਣਾ ਪੈਂਦਾ ਹੈ।
-
-    ਅਸੀਂ Python ਵਿੱਚ ਮੌਜੂਦਾ ਸਮਾਂ ਪ੍ਰਾਪਤ ਕਰਨ ਵਾਲਾ ਕੋਡ ਲਿਖਾਂਗੇ। ਸਾਨੂੰ ਇਹ ਵੀ ਲਿਖਣਾ ਪਵੇਗਾ ਕਿ ਰਿਸਪਾਂਸ_ਮੇਸੇਜ ਵਿੱਚੋਂ ਨਾਮ ਅਤੇ ਆਰਗੁਮੈਂਟ ਕਿਵੇਂ ਕੱਢਣੇ ਹਨ ਤਾਂ ਜੋ ਅੰਤਿਮ ਨਤੀਜਾ ਮਿਲ ਜਾਵੇ।
+    ਹੁਣ ਜਦੋਂ LLM ਨੇ ਚੁਣ ਲਿਆ ਹੈ ਕਿ ਕਿਹੜਾ ਫੰਕਸ਼ਨ ਚਲਾਉਣਾ ਹੈ, ਤਾਂ ਕੰਮ ਕਰਨ ਵਾਲੇ ਕੋਡ ਨੂੰ ਲਾਗੂ ਕਰਕੇ ਚਲਾਉਣ ਦੀ ਲੋੜ ਹੈ।
+    ਅਸੀਂ Python ਵਿੱਚ ਮੌਜੂਦਾ ਸਮਾਂ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ ਕੋਡ ਲਾਗੂ ਕਰ ਸਕਦੇ ਹਾਂ। ਅੰਤਿਮ ਨਤੀਜਾ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ ਸਾਨੂੰ response_message ਤੋਂ ਨਾਮ ਅਤੇ ਆਰਗੂਮੈਂਟ ਕੱਢਣ ਵਾਲਾ ਕੋਡ ਵੀ ਲਿਖਣਾ ਪਵੇਗਾ।
 
     ```python
       def get_current_time(location):
@@ -164,33 +160,36 @@ AI ਏਜੰਟ ਟੁਲਾਂ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਮੁਸ਼
     ```
 
      ```python
-     # ਫੰਕਸ਼ਨ ਕਾਲਾਂ ਨੂੰ ਸੰਭਾਲੋ
-      if response_message.tool_calls:
-          for tool_call in response_message.tool_calls:
-              if tool_call.function.name == "get_current_time":
-     
-                  function_args = json.loads(tool_call.function.arguments)
-     
-                  time_response = get_current_time(
-                      location=function_args.get("location")
-                  )
-     
-                  messages.append({
-                      "tool_call_id": tool_call.id,
-                      "role": "tool",
-                      "name": "get_current_time",
-                      "content": time_response,
-                  })
-      else:
-          print("No tool calls were made by the model.")  
-  
-      # ਦੂਜਾ API ਕਾਲ: ਮਾਡਲ ਤੋਂ ਅਖੀਰੀ ਜਵਾਬ ਪ੍ਰਾਪਤ ਕਰੋ
-      final_response = client.chat.completions.create(
-          model=deployment_name,
-          messages=messages,
-      )
-  
-      return final_response.choices[0].message.content
+    # Handle function calls
+    tool_calls = [item for item in response.output if item.type == "function_call"]
+    if tool_calls:
+        for tool_call in tool_calls:
+            if tool_call.name == "get_current_time":
+
+                function_args = json.loads(tool_call.arguments)
+
+                time_response = get_current_time(
+                    location=function_args.get("location")
+                )
+
+                # Return the tool result as a function_call_output item
+                messages.append({
+                    "type": "function_call_output",
+                    "call_id": tool_call.call_id,
+                    "output": time_response,
+                })
+    else:
+        print("No tool calls were made by the model.")
+
+    # Second API call: Get the final response from the model
+    final_response = client.responses.create(
+        model=deployment_name,
+        input=messages,
+        tools=tools,
+        store=False,
+    )
+
+    return final_response.output_text
      ```
 
      ```bash
@@ -199,133 +198,140 @@ AI ਏਜੰਟ ਟੁਲਾਂ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਮੁਸ਼
       The current time in San Francisco is 09:24 AM.
      ```
 
-ਫੰਕਸ਼ਨ ਕਾਲਿੰਗ ਜ਼ਿਆਦਾਤਰ, ਜੇ ਨਾ ਸਾਰੇ, ਏਜੰਟ ਟੁਲ ਯੂਜ਼ ਡਿਜ਼ਾਈਨ ਦਾ ਮੂਲ ਹੈ, ਪਰ ਇਸਨੂੰ ਸ਼ੁਰੂ ਤੋਂ ਲਾਗੂ ਕਰਣਾ ਕਈ ਵਾਰ ਚੁਣੌਤੀਪੂਰਨ ਹੋ ਸਕਦਾ ਹੈ। ਜਿਵੇਂ ਅਸੀਂ [Lesson 2](../../../02-explore-agentic-frameworks) ਵਿੱਚ ਸਿੱਖਿਆ, ਏਜੰਟ ਫਰੇਮਵਰਕ ਪਹਿਲਾਂ ਤੋਂ ਬਣੇ ਬਿਲਡਿੰਗ ਬਲਾਕ ਮੁਹੱਈਆ ਕਰਵਾਉਂਦੇ ਹਨ ਜਿਨ੍ਹਾਂ ਨਾਲ ਟੁਲ ਯੂਜ਼ ਨੂੰ ਲਾਗੂ ਕਰਨਾ ਆਸਾਨ ਹੋ ਜਾਂਦਾ ਹੈ।
+ਫੰਕਸ਼ਨ ਕਾਲਿੰਗ ਜ਼ਿਆਦਾਤਰ, ਜੇ ਸਾਰੇ ਨਹੀਂ ਤਾਂ, ਏਜੰਟਾਂ ਵਿੱਚ ਟੂਲ ਵਰਤੋਂ ਡਿਜ਼ਾਈਨ ਦੇ ਕੇਂਦਰ ਵਿੱਚ ਹੁੰਦੀ ਹੈ, ਪਰ ਇਸਨੂੰ ਸ਼ੁਰੂ ਤੋਂ ਲਾਗੂ ਕਰਨਾ ਕਈ ਵਾਰ ਚੁਣੌਤੀਪੂਰਨ ਹੋ ਸਕਦਾ ਹੈ।
+ਜਿਵੇਂ ਅਸੀਂ ਸਿੱਖਿਆ ਸੀ [ਪਾਠ 2](../../../02-explore-agentic-frameworks) ਏਜੰਟਿਕ ਫਰੇਮਵਰਕ ਟੂਲ ਵਰਤੋਂ ਲਾਗੂ ਕਰਨ ਲਈ ਪਹਿਲਾਂ ਤੋਂ ਬਣੇ ਬੁਨਿਆਦੀ ਹਿੱਸੇ ਮੁਹੱਈਆ ਕਰਦੇ ਹਨ।
+ 
+## ਏਜੰਟਿਕ ਫਰੇਮਵਰਕਾਂ ਨਾਲ ਟੂਲ ਵਰਤੋਂ ਦੀਆਂ ਉਦਾਹਰਨਾਂ
 
-## ਏਜੰਟਿਕ ਫਰੇਮਵਰਕ ਨਾਲ ਟੁਲ ਯੂਜ਼ ਉਦਾਹਰਨ
-
-ਇੱਥੇ ਕੁਝ ਉਦਾਹਰਨ ਹਨ ਕਿ ਕਿਵੇਂ ਤੁਸੀਂ ਵੱਖ-ਵੱਖ ਏਜੰਟਿਕ ਫਰੇਮਵਰਕ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਟੁਲ ਯੂਜ਼ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ ਲਾਗੂ ਕਰ ਸਕਦੇ ਹੋ:
+ਵੱਖ-ਵੱਖ ਏਜੰਟਿਕ ਫਰੇਮਵਰਕਾਂ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਟੂਲ ਵਰਤੋਂ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ ਲਾਗੂ ਕਰਨ ਦੀਆਂ ਕੁਝ ਉਦਾਹਰਨਾਂ ਇਹ ਹਨ:
 
 ### Microsoft Agent Framework
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agent Framework</a> ਇੱਕ ਖੁੱਲ੍ਹਾ ਸਰੋਤ AI ਫਰੇਮਵਰਕ ਹੈ ਜੋ AI ਏਜੰਟ ਬਣਾਉਣ ਲਈ ਬਣਾਇਆ ਗਿਆ ਹੈ। ਇਹ ਤੁਹਾਨੂੰ ਟੁਲਾਂ ਨੂੰ ਪਾਇਥਨ ਫੰਕਸ਼ਨਾਂ ਵਜੋਂ `@tool` ਡੈਕੋਰੇਟਰ ਨਾਲ ਪਰਿਭਾਸ਼ਿਤ ਕਰਨ ਦੀ ਆਸਾਨੀ ਦਿੰਦਾ ਹੈ। ਫਰੇਮਵਰਕ ਮਾਡਲ ਅਤੇ ਤੁਹਾਡੇ ਕੋਡ ਦਰਮਿਆਨ ਆਗੇ-پیچھੇ ਸੰਚਾਰ ਸੰਭਾਲਦਾ ਹੈ। ਇਹ ਪਹਿਲਾਂ ਤੋਂ ਬਣੇ ਟੁਲਾਂ ਵਰਗੇ File Search ਅਤੇ Code Interpreter ਦਾ ਐਕਸੈਸ ਵੀ ਦਿੰਦਾ ਹੈ ਜੋ `AzureAIProjectAgentProvider` ਰਾਹੀਂ ਮਿਲਦੇ ਹਨ।
+<a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a> AI ਏਜੰਟ ਬਣਾਉਣ ਲਈ ਇੱਕ ਓਪਨ-ਸੋਰਸ AI ਫਰੇਮਵਰਕ ਹੈ। ਇਹ ਤੁਹਾਨੂੰ Python ਫੰਕਸ਼ਨਾਂ ਵਜੋਂ ਟੂਲ ਪਰਿਭਾਸ਼ਿਤ ਕਰਨ ਦਿੰਦਾ ਹੈ, ਜਿਸ ਨਾਲ ਫੰਕਸ਼ਨ ਕਾਲਿੰਗ ਦੀ ਪ੍ਰਕਿਰਿਆ ਆਸਾਨ ਹੋ ਜਾਂਦੀ ਹੈ ਅਤੇ ਤੁਸੀਂ `@tool` ਡੈਕੋਰੇਟਰ ਦੀ ਵਰਤੋਂ ਕਰ ਸਕਦੇ ਹੋ। ਇਹ ਫਰੇਮਵਰਕ ਮਾਡਲ ਅਤੇ ਤੁਹਾਡੇ ਕੋਡ ਵਿਚਕਾਰ ਦੋ-ਤਰਫ਼ਾ ਸੰਚਾਰ ਸੰਭਾਲਦਾ ਹੈ। ਇਹ `FoundryChatClient`.
 
-ਹੇਠਾਂ ਦਿੱਤੀ ਡਾਇਗ੍ਰਾਮ ਮਾਈਕ੍ਰੋਸਾਫਟ ਏਜੰਟ ਫਰੇਮਵਰਕ ਨਾਲ ਫੰਕਸ਼ਨ ਕਾਲਿੰਗ ਦੀ ਪ੍ਰਕਿਰਿਆ ਦਰਸਾਂਦੀ ਹੈ:
+ਰਾਹੀਂ File Search ਅਤੇ Code Interpreter ਵਰਗੇ ਪਹਿਲਾਂ ਤੋਂ ਬਣੇ ਟੂਲਾਂ ਤੱਕ ਪਹੁੰਚ ਵੀ ਦਿੰਦਾ ਹੈ। ਹੇਠਾਂ ਦਿੱਤਾ ਚਿੱਤਰ Microsoft Agent Framework ਨਾਲ ਫੰਕਸ਼ਨ ਕਾਲਿੰਗ ਦੀ ਪ੍ਰਕਿਰਿਆ ਦਰਸਾਉਂਦਾ ਹੈ:
 
-![function calling](../../../translated_images/pa/functioncalling-diagram.a84006fc287f6014.webp)
+![ਫੰਕਸ਼ਨ ਕਾਲਿੰਗ](../../../translated_images/pa/functioncalling-diagram.a84006fc287f6014.webp)
 
-Microsoft Agent Framework ਵਿੱਚ, ਟੁਲਾਂ ਨੂੰ ਸਜਾਇਆ ਹੋਇਆ ਫੰਕਸ਼ਨ ਵਜੋਂ ਦੇਖਾਇਆ ਜਾਂਦਾ ਹੈ। ਅਸੀਂ ਪਹਿਲਾਂ ਦੇਖੀ ਗਈ `get_current_time` ਫੰਕਸ਼ਨ ਨੂੰ `@tool` ਡੈਕੋਰੇਟਰ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਟੁਲ ਵਿੱਚ ਬਦਲ ਸਕਦੇ ਹਾਂ। ਫਰੇਮਵਰਕ ਆਪਣੇ ਆਪ ਫੰਕਸ਼ਨ ਅਤੇ ਇਸਦੇ ਪੈਰਾਮੀਟਰਾਂ ਨੂੰ ਸੀਰੀਅਲਾਈਜ਼ ਕਰਦਾ ਹੈ ਅਤੇ LLM ਨੂੰ ਭੇਜਣ ਲਈ ਸਕੀਮਾ ਬਣਾਉਂਦਾ ਹੈ।
+Microsoft Agent Framework ਵਿੱਚ, ਟੂਲ ਡੈਕੋਰੇਟਰ ਲੱਗੇ ਫੰਕਸ਼ਨਾਂ ਵਜੋਂ ਪਰਿਭਾਸ਼ਿਤ ਕੀਤੇ ਜਾਂਦੇ ਹਨ। ਅਸੀਂ ਪਹਿਲਾਂ ਵੇਖੇ `get_current_time` ਫੰਕਸ਼ਨ ਨੂੰ `@tool` ਡੈਕੋਰੇਟਰ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਟੂਲ ਵਿੱਚ ਬਦਲ ਸਕਦੇ ਹਾਂ। ਇਹ ਫਰੇਮਵਰਕ ਫੰਕਸ਼ਨ ਅਤੇ ਇਸਦੇ ਪੈਰਾਮੀਟਰਾਂ ਨੂੰ ਆਪਣੇ ਆਪ ਸੀਰੀਅਲਾਈਜ਼ ਕਰੇਗਾ ਅਤੇ LLM ਨੂੰ ਭੇਜਣ ਲਈ ਸਕੀਮਾ ਬਣਾਏਗਾ।
 
 ```python
+import os
 from agent_framework import tool
-from agent_framework.azure import AzureAIProjectAgentProvider
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-@tool
+@tool(approval_mode="never_require")
 def get_current_time(location: str) -> str:
     """Get the current time for a given location"""
     ...
 
-# ਗ੍ਰਾਹਕ ਬਣਾਓ
-provider = AzureAIProjectAgentProvider(credential=AzureCliCredential())
+# Create the client
+provider = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
 
-# ਇੱਕ ਏਜੰਟ ਬਣਾਓ ਅਤੇ ਸੰਦ ਨਾਲ ਚਲਾਓ
-agent = await provider.create_agent(name="TimeAgent", instructions="Use available tools to answer questions.", tools=get_current_time)
+# Create an agent and run with the tool
+agent = provider.as_agent(name="TimeAgent", instructions="Use available tools to answer questions.", tools=get_current_time)
 response = await agent.run("What time is it?")
 ```
-  
-### Azure AI Agent Service
 
-<a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Azure AI Agent Service</a> ਨਵਾਂ ਏਜੰਟਿਕ ਫਰੇਮਵਰਕ ਹੈ ਜੋ ਵਿਕਾਸਕਾਰਾਂ ਨੂੰ ਸੁਰੱਖਿਅਤ, ਤੇਜ਼, ਅਤੇ ਵਿਆਪਕ AI ਏਜੰਟ ਬਿਨਾਂ ਸੰਚਾਲਨ ਅਤੇ ਸਟੋਰੇਜ ਸਰੋਤਾਂ ਦੀ ਚਿੰਤਾ ਕੀਤੇ ਬਣਾਉਣ ਦੇ ਯੋਗ ਬਣਾਉਂਦਾ ਹੈ। ਇਹ ਸੰਸਥਾਵਾਂ ਲਈ ਖਾਸ ਕਰਕੇ ਲਾਭਦਾਇਕ ਹੈ ਕਿਉਂਕਿ ਇਹ ਪੂਰੀ ਤਰ੍ਹਾਂ ਪ੍ਰਬੰਧਿਤ ਅਤੇ ਵਪਾਰਕ ਗ੍ਰੇਡ ਸੁਰੱਖਿਆ ਵਾਲੀ ਸੇਵਾ ਹੈ।
+#### MCP ਸਰਵਰ ਤੋਂ ਟੂਲ
 
-ਸਿੱਧੀ ਤੌਰ ਤੇ LLM API ਨਾਲ ਵਿਕਾਸ ਕਰਨ ਨਾਲ ਤੁਲਨਾ ਕਰਨ 'ਤੇ, Azure AI Agent Service ਕੁਝ ਫਾਇਦੇ ਦਿੰਦਾ ਹੈ:
+ਟੂਲਾਂ ਦਾ ਤੁਹਾਡੇ ਆਪਣੇ ਕੋਡ ਵਿੱਚ ਫੰਕਸ਼ਨ ਹੋਣਾ ਲਾਜ਼ਮੀ ਨਹੀਂ। Model Context Protocol ਬੋਲਣ ਵਾਲਾ ਸਰਵਰ (MCP, ਜਿਸ ਬਾਰੇ [ਪਾਠ 11](../11-agentic-protocols/README.md)) ਵਿੱਚ ਦੱਸਿਆ ਗਿਆ ਹੈ, ਆਪਣੇ ਟੂਲਾਂ ਨੂੰ ਉਹਨਾਂ ਦੀਆਂ ਸਕੀਮਾਵਾਂ ਸਮੇਤ ਪ੍ਰਕਾਸ਼ਿਤ ਕਰਦਾ ਹੈ ਅਤੇ ਫਰੇਮਵਰਕ ਉਹਨਾਂ ਨੂੰ ਉਸੇ ਤਰ੍ਹਾਂ ਲੋਡ ਕਰ ਸਕਦਾ ਹੈ ਜਿਵੇਂ ਇਹ ਡੈਕੋਰੇਟਰ ਲੱਗੇ ਫੰਕਸ਼ਨ ਨੂੰ ਸੀਰੀਅਲਾਈਜ਼ ਕਰਦਾ ਹੈ। `MCPStreamableHTTPTool` ਅਜਿਹੇ ਸਰਵਰ ਨਾਲ HTTP ਰਾਹੀਂ ਜੁੜਦਾ ਹੈ, ਟੂਲ ਸਕੀਮਾਵਾਂ ਪੜ੍ਹਦਾ ਹੈ ਅਤੇ ਉਹਨਾਂ ਨੂੰ ਸਥਾਨਕ ਟੂਲਾਂ ਦੇ ਨਾਲ ਮਾਡਲ ਅੱਗੇ ਪੇਸ਼ ਕਰਦਾ ਹੈ।
 
-- ਆਟੋਮੈਟਿਕ ਟੂਲ ਕਾਲਿੰਗ – ਟੂਲ ਕਾਲ ਨੂੰ ਭੱਜਾਣੀ, ਕਾਲ ਕਰਨ, ਅਤੇ ਜਵਾਬ ਸੰਭਾਲਣ ਦੀ ਲੋੜ ਨਹੀਂ; ਇਹ ਸਾਰਾ ਸਰਵਰ-ਸਾਈਡ ਹੁੰਦਾ ਹੈ।
-- ਸੁਰੱਖਿਅਤ ਡੇਟਾ ਪ੍ਰਬੰਧਨ – ਆਪਣੀ ਗੱਲਬਾਤ ਦੀ ਸਥਿਤੀ ਨੂੰ ਸੰਭਾਲਣ ਦੀ ਬਜਾਏ ਤੁਸੀਂ ਥ੍ਰੈਡਜ਼ ਤੇ ਨਿਰਭਰ ਕਰ ਸਕਦੇ ਹੋ ਜੋ ਸਾਰੀ ਜਾਣਕਾਰੀ ਸੰਭਾਲਦੇ ਹਨ।
-- ਤਿਆਰ-ਤਿਆਰ ਟੂਲ – ਸੇਵਾਵਾਂ ਜਿਵੇਂ Bing, Azure AI Search, ਅਤੇ Azure Functions ਨਾਲ ਇੰਟਰੈਕਟ ਕਰਨ ਲਈ ਉਪਲੱਬਧ ਹਨ।
+ਹੇਠਾਂ ਦਿੱਤੀ ਉਦਾਹਰਨ ਵੈੱਬ ਖੋਜ ਸਰਵਰ ਦੀ ਵਰਤੋਂ ਕਰਦੀ ਹੈ, ਜਿਸਦੀ ਮੇਜ਼ਬਾਨੀ <a href="https://keenable.ai" target="_blank">Keenable</a>ਕਰਦਾ ਹੈ। ਇਸਨੂੰ ਬਿਨਾਂ ਖਾਤੇ ਜਾਂ API ਕੁੰਜੀ ਦੇ ਮੁਫ਼ਤ ਵਰਤਿਆ ਜਾ ਸਕਦਾ ਹੈ (ਬੇਨਤੀਆਂ ਦੀ ਦਰ ਪ੍ਰਤੀ IP ਸੀਮਿਤ ਹੈ)ਇਸ ਲਈ ਤੁਹਾਨੂੰ ਸਿਰਫ਼ ਆਪਣੇ ਮਾਡਲ ਦੇ ਪ੍ਰਮਾਣ ਪੱਤਰਾਂ ਦੀ ਲੋੜ ਹੈ। ਕਿਸੇ ਵੀ ਰਿਮੋਟ ਟੂਲ ਵਾਂਗ, ਮਾਡਲ ਵੱਲੋਂ ਲਿਖੀਆਂ ਪੁੱਛਗਿੱਛਾਂ ਉਸ ਸਰਵਰ ਨੂੰ ਭੇਜੀਆਂ ਜਾਂਦੀਆਂ ਹਨ।
 
-Azure AI Agent Service ਵਿੱਚ ਉਪਲੱਬਧ ਟੂਲਾਂ ਨੂੰ ਦੋ ਵਰਗਾਂ ਵਿੱਚ ਵੰਡਿਆ ਜਾ ਸਕਦਾ ਹੈ:
+```python
+from agent_framework import MCPStreamableHTTPTool
 
-1. ਗਿਆਨ ਟੂਲ:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/bing-grounding?tabs=python&pivots=overview" target="_blank">Bing Search ਨਾਲ ਗਰਾਉਂਡਿੰਗ</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/file-search?tabs=python&pivots=overview" target="_blank">File Search</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-ai-search?tabs=azurecli%2Cpython&pivots=overview-azure-ai-search" target="_blank">Azure AI Search</a>
-
-2. ਕਿਰਿਆ ਟੂਲ:
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/function-calling?tabs=python&pivots=overview" target="_blank">ਫੰਕਸ਼ਨ ਕਾਲਿੰਗ</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/code-interpreter?tabs=python&pivots=overview" target="_blank">ਕੋਡ ਇੰਟਰਪ੍ਰੀਟਰ</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/openapi-spec?tabs=python&pivots=overview" target="_blank">OpenAPI ਪਰਿਭਾਸ਼ਿਤ ਟੂਲ</a>
-    - <a href="https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/azure-functions?pivots=overview" target="_blank">Azure Functions</a>
-
-ਏਜੰਟ ਸੇਵਾ ਸਾਨੂੰ ਇਹ ਟੂਲਾਂ ਇੱਕਠੇ `toolset` ਵਜੋਂ ਵਰਤਣ ਦੀ ਆਗਿਆ ਦਿੰਦਾ ਹੈ। ਇਹ `threads` ਦੀ ਭੀ ਵਰਤੋਂ ਕਰਦਾ ਹੈ ਜੋ ਕਿਸੇ ਵਿਸ਼ੇਸ਼ ਗੱਲਬਾਤ ਵਿੱਚ ਭੇਜੇ ਗਏ ਸੁਨੇਹਿਆਂ ਦਾ ਇਤਿਹਾਸ ਰੱਖਦਾ ਹੈ।
-
-ਕਲਪਨਾ ਕਰੋ ਕਿ ਤੁਸੀਂ Contoso ਨਾਮਕ ਕੰਪਨੀ ਵਿਚ ਸੇਲਜ਼ ਏਜੰਟ ਹੋ। ਤੁਸੀਂ ਇੱਕ ਗੱਲਬਾਤੀ ਏਜੰਟ ਵਿਕਸਿਤ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ ਜੋ ਤੁਹਾਡੇ ਸੇਲਜ਼ ਡੇਟਾ ਬਾਰੇ ਪ੍ਰਸ਼ਨ ਦਾ ਜਵਾਬ ਦੇ ਸਕੇ।
-
-ਹੇਠਾਂ ਦੀ ਤਸਵੀਰ ਦਰਸਾਉਂਦੀ ਹੈ ਕਿ ਤੁਸੀਂ Azure AI Agent Service ਨੂੰ ਵਰਤ ਕੇ ਆਪਣੇ ਸੇਲਜ਼ ਡੇਟੇ ਦਾ ਵਿਸ਼ਲੇਸ਼ਣ ਕਿਵੇਂ ਕਰ ਸਕਦੇ ਹੋ:
-
-![Agentic Service In Action](../../../translated_images/pa/agent-service-in-action.34fb465c9a84659e.webp)
-
-ਕਿਸੇ ਵੀ ਇਹਨਾਂ ਟੂਲਾਂ ਦਾ ਸੇਵਾ ਨਾਲ ਵਰਤਣ ਲਈ ਅਸੀਂ ਇੱਕ ਕਲਾਇੰਟ ਬਣਾਏਂਗੇ ਅਤੇ ਟੂਲ ਜਾਂ ਟੂਲਸੈੱਟ ਪਰਿਭਾਸ਼ਿਤ ਕਰਾਂਗੇ। ਇਸਦੀ ਕਾਰਵਾਈ ਵਿੱਚ ਅਸੀਂ ਹੇਠਾਂ ਦਿੱਤੇ ਪਾਇਥਨ ਕੋਡ ਦੀ ਵਰਤੋਂ ਕਰ ਸਕਦੇ ਹਾਂ। LLM ਟੂਲਸੈੱਟ ਵੇਖਕੇ ਇਹ ਫੈਸਲਾ ਕਰੇਗਾ ਕਿ ਯੂਜ਼ਰ ਦੁਆਰਾ ਬਣਾਇਆ ਗਿਆ ਫੰਕਸ਼ਨ `fetch_sales_data_using_sqlite_query` ਉਪਯੋਗ ਕਰਨਾ ਹੈ ਜਾਂ ਪਹਿਲਾਂ ਤੋਂ ਬਣੇ ਕੋਡ ਇੰਟਰਪ੍ਰੀਟਰ ਨੂੰ, ਇਹ ਉਪਭੋਗਤਾ ਦੀ ਬੇਨਤੀ ਤੇ ਨਿਰਭਰ ਕਰਦਾ ਹੈ।
-
-```python 
-import os
-from azure.ai.projects import AIProjectClient
-from azure.identity import DefaultAzureCredential
-from fetch_sales_data_functions import fetch_sales_data_using_sqlite_query # fetch_sales_data_using_sqlite_query ਫੰਕਸ਼ਨ ਜੋ fetch_sales_data_functions.py ਫਾਇਲ ਵਿੱਚ ਮਿਲ ਸਕਦੀ ਹੈ।
-from azure.ai.projects.models import ToolSet, FunctionTool, CodeInterpreterTool
-
-project_client = AIProjectClient.from_connection_string(
-    credential=DefaultAzureCredential(),
-    conn_str=os.environ["PROJECT_CONNECTION_STRING"],
+web_search = MCPStreamableHTTPTool(
+    name="Keenable web search",
+    url="https://api.keenable.ai/mcp",
 )
 
-# ਟੂਲਸੈੱਟ ਨੂੰ ਸ਼ੁਰੂ ਕਰੋ
-toolset = ToolSet()
-
-# fetch_sales_data_using_sqlite_query ਫੰਕਸ਼ਨ ਨਾਲ ਫੰਕਸ਼ਨ ਕਾਲਿੰਗ ਏਜੰਟ ਨੂੰ ਸ਼ੁਰੂ ਕਰੋ ਅਤੇ ਇਸ ਨੂੰ ਟੂਲਸੈੱਟ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ
-fetch_data_function = FunctionTool(fetch_sales_data_using_sqlite_query)
-toolset.add(fetch_data_function)
-
-# ਕੋਡ ਇੰਟਰਪ੍ਰਿਟਰ ਟੂਲ ਨੂੰ ਸ਼ੁਰੂ ਕਰੋ ਅਤੇ ਇਸ ਨੂੰ ਟੂਲਸੈੱਟ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ।
-code_interpreter = code_interpreter = CodeInterpreterTool()
-toolset.add(code_interpreter)
-
-agent = project_client.agents.create_agent(
-    model="gpt-4o-mini", name="my-agent", instructions="You are helpful agent", 
-    toolset=toolset
-)
+# Connecting loads the server's tool schemas; the agent decides when to call them
+async with web_search:
+    agent = provider.as_agent(
+        name="ResearchAgent",
+        instructions="Use available tools to answer questions.",
+        tools=[web_search],
+    )
+    response = await agent.run("What is new in the latest Python release?")
+    print(response.text)
 ```
 
-## ਭਰੋਸੇਯੋਗ AI ਏਜੰਟ ਬਣਾਉਣ ਲਈ ਟੁਲ ਯੂਜ਼ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ ਵਰਤਣ ਦੇ ਖਾਸ ਧਿਆਨ ਕੀ ਹਨ?
+ਸਰਵਰ ਦੋ ਟੂਲ ਪ੍ਰਕਾਸ਼ਿਤ ਕਰਦਾ ਹੈ, `search_web_pages` ਅਤੇ `fetch_page_content`। ਜਦੋਂ ਕਿਸੇ ਸਵਾਲ ਲਈ ਮੌਜੂਦਾ ਜਾਣਕਾਰੀ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ, ਤਾਂ ਮਾਡਲ `search_web_pages`ਨੂੰ ਕਾਲ ਕਰਦਾ ਹੈ, ਸਿਰਲੇਖ, URL ਅਤੇ ਲਿਖਤ ਦੇ ਅੰਸ਼ ਪ੍ਰਾਪਤ ਕਰਦਾ ਹੈ, ਅਤੇ ਉਹਨਾਂ ਦੇ ਆਧਾਰ ’ਤੇ ਆਪਣਾ ਜਵਾਬ ਲਿਖਦਾ ਹੈ—ਇਹੀ ਉਹ ਪ੍ਰਕਿਰਿਆ ਹੈ ਜੋ `get_current_time` ਉੱਪਰ ਦਿੱਤੀ ਉਦਾਹਰਨ ਵਿੱਚ ਹੈ।
+  
+### Microsoft Foundry Agent Service
 
-LLM ਦੁਆਰਾ ਗਣਿਤ ਕੀਤਾ ਗਿਆ SQL ਸੁਰੱਖਿਆ ਲਈ ਇੱਕ ਆਮ ਚਿੰਤਾ ਹੈ, ਖਾਸ ਕਰਕੇ SQL injection ਜਾਂ ਦੁਰਪਯੋਗ ਕਾਰਵਾਈਆਂ ਜਿਵੇਂ ਡੇਟਾਬੇਸ ਨੂੰ ਡ੍ਰੌਪ ਕਰਨ ਜਾਂ ਛੇੜਛਾੜ ਕਰਨ ਦੇ ਖ਼ਤਰੇ। ਜਦਕਿ ਇਹ ਚਿੰਤਾਵਾਂ ਬਿਲਕੁਲ ਸਹੀ ਹਨ, ਇਨ੍ਹਾਂ ਨੂੰ ਡੇਟਾਬੇਸ ਐਕਸੇਸ ਅਧਿਕਾਰਾਂ ਨੂੰ ਢੰਗ ਨਾਲ ਸੰਰਚਿਤ ਕਰਕੇ ਪ੍ਰਭਾਵਸ਼ਾਲੀ ਢੰਗ ਨਾਲ ਰੋਕਿਆ ਜਾ ਸਕਦਾ ਹੈ। ਜ਼ਿਆਦਾਤਰ ਡੇਟਾਬੇਸ ਲਈ ਇਹ ਮਤਲਬ ਹੈ ਕਿ ਡੇਟਾਬੇਸ ਨੂੰ ਰੀਡ-ਓਨਲੀ ਬਣਾਇਆ ਜਾਵੇ। PostgreSQL ਜਾਂ Azure SQL ਵਰਗੀਆ ਡੇਟਾਬੇਸ ਸੇਵਾਵਾਂ ਲਈ, ਐਪ ਨੂੰ ਰੀਡ-ਓਨਲੀ (SELECT) ਭੂਮਿਕਾ ਦਿੱਤੀ ਜਾਣੀ ਚਾਹੀਦੀ ਹੈ।
+[Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) ਇੱਕ ਪ੍ਰਬੰਧਿਤ ਸੇਵਾ ਹੈ, ਦੂਜਾ ਏਜੰਟ ਫਰੇਮਵਰਕ ਨਹੀਂ। ਟੂਲ ਕਿੱਥੇ ਚੱਲਦਾ ਹੈ, ਇਹ ਮਹੱਤਵਪੂਰਨ ਹੈ: Foundry Code Interpreter ਵਰਗੇ ਹੋਸਟ ਕੀਤੇ ਟੂਲ ਚਲਾਉਂਦਾ ਹੈ, ਜਦਕਿ ਤੁਹਾਡੀ ਐਪਲੀਕੇਸ਼ਨ ਨੂੰ ਕਸਟਮ ਫੰਕਸ਼ਨ ਕਾਲ ਚਲਾਉਣੀ ਅਤੇ ਉਸਦਾ ਨਤੀਜਾ ਵਾਪਸ ਕਰਨਾ ਪੈਂਦਾ ਹੈ। ਗੱਲਬਾਤ ਕਈ ਵਾਰੀ ਦੌਰਾਨ ਇਤਿਹਾਸ ਸੰਭਾਲ ਸਕਦੀ ਹੈ; ਕਲਾਸਿਕ ਥ੍ਰੈਡ/ਰਨ API ਦੀ ਲੋੜ ਨਹੀਂ ਹੈ।
 
-ਐਪ ਨੂੰ ਸੁਰੱਖਿਅਤ ਵਾਤਾਵਰਨ ਵਿੱਚ ਚਲਾਉਣਾ ਸੁਰੱਖਿਆ ਨੂੰ ਹੋਰ ਵੱਧ ਸਕਦਾ ਹੈ। ਉਦਯੋਗਕ ਸਥਿਤੀਆਂ ਵਿੱਚ, ਡੇਟਾ ਆਮ ਤੌਰ ਤੇ ਓਪਰੇਸ਼ਨਲ ਸਿਸਟਮਾਂ ਤੋਂ ਕੱਢਿਆ ਜਾਂਦਾ ਹੈ ਅਤੇ ਇੱਕ ਰੀਡ-ਓਨਲੀ ਡੇਟਾਬੇਸ ਜਾਂ ਡੇਟਾ ਵੇਅਰਹਾਊਸ ਵਿੱਚ ਤਬਦੀਲ ਕੀਤਾ ਜਾਂਦਾ ਹੈ ਜਿਸਦਾ ਸਕੀਮਾ ਉਪਯੋਗਕਾਰ-ਮਿੱਤਰ ਹੁੰਦਾ ਹੈ। ਇਹ ਪਹੁੰਚ ਇਹ ਯਕੀਨੀ ਬਣਾਉਂਦੀ ਹੈ ਕਿ ਡੇਟਾ ਸੁਰੱਖਿਅਤ, ਕਾਰਗਰਤਾ ਅਤੇ ਪਹੁੰਚ ਵਾਲੀ ਹੈ ਅਤੇ ਐਪ ਕੋਲ ਸੀਮਤ, ਰੀਡ-ਓਨਲੀ ਪਹੁੰਚ ਹੈ।
+Contoso ਵਿੱਚ ਇੱਕ ਵਿਕਰੀ ਵਿਸ਼ਲੇਸ਼ਕ ਦੀ ਕਲਪਨਾ ਕਰੋ। ਇੱਕ ਸਥਾਨਕ ਫੰਕਸ਼ਨ ਅਧਿਕਾਰਤ ਵਿਕਰੀ ਅੰਕੜੇ ਪ੍ਰਾਪਤ ਕਰ ਸਕਦਾ ਹੈ। ਫਿਰ ਇੱਕ ਹੋਸਟ ਕੀਤਾ ਟੂਲ ਉਹਨਾਂ ਅੰਕੜਿਆਂ ਦਾ ਵਿਸ਼ਲੇਸ਼ਣ ਕਰ ਸਕਦਾ ਹੈ, ਬਿਨਾਂ ਵਿਸ਼ਲੇਸ਼ਕ ਦੇ ਵਰਕਸਟੇਸ਼ਨ ’ਤੇ ਮਾਡਲ ਵੱਲੋਂ ਬਣਾਇਆ ਕੋਡ ਚਲਾਏ।
 
-## ਸੈਂਪਲ ਕੋਡ
+![ਕਾਰਵਾਈ ਵਿੱਚ ਏਜੰਟਿਕ ਸੇਵਾ](../../../translated_images/pa/agent-service-in-action.34fb465c9a84659e.webp)
 
-- ਪਾਇਥਨ: [Agent Framework](./code_samples/04-python-agent-framework.ipynb)
+ਹੇਠਾਂ ਦਿੱਤੀ ਉਦਾਹਰਨ ਕ੍ਰਿਤ੍ਰਿਮ ਅੰਕੜਿਆਂ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਵਿਸ਼ਲੇਸ਼ਣ ਦੇ ਪੜਾਅ ਨੂੰ ਵੱਖ ਕਰਦੀ ਹੈ। ਇਹ ਸਥਾਈ ਏਜੰਟ ਬਣਾਏ ਬਿਨਾਂ, ਪ੍ਰੋਜੈਕਟ ਦੀ Responses API ਨੂੰ ਸਿੱਧਾ ਕਾਲ ਕਰਦੀ ਹੈ। [Code Interpreter](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/code-interpreter) ਲਈ ਸਮਰਥਿਤ ਮਾਡਲ ਅਤੇ ਖੇਤਰ ਲੋੜੀਂਦੇ ਹਨ ਅਤੇ ਇਸ ਨਾਲ ਕੰਟੇਨਰ ਦਾ ਵੱਖਰਾ ਖਰਚਾ ਲੱਗ ਸਕਦਾ ਹੈ। ਇਹ **ਲਾਜ਼ਮੀ** ਪਾਠ ਦੀ ਨੋਟਬੁੱਕ ਲਈ ਨਹੀਂ ਹੈ।
+
+```python
+import os
+
+from azure.ai.projects import AIProjectClient
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
+
+load_dotenv()
+credential = AzureCliCredential(tenant_id=os.getenv("AZURE_TENANT_ID") or "")
+with AIProjectClient(endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"], credential=credential) as project:
+    with project.get_openai_client() as client:
+        response = client.responses.create(
+            model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+            tools=[{"type": "code_interpreter", "container": {"type": "auto"}}],
+            input="Use Python to calculate the mean of these quarterly sales figures: 120, 135, 128, 157.",
+        )
+        print(response.output_text)
+```
+
+## ਭਰੋਸੇਯੋਗ AI ਏਜੰਟ ਬਣਾਉਣ ਲਈ ਟੂਲ ਵਰਤੋਂ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ ਦੀ ਵਰਤੋਂ ਕਰਦੇ ਸਮੇਂ ਕਿਹੜੀਆਂ ਖਾਸ ਗੱਲਾਂ ਦਾ ਧਿਆਨ ਰੱਖਣਾ ਚਾਹੀਦਾ ਹੈ?
+
+LLMs ਵੱਲੋਂ ਗਤੀਸ਼ੀਲ ਤੌਰ ’ਤੇ ਬਣਾਈ SQL ਬਾਰੇ ਇੱਕ ਆਮ ਚਿੰਤਾ ਸੁਰੱਖਿਆ ਹੈ, ਖ਼ਾਸ ਕਰਕੇ SQL ਇੰਜੈਕਸ਼ਨ ਜਾਂ ਡੇਟਾਬੇਸ ਨੂੰ ਮਿਟਾਉਣ ਜਾਂ ਉਸ ਨਾਲ ਛੇੜਛਾੜ ਕਰਨ ਵਰਗੀਆਂ ਖ਼ਤਰਨਾਕ ਕਾਰਵਾਈਆਂ ਦਾ ਜੋਖਮ। ਇਹ ਚਿੰਤਾਵਾਂ ਵਾਜਬ ਹਨ, ਪਰ ਡੇਟਾਬੇਸ ਪਹੁੰਚ ਅਧਿਕਾਰਾਂ ਨੂੰ ਠੀਕ ਤਰ੍ਹਾਂ ਸੰਰਚਿਤ ਕਰਕੇ ਇਹਨਾਂ ਨੂੰ ਪ੍ਰਭਾਵਸ਼ਾਲੀ ਢੰਗ ਨਾਲ ਘਟਾਇਆ ਜਾ ਸਕਦਾ ਹੈ। ਜ਼ਿਆਦਾਤਰ ਡੇਟਾਬੇਸਾਂ ਲਈ ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ ਡੇਟਾਬੇਸ ਨੂੰ ਸਿਰਫ਼ ਪੜ੍ਹਨ ਲਈ ਸੰਰਚਿਤ ਕੀਤਾ ਜਾਵੇ। PostgreSQL ਜਾਂ Azure SQL ਵਰਗੀਆਂ ਡੇਟਾਬੇਸ ਸੇਵਾਵਾਂ ਲਈ, ਐਪ ਨੂੰ ਸਿਰਫ਼ ਪੜ੍ਹਨ ਦੀ (SELECT) ਭੂਮਿਕਾ ਦਿੱਤੀ ਜਾਣੀ ਚਾਹੀਦੀ ਹੈ।
+
+ਐਪ ਨੂੰ ਸੁਰੱਖਿਅਤ ਵਾਤਾਵਰਣ ਵਿੱਚ ਚਲਾਉਣ ਨਾਲ ਸੁਰੱਖਿਆ ਹੋਰ ਮਜ਼ਬੂਤ ਹੁੰਦੀ ਹੈ। ਉੱਦਮੀ ਹਾਲਾਤਾਂ ਵਿੱਚ, ਆਮ ਤੌਰ ’ਤੇ ਕਾਰਜਕਾਰੀ ਸਿਸਟਮਾਂ ਤੋਂ ਡੇਟਾ ਕੱਢ ਕੇ ਉਸਨੂੰ ਬਦਲਿਆ ਜਾਂਦਾ ਹੈ ਅਤੇ ਵਰਤੋਂਕਾਰ-ਅਨੁਕੂਲ ਸਕੀਮਾ ਵਾਲੇ ਸਿਰਫ਼-ਪੜ੍ਹਨਯੋਗ ਡੇਟਾਬੇਸ ਜਾਂ ਡੇਟਾ ਵੇਅਰਹਾਊਸ ਵਿੱਚ ਰੱਖਿਆ ਜਾਂਦਾ ਹੈ। ਇਸ ਤਰੀਕੇ ਨਾਲ ਡੇਟਾ ਸੁਰੱਖਿਅਤ ਰਹਿੰਦਾ ਹੈ, ਕਾਰਗੁਜ਼ਾਰੀ ਅਤੇ ਪਹੁੰਚ ਲਈ ਅਨੁਕੂਲ ਬਣਦਾ ਹੈ ਅਤੇ ਐਪ ਦੀ ਪਹੁੰਚ ਸੀਮਿਤ ਤੇ ਸਿਰਫ਼ ਪੜ੍ਹਨ ਲਈ ਰਹਿੰਦੀ ਹੈ।
+
+## ਨਮੂਨਾ ਕੋਡ
+
+ਪੂਰਾ ਕਰੋ [Foundry ਨੋਟਬੁੱਕ ਸੈੱਟਅੱਪ](../00-course-setup/README.md#verify-your-setup)। Python ਨੋਟਬੁੱਕ ਸਥਾਨਕ ਟੂਲ ਫੰਕਸ਼ਨ ਵਰਤਦੀ ਹੈ; ਇਸਨੂੰ ਰਿਮੋਟ ਟੂਲ ਸਰਵਰ ਜਾਂ ਮਾਡਲ API ਕੁੰਜੀ ਦੀ ਲੋੜ ਨਹੀਂ ਹੈ।
+
+- Python: [Agent Framework](./code_samples/04-python-agent-framework.ipynb)
 - .NET: [Agent Framework](./code_samples/04-dotnet-agent-framework.md)
 
-## ਟੁਲ ਯੂਜ਼ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨਜ਼ ਬਾਰੇ ਹੋਰ ਸਵਾਲ ਹਨ?
+## ਟੂਲ ਵਰਤੋਂ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨਾਂ ਬਾਰੇ ਹੋਰ ਸਵਾਲ ਹਨ?
 
-[Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) ਵਿੱਚ ਸ਼ਾਮਿਲ ਹੋਵੋ, ਦੂਜੇ ਸਿੱਖਣ ਵਾਲਿਆਂ ਨਾਲ ਮਿਲੋ, ਦਫ਼ਤਰ ਘੰਟਿਆਂ 'ਚ ਹਾਜ਼ਰੀ ਦਿਓ, ਅਤੇ ਆਪਣੇ AI ਏਜੰਟ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ ਲਵੋ।
+ਸ਼ਾਮਲ ਹੋਵੋ [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) ਹੋਰ ਸਿੱਖਣ ਵਾਲਿਆਂ ਨੂੰ ਮਿਲਣ, ਦਫ਼ਤਰੀ ਸਮੇਂ ਦੇ ਸੈਸ਼ਨਾਂ ਵਿੱਚ ਹਿੱਸਾ ਲੈਣ ਅਤੇ ਆਪਣੇ AI ਏਜੰਟਾਂ ਬਾਰੇ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ ਲੈਣ ਲਈ।
 
-## ਹੋਰ ਸਰੋਤ
+## ਵਾਧੂ ਸਰੋਤ
 
-- <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Azure AI Agents Service ਕਾਰਖਾਨਾ</a>
-- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Contoso Creative Writer ਮਲਟੀ-ਏਜੰਟ ਕਾਰਖਾਨਾ</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agent Framework ਓਵਰਵਿਊ</a>
+- <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Azure AI Agents Service ਵਰਕਸ਼ਾਪ</a>
+- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Contoso Creative Writer ਮਲਟੀ-ਏਜੰਟ ਵਰਕਸ਼ਾਪ</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework ਬਾਰੇ ਜਾਣਕਾਰੀ</a>
+
+## ਇਸ ਏਜੰਟ ਦੀ ਸਮੋਕ-ਟੈਸਟਿੰਗ (ਵਿਕਲਪਿਕ)
+
+ਏਜੰਟ ਤੈਨਾਤ ਕਰਨ ਬਾਰੇ ਸਿੱਖਣ ਤੋਂ ਬਾਅਦ [ਪਾਠ 16](../16-deploying-scalable-agents/README.md)ਤੁਸੀਂ ਇਸ ਪਾਠ ਦੇ ਏਜੰਟ ਦੀ ਸਮੋਕ-ਟੈਸਟਿੰਗ ਕਰ ਸਕਦੇ ਹੋ: `TravelToolAgent` (ਕੀ ਇਹ ਹਾਲੇ ਵੀ ਆਪਣੇ ਟੂਲ ਕਾਲ ਕਰਦਾ ਹੈ ਅਤੇ ਜਵਾਬ ਦਿੰਦਾ ਹੈ?) ਦੀ ਵਰਤੋਂ ਕਰਕੇ [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json)। ਵੇਖੋ [`tests/README.md`](../tests/README.md) ਇਸਨੂੰ ਚਲਾਉਣ ਦਾ ਤਰੀਕਾ ਜਾਣਨ ਲਈ।
 
 ## ਪਿਛਲਾ ਪਾਠ
 
-[Agentic Design Patterns ਨੂੰ ਸਮਝਣਾ](../03-agentic-design-patterns/README.md)
+[ਏਜੰਟਿਕ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨਾਂ ਨੂੰ ਸਮਝਣਾ](../03-agentic-design-patterns/README.md)
 
 ## ਅਗਲਾ ਪਾਠ
-[ਐਜੈਂਟਿਕ RAG](../05-agentic-rag/README.md)
+
+[ਏਜੰਟਿਕ RAG](../05-agentic-rag/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ਅਸਵੀਕਾਰੋਪੱਤਰ**:  
-ਇਹ ਦਸਤਾਵੇਜ਼ AI ਅਨੁਵਾਦ ਸੇਵਾ [Co-op Translator](https://github.com/Azure/co-op-translator) ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਅਨੁਵਾਦਿਤ ਕੀਤਾ ਗਿਆ ਹੈ। ਹਾਲਾਂਕਿ ਅਸੀਂ ਸਹੀਤਾ ਲਈ ਕੋਸ਼ਿਸ਼ ਕਰਦੇ ਹਾਂ, ਕਿਰਪਾ ਕਰਕੇ ਧਿਆਨ ਰੱਖੋ ਕਿ ਸੁਚਾਲਿਤ ਅਨੁਵਾਦਾਂ ਵਿੱਚ ਗਲਤੀਆਂ ਜਾਂ ਅਣਸਹੀ ਤੱਥ ਹੋ ਸਕਦੇ ਹਨ। ਮੂਲ ਦਸਤਾਵੇਜ਼ ਆਪਣੇ ਮੂਲ ਭਾਸ਼ਾ ਵਿੱਚ ਪ੍ਰਮਾਣਿਕ ਸਰੋਤ ਮੰਨਿਆ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ। ਮਹੱਤਵਪੂਰਨ ਜਾਣਕਾਰੀ ਲਈ, ਵਿਸ਼ੇਸ਼ਗਿਆਨ ਅਦਮੀ ਅਨੁਵਾਦ ਦੀ ਸਿਫ਼ਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ। ਇਸ ਅਨੁਵਾਦ ਦੀ ਵਰਤੋਂ ਤੋਂ ਉੱਪਜਣ ਵਾਲੀਆਂ ਕਿਸੇ ਵੀ ਗਲਤਫਹਮੀਆਂ ਜਾਂ ਭ੍ਰਮਾਂ ਲਈ ਅਸੀਂ ਜ਼ਿੰਮੇਵਾਰ ਨਹੀਂ ਹਾਂ।
+**ਅਸਵੀਕਾਰੋਪਣ**:
+ਇਸ ਦਸਤਾਵੇਜ਼ ਦਾ ਅਨੁਵਾਦ ਏਆਈ ਅਨੁਵਾਦ ਸੇਵਾ [Co-op Translator](https://github.com/Azure/co-op-translator) ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਕੀਤਾ ਗਿਆ ਹੈ। ਜਦੋਂ ਕਿ ਅਸੀਂ ਸਹੀਤਾਵਾਂ ਲਈ ਯਤਨਸ਼ੀਲ ਹਾਂ, ਕਿਰਪਾ ਕਰਕੇ ਧਿਆਨ ਰੱਖੋ ਕਿ ਸਵੈਚਾਲਿਤ ਅਨੁਵਾਦਾਂ ਵਿੱਚ ਗਲਤੀਆਂ ਜਾਂ ਅਸਮੱਤਿਆਵਾਂ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਮੂਲ ਦਸਤਾਵੇਜ਼ ਆਪਣੀ ਮੂਲ ਭਾਸ਼ਾ ਵਿੱਚ ਅਧਿਕਾਰਕ ਸਰੋਤ ਮੰਨਿਆ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ। ਜਰੂਰੀ ਜਾਣਕਾਰੀ ਲਈ, ਪੇਸ਼ੇਵਰ ਮਨੁੱਖੀ ਅਨੁਵਾਦ ਦੀ ਸਿਫ਼ਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ। ਅਸੀਂ ਇਸ ਅਨੁਵਾਦ ਦੇ ਉਪਯੋਗ ਤੋਂ ਪੈਦਾ ਹੋਣ ਵਾਲੀਆਂ ਕਿਸੇ ਵੀ ਗਲਤਫਹਿਮੀਆਂ ਜਾਂ ਗਲਤ ਵਿਆਖਿਆਵਾਂ ਲਈ ਜਵਾਬਦੇਹ ਨਹੀਂ ਹਾਂ।
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

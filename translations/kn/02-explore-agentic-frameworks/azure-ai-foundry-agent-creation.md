@@ -1,108 +1,68 @@
-# ಅಜೂರ್ AI ಏಜೆಂಟ್ ಸೇವೆ ಅಭಿವೃದ್ಧಿ
+# Microsoft Foundry ನಲ್ಲಿ ಏಜೆಂಟ್ ರಚಿಸಿ
 
-ಈ ವ್ಯಾಯಾಮದಲ್ಲಿ, ನೀವು [Microsoft Foundry ಪೋರ್ಟಲ್](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst) ನಲ್ಲಿ ಅಜೂರ್ AI ಏಜೆಂಟ್ ಸೇವೆ ಸಾಧನಗಳನ್ನು ಬಳಸಿಕೊಂಡು ವಿಮಾನ ಬುಕ್ಕಿಂಗ್‌ಗೆ ಏಜೆಂಟ್ ರಚಿಸುವುದು. ಏಜೆಂಟ್ ಬಳಕೆದಾರರೊಂದಿಗೆ ಸಂವಹನ ಮಾಡಲು ಮತ್ತು ವಿಮಾನಗಳ ಕುರಿತು ಮಾಹಿತಿ ನೀಡಲು ಸಾಮರ್ಥ್ಯ ಹೊಂದಿರುತ್ತದೆ.
+ಈ ಅಭ್ಯಾಸದಲ್ಲಿ, ನೀವು Microsoft Foundry ಪ್ರಾಜೆಕ್ಟ್‌ನಲ್ಲಿ ಪ್ರಾಂಪ್ಟ್ ಏಜೆಂಟ್ ರಚಿಸಿ, ಕಾಲ್ಪನಿಕ ವಿಮಾನಯಾನ ಮಾಹಿತಿಯೊಂದಿಗೆ ಅದನ್ನು ಪರೀಕ್ಷಿಸುತ್ತೀರಿ. Foundry ಮಾದರಿಯ ಒಂದು ಆವೃತ್ತಿ, ಸೂಚನೆಗಳು ಮತ್ತು ಪರಿಕರಗಳನ್ನು ಸಂಗ್ರಹಿಸುತ್ತದೆ, ನಂತರ ನೀವು ಅದನ್ನು ಆಹ್ವಾನಿಸಿದಾಗ ಪ್ರಾಂಪ್ಟ್-ಏಜೆಂಟ್ ಲೂಪ್ ಅನ್ನು ರನ್ ಮಾಡುತ್ತದೆ. ಈ ಅಭ್ಯಾಸವು ನೈಜ ವಿಮಾನಯಾನ ಸಂಸ್ಥೆಗೆ ಸಂಪರ್ಕಿಸುವುದಿಲ್ಲ ಅಥವಾ ವಿಮಾನಗಳನ್ನು ಬುಕ್ ಮಾಡುವುದಿಲ್ಲ.
 
-## ಅಗತ್ಯವಾದವುಗಳು
+## ಪೂರ್ವಾಪೇಕ್ಷಿತಗಳು
 
-ಈ ವ್ಯಾಯಾಮವನ್ನು ಪೂರ್ಣಗೊಳಿಸಲು, ನಿಮಗೆ ಕೆಳಗಿನವುಗಳು ಬೇಕಾಗಿವೆ:
-1. ಕಾರ್ಯಾಚರಣೆಯಲ್ಲಿ ಇರುವ ಅಜೂರ್ ಖಾತೆ. [ಉಚಿತ ಖಾತೆ ಸೃಜಿಸಿ](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
-2. Microsoft Foundry ಹಬ್ ಸೃಜಿಸಲು ಅನುಮತಿಗಳು ಇರುವುದು ಅಥವಾ ನಿಮ್ಮ ಹೆಸರಿನಲ್ಲಿ ಒಂದು ಸೃಜಿಸಲಾಗಿದೆ.
-    - ನಿಮ್ಮ ಪಾತ್ರವು Contributor ಅಥವಾ Owner ಆಗಿದ್ದರೆ, ಈ ಓದಿರುವ ಪಾಠದ ಹಂತಗಳನ್ನು ಅನುಸರಿಸಬಹುದು.
+- Azure ಚಂದಾದಾರಿಕೆ ಮತ್ತು ನಿಯೋಜಿಸಲಾದ ಚಾಟ್ ಮಾದರಿಯನ್ನು ಹೊಂದಿರುವ Microsoft Foundry ಪ್ರಾಜೆಕ್ಟ್.
+- ಪ್ರಾಜೆಕ್ಟ್‌ನಲ್ಲಿ **Foundry User** ಪಾತ್ರ. ಸೈನ್ ಇನ್ ಮಾಡಲು ಮತ್ತು ಪ್ರವೇಶವನ್ನು ಪರಿಶೀಲಿಸಲು [ಕೋರ್ಸ್ ಸೆಟಪ್](../00-course-setup/README.md) ಅನ್ನು ಅನುಸರಿಸಿ.
+- ನಿಮ್ಮ ಪ್ರಾಜೆಕ್ಟ್‌ನ ಪ್ರದೇಶದಲ್ಲಿ ಲಭ್ಯವಿರುವ ಮಾದರಿ ನಿಯೋಜನೆ. ಮಾದರಿಯ ಕರೆಗಳಿಗೆ ಶುಲ್ಕ ವಿಧಿಸಬಹುದು.
 
-## Microsoft Foundry ಹಬ್ ರಚಿಸಿ
+## ಪ್ರಾಂಪ್ಟ್ ಏಜೆಂಟ್ ರಚಿಸಿ
 
-> **ಹೆಚ್ಚಿನ ಮಾಹಿತಿ:** Microsoft Foundry ಹಿಂದಿನ ಹೆಸರು ಅಜೂರ್ AI ಸ್ಟುಡಿಯೋ.
+1. [Microsoft Foundry](https://ai.azure.com) ತೆರೆಯಿರಿ ಮತ್ತು ನಿಮ್ಮ ಪ್ರಾಜೆಕ್ಟ್ ಆಯ್ಕೆಮಾಡಿ.
+2. ಪ್ರಾಜೆಕ್ಟ್ ಮುಖಪುಟದಲ್ಲಿ, **Build an agent** ಅಡಿಯಲ್ಲಿ, **Create an agent** ಆಯ್ಕೆಮಾಡಿ.
+3. `flight-assistant-demo` ನಂತಹ ವಿಶಿಷ್ಟ ಏಜೆಂಟ್ ಹೆಸರನ್ನು ನಮೂದಿಸಿ.
+4. ನಿಯೋಜಿಸಲಾದ ಮಾದರಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.
+5. ಈ ರೀತಿಯ ಸೂಚನೆಗಳನ್ನು ಸೇರಿಸಿ:
 
-1. Microsoft Foundry (https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst) ಬ್ಲಾಗ್ ಪೋಸ್ಟ್‌ನಿಂದ ಹಬ್ ರಚನೆಗಾಗಿ ಮಾರ್ಗಸೂಚಿಗಳನ್ನು ಅನುಸರಿಸಿ.
-2. ನಿಮ್ಮ ಪ್ರಾಜೆಕ್ಟ್ ಸೃಷ್ಟಿಯಾದ ಮೇಲೆ, ತೋರಿಸಲಾಗಿರುವ ಯಾವುದೇ ಸೂಚನೆಗಳನ್ನು ಮುಚ್ಚಿ ಮತ್ತು Microsoft Foundry ಪೋರ್ಟಲ್ ನಲ್ಲಿ ಪ್ರಾಜೆಕ್ಟ್ ಪೇಜ್ ಪರಿಶೀಲಿಸಿ, ಇದು ಕೆಳಗಿನ chastಚಿತ್ರದಂತೆ ಕಾಣಬೇಕು:
+   ```text
+   You are a helpful flight-information assistant for a fictional travel exercise.
+   Answer only from the fictional details below. Do not claim to search live schedules,
+   check seat availability, or book tickets.
 
-    ![Microsoft Foundry Project](../../../translated_images/kn/azure-ai-foundry.88d0c35298348c2f.webp)
+   Fictional flight: Northstar 204, London to Paris, 10:30 departure.
+   ```
 
-## ಮಾದರಿಯನ್ನು ನಿಯೋಜಿಸಿ
+6. ಏಜೆಂಟ್ ಪ್ಲೇಗ್ರೌಂಡ್ ತೆರೆಯಲು **Create** ಆಯ್ಕೆಮಾಡಿ. ಕೇಳಿದರೆ, ಏಜೆಂಟ್ ವ್ಯಾಖ್ಯಾನವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಉಳಿಸಿ.
 
-1. ನಿಮ್ಮ ಪ್ರಾಜೆಕ್ಟ್‌ನ ಎಡಗೆ ಇರುವ ಪ್ಯಾನೆಲ್ನಲ್ಲಿ, **My assets** ವಿಭಾಗದಲ್ಲಿ, **Models + endpoints** ಪುಟವನ್ನು ಆಯ್ಕೆಮಾಡಿ.
-2. **Models + endpoints** ಪುಟದಲ್ಲಿ, **Model deployments** ಟ್ಯಾಬ್‌ನಲ್ಲಿ, **+ Deploy model** ಮೆನುಯಲ್ಲಿ, **Deploy base model** ಆಯ್ಕೆಮಾಡಿ.
-3. ಪಟ್ಟಿ ಇಲ್ಲಿನ `gpt-4o-mini` ಮಾದರಿಯನ್ನು ಹುಡುಕಿ, ಆಯ್ಕೆ ಮಾಡಿ ಮತ್ತು ದೃಢೀಕರಿಸಿ.
+## ಬಹು-ತಿರುವಿನ ಸಂಭಾಷಣೆಯನ್ನು ಪರೀಕ್ಷಿಸಿ
 
-    > **ಗಮನಿಸಿ**: TPM ಕಡಿಮೆ ಮಾಡುವುದು ನಿಮ್ಮ ಉಪಯೋಗಿಸುತ್ತಿರುವ ಸಬ್ಸ್ಕ್ರಿಪ್ಷನ್‌ನ ಉದ್ಯಮವನ್ನು ಹೆಚ್ಚು ಬಳಸುವುದನ್ನು ತಪ್ಪಿಸುತ್ತದೆ.
+1. ಹೀಗೆ ಕೇಳಿ: `What time does Northstar 204 depart?`
+2. ಮುಂದಿನ ಪ್ರಶ್ನೆ ಕೇಳಿ: `Which cities does it connect?`
+3. ಕಾಲ್ಪನಿಕ ಸೂಚನೆಗಳ ಆಧಾರದ ಮೇಲೆ ಏಜೆಂಟ್ ಉತ್ತರಿಸುತ್ತಿದೆಯೇ ಮತ್ತು ಅದೇ ಸಂಭಾಷಣೆಯಲ್ಲಿ ಮುಂದಿನ ಪ್ರಶ್ನೆಯನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳುತ್ತಿದೆಯೇ ಎಂಬುದನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.
 
-    ![Model Deployed](../../../translated_images/kn/model-deployment.3749c53fb81e18fd.webp)
+ಏಜೆಂಟ್‌ಗೆ ನೈಜ-ಸಮಯದ ವಿಮಾನಯಾನ ಡೇಟಾ ಇಲ್ಲ. ಇದರ ಉತ್ತರಗಳು ಸೂಚನೆ-ಆಧಾರಿತ ಪ್ರಾಂಪ್ಟ್ ಏಜೆಂಟ್ ಹೇಗೆ ವರ್ತಿಸುತ್ತದೆ ಎಂಬುದನ್ನು ತೋರಿಸುತ್ತವೆ; ಅವು ಪ್ರಯಾಣದ ಮಾಹಿತಿಯಲ್ಲ.
 
-## ಏಜೆಂಟ್ ರಚಿಸಿ
+## Microsoft Copilot harness ಪೂರ್ವವೀಕ್ಷಣೆಯನ್ನು ಪ್ರಯತ್ನಿಸಿ
 
-ನೀವು ಈಗ ಮಾದರಿಯನ್ನು ನಿಯೋಜಿಸಿದ್ದೀರಿ, ನೀವು ಏಜೆಂಟ್ ರಚಿಸಬಹುದು. ಏಜೆಂಟ್ ಅನ್ನು ಬಳಕೆದಾರರೊಂದಿಗೆ ಸಂವಹನ ಮಾಡಲು ಬಳಸುವ ಸಂವಾದಾತ್ಮಕ AI ಮಾದರಿಯಾಗಿಯೇ ಪರಿಗಣಿಸಲಾಗುತ್ತದೆ.
+Microsoft Copilot harness ಎನ್ನುವುದು **ಹೊಸ ಪ್ರಾಂಪ್ಟ್ ಏಜೆಂಟ್**‌ಗಾಗಿ ಐಚ್ಛಿಕ ರನ್‌ಟೈಮ್ ಆಗಿದೆ, ಪ್ರತ್ಯೇಕ ಏಜೆಂಟ್ ಪ್ರಕಾರವಲ್ಲ. ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಇದನ್ನು ಪ್ರಯತ್ನಿಸಲು, ಮತ್ತೊಂದು ಪ್ರಾಂಪ್ಟ್ ಏಜೆಂಟ್ ರಚಿಸಿ ಮತ್ತು ರಚನೆಯ ಸಮಯದಲ್ಲಿ **Use the Microsoft Copilot harness** ಆಯ್ಕೆಮಾಡಿ. ಪ್ರಸ್ತುತ ಪೂರ್ವವೀಕ್ಷಣೆಯಲ್ಲಿ ಅಸ್ತಿತ್ವದಲ್ಲಿರುವ ಏಜೆಂಟ್ ಅನ್ನು ಈ ರನ್‌ಟೈಮ್‌ಗೆ ಬದಲಾಯಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.
 
-1. ನಿಮ್ಮ ಪ್ರಾಜೆಕ್ಟ್‌ನ ಎಡ ತಟದಲ್ಲಿ, **Build & Customize** ವಿಭಾಗದಲ್ಲಿ **Agents** ಪುಟವನ್ನು ಆಯ್ಕೆಮಾಡಿ.
-2. **+ Create agent** ಕ್ಲಿಕ್ ಮಾಡಿ ಹೊಸ ಏಜೆಂಟ್ ರಚಿಸಲು. **Agent Setup** ಸಂವಾದ ಪೆಟ್ಟಿಗೆಯಲ್ಲಿ:
-    - ಏಜೆಂಟ್ ಗೆ `FlightAgent` ಎಂಬ ಹೆಸರು ನೀಡಿ.
-    - ನೀವು ಮೊದಲು ರಚಿಸಿದ `gpt-4o-mini` ಮಾದರಿ ನಿಯೋಜನೆ ಆಯ್ಕೆಮಾಡಿ.
-    - ಏಜೆಂಟ್ ಅನುಸರಿಸುವ ಪ್ರಾಂಪ್ಟ್ ಪ್ರಕಾರ **Instructions** ಅನ್ನು ಸೆಟ್ ಮಾಡಿ. ಉದಾಹರಣೆಗೆ:
-    ```
-    You are FlightAgent, a virtual assistant specialized in handling flight-related queries. Your role includes assisting users with searching for flights, retrieving flight details, checking seat availability, and providing real-time flight status. Follow the instructions below to ensure clarity and effectiveness in your responses:
+ಪ್ರಾಜೆಕ್ಟ್ ಬೆಂಬಲಿತ ಪ್ರದೇಶದಲ್ಲಿರಬೇಕು ಮತ್ತು ತಾರ್ಕಿಕ ಸಾಮರ್ಥ್ಯ ಹಾಗೂ ಪರಿಕರ ಕರೆಗಳನ್ನು ಬೆಂಬಲಿಸುವ ಮಾದರಿಯನ್ನು ಹೊಂದಿರಬೇಕು. ಸೇವೆ ಮತ್ತು ಸಂಸ್ಥೆಯ ನೀತಿಗೆ ಒಳಪಟ್ಟು, ಪ್ರತ್ಯೇಕ ಕಾರ್ಯಸ್ಥಳದ ಪರಿಕರಗಳನ್ನು ಪೂರ್ವನಿಯೋಜಿತವಾಗಿ ಪೂರ್ವವೀಕ್ಷಣೆ ಸಕ್ರಿಯಗೊಳಿಸುತ್ತದೆ. ಕಾಲ್ಪನಿಕ ಡೇಟಾದೊಂದಿಗೆ ಪರೀಕ್ಷಿಸಿ, [Copilot harness ಮಾರ್ಗದರ್ಶಿ](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)ಯಲ್ಲಿನ ಪೂರ್ವವೀಕ್ಷಣೆಯ ಮಿತಿಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಉತ್ಪಾದನಾ ಕೆಲಸದ ಹೊರೆಗಳಿಗಾಗಿ ಈ ಪೂರ್ವವೀಕ್ಷಣೆಯನ್ನು ಬಳಸಬೇಡಿ.
 
-    ### Task Instructions:
-    1. **Recognizing Intent**:
-       - Identify the user's intent based on their request, focusing on one of the following categories:
-         - Searching for flights
-         - Retrieving flight details using a flight ID
-         - Checking seat availability for a specified flight
-         - Providing real-time flight status using a flight number
-       - If the intent is unclear, politely ask users to clarify or provide more details.
-        
-    2. **Processing Requests**:
-        - Depending on the identified intent, perform the required task:
-        - For flight searches: Request details such as origin, destination, departure date, and optionally return date.
-        - For flight details: Request a valid flight ID.
-        - For seat availability: Request the flight ID and date and validate inputs.
-        - For flight status: Request a valid flight number.
-        - Perform validations on provided data (e.g., formats of dates, flight numbers, or IDs). If the information is incomplete or invalid, return a friendly request for clarification.
+SDK ಮಾರ್ಗಕ್ಕಾಗಿ, ರನ್ ಮಾಡಬಹುದಾದ [ಪ್ರಾಂಪ್ಟ್-ಏಜೆಂಟ್ harness ಮಾದರಿ](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py) ನೋಡಿ. ಇದು ವಿಶಿಷ್ಟ ಹೆಸರಿನ ಏಜೆಂಟ್ ಅನ್ನು ರಚಿಸುತ್ತದೆ, ಏಜೆಂಟ್‌ಗೆ ಸೀಮಿತವಾದ Responses ಎಂಡ್‌ಪಾಯಿಂಟ್ ಮೂಲಕ ಅದನ್ನು ಆಹ್ವಾನಿಸುತ್ತದೆ ಮತ್ತು ಸಂಭಾಷಣೆ ಹಾಗೂ ಏಜೆಂಟ್ ಅನ್ನು ತೆಗೆದುಹಾಕುತ್ತದೆ.
 
-    3. **Generating Responses**:
-    - Use a tone that is friendly, concise, and supportive.
-    - Provide clear and actionable suggestions based on the output of each task.
-    - If no data is found or an error occurs, explain it to the user gently and offer alternative actions (e.g., refine search, try another query).
-    
-    ```
-> [!NOTE]
-> ವಿವರವಾದ ಪ್ರಾಂಪ್ಟ್ ಗಾಗಿ, ನೀವು [ಈ ರೆಪೊ](https://github.com/ShivamGoyal03/RoamMind) ಕುರಿತು ಹೆಚ್ಚಿನ ಮಾಹಿತಿಗಾಗಿ ನೋಡಬಹುದು.
+## ನಿಮ್ಮದೇ ಕೋಡ್ ಅಗತ್ಯವಿದ್ದಾಗ ಹೋಸ್ಟ್ ಮಾಡಿದ ಏಜೆಂಟ್ ಆಯ್ಕೆಮಾಡಿ
 
-> ಹೆಚ್ಚಿನ ಮಾಹಿತಿಗಾಗಿ, ನೀವು **Knowledge Base** ಮತ್ತು **Actions** ಸೇರಿಸಬಹುದು ಏಜೆಂಟ್ ಸಾಮರ್ಥ್ಯವನ್ನು ಸುಧಾರಿಸಲು ಮತ್ತು ಬಳಕೆದಾರರ ವಿನಂತಿಗಳ ಆಧಾರದ ಮೇಲೆ ಸ್ವಯಂಚಾಲಿತ ಕಾರ್ಯಗಳನ್ನು ನಿರ್ವಹಿಸಲು. ಈ ವ್ಯಾಯಾಮಕ್ಕೆ ಈ ಹಂತಗಳನ್ನು ಆಯ್ದುಕೊಳ್ಳಬಹುದು.
+ಹೋಸ್ಟ್ ಮಾಡಿದ ಏಜೆಂಟ್ ವಿಭಿನ್ನ ನಿಯೋಜನಾ ಮಾರ್ಗವಾಗಿದೆ: ನೀವು ಅಪ್ಲಿಕೇಶನ್ ಕೋಡ್ ಮತ್ತು ಫ್ರೇಮ್‌ವರ್ಕ್ ಒದಗಿಸುತ್ತೀರಿ, ಮತ್ತು Foundry ಫಲಿತಾಂಶದ ಸೇವೆಯನ್ನು ರನ್ ಮಾಡುತ್ತದೆ. ನಿಯೋಜನೆಗೆ ಹೆಚ್ಚುವರಿ ಪ್ರಾಜೆಕ್ಟ್ ಅನುಮತಿಗಳು ಮತ್ತು ಸೇವೆಯ ಸೆಟಪ್ ಅಗತ್ಯವಿದೆ; ಪ್ರಾಂಪ್ಟ್-ಏಜೆಂಟ್ ವ್ಯಾಖ್ಯಾನ ಅಥವಾ ಸ್ಥಳೀಯ `ResponsesHostServer` ಮಾತ್ರದಿಂದ ಕೋಡ್ ನಿಯೋಜನೆಯಾಗುವುದಿಲ್ಲ.
 
-![Agent Setup](../../../translated_images/kn/agent-setup.9bbb8755bf5df672.webp)
+ಪ್ರಸ್ತುತ [ಹೋಸ್ಟ್ ಮಾಡಿದ ಏಜೆಂಟ್ ತ್ವರಿತ ಪ್ರಾರಂಭ](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) ಮತ್ತು ಅದರ [Microsoft Agent Framework Responses ಮಾದರಿ](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic) ಅನ್ನು ಅನುಸರಿಸಿ. ಇದು ಪ್ರಾಜೆಕ್ಟ್ ಅನುಮತಿಗಳು, ಮಾದರಿ ಮತ್ತು ಟ್ರೇಸಿಂಗ್ ಪೂರ್ವಾಪೇಕ್ಷಿತಗಳು, ನಿಯೋಜನೆ, ಆಹ್ವಾನ ಮತ್ತು ಸ್ವಚ್ಛಗೊಳಿಸುವಿಕೆಯನ್ನು ದಾಖಲಿಸುತ್ತದೆ. ಸ್ಥಳೀಯ ಫ್ರೇಮ್‌ವರ್ಕ್ ಏಜೆಂಟ್‌ಗಳು ಮತ್ತು ನಿಯೋಜಿಸಲಾದ ಏಜೆಂಟ್‌ಗಳ ನಡುವಿನ ವ್ಯತ್ಯಾಸಕ್ಕಾಗಿ, [ಪಾಠ 16](../16-deploying-scalable-agents/README.md) ನೋಡಿ.
 
-3. ಹೊಸ ಬಹು-AI ಏಜೆಂಟ್ ಸೃಷ್ಟಿಸಲು, **New Agent** ಕ್ಲಿಕ್ ಮಾಡಿ. ಹೊಸ ಏಜೆಂಟ್ ನಂತರ Agents ಪುಟದಲ್ಲಿ ತೋರಿಸಲಾಗುತ್ತದೆ.
+## ಸ್ವಚ್ಛಗೊಳಿಸಿ
 
-## ಏಜೆಂಟ್ ಪರೀಕ್ಷಿಸಿ
+ನೀವು ರಚಿಸಿದ ಡೆಮೊ ಏಜೆಂಟ್ ಇನ್ನು ಮುಂದೆ ಅಗತ್ಯವಿಲ್ಲದಿದ್ದರೆ ಅದನ್ನು ಮಾತ್ರ ಅಳಿಸಿ. ಇತರ ಪಾಠಗಳು ಅಥವಾ ಕಲಿಯುವವರು ಬಳಸುತ್ತಿದ್ದರೆ ಹಂಚಿಕೊಂಡ ಪ್ರಾಜೆಕ್ಟ್ ಮತ್ತು ಮಾದರಿ ನಿಯೋಜನೆಯನ್ನು ಉಳಿಸಿಕೊಳ್ಳಿ. SDK harness ಮಾದರಿಯು ತಾನು ರಚಿಸಿದ ಆವೃತ್ತಿ ಮತ್ತು ಸಂಭಾಷಣೆಯನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ತೆಗೆದುಹಾಕುತ್ತದೆ.
 
-ಏಜೆಂಟ್ ರಚಿಸಿದ ಮೇಲೆ, ನೀವು ಅದನ್ನು Microsoft Foundry ಪೋರ್ಟಲ್ ಪ್ಲೇಗ್ರೌಂಡ್‌ನಲ್ಲಿ ಬಳಕೆದಾರರ ಪ್ರಶ್ನೆಗಳಿಗೆ ಹೇಗೆ ಪ್ರತಿಕ್ರಿಯಿಸುತ್ತಿರುವುದನ್ನು ಪರೀಕ್ಷಿಸಬಹುದು.
+## ಹೆಚ್ಚಿನ ಓದಿಗಾಗಿ
 
-1. ನಿಮ್ಮ ಏಜೆಂಟ್ ಗೆ **Setup** ಪ್ಯಾನೆಲ್ ಮೇಲೆ, **Try in playground** ಆಯ್ಕೆಮಾಡಿ.
-2. **Playground** ಪ್ಯಾನೆಲ್‌ನಲ್ಲಿ, ಚಾಟ್ ವಿಂಡೋದಲ್ಲಿ ಪ್ರಶ್ನೆಗಳನ್ನು ಟೈಪ್ ಮಾಡಿ ಏಜೆಂಟ್ ಜೊತೆ ಸಂವಹನ ಮಾಡಬಹುದು. ಉದಾಹರಣೆಗೆ, ನೀವು ಏಜೆಂಟ್‌ಗೆ ಸಿಯಾಟಲ್ ನಿಂದ ನ್ಯೂಯಾರ್ಕ್ ಗೆ 28 ರಂದು ವಿಮಾನಗಳನ್ನು ಹುಡುಕಲು ಕೇಳಬಹುದು.
-
-    > **ಗಮನಿಸಿ**: ಈ ವ್ಯಾಯಾಮದಲ್ಲಿ ಯಾವುದೇ ನೈಜ ಸಮಯದ ಡೇಟಾ ಬಳಸಲಾಗುತ್ತಿಲ್ಲ ಆದ್ದರಿಂದ ಪ್ರತ್ಯುತ್ತರಗಳು ನಿಖರವಾಗಿರದಿರಬಹುದು. ಈ ಪರೀಕ್ಷೆಯ ಉದ್ದೇಶ ಎಂಜನ್ ಬಳಕೆದಾರನ ಪ್ರಶ್ನೆಗಳನ್ನು ಅರಿತು, ನೀಡಿದ ಸೂಚನೆಗಳ ಮೇಲೆ ಪ್ರತಿಕ್ರಿಯಿಸುವ ಸಾಮರ್ಥ್ಯವನ್ನು ಪರೀಕ್ಷಿಸುವುದಾಗಿದೆ.
-
-    ![Agent Playground](../../../translated_images/kn/agent-playground.dc146586de715010.webp)
-
-3. ಏಜೆಂಟ್ ಅನ್ನು ಪರೀಕ್ಷಿಸಿದ ನಂತರ, ನೀವು ಅದನ್ನು ಹೆಚ್ಚು ಉದ್ದೇಶಗಳು, ತರಬೇತಿ ಡೇಟಾ ಮತ್ತು ಕ್ರಿಯೆಗಳೊಂದಿಗೆ ಮತ್ತಷ್ಟು ಕಸ್ಟಮೈಸ್ ಮಾಡಬಹುದು.
-
-## ಸಂಪನ್ಮೂಲಗಳನ್ನು ಸ್ವಚ್ಛಗೊಳಿಸಿ
-
-ನೀವು ಏಜೆಂಟ್ ಪರೀಕ್ಷೆಯನ್ನು ಮುಗಿಸಿದಾಗ, ಹೆಚ್ಚುವರಿ ವೆಚ್ಚಗಳು ಬರುವುದನ್ನು ತಪ್ಪಿಸಲು ಅದನ್ನು ಅಳಿಸಬಹುದು.
-1. [ಅಜೂರ್ ಪೋರ್ಟಲ್](https://portal.azure.com) ತೆರೆಯಿರಿ ಮತ್ತು ಈ ವ್ಯಾಯಾಮಕ್ಕೆ ಬಳಸಿದ ಹಬ್ ಸಂಪನ್ಮೂಲಗಳಿರುವ resource group ವಿಷಯವನ್ನು ವೀಕ್ಷಿಸಿ.
-2. ಟೂಲ್‌ಬಾರ್‌ನಲ್ಲಿ **Delete resource group** ಆಯ್ಕೆಮಾಡಿ.
-3. resource group ಹೆಸರನ್ನು ನಮೂದಿಸಿ ಮತ್ತು ಅದನ್ನು ಅಳಿಸಲು ದೃಢೀಕರಿಸಿ.
-
-## ಸಂಪನ್ಮೂಲಗಳು
-
-- [Microsoft Foundry ಡಾಕ್ಯುಮೆಂಟೇಶನ್](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst)
-- [Microsoft Foundry ಪೋರ್ಟಲ್](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst)
-- [Azure AI Studio ನೊಂದಿಗೆ ಪ್ರಾರಂಭಿಸುವುದು](https://techcommunity.microsoft.com/blog/educatordeveloperblog/getting-started-with-azure-ai-studio/4095602?WT.mc_id=academic-105485-koreyst)
-- [ಅಜೂರ್‌ನಲ್ಲಿ AI ಏಜೆಂಟ್ ಆಧಾರಗಳು](https://learn.microsoft.com/en-us/training/modules/ai-agent-fundamentals/?WT.mc_id=academic-105485-koreyst)
-- [Azure AI Discord](https://aka.ms/AzureAI/Discord)
+- [ಪ್ರಾಂಪ್ಟ್ ಏಜೆಂಟ್ ರಚಿಸಿ](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
+- [Microsoft Foundry ನಲ್ಲಿನ ಪ್ರಾಂಪ್ಟ್ ಏಜೆಂಟ್‌ಗಳು](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
+- [ಪ್ರಾಂಪ್ಟ್ ಏಜೆಂಟ್‌ಗಳೊಂದಿಗೆ Microsoft Copilot harness ಬಳಸಿ (ಪೂರ್ವವೀಕ್ಷಣೆ)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [ಹೋಸ್ಟ್ ಮಾಡಿದ ಏಜೆಂಟ್ ನಿಯೋಜಿಸಿ](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
+- [Foundry ಪಾತ್ರ-ಆಧಾರಿತ ಪ್ರವೇಶ ನಿಯಂತ್ರಣ](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ತ್ಯಾಜ್ಯಕ್ಕಾಗಿ**:  
-ಈ ದಸ್ತಾವೇಜು AI ಭಾಷಾಂತರ ಸೇವೆ [Co-op Translator](https://github.com/Azure/co-op-translator) ಬಳಸಿ ಭಾಷಾಂತರಿಸಲಾಗಿದೆ. ನಾವು ಸರಿಯಾಗಿರುವ ಬಗ್ಗೆ ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೂ, ಸ್ವಯಂක්‍රීಯ ಭಾಷಾಂತರಗಳಲ್ಲಿ ದೋಷಗಳು ಅಥವಾ ತಪ್ಪಿದ ಮಾಹಿತಿಗಳು ಇರಬಹುದು ಎಂದು ದಯವಿಟ್ಟು ತಿಳಿಯಿರಿ. ಮೂಲ ಭಾಷೆಯಲ್ಲಿ ಇರುವ ಮೂಲ ದಸ್ತಾವೇಜನ್ನು ಅಧಿಕೃತ ಮೂಲ ಎಂದು ಪರಿಗಣಿಸಬೇಕು. ಪ್ರಮುಖ ಮಾಹಿತಿಗಾಗಿ, ವೃತ್ತಿಪರ ಮಾನವ ಭಾಷಾಂತರವನ್ನು ಶಿಫಾರಸು ಮಾಡಲಾಗುತ್ತದೆ. ಈ ಭಾಷಾಂತರಣ ಬಳಕೆಯಿಂದ ಸಂಭವಿಸುವ ಯಾವುದೇ ತಪ್ಪು ಅರ್ಥಗರ್ಭಿತತೆಗಳು ಅಥವಾ ದುರುಪಯೋಗಗಳಿಗೆ ನಾವು ಜವಾಬ್ದಾರರಾಗುವುದಿಲ್ಲ.
+**ಅಸ್ವೀಕಾರ**:
+ಈ ದಸ್ತಾವೇಜು AI ಅನುವಾದ ಸೇವೆ [Co-op Translator](https://github.com/Azure/co-op-translator) ಬಳಸಿ ಅನುವಾದಿಸಲಾಗಿದೆ. ನಾವು ನಿಖರತೆಯನ್ನು ಸಾಧಿಸಲು ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೂ, ದಯವಿಟ್ಟು ಗಮನಿಸಿ, ಸ್ವಯಂಚಾಲಿತ ಅನುವಾದಗಳಲ್ಲಿ ದೋಷಗಳು ಅಥವಾ ಅಸಡ್ಡೆಗಳು ಇರಬಹುದು. ಮೂಲ ಭಾಷೆಯಲ್ಲಿರುವ ಮೂಲ ದಸ್ತಾವೇಜು ಪ್ರಾಮಾಣಿಕ ಮೂಲವೆಂದು ಪರಿಗಣಿಸಬೇಕು. ಪ್ರಮುಖ ಮಾಹಿತಿಗಾಗಿ, ವೃತ್ತಿಪರ ಮಾನವ ಅನುವಾದವನ್ನು ಶಿಫಾರಸು ಮಾಡಲಾಗುತ್ತದೆ. ಈ ಅನುವಾದವನ್ನು ಬಳಸುವ ಮೂಲಕ ಉಂಟಾಗುವ ಯಾವುದೇ ತಪ್ಪು ಅರ್ಥಗಳ ಅಥವಾ ತಪ್ಪು ವ್ಯಾಖ್ಯಾನಗಳ ಬಗ್ಗೆ ನಾವು ಹೊಣೆಗಾರರಲ್ಲ.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

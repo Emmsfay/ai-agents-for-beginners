@@ -1,36 +1,43 @@
-# 🤝 Systemy Przepływu Pracy Wieloagentowej dla Przedsiębiorstw (.NET)
+# 🤝 Korporacyjne systemy przepływów pracy z wieloma agentami (.NET)
 
-## 📋 Cele Nauki
+## 📋 Cele nauki
 
-Ten notebook pokazuje, jak budować zaawansowane systemy wieloagentowe na poziomie przedsiębiorstwa, korzystając z Microsoft Agent Framework w .NET z modelami GitHub. Nauczysz się koordynować pracę wielu wyspecjalizowanych agentów w ramach zorganizowanych przepływów pracy, wykorzystując funkcje .NET dla rozwiązań gotowych do produkcji.
+Ten notatnik pokazuje, jak tworzyć zaawansowane, korporacyjne systemy z wieloma agentami przy użyciu Microsoft Agent Framework w .NET z Microsoft Foundry (Responses API). Nauczysz się koordynować współpracę wielu wyspecjalizowanych agentów za pomocą uporządkowanych przepływów pracy, wykorzystując korporacyjne funkcje platformy .NET do tworzenia rozwiązań gotowych do wdrożenia produkcyjnego.
 
-**Funkcje Wieloagentowe dla Przedsiębiorstw, które Zbudujesz:**
-- 👥 **Współpraca Agentów**: Koordynacja agentów z walidacją w czasie kompilacji
-- 🔄 **Orkiestracja Przepływu Pracy**: Deklaratywne definiowanie przepływów pracy z wykorzystaniem asynchronicznych wzorców .NET
-- 🎭 **Specjalizacja Ról**: Silnie typowane osobowości agentów i ich domeny ekspertyzy
-- 🏢 **Integracja Przedsiębiorstw**: Wzorce gotowe do produkcji z monitorowaniem i obsługą błędów
+**Możliwości systemu z wieloma agentami, które utworzysz:**
+- 👥 **Współpraca agentów**: Koordynacja agentów z bezpiecznym typowaniem i walidacją podczas kompilacji
+- 🔄 **Orkiestracja przepływów pracy**: Deklaratywne definiowanie przepływów pracy z użyciem asynchronicznych wzorców .NET
+- 🎭 **Specjalizacja ról**: Osobowości i obszary specjalizacji agentów o silnych typach
+- 🏢 **Integracja korporacyjna**: Wzorce gotowe do wdrożenia produkcyjnego z monitorowaniem i obsługą błędów
 
-## ⚙️ Wymagania Wstępne i Konfiguracja
+## ⚙️ Wymagania wstępne i konfiguracja
 
-**Środowisko Programistyczne:**
-- .NET 9.0 SDK lub nowszy
-- Visual Studio 2022 lub VS Code z rozszerzeniem C#
-- Subskrypcja Azure (dla trwałych agentów)
+Agenci w tym przykładzie działają w procesie. Wywołują projektowe Responses API w celu wnioskowania modelu; nie są zarejestrowanymi wersjami agentów w Foundry. Przypięte pakiety SDK oznaczają niektóre typy Responses i narzędzi jako eksperymentalne; przykłady jawnie włączają te diagnostyczne komunikaty.
 
-**Wymagane Pakiety NuGet:**
+**Środowisko programistyczne:**
+- SDK .NET 10 lub nowsze
+- Visual Studio z obsługą .NET 10 lub VS Code z rozszerzeniem C#
+- Projekt Microsoft Foundry z wdrożeniem modelu obsługującym Responses; zaloguj się za pomocą `az login`
+
+**Wymagane pakiety NuGet:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="9.9.0" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.4" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="Microsoft.Extensions.AI" Version="9.8.0" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="9.9.0-preview.1.25458.4" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-## Przykład Kodów
+**Konfiguracja środowiska** (zmienne powłoki lub nieśledzony plik `.env`):
 
-Kompletny kod dla tej lekcji znajduje się w załączonym pliku C#: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+```
+
+## Przykładowy kod
+
+Kompletny, działający kod do tej lekcji znajduje się w dołączonym pliku C#: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
 
 Aby uruchomić przykład:
 
@@ -42,37 +49,37 @@ chmod +x 08-dotnet-agent-framework.cs
 ./08-dotnet-agent-framework.cs
 ```
 
-Lub korzystając z .NET CLI:
+Lub za pomocą interfejsu wiersza poleceń .NET:
 
 ```bash
 dotnet run 08-dotnet-agent-framework.cs
 ```
 
-## Co Pokazuje Ten Przykład
+## Co demonstruje ten przykład
 
-Ten system przepływu pracy wieloagentowej tworzy usługę rekomendacji podróży hotelowych z dwoma wyspecjalizowanymi agentami:
+Ten system przepływów pracy z wieloma agentami tworzy usługę rekomendacji podróży z hotelem, która korzysta z dwóch wyspecjalizowanych agentów:
 
-1. **Agent Recepcji**: Agent podróży, który dostarcza rekomendacje dotyczące aktywności i lokalizacji
-2. **Agent Konsjerża**: Przegląda rekomendacje, aby zapewnić autentyczne, nieturystyczne doświadczenia
+1. **Agent FrontDesk**: Agent podróży, który poleca atrakcje i miejsca
+2. **Agent Concierge**: Weryfikuje rekomendacje, aby zapewnić autentyczne doświadczenia, które nie są typowo turystyczne
 
-Agenci współpracują w przepływie pracy, gdzie:
-- Agent Recepcji otrzymuje początkowe zapytanie dotyczące podróży
-- Agent Konsjerża przegląda i udoskonala rekomendację
-- Przepływ pracy przesyła odpowiedzi w czasie rzeczywistym
+Agenci współpracują w ramach przepływu pracy, w którym:
+- Agent FrontDesk otrzymuje początkową prośbę dotyczącą podróży
+- Agent Concierge weryfikuje i udoskonala rekomendację
+- Przepływ pracy przesyła odpowiedzi strumieniowo w czasie rzeczywistym
 
-## Kluczowe Koncepcje
+## Kluczowe pojęcia
 
-### Koordynacja Agentów
-Przykład pokazuje koordynację agentów z walidacją w czasie kompilacji, korzystając z Microsoft Agent Framework.
+### Koordynacja agentów
+Przykład pokazuje koordynację agentów z bezpiecznym typowaniem przy użyciu Microsoft Agent Framework i walidacji podczas kompilacji.
 
-### Orkiestracja Przepływu Pracy
-Wykorzystuje deklaratywne definiowanie przepływów pracy z asynchronicznymi wzorcami .NET, aby połączyć wielu agentów w jednym pipeline.
+### Orkiestracja przepływów pracy
+Wykorzystuje deklaratywne definiowanie przepływów pracy z użyciem asynchronicznych wzorców .NET do łączenia wielu agentów w potok.
 
-### Strumieniowanie Odpowiedzi
-Implementuje strumieniowanie odpowiedzi agentów w czasie rzeczywistym, korzystając z asynchronicznych enumeratorów i architektury opartej na zdarzeniach.
+### Odpowiedzi strumieniowe
+Implementuje przesyłanie strumieniowe odpowiedzi agentów w czasie rzeczywistym za pomocą asynchronicznych enumerowalnych kolekcji i architektury sterowanej zdarzeniami.
 
-### Integracja Przedsiębiorstw
-Pokazuje wzorce gotowe do produkcji, w tym:
+### Integracja korporacyjna
+Pokazuje wzorce gotowe do wdrożenia produkcyjnego, w tym:
 - Konfigurację zmiennych środowiskowych
 - Bezpieczne zarządzanie poświadczeniami
 - Obsługę błędów
@@ -80,5 +87,7 @@ Pokazuje wzorce gotowe do produkcji, w tym:
 
 ---
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż staramy się zapewnić dokładność, należy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji krytycznych zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

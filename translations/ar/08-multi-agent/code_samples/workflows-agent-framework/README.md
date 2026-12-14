@@ -1,61 +1,65 @@
-# بناء تطبيقات متعددة الوكلاء باستخدام إطار عمل Microsoft Agent Workflow
+# بناء تطبيقات متعددة الوكلاء باستخدام سير عمل Microsoft Agent Framework
 
-هذا الدليل سيرشدك لفهم وبناء تطبيقات متعددة الوكلاء باستخدام إطار عمل Microsoft Agent. سنستكشف المفاهيم الأساسية لأنظمة الوكلاء المتعددة، ونغوص في بنية مكون Workflow الخاص بالإطار، ونستعرض أمثلة عملية باستخدام Python و .NET لأنماط سير العمل المختلفة.
+سيرشدك هذا البرنامج التعليمي إلى فهم التطبيقات متعددة الوكلاء وبنائها باستخدام Microsoft Agent Framework. سنستكشف المفاهيم الأساسية للأنظمة متعددة الوكلاء، ونتعمق في بنية مكوّن Workflow في إطار العمل، ونتناول أمثلة عملية في كل من Python و.NET لأنماط سير العمل المختلفة.
 
-## 1. فهم أنظمة الوكلاء المتعددة
+### متطلبات Microsoft Foundry الأساسية لسير العمل الشرطي
 
-الوكيل الذكي هو نظام يتجاوز قدرات نموذج اللغة الكبير (LLM) التقليدي. يمكنه إدراك بيئته، واتخاذ القرارات، وتنفيذ الإجراءات لتحقيق أهداف محددة. نظام الوكلاء المتعددة يتضمن عدة وكلاء يتعاونون لحل مشكلة قد تكون صعبة أو مستحيلة على وكيل واحد التعامل معها بمفرده.
+يتطلب سير العمل الشرطي في الدرس 8 مشروع Foundry يتضمن عملية نشر تدعم Responses API والإخراج المنظم والأدوات المضمّنة في العينة. كما يتطلب مورد **Grounding with Bing Search** مدفوعًا ومتصلًا بالمشروع. يجب أن تتمتع الهوية التي سجلت الدخول بها بدور **Foundry User** في المشروع وبإذن استخدام اتصال Bing. اطلب من مسؤول المشروع الذي لديه دور **Foundry Project Manager** إنشاء الاتصال أو تغييره. اتبع [إعداد الدورة التدريبية](../../../00-course-setup/README.md) لإعداد تسجيل الدخول إلى Azure والاتصال.
 
-### سيناريوهات التطبيقات الشائعة
+## 1\. فهم الأنظمة متعددة الوكلاء
 
-  * **حل المشكلات المعقدة**: تقسيم مهمة كبيرة (مثل تخطيط حدث على مستوى الشركة) إلى مهام فرعية يتم التعامل معها بواسطة وكلاء متخصصين (مثل وكيل الميزانية، وكيل اللوجستيات، وكيل التسويق).
-  * **المساعدات الافتراضية**: وكيل مساعد رئيسي يقوم بتفويض مهام مثل الجدولة، البحث، والحجز إلى وكلاء متخصصين آخرين.
-  * **إنشاء المحتوى الآلي**: سير عمل حيث يقوم وكيل بكتابة المحتوى، وآخر بمراجعته للتأكد من دقته ونبرته، وثالث بنشره.
+وكيل الذكاء الاصطناعي هو نظام يتجاوز قدرات نموذج اللغة الكبير (LLM) القياسي. يمكنه إدراك بيئته واتخاذ القرارات والإجراءات لتحقيق أهداف محددة. يتضمن النظام متعدد الوكلاء عدة وكلاء يتعاونون لحل مشكلة يصعب على وكيل واحد التعامل معها بمفرده أو يستحيل عليه ذلك.
 
-### أنماط الوكلاء المتعددة
+### سيناريوهات التطبيق الشائعة
 
-يمكن تنظيم أنظمة الوكلاء المتعددة في عدة أنماط تحدد كيفية تفاعلهم:
+  * **حل المشكلات المعقدة**: تقسيم مهمة كبيرة (مثل التخطيط لفعالية على مستوى الشركة) إلى مهام فرعية أصغر تتولاها وكلاء متخصصون (مثل وكيل للميزانية، ووكيل للخدمات اللوجستية، ووكيل للتسويق).
+  * **المساعدون الافتراضيون**: وكيل مساعد أساسي يفوض مهامًا مثل الجدولة والبحث والحجز إلى وكلاء متخصصين آخرين.
+  * **إنشاء المحتوى آليًا**: سير عمل يصوغ فيه أحد الوكلاء المحتوى، ويراجعه وكيل آخر للتحقق من الدقة والنبرة، ثم ينشره وكيل ثالث.
 
-  * **تتابعي**: يعمل الوكلاء بترتيب محدد مسبقًا، مثل خط التجميع. يصبح ناتج وكيل واحد مدخلًا للوكيل التالي.
-  * **متزامن**: يعمل الوكلاء بالتوازي على أجزاء مختلفة من المهمة، ويتم تجميع نتائجهم في النهاية.
-  * **شرطي**: يتبع سير العمل مسارات مختلفة بناءً على ناتج وكيل معين، مشابه لبيان if-then-else.
+### أنماط الأنظمة متعددة الوكلاء
 
-## 2. بنية Workflow في إطار عمل Microsoft Agent
+يمكن تنظيم الأنظمة متعددة الوكلاء وفق عدة أنماط تحدد طريقة تفاعلها:
 
-نظام سير العمل في إطار العمل هو محرك تنسيق متقدم مصمم لإدارة التفاعلات المعقدة بين الوكلاء المتعددين. يعتمد على بنية قائمة على الرسوم البيانية تستخدم [نموذج تنفيذ Pregel](https://kowshik.github.io/JPregel/pregel_paper.pdf)، حيث تتم المعالجة في خطوات متزامنة تُعرف باسم "supersteps".
+  * **تسلسلي**: يعمل الوكلاء بترتيب محدد مسبقًا، مثل خط التجميع. يصبح ناتج أحد الوكلاء مدخلًا للوكيل التالي.
+  * **متزامن**: يعمل الوكلاء بالتوازي على أجزاء مختلفة من المهمة، ثم تُجمع نتائجهم في النهاية.
+  * **شرطي**: يتبع سير العمل مسارات مختلفة استنادًا إلى ناتج أحد الوكلاء، على غرار عبارة if-then-else.
 
-### المكونات الأساسية
+## 2\. بنية سير العمل في Microsoft Agent Framework
+
+نظام سير العمل في Agent Framework هو محرك تنسيق متقدم مصمم لإدارة التفاعلات المعقدة بين عدة وكلاء. وهو مبني على بنية قائمة على الرسم البياني تستخدم [نموذج تنفيذ بأسلوب Pregel](https://kowshik.github.io/JPregel/pregel_paper.pdf)، حيث تتم المعالجة ضمن خطوات متزامنة تُسمى «الخطوات الفائقة».
+
+### المكوّنات الأساسية
 
 تتكون البنية من ثلاثة أجزاء رئيسية:
 
-1. **المنفذون**: هم وحدات المعالجة الأساسية. في أمثلتنا، يعتبر `Agent` نوعًا من المنفذين. يمكن لكل منفذ أن يحتوي على عدة معالجات رسائل يتم استدعاؤها تلقائيًا بناءً على نوع الرسالة المستلمة.
-2. **الحواف**: تحدد المسار الذي تسلكه الرسائل بين المنفذين. يمكن أن تحتوي الحواف على شروط، مما يسمح بتوجيه ديناميكي للمعلومات عبر الرسم البياني لسير العمل.
-3. **سير العمل**: هذا المكون ينظم العملية بأكملها، ويدير المنفذين، والحواف، وتدفق التنفيذ العام. يضمن معالجة الرسائل بالترتيب الصحيح ويبث الأحداث للمراقبة.
+1.  **المنفذات**: هذه هي وحدات المعالجة الأساسية. في أمثلتنا، يُعد `Agent` نوعًا من المنفذات. يمكن أن يكون لكل منفذ عدة معالجات للرسائل تُستدعى تلقائيًا استنادًا إلى نوع الرسالة المستلمة.
+2.  **الحواف**: تحدد هذه المسار الذي تسلكه الرسائل بين المنفذات. يمكن أن تتضمن الحواف شروطًا، مما يسمح بالتوجيه الديناميكي للمعلومات عبر الرسم البياني لسير العمل.
+3.  **سير العمل**: ينسق هذا المكوّن العملية بأكملها، ويدير المنفذات والحواف والتدفق العام للتنفيذ. ويضمن معالجة الرسائل بالترتيب الصحيح، كما يبث الأحداث لمراقبة سير العمل.
 
-*رسم بياني يوضح المكونات الأساسية لنظام سير العمل.*
+*رسم تخطيطي يوضح المكوّنات الأساسية لنظام سير العمل.*
 
-تتيح هذه البنية إنشاء تطبيقات قوية وقابلة للتوسع باستخدام أنماط أساسية مثل السلاسل التتابعية، التوزيع والتجميع للمعالجة المتوازية، ومنطق التبديل للحالات الشرطية.
+تتيح هذه البنية إنشاء تطبيقات متينة وقابلة للتوسع باستخدام أنماط أساسية مثل السلاسل التسلسلية، والتوزيع والتجميع للمعالجة المتوازية، ومنطق switch-case للتدفقات الشرطية.
 
-## 3. أمثلة عملية وتحليل الكود
+## 3\. أمثلة عملية وتحليل الشيفرة البرمجية
 
-الآن، دعونا نستكشف كيفية تنفيذ أنماط سير العمل المختلفة باستخدام الإطار. سنستعرض أمثلة الكود لكل من Python و .NET لكل نمط.
+لنستكشف الآن كيفية تنفيذ أنماط سير العمل المختلفة باستخدام إطار العمل. سنتناول شيفرات Python و.NET لكل مثال.
 
-### الحالة 1: سير عمل تتابعي بسيط
+### الحالة 1: سير عمل تسلسلي أساسي
 
-هذا هو النمط الأبسط، حيث يتم تمرير ناتج وكيل مباشرة إلى وكيل آخر. السيناريو الخاص بنا يتضمن وكيل `FrontDesk` للفندق الذي يقدم توصية سفر، والتي يتم مراجعتها بعد ذلك بواسطة وكيل `Concierge`.
+هذا أبسط الأنماط، حيث يُمرر ناتج أحد الوكلاء مباشرةً إلى وكيل آخر. يتضمن السيناريو وكيل `FrontDesk` في فندق يقدم توصية سفر، ثم يراجعها وكيل `Concierge`.
 
-*رسم بياني لسير العمل الأساسي FrontDesk -> Concierge.*
+*رسم تخطيطي لسير العمل الأساسي FrontDesk -\> Concierge.*
 
 #### خلفية السيناريو
 
-يسأل مسافر عن توصية في باريس.
+يطلب مسافر توصية في باريس.
 
-1. يقدم وكيل `FrontDesk`، المصمم للإيجاز، اقتراحًا بزيارة متحف اللوفر.
-2. يتلقى وكيل `Concierge`، الذي يفضل التجارب الأصيلة، هذا الاقتراح. يقوم بمراجعة التوصية ويقدم ملاحظات، مقترحًا بديلاً أكثر محلية وأقل سياحية.
+1.  يقترح وكيل `FrontDesk`، المصمم للإيجاز، زيارة متحف اللوفر.
+2.  يتلقى وكيل `Concierge`، الذي يعطي الأولوية للتجارب الأصيلة، هذا الاقتراح. ويراجع التوصية ويقدم ملاحظاته، مقترحًا بديلًا محليًا أكثر وأقل استقطابًا للسياح.
 
 #### تحليل تنفيذ Python
 
-في مثال Python، نقوم أولاً بتعريف وإنشاء الوكيلين، كل منهما بتعليمات محددة.
+في مثال Python، نعرّف الوكيلين وننشئهما أولًا، مع تعليمات محددة لكل منهما.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
@@ -63,7 +67,7 @@
 # Define agent roles and instructions
 REVIEWER_NAME = "Concierge"
 REVIEWER_INSTRUCTIONS = """
-    You are an are hotel concierge who has opinions about providing the most local and authentic experiences for travelers...
+    You are a hotel concierge who has opinions about providing the most local and authentic experiences for travelers...
     """
 
 FRONTDESK_NAME = "FrontDesk"
@@ -72,62 +76,63 @@ FRONTDESK_INSTRUCTIONS = """
     """
 
 # Create agent instances
-reviewer_agent = chat_client.create_agent(
+reviewer_agent = chat_client.as_agent(
     instructions=(REVIEWER_INSTRUCTIONS),
     name=REVIEWER_NAME,
 )
 
-front_desk_agent = chat_client.create_agent(
+front_desk_agent = chat_client.as_agent(
     instructions=(FRONTDESK_INSTRUCTIONS),
     name=FRONTDESK_NAME,
 )
 ```
 
-بعد ذلك، يتم استخدام `WorkflowBuilder` لبناء الرسم البياني. يتم تعيين `front_desk_agent` كنقطة البداية، ويتم إنشاء حافة لربط ناتجه بـ `reviewer_agent`.
+بعد ذلك، يُستخدم `WorkflowBuilder` لإنشاء الرسم البياني. ويُعيّن `front_desk_agent` كنقطة البداية، كما تُنشأ حافة لربط ناتجه بـ `reviewer_agent`.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
-workflow = WorkflowBuilder().set_start_executor(front_desk_agent).add_edge(front_desk_agent, reviewer_agent).build()
+workflow = WorkflowBuilder(start_executor=front_desk_agent).add_edge(front_desk_agent, reviewer_agent).build()
 ```
 
-أخيرًا، يتم تنفيذ سير العمل مع المطالبة الأولية للمستخدم.
+أخيرًا، يُنفذ سير العمل باستخدام مطالبة المستخدم الأولية.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
 result =''
-# The run_stream method executes the workflow and streams events.
-async for event in workflow.run_stream('I would like to go to Paris.'):
-    if isinstance(event, WorkflowEvent):
-        result += str(event.data)
+# run executes the workflow; get_outputs() returns the output executor's result.
+events = await workflow.run('I would like to go to Paris.')
+outputs = events.get_outputs()
+result = outputs[0].text if outputs else ''
 ```
 
-#### تحليل تنفيذ .NET (C#)
+#### تحليل تنفيذ .NET (C\#)
 
-يتبع تنفيذ .NET منطقًا مشابهًا جدًا. أولاً، يتم تعريف الثوابت لأسماء الوكلاء وتعليماتهم.
+يتبع تنفيذ .NET منطقًا مشابهًا جدًا. أولًا، تُعرّف ثوابت لأسماء الوكلاء وتعليماتهم.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
 
 const string ReviewerAgentName = "Concierge";
 const string ReviewerAgentInstructions = @"
-    You are an are hotel concierge who has opinions about providing the most local and authentic experiences for travelers...";
+    You are a hotel concierge who has opinions about providing the most local and authentic experiences for travelers...";
 
 const string FrontDeskAgentName = "FrontDesk";
-const string FrontDeskAgentInstructions = @"""
+const string FrontDeskAgentInstructions = @"
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...";
 ```
 
-يتم إنشاء الوكلاء باستخدام `OpenAIClient`، ثم يقوم `WorkflowBuilder` بتحديد التدفق التتابعي عن طريق إضافة حافة من `frontDeskAgent` إلى `reviewerAgent`.
+تشترك وكلاء .NET في عميل Responses يستند إلى نموذج من مشروع Microsoft Foundry. يوجه `WorkflowBuilder` توصية مكتب الاستقبال إلى المراجع.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
 
 // Create AIAgent instances
-AIAgent reviewerAgent = openAIClient.GetChatClient(github_model_id).CreateAIAgent(
+var chatClient = project.ProjectOpenAIClient.GetProjectResponsesClientForModel(deployment).AsIChatClient(deployment);
+AIAgent reviewerAgent = chatClient.AsAIAgent(
     name:ReviewerAgentName,instructions:ReviewerAgentInstructions);
-AIAgent frontDeskAgent  = openAIClient.GetChatClient(github_model_id).CreateAIAgent(
+AIAgent frontDeskAgent = chatClient.AsAIAgent(
     name:FrontDeskAgentName,instructions:FrontDeskAgentInstructions);
 
 // Build the workflow
@@ -136,39 +141,39 @@ var workflow = new WorkflowBuilder(frontDeskAgent)
             .Build();
 ```
 
-يتم تشغيل سير العمل بعد ذلك مع رسالة المستخدم، ويتم بث النتائج مرة أخرى.
+ثم يُشغّل سير العمل باستخدام رسالة المستخدم، وتُبث النتائج إليه.
 
-### الحالة 2: سير عمل تتابعي متعدد الخطوات
+### الحالة 2: سير عمل تسلسلي متعدد الخطوات
 
-يمدد هذا النمط التسلسل الأساسي ليشمل المزيد من الوكلاء. إنه مثالي للعمليات التي تتطلب مراحل متعددة من التحسين أو التحويل.
+يوسع هذا النمط التسلسل الأساسي ليشمل مزيدًا من الوكلاء. وهو مثالي للعمليات التي تتطلب مراحل متعددة من التنقيح أو التحويل.
 
 #### خلفية السيناريو
 
-يقدم مستخدم صورة لغرفة معيشة ويطلب عرض أسعار للأثاث.
+يقدم مستخدم صورة لغرفة معيشة ويطلب عرض سعر للأثاث.
 
-1. **Sales-Agent**: يحدد عناصر الأثاث في الصورة ويُنشئ قائمة.
-2. **Price-Agent**: يأخذ قائمة العناصر ويقدم تفصيلًا للأسعار، بما في ذلك الخيارات الاقتصادية والمتوسطة والفاخرة.
-3. **Quote-Agent**: يتلقى القائمة المسعرة ويُنسقها في مستند عرض أسعار رسمي بصيغة Markdown.
+1.  **وكيل المبيعات**: يحدد قطع الأثاث في الصورة وينشئ قائمة بها.
+2.  **وكيل الأسعار**: يأخذ قائمة القطع ويقدم تفصيلًا للأسعار، يتضمن خيارات اقتصادية ومتوسطة وفاخرة.
+3.  **وكيل عرض الأسعار**: يستلم القائمة المسعّرة وينسقها في مستند عرض أسعار رسمي بصيغة Markdown.
 
-*رسم بياني لسير العمل Sales -> Price -> Quote.*
+*رسم تخطيطي لسير العمل المبيعات -\> الأسعار -\> عرض الأسعار.*
 
 #### تحليل تنفيذ Python
 
-يتم تعريف ثلاثة وكلاء، كل منهم له دور متخصص. يتم بناء سير العمل باستخدام `add_edge` لإنشاء سلسلة: `sales_agent` -> `price_agent` -> `quote_agent`.
+تُعرّف ثلاثة وكلاء، لكل منهم دور متخصص. ويُنشأ سير العمل باستخدام `add_edge` لإنشاء سلسلة: `sales_agent` -\> `price_agent` -\> `quote_agent`.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
 # Create three specialized agents
-sales_agent = chat_client.create_agent(...)
-price_agent = chat_client.create_agent(...)
-quote_agent = chat_client.create_agent(...)
+sales_agent = chat_client.as_agent(...)
+price_agent = chat_client.as_agent(...)
+quote_agent = chat_client.as_agent(...)
 
 # Build the sequential workflow
-workflow = WorkflowBuilder().set_start_executor(sales_agent).add_edge(sales_agent, price_agent).add_edge(price_agent, quote_agent).build()
+workflow = WorkflowBuilder(start_executor=sales_agent).add_edge(sales_agent, price_agent).add_edge(price_agent, quote_agent).build()
 ```
 
-المدخل هو `ChatMessage` يتضمن النص ورابط الصورة. يتولى الإطار تمرير ناتج كل وكيل إلى التالي في التسلسل حتى يتم إنشاء عرض الأسعار النهائي.
+المدخل هو `ChatMessage` يتضمن نصًا ومعرّف URI للصورة. ويتولى إطار العمل تمرير ناتج كل وكيل إلى الوكيل التالي في التسلسل إلى أن يُنشأ عرض السعر النهائي.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
@@ -183,68 +188,89 @@ message = ChatMessage(
 )
 
 # Run the workflow
-async for event in workflow.run_stream(message):
-    ...
+events = await workflow.run(message)
 ```
 
-#### تحليل تنفيذ .NET (C#)
+#### تحليل تنفيذ .NET (C\#)
 
-يعكس مثال .NET نسخة Python. يتم إنشاء ثلاثة وكلاء (`salesagent`, `priceagent`, `quoteagent`). يقوم `WorkflowBuilder` بربطهم بالتتابع.
+يحاكي مثال .NET إصدار Python. تُنشأ ثلاثة وكلاء (`salesAgent` و`priceAgent` و`quoteAgent`). ويربطهم `WorkflowBuilder` بالتتابع.
 
 ```csharp
 // 02.dotnet-agent-framework-workflow-ghmodel-sequential.ipynb
 
 // Create agent instances
-AIAgent salesagent = openAIClient.GetChatClient(github_model_id).CreateAIAgent(...);
-AIAgent priceagent  = openAIClient.GetChatClient(github_model_id).CreateAIAgent(...);
-AIAgent quoteagent = openAIClient.GetChatClient(github_model_id).CreateAIAgent(...);
+AIAgent salesAgent = chatClient.AsAIAgent(name: SalesAgentName, instructions: SalesAgentInstructions);
+AIAgent priceAgent = chatClient.AsAIAgent(name: PriceAgentName, instructions: PriceAgentInstructions);
+AIAgent quoteAgent = chatClient.AsAIAgent(name: QuoteAgentName, instructions: QuoteAgentInstructions);
 
 // Build the workflow by adding edges sequentially
-var workflow = new WorkflowBuilder(salesagent)
-            .AddEdge(salesagent,priceagent)
-            .AddEdge(priceagent, quoteagent)
+var workflow = new WorkflowBuilder(salesAgent)
+            .AddEdge(salesAgent, priceAgent)
+            .AddEdge(priceAgent, quoteAgent)
             .Build();
 ```
 
-يتم إنشاء رسالة المستخدم مع بيانات الصورة (كبايت) والنص. يتم تشغيل سير العمل باستخدام `InProcessExecution.StreamAsync`، ويتم التقاط الناتج النهائي من البث.
+تُنشأ رسالة المستخدم وتتضمن بيانات الصورة (بصيغة بايتات) ومطالبة نصية. تبدأ الطريقة `InProcessExecution.RunStreamingAsync` سير العمل، ويُلتقط الناتج النهائي من التدفق.
 
 ### الحالة 3: سير عمل متزامن
 
-يُستخدم هذا النمط عندما يمكن تنفيذ المهام في نفس الوقت لتوفير الوقت. يتضمن "توزيع" إلى عدة وكلاء و"تجميع" لتجميع النتائج.
+يُستخدم هذا النمط عندما يمكن تنفيذ المهام في الوقت نفسه لتوفير الوقت. ويتضمن «توزيعًا» على عدة وكلاء و«تجميعًا» لضم النتائج.
 
 #### خلفية السيناريو
 
-يطلب مستخدم تخطيط رحلة إلى سياتل.
+يطلب مستخدم التخطيط لرحلة إلى سياتل.
 
-1. **Dispatcher (Fan-Out)**: يتم إرسال طلب المستخدم إلى وكيلين في نفس الوقت.
-2. **Researcher-Agent**: يبحث عن المعالم السياحية، الطقس، والاعتبارات الرئيسية لرحلة إلى سياتل في ديسمبر.
-3. **Plan-Agent**: يُنشئ بشكل مستقل خطة سفر مفصلة يومًا بيوم.
-4. **Aggregator (Fan-In)**: يتم جمع نواتج الباحث والمخطط وتقديمها معًا كنتيجة نهائية.
+1.  **الموزع (التوزيع)**: يُرسل طلب المستخدم إلى وكيلين في الوقت نفسه.
+2.  **وكيل البحث**: يبحث عن المعالم السياحية والطقس والاعتبارات المهمة لرحلة إلى سياتل في ديسمبر.
+3.  **وكيل التخطيط**: ينشئ بشكل مستقل برنامج رحلة مفصلًا يومًا بيوم.
+4.  **المجمّع (التجميع)**: تُجمع مخرجات وكيل البحث ووكيل التخطيط وتُعرض معًا بوصفها النتيجة النهائية.
 
-*رسم بياني لسير العمل المتزامن Researcher و Planner.*
+*رسم تخطيطي لسير العمل المتزامن لوكيلي البحث والتخطيط.*
 
 #### تحليل تنفيذ Python
 
-يبسط `ConcurrentBuilder` إنشاء هذا النمط. تقوم ببساطة بإدراج الوكلاء المشاركين، ويقوم المنشئ تلقائيًا بإنشاء منطق التوزيع والتجميع اللازم.
+يستخدم دفتر الملاحظات منفذ `InputDispatcher` لإرسال الطلب نفسه إلى كلا الوكيلين. ثم يوزع `WorkflowBuilder` الرسالة ويحدد الوكيلين كمنفذي إخراج:
 
 ```python
 # 03.python-agent-framework-workflow-ghmodel-concurrent.ipynb
 
-research_agent = chat_client.create_agent(name="Researcher-Agent", ...)
-plan_agent = chat_client.create_agent(name="Plan-Agent", ...)
+class InputDispatcher(Executor):
+    @handler
+    async def forward(self, text: str, ctx: WorkflowContext[str]) -> None:
+        await ctx.send_message(text)
 
-# ConcurrentBuilder handles the fan-out/fan-in logic
-workflow = ConcurrentBuilder().participants([research_agent, plan_agent]).build()
-
-# Run the workflow
-events = await workflow.run("Plan a trip to Seattle in December")
+dispatcher = InputDispatcher(id="dispatcher")
+agents = [research_agent, plan_agent]
+workflow = (
+    WorkflowBuilder(start_executor=dispatcher, output_executors=agents)
+    .add_fan_out_edges(dispatcher, agents)
+    .build()
+)
 ```
 
-يضمن الإطار أن `research_agent` و `plan_agent` يعملان بالتوازي، ويتم جمع نواتجهما النهائية في قائمة.
+يتلقى كلا الوكيلين الطلب الأصلي بشكل مستقل. ينشئ المخطط برنامج رحلة استنادًا إلى ذلك الطلب؛ ولا يمكنه استخدام رد وكيل البحث في هذا الرسم البياني. بث أحداث مخرجات سير العمل لتسمية كل إجابة باستخدام `event.executor_id`؛ فقد يختلف ترتيب الإكمال، لذا لا تستنتج دلالة من موضع الرد.
 
-#### تحليل تنفيذ .NET (C#)
+```python
+async for event in workflow.run("Plan a trip to Seattle in December", stream=True):
+    if event.type == "output":
+        print(f"{event.executor_id}: {event.data.text}")
+```
 
-في .NET، يتطلب هذا النمط تعريفًا أكثر وضوحًا. يتم إنشاء منفذين مخصصين (`ConcurrentStartExecutor` و `ConcurrentAggregationExecutor`) للتعامل مع منطق التوزيع والتجميع.
+إذا كان على المخطط استخدام نتائج بحث وكيل البحث، فاستخدم حافة تسلسلية بدلًا من التوزيع:
+
+```python
+workflow = (
+    WorkflowBuilder(start_executor=research_agent, output_executors=[plan_agent])
+    .add_edge(research_agent, plan_agent)
+    .build()
+)
+```
+
+يمرر الرسم البياني التسلسلي ناتج وكيل البحث إلى المخطط قبل تشغيله. راجع [مثال سير العمل التسلسلي](#case-2-multi-step-sequential-workflow) للاطلاع على هذا النمط.
+
+#### تحليل تنفيذ .NET (C\#)
+
+في .NET، يتطلب هذا النمط تعريفًا أكثر صراحة. تُنشأ منفذات مخصصة (`ConcurrentStartExecutor` و`ConcurrentAggregationExecutor`) للتعامل مع منطق التوزيع والتجميع.
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -252,7 +278,7 @@ events = await workflow.run("Plan a trip to Seattle in December")
 // Custom executor to broadcast the message to all agents
 public class ConcurrentStartExecutor() : ...
 {
-    public async ValueTask HandleAsync(string message, IWorkflowContext context)
+    public override async ValueTask HandleAsync(string message, IWorkflowContext context, CancellationToken cancellationToken = default)
     {
         // Send message to all connected agents
         await context.SendMessageAsync(new ChatMessage(ChatRole.User, message));
@@ -265,7 +291,7 @@ public class ConcurrentStartExecutor() : ...
 public class ConcurrentAggregationExecutor() : ...
 {
     private readonly List<ChatMessage> _messages = [];
-    public async ValueTask HandleAsync(ChatMessage message, IWorkflowContext context)
+    public override async ValueTask HandleAsync(ChatMessage message, IWorkflowContext context, CancellationToken cancellationToken = default)
     {
         this._messages.Add(message);
         // Once both agents have responded, yield the final output
@@ -278,36 +304,36 @@ public class ConcurrentAggregationExecutor() : ...
 }
 ```
 
-ثم يستخدم `WorkflowBuilder` `AddFanOutEdge` و `AddFanInEdge` لبناء الرسم البياني مع هؤلاء المنفذين المخصصين والوكلاء.
+ثم يستخدم `WorkflowBuilder` كلًا من `AddFanOutEdge` و`AddFanInBarrierEdge` لإنشاء الرسم البياني باستخدام هذه المنفذات المخصصة والوكلاء.
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
 
 var workflow = new WorkflowBuilder(startExecutor)
             .AddFanOutEdge(startExecutor, targets: [researcherAgent, plannerAgent])
-            .AddFanInEdge(aggregationExecutor, sources: [researcherAgent, plannerAgent])
+            .AddFanInBarrierEdge(sources: [researcherAgent, plannerAgent], target: aggregationExecutor)
             .WithOutputFrom(aggregationExecutor)
             .Build();
 ```
 
 ### الحالة 4: سير عمل شرطي
 
-تُدخل سير العمل الشرطي منطق التفرع، مما يسمح للنظام باتخاذ مسارات مختلفة بناءً على النتائج الوسيطة.
+تقدم تدفقات العمل الشرطية منطق التفرع، مما يسمح للنظام باتباع مسارات مختلفة استنادًا إلى النتائج الوسيطة.
 
 #### خلفية السيناريو
 
-يقوم هذا سير العمل بأتمتة إنشاء ونشر دليل تقني.
+يعمل سير العمل هذا على أتمتة إنشاء برنامج تعليمي تقني ونشره.
 
-1. **Evangelist-Agent**: يكتب مسودة الدليل بناءً على مخطط وروابط محددة.
-2. **ContentReviewer-Agent**: يراجع المسودة. يتحقق مما إذا كان عدد الكلمات يتجاوز 200 كلمة.
-3. **فرع شرطي**:
-      * **إذا تمت الموافقة (`Yes`)**: يتقدم سير العمل إلى `Publisher-Agent`.
-      * **إذا تم الرفض (`No`)**: يتوقف سير العمل ويُخرج سبب الرفض.
-4. **Publisher-Agent**: إذا تمت الموافقة على المسودة، يقوم هذا الوكيل بحفظ المحتوى في ملف Markdown.
+1.  **وكيل التوعية التقنية**: يكتب مسودة البرنامج التعليمي استنادًا إلى مخطط تفصيلي وعناوين URL محددة.
+2.  **وكيل مراجعة المحتوى**: يراجع المسودة ويتحقق مما إذا كان عدد كلماتها يزيد على 200 كلمة.
+3.  **التفرع الشرطي**:
+      * **إذا تمت الموافقة (`Yes`)**: ينتقل سير العمل إلى `Publisher-Agent`.
+      * **إذا رُفضت (`No`)**: يتوقف سير العمل ويُخرج سبب الرفض.
+4.  **وكيل النشر**: إذا تمت الموافقة على المسودة، يحفظ هذا الوكيل المحتوى في ملف Markdown.
 
 #### تحليل تنفيذ Python
 
-يستخدم هذا المثال وظيفة مخصصة، `select_targets`، لتنفيذ المنطق الشرطي. يتم تمرير هذه الوظيفة إلى `add_multi_selection_edge_group` لتوجيه سير العمل بناءً على الحقل `review_result` من ناتج المراجع.
+يستخدم هذا المثال دالة مخصصة، `select_targets`، لتنفيذ المنطق الشرطي. وتُمرر هذه الدالة إلى `add_multi_selection_edge_group` وتوجّه سير العمل استنادًا إلى الحقل `review_result` من ناتج المراجع.
 
 ```python
 # 04.python-agent-framework-workflow-aifoundry-condition.ipynb
@@ -339,36 +365,35 @@ workflow = (
 )
 ```
 
-يتم استخدام منفذين مخصصين مثل `to_reviewer_result` لتحليل الناتج JSON من الوكلاء وتحويله إلى كائنات ذات نوع قوي يمكن أن تفحصها وظيفة التحديد.
+تُستخدم منفذات مخصصة مثل `to_reviewer_result` لتحليل ناتج JSON من الوكلاء وتحويله إلى كائنات ذات أنواع محددة بقوة يمكن لدالة الاختيار فحصها.
 
-#### تحليل تنفيذ .NET (C#)
+#### تحليل تنفيذ .NET (C\#)
 
-يستخدم إصدار .NET نهجًا مشابهًا مع وظيفة شرطية. يتم تعريف `Func<object?, bool>` للتحقق من خاصية `Result` لكائن `ReviewResult`.
+في .NET، يستخدم كاتب المسودة اتصال Grounding with Bing Search الخاص بالمشروع. ويصبح الرد المنظم للمراجع `ReviewResult`؛ وتحدد شروط الحواف ذات الأنواع الناشر Code Interpreter أو إشعار المراجعة.
 
 ```csharp
 // 04.dotnet-agent-framework-workflow-aifoundry-condition.ipynb
-
-// This function creates a lambda for the condition check
-public Func<object?, bool> GetCondition(string expectedResult) =>
-        reviewResult => reviewResult is ReviewResult review && review.Result == expectedResult;
 
 // The workflow is built with conditional edges
 var workflow = new WorkflowBuilder(draftExecutor)
             .AddEdge(draftExecutor, contentReviewerExecutor)
             // Add an edge to the publisher only if the review result is "Yes"
-            .AddEdge(contentReviewerExecutor, publishExecutor, condition: GetCondition(expectedResult: "Yes"))
+            .AddEdge<ReviewResult>(contentReviewerExecutor, publishExecutor, review => review?.Result == "Yes")
             // Add an edge to the reviewer feedback executor if the result is "No"
-            .AddEdge(contentReviewerExecutor, sendReviewerExecutor, condition: GetCondition(expectedResult: "No"))
+            .AddEdge<ReviewResult>(contentReviewerExecutor, sendReviewerExecutor, review => review?.Result == "No")
+            .WithOutputFrom(publishExecutor, sendReviewerExecutor)
             .Build();
 ```
 
-يسمح معلمة `condition` في طريقة `AddEdge` لـ `WorkflowBuilder` بإنشاء مسار متفرع. يتبع سير العمل الحافة إلى `publishExecutor` فقط إذا كانت الوظيفة الشرطية `GetCondition(expectedResult: "Yes")` تُرجع true. خلاف ذلك، يتبع المسار إلى `sendReviewerExecutor`.
+يصل `Yes` وحده إلى `publishExecutor`؛ ويرسل `No` السبب والمسودة للمراجعة. ويرفض منفذ المراجعة أي قيمة أخرى.
 
-## الخاتمة
+## الخلاصة
 
-يوفر إطار عمل Microsoft Agent Workflow أساسًا قويًا ومرنًا لتنسيق أنظمة متعددة الوكلاء المعقدة. من خلال الاستفادة من بنيته القائمة على الرسوم البيانية ومكوناته الأساسية، يمكن للمطورين تصميم وتنفيذ سير عمل متقدم في كل من Python و .NET. سواء كان تطبيقك يتطلب معالجة تتابعية بسيطة، تنفيذًا متوازيًا، أو منطقًا شرطيًا ديناميكيًا، يوفر الإطار الأدوات اللازمة لبناء حلول قوية وقابلة للتوسع وآمنة تعتمد على الذكاء الاصطناعي.
+يوفر Microsoft Agent Framework Workflow أساسًا متينًا ومرنًا لتنسيق الأنظمة المعقدة متعددة الوكلاء. وبالاستفادة من بنيته القائمة على الرسم البياني ومكوّناته الأساسية، يستطيع المطورون تصميم تدفقات عمل متطورة وتنفيذها في كل من Python و.NET. سواء كان تطبيقك يتطلب معالجة تسلسلية بسيطة أو تنفيذًا متوازيًا أو منطقًا شرطيًا ديناميكيًا، يوفر إطار العمل الأدوات اللازمة لبناء حلول قوية وقابلة للتوسع وآمنة من حيث الأنواع ومدعومة بالذكاء الاصطناعي.
 
 ---
 
-**إخلاء المسؤولية**:  
-تم ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى لتحقيق الدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو معلومات غير دقيقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي. للحصول على معلومات حاسمة، يُوصى بالاستعانة بترجمة بشرية احترافية. نحن غير مسؤولين عن أي سوء فهم أو تفسيرات خاطئة ناتجة عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**تنويه**:
+تمت ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى للدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي والمعتمد. للمعلومات الهامة، يُنصح بالاستعانة بترجمة بشرية محترفة. نحن غير مسؤولين عن أي سوء فهم أو تفسير ناتج عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

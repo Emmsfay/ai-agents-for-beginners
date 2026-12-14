@@ -1,195 +1,209 @@
-[![多智能體設計](../../../translated_images/zh-HK/lesson-8-thumbnail.278a3e4a59137d62.webp)](https://youtu.be/V6HpE9hZEx0?si=A7K44uMCqgvLQVCa)
+[![多代理設計](../../../translated_images/zh-HK/lesson-8-thumbnail.278a3e4a59137d62.webp)](https://youtu.be/V6HpE9hZEx0?si=A7K44uMCqgvLQVCa)
 
-> _(按上方圖片以觀看本課堂的影片)_
+> _(點擊上方圖片以觀看本課程的影片)_
 
-# 多智能體設計模式
+# 多代理設計模式
 
-As soon as you start working on a project that involves multiple agents, you will need to consider the multi-agent design pattern. However, it might not be immediately clear when to switch to multi-agents and what the advantages are.
+一旦你開始處理涉及多個代理的專案，就需要考慮多代理設計模式。不過，何時應該切換至多代理，以及這樣做有甚麼優勢，可能並非一開始就顯而易見。
 
-## 介紹
+## 引言
 
-In this lesson, we're looking to answer the following questions:
+[多代理筆記本](./code_samples/08-python-agent-framework.ipynb)會為所有代理使用同一個 Foundry 部署。請完成[課程設定](../00-course-setup/README.md#verify-your-setup)；此筆記本不需要 Bing 連線。
 
-- What are the scenarios where multi-agents are applicable to?
-- What are the advantages of using multi-agents over just one singular agent doing multiple tasks?
-- What are the building blocks of implementing the multi-agent design pattern?
-- How do we have visibility to how the multiple agents are interacting with each other?
+在本課程中，我們將探討以下問題：
+
+- 哪些情境適合使用多代理？
+- 相較於由單一代理執行多項任務，使用多代理有甚麼優勢？
+- 實作多代理設計模式有哪些構成要素？
+- 我們如何了解多個代理彼此之間的互動情況？
 
 ## 學習目標
 
-After this lesson, you should be able to:
+完成本課程後，你應該能夠：
 
-- Identify scenarios where multi-agents are applicable
-- Recognize the advantages of using multi-agents over a singular agent.
-- Comprehend the building blocks of implementing the multi-agent design pattern.
+- 識別適合使用多代理的情境
+- 認識相較於單一代理，使用多代理的優勢。
+- 理解實作多代理設計模式的構成要素。
 
-What's the bigger picture?
+更大的圖景是甚麼？
 
-*多智能體是一種設計模式，讓多個智能體一起協作以達成共同目標*。
+*多代理是一種設計模式，讓多個代理協同合作以達成共同目標*。
 
-This pattern is widely used in various fields, including robotics, autonomous systems, and distributed computing.
+這種模式廣泛應用於多個領域，包括機械人、自主系統和分散式運算。
 
-## 適用多智能體的情境
+## 適合使用多代理的情境
 
-So what scenarios are a good use case for using multi-agents? The answer is that there are many scenarios where employing multiple agents is beneficial especially in the following cases:
+那麼，哪些情境適合使用多代理？在很多情境中，使用多個代理都會帶來好處，尤其是以下情況：
 
-- **大量工作量**: 大量工作量可以被拆分成較小的任務並分派給不同的智能體，允許並行處理與更快速完成。舉例來說，像是大型資料處理工作。
-- **複雜任務**: 複雜任務，如同大量工作量一樣，可以被拆解為較小的子任務並分派給不同的智能體，每個智能體專精於任務的特定面向。舉例來說，在自駕車情境中，不同智能體管理導航、障礙物偵測與與其他車輛的通訊。
-- **多樣專業**: 不同智能體可以擁有不同的專業，使它們能比單一智能體更有效率地處理任務的各個面向。就此情況而言，一個很好的例子是在醫療領域，智能體可以分別負責診斷、治療計畫與病患監測。
+- <strong>大型工作負載</strong>：大型工作負載可以分拆成較小的任務，並指派給不同的代理，從而進行平行處理並加快完成速度。大型數據處理任務就是其中一個例子。
+- <strong>複雜任務</strong>：與大型工作負載一樣，複雜任務可以分拆成較小的子任務，並指派給不同的代理，每個代理專門處理任務的某個特定方面。自動駕駛車輛就是一個很好的例子，不同代理會分別管理導航、障礙物偵測，以及與其他車輛通訊。
+- <strong>多元專業知識</strong>：不同代理可以具備不同專業知識，讓它們比單一代理更有效地處理任務的不同方面。在這種情況下，醫療保健就是一個很好的例子，代理可以管理診斷、治療計劃和病人監察。
 
-## 使用多智能體相對於單一智能體的優勢
+## 相較於單一代理，使用多代理的優勢
 
-A single agent system could work well for simple tasks, but for more complex tasks, using multiple agents can provide several advantages:
+單一代理系統可以很好地處理簡單任務，但對於較複雜的任務，使用多個代理可以帶來多項優勢：
 
-- **專精**: 每個智能體可以針對特定任務專精。單一智能體缺乏專精意味著你會有一個什麼都能做但在面對複雜任務時可能不知所措的智能體。例如，它可能最終做了一個它並非最適合的任務。
-- **可擴展性**: 與其讓單一智能體過載，透過增加更多智能體來擴展系統會更容易。
-- **容錯性**: 如果一個智能體失效，其他智能體仍可繼續運作，確保系統可靠性。
+- <strong>專業化</strong>：每個代理都可以專門處理特定任務。單一代理缺乏專業化，代表它雖然甚麼都能做，但面對複雜任務時可能會混淆，不知道該做甚麼。例如，它最終可能會執行自己並不擅長的任務。
+- <strong>可擴展性</strong>：透過增加更多代理來擴展系統，比讓單一代理超負荷運作更容易。
+- <strong>容錯能力</strong>：如果一個代理失效，其他代理仍可繼續運作，確保系統可靠。
 
-Let's take an example, let's book a trip for a user. A single agent system would have to handle all aspects of the trip booking process, from finding flights to booking hotels and rental cars. To achieve this with a single agent, the agent would need to have tools for handling all these tasks. This could lead to a complex and monolithic system that is difficult to maintain and scale. A multi-agent system, on the other hand, could have different agents specialized in finding flights, booking hotels, and rental cars. This would make the system more modular, easier to maintain, and scalable.
+舉個例子，替使用者預訂旅程。單一代理系統必須處理旅程預訂流程的所有方面，從尋找航班到預訂酒店和租車。若要由單一代理完成這些工作，該代理就需要具備處理所有這些任務的工具。這可能會形成一個複雜且單一龐大的系統，難以維護和擴展。另一方面，多代理系統可以有不同的代理，分別專門負責尋找航班、預訂酒店和租車。這樣會令系統更模組化、更易於維護，也更具擴展性。
 
-Compare this to a travel bureau run as a mom-and-pop store versus a travel bureau run as a franchise. The mom-and-pop store would have a single agent handling all aspects of the trip booking process, while the franchise would have different agents handling different aspects of the trip booking process.
+試比較由家庭式小店經營的旅行社，與以特許經營模式運作的旅行社。家庭式小店會由單一代理處理旅程預訂流程的所有方面，而特許經營的旅行社則會由不同代理分別處理旅程預訂流程的不同方面。
 
-## 實作多智能體設計模式的構成要素
+## 實作多代理設計模式的構成要素
 
-Before you can implement the multi-agent design pattern, you need to understand the building blocks that make up the pattern.
+實作多代理設計模式之前，你需要了解組成這種模式的各個構成要素。
 
-Let's make this more concrete by again looking at the example of booking a trip for a user. In this case, the building blocks would include:
+再以替使用者預訂旅程為例，讓我們更具體地看看這些要素。在這個情況下，構成要素包括：
 
-- **智能體通訊**: 負責尋找航班、預訂飯店與租車的智能體需要彼此通訊並分享使用者的偏好與限制。你需要決定用於此通訊的協定與方法。具體而言，尋找航班的智能體需要與預訂飯店的智能體溝通以確保飯店的預訂日期與航班相同。這代表智能體需要共享使用者的旅行日期，因此你需要決定 *哪些智能體在共享資訊以及如何共享資訊*。
-- **協調機制**: 智能體需要協調它們的行動以確保使用者的偏好與限制被滿足。使用者的偏好可能是想要一間靠近機場的飯店，而限制可能是租車只在機場提供。這表示預訂飯店的智能體需要與預訂租車的智能體協調以滿足這些偏好與限制。這代表你需要決定 *智能體如何協調它們的行動*。
-- **智能體架構**: 智能體需要具備內部結構來做決策並從與使用者的互動中學習。這表示尋找航班的智能體需要具備內部結構來決定要向使用者推薦哪些航班。這代表你需要決定 *智能體如何做決策並從與使用者的互動中學習*。智能體如何學習與改進的範例可能是：尋找航班的智能體可以使用機器學習模型，根據使用者過去的偏好來推薦航班。
-- **多智能體互動的可視性**: 你需要能夠看見多個智能體如何互動。這表示你需要有追蹤智能體活動與互動的工具與技術。這可以採用日誌與監控工具、視覺化工具與效能指標的形式。
-- **多智能體模式**: 在實作多智能體系統時有不同的模式，例如集中式、去中心化與混合式架構。你需要決定哪種模式最適合你的使用情境。
-- **人類介入**: 在大多數情況下，你會讓人類參與流程，你需要指示智能體何時尋求人類介入。這可能是使用者要求特定飯店或航班而智能體尚未推薦，或在預訂航班或飯店前要求確認。
+- <strong>代理通訊</strong>：負責尋找航班、預訂酒店和租車的代理，需要互相通訊，並分享有關使用者偏好和限制的資訊。你需要決定這些通訊所使用的通訊協定和方法。具體來說，負責尋找航班的代理需要與負責預訂酒店的代理通訊，以確保酒店預訂的日期與航班日期相同。這表示代理需要分享使用者的旅遊日期資訊，也就是說，你需要決定<em>哪些代理會分享資訊，以及如何分享資訊</em>。
+- <strong>協調機制</strong>：代理需要協調各自的行動，以確保符合使用者的偏好和限制。使用者的偏好可能是希望酒店鄰近機場，而限制則可能是租車只在機場提供。這表示負責預訂酒店的代理需要與負責租車的代理協調，以確保符合使用者的偏好和限制。換言之，你需要決定<em>代理如何協調各自的行動</em>。
+- <strong>代理架構</strong>：代理需要具備內部結構，才能作出決策並從與使用者的互動中學習。這表示負責尋找航班的代理需要具備內部結構，以決定向使用者推薦哪些航班。換言之，你需要決定<em>代理如何作出決策，以及如何從與使用者的互動中學習</em>。代理學習和改進的例子包括：負責尋找航班的代理可以使用機器學習模型，根據使用者過往的偏好向其推薦航班。
+- <strong>了解多代理互動情況</strong>：你需要了解多個代理彼此之間的互動情況。這表示你需要具備追蹤代理活動和互動的工具與技術，例如記錄和監察工具、視覺化工具，以及效能指標。
+- <strong>多代理模式</strong>：實作多代理系統有不同模式，例如集中式、分散式和混合式架構。你需要決定哪種模式最適合你的使用情境。
+- <strong>人在迴圈中</strong>：在大多數情況下，你會需要讓人參與其中，並指示代理何時應尋求人為介入。例如，使用者可能會要求預訂代理未有推薦的特定酒店或航班，或要求在預訂航班或酒店前先確認。
 
-## 對多智能體互動的可視性
+## 了解多代理互動情況
 
-It's important that you have visibility into how the multiple agents are interacting with each other. This visibility is essential for debugging, optimizing, and ensuring the overall system's effectiveness. To achieve this, you need to have tools and techniques for tracking agent activities and interactions. This could be in the form of logging and monitoring tools, visualization tools, and performance metrics.
+了解多個代理彼此之間的互動情況十分重要。這種了解對於除錯、最佳化，以及確保整個系統有效運作至關重要。要做到這點，你需要具備追蹤代理活動和互動的工具與技術，例如記錄和監察工具、視覺化工具，以及效能指標。
 
-For example, in the case of booking a trip for a user, you could have a dashboard that shows the status of each agent, the user's preferences and constraints, and the interactions between agents. This dashboard could show the user's travel dates, the flights recommended by the flight agent, the hotels recommended by the hotel agent, and the rental cars recommended by the rental car agent. This would give you a clear view of how the agents are interacting with each other and whether the user's preferences and constraints are being met.
+例如，在替使用者預訂旅程的情況下，你可以設置一個儀表板，顯示每個代理的狀態、使用者的偏好和限制，以及代理之間的互動。這個儀表板可以顯示使用者的旅遊日期、航班代理推薦的航班、酒店代理推薦的酒店，以及租車代理推薦的租車。這樣你便能清楚了解代理彼此之間的互動情況，以及使用者的偏好和限制是否得到滿足。
 
-Let's look at each of these aspects more in detail.
+讓我們更詳細地看看這些方面。
 
-- **Logging and Monitoring Tools**: You want to have logging done for each action taken by an agent. A log entry could store information on the agent that took the action, the action taken, the time the action was taken, and the outcome of the action. This information can then be used for debugging, optimizing and more.
+- <strong>記錄和監察工具</strong>：你應為代理採取的每項行動記錄資料。記錄項目可以儲存採取行動的代理、所採取的行動、行動發生的時間，以及行動的結果等資訊。這些資訊可用於除錯、最佳化等。
 
-- **Visualization Tools**: Visualization tools can help you see the interactions between agents in a more intuitive way. For example, you could have a graph that shows the flow of information between agents. This could help you identify bottlenecks, inefficiencies, and other issues in the system.
+- <strong>視覺化工具</strong>：視覺化工具可以幫助你以更直觀的方式查看代理之間的互動。例如，你可以建立一個圖表，顯示代理之間的資訊流向。這有助你找出系統中的瓶頸、效率低下之處和其他問題。
 
-- **Performance Metrics**: Performance metrics can help you track the effectiveness of the multi-agent system. For example, you could track the time taken to complete a task, the number of tasks completed per unit of time, and the accuracy of the recommendations made by the agents. This information can help you identify areas for improvement and optimize the system.
+- <strong>效能指標</strong>：效能指標可以幫助你追蹤多代理系統的成效。例如，你可以追蹤完成任務所需的時間、每單位時間完成的任務數量，以及代理所作建議的準確度。這些資訊可以幫助你找出有待改進的地方並最佳化系統。
 
-## 多智能體模式
+## 多代理模式
 
-Let's dive into some concrete patterns we can use to create multi-agent apps. Here are some interesting patterns worth considering:
+讓我們深入探討一些可用於建立多代理應用程式的具體模式。以下是一些值得考慮的有趣模式：
 
 ### 群組聊天
 
-This pattern is useful when you want to create a group chat application where multiple agents can communicate with each other. Typical use cases for this pattern include team collaboration, customer support, and social networking.
+當你想建立一個讓多個代理彼此通訊的群組聊天應用程式時，這種模式就很有用。這種模式的典型使用情境包括團隊協作、客戶支援和社交網絡。
 
-In this pattern, each agent represents a user in the group chat, and messages are exchanged between agents using a messaging protocol. The agents can send messages to the group chat, receive messages from the group chat, and respond to messages from other agents.
+在這種模式中，每個代理代表群組聊天中的一位使用者，而代理之間會使用訊息通訊協定交換訊息。代理可以向群組聊天傳送訊息、接收群組聊天的訊息，以及回應其他代理傳送的訊息。
 
-This pattern can be implemented using a centralized architecture where all messages are routed through a central server, or a decentralized architecture where messages are exchanged directly.
+這種模式可以使用集中式架構實作，讓所有訊息都經由中央伺服器轉送；也可以使用分散式架構，讓訊息直接交換。
 
 ![群組聊天](../../../translated_images/zh-HK/multi-agent-group-chat.ec10f4cde556babd.webp)
 
 ### 交接
 
-This pattern is useful when you want to create an application where multiple agents can hand off tasks to each other.
+當你想建立一個讓多個代理互相交接任務的應用程式時，這種模式就很有用。
 
-Typical use cases for this pattern include customer support, task management, and workflow automation.
+這種模式的典型使用情境包括客戶支援、任務管理和工作流程自動化。
 
-In this pattern, each agent represents a task or a step in a workflow, and agents can hand off tasks to other agents based on predefined rules.
+在這種模式中，每個代理代表工作流程中的一項任務或一個步驟，而代理可以根據預先定義的規則，將任務交接給其他代理。
 
 ![交接](../../../translated_images/zh-HK/multi-agent-hand-off.4c5fb00ba6f8750a.webp)
 
 ### 協同過濾
 
-This pattern is useful when you want to create an application where multiple agents can collaborate to make recommendations to users.
+當你想建立一個讓多個代理協作，為使用者提供建議的應用程式時，這種模式就很有用。
 
-Why you would want multiple agents to collaborate is because each agent can have different expertise and can contribute to the recommendation process in different ways.
+多個代理之所以可以協作，是因為每個代理都可以具備不同的專業知識，並以不同方式為推薦過程作出貢獻。
 
-Let's take an example where a user wants a recommendation on the best stock to buy on the stock market.
+舉例來說，使用者想知道在股票市場上買入哪隻股票最好。
 
-- **產業專家**:. One agent could be an expert in a specific industry.
-- **技術分析**: Another agent could be an expert in technical analysis.
-- **基本面分析**: and another agent could be an expert in fundamental analysis. By collaborating, these agents can provide a more comprehensive recommendation to the user.
+- <strong>行業專家</strong>：一個代理可以是某個特定行業的專家。
+- <strong>技術分析</strong>：另一個代理可以是技術分析專家。
+- <strong>基本因素分析</strong>：另一個代理則可以是基本因素分析專家。透過協作，這些代理可以向使用者提供更全面的建議。
 
-![推薦](../../../translated_images/zh-HK/multi-agent-filtering.d959cb129dc9f608.webp)
+![建議](../../../translated_images/zh-HK/multi-agent-filtering.d959cb129dc9f608.webp)
 
-## 範例情境：退款流程
+## 情境：退款流程
 
-Consider a scenario where a customer is trying to get a refund for a product, there can be quite a few agents involved in this process but let's divide it up between agents specific for this process and general agents that can be used in other processes.
+試想像一個客戶正嘗試為產品申請退款的情境。這個流程可能涉及不少代理，但我們可以把它分為專門處理此流程的代理，以及可用於其他流程的一般代理。
 
-**針對退款流程的專屬智能體**:
+<strong>退款流程專用代理</strong>：
 
-Following are some agents that could be involved in the refund process:
+以下是一些可能參與退款流程的代理：
 
-- **顧客智能體**: This agent represents the customer and is responsible for initiating the refund process.
-- **賣方智能體**: This agent represents the seller and is responsible for processing the refund.
-- **付款智能體**: This agent represents the payment process and is responsible for refunding the customer's payment.
-- **調解智能體**: This agent represents the resolution process and is responsible for resolving any issues that arise during the refund process.
-- **合規智能體**: This agent represents the compliance process and is responsible for ensuring that the refund process complies with regulations and policies.
+- <strong>客戶代理</strong>：此代理代表客戶，負責啟動退款流程。
+- <strong>賣家代理</strong>：此代理代表賣家，負責處理退款。
+- <strong>付款代理</strong>：此代理代表付款流程，負責退還客戶的款項。
+- <strong>問題解決代理</strong>：此代理代表問題解決流程，負責解決退款流程中出現的任何問題。
+- <strong>合規代理</strong>：此代理代表合規流程，負責確保退款流程符合規例和政策。
 
-**通用智能體**:
+<strong>一般代理</strong>：
 
-These agents can be used by other parts of your business.
+這些代理也可供業務的其他部門使用。
 
-- **運送智能體**: This agent represents the shipping process and is responsible for shipping the product back to the seller. This agent can be used both for the refund process and for general shipping of a product via a purchase for example.
-- **回饋智能體**: This agent represents the feedback process and is responsible for collecting feedback from the customer. Feedback could be had at any time and not just during the refund process.
-- **升級智能體**: This agent represents the escalation process and is responsible for escalating issues to a higher level of support. You can use this type of agent for any process where you need to escalate an issue.
-- **通知智能體**: This agent represents the notification process and is responsible for sending notifications to the customer at various stages of the refund process.
-- **分析智能體**: This agent represents the analytics process and is responsible for analyzing data related to the refund process.
-- **稽核智能體**: This agent represents the audit process and is responsible for auditing the refund process to ensure that it is being carried out correctly.
-- **報告智能體**: This agent represents the reporting process and is responsible for generating reports on the refund process.
-- **知識智能體**: This agent represents the knowledge process and is responsible for maintaining a knowledge base of information related to the refund process. This agent could be knowledgeable both on refunds and other parts of your business.
-- **安全智能體**: This agent represents the security process and is responsible for ensuring the security of the refund process.
-- **品質智能體**: This agent represents the quality process and is responsible for ensuring the quality of the refund process.
+- <strong>運送代理</strong>：此代理代表運送流程，負責將產品運回賣家。此代理既可用於退款流程，也可用於例如透過購買產品進行的一般運送。
+- <strong>意見回饋代理</strong>：此代理代表意見回饋流程，負責收集客戶的意見回饋。任何時候都可以收集意見回饋，並不限於退款流程期間。
+- <strong>升級處理代理</strong>：此代理代表升級處理流程，負責將問題上報至更高級別的支援。任何需要升級處理問題的流程都可以使用這類代理。
+- <strong>通知代理</strong>：此代理代表通知流程，負責在退款流程的不同階段向客戶發送通知。
+- <strong>分析代理</strong>：此代理代表分析流程，負責分析與退款流程相關的數據。
+- <strong>審計代理</strong>：此代理代表審計流程，負責審計退款流程，以確保流程正確執行。
+- <strong>報告代理</strong>：此代理代表報告流程，負責產生有關退款流程的報告。
+- <strong>知識代理</strong>：此代理代表知識管理流程，負責維護與退款流程相關的知識庫。此代理可以熟悉退款事宜，也可以了解業務的其他部分。
+- <strong>保安代理</strong>：此代理代表保安流程，負責確保退款流程的安全。
+- <strong>質素代理</strong>：此代理代表質素管理流程，負責確保退款流程的質素。
 
-There's quite a few agents listed previously both for the specific refund process but also for the general agents that can be used in other parts of your business. Hopefully this gives you an idea on how you can decide on which agents to use in your multi-agent system.
+前面列出的代理不少，既有退款流程專用代理，也有可供業務其他部分使用的一般代理。希望這能讓你了解如何決定在多代理系統中使用哪些代理。
 
 ## 作業
 
-Design a multi-agent system for a customer support process. Identify the agents involved in the process, their roles and responsibilities, and how they interact with each other. Consider both agents specific to the customer support process and general agents that can be used in other parts of your business.
-> 在閱讀以下解答之前先想一想，你可能比想像中需要更多的代理。
-> 提示：想一想客戶支援流程的不同階段，並考慮任何系統所需的代理。
+為客戶支援流程設計多代理系統。識別流程中涉及的代理、其角色與職責，以及它們如何互相協作。請同時考慮客戶支援流程專用的代理，以及可用於業務其他環節的一般代理。
 
-## Solution
+> 閱讀以下解答前先想一想，你可能需要的代理比你想像中更多。
 
-[解決方案](./solution/solution.md)
+> 提示：思考客戶支援流程的不同階段，並考慮任何系統所需的代理。
 
-## Knowledge checks
+## 解答
 
-Question: When should you consider using multi-agents?
+[解答](./solution/solution.md)
 
-- [ ] A1: 當你有少量工作負載且任務簡單時。
-- [ ] A2: 當你有大量工作負載
-- [ ] A3: 當任務簡單時。
+## 知識測驗
 
-[解答測驗](./solution/solution-quiz.md)
+### 問題 1
 
-## Summary
+哪種情境最適合使用多代理系統？
 
-在本課中，我們探討了多代理設計模式，包括適用多代理的情境、使用多代理相較於單一代理的優勢、實作多代理設計模式的組成要素，以及如何掌握多個代理之間互動的可見性。
+- [ ] A1：支援機械人使用一個知識庫和一小組工具回答常見問題。
+- [ ] A2：退款工作流程需要分別負責詐騙、付款和合規事務的角色，每個角色都使用自己的工具，並且必須協調各自的結果。
+- [ ] A3：每小時會收到數千次相同的簡單分類請求。
 
-### Got More Questions about the Multi-Agent Design Pattern?
+### 問題 2
 
-加入 [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) 與其他學習者交流、參加辦公時間，並獲得你關於 AI 代理的問題解答。
+何時通常較適合使用單一代理？
 
-## Additional resources
+- [ ] A1：無需專家交接，只需一套指示和工具便可處理任務。
+- [ ] A2：代理可以使用多於一種工具。
+- [ ] A3：工作流程需要具備不同權限和獨立審計記錄的不同角色。
 
-- <a href="https://learn.microsoft.com/azure/ai-services/agents/overview" target="_blank">Microsoft Agent Framework 文件</a>
+[測驗解答](./solution/solution-quiz.md)
+
+## 摘要
+
+在本課中，我們探討了多代理設計模式，包括適用多代理的情境、使用多代理相較於單一代理的優勢、實作多代理設計模式的組成部分，以及如何掌握多個代理之間的互動情況。
+
+### 對多代理設計模式有更多疑問？
+
+加入 [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D)，與其他學員交流、參加辦公時間，並獲得 AI 代理相關問題的解答。
+
+## 其他資源
+
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework 文件</a>
 - <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">代理式設計模式</a>
 
 
-## Previous Lesson
+## 上一課
 
 [規劃設計](../07-planning-design/README.md)
 
-## Next Lesson
+## 下一課
 
-[AI 代理中的元認知](../09-metacognition/README.md)
+[AI 代理中的後設認知](../09-metacognition/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **免責聲明**：
-本文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原文（母語版本）應視為具權威性的版本。如涉及重要資訊，建議委託專業人工翻譯。我們對因使用本翻譯而引致的任何誤解或誤釋概不承擔責任。
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

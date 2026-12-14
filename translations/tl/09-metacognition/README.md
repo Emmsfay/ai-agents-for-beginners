@@ -1,95 +1,97 @@
-[![Multi-Agent Design](../../../translated_images/tl/lesson-9-thumbnail.38059e8af1a5b71d.webp)](https://youtu.be/His9R6gw6Ec?si=3_RMb8VprNvdLRhX)
+[![Disenyo ng Multi-Agent](../../../translated_images/tl/lesson-9-thumbnail.38059e8af1a5b71d.webp)](https://youtu.be/His9R6gw6Ec?si=3_RMb8VprNvdLRhX)
 
-> _(I-click ang larawan sa itaas upang panoorin ang video ng araling ito)_
+> _(I-click ang larawan sa itaas para mapanood ang video ng araling ito)_
 # Metakognisyon sa mga AI Agent
 
 ## Panimula
 
-Maligayang pagdating sa aralin tungkol sa metakognisyon sa mga AI agent! Ang kabanatang ito ay idinisenyo para sa mga nagsisimula na mausisa kung paano naiisip ng mga AI agent ang tungkol sa kanilang sariling proseso ng pag-iisip. Sa pagtatapos ng araling ito, mauunawaan mo ang mga pangunahing konsepto at magkakaroon ng mga praktikal na halimbawa upang magamit ang metakognisyon sa disenyo ng AI agent.
+Gumagana ang [Python notebook](./code_samples/09-python-agent-framework.ipynb) sa isang proyekto ng Foundry gamit ang iyong pag-sign in sa CLI. Sundin ang [pag-setup ng kurso](../00-course-setup/README.md#verify-your-setup); hindi kailangan para sa notebook ang API key na ipinapakita sa hiwalay na halimbawa sa ibaba.
+
+Maligayang pagdating sa aralin tungkol sa metakognisyon sa mga AI agent! Idinisenyo ang kabanatang ito para sa mga baguhan na interesado kung paano mapag-iisipan ng mga AI agent ang sarili nilang mga proseso ng pag-iisip. Sa pagtatapos ng araling ito, mauunawaan mo ang mahahalagang konsepto at magkakaroon ka ng mga praktikal na halimbawa para mailapat ang metakognisyon sa disenyo ng AI agent.
 
 ## Mga Layunin sa Pagkatuto
 
 Pagkatapos makumpleto ang araling ito, magagawa mong:
 
-1. Maunawaan ang mga implikasyon ng mga reasoning loop sa mga depinisyon ng agent.
-2. Gamitin ang mga teknik sa pagpaplano at pagsusuri upang makatulong sa mga self-correcting na agent.
-3. Lumikha ng sarili mong mga agent na may kakayahang manipulahin ang code upang maisakatuparan ang mga gawain.
+1. Maunawaan ang mga implikasyon ng mga siklo ng pangangatwiran sa mga depinisyon ng agent.
+2. Gumamit ng mga pamamaraan sa pagpaplano at pagsusuri para makatulong sa mga agent na nagwawasto sa sarili.
+3. Lumikha ng sarili mong mga agent na kayang manipulahin ang code upang magawa ang mga gawain.
 
 ## Panimula sa Metakognisyon
 
-Ang metakognisyon ay tumutukoy sa mga mas mataas na antas ng kognitibong proseso na kinasasangkutan ang pag-iisip tungkol sa sariling pag-iisip. Para sa mga AI agent, nangangahulugan ito ng kakayahang suriin at ayusin ang kanilang mga aksyon batay sa kamalayan sa sarili at mga nakaraang karanasan. Ang metakognisyon, o "pag-iisip tungkol sa pag-iisip," ay isang mahalagang konsepto sa pagbuo ng mga agentic AI system. Kasama rito ang pagkakaroon ng AI system ng kamalayan sa kanilang sariling mga panloob na proseso at kakayahang subaybayan, kontrolin, at ayusin ang kanilang kilos nang naaayon. Kagaya ng ginagawa natin kapag inuukol natin ang atensyon sa kapaligiran o tumitingin sa isang problema. Ang kamalayang ito sa sarili ay maaaring makatulong sa mga AI system na gumawa ng mas mabuting mga desisyon, tuklasin ang mga pagkakamali, at pagbutihin ang kanilang pagganap sa paglipas ng panahon—na muli ay nakalapat sa Turing test at ang debate kung pupperwisyo ba ang AI.
+Tumutukoy ang metakognisyon sa mas mataas na antas ng mga prosesong kognitibo na kinabibilangan ng pag-iisip tungkol sa sariling pag-iisip. Para sa mga AI agent, nangangahulugan ito ng kakayahang suriin at isaayos ang mga kilos ng mga ito batay sa kamalayan sa sarili at mga nakaraang karanasan. Mahalagang konsepto ang metakognisyon, o “pag-iisip tungkol sa pag-iisip,” sa pagbuo ng mga agentic AI system. Kabilang dito ang pagkakaroon ng kamalayan ng mga AI system sa sarili nilang mga panloob na proseso at kakayahang subaybayan, kontrolin, at iangkop ang asal ng mga ito nang naaayon. Gaya ng ginagawa natin kapag inuunawa natin ang sitwasyon o sinusuri ang isang problema. Makakatulong ang kamalayang ito sa sarili sa mga AI system para makapagpasya nang mas mahusay, matukoy ang mga pagkakamali, at mapahusay ang pagganap ng mga ito sa paglipas ng panahon—na muling nag-uugnay sa Turing test at sa debate tungkol sa kung sasakupin ba ng AI ang mundo.
 
-Sa konteksto ng mga agentic AI system, makakatulong ang metakognisyon upang matugunan ang ilang mga hamon, tulad ng:
-- Transparency: Pagtitiyak na kayang ipaliwanag ng mga AI system ang kanilang mga pag-iisip at desisyon.
-- Reasoning: Pagpapahusay ng kakayahan ng mga AI system na pagsamahin ang impormasyon at gumawa ng tamang mga desisyon.
-- Adaptation: Pagbibigay-daan sa mga AI system na umangkop sa mga bagong kapaligiran at nagbabagong kalagayan.
-- Perception: Pagbutihin ang kawastuhan ng mga AI system sa pagkilala at interpretasyon ng data mula sa kanilang paligid.
+Sa konteksto ng mga agentic AI system, makakatulong ang metakognisyon sa pagharap sa ilang hamon, gaya ng:
+- Transparency: Pagtiyak na maipapaliwanag ng mga AI system ang kanilang pangangatwiran at mga pasya.
+- Pangangatwiran: Pagpapahusay sa kakayahan ng mga AI system na pagsamahin ang impormasyon at gumawa ng matitibay na pasya.
+- Pag-aangkop: Pagpapahintulot sa mga AI system na umangkop sa mga bagong kapaligiran at nagbabagong kondisyon.
+- Pagdama: Pagpapahusay sa katumpakan ng mga AI system sa pagkilala at pagbibigay-kahulugan sa datos mula sa kanilang kapaligiran.
 
 ### Ano ang Metakognisyon?
 
-Ang metakognisyon, o "pag-iisip tungkol sa pag-iisip," ay isang mas mataas na antas ng kognitibong proseso na kinasasangkutan ang kamalayan sa sarili at regulasyon ng sariling mga kognitibong proseso. Sa larangan ng AI, pinapalakas ng metakognisyon ang mga agent upang suriin at ayusin ang kanilang mga estratehiya at aksyon, na nagreresulta sa mas mahusay na kakayahan sa paglutas ng problema at paggawa ng desisyon. Sa pag-unawa sa metakognisyon, makakalikha ka ng mga AI agent na hindi lamang mas matalino kundi mas nababago at episyente. Sa tunay na metakognisyon, makikita mo ang AI na hayagang nagre-rason tungkol sa sarili nitong rason.
+Ang metakognisyon, o “pag-iisip tungkol sa pag-iisip,” ay isang prosesong kognitibo na mas mataas ang antas at kinabibilangan ng kamalayan sa sarili at pagsasaayos sa sariling mga prosesong kognitibo. Sa larangan ng AI, binibigyang-kakayahan ng metakognisyon ang mga agent na suriin at iangkop ang kanilang mga estratehiya at kilos, na nagpapahusay sa kakayahan nilang lumutas ng problema at magpasya. Sa pag-unawa sa metakognisyon, makakagawa ka ng mga AI agent na hindi lamang mas matalino kundi mas madaling umangkop at mas episyente rin. Sa tunay na metakognisyon, makikita mong tahasang nangangatwiran ang AI tungkol sa sarili nitong pangangatwiran.
 
-Halimbawa: "Pinili ko ang mas murang flights dahil… maaaring may namimiss akong direct flights, kaya't susuriin ko muli."
-Pagsubaybay kung paano o bakit pinili ang isang tinukoy na ruta.
-- Napapansin na nagkamali ito dahil masyado itong umasa sa mga preferensya ng user mula sa huling pagkakataon, kaya binabago nito ang estratehiya sa paggawa ng desisyon, hindi lang ang huling rekomendasyon.
-- Nagdi-diagnose ng mga pattern tulad ng, "Kapag naririnig ko ang user na nagsabing 'masyadong masikip,' hindi lang ako aalisin ng ilang atraksyon kundi pag-iisipan ko rin na mali ang aking pamamaraang pagpili ng 'pinakatanyag na atraksyon' kung palagi kong inuuna ayon sa kasikatan."
+Halimbawa: “Mas pinili ko ang mas murang mga biyahe dahil… Baka may mga direktang biyahe akong hindi napansin, kaya susuriin ko ulit.”
+Pagsubaybay kung paano o bakit nito pinili ang isang partikular na ruta.
+- Pagpuna na nagkamali ito dahil labis itong umasa sa mga kagustuhan ng user noong nakaraan, kaya binabago nito ang estratehiya sa pagpapasya at hindi lamang ang panghuling rekomendasyon.
+- Pagtukoy sa mga pattern gaya ng, “Sa tuwing mababanggit ng user na ‘masyadong matao,’ hindi lang dapat ako mag-alis ng ilang atraksyon kundi dapat ko ring pag-isipan kung may mali sa paraan ko ng pagpili ng ‘mga pangunahing atraksyon’ kung palagi kong ibinabatay ang ranggo sa kasikatan.”
 
 ### Kahalagahan ng Metakognisyon sa mga AI Agent
 
-Mahalagang bahagi ang metakognisyon sa disenyo ng mga AI agent dahil sa mga sumusunod na dahilan:
+Mahalaga ang papel ng metakognisyon sa disenyo ng AI agent sa ilang kadahilanan:
 
-![Importance of Metacognition](../../../translated_images/tl/importance-of-metacognition.b381afe9aae352f7.webp)
+![Kahalagahan ng Metakognisyon](../../../translated_images/tl/importance-of-metacognition.b381afe9aae352f7.webp)
 
-- Pagmuni-muni sa Sarili: Kayang suriin ng mga agent ang kanilang sariling pagganap at tukuyin ang mga bahagi na kailangang pagbutihin.
-- Adaptability: Kayang baguhin ng mga agent ang kanilang mga estratehiya batay sa mga nakaraang karanasan at nagbabagong kapaligiran.
-- Pagwawasto ng Error: Kayang matuklasan at itama ng mga agent ang mga pagkakamali nang mag-isa, na nagreresulta sa mas tumpak na kinalabasan.
-- Pamamahala ng mga Mapagkukunan: Kayang i-optimize ng mga agent ang paggamit ng mga mapagkukunan, tulad ng oras at computational power, sa pamamagitan ng pagpaplano at pagsusuri ng kanilang mga aksyon.
+- Pagninilay sa Sarili: Nasusuri ng mga agent ang sarili nilang pagganap at natutukoy ang mga bahaging maaari pang pagbutihin.
+- Kakayahang Umangkop: Nabibigyang-daan ang mga agent na baguhin ang kanilang mga estratehiya batay sa mga nakaraang karanasan at nagbabagong kapaligiran.
+- Pagwawasto ng Error: Kusang natutukoy at naitatama ng mga agent ang mga error, na nagbubunga ng mas tumpak na mga resulta.
+- Pamamahala ng mga Mapagkukunan: Napapahusay ng mga agent ang paggamit ng mga mapagkukunan, gaya ng oras at lakas-pagkuwenta, sa pamamagitan ng pagpaplano at pagsusuri sa kanilang mga kilos.
 
-## Mga Komponent ng AI Agent
+## Mga Bahagi ng isang AI Agent
 
-Bago sumabak sa mga metakognitibong proseso, mahalagang maunawaan ang mga pangunahing sangkap ng AI agent. Karaniwan, ang AI agent ay binubuo ng:
+Bago talakayin ang mga prosesong metakognitibo, mahalagang maunawaan ang mga pangunahing bahagi ng isang AI agent. Karaniwang binubuo ang isang AI agent ng:
 
-- Persona: Ang personalidad at mga katangian ng agent, na naglalarawan kung paano ito makipag-ugnayan sa mga user.
-- Tools: Ang mga kakayahan at function na maaaring gawin ng agent.
-- Skills: Ang kaalaman at kasanayan na taglay ng agent.
+- Persona: Ang personalidad at mga katangian ng agent na nagtatakda kung paano ito nakikipag-ugnayan sa mga user.
+- Mga Tool: Ang mga kakayahan at tungkuling kayang gampanan ng agent.
+- Mga Kasanayan: Ang kaalaman at kadalubhasaan ng agent.
 
-Ang mga sangkap na ito ay nagtutulungan upang makabuo ng isang "expertise unit" na kayang magsagawa ng partikular na gawain.
+Nagtutulungan ang mga bahaging ito upang bumuo ng isang “yunit ng kadalubhasaan” na kayang magsagawa ng mga partikular na gawain.
 
 **Halimbawa**:
-Isipin ang isang travel agent, serbisyong agent na hindi lamang nagplaplano ng iyong bakasyon kundi ina-adjust din ang landas nito base sa real-time na datos at mga nakaraang karanasan ng customer.
+Isaalang-alang ang isang travel agent—isang serbisyo ng agent na hindi lamang nagpaplano ng iyong bakasyon kundi nag-aangkop din ng ruta nito batay sa real-time na datos at mga karanasan ng mga customer sa kanilang mga nakaraang biyahe.
 
-### Halimbawa: Metakognisyon sa Serbisyo ng Travel Agent
+### Halimbawa: Metakognisyon sa isang Serbisyo ng Travel Agent
 
-Isipin na nagdidisenyo ka ng isang travel agent service na pinatatakbo ng AI. Ang agent na ito, "Travel Agent," ay tumutulong sa mga user sa pagpaplano ng kanilang mga bakasyon. Upang isama ang metakognisyon, kailangan ng Travel Agent na suriin at ayusin ang kanilang mga aksyon batay sa kamalayan sa sarili at mga nakaraang karanasan. Ganito maaaring gampanan ng metakognisyon ang papel nito:
+Isipin mong nagdidisenyo ka ng serbisyong travel agent na pinapagana ng AI. Tinutulungan ng agent na ito, ang “Travel Agent,” ang mga user na magplano ng kanilang mga bakasyon. Para maisama ang metakognisyon, kailangang suriin at isaayos ng Travel Agent ang mga kilos nito batay sa kamalayan sa sarili at mga nakaraang karanasan. Narito kung paano makatutulong ang metakognisyon:
 
 #### Kasalukuyang Gawain
 
 Ang kasalukuyang gawain ay tulungan ang isang user na magplano ng biyahe papuntang Paris.
 
-#### Mga Hakbang sa Pagtatapos ng Gawain
+#### Mga Hakbang sa Pagkumpleto ng Gawain
 
-1. **Kunin ang mga Preferensya ng User**: Tanungin ang user tungkol sa kanilang mga petsa ng pagbiyahe, budget, interes (hal., museo, pagkain, pamimili), at anumang partikular na pangangailangan.
-2. **Kunin ang Impormasyon**: Maghanap ng mga opsyon sa flight, akomodasyon, atraksyon, at mga restawran na tugma sa mga preferensya ng user.
-3. **Gumawa ng mga Rekomendasyon**: Magbigay ng personalisadong itinerary na may detalye ng flight, booking sa hotel, at mga mungkahing aktibidad.
-4. **Ayusin Base sa Feedback**: Tanungin ang user para sa feedback sa mga rekomendasyon at gawin ang kinakailangang mga pagbabago.
+1. **Alamin ang mga Kagustuhan ng User**: Tanungin ang user tungkol sa mga petsa ng biyahe, badyet, mga interes (hal., mga museo, lutuin, pamimili), at anumang partikular na kinakailangan.
+2. **Kumuha ng Impormasyon**: Maghanap ng mga opsiyon sa flight, matutuluyan, atraksyon, at restawran na tumutugma sa mga kagustuhan ng user.
+3. **Bumuo ng mga Rekomendasyon**: Magbigay ng personalisadong iskedyul ng biyahe na may mga detalye ng flight, reserbasyon sa hotel, at mga mungkahing aktibidad.
+4. **Mag-ayos Batay sa Feedback**: Hingin sa user ang feedback tungkol sa mga rekomendasyon at gawin ang mga kinakailangang pagbabago.
 
 #### Mga Kinakailangang Mapagkukunan
 
-- Access sa flight at hotel booking databases.
+- Access sa mga database ng pagpapareserba ng flight at hotel.
 - Impormasyon tungkol sa mga atraksyon at restawran sa Paris.
-- Datos ng feedback mula sa mga nakaraang pakikipag-ugnayan sa user.
+- Datos ng feedback ng user mula sa mga nakaraang pakikipag-ugnayan.
 
-#### Karanasan at Pagmuni-muni sa Sarili
+#### Karanasan at Pagninilay sa Sarili
 
-Ginagamit ng Travel Agent ang metakognisyon upang suriin ang kanyang pagganap at matuto sa mga nakaraang karanasan. Halimbawa:
+Gumagamit ang Travel Agent ng metakognisyon para suriin ang pagganap nito at matuto mula sa mga nakaraang karanasan. Halimbawa:
 
-1. **Pagsusuri sa Feedback ng User**: Sinusuri ng Travel Agent ang feedback ng user upang malaman kung aling mga rekomendasyon ang nagustuhan at alin ang hindi. Ina-adjust nito ang mga susunod na mungkahi.
-2. **Adaptability**: Kung dati nang nabanggit ng user ang hindi pagkagusto sa mataong lugar, hindi na ire-rekomenda ng Travel Agent ang mga sikat na turistang lugar sa mga oras ng kasagsagan.
-3. **Pagwawasto ng Error**: Kung nagkamali ang Travel Agent sa nakaraang booking, tulad ng pag-suggest ng hotel na puno na, natutunan nitong mas maingat na suriin ang availability bago magbigay ng rekomendasyon.
+1. **Pagsusuri sa Feedback ng User**: Sinusuri ng Travel Agent ang feedback ng user para malaman kung aling mga rekomendasyon ang nagustuhan at kung alin ang hindi. Inaayon nito ang mga susunod na mungkahi batay rito.
+2. **Kakayahang Umangkop**: Kung nabanggit na dati ng isang user na ayaw niya sa mga mataong lugar, iiwasan ng Travel Agent na magrekomenda ng mga sikat na pasyalan sa mga oras ng dagsa ng tao sa mga susunod na pagkakataon.
+3. **Pagwawasto ng Error**: Kung nagkamali ang Travel Agent sa isang nakaraang pagpapareserba, gaya ng pagmumungkahi ng hotel na wala nang bakante, matututo itong mas masusing tiyakin ang availability bago magbigay ng mga rekomendasyon.
 
 #### Praktikal na Halimbawa para sa Developer
 
-Narito ang isang pinaikling halimbawa ng code para sa Travel Agent na may kasamang metakognisyon:
+Narito ang pinasimpleng halimbawa ng magiging hitsura ng code ng Travel Agent kapag isinama rito ang metakognisyon:
 
 ```python
 class Travel_Agent:
@@ -101,7 +103,7 @@ class Travel_Agent:
         self.user_preferences = preferences
 
     def retrieve_information(self):
-        # Maghanap ng mga flight, hotel, at atraksyon batay sa mga kagustuhan
+        # Search for flights, hotels, and attractions based on preferences
         flights = search_flights(self.user_preferences)
         hotels = search_hotels(self.user_preferences)
         attractions = search_attractions(self.user_preferences)
@@ -114,10 +116,10 @@ class Travel_Agent:
 
     def adjust_based_on_feedback(self, feedback):
         self.experience_data.append(feedback)
-        # Suriin ang puna at ayusin ang mga rekomendasyon sa hinaharap
+        # Analyze feedback and adjust future recommendations
         self.user_preferences = adjust_preferences(self.user_preferences, feedback)
 
-# Halimbawa ng paggamit
+# Example usage
 travel_agent = Travel_Agent()
 preferences = {
     "destination": "Paris",
@@ -134,70 +136,70 @@ travel_agent.adjust_based_on_feedback(feedback)
 
 #### Bakit Mahalaga ang Metakognisyon
 
-- **Pagmuni-muni sa Sarili**: Kayang suriin ng mga agent ang kanilang pagganap at tuklasin ang mga bahagi na kailangang pagbutihin.
-- **Adaptability**: Kayang baguhin ng mga agent ang estratehiya batay sa feedback at mga nagbabagong kalagayan.
-- **Pagwawasto ng Error**: Kayang awtomatikong matuklasan at itama ng mga agent ang mga pagkakamali.
-- **Pamamahala ng Mapagkukunan**: Kayang i-optimize ng mga agent ang paggamit ng mapagkukunan, gaya ng oras at computational power.
+- **Pagninilay sa Sarili**: Nasusuri ng mga agent ang kanilang pagganap at natutukoy ang mga bahaging maaari pang pagbutihin.
+- **Kakayahang Umangkop**: Nabibigyang-daan ang mga agent na baguhin ang kanilang mga estratehiya batay sa feedback at nagbabagong mga kondisyon.
+- **Pagwawasto ng Error**: Kusang natutukoy at naitatama ng mga agent ang mga pagkakamali.
+- **Pamamahala ng mga Mapagkukunan**: Napapahusay ng mga agent ang paggamit ng mga mapagkukunan, gaya ng oras at lakas-pagkuwenta.
 
-Sa pamamagitan ng pagsasama ng metakognisyon, makakapagbigay ang Travel Agent ng mas personalisado at tumpak na mga rekomendasyon sa paglalakbay, na nagpapabuti sa kabuuang karanasan ng user.
+Sa pagsasama ng metakognisyon, makapagbibigay ang Travel Agent ng mas personalisado at tumpak na mga rekomendasyon sa paglalakbay, na magpapahusay sa pangkalahatang karanasan ng user.
 
 ---
 
 ## 2. Pagpaplano sa mga Agent
 
-Ang pagpaplano ay isang mahalagang bahagi ng pag-uugali ng AI agent. Kasama rito ang paglalahad ng mga hakbang na kailangan upang makamit ang isang layunin, isinasaalang-alang ang kasalukuyang kalagayan, mga mapagkukunan, at posibleng mga hadlang.
+Mahalagang bahagi ng asal ng mga AI agent ang pagpaplano. Kabilang dito ang paglalahad ng mga hakbang na kailangan para makamit ang isang layunin, habang isinasaalang-alang ang kasalukuyang kalagayan, mga mapagkukunan, at mga posibleng balakid.
 
 ### Mga Elemento ng Pagpaplano
 
-- **Kasalukuyang Gawain**: Tukuyin nang malinaw ang gawain.
-- **Mga Hakbang sa Pagtatapos ng Gawain**: Hatiin ang gawain sa mga madaling pamahalaang bahagi.
-- **Mga Kinakailangang Mapagkukunan**: Tukuyin ang mga kailangang mapagkukunan.
-- **Karanasan**: Gamitin ang mga nakaraang karanasan upang gabayan ang pagpaplano.
+- **Kasalukuyang Gawain**: Malinaw na tukuyin ang gawain.
+- **Mga Hakbang sa Pagkumpleto ng Gawain**: Hatiin ang gawain sa mga hakbang na madaling pangasiwaan.
+- **Mga Kinakailangang Mapagkukunan**: Tukuyin ang mga kinakailangang mapagkukunan.
+- **Karanasan**: Gamitin ang mga nakaraang karanasan bilang batayan sa pagpaplano.
 
 **Halimbawa**:
-Narito ang mga hakbang na kailangang gawin ng Travel Agent upang matagumpay na matulungan ang user sa pagpaplano ng kanilang biyahe:
+Narito ang mga hakbang na kailangang gawin ng Travel Agent para epektibong matulungan ang isang user na magplano ng biyahe:
 
 ### Mga Hakbang para sa Travel Agent
 
-1. **Kunin ang Mga Preferensya ng User**
-   - Tanungin ang user tungkol sa mga detalye ng kanilang petsa ng pagbiyahe, budget, interes, at anumang partikular na pangangailangan.
-   - Mga halimbawa: "Kailan ka balak maglakbay?" "Ano ang iyong budget?" "Anong mga aktibidad ang gusto mo sa bakasyon?"
+1. **Alamin ang mga Kagustuhan ng User**
+   - Tanungin ang user tungkol sa mga detalye ng mga petsa ng biyahe, badyet, mga interes, at anumang partikular na kinakailangan.
+   - Mga halimbawa: “Kailan mo planong bumiyahe?” “Ano ang saklaw ng iyong badyet?” “Anong mga aktibidad ang gusto mong gawin kapag nagbabakasyon?”
 
-2. **Kunin ang Impormasyon**
-   - Maghanap ng mga kaugnay na opsyon sa paglalakbay batay sa mga preferensya ng user.
-   - **Mga Flight**: Maghanap ng mga available na flight na pasok sa budget at mga gustong petsa ng biyahe.
-   - **Akomodasyon**: Maghanap ng mga hotel o paupahang property na tugma sa mga preferensya ng user sa lokasyon, presyo, at mga gamit.
-   - **Mga Atraksyon at Restawran**: Tukuyin ang mga popular na atraksyon, aktibidad, at lugar-kainan na ayon sa interes ng user.
+2. **Kumuha ng Impormasyon**
+   - Maghanap ng mga angkop na opsiyon sa paglalakbay batay sa mga kagustuhan ng user.
+   - **Mga Flight**: Maghanap ng mga available na flight na pasok sa badyet ng user at sa mga gusto niyang petsa ng biyahe.
+   - **Matutuluyan**: Maghanap ng mga hotel o paupahang ari-arian na tumutugma sa mga kagustuhan ng user tungkol sa lokasyon, presyo, at mga pasilidad.
+   - **Mga Atraksyon at Restawran**: Tukuyin ang mga sikat na atraksyon, aktibidad, at kainan na naaayon sa mga interes ng user.
 
-3. **Gumawa ng mga Rekomendasyon**
-   - Tipunin ang nakuhang impormasyon sa isang personalisadong itinerary.
-   - Ibigay ang detalye gaya ng mga flight, booking sa hotel, at mga inirerekomendang aktibidad na naaayon sa preferensya ng user.
+3. **Bumuo ng mga Rekomendasyon**
+   - Pagsama-samahin ang nakuhang impormasyon sa isang personalisadong iskedyul ng biyahe.
+   - Magbigay ng mga detalye gaya ng mga opsiyon sa flight, reserbasyon sa hotel, at mga mungkahing aktibidad, at tiyaking naaayon ang mga rekomendasyon sa mga kagustuhan ng user.
 
-4. **Ipakita ang Itinerary sa User**
-   - Ibahagi ang iminungkahing itinerary sa user para sa kanilang pagsusuri.
-   - Halimbawa: "Narito ang isang iminungkahing itinerary para sa iyong biyahe sa Paris. Kasama rito ang detalye ng flight, booking sa hotel, at listahan ng mga inirerekomendang aktibidad at restawran. Sabihin mo lang kung ano ang palagay mo!"
+4. **Ipakita sa User ang Iskedyul ng Biyahe**
+   - Ibahagi sa user ang iminungkahing iskedyul ng biyahe para masuri niya ito.
+   - Halimbawa: “Narito ang iminungkahing iskedyul para sa biyahe mo papuntang Paris. Kabilang dito ang mga detalye ng flight, mga booking sa hotel, at listahan ng mga inirerekomendang aktibidad at restawran. Sabihin mo sa akin kung ano ang palagay mo!”
 
 5. **Kunin ang Feedback**
-   - Tanungin ang user para sa kanilang komento sa iminungkahing itinerary.
-   - Mga halimbawa: "Gusto mo ba ang mga flight options?" "Ayos ba ang hotel sa iyong pangangailangan?" "Mayroon bang gustong idagdag o alisin na aktibidad?"
+   - Hingin sa user ang feedback tungkol sa iminungkahing iskedyul ng biyahe.
+   - Mga halimbawa: “Gusto mo ba ang mga opsiyon sa flight?” “Angkop ba sa mga pangangailangan mo ang hotel?” “May mga aktibidad ka bang gustong idagdag o alisin?”
 
-6. **Ayusin Batay sa Feedback**
-   - Baguhin ang itinerary batay sa feedback ng user.
-   - Gawin ang mga kinakailangang pagbabago sa rekomendasyon ng flight, akomodasyon, at aktibidad upang mas humusay sa gusto ng user.
+6. **Mag-ayos Batay sa Feedback**
+   - Baguhin ang iskedyul ng biyahe batay sa feedback ng user.
+   - Gawin ang mga kinakailangang pagbabago sa mga rekomendasyon sa flight, matutuluyan, at aktibidad para mas tumugma ang mga ito sa mga kagustuhan ng user.
 
-7. **Pangwakas na Kumpirmasyon**
-   - Ipakita sa user ang binagong itinerary para sa kanilang pangwakas na kumpirmasyon.
-   - Halimbawa: "Ginawa ko na ang mga pagbabago batay sa iyong feedback. Narito ang binagong itinerary. Ayos ba sa iyo?"
+7. **Panghuling Pagkumpirma**
+   - Ipakita sa user ang na-update na iskedyul ng biyahe para sa panghuling pagkumpirma.
+   - Halimbawa: “Ginawa ko na ang mga pagbabago batay sa iyong feedback. Narito ang na-update na iskedyul ng biyahe. Ayos ba ang lahat para sa iyo?”
 
-8. **Mag-book at I-kumpirma ang mga Reserbasyon**
-   - Kapag inaprobahan na ng user ang itinerary, ituloy ang pag-book ng mga flight, akomodasyon, at mga aktibidad na nauna nang pinlano.
-   - Ipadala ang mga detalye ng kumpirmasyon sa user.
+8. **Mag-book at Kumpirmahin ang mga Reserbasyon**
+   - Kapag inaprubahan na ng user ang iskedyul ng biyahe, magpatuloy sa pag-book ng mga flight, matutuluyan, at anumang nakaplanong aktibidad.
+   - Ipadala sa user ang mga detalye ng pagkumpirma.
 
 9. **Magbigay ng Patuloy na Suporta**
-   - Manatiling handang tumulong sa user sa anumang pagbabago o karagdagang kahilingan bago at habang nasa biyahe sila.
-   - Halimbawa: "Kung kailangan mo pa ng tulong habang nasa biyahe, huwag mag-atubiling kontakin ako anumang oras!"
+   - Manatiling handang tumulong sa user sa anumang pagbabago o karagdagang kahilingan bago at habang bumibiyahe siya.
+   - Halimbawa: “Kung kailangan mo pa ng tulong habang nasa biyahe, huwag mag-atubiling makipag-ugnayan sa akin anumang oras!”
 
-### Halimbawa ng Interaksyon
+### Halimbawa ng Pakikipag-ugnayan
 
 ```python
 class Travel_Agent:
@@ -223,7 +225,7 @@ class Travel_Agent:
         self.experience_data.append(feedback)
         self.user_preferences = adjust_preferences(self.user_preferences, feedback)
 
-# Halimbawa ng paggamit sa loob ng isang kahilingan sa booing
+# Example usage within a booing request
 travel_agent = Travel_Agent()
 preferences = {
     "destination": "Paris",
@@ -240,46 +242,46 @@ travel_agent.adjust_based_on_feedback(feedback)
 
 ## 3. Corrective RAG System
 
-Una, magsimula tayo sa pag-unawa ng pagkakaiba ng RAG Tool at Pre-emptive Context Load
+Una, unawain muna natin ang pagkakaiba ng RAG Tool at Pre-emptive Context Load
 
-![RAG vs Context Loading](../../../translated_images/tl/rag-vs-context.9eae588520c00921.webp)
+![RAG kumpara sa Paglo-load ng Konteksto](../../../translated_images/tl/rag-vs-context.9eae588520c00921.webp)
 
 ### Retrieval-Augmented Generation (RAG)
 
-Pinagsasama ng RAG ang isang retrieval system at isang generative model. Kapag may query, kinukuha ng retrieval system ang mga kaugnay na dokumento o datos mula sa panlabas na pinagmulan, at ang nakuhang impormasyon ay ginagamit upang palakasin ang input sa generative model. Nakakatulong ito sa modelong makabuo ng mas tumpak at kontekstwal na mga sagot.
+Pinagsasama ng RAG ang isang sistema ng pagkuha ng impormasyon at isang generative model. Kapag may query, kinukuha ng sistema ng pagkuha ng impormasyon ang mga kaugnay na dokumento o datos mula sa panlabas na pinagmulan, at ginagamit ang impormasyong ito upang dagdagan ang input ng generative model. Tinutulungan nito ang model na makabuo ng mga tugong mas tumpak at mas angkop sa konteksto.
 
-Sa isang RAG system, kinukuha ng agent ang mga kaugnay na impormasyon mula sa knowledge base at ginagamit ito upang makabuo ng angkop na mga sagot o aksyon.
+Sa isang RAG system, kumukuha ang agent ng kaugnay na impormasyon mula sa knowledge base at ginagamit ito para bumuo ng mga angkop na tugon o kilos.
 
-### Approach ng Corrective RAG
+### Pamamaraan ng Corrective RAG
 
-Nakatuon ang approach ng Corrective RAG sa paggamit ng mga teknik ng RAG upang itama ang mga error at pagbutihin ang katumpakan ng mga AI agent. Kabilang dito ang:
+Nakatuon ang pamamaraan ng Corrective RAG sa paggamit ng mga teknik ng RAG upang itama ang mga error at pahusayin ang katumpakan ng mga AI agent. Kabilang dito ang:
 
-1. **Prompting Technique**: Paggamit ng mga partikular na prompt upang gabayan ang agent sa pagkuha ng kaugnay na impormasyon.
-2. **Tool**: Pagpapatupad ng mga algorithm at mekanismo na nagpapahintulot sa agent na suriin ang kaugnayan ng nakuhang impormasyon at makahingi ng tamang mga sagot.
-3. **Evaluation**: Patuloy na pagtataya sa pagganap ng agent at paggawa ng mga pagsasaayos upang mapabuti ang katumpakan at kahusayan nito.
+1. **Pamamaraan sa Prompt**: Paggamit ng mga partikular na prompt para gabayan ang agent sa pagkuha ng kaugnay na impormasyon.
+2. **Tool**: Pagpapatupad ng mga algorithm at mekanismong nagbibigay-kakayahan sa agent na suriin ang kaugnayan ng nakuhang impormasyon at bumuo ng mga tumpak na tugon.
+3. **Pagsusuri**: Patuloy na pagtatasa sa pagganap ng agent at paggawa ng mga pagbabago upang mapahusay ang katumpakan at episyensiya nito.
 
 #### Halimbawa: Corrective RAG sa isang Search Agent
 
-Isipin ang isang search agent na kumukuha ng impormasyon mula sa web upang sagutin ang mga query ng user. Ang approach ng Corrective RAG ay maaaring magsama ng:
+Isaalang-alang ang isang search agent na kumukuha ng impormasyon mula sa web para sagutin ang mga query ng user. Maaaring kabilang sa pamamaraan ng Corrective RAG ang:
 
-1. **Prompting Technique**: Pagbuo ng mga search query batay sa input ng user.
-2. **Tool**: Paggamit ng natural language processing at machine learning algorithms upang i-rank at i-filter ang mga resulta ng paghahanap.
-3. **Evaluation**: Pagsusuri ng feedback ng user upang matukoy at itama ang mga maling impormasyon sa mga nakuhang datos.
+1. **Pamamaraan sa Prompt**: Pagbuo ng mga query sa paghahanap batay sa input ng user.
+2. **Tool**: Paggamit ng natural language processing at mga algorithm ng machine learning para bigyan ng ranggo at salain ang mga resulta ng paghahanap.
+3. **Pagsusuri**: Pagsusuri sa feedback ng user upang matukoy at maitama ang mga kamalian sa nakuhang impormasyon.
 
 ### Corrective RAG sa Travel Agent
 
-Pinapalakas ng Corrective RAG (Retrieval-Augmented Generation) ang kakayahan ng AI na kumuha at gumawa ng impormasyon habang itinatama ang anumang mga kamalian. Tingnan natin kung paano magagamit ng Travel Agent ang approach na ito upang makapagbigay ng mas tumpak at kaugnay na mga rekomendasyon sa paglalakbay.
+Pinahuhusay ng Corrective RAG (Retrieval-Augmented Generation) ang kakayahan ng AI na kumuha at bumuo ng impormasyon habang itinatama ang anumang kamalian. Tingnan natin kung paano magagamit ng Travel Agent ang pamamaraan ng Corrective RAG para makapagbigay ng mas tumpak at may-kaugnayang mga rekomendasyon sa paglalakbay.
 
-Kasama rito ang:
+Kabilang dito ang:
 
-- **Prompting Technique:** Paggamit ng mga partikular na prompt upang gabayan ang agent sa pagkuha ng mga kaugnay na impormasyon.
-- **Tool:** Pagpapatupad ng mga algorithm at mekanismo na nagpapahintulot sa agent na suriin ang kahalagahan ng nakuhang impormasyon at makagawa ng tamang mga sagot.
-- **Evaluation:** Patuloy na pagtataya sa pagganap ng agent at paggawa ng mga pagsasaayos upang mapabuti ang katumpakan at kahusayan nito.
+- **Pamamaraan sa Prompt:** Paggamit ng mga partikular na prompt para gabayan ang agent sa pagkuha ng kaugnay na impormasyon.
+- **Tool:** Pagpapatupad ng mga algorithm at mekanismong nagbibigay-kakayahan sa agent na suriin ang kaugnayan ng nakuhang impormasyon at bumuo ng mga tumpak na tugon.
+- **Pagsusuri:** Patuloy na pagtatasa sa pagganap ng agent at paggawa ng mga pagbabago upang mapahusay ang katumpakan at episyensiya nito.
 
 #### Mga Hakbang sa Pagpapatupad ng Corrective RAG sa Travel Agent
 
-1. **Paunang Interaksyon sa User**
-   - Kinukuha ng Travel Agent ang paunang mga preferensya mula sa user, gaya ng destinasyon, mga petsa ng pagbiyahe, budget, at interes.
+1. **Paunang Pakikipag-ugnayan sa User**
+   - Kinukuha ng Travel Agent ang mga paunang kagustuhan ng user, gaya ng destinasyon, mga petsa ng biyahe, badyet, at mga interes.
    - Halimbawa:
 
      ```python
@@ -292,7 +294,7 @@ Kasama rito ang:
      ```
 
 2. **Pagkuha ng Impormasyon**
-   - Kinukuha ng Travel Agent ang impormasyon tungkol sa mga flight, akomodasyon, atraksyon, at mga restawran batay sa preferensya ng user.
+   - Kumukuha ang Travel Agent ng impormasyon tungkol sa mga flight, matutuluyan, atraksyon, at restawran batay sa mga kagustuhan ng user.
    - Halimbawa:
 
      ```python
@@ -301,8 +303,8 @@ Kasama rito ang:
      attractions = search_attractions(preferences)
      ```
 
-3. **Paggawa ng Paunang Rekomendasyon**
-   - Ginagamit ng Travel Agent ang nakuhang impormasyon upang makabuo ng personalisadong itinerary.
+3. **Pagbuo ng mga Paunang Rekomendasyon**
+   - Ginagamit ng Travel Agent ang nakuhang impormasyon upang bumuo ng personalisadong iskedyul ng biyahe.
    - Halimbawa:
 
      ```python
@@ -311,7 +313,7 @@ Kasama rito ang:
      ```
 
 4. **Pagkuha ng Feedback ng User**
-   - Tinanong ng Travel Agent ang user para sa kanilang opinyon sa paunang mga rekomendasyon.
+   - Hingin ng Travel Agent sa user ang feedback tungkol sa mga paunang rekomendasyon.
    - Halimbawa:
 
      ```python
@@ -322,7 +324,7 @@ Kasama rito ang:
      ```
 
 5. **Proseso ng Corrective RAG**
-   - **Prompting Technique**: Gumagawa ang Travel Agent ng bagong mga search query batay sa feedback ng user.
+   - **Pamamaraan sa Prompt**: Bumubuo ang Travel Agent ng mga bagong query sa paghahanap batay sa feedback ng user.
      - Halimbawa:
 
        ```python
@@ -330,7 +332,7 @@ Kasama rito ang:
            preferences["avoid"] = feedback["disliked"]
        ```
 
-   - **Tool**: Ginagamit ng Travel Agent ang mga algorithm upang i-rank at i-filter ang mga bagong resulta ng paghahanap, binibigyang-diin ang kaugnayan base sa feedback ng user.
+   - **Tool**: Gumagamit ang Travel Agent ng mga algorithm upang bigyan ng ranggo at salain ang mga bagong resulta ng paghahanap, at binibigyang-diin ang kaugnayan ng mga ito batay sa feedback ng user.
      - Halimbawa:
 
        ```python
@@ -339,7 +341,7 @@ Kasama rito ang:
        print("Updated Itinerary:", new_itinerary)
        ```
 
-   - **Evaluation**: Patuloy na sinusuri ng Travel Agent ang kaugnayan at katumpakan ng mga rekomendasyon nito sa pamamagitan ng pag-aanalisa sa feedback ng user at paggawa ng kinakailangang mga pagbabago.
+   - **Pagsusuri**: Patuloy na sinusuri ng Travel Agent ang kaugnayan at katumpakan ng mga rekomendasyon nito sa pamamagitan ng pagsusuri sa feedback ng user at paggawa ng mga kinakailangang pagbabago.
      - Halimbawa:
 
        ```python
@@ -355,7 +357,7 @@ Kasama rito ang:
 
 #### Praktikal na Halimbawa
 
-Narito ang isang pinaikling halimbawa ng Python code na nagsasama ng Corrective RAG approach sa Travel Agent:
+Narito ang pinasimpleng halimbawa ng Python code na gumagamit ng pamamaraan ng Corrective RAG sa Travel Agent:
 
 ```python
 class Travel_Agent:
@@ -383,7 +385,7 @@ class Travel_Agent:
         new_itinerary = self.generate_recommendations()
         return new_itinerary
 
-# Halimbawa ng paggamit
+# Example usage
 travel_agent = Travel_Agent()
 preferences = {
     "destination": "Paris",
@@ -399,15 +401,16 @@ new_itinerary = travel_agent.adjust_based_on_feedback(feedback)
 print("Updated Itinerary:", new_itinerary)
 ```
 
-### Pre-emptive Context Load
-Ang Pre-emptive Context Load ay nagsasangkot ng pag-load ng kaugnay na konteksto o background na impormasyon sa model bago pa man iproseso ang isang query. Nangangahulugan ito na may access ang model sa impormasyong ito mula sa simula, na makakatulong upang makabuo ito ng mas may kaalamang mga tugon nang hindi na kailangang kumuha pa ng karagdagang data habang nagpapatuloy ang proseso.
+### Paunang Pagkarga ng Konteksto
 
-Narito ang isang pinasimpleng halimbawa kung paano maaaring magmukhang isang pre-emptive context load para sa isang travel agent application sa Python:
+Ang paunang pagkarga ng konteksto ay kinabibilangan ng pagkarga ng may-kaugnayang konteksto o impormasyon sa background sa modelo bago magproseso ng query. Nangangahulugan ito na may access ang modelo sa impormasyong ito mula pa sa simula, na makatutulong dito na makabuo ng mas may-kaalamang mga tugon nang hindi na kailangang kumuha ng karagdagang datos habang nagpoproseso.
+
+Narito ang pinasimpleng halimbawa kung paano maaaring gawin ang paunang pagkarga ng konteksto para sa isang travel agent application sa Python:
 
 ```python
 class TravelAgent:
     def __init__(self):
-        # I-pre-load ang mga sikat na destinasyon at ang kanilang impormasyon
+        # Pre-load popular destinations and their information
         self.context = {
             "Paris": {"country": "France", "currency": "Euro", "language": "French", "attractions": ["Eiffel Tower", "Louvre Museum"]},
             "Tokyo": {"country": "Japan", "currency": "Yen", "language": "Japanese", "attractions": ["Tokyo Tower", "Shibuya Crossing"]},
@@ -416,14 +419,14 @@ class TravelAgent:
         }
 
     def get_destination_info(self, destination):
-        # Kumuha ng impormasyon ng destinasyon mula sa na-pre-load na konteksto
+        # Fetch destination information from pre-loaded context
         info = self.context.get(destination)
         if info:
             return f"{destination}:\nCountry: {info['country']}\nCurrency: {info['currency']}\nLanguage: {info['language']}\nAttractions: {', '.join(info['attractions'])}"
         else:
             return f"Sorry, we don't have information on {destination}."
 
-# Halimbawa ng paggamit
+# Example usage
 travel_agent = TravelAgent()
 print(travel_agent.get_destination_info("Paris"))
 print(travel_agent.get_destination_info("Tokyo"))
@@ -431,27 +434,27 @@ print(travel_agent.get_destination_info("Tokyo"))
 
 #### Paliwanag
 
-1. **Initialization (`__init__` method)**: Ang klase na `TravelAgent` ay nag-pre-load ng isang diksyunaryo na naglalaman ng impormasyon tungkol sa mga sikat na destinasyon gaya ng Paris, Tokyo, New York, at Sydney. Kasama sa diksyunaryong ito ang mga detalye tulad ng bansa, pera, wika, at mga pangunahing atraksyon para sa bawat destinasyon.
+1. **Pagsisimula (`__init__` method)**: Paunang nagkakarga ang `TravelAgent` class ng diksyunaryong naglalaman ng impormasyon tungkol sa mga sikat na destinasyon gaya ng Paris, Tokyo, New York, at Sydney. Kasama sa diksyunaryong ito ang mga detalye gaya ng bansa, salapi, wika, at mga pangunahing pasyalan para sa bawat destinasyon.
 
-2. **Pagkuha ng Impormasyon (`get_destination_info` method)**: Kapag nagtatanong ang user tungkol sa isang partikular na destinasyon, kinukuha ng `get_destination_info` method ang kaugnay na impormasyon mula sa na-pre-load na kontekstong diksyunaryo.
+2. **Pagkuha ng Impormasyon (`get_destination_info` method)**: Kapag nagtanong ang isang user tungkol sa isang partikular na destinasyon, kinukuha ng `get_destination_info` method ang may-kaugnayang impormasyon mula sa diksyunaryo ng paunang naikargang konteksto.
 
-Sa pamamagitan ng pag-pre-load ng konteksto, ang travel agent application ay mabilis na makakasagot sa mga tanong ng user nang hindi na kailangang kumuha ng impormasyon mula sa panlabas na pinagmulan sa real-time. Ginagawa nitong mas epektibo at mabilis ang aplikasyon.
+Sa pamamagitan ng paunang pagkarga ng konteksto, mabilis na makasasagot ang travel agent application sa mga query ng user nang hindi kinakailangang kunin ang impormasyong ito mula sa panlabas na pinagmulan nang real-time. Dahil dito, nagiging mas episyente at mas tumutugon ang application.
 
-### Pag-bootstrap ng Plano na May Layunin Bago Mag-Iterate
+### Pagbuo ng Panimulang Plano na may Layunin Bago Mag-ulit
 
-Ang pag-bootstrap ng plano na may layunin ay nagsisimula sa isang malinaw na objective o target na resulta na isinasaisip. Sa pamamagitan ng pagtukoy ng layunin na ito nang maaga, magagamit ito ng model bilang patnubay sa buong iterative na proseso. Nakakatulong ito upang matiyak na bawat pag-ulit ay lumalapit sa pag-abot ng nais na resulta, kaya mas epektibo at naka-focus ang proseso.
+Ang pagbuo ng panimulang plano na may layunin ay nangangahulugan ng pagsisimula nang may malinaw na pakay o resultang nais makamit. Sa pamamagitan ng pagtukoy sa layuning ito sa simula pa lang, magagamit ito ng modelo bilang gabay sa buong paulit-ulit na proseso. Nakakatulong ito upang matiyak na sa bawat pag-ulit ay mas napapalapit sa pagkamit ng ninanais na resulta, kaya nagiging mas episyente at nakatuon ang proseso.
 
-Narito ang isang halimbawa kung paano mo maibootstrap ang isang travel plan na may layunin bago mag-iterate para sa isang travel agent sa Python:
+Narito ang halimbawa kung paano ka maaaring bumuo ng panimulang plano sa paglalakbay na may layunin bago mag-ulit para sa isang travel agent sa Python:
 
-### Scenario
+### Sitwasyon
 
-Nais ng isang travel agent na magplano ng isang customized na bakasyon para sa isang kliyente. Ang layunin ay gumawa ng travel itinerary na pinakamataas ang kasiyahan ng kliyente base sa kanilang mga kagustuhan at budget.
+Nais ng isang travel agent na magplano ng pasadyang bakasyon para sa isang kliyente. Layunin nitong gumawa ng itineraryo sa paglalakbay na nagpapalaki sa kasiyahan ng kliyente batay sa kanilang mga kagustuhan at badyet.
 
 ### Mga Hakbang
 
-1. Tukuyin ang mga kagustuhan at budget ng kliyente.
-2. I-bootstrap ang panimulang plano base sa mga kagustuhang ito.
-3. Mag-iterate upang pinuhin ang plano, inoooptimize para sa kasiyahan ng kliyente.
+1. Tukuyin ang mga kagustuhan at badyet ng kliyente.
+2. Bumuo ng paunang plano batay sa mga kagustuhang ito.
+3. Ulitin ang proseso upang pinuhin ang plano at i-optimize ito para sa kasiyahan ng kliyente.
 
 #### Python Code
 
@@ -488,7 +491,7 @@ class TravelAgent:
     def calculate_cost(self, plan, new_destination):
         return sum(destination['cost'] for destination in plan) + new_destination['cost']
 
-# Halimbawa ng paggamit
+# Example usage
 destinations = [
     {"name": "Paris", "cost": 1000, "activity": "sightseeing"},
     {"name": "Tokyo", "cost": 1200, "activity": "shopping"},
@@ -509,55 +512,55 @@ print("Refined Plan:", refined_plan)
 
 #### Paliwanag ng Code
 
-1. **Initialization (`__init__` method)**: Inilulunsad ang klase na `TravelAgent` na may listahan ng mga potensyal na destinasyon, bawat isa ay may mga katangian tulad ng pangalan, gastos, at uri ng aktibidad.
+1. **Pagsisimula (`__init__` method)**: Sinisimulan ang `TravelAgent` class gamit ang listahan ng mga posibleng destinasyon, na bawat isa ay may mga katangiang gaya ng pangalan, gastos, at uri ng aktibidad.
 
-2. **Pag-bootstrap ng Plano (`bootstrap_plan` method)**: Lumilikha ito ng panimulang travel plan batay sa mga kagustuhan ng kliyente at budget. Iniiikot nito ang listahan ng mga destinasyon at idinadagdag sa plano kung tugma ito sa mga kagustuhan ng kliyente at kasya sa budget.
+2. **Pagbuo ng Panimulang Plano (`bootstrap_plan` method)**: Gumagawa ang method na ito ng paunang plano sa paglalakbay batay sa mga kagustuhan at badyet ng kliyente. Inuulit nito ang mga destinasyon sa listahan at idinaragdag ang mga ito sa plano kung tumutugma ang mga ito sa mga kagustuhan ng kliyente at pasok sa badyet.
 
-3. **Pagtutugma ng Mga Kagustuhan (`match_preferences` method)**: Sinusuri ng method na ito kung tugma ang destinasyon sa mga kagustuhan ng kliyente.
+3. **Pagtutugma ng mga Kagustuhan (`match_preferences` method)**: Sinusuri ng method na ito kung tumutugma ang isang destinasyon sa mga kagustuhan ng kliyente.
 
-4. **Pag-iterate ng Plano (`iterate_plan` method)**: Pinipino ng method na ito ang panimulang plano sa pamamagitan ng pagsubok na palitan ang bawat destinasyon sa plano ng mas angkop na tugma, isinasaalang-alang ang kagustuhan ng kliyente at mga limitasyon sa budget.
+4. **Pag-ulit sa Plano (`iterate_plan` method)**: Pinipino ng method na ito ang paunang plano sa pamamagitan ng pagsubok na palitan ang bawat destinasyon sa plano ng mas angkop na destinasyon, nang isinasaalang-alang ang mga kagustuhan at limitasyon sa badyet ng kliyente.
 
-5. **Pagkalkula ng Gastos (`calculate_cost` method)**: Kinakalkula ng method na ito ang kabuuang gastos ng kasalukuyang plano, kasama na ang posibleng bagong destinasyon.
+5. **Pagkalkula ng Gastos (`calculate_cost` method)**: Kinakalkula ng method na ito ang kabuuang gastos ng kasalukuyang plano, kasama ang posibleng bagong destinasyon.
 
 #### Halimbawa ng Paggamit
 
-- **Unang Plano**: Gumawa ang travel agent ng panimulang plano base sa mga kagustuhan ng kliyente para sa sightseeing at budget na $2000.
-- **Pinong Plano**: Inulit-ulit ng travel agent ang plano, ini-optimize para sa mga kagustuhan at budget ng kliyente.
+- **Paunang Plano**: Gumagawa ang travel agent ng paunang plano batay sa kagustuhan ng kliyente na mamasyal at sa badyet na $2000.
+- **Pinong Plano**: Inuulit ng travel agent ang proseso sa plano at ini-optimize ito ayon sa mga kagustuhan at badyet ng kliyente.
 
-Sa pamamagitan ng pag-bootstrap ng plano na may malinaw na layunin (hal., pag-maximize ng kasiyahan ng kliyente) at pag-iterate upang pinuhin ang plano, makakagawa ang travel agent ng customized at mahusay na travel itinerary para sa kliyente. Tinitiyak ng paraang ito na ang travel plan ay naka-align sa mga kagustuhan at budget ng kliyente mula sa simula at pinapabuti sa bawat pag-ulit.
+Sa pamamagitan ng pagbuo ng panimulang plano na may malinaw na layunin (hal., palakihin ang kasiyahan ng kliyente) at pag-ulit upang pinuhin ito, makagagawa ang travel agent ng pasadya at na-optimize na itineraryo sa paglalakbay para sa kliyente. Tinitiyak ng paraang ito na naaayon ang plano sa paglalakbay sa mga kagustuhan at badyet ng kliyente mula pa sa simula, at napapahusay ito sa bawat pag-ulit.
 
-### Paggamit ng LLM para sa Re-ranking at Scoring
+### Paggamit sa LLM para sa Muling Pagraranggo at Pagmamarka
 
-Maaaring gamitin ang Large Language Models (LLMs) para sa re-ranking at scoring sa pamamagitan ng pagsusuri sa kaugnayan at kalidad ng mga nai-retrieve na dokumento o nabuo na mga tugon. Ganito ito gumagana:
+Maaaring gamitin ang Large Language Models (LLM) sa muling pagraranggo at pagmamarka sa pamamagitan ng pagsusuri sa kaugnayan at kalidad ng mga nakuhang dokumento o nabuong tugon. Ganito ang proseso:
 
-**Retrieval:** Kinukuha ng unang hakbang sa retrieval ang isang hanay ng mga kandidato na dokumento o tugon base sa query.
+**Pagkuha:** Kinukuha sa paunang hakbang ng pagkuha ang isang hanay ng mga posibleng dokumento o tugon batay sa query.
 
-**Re-ranking:** Sinusuri ng LLM ang mga kandidato at muli nitong inaayos ayon sa kaugnayan at kalidad. Sinasigurado ng hakbang na ito na ang pinaka-kaugnay at mataas na kalidad na impormasyon ang mauna.
+**Muling pagraranggo:** Sinusuri ng LLM ang mga posibleng kandidato at muling niraranggo ang mga ito batay sa kaugnayan at kalidad ng mga ito. Tinitiyak ng hakbang na ito na unang ipapakita ang pinakanauugnay at pinakamataas ang kalidad na impormasyon.
 
-**Scoring:** Nagbibigay ang LLM ng mga score sa bawat kandidato, na sumasalamin sa kanilang kaugnayan at kalidad. Nakakatulong ito sa pagpili ng pinakamahusay na tugon o dokumento para sa user.
+**Pagmamarka:** Nagtatalaga ang LLM ng mga marka sa bawat kandidato bilang pagsukat sa kaugnayan at kalidad ng mga ito. Nakakatulong ito sa pagpili ng pinakamahusay na tugon o dokumento para sa user.
 
-Sa pamamagitan ng paggamit ng LLM para sa re-ranking at scoring, maaaring makapagbigay ang sistema ng mas tumpak at kontekstwal na kaugnay na impormasyon, na nagpapabuti sa kabuuang karanasan ng user.
+Sa paggamit ng mga LLM para sa muling pagraranggo at pagmamarka, makapagbibigay ang system ng mas tumpak at may-kaugnayang impormasyon batay sa konteksto, na magpapahusay sa pangkalahatang karanasan ng user.
 
-Narito ang isang halimbawa kung paano maaaring gamitin ng isang travel agent ang Large Language Model (LLM) para sa re-ranking at scoring ng mga travel destination base sa mga kagustuhan ng user sa Python:
+Narito ang halimbawa kung paano maaaring gumamit ang isang travel agent ng Large Language Model (LLM) upang muling magranggo at magmarka ng mga destinasyon sa paglalakbay batay sa mga kagustuhan ng user sa Python:
 
-#### Scenario - Paglalakbay Batay sa Mga Kagustuhan
+#### Sitwasyon - Paglalakbay Batay sa mga Kagustuhan
 
-Nais ng travel agent na irekomenda ang pinakamahusay na travel destinations sa isang kliyente base sa kanilang mga kagustuhan. Tutulungan ng LLM na muli ayusin at bigyan ng score ang mga destinasyon upang matiyak na ang pinaka-kaugnay na mga opsyon ang ipapakita.
+Nais magrekomenda ng travel agent ng pinakamagagandang destinasyon sa paglalakbay sa isang kliyente batay sa kanilang mga kagustuhan. Tutulong ang LLM na muling magranggo at magmarka sa mga destinasyon upang matiyak na maipapakita ang mga opsyong pinakanauugnay.
 
 #### Mga Hakbang:
 
 1. Kolektahin ang mga kagustuhan ng user.
-2. Kunin ang listahan ng mga potensyal na travel destinations.
-3. Gamitin ang LLM para i-re-rank at bigyan ng score ang mga destinasyon base sa mga kagustuhan ng user.
+2. Kumuha ng listahan ng mga posibleng destinasyon sa paglalakbay.
+3. Gamitin ang LLM upang muling magranggo at magmarka sa mga destinasyon batay sa mga kagustuhan ng user.
 
-Narito kung paano mo maaaring i-update ang naunang halimbawa para gamitin ang Azure OpenAI Services:
+Narito kung paano mo maa-update ang naunang halimbawa upang gumamit ng Azure OpenAI Services:
 
 #### Mga Kinakailangan
 
 1. Kailangan mong magkaroon ng Azure subscription.
-2. Gumawa ng Azure OpenAI resource at makuha ang iyong API key.
+2. Gumawa ng Azure OpenAI resource at kunin ang iyong API key.
 
-#### Halimbawa ng Python Code
+#### Halimbawang Python Code
 
 ```python
 import requests
@@ -568,10 +571,10 @@ class TravelAgent:
         self.destinations = destinations
 
     def get_recommendations(self, preferences, api_key, endpoint):
-        # Bumuo ng prompt para sa Azure OpenAI
+        # Generate a prompt for the Azure OpenAI
         prompt = self.generate_prompt(preferences)
         
-        # Tukuyin ang mga headers at payload para sa kahilingan
+        # Define headers and payload for the request
         headers = {
             'Content-Type': 'application/json',
             'Authorization': f'Bearer {api_key}'
@@ -582,11 +585,11 @@ class TravelAgent:
             "temperature": 0.7
         }
         
-        # Tawagan ang Azure OpenAI API upang makuha ang muling inayos at naiskoring mga destinasyon
+        # Call the Azure OpenAI API to get the re-ranked and scored destinations
         response = requests.post(endpoint, headers=headers, json=payload)
         response_data = response.json()
         
-        # Kunin at ibalik ang mga rekomendasyon
+        # Extract and return the recommendations
         recommendations = response_data['choices'][0]['text'].strip().split('\n')
         return recommendations
 
@@ -599,7 +602,7 @@ class TravelAgent:
             prompt += f"- {destination['name']}: {destination['description']}\n"
         return prompt
 
-# Halimbawa ng paggamit
+# Example usage
 destinations = [
     {"name": "Paris", "description": "City of lights, known for its art, fashion, and culture."},
     {"name": "Tokyo", "description": "Vibrant city, famous for its modernity and traditional temples."},
@@ -620,73 +623,73 @@ for rec in recommendations:
 
 #### Paliwanag ng Code - Preference Booker
 
-1. **Initialization**: Ang `TravelAgent` class ay inilunsad na may listahan ng mga potensyal na travel destinations, bawat isa ay may mga attribute tulad ng pangalan at deskripsyon.
+1. **Pagsisimula**: Sinisimulan ang `TravelAgent` class gamit ang listahan ng mga posibleng destinasyon sa paglalakbay, na bawat isa ay may mga katangiang gaya ng pangalan at paglalarawan.
 
-2. **Pagkuha ng mga Rekomendasyon (`get_recommendations` method)**: Bumubuo ang method na ito ng prompt para sa Azure OpenAI service batay sa mga kagustuhan ng user at gumagawa ng HTTP POST request sa Azure OpenAI API upang makuha ang mga re-rank at scored na destinasyon.
+2. **Pagkuha ng mga Rekomendasyon (`get_recommendations` method)**: Bumubuo ang method na ito ng prompt para sa Azure OpenAI service batay sa mga kagustuhan ng user at nagpapadala ng HTTP POST request sa Azure OpenAI API upang makakuha ng mga destinasyong muling niranggo at minarkahan.
 
-3. **Pagbuo ng Prompt (`generate_prompt` method)**: Ino-construct ng method na ito ang prompt para sa Azure OpenAI, kasama ang mga kagustuhan ng user at ang listahan ng mga destinasyon. Ginagabay ng prompt ang modelo na i-re-rank at bigyan ng score ang mga destinasyon base sa mga ibinigay na kagustuhan.
+3. **Pagbuo ng Prompt (`generate_prompt` method)**: Bumubuo ang method na ito ng prompt para sa Azure OpenAI, kasama ang mga kagustuhan ng user at ang listahan ng mga destinasyon. Ginagabayan ng prompt ang modelo upang muling magranggo at magmarka sa mga destinasyon batay sa mga ibinigay na kagustuhan.
 
-4. **API Call**: Ginagamit ang `requests` library upang gumawa ng HTTP POST request sa Azure OpenAI API endpoint. Ang tugon ay naglalaman ng mga re-rank at scored na destinasyon.
+4. **Pagtawag sa API**: Ginagamit ang `requests` library upang magpadala ng HTTP POST request sa endpoint ng Azure OpenAI API. Naglalaman ang tugon ng mga destinasyong muling niranggo at minarkahan.
 
-5. **Halimbawa ng Paggamit**: Kinokolekta ng travel agent ang mga kagustuhan ng user (hal., interes sa sightseeing at magkakaibang kultura) at ginagamit ang Azure OpenAI service para makakuha ng re-rank at scored na mga rekomendasyon ng travel destinations.
+5. **Halimbawa ng Paggamit**: Kinokolekta ng travel agent ang mga kagustuhan ng user (hal., interes sa pamamasyal at sari-saring kultura) at ginagamit ang Azure OpenAI service upang makakuha ng mga rekomendasyon sa mga destinasyon sa paglalakbay na muling niranggo at minarkahan.
 
-Siguraduhing palitan ang `your_azure_openai_api_key` ng aktwal mong Azure OpenAI API key at ang `https://your-endpoint.com/...` ng aktwal na endpoint URL ng iyong Azure OpenAI deployment.
+Tiyaking palitan ang `your_azure_openai_api_key` ng aktuwal mong Azure OpenAI API key at ang `https://your-endpoint.com/...` ng aktuwal na endpoint URL ng iyong Azure OpenAI deployment.
 
-Sa pamamagitan ng paggamit ng LLM para sa re-ranking at scoring, makakapagbigay ang travel agent ng mas personalized at kaugnay na travel recommendations sa mga kliyente, na nagpapahusay sa kanilang pangkalahatang karanasan.
+Sa paggamit sa LLM para sa muling pagraranggo at pagmamarka, makapagbibigay ang travel agent ng mas personal at nauugnay na mga rekomendasyon sa paglalakbay sa mga kliyente, na magpapahusay sa kanilang pangkalahatang karanasan.
 
-### RAG: Prompting Technique vs Tool
+### RAG: Pamamaraan ng Pagbuo ng Prompt kumpara sa Tool
 
-Ang Retrieval-Augmented Generation (RAG) ay maaaring maging isang prompting technique at isang tool sa pagbuo ng AI agents. Ang pag-unawa sa pagkakaiba ng dalawa ay makakatulong sa iyo na mas epektibong magamit ang RAG sa iyong mga proyekto.
+Maaaring maging pamamaraan ng pagbuo ng prompt at tool ang Retrieval-Augmented Generation (RAG) sa pagbuo ng mga AI agent. Makakatulong sa iyo ang pag-unawa sa pagkakaiba ng dalawa upang mas epektibong magamit ang RAG sa iyong mga proyekto.
 
-#### RAG bilang Prompting Technique
+#### RAG bilang Pamamaraan ng Pagbuo ng Prompt
 
 **Ano ito?**
 
-- Bilang prompting technique, ang RAG ay nagsasangkot ng pagbuo ng tiyak na mga query o prompt upang gabayan ang retrieval ng kaugnay na impormasyon mula sa malaking corpus o database. Ginagamit ang impormasyong ito upang gumawa ng mga tugon o aksyon.
+- Bilang pamamaraan ng pagbuo ng prompt, kinabibilangan ang RAG ng pagbuo ng mga partikular na query o prompt upang gabayan ang pagkuha ng may-kaugnayang impormasyon mula sa malaking koleksiyon o database. Pagkatapos, ginagamit ang impormasyong ito upang bumuo ng mga tugon o kilos.
 
 **Paano ito gumagana:**
 
-1. **Pagbuo ng Prompts**: Gumawa ng maayos na mga prompt o query batay sa gawain o input ng user.
-2. **Pagkuhang Impormasyon**: Gamitin ang mga prompt upang maghanap ng kaugnay na data mula sa umiiral na knowledge base o dataset.
-3. **Pag-generate ng Tugon**: Pagsamahin ang nakuha na impormasyon sa mga generative AI models upang makabuo ng kumpleto at magkaugnay na tugon.
+1. **Bumuo ng mga Prompt**: Gumawa ng maayos ang pagkakabuo ng mga prompt o query batay sa kasalukuyang gawain o input ng user.
+2. **Kumuha ng Impormasyon**: Gamitin ang mga prompt upang maghanap ng may-kaugnayang datos mula sa umiiral nang knowledge base o dataset.
+3. **Bumuo ng Tugon**: Pagsamahin ang nakuhang impormasyon at mga generative AI model upang makagawa ng komprehensibo at magkakaugnay na tugon.
 
 **Halimbawa sa Travel Agent**:
 
 - Input ng User: "Gusto kong bumisita sa mga museo sa Paris."
 - Prompt: "Hanapin ang mga nangungunang museo sa Paris."
-- Nakuha na Impormasyon: Mga detalye tungkol sa Louvre Museum, Musée d'Orsay, atbp.
-- Generated Response: "Narito ang ilang nangungunang museo sa Paris: Louvre Museum, Musée d'Orsay, at Centre Pompidou."
+- Nakuhang Impormasyon: Mga detalye tungkol sa Louvre Museum, Musée d'Orsay, atbp.
+- Nabuo na Tugon: "Narito ang ilan sa mga nangungunang museo sa Paris: Louvre Museum, Musée d'Orsay, at Centre Pompidou."
 
 #### RAG bilang Tool
 
 **Ano ito?**
 
-- Bilang tool, ang RAG ay isang integrated system na nag-a-automate ng retrieval at generation na proseso, na nagpapadali para sa mga developer na ipatupad ang kumplikadong AI functionalities nang hindi mano-mano na gumagawa ng mga prompt para sa bawat query.
+- Bilang tool, ang RAG ay isang pinagsamang sistema na nag-o-automate sa proseso ng pagkuha at pagbuo, kaya mas madali para sa mga developer na magpatupad ng mga kumplikadong tungkulin ng AI nang hindi mano-manong bumubuo ng mga prompt para sa bawat query.
 
 **Paano ito gumagana:**
 
-1. **Integration**: Isama ang RAG sa architecture ng AI agent, na nagpapahintulot dito na awtomatikong hawakan ang retrieval at generation na mga gawain.
-2. **Automation**: Pinangangasiwaan ng tool ang buong proseso, mula pagtanggap ng input ng user hanggang sa pagbuo ng panghuling tugon, nang hindi nangangailangan ng tumpak na prompts sa bawat hakbang.
-3. **Efficiente**: Pinapaganda ang performance ng agent sa pamamagitan ng pagpapa-streamline ng retrieval at generation process, na nagpapabilis at nagpapatumpak ng mga tugon.
+1. **Pagsasama**: Isama ang RAG sa arkitektura ng AI agent upang awtomatiko nitong mapangasiwaan ang mga gawain sa pagkuha at pagbuo.
+2. **Pag-automate**: Pinamamahalaan ng tool ang buong proseso, mula sa pagtanggap ng input ng user hanggang sa pagbuo ng huling tugon, nang hindi nangangailangan ng mga tahasang prompt para sa bawat hakbang.
+3. **Episyensya**: Pinahuhusay ang kakayahan ng agent sa pamamagitan ng pagpapasimple ng proseso ng pagkuha at pagbuo, kaya nakagagawa ito ng mas mabilis at mas tumpak na mga tugon.
 
 **Halimbawa sa Travel Agent**:
 
 - Input ng User: "Gusto kong bumisita sa mga museo sa Paris."
-- RAG Tool: Awtomatikong kinukuha ang impormasyon tungkol sa mga museo at bumubuo ng tugon.
-- Generated Response: "Narito ang ilang nangungunang museo sa Paris: Louvre Museum, Musée d'Orsay, at Centre Pompidou."
+- RAG Tool: Awtomatikong kumukuha ng impormasyon tungkol sa mga museo at bumubuo ng tugon.
+- Nabuo na Tugon: "Narito ang ilan sa mga nangungunang museo sa Paris: Louvre Museum, Musée d'Orsay, at Centre Pompidou."
 
 ### Paghahambing
 
-| Aspeto                 | Prompting Technique                                        | Tool                                                  |
+| Aspeto                 | Pamamaraan ng Pagbuo ng Prompt                            | Tool                                                  |
 |------------------------|-------------------------------------------------------------|-------------------------------------------------------|
-| **Mano-mano vs Awtomatik**| Mano-mano na pagbuo ng mga prompt para sa bawat query.       | Awtomatikong proseso para sa retrieval at generation.  |
-| **Kontrol**            | Nagbibigay ng higit na kontrol sa retrieval process.       | Pinapasimple at ina-automate ang retrieval at generation.|
-| **Flexibility**        | Pinapayagan ang customized na mga prompt base sa espesipikong pangangailangan. | Mas epektibo para sa malawakang implementasyon.  |
-| **Kompleksidad**       | Nangangailangan ng paggawa at pagtweaking ng mga prompt.   | Mas madaling isama sa architecture ng AI agent.        |
+| **Mano-mano kumpara sa Awtomatiko**| Mano-manong pagbuo ng mga prompt para sa bawat query.               | Awtomatikong proseso ng pagkuha at pagbuo.       |
+| **Kontrol**            | Nagbibigay ng higit na kontrol sa proseso ng pagkuha.             | Pinapasimple at ino-automate ang pagkuha at pagbuo.|
+| **Kakayahang umangkop**        | Nagbibigay-daan sa mga pasadyang prompt batay sa mga partikular na pangangailangan.      | Mas episyente para sa mga malakihang implementasyon.       |
+| **Pagiging kumplikado**         | Nangangailangan ng pagbuo at pagsasaayos ng mga prompt.                  | Mas madaling isama sa arkitektura ng AI agent. |
 
-### Praktikal na Mga Halimbawa
+### Mga Praktikal na Halimbawa
 
-**Halimbawa ng Prompting Technique:**
+**Halimbawa ng Pamamaraan ng Pagbuo ng Prompt:**
 
 ```python
 def search_museums_in_paris():
@@ -715,32 +718,32 @@ museums = travel_agent.get_museums_in_paris()
 print("Top Museums in Paris:", museums)
 ```
 
-### Pagsusuri ng Kaugnayan
+### Pagsusuri sa Kaugnayan
 
-Ang pagsusuri ng kaugnayan ay isang mahalagang aspeto ng performance ng AI agent. Tinitiyak nito na ang impormasyong nakuha at nabuo ng agent ay angkop, tama, at kapaki-pakinabang sa user. Tingnan natin kung paano suriin ang kaugnayan sa AI agents kabilang ang mga praktikal na halimbawa at teknik.
+Mahalagang aspeto ng kakayahan ng AI agent ang pagsusuri sa kaugnayan. Tinitiyak nito na ang impormasyong kinukuha at binubuo ng agent ay angkop, tumpak, at kapaki-pakinabang sa user. Talakayin natin kung paano susuriin ang kaugnayan sa mga AI agent, kasama ang mga praktikal na halimbawa at pamamaraan.
 
-#### Mga Pangunahing Konsepto sa Pagsusuri ng Kaugnayan
+#### Mahahalagang Konsepto sa Pagsusuri ng Kaugnayan
 
-1. **Pagka-mulat sa Konteksto**:
-   - Dapat maintindihan ng agent ang konteksto ng query ng user upang makakuha at makabuo ng kaugnay na impormasyon.
-   - Halimbawa: Kung nagtatanong ang user tungkol sa "pinakamagagandang restaurant sa Paris," dapat isaalang-alang ng agent ang mga kagustuhan ng user, tulad ng uri ng pagkain at budget.
+1. **Pag-unawa sa Konteksto**:
+   - Dapat maunawaan ng agent ang konteksto ng query ng user upang makakuha at makabuo ng may-kaugnayang impormasyon.
+   - Halimbawa: Kung hihingi ang isang user ng "pinakamagagandang restaurant sa Paris," dapat isaalang-alang ng agent ang mga kagustuhan ng user, gaya ng uri ng lutuin at badyet.
 
 2. **Katumpakan**:
-   - Dapat ang impormasyong ibinibigay ng agent ay tama at napapanahon.
-   - Halimbawa: Magrekomenda lamang ng mga restaurant na bukas kasalukuyan at may magagandang review, hindi yung mga sarado o luma na.
+   - Dapat tama ayon sa mga katotohanan at napapanahon ang impormasyong ibinibigay ng agent.
+   - Halimbawa: Magrekomenda ng mga restaurant na kasalukuyang bukas at may magagandang review sa halip na mga lumang opsyon o mga sarado na.
 
-3. **Intensyon ng User**:
-   - Dapat mahulaan ng agent ang intensyon ng user sa likod ng query upang makapagbigay ng pinaka-kaugnay na impormasyon.
-   - Halimbawa: Kapag nagtanong ang user tungkol sa "mga budget-friendly na hotel," dapat unahin ng agent ang mga abot-kayang opsyon.
+3. **Layunin ng User**:
+   - Dapat mahinuha ng agent ang layunin ng user sa likod ng query upang maibigay ang pinakanauugnay na impormasyon.
+   - Halimbawa: Kung hihingi ang isang user ng "mga abot-kayang hotel," dapat unahin ng agent ang mga murang opsyon.
 
-4. **Feedback Loop**:
-   - Ang tuloy-tuloy na pangangalap at pagsusuri ng feedback ng user ay tumutulong sa agent na pahusayin ang proseso ng pagsusuri ng kaugnayan.
-   - Halimbawa: Isama ang mga rating at feedback ng user tungkol sa mga naunang rekomendasyon para mapabuti ang mga susunod na tugon.
+4. **Paulit-ulit na Siklo ng Feedback**:
+   - Nakakatulong sa agent na pinuhin ang proseso ng pagsusuri sa kaugnayan nito ang patuloy na pangangalap at pagsusuri ng feedback ng user.
+   - Halimbawa: Isama ang mga rating at feedback ng user tungkol sa mga naunang rekomendasyon upang mapahusay ang mga tugon sa hinaharap.
 
-#### Mga Praktikal na Teknik para sa Pagsusuri ng Kaugnayan
+#### Mga Praktikal na Pamamaraan sa Pagsusuri ng Kaugnayan
 
-1. **Pagbibigay ng Relevance Score**:
-   - Bigyan ng score ang bawat nakuha item base sa kung gaano ito kahusay tumugma sa query at kagustuhan ng user.
+1. **Pagmamarka sa Kaugnayan**:
+   - Magtalaga ng marka ng kaugnayan sa bawat nakuhang item batay sa kung gaano ito tumutugma sa query at mga kagustuhan ng user.
    - Halimbawa:
 
      ```python
@@ -755,29 +758,29 @@ Ang pagsusuri ng kaugnayan ay isang mahalagang aspeto ng performance ng AI agent
          return score
      ```
 
-2. **Pag-filter at Pag-rank**:
-   - I-filter ang mga hindi kaugnay na item at i-rank ang natitirang mga item batay sa relevance score.
+2. **Pag-filter at Pagraranggo**:
+   - Alisin ang mga item na walang kaugnayan at rangguhan ang natitira batay sa mga marka ng kaugnayan ng mga ito.
    - Halimbawa:
 
      ```python
      def filter_and_rank(items, query):
          ranked_items = sorted(items, key=lambda item: relevance_score(item, query), reverse=True)
-         return ranked_items[:10]  # Ibalik ang nangungunang 10 kaugnay na mga item
+         return ranked_items[:10]  # Return top 10 relevant items
      ```
 
-3. **Natural Language Processing (NLP)**:
-   - Gamitin ang NLP techniques upang maunawaan ang query ng user at kunin ang kaugnay na impormasyon.
+3. **Pagproseso ng Natural na Wika (NLP)**:
+   - Gumamit ng mga pamamaraan ng NLP upang maunawaan ang query ng user at kumuha ng may-kaugnayang impormasyon.
    - Halimbawa:
 
      ```python
      def process_query(query):
-         # Gamitin ang NLP para kunin ang mahahalagang impormasyon mula sa tanong ng gumagamit
+         # Use NLP to extract key information from the user's query
          processed_query = nlp(query)
          return processed_query
      ```
 
 4. **Pagsasama ng Feedback ng User**:
-   - Kolektahin ang feedback ng user sa mga rekomendasyong ibinigay at gamitin ito para ayusin ang mga susunod na pagsusuri ng kaugnayan.
+   - Kolektahin ang feedback ng user tungkol sa mga ibinigay na rekomendasyon at gamitin ito upang iakma ang mga susunod na pagsusuri sa kaugnayan.
    - Halimbawa:
 
      ```python
@@ -790,9 +793,9 @@ Ang pagsusuri ng kaugnayan ay isang mahalagang aspeto ng performance ng AI agent
          return items
      ```
 
-#### Halimbawa: Pagsusuri ng Kaugnayan sa Travel Agent
+#### Halimbawa: Pagsusuri sa Kaugnayan sa Travel Agent
 
-Narito ang isang praktikal na halimbawa kung paano maaaring suriin ng Travel Agent ang kaugnayan ng mga travel recommendations:
+Narito ang praktikal na halimbawa kung paano masusuri ng Travel Agent ang kaugnayan ng mga rekomendasyon sa paglalakbay:
 
 ```python
 class Travel_Agent:
@@ -817,7 +820,7 @@ class Travel_Agent:
 
     def filter_and_rank(self, items, query):
         ranked_items = sorted(items, key=lambda item: self.relevance_score(item, query), reverse=True)
-        return ranked_items[:10]  # Ibalik ang nangungunang 10 kaugnay na item
+        return ranked_items[:10]  # Return top 10 relevant items
 
     def relevance_score(self, item, query):
         score = 0
@@ -837,7 +840,7 @@ class Travel_Agent:
                 item['relevance'] -= 1
         return items
 
-# Halimbawa ng paggamit
+# Example usage
 travel_agent = Travel_Agent()
 preferences = {
     "destination": "Paris",
@@ -853,32 +856,32 @@ updated_items = travel_agent.adjust_based_on_feedback(feedback, itinerary['hotel
 print("Updated Itinerary with Feedback:", updated_items)
 ```
 
-### Paghahanap na May Intensyon
+### Paghahanap Batay sa Layunin
 
-Ang paghahanap na may intensyon ay nagsasangkot ng pag-unawa at pag-interpret ng tunay na layunin o target sa likod ng query ng user upang makuha at makabuo ng pinaka-kaugnay at kapaki-pakinabang na impormasyon. Ang pamamaraang ito ay hindi lang basta pagtugma ng mga keywords kundi mas nakatuon sa pagkuha ng totoong pangangailangan at konteksto ng user.
+Ang paghahanap batay sa layunin ay kinabibilangan ng pag-unawa at pagbibigay-kahulugan sa pinagbabatayang dahilan o layunin ng query ng user upang makuha at makabuo ng pinakanauugnay at kapaki-pakinabang na impormasyon. Higit pa rito ang paraang ito sa pagtutugma lamang ng mga keyword at nakatuon ito sa pag-unawa sa aktuwal na pangangailangan at konteksto ng user.
 
-#### Mga Pangunahing Konsepto sa Paghahanap na May Intensyon
+#### Mahahalagang Konsepto sa Paghahanap Batay sa Layunin
 
-1. **Pag-unawa sa Intensyon ng User**:
-   - Maaaring mahati sa tatlong pangunahing uri ang intensyon ng user: informational, navigational, at transactional.
-     - **Informational Intent**: Nais ng user ng impormasyon tungkol sa isang paksa (hal., "Ano ang mga pinakamahusay na museo sa Paris?").
-     - **Navigational Intent**: Nais ng user na pumunta sa isang partikular na website o pahina (hal., "Opisyal na website ng Louvre Museum").
-     - **Transactional Intent**: Nais ng user na magsagawa ng transaksyon, tulad ng pag-book ng flight o pagbili (hal., "Mag-book ng flight papuntang Paris").
+1. **Pag-unawa sa Layunin ng User**:
+   - Maaaring uriin sa tatlong pangunahing uri ang layunin ng user: paghahanap ng impormasyon, paghahanap ng tiyak na pahina, at pagsasagawa ng transaksyon.
+     - **Layuning Pang-impormasyon**: Naghahanap ang user ng impormasyon tungkol sa isang paksa (hal., "Ano ang pinakamagagandang museo sa Paris?").
+     - **Layuning Mag-navigate**: Nais pumunta ng user sa isang partikular na website o pahina (hal., "opisyal na website ng Louvre Museum").
+     - **Layuning Magsagawa ng Transaksyon**: Nais magsagawa ng transaksyon ang user, gaya ng pag-book ng flight o pagbili (hal., "Mag-book ng flight papuntang Paris").
 
-2. **Pagkakabatid sa Konteksto**:
-   - Ang pagsusuri sa konteksto ng query ng user ay nakakatulong upang tumpak na mahulaan ang kanilang intensyon. Kasama dito ang pagtingin sa mga naunang interaksyon, mga kagustuhan ng user, at mga espesipikong detalye ng kasalukuyang query.
+2. **Pag-unawa sa Konteksto**:
+   - Nakakatulong ang pagsusuri sa konteksto ng query ng user upang matukoy nang wasto ang layunin nito. Kabilang dito ang pagsasaalang-alang sa mga naunang interaksiyon, kagustuhan ng user, at mga partikular na detalye ng kasalukuyang query.
 
-3. **Natural Language Processing (NLP)**:
-   - Ginagamit ang mga teknik sa NLP upang maunawaan at ma-interpret ang natural na lengguwahe ng mga query ng user. Kasama rito ang mga gawain tulad ng entity recognition, sentiment analysis, at query parsing.
+3. **Pagproseso ng Natural na Wika (NLP)**:
+   - Ginagamit ang mga pamamaraan ng NLP upang maunawaan at bigyang-kahulugan ang mga query na nasa natural na wika na ibinibigay ng mga user. Kabilang dito ang mga gawaing gaya ng pagkilala sa mga entity, pagsusuri ng damdamin, at pag-parse ng query.
 
-4. **Personalization**:
-   - Ang pag-personalize ng mga resulta ng paghahanap base sa kasaysayan ng user, mga kagustuhan, at feedback ay nagpapabuti ng kaugnayan ng impormasyong nakuha.
+4. **Pag-personalize**:
+   - Pinahuhusay ang kaugnayan ng nakuhang impormasyon sa pamamagitan ng pag-personalize ng mga resulta ng paghahanap batay sa kasaysayan, mga kagustuhan, at feedback ng user.
 
-#### Praktikal na Halimbawa: Paghahanap na May Intensyon sa Travel Agent
+#### Praktikal na Halimbawa: Paghahanap Batay sa Layunin sa Travel Agent
 
-Tingnan natin ang Travel Agent bilang halimbawa kung paano mai-implement ang paghahanap na may intensyon.
+Gamitin natin ang Travel Agent bilang halimbawa upang makita kung paano maipapatupad ang paghahanap batay sa layunin.
 
-1. **Pagkolekta ng Mga Kagustuhan ng User**
+1. **Pagtitipon ng mga Kagustuhan ng User**
 
    ```python
    class Travel_Agent:
@@ -889,7 +892,7 @@ Tingnan natin ang Travel Agent bilang halimbawa kung paano mai-implement ang pag
            self.user_preferences = preferences
    ```
 
-2. **Pag-unawa sa Intensyon ng User**
+2. **Pag-unawa sa Layunin ng User**
 
    ```python
    def identify_intent(query):
@@ -901,10 +904,11 @@ Tingnan natin ang Travel Agent bilang halimbawa kung paano mai-implement ang pag
            return "informational"
    ```
 
-3. **Pagka-mulat sa Konteksto**
+3. **Pagkamulat sa Konteksto**
+
    ```python
    def analyze_context(query, user_history):
-       # Pagsamahin ang kasalukuyang query sa kasaysayan ng gumagamit upang maunawaan ang konteksto
+       # Combine current query with user history to understand context
        context = {
            "current_query": query,
            "user_history": user_history
@@ -912,7 +916,7 @@ Tingnan natin ang Travel Agent bilang halimbawa kung paano mai-implement ang pag
        return context
    ```
 
-4. **Maghanap at I-personalize ang mga Resulta**
+4. **Paghahanap at Pag-personalize ng mga Resulta**
 
    ```python
    def search_with_intent(query, preferences, user_history):
@@ -928,24 +932,24 @@ Tingnan natin ang Travel Agent bilang halimbawa kung paano mai-implement ang pag
        return personalized_results
 
    def search_information(query, preferences):
-       # Halimbawa ng lohika ng paghahanap para sa layuning pang-impormasyon
+       # Example search logic for informational intent
        results = search_web(f"best {preferences['interests']} in {preferences['destination']}")
        return results
 
    def search_navigation(query):
-       # Halimbawa ng lohika ng paghahanap para sa layuning pasulatan
+       # Example search logic for navigational intent
        results = search_web(query)
        return results
 
    def search_transaction(query, preferences):
-       # Halimbawa ng lohika ng paghahanap para sa layuning transaksyunal
+       # Example search logic for transactional intent
        results = search_web(f"book {query} to {preferences['destination']}")
        return results
 
    def personalize_results(results, user_history):
-       # Halimbawa ng lohika para sa personalisasyon
+       # Example personalization logic
        personalized = [result for result in results if result not in user_history]
-       return personalized[:10]  # Ibalik ang nangungunang 10 na personalisadong resulta
+       return personalized[:10]  # Return top 10 personalized results
    ```
 
 5. **Halimbawa ng Paggamit**
@@ -965,48 +969,48 @@ Tingnan natin ang Travel Agent bilang halimbawa kung paano mai-implement ang pag
 
 ---
 
-## 4. Paggawa ng Code bilang Isang Kasangkapan
+## 4. Pagbuo ng Code bilang Tool
 
-Gumagamit ang mga ahente ng paggawa ng code ng mga AI model upang magsulat at magpatupad ng code, lutasin ang mga komplikadong problema at i-automate ang mga gawain.
+Gumagamit ang mga agent na bumubuo ng code ng mga AI model upang magsulat at magpatakbo ng code, lumutas ng masalimuot na problema, at mag-automate ng mga gawain.
 
-### Mga Ahente ng Paggawa ng Code
+### Mga Agent na Bumubuo ng Code
 
-Gumagamit ang mga ahente ng paggawa ng code ng mga generative AI model upang magsulat at magpatupad ng code. Maaaring lutasin ng mga ahenteng ito ang mga komplikadong problema, i-automate ang mga gawain, at magbigay ng mahahalagang pananaw sa pamamagitan ng paggawa at pagpapatakbo ng code sa iba't ibang programming lengguwahe.
+Gumagamit ang mga agent na bumubuo ng code ng mga generative AI model upang magsulat at magpatakbo ng code. Kayang lumutas ng mga agent na ito ng masalimuot na problema, mag-automate ng mga gawain, at magbigay ng mahahalagang pananaw sa pamamagitan ng pagbuo at pagpapatakbo ng code sa iba't ibang programming language.
 
 #### Mga Praktikal na Aplikasyon
 
-1. **Automated na Paggawa ng Code**: Gumawa ng mga code snippet para sa mga partikular na gawain, tulad ng pagsusuri ng data, web scraping, o machine learning.
-2. **SQL bilang RAG**: Gumamit ng mga SQL query upang kunin at manipulahin ang data mula sa mga database.
-3. **Pagsosolba ng Problema**: Lumikha at magpatupad ng code upang lutasin ang mga partikular na problema, tulad ng pag-optimize ng mga algorithm o pagsusuri ng data.
+1. **Awtomatikong Pagbuo ng Code**: Bumuo ng mga snippet ng code para sa mga partikular na gawain, gaya ng pagsusuri ng datos, pag-scrape ng web, o machine learning.
+2. **SQL bilang RAG**: Gumamit ng mga SQL query upang kumuha at manipulahin ang datos mula sa mga database.
+3. **Paglutas ng Problema**: Lumikha at magpatakbo ng code upang lumutas ng mga partikular na problema, gaya ng pag-optimize ng mga algorithm o pagsusuri ng datos.
 
-#### Halimbawa: Ahente ng Paggawa ng Code para sa Pagsusuri ng Data
+#### Halimbawa: Agent na Bumubuo ng Code para sa Pagsusuri ng Datos
 
-Isipin mong nagdidisenyo ka ng ahente sa paggawa ng code. Ganito ang maaaring proseso nito:
+Isipin na nagdidisenyo ka ng agent na bumubuo ng code. Ganito ito maaaring gumana:
 
 1. **Gawain**: Suriin ang isang dataset upang matukoy ang mga trend at pattern.
 2. **Mga Hakbang**:
-   - I-load ang dataset sa isang tool para sa pagsusuri ng data.
-   - Gumawa ng mga SQL query upang i-filter at i-aggregate ang data.
+   - I-load ang dataset sa isang tool para sa pagsusuri ng datos.
+   - Bumuo ng mga SQL query upang salain at pagsama-samahin ang datos.
    - Patakbuhin ang mga query at kunin ang mga resulta.
-   - Gamitin ang mga resulta upang gumawa ng mga visualization at mga pananaw.
-3. **Kinakailangang Mga Resources**: Access sa dataset, mga tool sa pagsusuri ng data, at kakayahan sa SQL.
-4. **Karanasan**: Gamitin ang mga nakaraang resulta ng pagsusuri upang mapabuti ang katumpakan at kaugnayan ng mga susunod na pagsusuri.
+   - Gamitin ang mga resulta upang bumuo ng mga visualization at pananaw.
+3. **Mga Kinakailangang Mapagkukunan**: Access sa dataset, mga tool para sa pagsusuri ng datos, at mga kakayahan sa SQL.
+4. **Karanasan**: Gamitin ang mga resulta ng nakaraang pagsusuri upang mapahusay ang katumpakan at kaugnayan ng mga susunod na pagsusuri.
 
-### Halimbawa: Ahente ng Paggawa ng Code para sa Travel Agent
+### Halimbawa: Agent na Bumubuo ng Code para sa Travel Agent
 
-Sa halimbawang ito, magdidisenyo tayo ng ahente ng paggawa ng code, Travel Agent, upang tulungan ang mga user sa pagpaplano ng kanilang paglalakbay sa pamamagitan ng paggawa at pagpapatupad ng code. Kaya nitong hawakan ang mga gawain tulad ng pagkuha ng mga opsyon sa biyahe, pagsasala ng mga resulta, at paggawa ng itinerary gamit ang generative AI.
+Sa halimbawang ito, magdidisenyo tayo ng agent na bumubuo ng code, ang Travel Agent, upang tulungan ang mga user sa pagpaplano ng kanilang biyahe sa pamamagitan ng pagbuo at pagpapatakbo ng code. Kayang asikasuhin ng agent na ito ang mga gawaing gaya ng pagkuha ng mga opsyon sa paglalakbay, pagsala ng mga resulta, at pagbuo ng itinerary gamit ang generative AI.
 
-#### Pangunahing Pangkalahatang Ideya ng Ahente ng Paggawa ng Code
+#### Pangkalahatang-ideya ng Agent na Bumubuo ng Code
 
-1. **Pagkuha ng Mga Kagustuhan ng User**: Kinokolekta ang input ng user tulad ng destinasyon, mga petsa ng paglalakbay, badyet, at interes.
-2. **Paggawa ng Code upang Kunin ang Data**: Gumagawa ng mga code snippet para kunin ang data tungkol sa mga flight, hotel, at atraksyon.
-3. **Pagpapatupad ng Ginawang Code**: Pinapatakbo ang mga ginawang code upang makuha ang real-time na impormasyon.
-4. **Paggawa ng Itinerary**: Pinagsasama-sama ang nakuhang data sa isang personalisadong plano sa paglalakbay.
-5. **Pag-aayos Base sa Feedback**: Tumatanggap ng feedback mula sa user at muling ginagawa ang code kung kinakailangan upang mas mapino ang mga resulta.
+1. **Pagtitipon ng mga Kagustuhan ng User**: Kinokolekta ang input ng user gaya ng destinasyon, mga petsa ng biyahe, badyet, at mga interes.
+2. **Pagbuo ng Code para Kumuha ng Datos**: Bumubuo ng mga snippet ng code upang kumuha ng datos tungkol sa mga flight, hotel, at atraksyon.
+3. **Pagpapatakbo ng Nabuong Code**: Pinapatakbo ang nabuong code upang kumuha ng impormasyon sa real time.
+4. **Pagbuo ng Itinerary**: Pinagsasama-sama ang nakuhang datos upang makabuo ng personalized na plano sa paglalakbay.
+5. **Pagsasaayos Batay sa Feedback**: Tumatanggap ng feedback ng user at muling bumubuo ng code kung kinakailangan upang pinuhin ang mga resulta.
 
-#### Hakbang-hakbang na Implementasyon
+#### Sunod-sunod na Pagpapatupad
 
-1. **Pagkuha ng Mga Kagustuhan ng User**
+1. **Pagtitipon ng mga Kagustuhan ng User**
 
    ```python
    class Travel_Agent:
@@ -1017,11 +1021,11 @@ Sa halimbawang ito, magdidisenyo tayo ng ahente ng paggawa ng code, Travel Agent
            self.user_preferences = preferences
    ```
 
-2. **Paggawa ng Code upang Kunin ang Data**
+2. **Pagbuo ng Code para Kumuha ng Datos**
 
    ```python
    def generate_code_to_fetch_data(preferences):
-       # Halimbawa: Bumuo ng code upang maghanap ng mga flight batay sa mga kagustuhan ng gumagamit
+       # Example: Generate code to search for flights based on user preferences
        code = f"""
        def search_flights():
            import requests
@@ -1031,7 +1035,7 @@ Sa halimbawang ito, magdidisenyo tayo ng ahente ng paggawa ng code, Travel Agent
        return code
 
    def generate_code_to_fetch_hotels(preferences):
-       # Halimbawa: Bumuo ng code upang maghanap ng mga hotel
+       # Example: Generate code to search for hotels
        code = f"""
        def search_hotels():
            import requests
@@ -1041,11 +1045,11 @@ Sa halimbawang ito, magdidisenyo tayo ng ahente ng paggawa ng code, Travel Agent
        return code
    ```
 
-3. **Pagpapatupad ng Ginawang Code**
+3. **Pagpapatakbo ng Nabuong Code**
 
    ```python
    def execute_code(code):
-       # Isakatuparan ang nabuo na code gamit ang exec
+       # Execute the generated code using exec
        exec(code)
        result = locals()
        return result
@@ -1069,7 +1073,7 @@ Sa halimbawang ito, magdidisenyo tayo ng ahente ng paggawa ng code, Travel Agent
    print("Hotel Options:", hotels)
    ```
 
-4. **Paggawa ng Itinerary**
+4. **Pagbuo ng Itinerary**
 
    ```python
    def generate_itinerary(flights, hotels, attractions):
@@ -1085,11 +1089,11 @@ Sa halimbawang ito, magdidisenyo tayo ng ahente ng paggawa ng code, Travel Agent
    print("Suggested Itinerary:", itinerary)
    ```
 
-5. **Pag-aayos Base sa Feedback**
+5. **Pagsasaayos Batay sa Feedback**
 
    ```python
    def adjust_based_on_feedback(feedback, preferences):
-       # Ayusin ang mga kagustuhan base sa puna ng gumagamit
+       # Adjust preferences based on user feedback
        if "liked" in feedback:
            preferences["favorites"] = feedback["liked"]
        if "disliked" in feedback:
@@ -1099,7 +1103,7 @@ Sa halimbawang ito, magdidisenyo tayo ng ahente ng paggawa ng code, Travel Agent
    feedback = {"liked": ["Louvre Museum"], "disliked": ["Eiffel Tower (too crowded)"]}
    updated_preferences = adjust_based_on_feedback(feedback, preferences)
    
-   # Muling likhain at patakbuhin ang code na may na-update na mga kagustuhan
+   # Regenerate and execute code with updated preferences
    updated_flight_code = generate_code_to_fetch_data(updated_preferences)
    updated_hotel_code = generate_code_to_fetch_hotels(updated_preferences)
    
@@ -1110,33 +1114,33 @@ Sa halimbawang ito, magdidisenyo tayo ng ahente ng paggawa ng code, Travel Agent
    print("Updated Itinerary:", updated_itinerary)
    ```
 
-### Paggamit ng kamalayan sa kapaligiran at pangangatwiran
+### Paggamit sa kamalayan sa kapaligiran at pangangatwiran
 
-Maaaring mapabuti ang proseso ng paggawa ng query gamit ang kaalaman sa schema ng table sa pamamagitan ng paggamit ng pagkakabatid sa kapaligiran at pangangatwiran.
+Talagang mapahuhusay ang proseso ng pagbuo ng query batay sa schema ng talahanayan sa pamamagitan ng paggamit sa kamalayan sa kapaligiran at pangangatwiran.
 
-Narito ang isang halimbawa kung paano ito gagawin:
+Narito ang halimbawa kung paano ito magagawa:
 
-1. **Pag-unawa sa Schema**: Mauunawaan ng sistema ang schema ng table at gagamitin ang impormasyong ito bilang batayan sa paggawa ng query.
-2. **Pag-aayos Base sa Feedback**: Inaayos ng sistema ang mga kagustuhan ng user base sa feedback at pinangangatuwiran kung alin sa mga field sa schema ang kailangang baguhin.
-3. **Paggawa at Pagpapatupad ng mga Query**: Gumagawa at nagpapatupad ang sistema ng mga query upang kunin ang mga updated na datos ng flight at hotel base sa bagong mga kagustuhan.
+1. **Pag-unawa sa Schema**: Mauunawaan ng system ang schema ng talahanayan at gagamitin ang impormasyong ito upang maging batayan sa pagbuo ng query.
+2. **Pagsasaayos Batay sa Feedback**: Isasaayos ng system ang mga kagustuhan ng user batay sa feedback at aalamin kung aling mga field sa schema ang kailangang i-update.
+3. **Pagbuo at Pagpapatakbo ng mga Query**: Bubuo at magpapatakbo ang system ng mga query upang kumuha ng na-update na datos ng flight at hotel batay sa mga bagong kagustuhan.
 
-Narito ang isang updated na halimbawa ng Python code na naglalaman ng mga konseptong ito:
+Narito ang na-update na halimbawa ng Python code na nagsasama ng mga konseptong ito:
 
 ```python
 def adjust_based_on_feedback(feedback, preferences, schema):
-    # Ayusin ang mga kagustuhan base sa feedback ng user
+    # Adjust preferences based on user feedback
     if "liked" in feedback:
         preferences["favorites"] = feedback["liked"]
     if "disliked" in feedback:
         preferences["avoid"] = feedback["disliked"]
-    # Pangangatwiran base sa schema upang ayusin ang iba pang kaugnay na mga kagustuhan
+    # Reasoning based on schema to adjust other related preferences
     for field in schema:
         if field in preferences:
             preferences[field] = adjust_based_on_environment(feedback, field, schema)
     return preferences
 
 def adjust_based_on_environment(feedback, field, schema):
-    # Pasadyang lohika upang ayusin ang mga kagustuhan base sa schema at feedback
+    # Custom logic to adjust preferences based on schema and feedback
     if field in feedback["liked"]:
         return schema[field]["positive_adjustment"]
     elif field in feedback["disliked"]:
@@ -1144,33 +1148,33 @@ def adjust_based_on_environment(feedback, field, schema):
     return schema[field]["default"]
 
 def generate_code_to_fetch_data(preferences):
-    # Bumuo ng code upang kuhanin ang datos ng flight base sa na-update na mga kagustuhan
+    # Generate code to fetch flight data based on updated preferences
     return f"fetch_flights(preferences={preferences})"
 
 def generate_code_to_fetch_hotels(preferences):
-    # Bumuo ng code upang kuhanin ang datos ng hotel base sa na-update na mga kagustuhan
+    # Generate code to fetch hotel data based on updated preferences
     return f"fetch_hotels(preferences={preferences})"
 
 def execute_code(code):
-    # I-simulate ang pagtakbo ng code at ibalik ang pekeng datos
+    # Simulate execution of code and return mock data
     return {"data": f"Executed: {code}"}
 
 def generate_itinerary(flights, hotels, attractions):
-    # Bumuo ng itinerary base sa mga flight, hotel, at atraksyon
+    # Generate itinerary based on flights, hotels, and attractions
     return {"flights": flights, "hotels": hotels, "attractions": attractions}
 
-# Halimbawang schema
+# Example schema
 schema = {
     "favorites": {"positive_adjustment": "increase", "negative_adjustment": "decrease", "default": "neutral"},
     "avoid": {"positive_adjustment": "decrease", "negative_adjustment": "increase", "default": "neutral"}
 }
 
-# Halimbawang paggamit
+# Example usage
 preferences = {"favorites": "sightseeing", "avoid": "crowded places"}
 feedback = {"liked": ["Louvre Museum"], "disliked": ["Eiffel Tower (too crowded)"]}
 updated_preferences = adjust_based_on_feedback(feedback, preferences, schema)
 
-# Muling bumuo at patakbuhin ang code gamit ang na-update na mga kagustuhan
+# Regenerate and execute code with updated preferences
 updated_flight_code = generate_code_to_fetch_data(updated_preferences)
 updated_hotel_code = generate_code_to_fetch_hotels(updated_preferences)
 
@@ -1181,55 +1185,55 @@ updated_itinerary = generate_itinerary(updated_flights, updated_hotels, feedback
 print("Updated Itinerary:", updated_itinerary)
 ```
 
-#### Paliwanag - Pag-book Base sa Feedback
+#### Paliwanag - Pag-book Batay sa Feedback
 
-1. **Kamalayan sa Schema**: Ang diksyunaryo na `schema` ay naglalarawan kung paano ia-adjust ang mga kagustuhan base sa feedback. Kasama dito ang mga field tulad ng `favorites` at `avoid`, na may mga kaukulang adjustment.
-2. **Pag-aayos ng Mga Kagustuhan (`adjust_based_on_feedback` method)**: Ina-adjust ng method na ito ang mga kagustuhan base sa feedback ng user at sa schema.
-3. **Mga Pag-aayos Base sa Kapaligiran (`adjust_based_on_environment` method)**: Ini-customize ng method na ito ang mga pag-aayos base sa schema at feedback.
-4. **Paggawa at Pagpapatupad ng mga Query**: Gumagawa ang sistema ng code upang kunin ang mga updated na flight at hotel data base sa na-adjust na mga kagustuhan at sinisimulate ang pagpapatupad ng mga query na ito.
-5. **Paggawa ng Itinerary**: Gumagawa ang sistema ng updated na itinerary base sa bagong datos ng flight, hotel, at atraksyon.
+1. **Kamalayan sa Schema**: Tinutukoy ng diksyunaryong `schema` kung paano dapat isaayos ang mga kagustuhan batay sa feedback. Kabilang dito ang mga field gaya ng `favorites` at `avoid`, kasama ang mga katumbas na pagsasaayos.
+2. **Pagsasaayos ng mga Kagustuhan (paraan na `adjust_based_on_feedback`)**: Isinasaayos ng paraang ito ang mga kagustuhan batay sa feedback ng user at sa schema.
+3. **Mga Pagsasaayos Batay sa Kapaligiran (paraan na `adjust_based_on_environment`)**: Pinasasadya ng paraang ito ang mga pagsasaayos batay sa schema at feedback.
+4. **Pagbuo at Pagpapatakbo ng mga Query**: Bumubuo ang system ng code upang kumuha ng na-update na datos ng flight at hotel batay sa mga isinaayos na kagustuhan at ginagaya ang pagpapatakbo ng mga query na ito.
+5. **Pagbuo ng Itinerary**: Lumilikha ang system ng na-update na itinerary batay sa bagong datos ng flight, hotel, at atraksyon.
 
-Sa pamamagitan ng pagiging environment-aware at pangangatwiran base sa schema, makagagawa ang sistema ng mga mas tumpak at may kaugnayang query na nagreresulta sa mas magagandang rekomendasyon sa paglalakbay at mas personalisadong karanasan ng user.
+Sa pamamagitan ng paggawa sa system na may kamalayan sa kapaligiran at nangangatwiran batay sa schema, makakabuo ito ng mas tumpak at may-kaugnayang mga query, na hahantong sa mas mahuhusay na rekomendasyon sa paglalakbay at mas personalized na karanasan ng user.
 
-### Paggamit ng SQL bilang Retrieval-Augmented Generation (RAG) Technique
+### Paggamit sa SQL bilang Teknikang Retrieval-Augmented Generation (RAG)
 
-Ang SQL (Structured Query Language) ay isang makapangyarihang kasangkapan para makipag-ugnayan sa mga database. Kapag ginamit bilang bahagi ng Retrieval-Augmented Generation (RAG) na paraan, kayang kunin ng SQL ang mga may kaugnayang data mula sa mga database para magbigay ng impormasyon at gumawa ng mga sagot o aksyon sa AI agents. Tingnan natin kung paano maaaring gamitin ang SQL bilang RAG technique sa konteksto ng Travel Agent.
+Makapangyarihang tool ang SQL (Structured Query Language) para sa pakikipag-ugnayan sa mga database. Kapag ginamit bilang bahagi ng pamamaraang Retrieval-Augmented Generation (RAG), maaaring kumuha ang SQL ng may-kaugnayang datos mula sa mga database upang magsilbing batayan sa mga tugon o pagkilos ng mga AI agent at makatulong sa pagbuo ng mga ito. Tuklasin natin kung paano magagamit ang SQL bilang teknikang RAG sa konteksto ng Travel Agent.
 
-#### Pangunahing Konsepto
+#### Mahahalagang Konsepto
 
 1. **Pakikipag-ugnayan sa Database**:
-   - Ginagamit ang SQL upang i-query ang mga database, kunin ang may-kaugnayang impormasyon, at manipulahin ang data.
-   - Halimbawa: Pagkuha ng mga detalye ng flight, impormasyon ng hotel, at mga atraksyon mula sa travel database.
+   - Ginagamit ang SQL upang mag-query ng mga database, kumuha ng may-kaugnayang impormasyon, at manipulahin ang datos.
+   - Halimbawa: Pagkuha ng mga detalye ng flight, impormasyon ng hotel, at mga atraksyon mula sa database ng paglalakbay.
 
-2. **Integrasyon sa RAG**:
-   - Gumagawa ng mga SQL query base sa input at kagustuhan ng user.
-   - Ginagamit ang nakuhang data upang lumikha ng mga personalisadong rekomendasyon o aksyon.
+2. **Pagsasama sa RAG**:
+   - Binubuo ang mga SQL query batay sa input at mga kagustuhan ng user.
+   - Pagkatapos, ginagamit ang nakuhang datos upang bumuo ng mga personalized na rekomendasyon o pagkilos.
 
-3. **Dynamic na Paggawa ng Query**:
-   - Gumagawa ang AI agent ng dynamic na mga SQL query base sa konteksto at pangangailangan ng user.
-   - Halimbawa: Pag-customize ng SQL query upang salain ang resulta base sa badyet, petsa, at interes.
+3. **Dinamikong Pagbuo ng Query**:
+   - Bumubuo ang AI agent ng mga dinamikong SQL query batay sa konteksto at mga pangangailangan ng user.
+   - Halimbawa: Pagpapasadya ng mga SQL query upang salain ang mga resulta batay sa badyet, mga petsa, at mga interes.
 
 #### Mga Aplikasyon
 
-- **Automated na Paggawa ng Code**: Gumawa ng mga code snippet para sa mga partikular na gawain.
-- **SQL bilang RAG**: Gumamit ng mga SQL query para manipulahin ang data.
-- **Pagsosolba ng Problema**: Lumikha at magpatupad ng code upang lutasin ang mga problema.
+- **Awtomatikong Pagbuo ng Code**: Bumuo ng mga snippet ng code para sa mga partikular na gawain.
+- **SQL bilang RAG**: Gumamit ng mga SQL query upang manipulahin ang datos.
+- **Paglutas ng Problema**: Lumikha at magpatakbo ng code upang lumutas ng mga problema.
 
 **Halimbawa**:
-Isang data analysis agent:
+Isang agent para sa pagsusuri ng datos:
 
-1. **Gawain**: Suriin ang isang dataset upang makahanap ng mga trend.
+1. **Gawain**: Suriin ang isang dataset upang matukoy ang mga trend.
 2. **Mga Hakbang**:
    - I-load ang dataset.
-   - Gumawa ng mga SQL query upang salain ang data.
-   - Patakbuhin ang mga query at kunin ang resulta.
-   - Gumawa ng mga visualization at mga pananaw.
-3. **Resources**: Access sa dataset, kakayahan sa SQL.
-4. **Karanasan**: Gamitin ang mga nakaraang resulta upang mapabuti ang mga susunod na pagsusuri.
+   - Bumuo ng mga SQL query upang salain ang datos.
+   - Patakbuhin ang mga query at kunin ang mga resulta.
+   - Bumuo ng mga visualization at pananaw.
+3. **Mga Mapagkukunan**: Access sa dataset, mga kakayahan sa SQL.
+4. **Karanasan**: Gamitin ang mga nakaraang resulta upang mapahusay ang mga susunod na pagsusuri.
 
 #### Praktikal na Halimbawa: Paggamit ng SQL sa Travel Agent
 
-1. **Pagkuha ng Mga Kagustuhan ng User**
+1. **Pagtitipon ng mga Kagustuhan ng User**
 
    ```python
    class Travel_Agent:
@@ -1240,7 +1244,7 @@ Isang data analysis agent:
            self.user_preferences = preferences
    ```
 
-2. **Paggawa ng SQL Queries**
+2. **Pagbuo ng mga SQL Query**
 
    ```python
    def generate_sql_query(table, preferences):
@@ -1252,7 +1256,7 @@ Isang data analysis agent:
        return query
    ```
 
-3. **Pagpapatupad ng SQL Queries**
+3. **Pagpapatakbo ng mga SQL Query**
 
    ```python
    import sqlite3
@@ -1266,7 +1270,7 @@ Isang data analysis agent:
        return results
    ```
 
-4. **Paggawa ng mga Rekomendasyon**
+4. **Pagbuo ng mga Rekomendasyon**
 
    ```python
    def generate_recommendations(preferences):
@@ -1297,48 +1301,48 @@ Isang data analysis agent:
    print("Suggested Itinerary:", itinerary)
    ```
 
-#### Mga Halimbawa ng SQL Queries
+#### Mga Halimbawang SQL Query
 
-1. **Flight Query**
+1. **Query para sa Flight**
 
    ```sql
    SELECT * FROM flights WHERE destination='Paris' AND dates='2025-04-01 to 2025-04-10' AND budget='moderate';
    ```
 
-2. **Hotel Query**
+2. **Query para sa Hotel**
 
    ```sql
    SELECT * FROM hotels WHERE destination='Paris' AND budget='moderate';
    ```
 
-3. **Attraction Query**
+3. **Query para sa Atraksyon**
 
    ```sql
    SELECT * FROM attractions WHERE destination='Paris' AND interests='museums, cuisine';
    ```
 
-Sa pamamagitan ng paggamit ng SQL bilang bahagi ng Retrieval-Augmented Generation (RAG) na pamamaraan, maaaring dynamically kunin at gamitin ng mga AI agent tulad ng Travel Agent ang mga may kaugnayang datos upang magbigay ng tumpak at personalisadong mga rekomendasyon.
+Sa paggamit sa SQL bilang bahagi ng teknikang Retrieval-Augmented Generation (RAG), maaaring dinamikong kumuha at gumamit ng may-kaugnayang datos ang mga AI agent gaya ng Travel Agent upang makapagbigay ng tumpak at personalized na mga rekomendasyon.
 
-### Halimbawa ng Metacognition
+### Halimbawa ng Metakognisyon
 
-Upang maipakita ang implementasyon ng metacognition, gumawa tayo ng isang simpleng ahente na *nag-iisip tungkol sa proseso ng paggawa ng desisyon* habang nilulutas ang isang problema. Sa halimbawang ito, bubuuin natin ang isang sistema kung saan sinusubukan ng ahente na i-optimize ang pagpili ng hotel, ngunit pagkatapos ay sinusuri ang sariling pangangatwiran at inaayos ang estratehiya kapag nagkamali o pumili ng hindi pinakamahusay.
+Kaya, upang ipakita ang isang pagpapatupad ng metakognisyon, gumawa tayo ng simpleng agent na *nagninilay sa proseso nito ng pagpapasya* habang lumulutas ng problema. Para sa halimbawang ito, bubuo tayo ng system kung saan sinusubukan ng isang agent na i-optimize ang pagpili ng hotel, ngunit sinusuri rin nito ang sarili nitong pangangatwiran at inaayos ang estratehiya nito kapag nagkakamali ito o gumagawa ng mga pasyang hindi pinakamainam.
 
-Ipapakita natin ito gamit ang isang simpleng halimbawa kung saan pumipili ang ahente ng mga hotel base sa kombinasyon ng presyo at kalidad, ngunit "magmu-muni" ito sa mga desisyon at inaayos batay doon.
+Gagayahin natin ito gamit ang isang payak na halimbawa kung saan pumipili ang agent ng mga hotel batay sa kombinasyon ng presyo at kalidad, ngunit "magninilay" ito sa mga pasya nito at magsasaayos nang naaayon.
 
-#### Paano ito nagpapakita ng metacognition:
+#### Paano nito ipinapakita ang metakognisyon:
 
-1. **Unang Desisyon**: Pipili ang ahente ng pinakamurang hotel, nang hindi iniintindi ang epekto sa kalidad.
-2. **Pagmuni-muni at Pagsusuri**: Matapos ang unang pagpili, susuriin ng ahente kung ang napiling hotel ay "masama" gamit ang feedback ng user. Kapag napag-alaman na ang kalidad ng hotel ay masyadong mababa, magmumuni ito sa sariling pangangatwiran.
-3. **Pag-aayos ng Estratehiya**: Inaayos ng ahente ang estratehiya base sa pagmumuni-muni nito at lilipat mula sa "pinakamura" patungo sa "pinakamataas na kalidad", kaya pinapabuti ang proseso ng paggawa ng desisyon sa mga susunod na ulit.
+1. **Paunang Pasya**: Pipiliin ng agent ang pinakamurang hotel nang hindi nauunawaan ang epekto nito sa kalidad.
+2. **Pagninilay at Pagsusuri**: Pagkatapos ng paunang pagpili, titingnan ng agent kung "hindi maganda" ang pinili nitong hotel batay sa feedback ng user. Kung makita nitong masyadong mababa ang kalidad ng hotel, pagninilayan nito ang pangangatwiran nito.
+3. **Pagsasaayos ng Estratehiya**: Isinasaayos ng agent ang estratehiya nito batay sa pagninilay nito, at lumilipat mula sa "pinakamura" tungo sa "pinakamataas_na_kalidad", kaya napapahusay ang proseso nito ng pagpapasya sa mga susunod na pag-uulit.
 
 Narito ang isang halimbawa:
 
 ```python
 class HotelRecommendationAgent:
     def __init__(self):
-        self.previous_choices = []  # Nagtatago ng mga hotel na pinili noon
-        self.corrected_choices = []  # Nagtatago ng mga naitama na pagpili
-        self.recommendation_strategies = ['cheapest', 'highest_quality']  # Mga magagamit na estratehiya
+        self.previous_choices = []  # Stores the hotels chosen previously
+        self.corrected_choices = []  # Stores the corrected choices
+        self.recommendation_strategies = ['cheapest', 'highest_quality']  # Available strategies
 
     def recommend_hotel(self, hotels, strategy):
         """
@@ -1363,11 +1367,11 @@ class HotelRecommendationAgent:
             return "No choices made yet."
 
         last_choice_strategy, last_choice = self.previous_choices[-1]
-        # Ipagpalagay natin na mayroon tayong feedback mula sa user na nagsasabi kung maganda o hindi ang huling pagpili
+        # Let's assume we have some user feedback that tells us whether the last choice was good or not
         user_feedback = self.get_user_feedback(last_choice)
 
         if user_feedback == "bad":
-            # Iayos ang estratehiya kung ang nakaraang pagpili ay hindi kasiya-siya
+            # Adjust strategy if the previous choice was unsatisfactory
             new_strategy = 'highest_quality' if last_choice_strategy == 'cheapest' else 'cheapest'
             self.corrected_choices.append((new_strategy, last_choice))
             return f"Reflecting on choice. Adjusting strategy to {new_strategy}."
@@ -1384,56 +1388,56 @@ class HotelRecommendationAgent:
             return "bad"
         return "good"
 
-# Gumawa ng listahan ng mga hotel (presyo at kalidad)
+# Simulate a list of hotels (price and quality)
 hotels = [
     {'name': 'Budget Inn', 'price': 80, 'quality': 6},
     {'name': 'Comfort Suites', 'price': 120, 'quality': 8},
     {'name': 'Luxury Stay', 'price': 200, 'quality': 9}
 ]
 
-# Gumawa ng agent
+# Create an agent
 agent = HotelRecommendationAgent()
 
-# Hakbang 1: Inirerekomenda ng agent ang isang hotel gamit ang estratehiyang "pinakamura"
+# Step 1: The agent recommends a hotel using the "cheapest" strategy
 recommended_hotel = agent.recommend_hotel(hotels, 'cheapest')
 print(f"Recommended hotel (cheapest): {recommended_hotel['name']}")
 
-# Hakbang 2: Pinagninilayan ng agent ang pagpili at inaayos ang estratehiya kung kinakailangan
+# Step 2: The agent reflects on the choice and adjusts strategy if necessary
 reflection_result = agent.reflect_on_choice()
 print(reflection_result)
 
-# Hakbang 3: Muling nirerekomenda ng agent, sa pagkakataong ito gamit ang inayos na estratehiya
+# Step 3: The agent recommends again, this time using the adjusted strategy
 adjusted_recommendation = agent.recommend_hotel(hotels, 'highest_quality')
 print(f"Adjusted hotel recommendation (highest_quality): {adjusted_recommendation['name']}")
 ```
 
-#### Mga Kakayahan ng Ahente sa Metacognition
+#### Mga Kakayahang Metakognitibo ng mga Agent
 
-Ang susi dito ay ang kakayahan ng ahente na:
-- Suriin ang mga naunang pagpili at proseso ng paggawa ng desisyon.
-- I-adjust ang estratehiya base sa pagsusuring iyon i.e., metacognition sa aksyon.
+Ang mahalaga rito ay ang kakayahan ng agent na:
+- Suriin ang mga nauna nitong pinili at ang proseso nito ng pagpapasya.
+- Isaayos ang estratehiya nito batay sa pagninilay na iyon, ibig sabihin, isagawa ang metakognisyon.
 
-Isang simpleng anyo ito ng metacognition kung saan kaya ng sistema na i-adjust ang proseso ng pangangatwiran base sa internal na feedback.
+Isa itong payak na anyo ng metakognisyon kung saan kayang isaayos ng system ang proseso nito ng pangangatwiran batay sa panloob na feedback.
 
-### Konklusyon
+### Kongklusyon
 
-Ang metacognition ay isang makapangyarihang kasangkapan na maaaring lubos na magpahusay sa kakayahan ng mga AI agent. Sa pamamagitan ng pagsasama ng mga metacognitive na proseso, makakalikha ka ng mga ahenteng mas matalino, nababagay, at mas epektibo. Gamitin ang mga dagdag na resources upang higit pang tuklasin ang kamangha-manghang daigdig ng metacognition sa mga AI agent.
+Makapangyarihang tool ang metakognisyon na maaaring lubos na magpahusay sa mga kakayahan ng mga AI agent. Sa pagsasama ng mga prosesong metakognitibo, makakagawa ka ng mga agent na mas matalino, madaling umangkop, at episyente. Gamitin ang mga karagdagang mapagkukunan upang higit pang tuklasin ang kamangha-manghang mundo ng metakognisyon sa mga AI agent.
 
-### May Karagdagang mga Tanong tungkol sa Metacognition Design Pattern?
+### May Iba Pa Bang Tanong Tungkol sa Pattern ng Disenyo ng Metakognisyon?
 
-Sumali sa [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) upang makipagkita sa ibang mga nag-aaral, dumalo sa office hours, at makuha ang mga sagot sa iyong mga tanong tungkol sa AI Agents.
+Sumali sa [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) upang makilala ang iba pang nag-aaral, dumalo sa mga oras ng konsultasyon, at masagot ang iyong mga tanong tungkol sa AI Agents.
 
 ## Nakaraang Aralin
 
-[Multi-Agent Design Pattern](../08-multi-agent/README.md)
+[Pattern ng Disenyo ng Multi-Agent](../08-multi-agent/README.md)
 
 ## Susunod na Aralin
 
-[AI Agents in Production](../10-ai-agents-production/README.md)
+[Mga AI Agent sa Produksyon](../10-ai-agents-production/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't aming pagsisikapan ang pagiging tumpak, pakatandaan na ang mga awtomatikong salin ay maaaring maglaman ng mga pagkakamali o di-tumpak na impormasyon. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mga mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng salin na ito.
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

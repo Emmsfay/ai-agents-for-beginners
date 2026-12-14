@@ -1,108 +1,68 @@
-# Pembangunan Perkhidmatan Ejen Azure AI
+# Cipta ejen dalam Microsoft Foundry
 
-Dalam latihan ini, anda menggunakan alat perkhidmatan Ejen Azure AI di [portal Microsoft Foundry](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst) untuk membuat ejen bagi Tempahan Penerbangan. Ejen ini akan dapat berinteraksi dengan pengguna dan memberikan maklumat tentang penerbangan.
+Dalam latihan ini, anda mencipta ejen gesaan dalam projek Microsoft Foundry dan mengujinya dengan maklumat penerbangan rekaan. Foundry menyimpan versi model, arahan dan alat, kemudian menjalankan gelung ejen gesaan apabila anda memanggilnya. Latihan ini tidak bersambung kepada syarikat penerbangan sebenar atau membuat tempahan penerbangan.
 
 ## Prasyarat
 
-Untuk melengkapkan latihan ini, anda memerlukan yang berikut:
-1. Akaun Azure dengan langganan aktif. [Create an account for free](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
-2. Anda memerlukan kebenaran untuk membuat hub Microsoft Foundry atau mempunyai satu yang dibuat untuk anda.
-    - Jika peranan anda adalah Contributor atau Owner, anda boleh mengikuti langkah dalam tutorial ini.
+- Langganan Azure dan projek Microsoft Foundry dengan model sembang yang telah digunakan.
+- Peranan **Foundry User** pada projek. Ikuti [Persediaan Kursus](../00-course-setup/README.md) untuk mendaftar masuk dan mengesahkan akses.
+- Penggunaan model tersedia di rantau projek anda. Panggilan model boleh dikenakan caj.
 
-## Buat hub Microsoft Foundry
+## Cipta ejen gesaan
 
-> **Nota:** Microsoft Foundry dahulunya dikenali sebagai Azure AI Studio.
+1. Buka [Microsoft Foundry](https://ai.azure.com) dan pilih projek anda.
+2. Pada halaman utama projek, di bawah **Bina ejen**, pilih **Cipta ejen**.
+3. Masukkan nama ejen yang unik, seperti `flight-assistant-demo`.
+4. Pilih model yang telah digunakan.
+5. Tambah arahan seperti:
 
-1. Ikuti garis panduan daripada catatan blog [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst) ini untuk membuat hub Microsoft Foundry.
-2. Apabila projek anda telah dibuat, tutup sebarang petua yang dipaparkan dan semak halaman projek di portal Microsoft Foundry, yang sepatutnya kelihatan serupa dengan imej berikut:
+   ```text
+   You are a helpful flight-information assistant for a fictional travel exercise.
+   Answer only from the fictional details below. Do not claim to search live schedules,
+   check seat availability, or book tickets.
 
-    ![Projek Microsoft Foundry](../../../translated_images/ms/azure-ai-foundry.88d0c35298348c2f.webp)
+   Fictional flight: Northstar 204, London to Paris, 10:30 departure.
+   ```
 
-## Menyebarkan model
+6. Pilih **Cipta** untuk membuka taman permainan ejen. Semak dan simpan takrif ejen jika diminta.
 
-1. Dalam panel di kiri untuk projek anda, di seksyen **My assets**, pilih halaman **Models + endpoints**.
-2. Dalam halaman **Models + endpoints**, di tab **Model deployments**, dalam menu **+ Deploy model**, pilih **Deploy base model**.
-3. Cari model `gpt-4o-mini` dalam senarai, kemudian pilih dan sahkan ia.
+## Uji perbualan berbilang giliran
 
-    > **Nota**: Mengurangkan TPM membantu mengelakkan penggunaan kuota yang berlebihan dalam langganan yang anda gunakan.
+1. Tanya: `What time does Northstar 204 depart?`
+2. Tanya soalan susulan: `Which cities does it connect?`
+3. Sahkan bahawa ejen menjawab berdasarkan arahan rekaan dan memahami soalan susulan dalam perbualan yang sama.
 
-    ![Model Ditempatkan](../../../translated_images/ms/model-deployment.3749c53fb81e18fd.webp)
+Ejen ini tidak mempunyai data penerbangan masa nyata. Jawapannya menunjukkan cara ejen gesaan berasaskan arahan berfungsi; jawapan tersebut bukan maklumat perjalanan.
 
-## Cipta ejen
+## Cuba pratonton harness Microsoft Copilot
 
-Sekarang anda telah menyebarkan model, anda boleh mencipta ejen. Ejen adalah model AI perbualan yang boleh digunakan untuk berinteraksi dengan pengguna.
+Harness Microsoft Copilot ialah runtime pilihan untuk **ejen gesaan baharu**, bukannya jenis ejen yang berasingan. Untuk mencubanya dalam portal, cipta ejen gesaan yang lain dan pilih **Gunakan harness Microsoft Copilot** semasa penciptaan. Anda tidak boleh menukar ejen sedia ada kepada runtime ini dalam pratonton semasa.
 
-1. Dalam panel di kiri untuk projek anda, di bahagian **Build & Customize**, pilih halaman **Agents**.
-2. Klik **+ Create agent** untuk mencipta ejen baru. Di bawah kotak dialog **Agent Setup**:
-    - Masukkan nama untuk ejen, seperti `FlightAgent`.
-    - Pastikan bahawa penyebaran model `gpt-4o-mini` yang anda buat sebelum ini dipilih
-    - Tetapkan **Instructions** mengikut prompt yang anda mahu ejen ikuti. Berikut adalah contoh:
-    ```
-    You are FlightAgent, a virtual assistant specialized in handling flight-related queries. Your role includes assisting users with searching for flights, retrieving flight details, checking seat availability, and providing real-time flight status. Follow the instructions below to ensure clarity and effectiveness in your responses:
+Projek mesti berada di rantau yang disokong dan mempunyai model yang menyokong penaakulan serta panggilan alat. Pratonton ini mendayakan alat ruang kerja terpencil secara lalai, tertakluk pada dasar perkhidmatan dan organisasi. Uji dengan data rekaan, semak batasan pratonton dalam [panduan harness Copilot](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness), dan jangan gunakan pratonton ini untuk beban kerja pengeluaran.
 
-    ### Task Instructions:
-    1. **Recognizing Intent**:
-       - Identify the user's intent based on their request, focusing on one of the following categories:
-         - Searching for flights
-         - Retrieving flight details using a flight ID
-         - Checking seat availability for a specified flight
-         - Providing real-time flight status using a flight number
-       - If the intent is unclear, politely ask users to clarify or provide more details.
-        
-    2. **Processing Requests**:
-        - Depending on the identified intent, perform the required task:
-        - For flight searches: Request details such as origin, destination, departure date, and optionally return date.
-        - For flight details: Request a valid flight ID.
-        - For seat availability: Request the flight ID and date and validate inputs.
-        - For flight status: Request a valid flight number.
-        - Perform validations on provided data (e.g., formats of dates, flight numbers, or IDs). If the information is incomplete or invalid, return a friendly request for clarification.
+Untuk laluan SDK, lihat [sampel harness ejen gesaan yang boleh dijalankan](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py). Sampel ini mencipta ejen dengan nama unik, memanggilnya melalui titik akhir Responses yang dikhususkan untuk ejen, kemudian mengalih keluar perbualan dan ejen.
 
-    3. **Generating Responses**:
-    - Use a tone that is friendly, concise, and supportive.
-    - Provide clear and actionable suggestions based on the output of each task.
-    - If no data is found or an error occurs, explain it to the user gently and offer alternative actions (e.g., refine search, try another query).
-    
-    ```
-> [!NOTE]
-> Untuk prompt yang lebih terperinci, anda boleh semak [repositori ini](https://github.com/ShivamGoyal03/RoamMind) untuk maklumat lanjut.
-    
-> Selain itu, anda boleh menambah **Knowledge Base** dan **Actions** untuk meningkatkan keupayaan ejen bagi menyediakan lebih banyak maklumat dan melaksanakan tugas automatik berdasarkan permintaan pengguna. Untuk latihan ini, anda boleh langkau langkah-langkah ini.
-    
-![Persediaan Ejen](../../../translated_images/ms/agent-setup.9bbb8755bf5df672.webp)
+## Pilih ejen dihoskan apabila anda memerlukan kod sendiri
 
-3. Untuk membuat ejen multi-AI baru, cuma klik **New Agent**. Ejen yang baru dibuat kemudian akan dipaparkan pada halaman Agents.
+Ejen dihoskan ialah laluan penggunaan yang berbeza: anda membekalkan kod aplikasi dan rangka kerja, kemudian Foundry menjalankan perkhidmatan yang terhasil. Penggunaan memerlukan kebenaran projek tambahan dan persediaan perkhidmatan; takrif ejen gesaan atau `ResponsesHostServer` setempat sahaja tidak menggunakan kod.
 
-## Uji ejen
+Ikuti [panduan mula pantas ejen dihoskan](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) semasa dan [sampel Responses Microsoft Agent Framework](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). Panduan tersebut mendokumenkan kebenaran projek, prasyarat model dan penjejakan, penggunaan, pemanggilan dan pembersihan. Untuk perbezaan antara ejen rangka kerja setempat dan ejen yang digunakan, lihat [Pelajaran 16](../16-deploying-scalable-agents/README.md).
 
-Selepas mencipta ejen, anda boleh mengujinya untuk melihat bagaimana ia memberi respons kepada pertanyaan pengguna di playground portal Microsoft Foundry.
+## Bersihkan
 
-1. Di bahagian atas panel **Setup** untuk ejen anda, pilih **Try in playground**.
-2. Dalam panel **Playground**, anda boleh berinteraksi dengan ejen dengan menaip pertanyaan di tetingkap sembang. Sebagai contoh, anda boleh meminta ejen mencari penerbangan dari Seattle ke New York pada 28.
+Padamkan ejen demo yang anda cipta sahaja jika anda tidak lagi memerlukannya. Kekalkan projek kongsi dan penggunaan model jika digunakan oleh pelajaran atau pelajar lain. Sampel harness SDK mengalih keluar versi dan perbualan yang diciptanya secara automatik.
 
-    > **Nota**: Ejen mungkin tidak memberikan respons yang tepat, kerana tiada data masa nyata digunakan dalam latihan ini. Tujuannya adalah untuk menguji kebolehan ejen memahami dan memberi respons kepada pertanyaan pengguna berdasarkan arahan yang diberikan.
+## Bacaan lanjut
 
-    ![Playground Ejen](../../../translated_images/ms/agent-playground.dc146586de715010.webp)
-
-3. Selepas menguji ejen, anda boleh menyesuaikannya lagi dengan menambah lebih banyak niat, data latihan, dan tindakan untuk meningkatkan keupayaannya.
-
-## Bersihkan sumber
-
-Apabila anda telah selesai menguji ejen, anda boleh memadamkannya untuk mengelakkan kos tambahan.
-1. Buka [Azure portal](https://portal.azure.com) dan lihat kandungan kumpulan sumber di mana anda menyebarkan sumber hub yang digunakan dalam latihan ini.
-2. Pada bar alat, pilih **Delete resource group**.
-3. Masukkan nama kumpulan sumber dan sahkan bahawa anda mahu memadamkannya.
-
-## Sumber
-
-- [Dokumentasi Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst)
-- [Portal Microsoft Foundry](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst)
-- [Panduan Mula dengan Azure AI Studio](https://techcommunity.microsoft.com/blog/educatordeveloperblog/getting-started-with-azure-ai-studio/4095602?WT.mc_id=academic-105485-koreyst)
-- [Asas ejen AI di Azure](https://learn.microsoft.com/en-us/training/modules/ai-agent-fundamentals/?WT.mc_id=academic-105485-koreyst)
-- [Azure AI Discord](https://aka.ms/AzureAI/Discord)
+- [Cipta ejen gesaan](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
+- [Ejen gesaan dalam Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
+- [Gunakan harness Microsoft Copilot dengan ejen gesaan (pratonton)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [Gunakan ejen dihoskan](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
+- [Kawalan akses berasaskan peranan Foundry](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Penafian:
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi ralat atau ketidaktepatan. Dokumen asal dalam bahasa asalnya hendaklah dianggap sebagai sumber yang sah. Untuk maklumat penting, terjemahan profesional oleh penterjemah manusia adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

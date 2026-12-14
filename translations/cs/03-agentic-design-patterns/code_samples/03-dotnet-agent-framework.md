@@ -1,39 +1,39 @@
-# 🎨 Agentické návrhové vzory s GitHub modely (.NET)
+# 🎨 Návrhové vzory agentních systémů s Microsoft Foundry (Responses API) (.NET)
 
-## 📋 Cíle učení
+## 📋 Cíle výuky
 
-Tento příklad ukazuje návrhové vzory na podnikové úrovni pro vytváření inteligentních agentů pomocí Microsoft Agent Framework v .NET s integrací GitHub modelů. Naučíte se profesionální vzory a architektonické přístupy, které činí agenty připravené pro produkci, snadno udržovatelné a škálovatelné.
+Tento příklad představuje návrhové vzory na podnikové úrovni pro vytváření inteligentních agentů pomocí Microsoft Agent Framework v .NET s integrací Microsoft Foundry (Responses API). Seznámíte se s profesionálními vzory a architektonickými přístupy, díky nimž budou agenti připraveni pro produkční prostředí, snadno udržovatelní a škálovatelní.
 
 ### Podnikové návrhové vzory
 
-- 🏭 **Factory Pattern**: Standardizované vytváření agentů s využitím dependency injection
-- 🔧 **Builder Pattern**: Plynulá konfigurace a nastavení agentů
-- 🧵 **Thread-Safe Patterns**: Správa konverzací v konkurenčním prostředí
-- 📋 **Repository Pattern**: Organizovaná správa nástrojů a schopností
+- 🏭 **Vzorec Factory**: Standardizovaná tvorba agentů s vkládáním závislostí
+- 🔧 **Vzorec Builder**: Plynulá konfigurace a nastavení agentů
+- 🧵 **Vzory bezpečné pro vlákna**: Správa souběžných konverzací
+- 📋 **Vzorec Repository**: Organizovaná správa nástrojů a schopností
 
-## 🎯 Architektonické výhody .NET
+## 🎯 Architektonické výhody specifické pro .NET
 
 ### Podnikové funkce
 
-- **Silné typování**: Validace při kompilaci a podpora IntelliSense
-- **Dependency Injection**: Integrovaná podpora DI kontejneru
+- **Silné typování**: Ověřování při kompilaci a podpora IntelliSense
+- **Vkládání závislostí**: Integrace vestavěného kontejneru DI
 - **Správa konfigurace**: Vzory IConfiguration a Options
-- **Async/Await**: Prvotřídní podpora asynchronního programování
+- **Async/Await**: Plnohodnotná podpora asynchronního programování
 
-### Vzory připravené pro produkci
+### Vzory připravené pro produkční prostředí
 
-- **Integrace logování**: Podpora ILogger a strukturovaného logování
+- **Integrace protokolování**: Podpora ILogger a strukturovaného protokolování
 - **Kontroly stavu**: Vestavěné monitorování a diagnostika
-- **Validace konfigurace**: Silné typování s datovými anotacemi
+- **Ověřování konfigurace**: Silné typování s atributy dat
 - **Zpracování chyb**: Strukturovaná správa výjimek
 
 ## 🔧 Technická architektura
 
 ### Základní komponenty .NET
 
-- **Microsoft.Extensions.AI**: Jednotné abstrakce AI služeb
-- **Microsoft.Agents.AI**: Rámec pro orchestraci podnikových agentů
-- **Integrace GitHub modelů**: Vzory API klientů s vysokým výkonem
+- **Microsoft.Extensions.AI**: Sjednocené abstrakce služeb AI
+- **Microsoft.Agents.AI**: Podnikový framework pro orchestraci agentů
+- **Microsoft Foundry (Responses API)**: Vzory vysoce výkonného klienta API
 - **Systém konfigurace**: Integrace appsettings.json a prostředí
 
 ### Implementace návrhových vzorů
@@ -46,105 +46,110 @@ graph LR
     D --> E[AI Agent]
 ```
 
-## 🏗️ Ukázané podnikové vzory
+## 🏗️ Představené podnikové vzory
 
 ### 1. **Vzory pro vytváření**
 
-- **Agent Factory**: Centralizované vytváření agentů s konzistentní konfigurací
-- **Builder Pattern**: Plynulé API pro komplexní konfiguraci agentů
-- **Singleton Pattern**: Sdílené zdroje a správa konfigurace
-- **Dependency Injection**: Volné propojení a testovatelnost
+- **Továrna agentů**: Centralizovaná tvorba agentů s jednotnou konfigurací
+- **Vzorec Builder**: Plynulé API pro komplexní konfiguraci agentů
+- **Vzorec Singleton**: Sdílené prostředky a správa konfigurace
+- **Vkládání závislostí**: Volná provázanost a testovatelnost
 
 ### 2. **Behaviorální vzory**
 
-- **Strategy Pattern**: Zaměnitelné strategie provádění nástrojů
-- **Command Pattern**: Zapouzdřené operace agentů s možností vrácení
-- **Observer Pattern**: Správa životního cyklu agentů řízená událostmi
-- **Template Method**: Standardizované pracovní postupy agentů
+- **Vzorec Strategy**: Zaměnitelné strategie spouštění nástrojů
+- **Vzorec Command**: Zapouzdřené operace agentů s možností vrácení a opakování
+- **Vzorec Observer**: Správa životního cyklu agentů řízená událostmi
+- **Metoda Template**: Standardizované pracovní postupy spouštění agentů
 
 ### 3. **Strukturální vzory**
 
-- **Adapter Pattern**: Vrstva integrace API GitHub modelů
-- **Decorator Pattern**: Rozšíření schopností agentů
-- **Facade Pattern**: Zjednodušené rozhraní pro interakci s agenty
-- **Proxy Pattern**: Lazy loading a caching pro výkon
+- **Vzorec Adapter**: Integrační vrstva Microsoft Foundry (Responses API)
+- **Vzorec Decorator**: Rozšíření schopností agentů
+- **Vzorec Facade**: Zjednodušená rozhraní pro interakci s agenty
+- **Vzorec Proxy**: Líné načítání a ukládání do mezipaměti pro vyšší výkon
 
 ## 📚 Návrhové principy .NET
 
-### SOLID principy
+### Principy SOLID
 
-- **Single Responsibility**: Každá komponenta má jeden jasný účel
-- **Open/Closed**: Rozšiřitelné bez modifikace
-- **Liskov Substitution**: Implementace nástrojů založené na rozhraní
-- **Interface Segregation**: Zaměřená, soudržná rozhraní
-- **Dependency Inversion**: Závislost na abstrakcích, ne na konkrétních implementacích
+- **Jedna odpovědnost**: Každá komponenta má jeden jasný účel
+- **Otevřenost/uzavřenost**: Rozšiřitelnost bez úprav
+- **Liskovova substituce**: Implementace nástrojů založené na rozhraních
+- **Oddělení rozhraní**: Úzce zaměřená a soudržná rozhraní
+- **Obrácení závislostí**: Závislost na abstrakcích, nikoli na konkrétních implementacích
 
 ### Čistá architektura
 
 - **Doménová vrstva**: Základní abstrakce agentů a nástrojů
 - **Aplikační vrstva**: Orchestrace agentů a pracovní postupy
-- **Infrastrukturní vrstva**: Integrace GitHub modelů a externích služeb
+- **Infrastrukturní vrstva**: Integrace Microsoft Foundry (Responses API) a externí služby
 - **Prezentační vrstva**: Interakce s uživatelem a formátování odpovědí
 
-## 🔒 Podnikové úvahy
+## 🔒 Podniková hlediska
 
-### Bezpečnost
+### Zabezpečení
 
-- **Správa přihlašovacích údajů**: Bezpečné zacházení s API klíči pomocí IConfiguration
-- **Validace vstupů**: Silné typování a validace datovými anotacemi
-- **Sanitace výstupů**: Bezpečné zpracování a filtrování odpovědí
-- **Audit logování**: Komplexní sledování operací
+- **Správa přihlašovacích údajů**: Bezpečné zpracování klíčů API pomocí IConfiguration
+- **Ověřování vstupů**: Silné typování a ověřování atributů dat
+- **Sanitizace výstupů**: Bezpečné zpracování a filtrování odpovědí
+- **Protokolování auditu**: Komplexní sledování operací
 
 ### Výkon
 
-- **Asynchronní vzory**: Neblokující I/O operace
-- **Pooling připojení**: Efektivní správa HTTP klientů
-- **Caching**: Ukládání odpovědí pro zlepšení výkonu
-- **Správa zdrojů**: Správné uvolňování a čištění
+- **Asynchronní vzory**: Neblokující operace I/O
+- **Sdružování připojení**: Efektivní správa klientů HTTP
+- **Ukládání do mezipaměti**: Ukládání odpovědí do mezipaměti pro vyšší výkon
+- **Správa prostředků**: Správné vzory uvolňování a čištění prostředků
 
 ### Škálovatelnost
 
-- **Bezpečnost vláken**: Podpora konkurenčního provádění agentů
-- **Pooling zdrojů**: Efektivní využití zdrojů
-- **Správa zátěže**: Omezení rychlosti a řízení zpětného tlaku
+- **Bezpečnost vláken**: Podpora souběžného spouštění agentů
+- **Sdružování prostředků**: Efektivní využívání prostředků
+- **Správa zátěže**: Omezení rychlosti požadavků a zpracování zpětného tlaku
 - **Monitorování**: Metriky výkonu a kontroly stavu
 
-## 🚀 Nasazení do produkce
+## 🚀 Nasazení do produkčního prostředí
 
-- **Správa konfigurace**: Nastavení specifická pro prostředí
-- **Strategie logování**: Strukturované logování s korelačními ID
-- **Zpracování chyb**: Globální správa výjimek s odpovídající obnovou
-- **Monitorování**: Application Insights a výkonové čítače
-- **Testování**: Jednotkové testy, integrační testy a vzory zátěžového testování
+- **Správa konfigurace**: Nastavení specifická pro jednotlivá prostředí
+- **Strategie protokolování**: Strukturované protokolování s ID korelace
+- **Zpracování chyb**: Globální zpracování výjimek se správným obnovením
+- **Monitorování**: Application Insights a čítače výkonu
+- **Testování**: Vzory pro jednotkové, integrační a zátěžové testy
 
-Připraveni vytvořit inteligentní agenty na podnikové úrovni s .NET? Pojďme navrhnout něco robustního! 🏢✨
+Jste připraveni vytvářet inteligentní agenty na podnikové úrovni s .NET? Navrhněme něco robustního! 🏢✨
 
 ## 🚀 Začínáme
 
-### Předpoklady
+Agenti v tomto příkladu běží v procesu. Pro inferenci modelu volají projektové Responses API; nejde o registrované verze agentů ve Foundry. Verze balíčků SDK jsou pevně připnuté a některé typy Responses a nástrojů označují jako experimentální; příklady výslovně povolují příslušná diagnostická upozornění.
+
+### Požadavky
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) nebo vyšší
-- [Přístupový token API GitHub modelů](https://docs.github.com/github-models/github-models-at-scale/using-your-own-api-keys-in-github-models)
+- [Předplatné Azure](https://azure.microsoft.com/free/) s projektem Microsoft Foundry a nasazeným modelem podporujícím Responses
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — přihlaste se pomocí `az login`
 
 ### Požadované proměnné prostředí
 
 ```bash
 # zsh/bash
-export GH_TOKEN=<your_github_token>
-export GH_ENDPOINT=https://models.github.ai/inference
-export GH_MODEL_ID=openai/gpt-5-mini
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ```powershell
 # PowerShell
-$env:GH_TOKEN = "<your_github_token>"
-$env:GH_ENDPOINT = "https://models.github.ai/inference"
-$env:GH_MODEL_ID = "openai/gpt-5-mini"
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ### Ukázkový kód
 
-Pro spuštění ukázkového kódu,
+Chcete-li spustit ukázku kódu,
 
 ```bash
 # zsh/bash
@@ -152,146 +157,17 @@ chmod +x ./03-dotnet-agent-framework.cs
 ./03-dotnet-agent-framework.cs
 ```
 
-Nebo pomocí dotnet CLI:
+Nebo pomocí rozhraní příkazového řádku dotnet:
 
 ```bash
 dotnet run ./03-dotnet-agent-framework.cs
 ```
 
-Podívejte se na [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) pro kompletní kód.
-
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-
-using System.ClientModel;
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using OpenAI;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Extract configuration from environment variables
-// Retrieve the GitHub Models API endpoint, defaults to https://models.github.ai/inference if not specified
-// Retrieve the model ID, defaults to openai/gpt-5-mini if not specified
-// Retrieve the GitHub token for authentication, throws exception if not specified
-var github_endpoint = Environment.GetEnvironmentVariable("GH_ENDPOINT") ?? "https://models.github.ai/inference";
-var github_model_id = Environment.GetEnvironmentVariable("GH_MODEL_ID") ?? "openai/gpt-5-mini";
-var github_token = Environment.GetEnvironmentVariable("GH_TOKEN") ?? throw new InvalidOperationException("GH_TOKEN is not set.");
-
-// Configure OpenAI Client Options
-// Create configuration options to point to GitHub Models endpoint
-// This redirects OpenAI client calls to GitHub's model inference service
-var openAIOptions = new OpenAIClientOptions()
-{
-    Endpoint = new Uri(github_endpoint)
-};
-
-// Initialize OpenAI Client with GitHub Models Configuration
-// Create OpenAI client using GitHub token for authentication
-// Configure it to use GitHub Models endpoint instead of OpenAI directly
-var openAIClient = new OpenAIClient(new ApiKeyCredential(github_token), openAIOptions);
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Initialize complete agent pipeline: OpenAI client → Chat client → AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = openAIClient
-    .GetChatClient(github_model_id)
-    .CreateAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Thread for Context Management
-// Initialize a new conversation thread to maintain context across multiple interactions
-// Threads enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-AgentThread thread = agent.GetNewThread();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the thread parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation threads and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
+Úplný kód najdete v souboru [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs).
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby AI pro překlady [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

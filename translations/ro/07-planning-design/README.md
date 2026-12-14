@@ -1,55 +1,55 @@
-[![Model de proiectare pentru planificare](../../../translated_images/ro/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
+[![Modelul de proiectare a planificării](../../../translated_images/ro/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
 
 > _(Faceți clic pe imaginea de mai sus pentru a viziona videoclipul acestei lecții)_
 
-# Designul planificării
+# Proiectarea planificării
 
 ## Introducere
 
-Această lecție va acoperi
+Această lecție va aborda
 
-* Definirea unui obiectiv general clar și împărțirea unei sarcini complexe în sarcini gestionabile.
-* Valorificarea output-ului structurat pentru răspunsuri mai fiabile și ușor de procesat de către mașini.
-* Aplicarea unei abordări orientate pe evenimente pentru a gestiona sarcini dinamice și intrări neașteptate.
+* Definirea unui obiectiv general clar și împărțirea unei sarcini complexe în sarcini ușor de gestionat.
+* Valorificarea rezultatelor structurate pentru răspunsuri mai fiabile și prelucrabile automat.
+* Aplicarea unei abordări bazate pe evenimente pentru a gestiona sarcini dinamice și intrări neașteptate.
 
-## Obiectivele de învățare
+## Obiective de învățare
 
-După parcurgerea acestei lecții, veți înțelege:
+După finalizarea acestei lecții, veți înțelege cum să:
 
-* Identificarea și stabilirea unui obiectiv general pentru un agent AI, asigurându-vă că acesta știe clar ce trebuie realizat.
-* Decomponerea unei sarcini complexe în sub-sarcini gestionabile și organizarea acestora într-o succesiune logică.
-* Echiparea agenților cu instrumentele potrivite (de ex., instrumente de căutare sau instrumente de analiză a datelor), deciderea când și cum sunt folosite și gestionarea situațiilor neașteptate care apar.
-* Evaluarea rezultatelor sub-sarcinilor, măsurarea performanței și iterarea acțiunilor pentru a îmbunătăți rezultatul final.
+* Identificați și stabiliți un obiectiv general pentru un agent AI, asigurându-vă că știe clar ce trebuie realizat.
+* Descompuneți o sarcină complexă în subt sarcini ușor de gestionat și să le organizați într-o succesiune logică.
+* Dotați agenții cu instrumentele potrivite (de exemplu, instrumente de căutare sau de analiză a datelor), să decideți când și cum sunt utilizate și să gestionați situațiile neașteptate care apar.
+* Evaluați rezultatele subt sarcinilor, să măsurați performanța și să repetați acțiunile pentru a îmbunătăți rezultatul final.
 
-## Definirea obiectivului general și descompunerea unei sarcini
+## Definirea obiectivului general și împărțirea unei sarcini
 
 ![Definirea obiectivelor și a sarcinilor](../../../translated_images/ro/defining-goals-tasks.d70439e19e37c47a.webp)
 
-Majoritatea sarcinilor din lumea reală sunt prea complexe pentru a fi abordate într-un singur pas. Un agent AI are nevoie de un obiectiv concis pentru a ghida planificarea și acțiunile sale. De exemplu, luați în considerare obiectivul:
+Majoritatea sarcinilor din lumea reală sunt prea complexe pentru a fi abordate dintr-un singur pas. Un agent AI are nevoie de un obiectiv concis care să-i ghideze planificarea și acțiunile. De exemplu, luați în considerare obiectivul:
 
-    "Generează un itinerariu de călătorie de 3 zile."
+    "Generate a 3-day travel itinerary."
 
-Deși este simplu de enunțat, acesta necesită în continuare rafinare. Cu cât obiectivul este mai clar, cu atât agentul (și eventualii colaboratori umani) se pot concentra mai bine pe realizarea rezultatului corect, cum ar fi crearea unui itinerar cuprinzător cu opțiuni de zbor, recomandări de hotel și sugestii de activități.
+Deși este simplu de formulat, obiectivul trebuie totuși rafinat. Cu cât obiectivul este mai clar, cu atât agentul (și orice colaboratori umani) se pot concentra mai bine asupra obținerii rezultatului potrivit, cum ar fi crearea unui itinerar complet, cu opțiuni de zbor, recomandări de hoteluri și sugestii de activități.
 
-### Decompozarea sarcinii
+### Descompunerea sarcinilor
 
-Sarcinile mari sau complexe devin mai ușor de gestionat atunci când sunt împărțite în sub-sarcini mai mici orientate pe obiective.
-Pentru exemplul itinerariului de călătorie, ați putea descompune obiectivul în:
+Sarcinile ample sau complexe devin mai ușor de gestionat atunci când sunt împărțite în subt sarcini mai mici, orientate spre obiective.
+Pentru exemplul itinerarului de călătorie, puteți descompune obiectivul astfel:
 
-* Rezervare zboruri
-* Rezervare hotel
-* Închiriere auto
+* Rezervarea zborurilor
+* Rezervarea hotelului
+* Închirierea unei mașini
 * Personalizare
 
-Fiecare sub-sarcină poate fi apoi abordată de agenți sau procese dedicate. Un agent s-ar putea specializa în căutarea celor mai bune oferte la zboruri, altul se concentrează pe rezervări de hotel și așa mai departe. Un agent coordonator sau „downstream” poate apoi să compileze aceste rezultate într-un itinerar coerent pentru utilizatorul final.
+Fiecare subt sarcină poate fi apoi abordată de agenți sau procese dedicate. Un agent s-ar putea specializa în căutarea celor mai bune oferte de zbor, altul s-ar putea ocupa de rezervările la hotel și așa mai departe. Un agent coordonator sau „din aval” poate apoi să compileze aceste rezultate într-un itinerar unitar, destinat utilizatorului final.
 
-Această abordare modulară permite, de asemenea, îmbunătățiri incrementale. De exemplu, ați putea adăuga agenți specializați pentru Recomandări culinare sau Sugestii de activități locale și să rafinați itinerarul în timp.
+Această abordare modulară permite și îmbunătățiri treptate. De exemplu, puteți adăuga agenți specializați pentru recomandări culinare sau sugestii de activități locale și puteți rafina itinerarul în timp.
 
-### Output structurat
+### Rezultatul structurat
 
-Large Language Models (LLMs) pot genera output structurat (de ex. JSON) care este mai ușor pentru agenții sau serviciile downstream de a parsa și procesa. Acest lucru este deosebit de util într-un context multi-agent, unde putem acționa asupra acestor sarcini după ce output-ul planificării este primit.
+Modelele lingvistice mari (LLM-uri) pot genera rezultate structurate (de exemplu, JSON), care sunt mai ușor de analizat și prelucrat de agenții sau serviciile din aval. Acest lucru este deosebit de util într-un context cu mai mulți agenți, în care putem executa aceste sarcini după primirea rezultatului planificării.
 
-The following Python snippet demonstrates a simple planning agent decomposing a goal into subtasks and generating a structured plan:
+Următorul fragment de cod Python demonstrează un agent simplu de planificare care descompune un obiectiv în subt sarcini și generează un plan structurat:
 
 ```python
 from pydantic import BaseModel
@@ -59,7 +59,7 @@ import json
 import os
 from typing import Optional
 from pprint import pprint
-from agent_framework.azure import AzureAIProjectAgentProvider
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
 class AgentEnum(str, Enum):
@@ -71,19 +71,23 @@ class AgentEnum(str, Enum):
     DefaultAgent = "default_agent"
     GroupChatManager = "group_chat_manager"
 
-# Model de sub-sarcină de călătorie
+# Travel SubTask Model
 class TravelSubTask(BaseModel):
     task_details: str
-    assigned_agent: AgentEnum  # vrem să atribuim sarcina agentului
+    assigned_agent: AgentEnum  # we want to assign the task to the agent
 
 class TravelPlan(BaseModel):
     main_task: str
     subtasks: List[TravelSubTask]
     is_greeting: bool
 
-provider = AzureAIProjectAgentProvider(credential=AzureCliCredential())
+provider = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
 
-# Definește mesajul utilizatorului
+# Define the user message
 system_prompt = """You are a planner agent.
     Your job is to decide which agents to run based on the user's request.
     Provide your response in JSON format with the following structure:
@@ -109,15 +113,15 @@ pprint(json.loads(response_content))
 
 ### Agent de planificare cu orchestrare multi-agent
 
-În acest exemplu, un Semantic Router Agent primește o cerere de la utilizator (de ex., "Am nevoie de un plan pentru hotel pentru călătoria mea.").
+În acest exemplu, un agent de rutare semantică primește o solicitare de la utilizator (de exemplu, „Am nevoie de un plan de cazare pentru călătoria mea.”).
 
-Planificatorul apoi:
+Apoi, planificatorul:
 
-* Primește planul pentru hotel: Planificatorul preia mesajul utilizatorului și, pe baza unui prompt de sistem (inclusiv detalii despre agenții disponibili), generează un plan de călătorie structurat.
-* Listează agenții și instrumentele lor: Registrul de agenți conține o listă de agenți (de ex., pentru zboruri, hotel, închiriere auto și activități) împreună cu funcțiile sau instrumentele pe care le oferă.
-* Direcționează planul către agenții respectivi: În funcție de numărul de sub-sarcini, planificatorul fie trimite mesajul direct unui agent dedicat (pentru scenarii cu o singură sarcină), fie coordonează printr-un manager de chat de grup pentru colaborare multi-agent.
-* Resumează rezultatul: În final, planificatorul rezumă planul generat pentru claritate.
-The following Python code sample illustrates these steps:
+* Primește planul de cazare: planificatorul preia mesajul utilizatorului și, pe baza unei solicitări de sistem (care include detalii despre agenții disponibili), generează un plan de călătorie structurat.
+* Enumeră agenții și instrumentele acestora: registrul agenților conține o listă de agenți (de exemplu, pentru zboruri, hoteluri, închirieri auto și activități), împreună cu funcțiile sau instrumentele pe care le oferă.
+* Direcționează planul către agenții corespunzători: în funcție de numărul de subt sarcini, planificatorul fie trimite mesajul direct unui agent dedicat (în cazul scenariilor cu o singură sarcină), fie coordonează activitatea prin intermediul unui manager de chat de grup pentru colaborarea multi-agent.
+* Rezumă rezultatul: în final, planificatorul rezumă planul generat pentru claritate.
+Următorul exemplu de cod Python ilustrează acești pași:
 
 ```python
 
@@ -135,11 +139,11 @@ class AgentEnum(str, Enum):
     DefaultAgent = "default_agent"
     GroupChatManager = "group_chat_manager"
 
-# Model pentru sub-sarcină de călătorie
+# Travel SubTask Model
 
 class TravelSubTask(BaseModel):
     task_details: str
-    assigned_agent: AgentEnum # dorim să atribuim această sarcină agentului
+    assigned_agent: AgentEnum # we want to assign the task to the agent
 
 class TravelPlan(BaseModel):
     main_task: str
@@ -149,16 +153,20 @@ import json
 import os
 from typing import Optional
 
-from agent_framework.azure import AzureAIProjectAgentProvider
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-# Creează clientul
+# Create the client
 
-provider = AzureAIProjectAgentProvider(credential=AzureCliCredential())
+provider = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
 
 from pprint import pprint
 
-# Definește mesajul utilizatorului
+# Define the user message
 
 system_prompt = """You are a planner agent.
     Your job is to decide which agents to run based on the user's request.
@@ -176,12 +184,12 @@ response = client.create_response(input=user_message, instructions=system_prompt
 
 response_content = response.output_text
 
-# Afișează conținutul răspunsului după ce îl încarci ca JSON
+# Print the response content after loading it as JSON
 
 pprint(json.loads(response_content))
 ```
 
-Ce urmează este rezultatul codului anterior și apoi puteți folosi acest rezultat structurat pentru a direcționa către `assigned_agent` și a rezuma planul de călătorie pentru utilizatorul final.
+Următorul este rezultatul codului anterior, iar apoi puteți folosi acest rezultat structurat pentru a-l direcționa către `assigned_agent` și pentru a rezuma planul de călătorie destinat utilizatorului final.
 
 ```json
 {
@@ -212,20 +220,21 @@ Ce urmează este rezultatul codului anterior și apoi puteți folosi acest rezul
 }
 ```
 
-Un exemplu de notebook cu exemplul de cod anterior este disponibil [aici](07-python-agent-framework.ipynb).
+Finalizați [configurarea notebookului Foundry](../00-course-setup/README.md#verify-your-setup), apoi rulați [notebookul de planificare](./code_samples/07-python-agent-framework.ipynb). Instrumentele sale de rezervare sunt simulate; nu sunt necesare acreditări pentru servicii de călătorie.
 
 ### Planificare iterativă
 
-Unele sarcini necesită un schimb de informații înainte sau o re-planificare, unde rezultatul unei sub-sarcini influențează pe cea următoare. De exemplu, dacă agentul descoperă un format de date neașteptat în timpul rezervării zborurilor, ar putea fi nevoie să își adapteze strategia înainte de a trece la rezervările de hotel.
+Unele sarcini necesită comunicare în mai multe etape sau replanificare, când rezultatul unei subt sarcini influențează următoarea. De exemplu, dacă agentul descoperă un format de date neașteptat în timp ce rezervă zborurile, poate fi nevoie să-și adapteze strategia înainte de a trece la rezervarea hotelurilor.
 
-În plus, feedback-ul utilizatorului (de ex., un om care decide că preferă un zbor mai devreme) poate declanșa o re-planificare parțială. Această abordare dinamică și iterativă asigură că soluția finală se aliniază cu constrângerile din lumea reală și cu preferințele utilizatorului care evoluează.
+În plus, feedbackul utilizatorului (de exemplu, când o persoană decide că preferă un zbor mai devreme) poate declanșa o replanificare parțială. Această abordare dinamică și iterativă asigură că soluția finală se aliniază constrângerilor din lumea reală și preferințelor în continuă schimbare ale utilizatorilor.
 
-de ex., exemplu de cod
+de ex., cod demonstrativ
 
 ```python
-from agent_framework.azure import AzureAIProjectAgentProvider
+import os
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
-#.. la fel ca în codul anterior și transmite istoricul utilizatorului, planul curent
+#.. same as previous code and pass on the user history, current plan
 
 system_prompt = """You are a planner agent to optimize the
     Your job is to decide which agents to run based on the user's request.
@@ -244,34 +253,34 @@ response = client.create_response(
     instructions=system_prompt,
     context=f"Previous travel plan - {TravelPlan}",
 )
-# .. replanifică și trimite sarcinile agenților corespunzători
+# .. re-plan and send the tasks to respective agents
 ```
 
-For more comprehensive planning do checkout Magnetic One <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">postare pe blog</a> for solving complex tasks.
+Pentru o planificare mai cuprinzătoare, consultați <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">articolul de pe blog</a> despre Magnetic One, destinat rezolvării sarcinilor complexe.
 
 ## Rezumat
 
-În acest articol am analizat un exemplu despre cum putem crea un planificator care poate selecta dinamic agenții disponibili definiți. Output-ul Planner-ului descompune sarcinile și atribuie agenții astfel încât acestea să poată fi executate. Se presupune că agenții au acces la funcțiile/instrumentele necesare pentru a efectua sarcina. Pe lângă agenți, puteți include și alte pattern-uri precum reflecție, sumarizator și chat rotativ pentru a personaliza în continuare.
+În acest articol, am analizat un exemplu despre cum putem crea un planificator care poate selecta dinamic agenții disponibili definiți. Rezultatul planificatorului descompune sarcinile și atribuie agenții, astfel încât acestea să poată fi executate. Se presupune că agenții au acces la funcțiile/instrumentele necesare pentru îndeplinirea sarcinii. Pe lângă agenți, puteți include și alte tipare, precum reflecția, rezumarea și chatul de tip round-robin, pentru a personaliza în continuare soluția.
 
 ## Resurse suplimentare
 
-Magentic One - un sistem multi-agent generalist pentru rezolvarea sarcinilor complexe, care a obținut rezultate impresionante pe multiple benchmark-uri provocatoare pentru agenți. Referință: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. În această implementare, orchestratorul creează planuri specifice sarcinii și delegă aceste sarcini agenților disponibili. Pe lângă planificare, orchestratorul folosește și un mecanism de urmărire pentru a monitoriza progresul sarcinii și re-planifică după cum este necesar.
+Magentic One - Un sistem multi-agent generalist pentru rezolvarea sarcinilor complexe, care a obținut rezultate impresionante în mai multe evaluări dificile pentru agenți AI. Referință: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. În această implementare, orchestratorul creează planuri specifice sarcinilor și deleagă aceste sarcini agenților disponibili. Pe lângă planificare, orchestratorul folosește și un mecanism de urmărire pentru a monitoriza progresul sarcinii și a replănui după cum este necesar.
 
-### Aveți mai multe întrebări despre modelul de proiectare pentru planificare?
+### Mai aveți întrebări despre modelul de proiectare a planificării?
 
-Alăturați-vă [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) pentru a întâlni alți cursanți, a participa la ore de consiliere și a primi răspunsuri la întrebările despre agenții AI.
+Alăturați-vă [serverului Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) pentru a întâlni alți cursanți, a participa la sesiuni de consultanță și a primi răspunsuri la întrebările despre agenții AI.
 
 ## Lecția anterioară
 
-[Construirea agenților AI de încredere](../06-building-trustworthy-agents/README.md)
+[Crearea unor agenți AI de încredere](../06-building-trustworthy-agents/README.md)
 
-## Următoarea lecție
+## Lecția următoare
 
 [Modelul de proiectare multi-agent](../08-multi-agent/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Declinare de responsabilitate**:
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original, în limba sa nativă, trebuie considerat sursa autorizată. Pentru informații critice, se recomandă o traducere profesională realizată de un traducător uman. Nu ne asumăm răspunderea pentru nicio neînțelegere sau interpretare greșită care rezultă din utilizarea acestei traduceri.
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

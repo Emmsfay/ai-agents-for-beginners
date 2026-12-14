@@ -1,55 +1,55 @@
-[![Mpangilio wa Muundo wa Mipango](../../../translated_images/sw/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
+[![Muundo wa Usanifu wa Kupanga](../../../translated_images/sw/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
 
-> _(Bonyeza picha juu ili kutazama video ya somo hili)_
+> _(Bofya picha iliyo hapo juu kutazama video ya somo hili)_
 
-# Mpangilio wa Muundo
+# Usanifu wa Kupanga
 
 ## Utangulizi
 
-Somo hili litashughulikia
+Somo hili litahusu
 
-* Kufafanua lengo kuu wazi na kugawanya kazi ngumu kuwa kazi ndogo ndogo zinazoweza kudhibitiwa.
-* Kutumia matokeo yaliyo na muundo kwa majibu yenye kuaminika zaidi na yanayosomwa na mashine.
-* Kutumia mbinu inayotegemea matukio kushughulikia kazi zinazoleta mabadiliko na pembejeo zisizotarajiwa.
+* Kufafanua lengo kuu lililo wazi na kugawa kazi changamano katika kazi zinazoweza kusimamiwa.
+* Kutumia matokeo yaliyopangwa kwa majibu yanayotegemewa zaidi na yanayosomeka na mashine.
+* Kutumia mbinu inayoendeshwa na matukio kushughulikia kazi zinazobadilika na ingizo zisizotarajiwa.
 
 ## Malengo ya Kujifunza
 
-Baada ya kumaliza somo hili, utakuwa na uelewa kuhusu:
+Baada ya kukamilisha somo hili, utakuwa umeelewa:
 
-* Kubaini na kuweka lengo kuu kwa wakala wa AI, kuhakikisha anajua wazi kinachotakiwa kufanikishwa.
-* Kugawanya kazi ngumu kuwa kazi ndogo ndogo zinazolenga malengo na kuzipanga kwa mpangilio wa mantiki.
-* Kuwapa mawakala zana sahihi (mfano, zana za utafutaji au zana za uchambuzi wa data), kuamua lini na jinsi zinavyotumika, na kushughulikia hali zisizotarajiwa zinazojitokeza.
-* Kutathmini matokeo ya kazi ndogo, kupima utendaji, na kurudia hatua za kuboresha matokeo ya mwisho.
+* Kutambua na kuweka lengo kuu la wakala wa AI, na kuhakikisha kuwa anajua wazi kile kinachohitaji kufanikishwa.
+* Kugawa kazi changamano katika kazi ndogo zinazoweza kusimamiwa na kuzipanga katika mfuatano wenye mantiki.
+* Kuwapa mawakala zana zinazofaa (k.m., zana za kutafuta au zana za uchanganuzi wa data), kuamua zinapotumiwa na jinsi zinavyotumiwa, na kushughulikia hali zisizotarajiwa zinazojitokeza.
+* Kutathmini matokeo ya kazi ndogo, kupima utendaji, na kurudia hatua ili kuboresha matokeo ya mwisho.
 
-## Kufafanua Lengo Kuu na Kugawanya Kazi
+## Kufafanua Lengo Kuu na Kugawa Kazi
 
 ![Kufafanua Malengo na Kazi](../../../translated_images/sw/defining-goals-tasks.d70439e19e37c47a.webp)
 
-Kazi nyingi halisi ni ngumu mno kushughulikia kwa hatua moja tu. Wakala wa AI anahitaji lengo fupi la kuelekeza mipango na vitendo vyake. Kwa mfano, fikiria lengo:
+Kazi nyingi za ulimwengu halisi ni changamano mno kushughulikiwa kwa hatua moja. Wakala wa AI anahitaji lengo fupi la kuongoza upangaji na hatua zake. Kwa mfano, zingatia lengo hili:
 
-    "Tengeneza ratiba ya kusafiri ya siku 3."
+    "Generate a 3-day travel itinerary."
 
-Ingawa ni rahisi kusema, bado linahitaji kusahihishwa. Kadri lengo linavyokuwa wazi zaidi, ndivyo wakala (na washirikishi wowote wa binadamu) wanavyoweza kuzingatia kufanikisha matokeo sahihi, kama vile kuunda ratiba kamili yenye chaguzi za ndege, mapendekezo ya hoteli, na mapendekezo ya shughuli.
+Ingawa ni rahisi kulieleza, bado linahitaji kuboreshwa. Kadiri lengo linavyokuwa wazi zaidi, ndivyo wakala (na washirika wowote wa kibinadamu) wanavyoweza kuzingatia zaidi kufanikisha matokeo yanayofaa, kama vile kuunda ratiba ya safari ya kina yenye machaguo ya safari za ndege, mapendekezo ya hoteli na mapendekezo ya shughuli.
 
-### Kugawanya Kazi
+### Ugawaji wa Kazi
 
-Kazi kubwa au tata zinaweza kudhibitiwa vizuri zaidi zinapogawanywa kuwa kazi ndogo ndogo zenye lengo maalum.
-Kwa mfano wa ratiba ya kusafiri, unaweza kugawanya lengo kuwa:
+Kazi kubwa au tata huwa rahisi zaidi kusimamia zinapogawanywa katika kazi ndogo zinazolenga malengo.
+Kwa mfano wa ratiba ya safari, unaweza kugawa lengo hili katika:
 
-* Uwekaji wa Tiketi za Ndege
-* Uwekaji wa Hoteli
+* Kuhifadhi Nafasi ya Safari ya Ndege
+* Kuhifadhi Nafasi ya Hoteli
 * Kukodisha Gari
-* Ubinafsishaji
+* Kubinafsisha
 
-Kila kazi ndogo inaweza kushughulikiwa na mawakala maalum au michakato. Wakala mmoja anaweza kushughulikia utafutaji wa ofa bora za ndege, mwingine anazingatia uwekaji wa hoteli, na kadhalika. Wakala wa kuratibu au "wa chini" anaweza kisha kukusanya matokeo haya kuunda ratiba moja iliyo kamili kwa mtumiaji wa mwisho.
+Kila kazi ndogo inaweza kushughulikiwa na mawakala au michakato maalumu. Wakala mmoja anaweza kubobea katika kutafuta ofa bora za safari za ndege, mwingine akalenga kuhifadhi nafasi za hoteli, na kadhalika. Kisha wakala mratibu au wa “hatua zinazofuata” anaweza kuunganisha matokeo haya kuwa ratiba moja ya safari iliyoratibiwa vizuri kwa mtumiaji wa mwisho.
 
-Mbinu hii ya moduli pia inaruhusu maboresho ya awamu kwa awamu. Kwa mfano, unaweza kuongeza mawakala maalum kwa Mapendekezo ya Chakula au Mapendekezo ya Shughuli za Kijiji na kuboresha ratiba kwa muda.
+Mbinu hii ya moduli pia huruhusu maboresho ya hatua kwa hatua. Kwa mfano, unaweza kuongeza mawakala maalumu kwa Mapendekezo ya Chakula au Mapendekezo ya Shughuli za Eneo Husika na kuboresha ratiba ya safari kadiri muda unavyopita.
 
-### Matokeo yenye Muundo
+### Matokeo yaliyopangwa
 
-Modeli Kubwa za Lugha (LLMs) zinaweza kuzalisha matokeo yenye muundo (mfano JSON) ambayo ni rahisi kwa mawakala wa chini au huduma kuchambua na kusindika. Hii ni muhimu hasa katika muktadha wa mawakala wengi, ambapo tunaweza kuchukua hatua kwenye kazi hizi baada ya kupokea matokeo ya mipango.
+Miundo Mikubwa ya Lugha (LLM) inaweza kutoa matokeo yaliyopangwa (k.m. JSON) ambayo ni rahisi kwa mawakala au huduma za hatua zinazofuata kuyachanganua na kuyachakata. Hili ni muhimu hasa katika muktadha wa mawakala wengi, ambapo tunaweza kutekeleza kazi hizi baada ya kupokea matokeo ya upangaji.
 
-Fuatayo ni kipande cha Python kinachoonyesha wakala wa mipango akigawanya lengo kuwa kazi ndogo ndogo na kuzalisha mpango wenye muundo:
+Kipande cha msimbo wa Python kifuatacho kinaonyesha wakala rahisi wa kupanga anayegawa lengo katika kazi ndogo na kutoa mpango uliopangwa:
 
 ```python
 from pydantic import BaseModel
@@ -59,7 +59,7 @@ import json
 import os
 from typing import Optional
 from pprint import pprint
-from agent_framework.azure import AzureAIProjectAgentProvider
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
 class AgentEnum(str, Enum):
@@ -71,19 +71,23 @@ class AgentEnum(str, Enum):
     DefaultAgent = "default_agent"
     GroupChatManager = "group_chat_manager"
 
-# Mfano wa Kazi Ndogo ya Safari
+# Travel SubTask Model
 class TravelSubTask(BaseModel):
     task_details: str
-    assigned_agent: AgentEnum  # tunataka kugawa kazi kwa wakala
+    assigned_agent: AgentEnum  # we want to assign the task to the agent
 
 class TravelPlan(BaseModel):
     main_task: str
     subtasks: List[TravelSubTask]
     is_greeting: bool
 
-provider = AzureAIProjectAgentProvider(credential=AzureCliCredential())
+provider = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
 
-# Bainisha ujumbe wa mtumiaji
+# Define the user message
 system_prompt = """You are a planner agent.
     Your job is to decide which agents to run based on the user's request.
     Provide your response in JSON format with the following structure:
@@ -107,17 +111,17 @@ response_content = response.output_text
 pprint(json.loads(response_content))
 ```
 
-### Wakala wa Mpangilio na Usimamizi wa Mawakala Wengi
+### Wakala wa Kupanga na Uratibu wa Mawakala Wengi
 
-Katika mfano huu, Wakala wa Mzunguko wa Semantiki anapokea ombi la mtumiaji (mfano, "Nahitaji mpango wa hoteli kwa safari yangu.").
+Katika mfano huu, Wakala wa Kipanga Njia cha Semantic hupokea ombi la mtumiaji (k.m., "Nahitaji mpango wa hoteli kwa safari yangu.").
 
-Mpangaji kisha:
+Kisha mpangaji:
 
-* Anapokea Mpango wa Hoteli: Mpangaji huchukua ujumbe wa mtumiaji na, kulingana na mfumo wa mfumo (ukiongozwa na maelezo ya mawakala waliopo), huzalisha mpango wa kusafiri wenye muundo.
-* Anataja Majina ya Mawakala na Zana zao: Rejista ya wakala ina orodha ya mawakala (mfano, kwa ndege, hoteli, kodi ya gari, na shughuli) pamoja na kazi au zana wanazotoa.
-* Anapeleka Mpango kwa Mawakala Husika: Kutegemea na idadi ya kazi ndogo, mpangaji hutuma ujumbe moja kwa moja kwa wakala maalum (kwa hali ya kazi moja) au kuratibu kupitia meneja wa mazungumzo ya kikundi kwa ushirikiano wa mawakala wengi.
-* Anafupisha Matokeo: Mwisho, mpangaji hufupisha mpango uliotengenezwa kwa uwazi.
-Mfano wa msimbo wa Python unaonyesha hatua hizi:
+* Hupokea Mpango wa Hoteli: Mpangaji huchukua ujumbe wa mtumiaji na, kwa kutegemea kidokezo cha mfumo (kinachojumuisha maelezo ya mawakala wanaopatikana), hutengeneza mpango wa safari uliopangwa.
+* Huorodhesha Mawakala na Zana Zao: Sajili ya mawakala huwa na orodha ya mawakala (k.m., wa safari za ndege, hoteli, ukodishaji wa magari na shughuli) pamoja na vitendaji au zana wanazotoa.
+* Huelekeza Mpango kwa Mawakala Husika: Kulingana na idadi ya kazi ndogo, mpangaji hutuma ujumbe moja kwa moja kwa wakala maalumu (kwa hali zenye kazi moja) au huratibu kupitia msimamizi wa gumzo la kikundi kwa ushirikiano wa mawakala wengi.
+* Hufupisha Matokeo: Mwishowe, mpangaji hufupisha mpango uliotengenezwa ili uwe wazi.
+Sampuli ya msimbo wa Python ifuatayo inaonyesha hatua hizi:
 
 ```python
 
@@ -135,11 +139,11 @@ class AgentEnum(str, Enum):
     DefaultAgent = "default_agent"
     GroupChatManager = "group_chat_manager"
 
-# Mfano wa Dhamira Ndogo ya Safari
+# Travel SubTask Model
 
 class TravelSubTask(BaseModel):
     task_details: str
-    assigned_agent: AgentEnum # tunataka kugawa kazi kwa wakala
+    assigned_agent: AgentEnum # we want to assign the task to the agent
 
 class TravelPlan(BaseModel):
     main_task: str
@@ -149,16 +153,20 @@ import json
 import os
 from typing import Optional
 
-from agent_framework.azure import AzureAIProjectAgentProvider
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-# Unda mteja
+# Create the client
 
-provider = AzureAIProjectAgentProvider(credential=AzureCliCredential())
+provider = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
 
 from pprint import pprint
 
-# Eleza ujumbe wa mtumiaji
+# Define the user message
 
 system_prompt = """You are a planner agent.
     Your job is to decide which agents to run based on the user's request.
@@ -176,12 +184,12 @@ response = client.create_response(input=user_message, instructions=system_prompt
 
 response_content = response.output_text
 
-# Chapisha maudhui ya majibu baada ya kuyapakia kama JSON
+# Print the response content after loading it as JSON
 
 pprint(json.loads(response_content))
 ```
 
-Kinachofuata ni matokeo ya msimbo uliotangulia na unaweza kutumia matokeo haya yenye muundo kuitumia `assigned_agent` na kufupisha mpango wa kusafiri kwa mtumiaji wa mwisho.
+Kinachofuata ni matokeo kutoka kwa msimbo uliotangulia, kisha unaweza kutumia matokeo haya yaliyopangwa kuelekeza kwa `assigned_agent` na kufupisha mpango wa safari kwa mtumiaji wa mwisho.
 
 ```json
 {
@@ -212,20 +220,21 @@ Kinachofuata ni matokeo ya msimbo uliotangulia na unaweza kutumia matokeo haya y
 }
 ```
 
-Mfano wa daftari lenye msimbo uliotangulia upo [hapa](07-python-agent-framework.ipynb).
+Kamilisha [usanidi wa daftari la Foundry](../00-course-setup/README.md#verify-your-setup), kisha endesha [daftari la kupanga](./code_samples/07-python-agent-framework.ipynb). Zana zake za kuhifadhi nafasi ni za kuiga; hakuna vitambulisho vya huduma za usafiri vinavyohitajika.
 
-### Mipango ya Kikirudisho
+### Upangaji wa Kurudia
 
-Baadhi ya kazi zinahitaji kurudia mchakato wa mipango, ambapo matokeo ya kazi ndogo yanaathiri ile inayofuata. Kwa mfano, ikiwa wakala atagundua muundo usiotarajiwa wa data wakati wa kuweka tiketi za ndege, anaweza kuhitaji kubadilisha mkakati wake kabla ya kuendelea na kuweka hoteli.
+Baadhi ya kazi huhitaji mawasiliano ya kwenda na kurudi au kupanga upya, ambapo matokeo ya kazi ndogo moja huathiri inayofuata. Kwa mfano, iwapo wakala atagundua umbizo la data lisilotarajiwa wakati wa kuhifadhi nafasi za safari za ndege, huenda akahitaji kurekebisha mkakati wake kabla ya kuendelea na kuhifadhi nafasi za hoteli.
 
-Zaidi ya hayo, maoni ya mtumiaji (mfano, binadamu kuamua wanapendelea ndege ya mapema) yanaweza kusababisha upangaji wa sehemu ya kazi upya. Mbinu hii ya mzunguko, ya mabadiliko, inahakikisha suluhisho la mwisho linaendana na vizingiti halisi vya dunia na mabadiliko ya mapendeleo ya mtumiaji.
+Zaidi ya hayo, maoni ya mtumiaji (k.m. mtu akiamua kwamba anapendelea safari ya ndege ya mapema zaidi) yanaweza kusababisha mpango kupangwa upya kwa sehemu. Mbinu hii inayobadilika na ya kurudia huhakikisha kwamba suluhisho la mwisho linaendana na vikwazo vya ulimwengu halisi na mapendeleo ya mtumiaji yanayobadilika.
 
-mfano wa msimbo
+k.m. msimbo wa mfano
 
 ```python
-from agent_framework.azure import AzureAIProjectAgentProvider
+import os
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
-#.. sawa na msimbo wa awali na pita kwenye historia ya mtumiaji, mpango wa sasa
+#.. same as previous code and pass on the user history, current plan
 
 system_prompt = """You are a planner agent to optimize the
     Your job is to decide which agents to run based on the user's request.
@@ -244,34 +253,34 @@ response = client.create_response(
     instructions=system_prompt,
     context=f"Previous travel plan - {TravelPlan}",
 )
-# .. panga upya na tuma kazi kwa mawakala husika
+# .. re-plan and send the tasks to respective agents
 ```
 
-Kwa mipango ya kina zaidi tazama makala ya Magnetic One <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Blogpost</a> kwa kutatua kazi ngumu.
+Kwa upangaji wa kina zaidi, tembelea <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Makala ya Blogu</a> ya Magnetic One kuhusu kutatua kazi changamano.
 
 ## Muhtasari
 
-Katika makala haya tumeangalia mfano wa jinsi tunavyoweza kuunda mpangaji anayeweza kuchagua kwa nguvu mawakala waliopo waliotajwa. Matokeo ya Mpangaji hugawanya kazi na kugawa mawakala ili ziweze kutekelezwa. Inachukuliwa kuwa mawakala wana upatikanaji wa kazi/zaidi ya zana zinazohitajika kufanya kazi. Mbali na mawakala unaweza kujumuisha mifumo mingine kama tafakari, mfupishaji, na mazungumzo ya mzunguko wa mduara ili kuboresha zaidi.
+Katika makala haya tumeangalia mfano wa jinsi tunavyoweza kuunda mpangaji anayeweza kuchagua kwa nguvu mawakala waliopo waliofafanuliwa. Matokeo ya Mpangaji hugawa kazi na kuwapa mawakala ili waweze kutekelezwa. Inadhaniwa kwamba mawakala wanaweza kufikia vitendaji/zana zinazohitajika kutekeleza kazi hiyo. Mbali na mawakala, unaweza kujumuisha mifumo mingine kama vile tafakari, ufupishaji na gumzo la zamu kwa zamu ili kubinafsisha zaidi.
 
-## Rasilimali Zaidi
+## Nyenzo za Ziada
 
-Magentic One - Mfumo wa mawakala wengi wa jumla kwa kutatua kazi nyeti na umefikia mafanikio makubwa katika vipimo vingi vigumu vya mawakala. Marejeleo: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. Katika utekelezaji huu mwandamizi huunda mipango maalum ya kazi na kugawa kazi hizi kwa mawakala waliopo. Mbali na kupanga, mwandamizi pia hutumia mfumo wa ufuatiliaji wa maendeleo ya kazi na kurudia mipango inapohitajika.
+Magentic One - Mfumo wa jumla wa mawakala wengi wa kutatua kazi changamano ambao umepata matokeo ya kuvutia katika viwango kadhaa vya upimaji wa mawakala vyenye changamoto. Rejeleo: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. Katika utekelezaji huu, orchestrator huunda mipango mahususi ya kazi na kukasimu kazi hizo kwa mawakala wanaopatikana. Mbali na kupanga, orchestrator pia hutumia utaratibu wa ufuatiliaji ili kufuatilia maendeleo ya kazi na kupanga upya inapohitajika.
 
-### Una Maswali Zaidi kuhusu Muundo wa Mipango?
+### Una Maswali Zaidi kuhusu Muundo wa Usanifu wa Kupanga?
 
-Jiunge na [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) kukutana na wanafunzi wengine, kuhudhuria vipindi vya maswali, na kupata majibu kwa maswali yako ya Wakala wa AI.
+Jiunge na [Discord ya Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) ili kukutana na wanafunzi wengine, kuhudhuria vipindi vya saa za ushauri na kupata majibu ya maswali yako kuhusu Mawakala wa AI.
 
-## Somo lililotangulia
+## Somo Lililotangulia
 
-[Kuunda Wakala wa AI Wanaoaminika](../06-building-trustworthy-agents/README.md)
+[Kuunda Mawakala wa AI Wanaotegemewa](../06-building-trustworthy-agents/README.md)
 
-## Somo lijalo
+## Somo Linalofuata
 
-[Muundo wa Mawakala Wengi](../08-multi-agent/README.md)
+[Muundo wa Usanifu wa Mawakala Wengi](../08-multi-agent/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Tangazo la Kukana**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya utafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili kwa lugha yake ya mzaliwa inapaswa kuzingatiwa kama chanzo chenye mamlaka. Kwa taarifa muhimu, inashauriwa kutumia utafsiri wa kitaalamu wa binadamu. Hatuna wajibu wowote kwa kutokuelewana au tafsiri potovu zinazotokana na matumizi ya tafsiri hii.
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

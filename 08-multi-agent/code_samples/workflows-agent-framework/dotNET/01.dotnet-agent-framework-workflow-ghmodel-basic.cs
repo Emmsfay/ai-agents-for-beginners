@@ -1,17 +1,14 @@
 #!/usr/bin/dotnet run
-#:package Microsoft.Extensions.AI@9.9.1
-#:package System.ClientModel@1.6.1.0
-#:package Azure.Identity@1.15.0
-#:package System.Linq.Async@6.0.3
-#:package OpenTelemetry.Api@1.0.0
-#:package Microsoft.Agents.AI.Workflows@1.0.0-preview.251001.3
-#:package Microsoft.Agents.AI.OpenAI@1.0.0-preview.251001.3
-#:package DotNetEnv@3.1.1
+#:package Azure.AI.Projects@3.0.0
+#:package Azure.Identity@1.21.0
+#:package Microsoft.Extensions.AI.OpenAI@10.11.0
+#:package Microsoft.Agents.AI.Workflows@1.28.0
+#:package DotNetEnv@3.2.0
+#:property PublishAot=false
 
 using System;
 using System.ComponentModel;
-using System.ClientModel;
-using OpenAI;
+using Azure.AI.Projects;
 using Azure.Identity;
 using Microsoft.Extensions.AI;
 using Microsoft.Agents.AI;
@@ -19,21 +16,19 @@ using Microsoft.Agents.AI.Workflows;
 using DotNetEnv;
 
 // Load environment variables from .env file
-Env.Load("../../../.env");
+Env.NoClobber().TraversePath().Load();
 
-// Configure GitHub Models endpoint and credentials
-var github_endpoint = Environment.GetEnvironmentVariable("GITHUB_ENDPOINT") ?? throw new InvalidOperationException("GITHUB_ENDPOINT is not set.");
-var github_model_id = Environment.GetEnvironmentVariable("GITHUB_MODEL_ID") ?? "gpt-4o-mini";
-var github_token = Environment.GetEnvironmentVariable("GITHUB_TOKEN") ?? throw new InvalidOperationException("GITHUB_TOKEN is not set.");
+// Use the Microsoft Foundry project endpoint, not the resource or deployment URL.
+var projectEndpoint = Environment.GetEnvironmentVariable("AZURE_AI_PROJECT_ENDPOINT")
+    ?? throw new InvalidOperationException("AZURE_AI_PROJECT_ENDPOINT is not set.");
+var deployment = Environment.GetEnvironmentVariable("AZURE_AI_MODEL_DEPLOYMENT_NAME")
+    ?? throw new InvalidOperationException("AZURE_AI_MODEL_DEPLOYMENT_NAME is not set.");
 
-// Configure OpenAI client options with GitHub Models endpoint
-var openAIOptions = new OpenAIClientOptions()
-{
-    Endpoint = new Uri(github_endpoint)
-};
-
-// Create OpenAI client with API key credential
-var openAIClient = new OpenAIClient(new ApiKeyCredential(github_token), openAIOptions);
+var project = new AIProjectClient(new Uri(projectEndpoint), new AzureCliCredential());
+// The pinned SDKs mark the Responses adapters experimental.
+#pragma warning disable AAIP002, OPENAI001
+var chatClient = project.ProjectOpenAIClient.GetProjectResponsesClientForModel(deployment).AsIChatClient(deployment);
+#pragma warning restore AAIP002, OPENAI001
 
 // Define Reviewer Agent (Concierge) configuration
 const string ReviewerAgentName = "Concierge";
@@ -45,7 +40,7 @@ const string ReviewerAgentInstructions = @"
 
 // Define Front Desk Agent configuration
 const string FrontDeskAgentName = "FrontDesk";
-const string FrontDeskAgentInstructions = @"""
+const string FrontDeskAgentInstructions = """
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity as you deal with many customers.
     The goal is to provide the best activities and locations for a traveler to visit.
     Only provide a single recommendation per response.
@@ -54,11 +49,15 @@ const string FrontDeskAgentInstructions = @"""
     Consider suggestions when refining an idea.
     """;
 
-// Create AI agents with specialized instructions
-AIAgent reviewerAgent = openAIClient.GetChatClient(github_model_id).CreateAIAgent(
-    name: ReviewerAgentName, instructions: ReviewerAgentInstructions);
-AIAgent frontDeskAgent = openAIClient.GetChatClient(github_model_id).CreateAIAgent(
-    name: FrontDeskAgentName, instructions: FrontDeskAgentInstructions);
+// Create AI agents with specialized instructions (convert to IChatClient to align with Microsoft.Extensions.AI abstractions and avoid type ambiguity)
+AIAgent reviewerAgent = chatClient.AsAIAgent(
+    name: ReviewerAgentName,
+    instructions: ReviewerAgentInstructions,
+    description: "Reviews travel recommendations for authenticity.");
+AIAgent frontDeskAgent = chatClient.AsAIAgent(
+    name: FrontDeskAgentName,
+    instructions: FrontDeskAgentInstructions,
+    description: "Provides concise travel activity recommendations.");
 
 // Build workflow with sequential agent execution
 var workflow = new WorkflowBuilder(frontDeskAgent)
@@ -71,30 +70,15 @@ ChatMessage userMessage = new ChatMessage(ChatRole.User, [
 ]);
 
 // Execute workflow with streaming
-StreamingRun run = await InProcessExecution.StreamAsync(workflow, userMessage);
+StreamingRun run = await InProcessExecution.RunStreamingAsync(workflow, userMessage);
 
 // Process workflow events and collect results
 await run.TrySendMessageAsync(new TurnToken(emitEvents: true));
-string id = "";
-string messageData = "";
-await foreach (WorkflowEvent evt in run.WatchStreamAsync().ConfigureAwait(false))
+await foreach (WorkflowEvent evt in run.WatchStreamAsync())
 {
-    if (evt is AgentRunUpdateEvent executorComplete)
+    if (evt is AgentResponseUpdateEvent update)
     {
-        if (id == "")
-        {
-            id = executorComplete.ExecutorId;
-        }
-        if (id == executorComplete.ExecutorId)
-        {
-            messageData += executorComplete.Data.ToString();
-        }
-        else
-        {
-            id = executorComplete.ExecutorId;
-        }
+        Console.Write(update.Data);
     }
 }
-
-// Display final workflow results
-Console.WriteLine(messageData);
+Console.WriteLine();

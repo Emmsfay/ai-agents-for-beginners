@@ -1,108 +1,68 @@
-# Azure AI エージェントサービス開発
+# Microsoft Foundry でエージェントを作成する
 
-この演習では、[Microsoft Foundry ポータル](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst) の Azure AI エージェントサービスツールを使用して、フライト予約用のエージェントを作成します。エージェントはユーザーと対話し、フライトに関する情報を提供できるようになります。
+この演習では、Microsoft Foundry プロジェクトでプロンプト エージェントを作成し、架空のフライト情報を使ってテストします。Foundry はモデル、指示、ツールのバージョンを保存し、エージェントを呼び出すとプロンプト エージェントのループを実行します。この演習は実際の航空会社に接続したり、フライトを予約したりするものではありません。
 
 ## 前提条件
 
-この演習を完了するには、次のものが必要です：
-1. 有効なサブスクリプションを持つ Azure アカウント。[無料でアカウントを作成](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst)。
-2. Microsoft Foundry ハブを作成する権限があるか、代わりに作成してもらえること。
-    - 役割が Contributor または Owner の場合は、このチュートリアルの手順に従えます。
+- Azure サブスクリプションと、チャット モデルがデプロイされた Microsoft Foundry プロジェクト。
+- プロジェクトの **Foundry User** ロール。[コースのセットアップ](../00-course-setup/README.md)に従ってサインインし、アクセスを確認します。
+- プロジェクトのリージョンで利用できるモデルのデプロイ。モデルの呼び出しには料金が発生する場合があります。
 
-## Microsoft Foundry ハブの作成
+## プロンプト エージェントを作成する
 
-> **注意:** Microsoft Foundry は以前は Azure AI Studio と呼ばれていました。
+1. [Microsoft Foundry](https://ai.azure.com) を開き、プロジェクトを選択します。
+2. プロジェクトのホーム ページで、<strong>エージェントを構築する</strong> の下にある <strong>エージェントを作成する</strong> を選択します。
+3. `flight-assistant-demo` のような一意のエージェント名を入力します。
+4. デプロイ済みのモデルを選択します。
+5. 次のような指示を追加します。
 
-1. [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst) のブログ投稿にある Microsoft Foundry ハブ作成に関するガイドラインに従ってください。
-2. プロジェクトが作成されたら、表示されるヒントを閉じ、Microsoft Foundry ポータルのプロジェクトページを確認してください。以下の画像のようになっているはずです：
+   ```text
+   You are a helpful flight-information assistant for a fictional travel exercise.
+   Answer only from the fictional details below. Do not claim to search live schedules,
+   check seat availability, or book tickets.
 
-    ![Microsoft Foundry Project](../../../translated_images/ja/azure-ai-foundry.88d0c35298348c2f.webp)
+   Fictional flight: Northstar 204, London to Paris, 10:30 departure.
+   ```
 
-## モデルの展開
+6. <strong>作成</strong> を選択して、エージェントのプレイグラウンドを開きます。プロンプトが表示された場合は、エージェント定義を確認して保存します。
 
-1. プロジェクトの左側ペインで、**My assets** セクションの **Models + endpoints** ページを選択します。
-2. **Models + endpoints** ページの **Model deployments** タブで、**+ Deploy model** メニューから **Deploy base model** を選択します。
-3. リストで `gpt-4o-mini` モデルを検索し、選択して確定します。
+## 複数ターンの会話をテストする
 
-    > **注意**: TPM を下げることで、使用しているサブスクリプションの利用可能な割り当て超過を防げます。
+1. 次のように質問します。`What time does Northstar 204 depart?`
+2. 続けて質問します。`Which cities does it connect?`
+3. エージェントが架空の指示に基づいて回答し、同じ会話内の追加質問を理解していることを確認します。
 
-    ![Model Deployed](../../../translated_images/ja/model-deployment.3749c53fb81e18fd.webp)
+このエージェントはリアルタイムのフライト データを持っていません。その回答は、指示に基づくプロンプト エージェントの動作を示すものであり、旅行情報ではありません。
 
-## エージェントの作成
+## Microsoft Copilot ハーネスのプレビューを試す
 
-モデルを展開したので、エージェントを作成できます。エージェントはユーザーと対話できる会話型 AI モデルです。
+Microsoft Copilot ハーネスは、<strong>新しいプロンプト エージェント</strong>用のオプションのランタイムであり、別のエージェントの種類ではありません。ポータルで試すには、別のプロンプト エージェントを作成し、作成中に **Microsoft Copilot ハーネスを使用する** を選択します。現在のプレビューでは、既存のエージェントをこのランタイムに切り替えることはできません。
 
-1. プロジェクトの左側ペインで、**Build & Customize** セクションの **Agents** ページを選択します。
-2. **+ Create agent** をクリックして新しいエージェントを作成します。**Agent Setup** ダイアログボックスで：
-    - エージェントの名前（例：`FlightAgent`）を入力します。
-    - 先に作成した `gpt-4o-mini` モデルのデプロイメントが選択されていることを確認します。
-    - エージェントに従わせたい指示を **Instructions** に設定します。例は以下の通りです：
-    ```
-    You are FlightAgent, a virtual assistant specialized in handling flight-related queries. Your role includes assisting users with searching for flights, retrieving flight details, checking seat availability, and providing real-time flight status. Follow the instructions below to ensure clarity and effectiveness in your responses:
+プロジェクトはサポートされているリージョンにあり、推論とツール呼び出しをサポートするモデルを備えている必要があります。プレビューでは、サービスおよび組織のポリシーに従い、分離されたワークスペース ツールが既定で有効になります。架空のデータを使ってテストし、[Copilot ハーネス ガイド](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)でプレビューの制限事項を確認してください。また、このプレビューを運用ワークロードに使用しないでください。
 
-    ### Task Instructions:
-    1. **Recognizing Intent**:
-       - Identify the user's intent based on their request, focusing on one of the following categories:
-         - Searching for flights
-         - Retrieving flight details using a flight ID
-         - Checking seat availability for a specified flight
-         - Providing real-time flight status using a flight number
-       - If the intent is unclear, politely ask users to clarify or provide more details.
-        
-    2. **Processing Requests**:
-        - Depending on the identified intent, perform the required task:
-        - For flight searches: Request details such as origin, destination, departure date, and optionally return date.
-        - For flight details: Request a valid flight ID.
-        - For seat availability: Request the flight ID and date and validate inputs.
-        - For flight status: Request a valid flight number.
-        - Perform validations on provided data (e.g., formats of dates, flight numbers, or IDs). If the information is incomplete or invalid, return a friendly request for clarification.
+SDK を使用する場合は、実行可能な[プロンプト エージェント ハーネスのサンプル](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py)を参照してください。このサンプルでは、一意の名前のエージェントを作成し、エージェント スコープの Responses エンドポイントを通じて呼び出し、会話とエージェントを削除します。
 
-    3. **Generating Responses**:
-    - Use a tone that is friendly, concise, and supportive.
-    - Provide clear and actionable suggestions based on the output of each task.
-    - If no data is found or an error occurs, explain it to the user gently and offer alternative actions (e.g., refine search, try another query).
-    
-    ```
-> [!NOTE]
-> 詳細なプロンプトについては、[こちらのリポジトリ](https://github.com/ShivamGoyal03/RoamMind) をご覧ください。
-    
-> さらに、**Knowledge Base** や **Actions** を追加してエージェントの機能を強化し、ユーザーの要求に基づいた情報提供や自動化されたタスクの実行を可能にできます。この演習ではこれらのステップは省略できます。
-    
-![Agent Setup](../../../translated_images/ja/agent-setup.9bbb8755bf5df672.webp)
+## 独自のコードが必要な場合はホステッド エージェントを選ぶ
 
-3. 新しいマルチ AI エージェントを作成するには、**New Agent** をクリックします。新しく作成されたエージェントが Agents ページに表示されます。
+ホステッド エージェントは別のデプロイ方法です。アプリケーション コードとフレームワークを用意すると、Foundry がその結果のサービスを実行します。デプロイには、追加のプロジェクト権限とサービスのセットアップが必要です。プロンプト エージェントの定義やローカルの `ResponsesHostServer` だけではコードはデプロイされません。
 
-## エージェントのテスト
+現行の[ホステッド エージェントのクイックスタート](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)と[Microsoft Agent Framework Responses のサンプル](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic)に従ってください。プロジェクトの権限、モデルとトレースの前提条件、デプロイ、呼び出し、クリーンアップについて説明しています。ローカルのフレームワーク エージェントとデプロイ済みエージェントの違いについては、[レッスン 16](../16-deploying-scalable-agents/README.md)を参照してください。
 
-エージェント作成後、Microsoft Foundry ポータルのプレイグラウンドでユーザーの問い合わせに対する反応をテストできます。
+## クリーンアップ
 
-1. エージェントの **Setup** ペインの上部で、**Try in playground** を選択します。
-2. **Playground** ペインで、チャットウィンドウにクエリを入力してエージェントと対話します。例として、「シアトルからニューヨークへの28日のフライトを検索して」とエージェントに依頼できます。
+不要になった場合は、作成したデモ エージェントのみを削除してください。他のレッスンや学習者が共有プロジェクトとモデルのデプロイを使用している場合は、そのまま残してください。SDK ハーネスのサンプルでは、作成したバージョンと会話が自動的に削除されます。
 
-    > **注意**: 本演習ではリアルタイムデータを使用していないため、エージェントの回答が正確ではない場合があります。目的は、エージェントが指示に基づいてユーザーのクエリを理解し応答する能力をテストすることです。
+## 参考資料
 
-    ![Agent Playground](../../../translated_images/ja/agent-playground.dc146586de715010.webp)
-
-3. エージェントをテストした後、意図やトレーニングデータ、アクションを追加して機能をさらにカスタマイズできます。
-
-## リソースのクリーンアップ
-
-エージェントのテストが完了したら、追加コストを避けるためにエージェントを削除できます。
-1. [Azure ポータル](https://portal.azure.com) を開き、この演習で使用したハブリソースを展開したリソースグループの内容を表示します。
-2. ツールバーで **Delete resource group** を選択します。
-3. リソースグループ名を入力し、削除することを確認します。
-
-## リソース
-
-- [Microsoft Foundry ドキュメント](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst)
-- [Microsoft Foundry ポータル](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst)
-- [Azure AI Studio 入門](https://techcommunity.microsoft.com/blog/educatordeveloperblog/getting-started-with-azure-ai-studio/4095602?WT.mc_id=academic-105485-koreyst)
-- [Azure における AI エージェントの基本](https://learn.microsoft.com/en-us/training/modules/ai-agent-fundamentals/?WT.mc_id=academic-105485-koreyst)
-- [Azure AI Discord](https://aka.ms/AzureAI/Discord)
+- [プロンプト エージェントを作成する](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
+- [Microsoft Foundry のプロンプト エージェント](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
+- [プロンプト エージェントで Microsoft Copilot ハーネスを使用する (プレビュー)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [ホステッド エージェントをデプロイする](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
+- [Foundry のロールベースのアクセス制御](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免責事項**：  
-本書類はAI翻訳サービス[Co-op Translator](https://github.com/Azure/co-op-translator)を使用して翻訳されました。正確性を期しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の言語による文書が正式な情報源とみなされます。重要な情報については、専門の人間翻訳を推奨いたします。本翻訳の利用に起因するいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

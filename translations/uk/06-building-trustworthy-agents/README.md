@@ -1,44 +1,44 @@
 [![Надійні агенти ШІ](../../../translated_images/uk/lesson-6-thumbnail.a58ab36c099038d4.webp)](https://youtu.be/iZKkMEGBCUQ?si=Q-kEbcyHUMPoHp8L)
 
-> _(Натисніть на зображення вище, щоб переглянути відео цього уроку)_
+> _(Натисніть зображення вище, щоб переглянути відео цього уроку)_
 
-# Побудова надійних агентів ШІ
+# Створення надійних агентів ШІ
 
-## Introduction
+## Вступ
 
-This lesson will cover:
+У цьому уроці розглядаються:
 
-- How to build and deploy safe and effective AI Agents
-- Important security considerations when developing AI Agents.
-- How to maintain data and user privacy when developing AI Agents.
+- Як створювати й розгортати безпечних та ефективних агентів ШІ
+- Важливі аспекти безпеки під час розробки агентів ШІ.
+- Як забезпечувати конфіденційність даних і користувачів під час розробки агентів ШІ.
 
-## Learning Goals
+## Цілі навчання
 
-After completing this lesson, you will know how to:
+Після завершення цього уроку ви знатимете, як:
 
-- Identify and mitigate risks when creating AI Agents.
-- Implement security measures to ensure that data and access are properly managed.
-- Create AI Agents that maintain data privacy and provide a quality user experience.
+- Виявляти ризики під час створення агентів ШІ та зменшувати їх.
+- Упроваджувати заходи безпеки, щоб належним чином керувати даними та доступом.
+- Створювати агентів ШІ, які забезпечують конфіденційність даних і якісний досвід користувачів.
 
-## Safety
+## Безпека
 
-Let's first look at building safe agentic applications. Safety means that the AI agent performs as designed. As builders of agentic applications, we have methods and tools to maximize safety:
+Спершу розгляньмо створення безпечних агентних застосунків. Безпека означає, що агент ШІ працює відповідно до задуму. Як розробники агентних застосунків, ми маємо методи й інструменти для максимального підвищення безпеки:
 
-### Building a System Message Framework
+### Створення системи повідомлень
 
-If you have ever built an AI application using Large Language Models (LLMs), you know the importance of designing a robust system prompt or system message. These prompts establish the meta rules, instructions, and guidelines for how the LLM will interact with the user and data.
+Якщо ви коли-небудь створювали застосунок ШІ за допомогою великих мовних моделей (LLM), то знаєте, наскільки важливо розробити надійний системний запит або системне повідомлення. Ці запити визначають метаправила, інструкції та вказівки щодо того, як LLM взаємодіятиме з користувачем і даними.
 
-For AI Agents, the system prompt is even more important as the AI Agents will need highly specific instructions to complete the tasks we have designed for them.
+Для агентів ШІ системний запит ще важливіший, адже їм потрібні дуже конкретні інструкції для виконання завдань, які ми для них розробили.
 
-To create scalable system prompts, we can use a system message framework for building one or more agents in our application:
+Щоб створювати масштабовані системні запити, можна використовувати систему повідомлень для побудови одного або кількох агентів у нашому застосунку:
 
-![Побудова структури системних повідомлень](../../../translated_images/uk/system-message-framework.3a97368c92d11d68.webp)
+![Створення системи повідомлень](../../../translated_images/uk/system-message-framework.3a97368c92d11d68.webp)
 
-#### Step 1: Create a Meta System Message 
+#### Крок 1: Створіть метасистемне повідомлення 
 
-The meta prompt will be used by an LLM to generate the system prompts for the agents we create. We design it as a template so that we can efficiently create multiple agents if needed.
+Метазапит використовуватиметься LLM для створення системних запитів для агентів, яких ми розробляємо. Ми створюємо його як шаблон, щоб за потреби ефективно створювати кілька агентів.
 
-Here is an example of a meta system message we would give to the LLM:
+Ось приклад метасистемного повідомлення, яке ми надали б LLM:
 
 ```plaintext
 You are an expert at creating AI agent assistants. 
@@ -47,21 +47,21 @@ information that you will use to provide a system prompt for.
 To create the system prompt, be descriptive as possible and provide a structure that a system using an LLM can better understand the role and responsibilities of the AI assistant. 
 ```
 
-#### Step 2: Create a basic prompt
+#### Крок 2: Створіть базовий запит
 
-The next step is to create a basic prompt to describe the AI Agent. You should include the role of the agent, the tasks the agent will complete, and any other responsibilities of the agent.
+Наступний крок — створити базовий запит з описом агента ШІ. Укажіть роль агента, завдання, які він виконуватиме, та будь-які інші його обов’язки.
 
-Here is an example:
+Ось приклад:
 
 ```plaintext
 You are a travel agent for Contoso Travel that is great at booking flights for customers. To help customers you can perform the following tasks: lookup available flights, book flights, ask for preferences in seating and times for flights, cancel any previously booked flights and alert customers on any delays or cancellations of flights.  
 ```
 
-#### Step 3: Provide Basic System Message to LLM
+#### Крок 3: Надайте LLM базове системне повідомлення
 
-Now we can optimize this system message by providing the meta system message as the system message and our basic system message.
+Тепер ми можемо оптимізувати це системне повідомлення, надавши метасистемне повідомлення як системне повідомлення разом із нашим базовим системним повідомленням.
 
-This will produce a system message that is better designed for guiding our AI agents:
+У результаті буде створено системне повідомлення, краще пристосоване для керування нашими агентами ШІ:
 
 ```markdown
 **Company Name:** Contoso Travel  
@@ -113,71 +113,73 @@ This AI assistant is designed to streamline the flight booking process for custo
 
 ```
 
-#### Step 4: Iterate and Improve
+#### Крок 4: Повторюйте й покращуйте
 
-The value of this system message framework is to be able to scale creating system messages from multiple agents easier as well as improving your system messages over time. It is rare you will have a system message that works the first time for your complete use case. Being able to make small tweaks and improvements by changing the basic system message and running it through the system will allow you to compare and evaluate results.
+Цінність цієї системи повідомлень полягає в тому, що вона спрощує масштабування створення системних повідомлень для кількох агентів і дає змогу з часом покращувати ваші системні повідомлення. Рідко трапляється, щоб системне повідомлення відразу працювало для всього вашого сценарію використання. Можливість вносити невеликі зміни та покращення до базового системного повідомлення й запускати його через систему дасть вам змогу порівнювати й оцінювати результати.
 
-## Understanding Threats
+## Розуміння загроз
 
-To build trustworthy AI agents, it is important to understand and mitigate the risks and threats to your AI agent. Let's look at only some of the different threats to AI agents and how you can better plan and prepare for them.
+Щоб створювати надійних агентів ШІ, важливо розуміти ризики й загрози для них та зменшувати їх. Розгляньмо лише деякі з різних загроз агентам ШІ та способи краще спланувати підготовку до них.
 
 ![Розуміння загроз](../../../translated_images/uk/understanding-threats.89edeada8a97fc0f.webp)
 
-### Task and Instruction
+### Завдання та інструкції
 
-**Опис:** Зловмисники намагаються змінити інструкції або цілі агента ШІ шляхом підказування або маніпулювання вхідними даними.
+**Опис:** Зловмисники намагаються змінити інструкції або цілі агента ШІ за допомогою підказок чи маніпулювання вхідними даними.
 
-**Пом'якшення**: Виконуйте перевірки валідації та фільтри вхідних даних, щоб виявляти потенційно небезпечні підкази до їх обробки агентом ШІ. Оскільки ці атаки зазвичай потребують частої взаємодії з агентом, обмеження кількості ходів у розмові — ще один спосіб запобігти таким типам атак.
+**Зменшення ризику**: Виконуйте перевірки й фільтруйте вхідні дані, щоб виявляти потенційно небезпечні підказки до того, як їх обробить агент ШІ. Оскільки такі атаки зазвичай потребують частої взаємодії з агентом, обмеження кількості ходів розмови — ще один спосіб запобігти їм.
 
-### Access to Critical Systems
+### Доступ до критично важливих систем
 
-**Опис**: Якщо агент ШІ має доступ до систем і сервісів, які зберігають конфіденційні дані, зловмисники можуть скомпрометувати комунікацію між агентом і цими сервісами. Це можуть бути прямі атаки або непрямі спроби здобути інформацію про ці системи через агента.
+**Опис**: Якщо агент ШІ має доступ до систем і служб, у яких зберігаються конфіденційні дані, зловмисники можуть скомпрометувати зв’язок між агентом і цими службами. Це можуть бути прямі атаки або непрямі спроби отримати відомості про ці системи через агента.
 
-**Пом'якшення**: Агентам ШІ слід надавати доступ до систем лише за принципом необхідності, щоб запобігти таким типам атак. Комунікація між агентом і системою також має бути захищеною. Впровадження автентифікації та контролю доступу — ще один спосіб захисту цієї інформації.
+**Зменшення ризику**: Агентам ШІ слід надавати доступ до систем лише за потреби, щоб запобігти таким атакам. Зв’язок між агентом і системою також має бути захищеним. Ще одним способом захистити цю інформацію є впровадження автентифікації та контролю доступу.
 
-### Resource and Service Overloading
+### Перевантаження ресурсів і служб
 
-**Опис:** Агенти ШІ можуть звертатися до різних інструментів і сервісів для виконання завдань. Зловмисники можуть використати цю здатність для атаки на ці сервіси, надсилаючи велику кількість запитів через агента ШІ, що може призвести до відмов у роботі систем або високих витрат.
+**Опис:** Агенти ШІ можуть отримувати доступ до різних інструментів і служб для виконання завдань. Зловмисники можуть використати цю можливість, щоб атакувати ці служби, надсилаючи через агента ШІ велику кількість запитів, що може призвести до збоїв системи або значних витрат.
 
-**Пом'якшення:** Впровадьте політики для обмеження кількості запитів, які агент ШІ може надсилати до сервісу. Обмеження кількості ходів розмови та запитів до вашого агента ШІ — ще один спосіб запобігти таким типам атак.
+**Зменшення ризику:** Упроваджуйте політики, що обмежують кількість запитів, які агент ШІ може надсилати до служби. Обмеження кількості ходів розмови й запитів до агента ШІ — ще один спосіб запобігти таким атакам.
 
-### Knowledge Base Poisoning
+### Отруєння бази знань
 
-**Опис:** Цей тип атаки не спрямований безпосередньо на агента ШІ, а на базу знань та інші сервіси, які агент ШІ використовуватиме. Це може включати корупцію даних або інформації, яку агент ШІ використовуватиме для виконання завдання, що призведе до упереджених або небажаних відповідей для користувача.
+**Опис:** Цей тип атаки спрямований не безпосередньо на агента ШІ, а на базу знань та інші служби, якими він користуватиметься. Зловмисники можуть пошкодити дані або інформацію, що використовуватимуться агентом ШІ для виконання завдання, унаслідок чого користувач отримуватиме упереджені або непередбачені відповіді.
 
-**Пом'якшення:** Регулярно перевіряйте дані, які агент ШІ використовуватиме у своїх робочих процесах. Забезпечте, щоб доступ до цих даних був захищеним і змінювався лише довіреними особами, щоб уникнути цього типу атаки.
+**Зменшення ризику:** Регулярно перевіряйте дані, які агент ШІ використовуватиме у своїх робочих процесах. Переконайтеся, що доступ до цих даних захищений і змінювати їх можуть лише довірені особи, щоб уникнути такого типу атак.
 
-### Cascading Errors
+### Каскадні помилки
 
-**Опис:** Агенти ШІ звертаються до різних інструментів і сервісів для виконання завдань. Помилки, спричинені зловмисниками, можуть призвести до відмов інших систем, з якими пов'язаний агент ШІ, через що атака стає ширшою і складнішою для усунення.
+**Опис:** Агенти ШІ отримують доступ до різних інструментів і служб для виконання завдань. Помилки, спричинені зловмисниками, можуть призвести до збоїв в інших системах, з якими з’єднаний агент ШІ, унаслідок чого атака пошириться ширше й її буде складніше усунути.
 
-**Пом'якшення**: Один із методів уникнути цього — запускати агента ШІ в обмеженому середовищі, наприклад, виконувати завдання в контейнері Docker, щоб запобігти прямим атакам на систему. Створення механізмів резервного відновлення та логіки повторних спроб при отриманні помилки від певних систем — ще один спосіб уникнути масштабних збоїв.
+**Зменшення ризику**: Один зі способів цього уникнути — запускати агента ШІ в обмеженому середовищі, наприклад виконувати завдання в контейнері Docker, щоб запобігти прямим атакам на систему. Створення механізмів резервного переходу та логіки повторних спроб у разі помилки відповіді певної системи — ще один спосіб запобігти масштабнішим збоям системи.
 
-## Human-in-the-Loop
+## Людина в циклі
 
-Another effective way to build trustworthy AI Agent systems is using a Human-in-the-loop. This creates a flow where users are able to provide feedback to the Agents during the run. Users essentially act as agents in a multi-agent system and by providing approval or termination of the running process.
+Ще один ефективний спосіб створити надійні системи агентів ШІ — залучити людину в цикл. Це створює процес, у якому користувачі можуть надавати відгуки агентам під час роботи. Користувачі фактично виступають агентами в мультиагентній системі, схвалюючи або припиняючи поточний процес.
 
 ![Людина в циклі](../../../translated_images/uk/human-in-the-loop.5f0068a678f62f4f.webp)
 
-Here is a code snippet using the Microsoft Agent Framework to show how this concept is implemented:
+Ось фрагмент коду, який показує реалізацію цієї концепції за допомогою Microsoft Agent Framework:
 
 ```python
 import os
-from agent_framework.azure import AzureAIProjectAgentProvider
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-# Створити провайдера з затвердженням за участю людини
-provider = AzureAIProjectAgentProvider(
+# Create the provider with human-in-the-loop approval
+provider = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
     credential=AzureCliCredential(),
 )
 
-# Створити агента з кроком затвердження за участю людини
+# Create the agent with a human approval step
 response = provider.create_response(
     input="Write a 4-line poem about the ocean.",
     instructions="You are a helpful assistant. Ask for user approval before finalizing.",
 )
 
-# Користувач може переглянути й затвердити відповідь
+# The user can review and approve the response
 print(response.output_text)
 user_input = input("Do you approve? (APPROVE/REJECT): ")
 if user_input == "APPROVE":
@@ -186,32 +188,37 @@ else:
     print("Response rejected. Revising...")
 ```
 
-## Conclusion
+## Висновок
 
-Building trustworthy AI agents requires careful design, robust security measures, and continuous iteration. By implementing structured meta prompting systems, understanding potential threats, and applying mitigation strategies, developers can create AI agents that are both safe and effective. Additionally, incorporating a human-in-the-loop approach ensures that AI agents remain aligned with user needs while minimizing risks. As AI continues to evolve, maintaining a proactive stance on security, privacy, and ethical considerations will be key to fostering trust and reliability in AI-driven systems.
+Створення надійних агентів ШІ потребує ретельного проєктування, надійних заходів безпеки та постійного вдосконалення. Завдяки впровадженню структурованих систем метапідказок, розумінню потенційних загроз і застосуванню стратегій зменшення ризиків розробники можуть створювати безпечних та ефективних агентів ШІ. Крім того, підхід із залученням людини в цикл допомагає агентам ШІ відповідати потребам користувачів і водночас мінімізувати ризики. У міру розвитку ШІ проактивний підхід до безпеки, конфіденційності та етичних аспектів буде ключовим для зміцнення довіри до систем на основі ШІ та забезпечення їхньої надійності.
 
-### Got More Questions about Building Trustworthy AI Agents?
+## Приклади коду
 
-Join the [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) to meet with other learners, attend office hours and get your AI Agents questions answered.
+- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): Покрокова демонстрація системи метазапитів і системних повідомлень.
+- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): Попереднє схвалення дій, рівні ризику та журнал аудиту для надійних агентів.
 
-## Additional Resources
+### Маєте ще запитання про створення надійних агентів ШІ?
 
-- <a href="https://learn.microsoft.com/azure/ai-studio/responsible-use-of-ai-overview" target="_blank">Огляд відповідального ШІ</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/concepts/evaluation-approach-gen-ai" target="_blank">Оцінювання генеративних моделей ШІ та застосунків на основі ШІ</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/system-message?context=%2Fazure%2Fai-studio%2Fcontext%2Fcontext&tabs=top-techniques" target="_blank">Системні повідомлення безпеки</a>
-- <a href="https://blogs.microsoft.com/wp-content/uploads/prod/sites/5/2022/06/Microsoft-RAI-Impact-Assessment-Template.pdf?culture=en-us&country=us" target="_blank">Шаблон оцінки ризиків</a>
+Приєднуйтеся до [Discord-сервера Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D), щоб познайомитися з іншими учнями, відвідати години консультацій і отримати відповіді на запитання про агентів ШІ.
 
-## Previous Lesson
+## Додаткові ресурси
 
-[Agentic RAG](../05-agentic-rag/README.md)
+- <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">Відповідальний ШІ для Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Оцінювання та спостережуваність у Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/system-message?context=%2Fazure%2Fai-studio%2Fcontext%2Fcontext&tabs=top-techniques" target="_blank">Системні повідомлення з безпеки</a>
+- <a href="https://blogs.microsoft.com/wp-content/uploads/prod/sites/5/2022/06/Microsoft-RAI-Impact-Assessment-Template.pdf?culture=en-us&country=us" target="_blank">Шаблон оцінювання ризиків</a>
 
-## Next Lesson
+## Попередній урок
 
-[Planning Design Pattern](../07-planning-design/README.md)
+[Агентний RAG](../05-agentic-rag/README.md)
+
+## Наступний урок
+
+[Шаблон проєктування планування](../07-planning-design/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Відмова від відповідальності:
-Цей документ перекладено за допомогою сервісу машинного перекладу на основі ШІ [Co-op Translator](https://github.com/Azure/co-op-translator). Хоча ми прагнемо до точності, просимо врахувати, що автоматичні переклади можуть містити помилки або неточності. Оригінальний документ мовою оригіналу слід вважати авторитетним джерелом. Для критично важливої інформації рекомендується скористатися професійним людським перекладом. Ми не несемо відповідальності за будь-які непорозуміння або неправильні тлумачення, що виникли внаслідок використання цього перекладу.
+**Відмова від відповідальності**:
+Цей документ було перекладено за допомогою сервісу штучного інтелекту для перекладу [Co-op Translator](https://github.com/Azure/co-op-translator). Хоча ми прагнемо до точності, будь ласка, майте на увазі, що автоматичні переклади можуть містити помилки або неточності. Оригінальний документ рідною мовою слід вважати авторитетним джерелом. Для критично важливої інформації рекомендується професійний людський переклад. Ми не несемо відповідальності за будь-які непорозуміння або неправильні тлумачення, що виникли внаслідок використання цього перекладу.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

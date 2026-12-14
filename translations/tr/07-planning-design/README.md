@@ -1,55 +1,55 @@
-[![Planning Design Pattern](../../../translated_images/tr/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
+[![Planlama Tasarım Deseni](../../../translated_images/tr/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
 
-> _(Bu dersin videosunu izlemek için yukarıdaki resme tıklayın)_
+> _(Bu dersin videosunu izlemek için yukarıdaki görsele tıklayın)_
 
 # Planlama Tasarımı
 
 ## Giriş
 
-Bu ders şunları kapsayacaktır
+Bu derste ele alınacak konular
 
-* Net bir genel hedef tanımlamak ve karmaşık bir görevi yönetilebilir görevlere bölmek.
-* Daha güvenilir ve makine tarafından okunabilir yanıtlar için yapılandırılmış çıktıyı kullanmak.
-* Dinamik görevleri ve beklenmeyen girdileri yönetmek için olay tabanlı bir yaklaşım uygulamak.
+* Açık ve genel bir hedef tanımlamak ve karmaşık bir görevi yönetilebilir görevlere bölmek.
+* Daha güvenilir ve makineler tarafından okunabilir yanıtlar için yapılandırılmış çıktıdan yararlanmak.
+* Dinamik görevleri ve beklenmedik girdileri ele almak için olay odaklı bir yaklaşım uygulamak.
 
 ## Öğrenme Hedefleri
 
-Bu dersi tamamladıktan sonra şunları anlayabileceksiniz:
+Bu dersi tamamladıktan sonra şunları anlayacaksınız:
 
-* Bir AI ajanı için genel bir hedef belirlemek ve net bir şekilde neyin başarılması gerektiğini anlamasını sağlamak.
-* Karmaşık bir görevi yönetilebilir alt görevlere ayırmak ve bunları mantıklı bir sıraya göre düzenlemek.
-* Ajanları doğru araçlarla (örneğin, arama araçları veya veri analizi araçları) donatmak, ne zaman ve nasıl kullanılacağına karar vermek ve ortaya çıkan beklenmeyen durumları yönetmek.
-* Alt görev sonuçlarını değerlendirmek, performansı ölçmek ve nihai çıktıyı iyileştirmek için eylemleri yinelemek.
+* Bir yapay zeka aracısı için genel bir hedef belirlemek ve tanımlamak; böylece aracının neyin başarılması gerektiğini açıkça bilmesini sağlamak.
+* Karmaşık bir görevi yönetilebilir alt görevlere ayırmak ve bunları mantıksal bir sıraya göre düzenlemek.
+* Aracıları doğru araçlarla (ör. arama araçları veya veri analizi araçları) donatmak, bunların ne zaman ve nasıl kullanılacağına karar vermek ve ortaya çıkan beklenmedik durumları ele almak.
+* Alt görevlerin sonuçlarını değerlendirmek, performansı ölçmek ve nihai çıktıyı iyileştirmek için eylemleri yinelemek.
 
-## Genel Hedefin Tanımlanması ve Görevin Parçalanması
+## Genel Hedefi Tanımlama ve Görevi Parçalara Ayırma
 
-![Defining Goals and Tasks](../../../translated_images/tr/defining-goals-tasks.d70439e19e37c47a.webp)
+![Hedefleri ve Görevleri Tanımlama](../../../translated_images/tr/defining-goals-tasks.d70439e19e37c47a.webp)
 
-Çoğu gerçek dünya görevi tek adımda ele alınamayacak kadar karmaşıktır. Bir AI ajanının planlamasını ve eylemlerini yönlendirmek için özlü bir hedefe ihtiyacı vardır. Örneğin, şu hedefi ele alalım:
+Gerçek dünyadaki çoğu görev, tek bir adımda üstesinden gelinemeyecek kadar karmaşıktır. Bir yapay zeka aracısının planlamasına ve eylemlerine yol gösterecek özlü bir hedefe ihtiyacı vardır. Örneğin, şu hedefi ele alalım:
 
-    "3 günlük bir seyahat programı oluştur."
+    "Generate a 3-day travel itinerary."
 
-Basitçe ifade edilse de, hâlâ detaylandırılması gerekir. Hedef ne kadar net olursa, ajan (ve herhangi bir insan işbirlikçisi) doğru sonuca odaklanabilir, örneğin uçuş seçenekleri, otel önerileri ve etkinlik tavsiyeleri içeren kapsamlı bir program hazırlamak.
+Bu hedefi ifade etmek kolay olsa da yine de iyileştirilmesi gerekir. Hedef ne kadar açık olursa, aracı (ve insan işbirlikçileri) doğru sonuca ulaşmaya o kadar iyi odaklanabilir; örneğin uçuş seçenekleri, otel önerileri ve etkinlik tavsiyeleri içeren kapsamlı bir seyahat programı oluşturabilir.
 
-### Görev Parçalama
+### Görev Ayrıştırma
 
-Büyük veya karmaşık görevler, daha küçük, hedefe yönelik alt görevlere bölündüğünde daha yönetilebilir hale gelir.
-Seyahat programı örneğinde, hedefi şu alt görevlere ayırabilirsiniz:
+Büyük veya karmaşık görevler, daha küçük ve hedef odaklı alt görevlere bölündüğünde daha yönetilebilir hale gelir.
+Seyahat programı örneğinde hedefi şu şekilde ayrıştırabilirsiniz:
 
-* Uçak Rezervasyonu
+* Uçak Bileti Rezervasyonu
 * Otel Rezervasyonu
 * Araç Kiralama
 * Kişiselleştirme
 
-Her alt görev sonrasında ilgili ajanlar veya süreçler tarafından ele alınabilir. Bir ajan en iyi uçuş fırsatlarını aramakta uzmanlaşırken, diğeri otel rezervasyonlarına odaklanabilir. Koordine eden veya “aşağı yönlü” bir ajan ise bu sonuçları kullanıcıya sunulacak tutarlı bir programa dönüştürebilir.
+Her alt görev, bu işe özel aracılar veya süreçler tarafından ele alınabilir. Bir aracı en iyi uçak bileti fırsatlarını arama konusunda uzmanlaşabilir, bir diğeri otel rezervasyonlarına odaklanabilir ve bu şekilde devam edebilir. Ardından koordinatör veya “alt akış” aracısı, bu sonuçları son kullanıcı için tutarlı tek bir seyahat programında birleştirebilir.
 
-Bu modüler yaklaşım, kademeli iyileştirmelere de olanak sağlar. Örneğin, Yemek Önerileri veya Yerel Aktivite Tavsiyeleri gibi özel ajanlar ekleyebilir ve programı zamanla geliştirebilirsiniz.
+Bu modüler yaklaşım, artımlı iyileştirmelere de olanak tanır. Örneğin, Yiyecek Önerileri veya Yerel Etkinlik Önerileri için özel aracılar ekleyebilir ve seyahat programını zaman içinde iyileştirebilirsiniz.
 
-### Yapılandırılmış Çıktı
+### Yapılandırılmış çıktı
 
-Büyük Dil Modelleri (LLM'ler), aşağı akış ajanları veya servislerin daha kolay çözümleyip işleyebileceği yapılandırılmış çıktılar (ör. JSON) üretebilir. Bu, özellikle planlama çıktısı alındıktan sonra görevlerin eyleme dönüştürüldüğü çok ajanlı bağlamlarda faydalıdır.
+Büyük Dil Modelleri (LLM'ler), alt akıştaki aracıların veya hizmetlerin ayrıştırıp işlemesi daha kolay olan yapılandırılmış çıktılar (ör. JSON) üretebilir. Bu, özellikle planlama çıktısı alındıktan sonra bu görevleri gerçekleştirebildiğimiz çok aracılı ortamlarda kullanışlıdır.
 
-Aşağıdaki Python örneği, basit bir planlama ajanının bir hedefi alt görevlere bölerek yapılandırılmış bir plan oluşturmasını göstermektedir:
+Aşağıdaki Python kod parçacığı, bir hedefi alt görevlere ayıran ve yapılandırılmış bir plan oluşturan basit bir planlama aracısını gösterir:
 
 ```python
 from pydantic import BaseModel
@@ -59,7 +59,7 @@ import json
 import os
 from typing import Optional
 from pprint import pprint
-from agent_framework.azure import AzureAIProjectAgentProvider
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
 class AgentEnum(str, Enum):
@@ -71,19 +71,23 @@ class AgentEnum(str, Enum):
     DefaultAgent = "default_agent"
     GroupChatManager = "group_chat_manager"
 
-# Seyahat AltGörev Modeli
+# Travel SubTask Model
 class TravelSubTask(BaseModel):
     task_details: str
-    assigned_agent: AgentEnum  # Görevi ajana atamak istiyoruz
+    assigned_agent: AgentEnum  # we want to assign the task to the agent
 
 class TravelPlan(BaseModel):
     main_task: str
     subtasks: List[TravelSubTask]
     is_greeting: bool
 
-provider = AzureAIProjectAgentProvider(credential=AzureCliCredential())
+provider = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
 
-# Kullanıcı mesajını tanımla
+# Define the user message
 system_prompt = """You are a planner agent.
     Your job is to decide which agents to run based on the user's request.
     Provide your response in JSON format with the following structure:
@@ -107,17 +111,17 @@ response_content = response.output_text
 pprint(json.loads(response_content))
 ```
 
-### Çok Ajanlı Orkestrasyonlu Planlama Ajanı
+### Çok Aracılı Orkestrasyon ile Planlama Aracısı
 
-Bu örnekte, bir Semantik Yönlendirici Ajan kullanıcıdan gelen isteği alır (örneğin, "Seyahatim için otel planına ihtiyacım var.").
+Bu örnekte, bir Anlamsal Yönlendirici Aracısı kullanıcı isteğini alır (ör. "Seyahatim için bir otel planına ihtiyacım var.").
 
-Planlayıcı ise:
+Planlayıcı daha sonra:
 
-* Otel Planını Alır: Planlayıcı, kullanıcı mesajını alır ve (kullanılabilir ajan bilgileri içeren bir sistem istemine dayanarak) yapılandırılmış bir seyahat planı oluşturur.
-* Ajanları ve Araçlarını Listeler: Ajan kaydı, uçuş, otel, araç kiralama ve etkinlikler için ajanlar ve sundukları fonksiyonlar/araçlar listesini tutar.
-* Planı İlgili Ajanlara Yönlendirir: Alt görev sayısına bağlı olarak, planlayıcı mesajı doğrudan ilgili ajana (tek görev durumunda) ya da çok ajanlı işbirliği için bir grup sohbet yöneticisi aracılığıyla koordine eder.
-* Sonucu Özetler: Son olarak, planlayıcı oluşturulan planı açıklık için özetler.
-Aşağıdaki Python kod örneği bu adımları göstermektedir:
+* Otel Planı İsteğini Alır: Planlayıcı, kullanıcının mesajını alır ve bir sistem istemine (kullanılabilir aracıların ayrıntıları dahil) dayanarak yapılandırılmış bir seyahat planı oluşturur.
+* Aracıları ve Araçlarını Listeler: Aracı kayıt defteri; aracıların (ör. uçuş, otel, araç kiralama ve etkinlikler için) yanı sıra sundukları işlevlerin veya araçların bir listesini tutar.
+* Planı İlgili Aracılara Yönlendirir: Alt görevlerin sayısına bağlı olarak planlayıcı, iletiyi doğrudan özel bir aracıya gönderir (tek görevli senaryolar için) veya çok aracılı işbirliği için bir grup sohbeti yöneticisi aracılığıyla koordinasyon sağlar.
+* Sonucu Özetler: Son olarak planlayıcı, oluşturulan planı anlaşılır olması için özetler.
+Aşağıdaki Python kod örneği bu adımları gösterir:
 
 ```python
 
@@ -135,11 +139,11 @@ class AgentEnum(str, Enum):
     DefaultAgent = "default_agent"
     GroupChatManager = "group_chat_manager"
 
-# Seyahat Alt Görev Modeli
+# Travel SubTask Model
 
 class TravelSubTask(BaseModel):
     task_details: str
-    assigned_agent: AgentEnum # Görevi ajan'a atamak istiyoruz
+    assigned_agent: AgentEnum # we want to assign the task to the agent
 
 class TravelPlan(BaseModel):
     main_task: str
@@ -149,16 +153,20 @@ import json
 import os
 from typing import Optional
 
-from agent_framework.azure import AzureAIProjectAgentProvider
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-# İstemciyi oluştur
+# Create the client
 
-provider = AzureAIProjectAgentProvider(credential=AzureCliCredential())
+provider = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
 
 from pprint import pprint
 
-# Kullanıcı mesajını tanımla
+# Define the user message
 
 system_prompt = """You are a planner agent.
     Your job is to decide which agents to run based on the user's request.
@@ -176,12 +184,12 @@ response = client.create_response(input=user_message, instructions=system_prompt
 
 response_content = response.output_text
 
-# Yanıt içeriğini JSON olarak yükledikten sonra yazdır
+# Print the response content after loading it as JSON
 
 pprint(json.loads(response_content))
 ```
 
-Sonraki çıktı önceki koddan gelir ve bu yapılandırılmış çıktıyı `assigned_agent`'a yönlendirip seyahat planını son kullanıcıya özetlemek için kullanabilirsiniz.
+Aşağıda önceki kodun çıktısı yer alıyor. Daha sonra bu yapılandırılmış çıktıyı `assigned_agent` yönlendirmek ve seyahat planını son kullanıcıya özetlemek için kullanabilirsiniz.
 
 ```json
 {
@@ -212,20 +220,21 @@ Sonraki çıktı önceki koddan gelir ve bu yapılandırılmış çıktıyı `as
 }
 ```
 
-Önceki kod örneğiyle ilgili örnek defter [burada](07-python-agent-framework.ipynb) mevcuttur.
+[Foundry not defteri kurulumunu](../00-course-setup/README.md#verify-your-setup) tamamlayın ve ardından [planlama not defterini](./code_samples/07-python-agent-framework.ipynb) çalıştırın. Rezervasyon araçları simüle edilmiştir; herhangi bir seyahat hizmeti kimlik bilgisine gerek yoktur.
 
 ### Yinelemeli Planlama
 
-Bazı görevler, bir alt görevin sonucu diğerini etkilediğinde ileri geri veya yeniden planlama gerektirir. Örneğin, ajan uçuş rezervasyonu sırasında beklenmeyen bir veri formatı tespit ederse, otel rezervasyonuna geçmeden önce stratejisini uyarlaması gerekebilir.
+Bazı görevler, bir alt görevin sonucunun sonrakini etkilediği, karşılıklı iletişim veya yeniden planlama gerektirir. Örneğin, aracı uçak bileti rezervasyonu yaparken beklenmedik bir veri biçimiyle karşılaşırsa otel rezervasyonlarına geçmeden önce stratejisini uyarlaması gerekebilir.
 
-Ek olarak, kullanıcı geri bildirimi (örneğin, bir insanın daha erken bir uçuş tercih etmesi) kısmi bir yeniden planlamayı tetikleyebilir. Bu dinamik ve yinelemeli yaklaşım, nihai çözümün gerçek dünya kısıtlamalarına ve gelişen kullanıcı tercihleriyle uyumlu olmasını sağlar.
+Ayrıca kullanıcı geri bildirimi (ör. bir insanın daha erken bir uçuşu tercih ettiğine karar vermesi) kısmi bir yeniden planlamayı tetikleyebilir. Bu dinamik ve yinelemeli yaklaşım, nihai çözümün gerçek dünya kısıtlamalarıyla ve değişen kullanıcı tercihleriyle uyumlu olmasını sağlar.
 
-örnek kod
+ör. örnek kod
 
 ```python
-from agent_framework.azure import AzureAIProjectAgentProvider
+import os
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
-#.. önceki kodla aynı ve kullanıcı geçmişini, mevcut planı iletin
+#.. same as previous code and pass on the user history, current plan
 
 system_prompt = """You are a planner agent to optimize the
     Your job is to decide which agents to run based on the user's request.
@@ -244,34 +253,34 @@ response = client.create_response(
     instructions=system_prompt,
     context=f"Previous travel plan - {TravelPlan}",
 )
-# .. yeniden plan yap ve görevleri ilgili ajanlara gönder
+# .. re-plan and send the tasks to respective agents
 ```
 
-Daha kapsamlı planlama için karmaşık görevleri çözmek üzere Magnetic One <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Blog yazısını</a> inceleyebilirsiniz.
+Daha kapsamlı planlama için, karmaşık görevleri çözmeye yönelik Magnetic One <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Blog yazısına</a> göz atın.
 
 ## Özet
 
-Bu makalede, tanımlanan mevcut ajanları dinamik olarak seçebilen bir planlayıcı oluşturma örneğine baktık. Planlayıcının çıktısı görevleri parçalayarak ajanlara atar ve bunların yürütülmesini sağlar. Ajanların, görevi yerine getirmek için gereken fonksiyon/araçlara erişimi olduğu varsayılır. Ajanlara ek olarak, yansıma, özetleyici ve round robin sohbet gibi diğer desenler de özelleştirme için eklenebilir.
+Bu makalede, tanımlanmış kullanılabilir aracıları dinamik olarak seçebilen bir planlayıcıyı nasıl oluşturabileceğimize dair bir örneği inceledik. Planlayıcının çıktısı görevleri ayrıştırır ve yürütülebilmeleri için aracıları atar. Aracıların, görevi gerçekleştirmek için gereken işlevlere/araçlara erişimi olduğu varsayılır. Aracılara ek olarak, daha fazla özelleştirme için yansıtma, özetleyici ve sırayla sohbet gibi diğer kalıpları da ekleyebilirsiniz.
 
 ## Ek Kaynaklar
 
-Magentic One - Karmaşık görevleri çözmek için genel amaçlı çok ajanlı sistemdir ve pek çok zorlu ajan benchmark'ında etkileyici sonuçlar elde etmiştir. Referans: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. Bu uygulamada orkestratör görev bazlı planlar oluşturur ve bu görevleri kullanılabilir ajanlara devreder. Planlamanın yanı sıra, orkestratör görev ilerlemesini izlemek ve gerektiğinde yeniden planlamak için bir takip mekanizması kullanır.
+Magentic One - Karmaşık görevleri çözmeye yönelik genel amaçlı çok aracılı bir sistemdir ve birçok zorlu aracı kıyaslamasında etkileyici sonuçlar elde etmiştir. Başvuru: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. Bu uygulamada orkestratör, göreve özel planlar oluşturur ve bu görevleri kullanılabilir aracılara devreder. Planlamaya ek olarak orkestratör, görevin ilerlemesini izlemek için bir takip mekanizması da kullanır ve gerektiğinde planı yeniden oluşturur.
 
-### Planlama Tasarım Deseni ile İlgili Daha Fazla Sorunuz mu Var?
+### Planlama Tasarım Deseni Hakkında Daha Fazla Sorunuz mu Var?
 
-Diğer öğrenenlerle tanışmak, ofis saatlerine katılmak ve AI Ajanları ile ilgili sorularınızı cevaplamak için [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) topluluğuna katılın.
+Diğer öğrenenlerle tanışmak, çalışma saatlerine katılmak ve yapay zeka aracılarıyla ilgili sorularınıza yanıt almak için [Microsoft Foundry Discord'a](https://discord.com/invite/ATgtXmAS5D) katılın.
 
 ## Önceki Ders
 
-[Güvenilir AI Ajanları Oluşturmak](../06-building-trustworthy-agents/README.md)
+[Güvenilir Yapay Zeka Aracıları Oluşturma](../06-building-trustworthy-agents/README.md)
 
 ## Sonraki Ders
 
-[Çok Ajanlı Tasarım Deseni](../08-multi-agent/README.md)
+[Çok Aracılı Tasarım Deseni](../08-multi-agent/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hatalar veya yanlışlıklar içerebileceğini lütfen unutmayın. Orijinal belge, ana dilindeki haliyle yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucunda ortaya çıkabilecek yanlış anlamalar veya yorumlar nedeniyle sorumluluk kabul edilmemektedir.
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

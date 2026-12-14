@@ -1,42 +1,42 @@
-# 🎨 Padrões de Design Agentes com Modelos GitHub (.NET)
+# 🎨 Padrões de conceção de agentes com Microsoft Foundry (Responses API) (.NET)
 
-## 📋 Objetivos de Aprendizagem
+## 📋 Objetivos de aprendizagem
 
-Este exemplo demonstra padrões de design de nível empresarial para construir agentes inteligentes utilizando o Microsoft Agent Framework em .NET com integração de Modelos GitHub. Aprenderá padrões profissionais e abordagens arquiteturais que tornam os agentes prontos para produção, fáceis de manter e escaláveis.
+Este exemplo demonstra padrões de conceção de nível empresarial para criar agentes inteligentes com o Microsoft Agent Framework em .NET, integrado com o Microsoft Foundry (Responses API). Vai aprender padrões profissionais e abordagens arquiteturais que tornam os agentes prontos para produção, fáceis de manter e escaláveis.
 
-### Padrões de Design Empresarial
+### Padrões de conceção empresariais
 
-- 🏭 **Padrão Factory**: Criação padronizada de agentes com injeção de dependência
-- 🔧 **Padrão Builder**: Configuração e configuração fluente de agentes
-- 🧵 **Padrões Thread-Safe**: Gestão de conversas concorrentes
-- 📋 **Padrão Repository**: Gestão organizada de ferramentas e capacidades
+- 🏭 **Padrão de Fábrica**: Criação padronizada de agentes com injeção de dependências
+- 🔧 **Padrão Builder**: Configuração e preparação fluentes de agentes
+- 🧵 **Padrões seguros para threads**: Gestão de conversações concorrentes
+- 📋 **Padrão de Repositório**: Gestão organizada de ferramentas e capacidades
 
-## 🎯 Benefícios Arquiteturais Específicos do .NET
+## 🎯 Vantagens arquiteturais específicas do .NET
 
-### Funcionalidades Empresariais
+### Funcionalidades empresariais
 
-- **Tipagem Forte**: Validação em tempo de compilação e suporte IntelliSense
-- **Injeção de Dependência**: Integração com contêiner DI embutido
-- **Gestão de Configuração**: Padrões IConfiguration e Options
+- **Tipagem forte**: Validação em tempo de compilação e suporte do IntelliSense
+- **Injeção de dependências**: Integração com o contentor de DI incorporado
+- **Gestão da configuração**: Padrões IConfiguration e Options
 - **Async/Await**: Suporte de primeira classe para programação assíncrona
 
-### Padrões Prontos para Produção
+### Padrões prontos para produção
 
-- **Integração de Logging**: Suporte ILogger e logging estruturado
-- **Verificações de Saúde**: Monitorização e diagnósticos embutidos
-- **Validação de Configuração**: Tipagem forte com anotações de dados
-- **Gestão de Erros**: Gestão estruturada de exceções
+- **Integração de registos**: Suporte de ILogger e registos estruturados
+- **Verificações de estado**: Monitorização e diagnóstico incorporados
+- **Validação da configuração**: Tipagem forte com anotações de dados
+- **Tratamento de erros**: Gestão estruturada de exceções
 
-## 🔧 Arquitetura Técnica
+## 🔧 Arquitetura técnica
 
-### Componentes Centrais do .NET
+### Componentes centrais do .NET
 
-- **Microsoft.Extensions.AI**: Abstrações unificadas de serviços de IA
-- **Microsoft.Agents.AI**: Framework de orquestração de agentes empresariais
-- **Integração com Modelos GitHub**: Padrões de cliente API de alto desempenho
-- **Sistema de Configuração**: Integração com appsettings.json e ambiente
+- **Microsoft.Extensions.AI**: Abstrações unificadas para serviços de IA
+- **Microsoft.Agents.AI**: Framework empresarial de orquestração de agentes
+- **Microsoft Foundry (Responses API)**: Padrões de cliente API de alto desempenho
+- **Sistema de configuração**: Integração com appsettings.json e variáveis de ambiente
 
-### Implementação de Padrões de Design
+### Implementação de padrões de conceção
 
 ```mermaid
 graph LR
@@ -46,103 +46,108 @@ graph LR
     D --> E[AI Agent]
 ```
 
-## 🏗️ Padrões Empresariais Demonstrados
+## 🏗️ Padrões empresariais demonstrados
 
-### 1. **Padrões de Criação**
+### 1. **Padrões de criação**
 
-- **Factory de Agentes**: Criação centralizada de agentes com configuração consistente
+- **Fábrica de agentes**: Criação centralizada de agentes com configuração consistente
 - **Padrão Builder**: API fluente para configuração complexa de agentes
-- **Padrão Singleton**: Gestão de recursos e configuração compartilhada
-- **Injeção de Dependência**: Acoplamento solto e testabilidade
+- **Padrão Singleton**: Recursos partilhados e gestão da configuração
+- **Injeção de dependências**: Baixo acoplamento e facilidade de teste
 
-### 2. **Padrões Comportamentais**
+### 2. **Padrões comportamentais**
 
-- **Padrão Strategy**: Estratégias intercambiáveis de execução de ferramentas
-- **Padrão Command**: Operações encapsuladas de agentes com undo/redo
-- **Padrão Observer**: Gestão de ciclo de vida de agentes orientada a eventos
-- **Template Method**: Fluxos de execução padronizados de agentes
+- **Padrão Strategy**: Estratégias de execução de ferramentas intercambiáveis
+- **Padrão Command**: Operações de agentes encapsuladas com anular/refazer
+- **Padrão Observer**: Gestão do ciclo de vida dos agentes orientada por eventos
+- **Método Template**: Fluxos de execução de agentes padronizados
 
-### 3. **Padrões Estruturais**
+### 3. **Padrões estruturais**
 
-- **Padrão Adapter**: Camada de integração da API de Modelos GitHub
+- **Padrão Adapter**: Camada de integração do Microsoft Foundry (Responses API)
 - **Padrão Decorator**: Melhoria das capacidades dos agentes
-- **Padrão Facade**: Interfaces simplificadas de interação com agentes
-- **Padrão Proxy**: Carregamento preguiçoso e caching para desempenho
+- **Padrão Facade**: Interfaces simplificadas para interação com agentes
+- **Padrão Proxy**: Carregamento diferido e colocação em cache para melhorar o desempenho
 
-## 📚 Princípios de Design do .NET
+## 📚 Princípios de conceção do .NET
 
 ### Princípios SOLID
 
-- **Responsabilidade Única**: Cada componente tem um propósito claro
-- **Aberto/Fechado**: Extensível sem modificação
+- **Responsabilidade única**: Cada componente tem uma finalidade clara
+- **Aberto/Fechado**: Extensível sem modificações
 - **Substituição de Liskov**: Implementações de ferramentas baseadas em interfaces
-- **Segregação de Interfaces**: Interfaces focadas e coesas
-- **Inversão de Dependência**: Dependência de abstrações, não de concretizações
+- **Segregação de interfaces**: Interfaces focadas e coesas
+- **Inversão de dependências**: Dependência de abstrações, não de implementações concretas
 
-### Arquitetura Limpa
+### Arquitetura limpa
 
-- **Camada de Domínio**: Abstrações centrais de agentes e ferramentas
-- **Camada de Aplicação**: Orquestração e fluxos de trabalho de agentes
-- **Camada de Infraestrutura**: Integração com Modelos GitHub e serviços externos
-- **Camada de Apresentação**: Interação com o utilizador e formatação de respostas
+- **Camada de domínio**: Abstrações centrais de agentes e ferramentas
+- **Camada de aplicação**: Orquestração e fluxos de trabalho dos agentes
+- **Camada de infraestrutura**: Integração do Microsoft Foundry (Responses API) e serviços externos
+- **Camada de apresentação**: Interação com o utilizador e formatação das respostas
 
-## 🔒 Considerações Empresariais
+## 🔒 Considerações empresariais
 
 ### Segurança
 
-- **Gestão de Credenciais**: Manipulação segura de chaves API com IConfiguration
-- **Validação de Entrada**: Tipagem forte e validação com anotações de dados
-- **Sanitização de Saída**: Processamento e filtragem segura de respostas
-- **Logging de Auditoria**: Rastreamento abrangente de operações
+- **Gestão de credenciais**: Gestão segura de chaves de API com IConfiguration
+- **Validação de entradas**: Tipagem forte e validação com anotações de dados
+- **Saneamento de saídas**: Processamento e filtragem seguros das respostas
+- **Registo de auditoria**: Acompanhamento abrangente das operações
 
 ### Desempenho
 
-- **Padrões Assíncronos**: Operações de I/O não bloqueantes
-- **Pooling de Conexões**: Gestão eficiente de clientes HTTP
-- **Caching**: Caching de respostas para melhorar o desempenho
-- **Gestão de Recursos**: Padrões adequados de descarte e limpeza
+- **Padrões assíncronos**: Operações de E/S não bloqueantes
+- **Agrupamento de ligações**: Gestão eficiente de clientes HTTP
+- **Colocação em cache**: Colocação de respostas em cache para melhorar o desempenho
+- **Gestão de recursos**: Padrões adequados de libertação e limpeza
 
 ### Escalabilidade
 
-- **Segurança de Threads**: Suporte para execução concorrente de agentes
-- **Pooling de Recursos**: Utilização eficiente de recursos
-- **Gestão de Carga**: Limitação de taxa e gestão de pressão
-- **Monitorização**: Métricas de desempenho e verificações de saúde
+- **Segurança de threads**: Suporte para execução concorrente de agentes
+- **Agrupamento de recursos**: Utilização eficiente dos recursos
+- **Gestão de carga**: Limitação de taxa e gestão de contrapressão
+- **Monitorização**: Métricas de desempenho e verificações de estado
 
-## 🚀 Implementação em Produção
+## 🚀 Implementação em produção
 
-- **Gestão de Configuração**: Configurações específicas de ambiente
-- **Estratégia de Logging**: Logging estruturado com IDs de correlação
-- **Gestão de Erros**: Gestão global de exceções com recuperação adequada
-- **Monitorização**: Insights de aplicação e contadores de desempenho
-- **Testes**: Padrões de testes unitários, de integração e de carga
+- **Gestão da configuração**: Definições específicas do ambiente
+- **Estratégia de registo**: Registos estruturados com IDs de correlação
+- **Tratamento de erros**: Tratamento global de exceções com recuperação adequada
+- **Monitorização**: Application Insights e contadores de desempenho
+- **Testes**: Testes unitários, testes de integração e padrões de testes de carga
 
-Pronto para construir agentes inteligentes de nível empresarial com .NET? Vamos arquitetar algo robusto! 🏢✨
+Pronto para criar agentes inteligentes de nível empresarial com .NET? Vamos conceber uma solução robusta! 🏢✨
 
-## 🚀 Primeiros Passos
+## 🚀 Introdução
+
+Os agentes deste exemplo são executados no processo. Chamam a API Responses do projeto para inferência de modelos; não são versões de agentes registadas no Foundry. Os pacotes SDK fixados assinalam alguns tipos de Responses e de ferramentas como experimentais; os exemplos optam explicitamente por estes diagnósticos.
 
 ### Pré-requisitos
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) ou superior
-- [Token de acesso à API de Modelos GitHub](https://docs.github.com/github-models/github-models-at-scale/using-your-own-api-keys-in-github-models)
+- Uma [subscrição do Azure](https://azure.microsoft.com/free/) com um projeto Microsoft Foundry e uma implementação de modelo compatível com Responses
+- A [CLI do Azure](https://learn.microsoft.com/cli/azure/install-azure-cli) — inicie sessão com `az login`
 
-### Variáveis de Ambiente Necessárias
+### Variáveis de ambiente necessárias
 
 ```bash
 # zsh/bash
-export GH_TOKEN=<your_github_token>
-export GH_ENDPOINT=https://models.github.ai/inference
-export GH_MODEL_ID=openai/gpt-5-mini
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ```powershell
 # PowerShell
-$env:GH_TOKEN = "<your_github_token>"
-$env:GH_ENDPOINT = "https://models.github.ai/inference"
-$env:GH_MODEL_ID = "openai/gpt-5-mini"
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
-### Código de Exemplo
+### Código de exemplo
 
 Para executar o exemplo de código,
 
@@ -152,146 +157,17 @@ chmod +x ./03-dotnet-agent-framework.cs
 ./03-dotnet-agent-framework.cs
 ```
 
-Ou utilizando o CLI do dotnet:
+Ou utilizando a CLI do dotnet:
 
 ```bash
 dotnet run ./03-dotnet-agent-framework.cs
 ```
 
-Veja [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) para o código completo.
-
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-
-using System.ClientModel;
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using OpenAI;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Extract configuration from environment variables
-// Retrieve the GitHub Models API endpoint, defaults to https://models.github.ai/inference if not specified
-// Retrieve the model ID, defaults to openai/gpt-5-mini if not specified
-// Retrieve the GitHub token for authentication, throws exception if not specified
-var github_endpoint = Environment.GetEnvironmentVariable("GH_ENDPOINT") ?? "https://models.github.ai/inference";
-var github_model_id = Environment.GetEnvironmentVariable("GH_MODEL_ID") ?? "openai/gpt-5-mini";
-var github_token = Environment.GetEnvironmentVariable("GH_TOKEN") ?? throw new InvalidOperationException("GH_TOKEN is not set.");
-
-// Configure OpenAI Client Options
-// Create configuration options to point to GitHub Models endpoint
-// This redirects OpenAI client calls to GitHub's model inference service
-var openAIOptions = new OpenAIClientOptions()
-{
-    Endpoint = new Uri(github_endpoint)
-};
-
-// Initialize OpenAI Client with GitHub Models Configuration
-// Create OpenAI client using GitHub token for authentication
-// Configure it to use GitHub Models endpoint instead of OpenAI directly
-var openAIClient = new OpenAIClient(new ApiKeyCredential(github_token), openAIOptions);
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Initialize complete agent pipeline: OpenAI client → Chat client → AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = openAIClient
-    .GetChatClient(github_model_id)
-    .CreateAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Thread for Context Management
-// Initialize a new conversation thread to maintain context across multiple interactions
-// Threads enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-AgentThread thread = agent.GetNewThread();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the thread parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation threads and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
+Consulte [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) para ver o código completo.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original no seu idioma nativo deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se uma tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes do uso desta tradução.
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

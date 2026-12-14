@@ -1,131 +1,120 @@
-# 🔍 Enterprise RAG med Azure AI Foundry (.NET)
+# 🔍 Företags-RAG med Microsoft Foundry (.NET)
 
 ## 📋 Lärandemål
 
-Den här notebooken visar hur man bygger företagsklassade Retrieval-Augmented Generation (RAG)-system med Microsoft Agent Framework i .NET och Azure AI Foundry. Du kommer att lära dig att skapa produktionsklara agenter som kan söka igenom dokument och ge korrekta, kontextmedvetna svar med företagsmässig säkerhet och skalbarhet.
+Använd Microsoft Agent Framework och en versionshanterad Microsoft Foundry-agent för att besvara en fråga om reseförsäkring utifrån den angivna `document.md`.
 
-**Funktioner för Enterprise RAG du kommer att bygga:**
-- 📚 **Dokumentintelligens**: Avancerad dokumentbearbetning med Azure AI-tjänster
-- 🔍 **Semantisk sökning**: Högpresterande vektorsökning med företagsfunktioner
-- 🛡️ **Säkerhetsintegration**: Rollbaserad åtkomst och dataskyddsmönster
-- 🏢 **Skalbar arkitektur**: Produktionsklara RAG-system med övervakning
+- Ladda upp dokumentet och vänta tills det har indexerats i ett vektorlager.
+- Ge agenten ett File Search-verktyg som är begränsat till det lagret.
+- Be om ett svar med källhänvisningar. Prova en orelaterad fråga för att se om agenten följer instruktionen att avböja.
+- Ta bort den uppladdade filen, lagret och agentversionen efter övningen.
 
-## 🎯 Enterprise RAG-arkitektur
+## 🎯 Företagsarkitektur för RAG
 
 ### Centrala företagskomponenter
-- **Azure AI Foundry**: Hanterad företagsplattform för AI med säkerhet och efterlevnad
-- **Persistenta agenter**: Agenter med tillståndshantering och konversationshistorik
-- **Hantering av vektorlagring**: Företagsklassad dokumentindexering och hämtning
-- **Identitetsintegration**: Azure AD-autentisering och rollbaserad åtkomstkontroll
+- **Microsoft Foundry**: Hanterad AI-plattform för företag med säkerhet och regelefterlevnad
+- **Versionshanterade agenter**: En deklarativ Foundry-agentdefinition kopplar File Search till vektorlagret för den här körningen
+- **Hantering av vektorlager**: Indexering och hämtning av dokument i företagsklass
+- **Identitetsintegrering**: Microsoft Entra ID-autentisering och rollbaserad åtkomstkontroll
 
 ### Fördelar med .NET för företag
-- **Typkontroll**: Validering vid kompilering för RAG-operationer och datastrukturer
-- **Asynkron prestanda**: Icke-blockerande dokumentbearbetning och sökoperationer
-- **Minneshantering**: Effektiv resursanvändning för stora dokumentkollektioner
-- **Integrationsmönster**: Inbyggd integration med Azure-tjänster via dependency injection
+- **Typsäkerhet**: Validering vid kompilering av RAG-åtgärder och datastrukturer
+- **Asynkron prestanda**: Icke-blockerande dokumentbearbetning och sökåtgärder
+- **Minneshantering**: Effektiv resursanvändning för stora dokumentsamlingar
+- **Integreringsmönster**: Inbyggd integrering med Azure-tjänster och beroendeinjektion
 
 ## 🏗️ Teknisk arkitektur
 
-### Enterprise RAG-pipeline
+### Företagets RAG-pipeline
 ```
-Document Upload → Security Validation → Vector Processing → Index Creation
-                      ↓                    ↓                  ↓
-User Query → Authentication → Semantic Search → Context Ranking → AI Response
+Upload document → Index in vector store → Bind store to agent version
+User question → Project Responses API → File Search → Grounded answer
 ```
 
 ### Centrala .NET-komponenter
-- **Azure.AI.Agents.Persistent**: Hantering av företagsagenter med tillståndsbevarande
-- **Azure.Identity**: Integrerad autentisering för säker åtkomst till Azure-tjänster
-- **Microsoft.Agents.AI.AzureAI**: Optimerad agentramverk för Azure
-- **System.Linq.Async**: Högpresterande asynkrona LINQ-operationer
+- **Azure.AI.Projects**: Skapa en versionshanterad agent och hämta projektomfattade klienter för filer, vektorlager och Responses.
+- **Azure.Identity**: Använd `AzureCliCredential` efter `az login`.
+- **Microsoft Agent Framework**: Anpassa den versionsbundna Responses-klienten till en `AIAgent` och ställ frågan i en `AgentSession`.
 
-## 🔧 Företagsfunktioner och fördelar
+## 🔧 Funktioner och fördelar för företag
 
-### Säkerhet och efterlevnad
-- **Azure AD-integration**: Företagsidentitetshantering och autentisering
-- **Rollbaserad åtkomst**: Finkorniga behörigheter för dokumentåtkomst och operationer
-- **Dataskydd**: Kryptering vid lagring och överföring för känsliga dokument
-- **Revisionsloggning**: Omfattande aktivitetsövervakning för efterlevnadskrav
+Avsnitten om säkerhet, skalning och distribution beskriver sådant att tänka på när det här exemplet byggs ut, inte kontroller som demonstrationen implementerar.
+
+### Säkerhet och regelefterlevnad
+- **Integrering med Microsoft Entra ID**: Identitetshantering och autentisering för företag
+- **Rollbaserad åtkomst**: Finkorniga behörigheter för dokumentåtkomst och åtgärder
+- **Dataskydd**: Kryptering av känsliga dokument i vila och under överföring
+- **Granskningsloggning**: Omfattande aktivitetsspårning för krav på regelefterlevnad
 
 ### Prestanda och skalbarhet
 - **Anslutningspoolning**: Effektiv hantering av anslutningar till Azure-tjänster
-- **Asynkron bearbetning**: Icke-blockerande operationer för hög genomströmning
-- **Cache-strategier**: Intelligent caching för ofta åtkomna dokument
-- **Lastbalansering**: Distribuerad bearbetning för storskaliga implementationer
+- **Asynkron bearbetning**: Icke-blockerande åtgärder för scenarier med hög genomströmning
+- **Cachelagringsstrategier**: Intelligent cachelagring av dokument som används ofta
+- **Lastbalansering**: Distribuerad bearbetning för storskaliga distributioner
 
 ### Hantering och övervakning
 - **Hälsokontroller**: Inbyggd övervakning av RAG-systemkomponenter
 - **Prestandamått**: Detaljerad analys av sökkvalitet och svarstider
-- **Felhantering**: Omfattande undantagshantering med återförsökspolicyer
+- **Felhantering**: Omfattande undantagshantering med återförsöksprinciper
 - **Konfigurationshantering**: Miljöspecifika inställningar med validering
 
-## ⚙️ Förutsättningar och installation
+## ⚙️ Förutsättningar och konfiguration
+
+Kör från `05-agentic-rag/code_samples` så att `document.md` kan lösas. Använd en C#-kärna (.NET Interactive) för notebooken. De låsta SDK-paketen markerar vissa Responses- och verktygstyper som experimentella; exemplen väljer uttryckligen att aktivera diagnostiken för dessa.
 
 **Utvecklingsmiljö:**
-- .NET 9.0 SDK eller högre
-- Visual Studio 2022 eller VS Code med C#-tillägg
-- Azure-prenumeration med tillgång till AI Foundry
+- .NET 10 SDK eller senare
+- Visual Studio med stöd för .NET 10 eller VS Code med C#-tillägget
+- Azure-prenumeration med åtkomst till Microsoft Foundry
 
-**Nödvändiga NuGet-paket:**
+**Obligatoriska NuGet-paket:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="9.9.0" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.5" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Azure-autentiseringsinställning:**
-```bash
-# Install Azure CLI and authenticate
-az login
-az account set --subscription "your-subscription-id"
+**Miljö och behörigheter:** Logga in med `az login`. Din identitet behöver rollen **Foundry User** i projektet för att skapa agentversionen och använda File Search. Följ [Kurskonfiguration](../../00-course-setup/README.md) för att verifiera projektåtkomsten. Ange dessa skalvariabler eller lägg dem i en ej spårad `.env`:
+
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-**Miljökonfiguration:**
-* Konfiguration av Azure AI Foundry (hanteras automatiskt via Azure CLI)
-* Se till att du är autentiserad till rätt Azure-prenumeration
+Distributionen måste ha stöd för Responses och File Search. Appen laddar bara upp den angivna `document.md`, väntar på indexeringen och skickar sedan frågor till den version som den skapade. Den försöker ta bort versionen, vektorlagret och den uppladdade filen i `finally`. Om en körning avbryts kontrollerar du om det finns kvarlämnade resurser i projektet.
 
-## 📊 Mönster för Enterprise RAG
+## 📊 RAG-mönster för företag
 
 ### Mönster för dokumenthantering
-- **Massuppladdning**: Effektiv bearbetning av stora dokumentkollektioner
-- **Inkrementella uppdateringar**: Realtidsaddition och modifiering av dokument
-- **Versionskontroll**: Versionshantering och spårning av ändringar
-- **Metadatahantering**: Rika dokumentattribut och taxonomi
+- **Massuppladdning**: Effektiv bearbetning av stora dokumentsamlingar
+- **Inkrementella uppdateringar**: Lägg till och ändra dokument i realtid
+- **Versionskontroll**: Dokumentversionering och ändringsspårning
+- **Metadatabehandling**: Omfattande dokumentattribut och taxonomi
 
 ### Mönster för sökning och hämtning
-- **Hybrid sökning**: Kombinera semantisk och nyckelordssökning för optimala resultat
-- **Facetterad sökning**: Multidimensionell filtrering och kategorisering
-- **Relevansjustering**: Anpassade poängalgoritmer för domänspecifika behov
-- **Resultatrangering**: Avancerad rangordning med affärslogik
+- **Hybridsökning**: Kombinera semantisk sökning och nyckelordssökning för optimala resultat
+- **Fasetterad sökning**: Filtrering och kategorisering i flera dimensioner
+- **Relevansjustering**: Anpassade poängsättningsalgoritmer för domänspecifika behov
+- **Resultatrankning**: Avancerad rankning med integrering av affärslogik
 
 ### Säkerhetsmönster
-- **Dokumentnivåsäkerhet**: Finkornig åtkomstkontroll per dokument
-- **Dataklassificering**: Automatisk känslighetsmärkning och skydd
-- **Revisionsspår**: Omfattande loggning av alla RAG-operationer
-- **Integritetsskydd**: Identifiering och redigering av PII
+- **Dokumentbaserad säkerhet**: Finkornig åtkomstkontroll för varje dokument
+- **Dataklassificering**: Automatisk märkning och skydd utifrån känslighetsgrad
+- **Granskningsspår**: Omfattande loggning av alla RAG-åtgärder
+- **Integritetsskydd**: Funktioner för identifiering och maskering av personuppgifter
 
-## 🔒 Företagssäkerhetsfunktioner
+## 🔒 Säkerhetsfunktioner för företag
 
 ### Autentisering och auktorisering
-```csharp
-// Azure AD integrated authentication
-var credential = new AzureCliCredential();
-var agentsClient = new PersistentAgentsClient(endpoint, credential);
-
-// Role-based access validation
-if (!await ValidateUserPermissions(user, documentId))
-{
-    throw new UnauthorizedAccessException("Insufficient permissions");
-}
-```
+`AIProjectClient` använder din Azure CLI-identitet. Rolltilldelningar för projektet, inte instruktioner i prompten, styr vem som kan skapa agenter eller läsa uppladdade filer.
 
 ### Dataskydd
-- **Kryptering**: Kryptering från början till slut för dokument och sökindex
-- **Åtkomstkontroller**: Integration med Azure AD för användar- och gruppbehörigheter
-- **Dataresidens**: Geografiska dataplatskontroller för efterlevnad
-- **Backup och återställning**: Automatiserade backup- och katastrofåterställningsfunktioner
+- **Kryptering**: End-to-end-kryptering för dokument och sökindex
+- **Åtkomstkontroller**: Integrering med Microsoft Entra ID för användar- och gruppbehörigheter
+- **Datalagringsplats**: Geografiska kontroller av dataplats för regelefterlevnad
+- **Säkerhetskopiering och återställning**: Automatiserade funktioner för säkerhetskopiering och haveriåterställning
 
 ## 📈 Prestandaoptimering
 
@@ -139,58 +128,58 @@ await foreach (var document in documentStream.AsAsyncEnumerable())
 ```
 
 ### Minneshantering
-- **Strömningsbearbetning**: Hantera stora dokument utan minnesproblem
-- **Resurspoolning**: Effektiv återanvändning av dyra resurser
+- **Strömmande bearbetning**: Hantera stora dokument utan minnesproblem
+- **Resurspoolning**: Effektiv återanvändning av resurskrävande resurser
 - **Skräpsamling**: Optimerade mönster för minnesallokering
-- **Anslutningshantering**: Korrekt livscykel för anslutningar till Azure-tjänster
+- **Anslutningshantering**: Korrekt livscykelhantering av anslutningar till Azure-tjänster
 
-### Cache-strategier
-- **Frågecache**: Cache för ofta utförda sökningar
-- **Dokumentcache**: Cache i minnet för populära dokument
-- **Indexcache**: Optimerad cache för vektorindex
-- **Resultatcache**: Intelligent cache för genererade svar
+### Cachelagringsstrategier
+- **Frågecachelagring**: Cachelagra sökningar som körs ofta
+- **Dokumentcachelagring**: Cachelagring av ofta använda dokument i minnet
+- **Indexcachelagring**: Optimerad cachelagring av vektorindex
+- **Resultatcachelagring**: Intelligent cachelagring av genererade svar
 
-## 📊 Företagsanvändningsområden
+## 📊 Användningsfall för företag
 
 ### Kunskapshantering
-- **Företagswiki**: Intelligent sökning i företags kunskapsbaser
-- **Policyer och procedurer**: Automatiserad vägledning för efterlevnad och procedurer
-- **Utbildningsmaterial**: Intelligent stöd för lärande och utveckling
-- **Forskningsdatabaser**: System för analys av akademiska och forskningsartiklar
+- **Företagswiki**: Intelligent sökning i företagets kunskapsbaser
+- **Policyer och rutiner**: Automatiserad vägledning om regelefterlevnad och rutiner
+- **Utbildningsmaterial**: Intelligent stöd för lärande och kompetensutveckling
+- **Forskningsdatabaser**: Analyssystem för akademiska artiklar och forskningsrapporter
 
 ### Kundsupport
-- **Supportkunskapsbas**: Automatiserade kundtjänstsvar
+- **Kunskapsbas för support**: Automatiserade svar till kundtjänst
 - **Produktdokumentation**: Intelligent hämtning av produktinformation
-- **Felsökningsguider**: Kontextuell problemlösningshjälp
-- **FAQ-system**: Dynamisk FAQ-generering från dokumentkollektioner
+- **Felsökningsguider**: Kontextuellt stöd för problemlösning
+- **FAQ-system**: Dynamisk generering av vanliga frågor utifrån dokumentsamlingar
 
-### Regelverksefterlevnad
-- **Analys av juridiska dokument**: Intelligens för avtal och juridiska dokument
-- **Övervakning av efterlevnad**: Automatiserad kontroll av regelverksefterlevnad
-- **Riskbedömning**: Riskanalys och rapportering baserad på dokument
-- **Revisionsstöd**: Intelligent dokumentupptäckt för revisioner
+### Regelefterlevnad
+- **Juridisk dokumentanalys**: Intelligens för avtal och juridiska dokument
+- **Övervakning av regelefterlevnad**: Automatiserad kontroll av regelefterlevnad
+- **Riskbedömning**: Dokumentbaserad riskanalys och rapportering
+- **Revisionsstöd**: Intelligent dokumentsökning inför revisioner
 
-## 🚀 Produktionsimplementering
+## 🚀 Produktionsdistribution
 
-### Övervakning och observabilitet
+### Övervakning och observerbarhet
 - **Application Insights**: Detaljerad telemetri och prestandaövervakning
-- **Anpassade mått**: Företagsspecifik KPI-spårning och varningar
-- **Distribuerad spårning**: Spårning av begäran från början till slut över tjänster
-- **Hälsodashboards**: Realtidsvisualisering av systemhälsa och prestanda
+- **Anpassade mätvärden**: Spårning och aviseringar för verksamhetsspecifika nyckeltal
+- **Distribuerad spårning**: Spårning av förfrågningar från början till slut mellan tjänster
+- **Hälsopaneler**: Visualisering av systemhälsa och prestanda i realtid
 
 ### Skalbarhet och tillförlitlighet
-- **Autoskalning**: Automatisk skalning baserat på belastning och prestandamått
-- **Hög tillgänglighet**: Multi-region distribution med failover-funktioner
-- **Lasttestning**: Prestandavalidering under företagsbelastning
-- **Katastrofåterställning**: Automatiserade backup- och återställningsprocedurer
+- **Automatisk skalning**: Automatisk skalning baserad på belastnings- och prestandamått
+- **Hög tillgänglighet**: Distribution i flera regioner med funktioner för redundansväxling
+- **Belastningstestning**: Prestandavalidering under belastningsförhållanden på företagsnivå
+- **Haveriåterställning**: Automatiserade rutiner för säkerhetskopiering och återställning
 
-Redo att bygga företagsklassade RAG-system som kan hantera känsliga dokument i stor skala? Låt oss designa intelligenta kunskapssystem för företag! 🏢📖✨
+Redo att bygga RAG-system i företagsklass som kan hantera känsliga dokument i stor skala? Låt oss utforma intelligenta kunskapssystem för företag! 🏢📖✨
 
 ## Kodimplementering
 
-Det kompletta fungerande kodexemplet för denna lektion finns i `05-dotnet-agent-framework.cs`. 
+[Notebookversion](./05-dotnet-agent-framework.ipynb) · [Filbaserad app](../../../../05-agentic-rag/code_samples/05-dotnet-agent-framework.cs)
 
-För att köra exemplet:
+Så här kör du exemplet:
 
 ```bash
 # Make the script executable (Linux/macOS)
@@ -208,14 +197,16 @@ dotnet run 05-dotnet-agent-framework.cs
 
 Koden demonstrerar:
 
-1. **Installation av paket**: Installera nödvändiga NuGet-paket för Azure AI Agents
-2. **Miljökonfiguration**: Ladda inställningar för Azure AI Foundry endpoint och modell
-3. **Dokumentuppladdning**: Ladda upp ett dokument för RAG-bearbetning
-4. **Skapande av vektorlagring**: Skapa en vektorlagring för semantisk sökning
-5. **Agentkonfiguration**: Ställa in en AI-agent med filsökningsfunktioner
-6. **Utförande av frågor**: Köra frågor mot det uppladdade dokumentet
+1. **Paketinstallation**: Installation av NuGet-paket som krävs för Azure AI Agents
+2. **Miljökonfiguration**: Inläsning av inställningar för Microsoft Foundry-slutpunkt och modell
+3. **Dokumentuppladdning**: Uppladdning av ett dokument för RAG-bearbetning
+4. **Skapande av vektorlager**: Skapande av ett vektorlager för semantisk sökning
+5. **Agentkonfiguration**: Konfiguration av en AI-agent med funktioner för filsökning
+6. **Frågekörning**: Körning av frågor mot det uppladdade dokumentet
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiserade översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess ursprungliga språk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

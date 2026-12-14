@@ -1,144 +1,150 @@
-# 🎨 GitHub മോഡലുകളുമായി (.NET) ഏജന്റിക് ഡിസൈൻ പാറ്റേണുകൾ
+# 🎨 Microsoft Foundry (Responses API) (.NET) ഉപയോഗിച്ചുള്ള ഏജന്റിക് ഡിസൈൻ പാറ്റേണുകൾ
 
 ## 📋 പഠന ലക്ഷ്യങ്ങൾ
 
-Microsoft Agent Framework ഉപയോഗിച്ച് GitHub മോഡലുകൾ സംയോജിപ്പിച്ച് .NET-ൽ ബുദ്ധിമാനായ ഏജന്റുകൾ നിർമ്മിക്കുന്നതിന് എന്റർപ്രൈസ്-ഗ്രേഡ് ഡിസൈൻ പാറ്റേണുകൾ ഈ ഉദാഹരണം കാണിക്കുന്നു. ഏജന്റുകൾ പ്രൊഡക്ഷൻ-റെഡി, പരിപാലനക്ഷമവും സ്കെയിലബിളുമായതാക്കുന്ന പ്രൊഫഷണൽ പാറ്റേണുകളും ആർക്കിടെക്ചറൽ സമീപനങ്ങളും നിങ്ങൾ പഠിക്കും.
+ഈ ഉദാഹരണം, Microsoft Foundry (Responses API) സംയോജനത്തോടെ .NET-ൽ Microsoft Agent Framework ഉപയോഗിച്ച് ബുദ്ധിമാനായ ഏജന്റുകൾ നിർമ്മിക്കുന്നതിനുള്ള എന്റർപ്രൈസ്-നിലവാരത്തിലുള്ള ഡിസൈൻ പാറ്റേണുകൾ പ്രദർശിപ്പിക്കുന്നു. ഏജന്റുകളെ പ്രൊഡക്ഷൻ ഉപയോഗത്തിന് സജ്ജവും പരിപാലിക്കാവുന്നതും സ്കെയിൽ ചെയ്യാവുന്നതുമാക്കുന്ന പ്രൊഫഷണൽ പാറ്റേണുകളും ആർക്കിടെക്ചറൽ സമീപനങ്ങളും നിങ്ങൾ പഠിക്കും.
 
 ### എന്റർപ്രൈസ് ഡിസൈൻ പാറ്റേണുകൾ
 
-- 🏭 **ഫാക്ടറി പാറ്റേൺ**: ഡിപെൻഡൻസി ഇഞ്ചക്ഷൻ ഉപയോഗിച്ച് സ്റ്റാൻഡേർഡൈസ്ഡ് ഏജന്റ് സൃഷ്ടി
-- 🔧 **ബിൽഡർ പാറ്റേൺ**: ഫ്ലൂയന്റ് ഏജന്റ് കോൺഫിഗറേഷൻയും സെറ്റപ്പും
-- 🧵 **ത്രീഡ്-സേഫ് പാറ്റേണുകൾ**: സമാന്തര സംഭാഷണ മാനേജ്മെന്റ്
-- 📋 **റിപ്പോസിറ്ററി പാറ്റേൺ**: ടൂൾ, ശേഷി മാനേജ്മെന്റിന്റെ ക്രമീകരണം
+- 🏭 **ഫാക്ടറി പാറ്റേൺ**: ഡിപൻഡൻസി ഇൻജക്ഷൻ ഉപയോഗിച്ചുള്ള സ്റ്റാൻഡേർഡ് ഏജന്റ് സൃഷ്ടിക്കൽ
+- 🔧 **ബിൽഡർ പാറ്റേൺ**: ഫ്ലുവന്റ് ഏജന്റ് കോൺഫിഗറേഷനും സജ്ജീകരണവും
+- 🧵 **ത്രെഡ്-സേഫ് പാറ്റേണുകൾ**: സമകാലിക സംഭാഷണ മാനേജ്‌മെന്റ്
+- 📋 **റിപ്പോസിറ്ററി പാറ്റേൺ**: ക്രമീകരിച്ച ടൂൾ, ശേഷി മാനേജ്‌മെന്റ്
 
-## 🎯 .NET-നു പ്രത്യേകമായ ആർക്കിടെക്ചറൽ ഗുണങ്ങൾ
+## 🎯 .NET-ന്റെ പ്രത്യേക ആർക്കിടെക്ചറൽ നേട്ടങ്ങൾ
 
 ### എന്റർപ്രൈസ് സവിശേഷതകൾ
 
-- **സ്ട്രോങ് ടൈപ്പിംഗ്**: കമ്പൈൽ-ടൈം വാലിഡേഷൻ, IntelliSense പിന്തുണ
-- **ഡിപെൻഡൻസി ഇഞ്ചക്ഷൻ**: ബിൽറ്റ്-ഇൻ DI കണ്ടെയ്‌നർ സംയോജനം
-- **കോൺഫിഗറേഷൻ മാനേജ്മെന്റ്**: IConfiguration, Options പാറ്റേണുകൾ
-- **Async/Await**: പ്രഥമ-ക്ലാസ് അസിങ്ക്രോണസ് പ്രോഗ്രാമിംഗ് പിന്തുണ
+- **സ്ട്രോങ് ടൈപ്പിംഗ്**: കംപൈൽ-ടൈം മൂല്യനിർണയവും IntelliSense പിന്തുണയും
+- **ഡിപൻഡൻസി ഇൻജക്ഷൻ**: ബിൽറ്റ്-ഇൻ DI കണ്ടെയ്‌നർ സംയോജനം
+- **കോൺഫിഗറേഷൻ മാനേജ്‌മെന്റ്**: IConfiguration, Options പാറ്റേണുകൾ
+- **Async/Await**: അസിങ്ക്രണസ് പ്രോഗ്രാമിംഗിനുള്ള ഫസ്റ്റ്-ക്ലാസ് പിന്തുണ
 
 ### പ്രൊഡക്ഷൻ-റെഡി പാറ്റേണുകൾ
 
-- **ലോഗിംഗ് ഇന്റഗ്രേഷൻ**: ILogger, സ്ട്രക്ചർഡ് ലോഗിംഗ് പിന്തുണ
-- **ഹെൽത്ത് ചെക്കുകൾ**: ബിൽറ്റ്-ഇൻ മോണിറ്ററിംഗ്, ഡയഗ്നോസ്റ്റിക്സ്
-- **കോൺഫിഗറേഷൻ വാലിഡേഷൻ**: ഡാറ്റ അനോട്ടേഷനുകളുള്ള സ്ട്രോങ് ടൈപ്പിംഗ്
-- **എറർ ഹാൻഡ്ലിംഗ്**: സ്ട്രക്ചർഡ് എക്സെപ്ഷൻ മാനേജ്മെന്റ്
+- **ലോഗിംഗ് സംയോജനം**: ILogger, ഘടനാപരമായ ലോഗിംഗ് പിന്തുണ
+- **ഹെൽത്ത് ചെക്കുകൾ**: ബിൽറ്റ്-ഇൻ നിരീക്ഷണവും ഡയഗ്നോസ്റ്റിക്സും
+- **കോൺഫിഗറേഷൻ മൂല്യനിർണയം**: ഡാറ്റ അനോട്ടേഷനുകളോടുകൂടിയ സ്ട്രോങ് ടൈപ്പിംഗ്
+- **പിശക് കൈകാര്യം ചെയ്യൽ**: ഘടനാപരമായ എക്സെപ്ഷൻ മാനേജ്‌മെന്റ്
 
-## 🔧 ടെക്നിക്കൽ ആർക്കിടെക്ചർ
+## 🔧 സാങ്കേതിക ആർക്കിടെക്ചർ
 
-### കോർ .NET ഘടകങ്ങൾ
+### പ്രധാന .NET ഘടകങ്ങൾ
 
-- **Microsoft.Extensions.AI**: ഏകീകൃത AI സേവന അഭിസംബന്ധന
-- **Microsoft.Agents.AI**: എന്റർപ്രൈസ് ഏജന്റ് ഓർക്കസ്ട്രേഷൻ ഫ്രെയിംവർക്കുകൾ
-- **GitHub മോഡലുകൾ സംയോജനം**: ഉയർന്ന പ്രകടനമുള്ള API ക്ലയന്റ് പാറ്റേണുകൾ
+- **Microsoft.Extensions.AI**: ഏകീകൃത AI സേവന അബ്സ്ട്രാക്ഷനുകൾ
+- **Microsoft.Agents.AI**: എന്റർപ്രൈസ് ഏജന്റ് ഓർക്കസ്ട്രേഷൻ ഫ്രെയിംവർക്ക്
+- **Microsoft Foundry (Responses API)**: ഉയർന്ന പ്രകടനമുള്ള API ക്ലയന്റ് പാറ്റേണുകൾ
 - **കോൺഫിഗറേഷൻ സിസ്റ്റം**: appsettings.json, പരിസ്ഥിതി സംയോജനം
 
 ### ഡിസൈൻ പാറ്റേൺ നടപ്പാക്കൽ
 
 ```mermaid
 graph LR
-    A[IServiceCollection] --> B[ഏജന്റ് ബിൽഡർ]
-    B --> C[കോൺഫിഗറേഷൻ]
-    C --> D[ടൂൾ രജിസ്ട്രി]
-    D --> E[AI ഏജന്റ്]
+    A[IServiceCollection] --> B[Agent Builder]
+    B --> C[Configuration]
+    C --> D[Tool Registry]
+    D --> E[AI Agent]
 ```
-## 🏗️ എന്റർപ്രൈസ് പാറ്റേണുകൾ പ്രദർശിപ്പിക്കുന്നു
 
-### 1. **സൃഷ്ടിപരമായ പാറ്റേണുകൾ**
+## 🏗️ പ്രദർശിപ്പിച്ച എന്റർപ്രൈസ് പാറ്റേണുകൾ
 
-- **Agent Factory**: സ്ഥിരതയുള്ള കോൺഫിഗറേഷനോടുകൂടിയ കേന്ദ്രീകൃത ഏജന്റ് സൃഷ്ടി
-- **Builder Pattern**: സങ്കീർണ്ണമായ ഏജന്റ് കോൺഫിഗറേഷനുള്ള ഫ്ലൂയന്റ് API
-- **Singleton Pattern**: പങ്കിടുന്ന വിഭവങ്ങളും കോൺഫിഗറേഷൻ മാനേജ്മെന്റും
-- **Dependency Injection**: ലൂസ് കപ്പ്ലിംഗ്, ടെസ്റ്റബിലിറ്റി
+### 1. **ക്രിയേഷൻ പാറ്റേണുകൾ**
 
-### 2. **പ്രവർത്തന പാറ്റേണുകൾ**
+- **ഏജന്റ് ഫാക്ടറി**: ഏകീകൃത കോൺഫിഗറേഷനോടുകൂടിയ കേന്ദ്രീകൃത ഏജന്റ് സൃഷ്ടിക്കൽ
+- **ബിൽഡർ പാറ്റേൺ**: സങ്കീർണ്ണമായ ഏജന്റ് കോൺഫിഗറേഷനുള്ള ഫ്ലുവന്റ് API
+- **സിംഗിൾട്ടൺ പാറ്റേൺ**: പങ്കിട്ട റിസോഴ്‌സുകളും കോൺഫിഗറേഷൻ മാനേജ്‌മെന്റും
+- **ഡിപൻഡൻസി ഇൻജക്ഷൻ**: അയഞ്ഞ കപ്പ്ലിംഗും ടെസ്റ്റബിലിറ്റിയും
 
-- **Strategy Pattern**: മാറ്റാവുന്ന ടൂൾ എക്സിക്യൂഷൻ തന്ത്രങ്ങൾ
-- **Command Pattern**: Undo/Redo സവിശേഷതയുള്ള ഏജന്റ് പ്രവർത്തനങ്ങൾ
-- **Observer Pattern**: ഇവന്റ്-ഡ്രിവൻ ഏജന്റ് ലൈഫ്സൈക്കിൾ മാനേജ്മെന്റ്
-- **Template Method**: സ്റ്റാൻഡേർഡൈസ്ഡ് ഏജന്റ് എക്സിക്യൂഷൻ വർക്ക്‌ഫ്ലോകൾ
+### 2. **ബിഹേവിയറൽ പാറ്റേണുകൾ**
+
+- **സ്ട്രാറ്റജി പാറ്റേൺ**: പരസ്പരം മാറ്റിസ്ഥാപിക്കാവുന്ന ടൂൾ നിർവഹണ തന്ത്രങ്ങൾ
+- **കമാൻഡ് പാറ്റേൺ**: അൺഡു/റീഡു സൗകര്യമുള്ള എൻക്യാപ്സുലേറ്റഡ് ഏജന്റ് പ്രവർത്തനങ്ങൾ
+- **ഒബ്സർവർ പാറ്റേൺ**: ഇവന്റ്-ഡ്രൈവൻ ഏജന്റ് ലൈഫ്‌സൈക്കിൾ മാനേജ്‌മെന്റ്
+- **ടെംപ്ലേറ്റ് മെത്തേഡ്**: സ്റ്റാൻഡേർഡ് ഏജന്റ് നിർവഹണ വർക്ക്ഫ്ലോകൾ
 
 ### 3. **സ്ട്രക്ചറൽ പാറ്റേണുകൾ**
 
-- **Adapter Pattern**: GitHub മോഡലുകൾ API സംയോജനം
-- **Decorator Pattern**: ഏജന്റ് ശേഷി വർദ്ധന
-- **Facade Pattern**: ലളിതമായ ഏജന്റ് ഇന്ററാക്ഷൻ ഇന്റർഫേസുകൾ
-- **Proxy Pattern**: പ്രകടനത്തിനായി ലേസി ലോഡിംഗ്, കാഷിംഗ്
+- **അഡാപ്റ്റർ പാറ്റേൺ**: Microsoft Foundry (Responses API) സംയോജന ലെയർ
+- **ഡെക്കറേറ്റർ പാറ്റേൺ**: ഏജന്റ് ശേഷി മെച്ചപ്പെടുത്തൽ
+- **ഫസാഡ് പാറ്റേൺ**: ലളിതമാക്കിയ ഏജന്റ് ഇടപെടൽ ഇന്റർഫേസുകൾ
+- **പ്രോക്സി പാറ്റേൺ**: പ്രകടനത്തിനായുള്ള ലേസി ലോഡിംഗും കാഷിംഗും
 
-## 📚 .NET ഡിസൈൻ പ്രിൻസിപ്പിളുകൾ
+## 📚 .NET ഡിസൈൻ തത്വങ്ങൾ
 
-### SOLID പ്രിൻസിപ്പിളുകൾ
+### SOLID തത്വങ്ങൾ
 
-- **Single Responsibility**: ഓരോ ഘടകത്തിനും ഒരു വ്യക്തമായ ഉദ്ദേശ്യം
-- **Open/Closed**: മാറ്റമില്ലാതെ വിപുലീകരിക്കാവുന്ന ഘടന
-- **Liskov Substitution**: ഇന്റർഫേസ്-അടിസ്ഥാനമാക്കിയുള്ള ടൂൾ നടപ്പാക്കലുകൾ
-- **Interface Segregation**: കേന്ദ്രീകൃത, ഏകീകൃത ഇന്റർഫേസുകൾ
-- **Dependency Inversion**: കൺക്രീഷനുകൾക്ക് പകരം അഭിസംബന്ധനകളിൽ ആശ്രയിക്കുക
+- **ഒറ്റ ഉത്തരവാദിത്തം**: ഓരോ ഘടകത്തിനും വ്യക്തമായ ഒരു ഉദ്ദേശ്യമുണ്ട്
+- **ഓപ്പൺ/ക്ലോസ്ഡ്**: മാറ്റങ്ങളില്ലാതെ വിപുലീകരിക്കാവുന്നത്
+- **ലിസ്കോവ് സബ്സ്റ്റിറ്റ്യൂഷൻ**: ഇന്റർഫേസ്-അധിഷ്ഠിത ടൂൾ നടപ്പാക്കലുകൾ
+- **ഇന്റർഫേസ് സെഗ്രിഗേഷൻ**: കേന്ദ്രീകൃതവും ഏകോപിതവുമായ ഇന്റർഫേസുകൾ
+- **ഡിപൻഡൻസി ഇൻവേർഷൻ**: കോൺക്രീഷനുകളെയല്ല, അബ്സ്ട്രാക്ഷനുകളെയാണ് ആശ്രയിക്കുക
 
 ### ക്ലീൻ ആർക്കിടെക്ചർ
 
-- **Domain Layer**: കോർ ഏജന്റ്, ടൂൾ അഭിസംബന്ധനകൾ
-- **Application Layer**: ഏജന്റ് ഓർക്കസ്ട്രേഷൻ, വർക്ക്‌ഫ്ലോകൾ
-- **Infrastructure Layer**: GitHub മോഡലുകൾ സംയോജനം, ബാഹ്യ സേവനങ്ങൾ
-- **Presentation Layer**: ഉപയോക്തൃ ഇന്ററാക്ഷൻ, പ്രതികരണ ഫോർമാറ്റിംഗ്
+- **ഡൊമെയ്ൻ ലെയർ**: പ്രധാന ഏജന്റ്, ടൂൾ അബ്സ്ട്രാക്ഷനുകൾ
+- **ആപ്ലിക്കേഷൻ ലെയർ**: ഏജന്റ് ഓർക്കസ്ട്രേഷനും വർക്ക്ഫ്ലോകളും
+- **ഇൻഫ്രാസ്ട്രക്ചർ ലെയർ**: Microsoft Foundry (Responses API) സംയോജനവും ബാഹ്യ സേവനങ്ങളും
+- **പ്രസന്റേഷൻ ലെയർ**: ഉപയോക്തൃ ഇടപെടലും പ്രതികരണ ഫോർമാറ്റിംഗും
 
 ## 🔒 എന്റർപ്രൈസ് പരിഗണനകൾ
 
 ### സുരക്ഷ
 
-- **Credential Management**: IConfiguration ഉപയോഗിച്ച് API കീ സുരക്ഷിതമായി കൈകാര്യം ചെയ്യുക
-- **Input Validation**: സ്ട്രോങ് ടൈപ്പിംഗ്, ഡാറ്റ അനോട്ടേഷൻ വാലിഡേഷൻ
-- **Output Sanitization**: സുരക്ഷിത പ്രതികരണ പ്രോസസ്സിംഗ്, ഫിൽറ്ററിംഗ്
-- **Audit Logging**: സമഗ്രമായ പ്രവർത്തന ട്രാക്കിംഗ്
+- **ക്രെഡൻഷ്യൽ മാനേജ്‌മെന്റ്**: IConfiguration ഉപയോഗിച്ചുള്ള സുരക്ഷിത API കീ കൈകാര്യം ചെയ്യൽ
+- **ഇൻപുട്ട് മൂല്യനിർണയം**: സ്ട്രോങ് ടൈപ്പിംഗും ഡാറ്റ അനോട്ടേഷൻ മൂല്യനിർണയവും
+- **ഔട്ട്‌പുട്ട് സാനിറ്റൈസേഷൻ**: സുരക്ഷിതമായ പ്രതികരണ പ്രോസസ്സിംഗും ഫിൽട്ടറിംഗും
+- **ഓഡിറ്റ് ലോഗിംഗ്**: സമഗ്രമായ പ്രവർത്തന ട്രാക്കിംഗ്
 
 ### പ്രകടനം
 
-- **Async Patterns**: ബ്ലോക്കിംഗ് ഇല്ലാത്ത I/O പ്രവർത്തനങ്ങൾ
-- **Connection Pooling**: കാര്യക്ഷമമായ HTTP ക്ലയന്റ് മാനേജ്മെന്റ്
-- **Caching**: പ്രകടനം മെച്ചപ്പെടുത്തുന്നതിനുള്ള പ്രതികരണ കാഷിംഗ്
-- **Resource Management**: ശരിയായ ഡിസ്പോസൽ, ക്ലീൻഅപ്പ് പാറ്റേണുകൾ
+- **Async പാറ്റേണുകൾ**: നോൺ-ബ്ലോക്കിംഗ് I/O പ്രവർത്തനങ്ങൾ
+- **കണക്ഷൻ പൂലിംഗ്**: കാര്യക്ഷമമായ HTTP ക്ലയന്റ് മാനേജ്‌മെന്റ്
+- **കാഷിംഗ്**: മെച്ചപ്പെട്ട പ്രകടനത്തിനായുള്ള പ്രതികരണ കാഷിംഗ്
+- **റിസോഴ്‌സ് മാനേജ്‌മെന്റ്**: ശരിയായ ഡിസ്പോസൽ, ക്ലീൻഅപ്പ് പാറ്റേണുകൾ
 
 ### സ്കെയിലബിലിറ്റി
 
-- **Thread Safety**: സമാന്തര ഏജന്റ് എക്സിക്യൂഷൻ പിന്തുണ
-- **Resource Pooling**: കാര്യക്ഷമമായ വിഭവ ഉപയോഗം
-- **Load Management**: റേറ്റ് ലിമിറ്റിംഗ്, ബാക്ക്‌പ്രഷർ കൈകാര്യം ചെയ്യൽ
-- **Monitoring**: പ്രകടന മെട്രിക്സ്, ഹെൽത്ത് ചെക്കുകൾ
+- **ത്രെഡ് സേഫ്റ്റി**: സമകാലിക ഏജന്റ് നിർവഹണ പിന്തുണ
+- **റിസോഴ്‌സ് പൂലിംഗ്**: കാര്യക്ഷമമായ റിസോഴ്‌സ് വിനിയോഗം
+- **ലോഡ് മാനേജ്‌മെന്റ്**: നിരക്ക് നിയന്ത്രണവും ബാക്ക്‌പ്രഷർ കൈകാര്യം ചെയ്യലും
+- **നിരീക്ഷണം**: പ്രകടന മെട്രിക്കുകളും ഹെൽത്ത് ചെക്കുകളും
 
-## 🚀 പ്രൊഡക്ഷൻ ഡിപ്ലോയ്‌മെന്റ്
+## 🚀 പ്രൊഡക്ഷൻ വിന്യാസം
 
-- **Configuration Management**: പരിസ്ഥിതി-നിർദ്ദിഷ്ട ക്രമീകരണങ്ങൾ
-- **Logging Strategy**: കോറലേഷൻ ID-കളുള്ള സ്ട്രക്ചർഡ് ലോഗിംഗ്
-- **Error Handling**: ഗ്ലോബൽ എക്സെപ്ഷൻ ഹാൻഡ്ലിംഗ്, ശരിയായ വീണ്ടെടുപ്പ്
-- **Monitoring**: ആപ്ലിക്കേഷൻ ഇൻസൈറ്റുകൾ, പ്രകടന കൗണ്ടറുകൾ
-- **Testing**: യൂണിറ്റ് ടെസ്റ്റുകൾ, ഇന്റഗ്രേഷൻ ടെസ്റ്റുകൾ, ലോഡ് ടെസ്റ്റിംഗ് പാറ്റേണുകൾ
+- **കോൺഫിഗറേഷൻ മാനേജ്‌മെന്റ്**: പരിസ്ഥിതിക്ക് അനുയോജ്യമായ ക്രമീകരണങ്ങൾ
+- **ലോഗിംഗ് തന്ത്രം**: കോറിലേഷൻ ID-കളോടുകൂടിയ ഘടനാപരമായ ലോഗിംഗ്
+- **പിശക് കൈകാര്യം ചെയ്യൽ**: ശരിയായ വീണ്ടെടുക്കലോടുകൂടിയ ആഗോള എക്സെപ്ഷൻ കൈകാര്യം ചെയ്യൽ
+- **നിരീക്ഷണം**: ആപ്ലിക്കേഷൻ ഇൻസൈറ്റുകളും പ്രകടന കൗണ്ടറുകളും
+- **ടെസ്റ്റിംഗ്**: യൂണിറ്റ് ടെസ്റ്റുകൾ, ഇന്റഗ്രേഷൻ ടെസ്റ്റുകൾ, ലോഡ് ടെസ്റ്റിംഗ് പാറ്റേണുകൾ
 
-.NET ഉപയോഗിച്ച് എന്റർപ്രൈസ്-ഗ്രേഡ് ബുദ്ധിമാനായ ഏജന്റുകൾ നിർമ്മിക്കാൻ തയ്യാറാണോ? ശക്തമായതും വിശ്വസനീയവുമായതും ഒന്നും ആർക്കിടെക്റ്റ് ചെയ്യാം! 🏢✨
+.NET ഉപയോഗിച്ച് എന്റർപ്രൈസ്-നിലവാരത്തിലുള്ള ബുദ്ധിമാനായ ഏജന്റുകൾ നിർമ്മിക്കാൻ തയ്യാറാണോ? കരുത്തുറ്റ എന്തെങ്കിലും നമുക്ക് രൂപകൽപ്പന ചെയ്യാം! 🏢✨
 
-## 🚀 ആരംഭിക്കുക
+## 🚀 ആരംഭിക്കാം
 
-### ആവശ്യമായവ
+ഈ സാമ്പിളിലെ ഏജന്റുകൾ പ്രോസസ്സിനുള്ളിൽ പ്രവർത്തിക്കുന്നു. മോഡൽ ഇൻഫറൻസിനായി അവ പ്രോജക്റ്റ് Responses API-യെ വിളിക്കുന്നു; Foundry-യിൽ രജിസ്റ്റർ ചെയ്ത ഏജന്റ് പതിപ്പുകളല്ല അവ. പിൻ ചെയ്ത SDK പാക്കേജുകൾ ചില Responses, ടൂൾ തരങ്ങളെ പരീക്ഷണാത്മകമായി അടയാളപ്പെടുത്തുന്നു; ഉദാഹരണങ്ങൾ ആ ഡയഗ്നോസ്റ്റിക്സിനായി വ്യക്തമായി അനുമതി നൽകുന്നു.
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) അല്ലെങ്കിൽ അതിനുമുകളിൽ
-- [GitHub മോഡലുകൾ API ആക്സസ് ടോക്കൺ](https://docs.github.com/github-models/github-models-at-scale/using-your-own-api-keys-in-github-models)
+### മുൻവ്യവസ്ഥകൾ
 
-### ആവശ്യമായ പരിസ്ഥിതി വേരിയബിളുകൾ
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) അല്ലെങ്കിൽ അതിനുശേഷമുള്ള പതിപ്പ്
+- Microsoft Foundry പ്രോജക്റ്റും Responses-ശേഷിയുള്ള മോഡൽ വിന്യാസവുമുള്ള ഒരു [Azure സബ്സ്ക്രിപ്ഷൻ](https://azure.microsoft.com/free/)
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — `az login` ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യുക
+
+### ആവശ്യമായ എൻവയോൺമെന്റ് വേരിയബിളുകൾ
 
 ```bash
 # zsh/bash
-export GH_TOKEN=<your_github_token>
-export GH_ENDPOINT=https://models.github.ai/inference
-export GH_MODEL_ID=openai/gpt-5-mini
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ```powershell
-# പവർഷെൽ
-$env:GH_TOKEN = "<your_github_token>"
-$env:GH_ENDPOINT = "https://models.github.ai/inference"
-$env:GH_MODEL_ID = "openai/gpt-5-mini"
+# PowerShell
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ### സാമ്പിൾ കോഡ്
@@ -157,140 +163,11 @@ chmod +x ./03-dotnet-agent-framework.cs
 dotnet run ./03-dotnet-agent-framework.cs
 ```
 
-സമ്പൂർണ്ണ കോഡിനായി [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) കാണുക.
-
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-
-using System.ClientModel;
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using OpenAI;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Extract configuration from environment variables
-// Retrieve the GitHub Models API endpoint, defaults to https://models.github.ai/inference if not specified
-// Retrieve the model ID, defaults to openai/gpt-5-mini if not specified
-// Retrieve the GitHub token for authentication, throws exception if not specified
-var github_endpoint = Environment.GetEnvironmentVariable("GH_ENDPOINT") ?? "https://models.github.ai/inference";
-var github_model_id = Environment.GetEnvironmentVariable("GH_MODEL_ID") ?? "openai/gpt-5-mini";
-var github_token = Environment.GetEnvironmentVariable("GH_TOKEN") ?? throw new InvalidOperationException("GH_TOKEN is not set.");
-
-// Configure OpenAI Client Options
-// Create configuration options to point to GitHub Models endpoint
-// This redirects OpenAI client calls to GitHub's model inference service
-var openAIOptions = new OpenAIClientOptions()
-{
-    Endpoint = new Uri(github_endpoint)
-};
-
-// Initialize OpenAI Client with GitHub Models Configuration
-// Create OpenAI client using GitHub token for authentication
-// Configure it to use GitHub Models endpoint instead of OpenAI directly
-var openAIClient = new OpenAIClient(new ApiKeyCredential(github_token), openAIOptions);
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Initialize complete agent pipeline: OpenAI client → Chat client → AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = openAIClient
-    .GetChatClient(github_model_id)
-    .CreateAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Thread for Context Management
-// Initialize a new conversation thread to maintain context across multiple interactions
-// Threads enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-AgentThread thread = agent.GetNewThread();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the thread parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation threads and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
+പൂർണ്ണമായ കോഡിനായി [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) കാണുക.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**അസത്യവാദം**:  
-ഈ രേഖ AI വിവർത്തന സേവനമായ [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് വിവർത്തനം ചെയ്തതാണ്. കൃത്യതയ്ക്കായി ഞങ്ങൾ ശ്രമിക്കുന്നുവെങ്കിലും, ഓട്ടോമേറ്റഡ് വിവർത്തനങ്ങളിൽ പിശകുകൾ അല്ലെങ്കിൽ തെറ്റായ വിവരങ്ങൾ ഉണ്ടാകാൻ സാധ്യതയുണ്ട്. അതിന്റെ സ്വാഭാവിക ഭാഷയിലുള്ള മൗലിക രേഖയാണ് വിശ്വസനീയമായ ഉറവിടമായി കണക്കാക്കേണ്ടത്. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ വിവർത്തനം ശുപാർശ ചെയ്യുന്നു. ഈ വിവർത്തനം ഉപയോഗിക്കുന്നതിൽ നിന്നുണ്ടാകുന്ന തെറ്റിദ്ധാരണകൾക്കോ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കോ ഞങ്ങൾ ഉത്തരവാദികളല്ല.
+**അറിയിപ്പ്**:
+ഈ രേഖ AI പരിഭാഷാ സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് പരിഭാഷപ്പെടുത്തിയതാണ്. ഞങ്ങൾ കൃത്യതയ്ക്കായി ശ്രമിക്കുന്നുവെങ്കിലും, ഓട്ടോമേറ്റഡ് പരിഭാഷകളിൽ പിഴവുകൾ അല്ലെങ്കിൽ തെറ്റായ വിവരങ്ങൾ ഉണ്ടാകാൻ സാധ്യതയുണ്ട്. അതിന്റെ സ്വാഭാവിക ഭാഷയിലുള്ള അസൽ രേഖയാണ് പ്രാമാണികമായ ഉറവിടമായി പരിഗണിക്കേണ്ടത്. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ പരിഭാഷ ശുപാർശ ചെയ്യുന്നു. ഈ പരിഭാഷ ഉപയോഗിച്ച് ഉണ്ടാകുന്ന തെറ്റിദ്ധാരണകൾ അല്ലെങ്കിൽ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കായി ഞങ്ങൾ ഉത്തരവാദികളല്ല.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

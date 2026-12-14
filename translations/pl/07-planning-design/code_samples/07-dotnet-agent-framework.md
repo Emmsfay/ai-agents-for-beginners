@@ -1,33 +1,37 @@
-# 🎯 Planowanie i wzorce projektowe z modelami GitHub (.NET)
+# 🎯 Wzorce planowania i projektowania z Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Cele nauki
 
-Ten notebook przedstawia wzorce planowania i projektowania na poziomie korporacyjnym, które umożliwiają tworzenie inteligentnych agentów przy użyciu Microsoft Agent Framework w .NET z modelami GitHub. Nauczysz się tworzyć agentów, którzy potrafią rozkładać złożone problemy, planować rozwiązania wieloetapowe i realizować zaawansowane przepływy pracy z wykorzystaniem funkcji korporacyjnych .NET.
+Ten notatnik przedstawia wzorce planowania i projektowania klasy korporacyjnej, służące do tworzenia inteligentnych agentów przy użyciu Microsoft Agent Framework w .NET z Microsoft Foundry (Responses API). Nauczysz się tworzyć agentów, którzy potrafią rozkładać złożone problemy na części, planować rozwiązania wieloetapowe i realizować zaawansowane przepływy pracy z wykorzystaniem funkcji korporacyjnych .NET.
 
 ## ⚙️ Wymagania wstępne i konfiguracja
 
+Agenci w tym przykładzie działają w ramach procesu. Wywołują projektowe Responses API w celu uzyskania wyników modelu; nie są zarejestrowanymi wersjami agentów w Foundry. Przypięte pakiety SDK oznaczają niektóre typy Responses i narzędzi jako eksperymentalne; przykłady jawnie włączają obsługę tych diagnostyk.
+
 **Środowisko programistyczne:**
-- .NET 9.0 SDK lub nowszy
-- Visual Studio 2022 lub VS Code z rozszerzeniem C#
-- Dostęp do API modeli GitHub
+- .NET 10 SDK lub nowszy
+- Visual Studio z obsługą .NET 10 lub VS Code z rozszerzeniem C#
+- Subskrypcja platformy Azure z projektem Microsoft Foundry i wdrożeniem modelu obsługującym Responses
+- Interfejs wiersza polecenia platformy Azure — zaloguj się za pomocą `az login`
 
 **Wymagane zależności:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="9.9.0" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="9.9.0-preview.1.25458.4" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
 **Konfiguracja środowiska (plik .env):**
 ```env
-GITHUB_TOKEN=your_github_personal_access_token
-GITHUB_ENDPOINT=https://models.inference.ai.azure.com
-GITHUB_MODEL_ID=gpt-4o-mini
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
 ## Uruchamianie kodu
 
-Ta lekcja zawiera implementację aplikacji .NET w jednym pliku. Aby ją uruchomić:
+Ta lekcja zawiera implementację .NET Single File App. Aby ją uruchomić:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -37,7 +41,7 @@ chmod +x 07-dotnet-agent-framework.cs
 ./07-dotnet-agent-framework.cs
 ```
 
-Lub użyj polecenia dotnet run:
+Możesz też użyć polecenia dotnet run:
 
 ```bash
 dotnet run 07-dotnet-agent-framework.cs
@@ -45,17 +49,17 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## Implementacja kodu
 
-Kompletna implementacja znajduje się w pliku `07-dotnet-agent-framework.cs`, który demonstruje:
+Pełna implementacja jest dostępna w `07-dotnet-agent-framework.cs` i przedstawia:
 
-- Ładowanie konfiguracji środowiska za pomocą DotNetEnv
-- Konfigurowanie klienta OpenAI dla modeli GitHub
-- Definiowanie ustrukturyzowanych modeli danych (Plan i TravelPlan) z serializacją JSON
-- Tworzenie agenta AI z ustrukturyzowanym wyjściem przy użyciu schematu JSON
-- Wykonywanie zapytań planistycznych z odpowiedziami typu bezpiecznego
+- Wczytywanie konfiguracji środowiska za pomocą DotNetEnv
+- Konfigurowanie klienta Microsoft Foundry i tworzenie agenta AI za pomocą `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
+- Definiowanie modeli danych o określonej strukturze (Plan i TravelPlan) z serializacją JSON
+- Tworzenie agenta AI z ustrukturyzowanym wynikiem przy użyciu schematu JSON
+- Wykonywanie żądań planowania z odpowiedziami bezpiecznymi pod względem typów
 
 ## Kluczowe pojęcia
 
-### Ustrukturyzowane planowanie z modelami typu bezpiecznego
+### Planowanie ze strukturalnie określonymi modelami typów
 
 Agent używa klas C# do definiowania struktury wyników planowania:
 
@@ -81,15 +85,20 @@ public class TravelPlan
 
 ### Schemat JSON dla ustrukturyzowanych wyników
 
-Agent jest skonfigurowany do zwracania odpowiedzi zgodnych ze schematem TravelPlan:
+Agent jest skonfigurowany tak, aby zwracać odpowiedzi zgodne ze schematem TravelPlan:
 
 ```csharp
-ChatClientAgentOptions agentOptions = new(name: AGENT_NAME, instructions: AGENT_INSTRUCTIONS)
+ChatClientAgentOptions agentOptions = new()
 {
+    Name = AGENT_NAME,
     ChatOptions = new()
     {
+        Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
-            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
+            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan), inferenceOptions: new()
+            {
+                TransformOptions = new() { DisallowAdditionalProperties = true, RequireAllProperties = true }
+            }),
             schemaName: "TravelPlan",
             schemaDescription: "Travel Plan with main_task and subtasks")
     }
@@ -98,20 +107,22 @@ ChatClientAgentOptions agentOptions = new(name: AGENT_NAME, instructions: AGENT_
 
 ### Instrukcje dla agenta planującego
 
-Agent działa jako koordynator, delegując zadania wyspecjalizowanym sub-agentom:
+Planista otrzymuje instrukcje dotyczące kierowania zadań za pośrednictwem `ChatOptions.Instructions` i używa ich do przydzielania podzadań agentom wymienionym poniżej.
 
-- FlightBooking: Rezerwacja lotów i dostarczanie informacji o lotach
-- HotelBooking: Rezerwacja hoteli i dostarczanie informacji o hotelach
-- CarRental: Rezerwacja samochodów i dostarczanie informacji o wynajmie samochodów
-- ActivitiesBooking: Rezerwacja aktywności i dostarczanie informacji o aktywnościach
-- DestinationInfo: Dostarczanie informacji o destynacjach
-- DefaultAgent: Obsługa ogólnych zapytań
+- FlightBooking: rezerwowanie lotów i przekazywanie informacji o lotach
+- HotelBooking: rezerwowanie hoteli i przekazywanie informacji o hotelach
+- CarRental: rezerwowanie samochodów i przekazywanie informacji o wynajmie samochodów
+- ActivitiesBooking: rezerwowanie atrakcji i przekazywanie informacji o atrakcjach
+- DestinationInfo: przekazywanie informacji o miejscach docelowych
+- DefaultAgent: obsługa ogólnych żądań
 
 ## Oczekiwany wynik
 
-Po uruchomieniu agenta z zapytaniem dotyczącym planowania podróży, przeanalizuje on zapytanie i wygeneruje ustrukturyzowany plan z odpowiednimi przypisaniami zadań do wyspecjalizowanych agentów, sformatowany jako JSON zgodny ze schematem TravelPlan.
+Po uruchomieniu agenta z żądaniem zaplanowania podróży przeanalizuje on żądanie i wygeneruje ustrukturyzowany plan z odpowiednimi przydziałami zadań wyspecjalizowanym agentom, sformatowany jako JSON zgodny ze schematem TravelPlan.
 
 ---
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż staramy się zapewnić dokładność, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji krytycznych zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

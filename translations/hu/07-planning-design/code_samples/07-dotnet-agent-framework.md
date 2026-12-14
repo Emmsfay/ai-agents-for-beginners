@@ -1,33 +1,37 @@
-# 🎯 Tervezés és tervezési minták GitHub Modellek (.NET) használatával
+# 🎯 Tervezés és tervezési minták a Microsoft Foundryval (Responses API) (.NET)
 
 ## 📋 Tanulási célok
 
-Ez a jegyzetfüzet bemutatja a vállalati szintű tervezési és tervezési mintákat intelligens ügynökök létrehozásához a Microsoft Agent Framework segítségével .NET-ben, GitHub Modellek használatával. Megtanulhatod, hogyan hozz létre ügynököket, amelyek képesek összetett problémák lebontására, többlépcsős megoldások tervezésére és kifinomult munkafolyamatok végrehajtására a .NET vállalati funkcióival.
+Ez a jegyzetfüzet bemutatja, hogyan hozhatók létre vállalati szintű tervezési és tervezésiminta-megoldások intelligens ügynökök készítéséhez a Microsoft Agent Framework és a .NET használatával, Microsoft Foundry-környezetben (Responses API). Megtanulhat olyan ügynököket létrehozni, amelyek képesek összetett problémákat részekre bontani, többlépéses megoldásokat megtervezni, és kifinomult munkafolyamatokat végrehajtani a .NET vállalati funkcióival.
 
 ## ⚙️ Előfeltételek és beállítás
 
-**Fejlesztési környezet:**
-- .NET 9.0 SDK vagy újabb
-- Visual Studio 2022 vagy VS Code C# kiterjesztéssel
-- GitHub Models API hozzáférés
+A mintában szereplő ügynökök a folyamaton belül futnak. A modellkövetkeztetéshez a projekt Responses API-ját hívják; nem a Foundryban regisztrált ügynökverziók. A rögzített SDK-csomagok egyes Responses- és eszköztípusokat kísérletinek jelölnek; a példák kifejezetten engedélyezik ezeket a diagnosztikai jelzéseket.
+
+**Fejlesztői környezet:**
+- .NET 10 SDK vagy újabb
+- Visual Studio .NET 10-támogatással vagy VS Code C# bővítmény
+- Azure-előfizetés Microsoft Foundry-projekttel és Responses-kompatibilis modelltelepítéssel
+- Az Azure CLI — jelentkezzen be a következővel: `az login`
 
 **Szükséges függőségek:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="9.9.0" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="9.9.0-preview.1.25458.4" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Környezet konfiguráció (.env fájl):**
+**Környezeti konfiguráció (.env fájl):**
 ```env
-GITHUB_TOKEN=your_github_personal_access_token
-GITHUB_ENDPOINT=https://models.inference.ai.azure.com
-GITHUB_MODEL_ID=gpt-4o-mini
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
 ## A kód futtatása
 
-Ez a lecke egy .NET Egyszeri Fájl Alkalmazás implementációt tartalmaz. A futtatáshoz:
+Ez a lecke egy .NET Single File App-megvalósítást tartalmaz. A futtatásához:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -37,27 +41,27 @@ chmod +x 07-dotnet-agent-framework.cs
 ./07-dotnet-agent-framework.cs
 ```
 
-Vagy használd a dotnet run parancsot:
+Vagy használja a dotnet run parancsot:
 
 ```bash
 dotnet run 07-dotnet-agent-framework.cs
 ```
 
-## Kód implementáció
+## Kódmegvalósítás
 
-A teljes implementáció elérhető a `07-dotnet-agent-framework.cs` fájlban, amely bemutatja:
+A teljes megvalósítás itt található: `07-dotnet-agent-framework.cs`, amely a következőket mutatja be:
 
-- Környezet konfiguráció betöltése DotNetEnv segítségével
-- OpenAI kliens konfigurálása GitHub Modellekhez
-- Strukturált adatmodellek (Plan és TravelPlan) definiálása JSON sorosítással
-- AI ügynök létrehozása strukturált kimenettel JSON séma használatával
+- Környezeti konfiguráció betöltése a DotNetEnv használatával
+- A Microsoft Foundry-ügyfél konfigurálása és AI-ügynök létrehozása a következő használatával: `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
+- Strukturált adatmodellek meghatározása (Plan és TravelPlan) JSON-szerializálással
+- Strukturált kimenetű AI-ügynök létrehozása JSON-séma használatával
 - Tervezési kérések végrehajtása típusbiztos válaszokkal
 
-## Kulcsfogalmak
+## Alapfogalmak
 
 ### Strukturált tervezés típusbiztos modellekkel
 
-Az ügynök C# osztályokat használ a tervezési kimenetek struktúrájának meghatározására:
+Az ügynök a C# osztályokat használja a tervezési kimenetek szerkezetének meghatározására:
 
 ```csharp
 public class Plan
@@ -79,39 +83,46 @@ public class TravelPlan
 }
 ```
 
-### JSON séma strukturált kimenetekhez
+### JSON-séma strukturált kimenetekhez
 
-Az ügynök úgy van konfigurálva, hogy a TravelPlan séma szerinti válaszokat adjon vissza:
+Az ügynök úgy van konfigurálva, hogy a TravelPlan sémának megfelelő válaszokat adjon vissza:
 
 ```csharp
-ChatClientAgentOptions agentOptions = new(name: AGENT_NAME, instructions: AGENT_INSTRUCTIONS)
+ChatClientAgentOptions agentOptions = new()
 {
+    Name = AGENT_NAME,
     ChatOptions = new()
     {
+        Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
-            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
+            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan), inferenceOptions: new()
+            {
+                TransformOptions = new() { DisallowAdditionalProperties = true, RequireAllProperties = true }
+            }),
             schemaName: "TravelPlan",
             schemaDescription: "Travel Plan with main_task and subtasks")
     }
 };
 ```
 
-### Tervezési ügynök utasításai
+### A tervezőügynök utasításai
 
-Az ügynök koordinátorként működik, feladatokat delegálva specializált alügynököknek:
+A tervező az útválasztási utasításait a következőn keresztül kapja: `ChatOptions.Instructions` és ezek alapján osztja ki a részfeladatokat az alább felsorolt ügynököknek.
 
-- FlightBooking: Repülőjegyek foglalására és repülési információk biztosítására
-- HotelBooking: Szállodák foglalására és szállodai információk biztosítására
-- CarRental: Autók foglalására és autóbérlési információk biztosítására
-- ActivitiesBooking: Programok foglalására és programinformációk biztosítására
-- DestinationInfo: Úti célokkal kapcsolatos információk biztosítására
-- DefaultAgent: Általános kérések kezelésére
+- FlightBooking: Repülőjegyek foglalása és a repülőjáratokkal kapcsolatos információk megadása
+- HotelBooking: Szállodák foglalása és a szállodákkal kapcsolatos információk megadása
+- CarRental: Autók foglalása és az autóbérléssel kapcsolatos információk megadása
+- ActivitiesBooking: Programok foglalása és a programokkal kapcsolatos információk megadása
+- DestinationInfo: Információk nyújtása az úti célokról
+- DefaultAgent: Általános kérések kezelése
 
 ## Várható kimenet
 
-Amikor az ügynököt egy utazási tervezési kéréssel futtatod, elemezni fogja a kérést, és strukturált tervet generál megfelelő feladatkiosztásokkal a specializált ügynökök számára, JSON formátumban, amely megfelel a TravelPlan sémának.
+Ha az ügynököt egy utazástervezési kéréssel futtatja, elemzi a kérést, majd strukturált tervet készít, amely a feladatokat a megfelelő specializált ügynökökhöz rendeli, és a TravelPlan sémának megfelelő JSON-formátumban adja vissza.
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az [Co-op Translator](https://github.com/Azure/co-op-translator) AI fordítási szolgáltatás segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Fontos információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

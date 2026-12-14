@@ -5,6 +5,8 @@
 
 ## Introduction
 
+The [Python notebook](./code_samples/09-python-agent-framework.ipynb) runs in a Foundry project using your CLI sign-in. Follow the [course setup](../00-course-setup/README.md#verify-your-setup); the API key shown in a separate example below is not required for the notebook.
+
 Welcome to the lesson on metacognition in AI agents! This chapter is designed for beginners who are curious about how AI agents can think about their own thinking processes. By the end of this lesson, you'll understand key concepts and be equipped with practical examples to apply metacognition in AI agent design.
 
 ## Learning Goals
@@ -223,7 +225,7 @@ class Travel_Agent:
         self.experience_data.append(feedback)
         self.user_preferences = adjust_preferences(self.user_preferences, feedback)
 
-# Example usage within a booking request
+# Example usage within a booing request
 travel_agent = Travel_Agent()
 preferences = {
     "destination": "Paris",
@@ -400,6 +402,7 @@ print("Updated Itinerary:", new_itinerary)
 ```
 
 ### Pre-emptive Context Load
+
 Pre-emptive Context Load involves loading relevant context or background information into the model before processing a query. This means the model has access to this information from the start, which can help it generate more informed responses without needing to retrieve additional data during the process.
 
 Here's a simplified example of how a pre-emptive context load might look for a travel agent application in Python:
@@ -903,7 +906,6 @@ Let's take Travel Agent as an example to see how searching with intent can be im
 
 3. **Context Awareness**
 
-
    ```python
    def analyze_context(query, user_history):
        # Combine current query with user history to understand context
@@ -1091,7 +1093,7 @@ In this example, we'll design a code generating agent, Travel Agent, to assist u
 
    ```python
    def adjust_based_on_feedback(feedback, preferences):
-       # Ajustar preferencias según la retroalimentación del usuario
+       # Adjust preferences based on user feedback
        if "liked" in feedback:
            preferences["favorites"] = feedback["liked"]
        if "disliked" in feedback:
@@ -1101,7 +1103,7 @@ In this example, we'll design a code generating agent, Travel Agent, to assist u
    feedback = {"liked": ["Louvre Museum"], "disliked": ["Eiffel Tower (too crowded)"]}
    updated_preferences = adjust_based_on_feedback(feedback, preferences)
    
-   # Regenerar y ejecutar el código con las preferencias actualizadas
+   # Regenerate and execute code with updated preferences
    updated_flight_code = generate_code_to_fetch_data(updated_preferences)
    updated_hotel_code = generate_code_to_fetch_hotels(updated_preferences)
    
@@ -1423,7 +1425,7 @@ Metacognition is a powerful tool that can significantly enhance the capabilities
 
 ### Got More Questions about the Metacognition Design Pattern?
 
-Join the [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) to meet with other learners, attend office hours and get your AI Agents questions answered.
+Join the [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) to meet with other learners, attend office hours and get your AI Agents questions answered.
 
 ## Previous Lesson
 
@@ -1437,5 +1439,5 @@ Join the [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) to meet w
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Disclaimer**:
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please note that automated translations may contain errors or inaccuracies. The original document in its original language should be regarded as the authoritative source. For critical information, professional human translation is recommended. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

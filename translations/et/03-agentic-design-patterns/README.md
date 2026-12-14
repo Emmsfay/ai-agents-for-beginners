@@ -1,118 +1,120 @@
-[![Kuidas kujundada häid tehisintellekti agente](../../../translated_images/et/lesson-3-thumbnail.1092dd7a8f1074a5.webp)](https://youtu.be/m9lM8qqoOEA?si=4KimounNKvArQQ0K)
+[![Kuidas kujundada häid AI-agente](../../../translated_images/et/lesson-3-thumbnail.1092dd7a8f1074a5.webp)](https://youtu.be/m9lM8qqoOEA?si=4KimounNKvArQQ0K)
 
 > _(Klõpsa ülaloleval pildil, et vaadata selle õppetunni videot)_
-# Tehisintellekti agentide kujundamise põhimõtted
+# AI-agentide disainipõhimõtted
 
 ## Sissejuhatus
 
-On palju viise, kuidas mõelda AI agentsete süsteemide loomisele. Arvestades, et ebamäärasus on Generatiivse AI disaini puhul omadus, mitte viga, on inseneridel mõnikord raske aru saada, kust üldse alustada. Oleme loonud inimkeskse kasutajakogemuse (UX) disainipõhimõtete kogumi, mis võimaldab arendajatel ehitada kliendikeskseid agentseid süsteeme, et lahendada oma ärivajadusi. Need disainipõhimõtted ei ole käsitletav arhitektuur, vaid pigem lähtepunkt meeskondadele, kes määratlevad ja arendavad agentide kasutajakogemusi.
+AI-agentide süsteemide loomisest saab mõelda mitmel viisil. Kuna mitmetähenduslikkus on generatiivse tehisintellekti disainis omadus, mitte viga, on inseneridel mõnikord raske otsustada, kust üldse alustada. Oleme loonud inimkesksed UX-disainipõhimõtted, mis aitavad arendajatel luua kliendikeskseid agentseid süsteeme ärivajaduste lahendamiseks. Need disainipõhimõtted ei ole ettekirjutav arhitektuur, vaid lähtepunkt meeskondadele, kes määratlevad ja loovad agendikogemusi.
 
 Üldiselt peaksid agendid:
 
-- Laiendama ja suurendama inimvõimeid (ajurünnak, probleemide lahendamine, automatiseerimine jne)
-- Täitma teadmiste lüngad (aidates kiiresti teadmiste valdkondades orienteeruda, tõlkida jne)
-- Toetama ja hõlbustama koostööd viisil, mida me isiklikult eelistame teistega töötades
-- Tegema meist parema versiooni iseendast (nt elu- või ülesandetreener, aidates meil õppida emotsionaalset reguleerimist ja teadveloleku oskusi, vastupidavust arendada jne)
+- Laiendama ja võimendama inimeste võimeid (ajurünnakud, probleemide lahendamine, automatiseerimine jne)
+- Täitma teadmislünki (aitama mul end teadmiste valdkondadega kurssi viia, tõlkima jne)
+- Hõlbustama ja toetama koostööd viisil, kuidas me üksikisikutena eelistame teistega töötada
+- Muutma meid iseenda paremaks versiooniks (nt elutreener/ülesannete juht, aidates meil õppida emotsioonide reguleerimise ja teadveloleku oskusi, kasvatada vastupidavust jne)
 
-## Selle õppetunni sisu
+## Mida see õppetund käsitleb
 
-- Mis on agentide kujundamise põhimõtted
-- Millised on mõned juhised nende põhimõtete rakendamiseks
-- Millised on mõned näited põhimõtete kasutamisest
+- Mis on agentide disainipõhimõtted
+- Milliseid suuniseid nende disainipõhimõtete rakendamisel järgida
+- Millised on disainipõhimõtete kasutamise näited
 
 ## Õpieesmärgid
 
-Pärast selle õppetunni lõpetamist suudate:
+Pärast selle õppetunni läbimist oskad:
 
-1. Selgitada, mis on agentsete disainipõhimõtete tähendus
-2. Selgitada juhiseid agentsete disainipõhimõtete kasutamiseks
-3. Mõista, kuidas ehitada agenti, kasutades neid põhimõtteid
+1. Selgitada, mis on agentide disainipõhimõtted
+2. Selgitada agentide disainipõhimõtete kasutamise suuniseid
+3. Mõista, kuidas luua agenti agentide disainipõhimõtteid kasutades
 
-## Agentsete disainipõhimõtete kirjeldus
+## Agentide disainipõhimõtted
 
-![Agentsete disainipõhimõtete pilt](../../../translated_images/et/agentic-design-principles.1cfdf8b6d3cc73c2.webp)
+![Agentide disainipõhimõtted](../../../translated_images/et/agentic-design-principles.1cfdf8b6d3cc73c2.webp)
 
 ### Agent (ruum)
 
-See on keskkond, kus agent tegutseb. Need põhimõtted juhivad, kuidas disainida agente füüsilistes ja digitaalsetes maailmades osalemiseks.
+See on keskkond, kus agent tegutseb. Need põhimõtted juhivad seda, kuidas kujundame agente füüsilises ja digitaalses maailmas tegutsemiseks.
 
-- **Ühendamine, mitte kokkuvarisemine** – aidata inimestel ühendada teisi inimesi, sündmusi ja teostatavat teadmist koostöö ja sidumise võimaldamiseks.
+- **Ühendamine, mitte eraldamine** – aita ühendada inimesi teiste inimeste, sündmuste ja rakendatavate teadmistega, et võimaldada koostööd ja suhtlust.
 - Agendid aitavad ühendada sündmusi, teadmisi ja inimesi.
-- Agendid toovad inimesed üksteisele lähemale. Need ei ole loodud inimesi asendama ega alandama.
-- **Lihtsalt ligipääsetav, ent mõnikord nähtamatu** – agent tegutseb suuresti taustal ja tõukab meid vaid siis, kui see on asjakohane ja sobiv.
-  - Agent on hõlpsasti leitav ja kättesaadav volitatud kasutajatele igal seadmel või platvormil.
+- Agendid toovad inimesi üksteisele lähemale. Need ei ole loodud inimesi asendama ega halvustama.
+- **Kergesti ligipääsetav, kuid aeg-ajalt nähtamatu** – agent tegutseb suures osas taustal ja annab endast märku vaid siis, kui see on asjakohane ja sobiv.
+  - Agent on volitatud kasutajatele hõlpsasti leitav ja ligipääsetav igas seadmes või platvormil.
   - Agent toetab multimodaalseid sisendeid ja väljundeid (heli, hääl, tekst jne).
-  - Agent suudab sujuvalt liikuda esi- ja tagaplaani vahel; olles proaktiivne või reaktiivne vastavalt kasutaja vajaduste tajumisele.
-  - Agent võib töötada nähtamatus vormis, kuid selle taustaprotsess ja koostöö teiste agentidega on kasutajale läbipaistev ja kontrollitav.
+  - Agent saab sujuvalt liikuda esiplaani ja tausta vahel ning ennetava ja reageeriva tööviisi vahel, lähtudes kasutaja vajaduste tajumisest.
+  - Agent võib tegutseda nähtamatul kujul, kuid selle taustal toimuv protsess ja koostöö teiste agentidega on kasutajale läbipaistev ja juhitav.
 
 ### Agent (aeg)
 
-Nii agent tegutseb aja jooksul. Need põhimõtted juhivad agentide kujundamist mineviku, oleviku ja tuleviku suhtlemisel.
+See kirjeldab, kuidas agent aja jooksul tegutseb. Need põhimõtted juhivad seda, kuidas kujundame agente minevikus, olevikus ja tulevikus toimuvaga suhtlemiseks.
 
-- **Minevik**: ajalugu kajastav, kaasates nii olekut kui konteksti.
-  - Agent pakub asjakohasemaid tulemusi, analüüsides rikkalikumalt ajaloolisi andmeid, mitte ainult sündmusi, inimesi või olukordi.
-  - Agent loob seoseid minevikusündmuste vahel ja peegeldab mälu aktiivselt, et suhelda praeguste olukordadega.
-- **Olevik**: rohkem ergutamist kui lihtsalt teavitamist.
-  - Agent kehastab kõikehõlmavat lähenemist inimeste suhtlemisel. Kui mingi sündmus toimub, läheb agent kaugemale staatilisest teavitamisest või muust formaalsusest. Agent võib lihtsustada protsesse või dünaamiliselt genereerida vihjeid kasutaja tähelepanu suunamiseks õigel hetkel.
-  - Agent edastab teavet kontekstuaalse keskkonna, sotsiaalsete ja kultuuriliste muutuste põhjal ning kohandatult kasutaja kavatsusega.
-  - Agentse suhtlus võib olla järkjärguline, keerukamaks arenev, et pikaajaliselt kasutajaid võimestada.
+- **Minevik**: ajaloo üle mõtisklemine, hõlmates nii olekut kui ka konteksti.
+  - Agent pakub asjakohasemaid tulemusi, analüüsides põhjalikumaid ajaloolisi andmeid, mis hõlmavad lisaks sündmusele ka inimesi või olekuid.
+  - Agent loob seoseid varasemate sündmustega ja kasutab aktiivselt mälu, et suhestuda praeguste olukordadega.
+- **Praegu**: teavitamise asemel märguannete andmine.
+  - Agent kasutab inimestega suhtlemisel terviklikku lähenemist. Kui midagi juhtub, läheb agent kaugemale staatilisest teavitusest või muust formaalsest teavitamisviisist. Agent saab lihtsustada töövooge või luua dünaamiliselt vihjeid, et suunata kasutaja tähelepanu õigel hetkel.
+  - Agent edastab teavet konteksti, sotsiaalsete ja kultuuriliste muutuste põhjal ning kohandab selle kasutaja kavatsustega.
+  - Agendiga suhtlemine võib toimuda järk-järgult, arenedes ja muutudes keerukamaks, et toetada kasutajaid pikemas perspektiivis.
 - **Tulevik**: kohanemine ja arenemine.
-  - Agent kohandub erinevate seadmete, platvormide ja modaliteetidega.
-  - Agent kohandub kasutaja käitumise, ligipääsetavuse vajaduste järgi ning on vabalt kohandatav.
-  - Agent vormitakse ja see areneb pideva kasutajaga suhtlemise kaudu.
+  - Agent kohandub erinevate seadmete, platvormide ja modaalsustega.
+  - Agent kohandub kasutaja käitumise ja juurdepääsetavuse vajadustega ning on vabalt kohandatav.
+  - Agent kujuneb pideva kasutajasuhtluse mõjul ja areneb selle kaudu.
 
 ### Agent (tuum)
 
-Need on agentide disaini tuuma olulised elemendid.
+Need on agendi disaini põhielemendid.
 
-- **Aktsepteeri ebakindlust, kuid loo usaldus**.
-  - Agentide puhul on teatav ebakindlustase oodatud. Ebakindlus on agentide disaini oluline osa.
-  - Usaldus ja läbipaistvus on agentdisaini alustalad.
-  - Inimesed kontrollivad, millal agent on sisse- või väljalülitatud, ja agentide olek on alati selgelt nähtav.
+- **Leppige ebakindlusega, kuid looge usaldus**.
+  - Teatud määral ebakindlus agentide puhul on ootuspärane. Ebakindlus on agendi disaini oluline element.
+  - Usaldus ja läbipaistvus on agendi disaini alustalad.
+  - Inimesed kontrollivad, millal agent on sisse või välja lülitatud, ning agendi olek on alati selgelt nähtaval.
 
-## Juhised nende põhimõtete rakendamiseks
+## Nende põhimõtete rakendamise suunised
 
-Nende disainipõhimõtete kasutamisel järgi järgmisi juhiseid:
+Eeltoodud disainipõhimõtete kasutamisel järgi järgmisi suuniseid:
 
-1. **Läbipaistvus**: Teavita kasutajat, et tehisintellekt on kaasatud, kuidas see toimib (ka varasemad tegevused), ja kuidas anda tagasisidet ning süsteemi muuta.
-2. **Kontroll**: Võimalda kasutajal süsteemi kohandada, eelistusi määrata ja isikupärastada ning omada süsteemi ja selle omaduste üle kontrolli (ka unustamise võimalus).
-3. **Järjepidevus**: Püüa tagada järjepidevad multimodaalsed kogemused igas seadmes ja lõpp-punktis. Kasuta tuttavaid UI/UX elemente võimalusel (nt mikrofonisümbol hääleinteraktsiooni jaoks) ja vähenda kasutaja kognitiivset koormust võimalikult palju (nt lühikesed vastused, visuaalsed abivahendid ja „Loe lisaks“ materjalid).
+1. **Läbipaistvus**: anna kasutajale teada, et kaasatud on tehisintellekt, kuidas see toimib (sh varasemad toimingud) ning kuidas süsteemile tagasisidet anda ja seda muuta.
+2. **Juhtimine**: võimalda kasutajal süsteemi ja selle atribuute kohandada, määrata eelistusi ja isikupärastada ning säilitada kontroll nende üle (sh võimalus andmed unustada).
+3. **Järjepidevus**: taga järjepidevad multimodaalsed kasutuskogemused eri seadmetes ja lõpp-punktides. Võimaluse korral kasuta tuttavaid kasutajaliidese ja kasutuskogemuse elemente (nt häälsuhtluse mikrofoniikoon) ning vähenda kliendi kognitiivset koormust nii palju kui võimalik (nt kasuta lühikesi vastuseid, visuaalseid abivahendeid ja „Lisateave“ sisu).
 
-## Kuidas kujundada reisibüroo agent, kasutades neid põhimõtteid ja juhiseid
+## Kuidas kujundada nende põhimõtete ja suuniste põhjal reisiagent
 
-Kujutle, et kujundad reisibüroo agenti, siin on, kuidas võiksid mõelda disainipõhimõtete ja juhiste rakendamise üle:
+Kujutle, et kujundad reisiagenti. Järgnevalt on toodud, kuidas võiksid mõelda disainipõhimõtete ja suuniste kasutamisele:
 
-1. **Läbipaistvus** – Teavita kasutajat, et reisibüroo agent on AI-toega agent. Paku mõned põhijuhised alustamiseks (nt „Tere“ sõnum, näidispäringud). Dokumendeeri see selgelt tootelehel. Näita kasutajale varasemalt esitatud päringute nimekirja. Selgita, kuidas tagasisidet anda (nt pöidla üles/alla, nupp „Saada tagasisidet“ jne). Tõsta esile, kas agendil on kasutus- või teemapiirangud.
-2. **Kontroll** – Tagada, et kasutajale on arusaadav, kuidas agenti pärast loomist muuta, näiteks süsteemipäringu abil. Võimalda kasutajal valida, kui jutuajavalt agent suhtleb, milline on selle kirjutamisstiil ja mis teemadest agent ei peaks rääkima. Luba kasutajal vaadata ja kustutada seotud faile, andmeid, päringuid ja varasemaid vestlusi.
-3. **Järjepidevus** – Veendu, et ikoonid, näiteks sobitada päringut, lisada fail või foto ja märgistada keegi või miski, oleksid standardsed ja äratuntavad. Kasuta kirjaklambri ikooni faili üleslaadimise/agentiga jagamise jaoks ning pildisümbolit graafika üleslaadimiseks.
+1. **Läbipaistvus** – anna kasutajale teada, et reisiagent on tehisintellektil põhinev agent. Esita mõned alustamiseks vajalikud põhijuhised (nt „Tere“ sõnum ja näidisviibad). Dokumenteeri see selgelt tootelehel. Näita loendit viipadest, mida kasutaja on varem esitanud. Tee tagasiside andmise viis selgeks (pöidlad üles ja alla, nupp „Saada tagasisidet“ jne). Ütle selgelt, kas agendil on kasutus- või teemapiiranguid.
+2. **Juhtimine** – veendu, et oleks selge, kuidas kasutaja saab agenti pärast selle loomist muuta, näiteks süsteemiviiba abil. Võimalda kasutajal valida agendi vastuste põhjalikkus, kirjutamisstiil ja piirangud teemadele, millest agent ei tohiks rääkida. Luba kasutajal vaadata ja kustutada seotud faile või andmeid, viipasid ning varasemaid vestlusi.
+3. **Järjepidevus** – veendu, et viiba jagamise, faili või foto lisamise ning kellegi või millegi märgistamise ikoonid oleksid standardsed ja äratuntavad. Kasuta kirjaklambriikooni failide üleslaadimise või agendiga jagamise tähistamiseks ning pildiikooni graafika üleslaadimise tähistamiseks.
 
-## Näidis koodid
+## Näidiskoodid
+
+Kasuta samu CLI sisselogimisandmeid, Foundry projekti ja mudeli juurutust nagu õppetundides 01 ja 02. Kui ilmneb mandaatide viga, kontrolli enne kontode vahetamist [rentniku, tellimuse ja projekti rolli](../00-course-setup/README.md#verify-your-setup).
 
 - Python: [Agent Framework](./code_samples/03-python-agent-framework.ipynb)
 - .NET: [Agent Framework](./code_samples/03-dotnet-agent-framework.md)
 
 
-## Kas sul on rohkem küsimusi AI agentsete disainimustrite kohta?
+## Kas sul on veel küsimusi AI-agentide disainimustrite kohta?
 
-Liitu [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) kanaliga, et kohtuda teiste õppijatega, osaleda konsultatsioonides ja saada vastuseid oma AI agentide küsimustele.
+Liitu [Microsoft Foundry Discordiga](https://discord.com/invite/ATgtXmAS5D), et kohtuda teiste õppijatega, osaleda konsultatsiooniaegadel ja saada vastuseid oma AI-agentidega seotud küsimustele.
 
-## Täiendavad ressursid
+## Lisateabeallikad
 
-- <a href="https://openai.com" target="_blank">Agentsete AI süsteemide juhtimise tavad | OpenAI</a>
-- <a href="https://microsoft.com" target="_blank">HAX tööriistakomplekti projekt - Microsoft Research</a>
-- <a href="https://responsibleaitoolbox.ai" target="_blank">Vastutustundliku AI tööriistakomplekt</a>
+- <a href="https://openai.com" target="_blank">Agentsete tehisintellekti süsteemide haldamise praktikad | OpenAI</a>
+- <a href="https://microsoft.com" target="_blank">HAX-i tööriistakomplekti projekt – Microsoft Research</a>
+- <a href="https://responsibleaitoolbox.ai" target="_blank">Vastutustundliku tehisintellekti tööriistakomplekt</a>
 
 ## Eelmine õppetund
 
-[Agentsete raamistikute uurimine](../02-explore-agentic-frameworks/README.md)
+[Agentsete raamistike uurimine](../02-explore-agentic-frameworks/README.md)
 
 ## Järgmine õppetund
 
-[Tööriistade kasutamise disainimuster](../04-tool-use/README.md)
+[Tööriistakasutuse disainimuster](../04-tool-use/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Vastutusest loobumine**:
-See dokument on tõlgitud kasutades tehisintellektil põhinevat tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame tagada täpsust, palun arvestage, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument oma emakeeles on autoriteetne allikas. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta käesoleva tõlke kasutamisest tingitud arusaamatuste ega valesti mõistmiste eest.
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

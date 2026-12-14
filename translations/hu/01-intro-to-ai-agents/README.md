@@ -1,125 +1,157 @@
-[![Bevezetés az AI ügynökökhöz](../../../translated_images/hu/lesson-1-thumbnail.d21b2c34b32d35bb.webp)](https://youtu.be/3zgm60bXmQk?si=QA4CW2-cmul5kk3D)
+[![Bevezetés az AI-ügynökökbe](../../../translated_images/hu/lesson-1-thumbnail.d21b2c34b32d35bb.webp)](https://youtu.be/3zgm60bXmQk?si=QA4CW2-cmul5kk3D)
 
-> _(Kattintson a fenti képre a videó megtekintéséhez)_
+> _(Kattints a fenti képre, és nézd meg a lecke videóját)_
 
+# Bevezetés az AI-ügynökökbe és felhasználási eseteik
 
-# Bevezetés az AI ügynökökbe és ügynökhöz tartozó felhasználási esetekbe
+Üdvözlünk az **AI-ügynökök kezdőknek** kurzuson! Ez a kurzus megadja az alapvető ismereteket — és a működő kódot — ahhoz, hogy elkezdj AI-ügynököket építeni a nulláról.
 
-Üdvözöljük az „AI ügynökök kezdőknek” tanfolyamon! Ez a tanfolyam alapvető ismereteket és gyakorlati példákat nyújt az AI ügynökök építéséhez.
+Gyere, köszönj be az <a href="https://discord.gg/kzRShWzttr" target="_blank">Azure AI Discord-közösségbe</a> — tele van olyan tanulókkal és AI-fejlesztőkkel, akik örömmel válaszolnak a kérdéseidre.
 
-Csatlakozzon az <a href="https://discord.gg/kzRShWzttr" target="_blank">Azure AI Discord közösséghez</a>, hogy találkozzon más tanulókkal és AI ügynök építőkkel, és tegye fel kérdéseit a tanfolyammal kapcsolatban.
+Mielőtt belevágnánk az építésbe, győződjünk meg arról, hogy valóban értjük, *mi* az AI-ügynök, és mikor érdemes használni.
 
-A tanfolyam elindításához először jobban megértjük, mik az AI ügynökök, és hogyan tudjuk őket használni az általaunk épített alkalmazásokban és munkafolyamatokban.
+---
 
 ## Bevezetés
 
-Ez a lecke a következőket tárgyalja:
+Ez a lecke a következőket mutatja be:
 
-- Mik az AI ügynökök és mik az ügynökök különböző típusai?
-- Milyen felhasználási esetekhez a legalkalmasabbak az AI ügynökök, és hogyan segíthetnek nekünk?
-- Melyek az alapvető építőkövek egy ügynöki megoldás tervezésekor?
+- Mik azok az AI-ügynökök, és milyen típusaik léteznek
+- Milyen feladatokra a legalkalmasabbak az AI-ügynökök
+- Az ügynökalapú megoldások tervezéséhez használt alapvető építőelemek
 
 ## Tanulási célok
-A lecke elvégzése után képesnek kell lennie:
 
-- Megérteni az AI ügynökök fogalmait és azt, hogy miben különböznek más AI megoldásoktól.
-- Leghatékonyabban alkalmazni az AI ügynököket.
-- Termelékenyen tervezni ügynöki megoldásokat mind a felhasználók, mind az ügyfelek számára.
+A lecke végére képes leszel:
 
-## AI ügynökök meghatározása és AI ügynök típusok
+- Elmagyarázni, mi az AI-ügynök, és miben különbözik egy hagyományos AI-megoldástól
+- Tudni, mikor érdemes AI-ügynökhöz nyúlni (és mikor nem)
+- Felvázolni egy valós problémára szánt alapvető ügynökalapú megoldás tervét
 
-### Mik az AI ügynökök?
+---
 
-Az AI ügynökök olyan **rendszerek**, amelyek lehetővé teszik a **nagy nyelvi modelleknek (LLM-eknek)**, hogy **műveleteket hajtsanak végre** azáltal, hogy kibővítik a képességeiket azzal, hogy az LLM-ek **hozzáférést kapnak eszközökhöz** és **tudáshoz**.
+## Az AI-ügynökök meghatározása és típusai
 
-Nézzük meg ezt a meghatározást kisebb részekre bontva:
+### Mik azok az AI-ügynökök?
 
-- **Rendszer** – Fontos, hogy az ügynököket ne csak mint egyetlen komponenst, hanem sok komponensből álló rendszerként tekintsük. Egy AI ügynök alapvető komponensei:
-  - **Környezet** – A meghatározott tér, ahol az AI ügynök működik. Például ha lenne egy utazási foglalási AI ügynökünk, a környezet lehet maga az utazási foglalási rendszer, amelyet az ügynök használ a feladatok elvégzéséhez.
-  - **Érzékelők** – A környezetek információval rendelkeznek és visszajelzést adnak. Az AI ügynökök érzékelőket használnak, hogy összegyűjtsék és értelmezzék a környezet aktuális állapotáról szóló információkat. Az utazási foglalási ügynök példájában az utazási rendszer például szálláshely elérhetőséget vagy repülőjegyárakat tud adni.
-  - **Kivitelezők** – Miután az AI ügynök megkapta a környezet jelenlegi állapotát, az adott feladatra meghatározza, hogy milyen műveletet hajtson végre a környezet megváltoztatása érdekében. Az utazási ügynök esetében ez lehet egy szabad szoba lefoglalása a felhasználónak.
+Egy egyszerű megközelítés:
 
-![Mik az AI ügynökök?](../../../translated_images/hu/what-are-ai-agents.1ec8c4d548af601a.webp)
+> **Az AI-ügynökök olyan rendszerek, amelyek lehetővé teszik a nagy nyelvi modellek (LLM-ek) számára, hogy valóban *tevékenykedjenek* — eszközöket és ismereteket biztosítva nekik ahhoz, hogy a világra hassanak, ne csupán az utasításokra válaszoljanak.**
 
-**Nagy nyelvi modellek** – Az ügynökök fogalma már az LLM-ek létrejötte előtt is létezett. Az AI ügynökök LLM-ekkel való építésének előnye, hogy képesek értelmezni az emberi nyelvet és az adatokat. Ez a képesség lehetővé teszi, hogy az LLM-ek értelmezzék a környezeti információkat és meghatározzák a környezet megváltoztatására irányuló tervet.
+Nézzük meg ezt egy kicsit részletesebben:
 
-**Műveletek végrehajtása** – Az AI ügynök rendszereken kívül az LLM-ek korlátozottak olyan helyzetekben, ahol az akció tartalom vagy információ generálása egy felhasználói bemenet alapján. Az AI ügynök rendszeren belül az LLM-ek képesek feladatokat végrehajtani azáltal, hogy értelmezik a felhasználó kéréseit és eszközöket használnak, amelyek elérhetők a környezetükben.
+- **Rendszer** — Az AI-ügynök nem egyetlen dologból áll. Együttműködő részek összessége. Alapvetően minden ügynöknek három eleme van:
+  - **Környezet** — Az a tér, amelyben az ügynök dolgozik. Egy utazásfoglaló ügynök esetében ez maga a foglalási platform.
+  - **Érzékelők** — Így olvassa be az ügynök a környezete aktuális állapotát. Az utazási ügynökünk például ellenőrizheti a szállodai szobák elérhetőségét vagy a repülőjegyárakat.
+  - **Beavatkozók** — Így cselekszik az ügynök. Az utazási ügynök lefoglalhat egy szobát, visszaigazolást küldhet vagy lemondhat egy foglalást.
 
-**Hozzáférés eszközökhöz** – Az, hogy milyen eszközökhöz fér hozzá egy LLM, 1) a működési környezettől, és 2) az AI ügynök fejlesztőjétől függ. Utazási ügynök példánkban az ügynök eszközeit a foglalási rendszeren belüli műveletek korlátozzák, illetve a fejlesztő az eszközhozzáférést korlátozhatja például csak repülőjegyekre.
+![Mik azok az AI-ügynökök?](../../../translated_images/hu/what-are-ai-agents.1ec8c4d548af601a.webp)
 
-**Memória+Tudás** – A memória lehet rövid távú a felhasználó és az ügynök közti beszélgetés kontextusában. Hosszú távon, a környezet által szolgáltatott információn túl az AI ügynökök tudást is elő tudnak hívni más rendszerekből, szolgáltatásokból, eszközökből és akár más ügynököktől. Utazási ügynök példánkban ez a tudás lehet a felhasználó utazási preferenciáiról szóló információ egy ügyféladatbázisban.
+- **Nagy nyelvi modellek** — Az ügynökök már az LLM-ek előtt is léteztek, de a modern ügynökök erejét az LLM-ek adják. Megértik a természetes nyelvet, következtetnek a kontextus alapján, és a homályos felhasználói kéréseket konkrét cselekvési tervvé alakítják.
 
-### Az ügynökök különböző típusai
+- **Műveletek végrehajtása** — Ügynökrendszer nélkül az LLM csak szöveget generál. Ügynökrendszeren belül az LLM ténylegesen *végre is hajthat* lépéseket — kereshet egy adatbázisban, meghívhat egy API-t, vagy üzenetet küldhet.
 
-Most, hogy van egy általános meghatározásunk az AI ügynökökről, nézzünk meg néhány konkrét ügynöktípust, és azt, hogy ezek hogyan alkalmazhatók egy utazási foglalási AI ügynökre.
+- **Eszközökhöz való hozzáférés** — Az ügynök által használható eszközök attól függenek, hogy (1) milyen környezetben fut, és (2) mit biztosított számára a fejlesztő. Egy utazási ügynök kereshet repülőjáratokat, de nem szerkesztheti az ügyféladatokat — minden azon múlik, mit kötünk be.
 
-| **Ügynök típusa**              | **Leírás**                                                                                                                             | **Példa**                                                                                                                                                                                                                   |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Egyszerű reflex ügynökök**   | Azonnali műveleteket hajtanak végre előre definiált szabályok alapján.                                                                   | Az utazási ügynök értelmezi az e-mail kontextusát, és utazási panaszokat továbbít az ügyfélszolgálatnak.                                                                                                                    |
-| **Modell-alapú reflex ügynökök**| A világ modellje és annak változásai alapján hajtanak végre műveleteket.                                                               | Az utazási ügynök előnyben részesíti azokat az útvonalakat, ahol jelentős árváltozás történt, a múltbeli áradatokhoz való hozzáférés alapján.                                                                               |
-| **Cél-alapú ügynökök**          | Terveket készítenek egy adott cél elérésére azzal, hogy értelmezik a célt és meghatározzák a hozzá vezető lépéseket.                      | Az utazási ügynök lefoglal egy utat azzal, hogy meghatározza a szükséges utazási lépéseket (autó, tömegközlekedés, repülőjegyek) a kiinduló helytől a célállomásig.                                                              |
-| **Haszon-alapú ügynökök**       | Számításba veszik a preferenciákat és numerikusan mérlegelik az előnyöket és hátrányokat a célok elérésének módjának meghatározásához.    | Az utazási ügynök maximalizálja a hasznosságot azáltal, hogy az utazás lefoglalásakor mérlegeli a kényelmet és a költséget.                                                                                                   |
-| **Tanuló ügynökök**             | Idővel javulnak a visszacsatolásokra reagálva és az azok alapján történő akciók módosításával.                                            | Az utazási ügynök a visszajelzések alapján javul a felhasználói felmérések után, és ennek alapján módosítja a jövőbeli foglalásokat.                                                                                         |
-| **Hierarchikus ügynökök**       | Több ügynök alkot egy hierarchikus rendszert, ahol a felsőbb szintű ügynökök bontják tovább a feladatokat az alsóbb szintű ügynököknek.  | Az utazási ügynök egy utazás törlését feladatokra bontja (például specifikus foglalások törlése), majd az alsóbb szintű ügynökök elvégzik őket, és visszajelzést adnak a felsőbb szintű ügynöknek.                                   |
-| **Többügynökös rendszerek (MAS)** | Az ügynökök önállóan teljesítik a feladatokat, akár együttműködve, akár versengve.                                                      | Együttműködés: Több ügynök különféle utazási szolgáltatásokat foglal, például szállodákat, repülőjegyeket és programokat. Versengés: Több ügynök menedzsel egy megosztott szállodafoglalási naptárat, hogy vendégeket foglaljon be. |
+- **Memória + tudás** — Az ügynököknek lehet rövid távú memóriájuk (az aktuális beszélgetés) és hosszú távú memóriájuk (egy ügyfél-adatbázis, korábbi interakciók). Az utazási ügynök például „emlékezhet” arra, hogy az ablak melletti üléseket részesíted előnyben.
 
-## Mikor érdemes AI ügynököket használni
+---
 
-Az előző szakaszban az utazási ügynök példájával mutattuk be, hogy a különböző típusú ügynökök hogyan használhatók különféle utazási foglalási helyzetekben. Ezt az alkalmazást a tanfolyam során is használjuk.
+### Az AI-ügynökök különböző típusai
 
-Nézzük meg azokat az eseteket, amikor az AI ügynökök a legalkalmasabbak:
+Nem minden ügynök egyforma. Íme a fő típusok áttekintése, példaként egy utazásfoglaló ügynököt használva:
 
-![Mikor használjunk AI ügynököket?](../../../translated_images/hu/when-to-use-ai-agents.54becb3bed74a479.webp)
+| **Ügynöktípus** | **Működése** | **Példa utazási ügynökre** |
+|---|---|---|
+| **Egyszerű reaktív ügynökök** | Kódolt szabályokat követnek — nincs memóriájuk és nem terveznek. | Észrevesz egy panaszt tartalmazó e-mailt → továbbítja az ügyfélszolgálatnak. Ennyi. |
+| **Modellalapú reaktív ügynökök** | Belső világmodellt tartanak fenn, és frissítik, ahogy változnak a dolgok. | Nyomon követi a korábbi repülőjegyárakat, és jelzi a hirtelen megdrágult útvonalakat. |
+| **Célalapú ügynökök** | Céljuk van, és lépésről lépésre kitalálják, hogyan érjék el. | Teljes utazást foglal (repülőjegyet, autót, szállodát) a jelenlegi tartózkodási helyedről indulva, hogy eljuttasson az úti célodhoz. |
+| **Hasznosságalapú ügynökök** | Nem csupán *egy* megoldást találnak — az előnyök és hátrányok mérlegelésével a *legjobbat* választják. | Kiegyensúlyozza a költségeket és a kényelmet, hogy megtalálja a preferenciáidnak leginkább megfelelő utazást. |
+| **Tanuló ügynökök** | A visszajelzésekből tanulva idővel egyre jobbak lesznek. | Az utazás utáni kérdőívek eredményei alapján módosítja a későbbi foglalási ajánlásokat. |
+| **Hierarchikus ügynökök** | Egy magasabb szintű ügynök részfeladatokra bontja a munkát, és alacsonyabb szintű ügynökökre bízza azokat. | Az „utazás lemondása” kérés részekre bomlik: repülőjegy lemondása, szálloda lemondása, autóbérlés lemondása — mindegyiket egy-egy alügynök intézi. |
+| **Többügynökös rendszerek (MAS)** | Több, egymástól független ügynök dolgozik együtt (vagy verseng egymással). | Együttműködő rendszerben külön ügynökök intézik a szállodákat, a repülőjáratokat és a szórakozási lehetőségeket. Versengő rendszerben több ügynök igyekszik a legjobb áron megtölteni a szállodai szobákat. |
+
+A Microsoft platformjai azt is osztályozzák, hogy ki végzi az ügynökök vezénylését — vagyis ki határozza meg, melyik lépés következzen. Ezek a platformválasztások elkülönülnek a fenti, viselkedésalapú típusoktól: az utazási asszisztensed használhatja a Microsoft vezénylését vagy a saját kódodat. Hasonlítsd össze a lehetőségeket a [Microsoft ügynöktípusainak rövid áttekintése a 02. leckében](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) című részben.
+
+---
+
+## Mikor használjunk AI-ügynököket?
+
+Attól, hogy *használhatsz* AI-ügynököt, még nem jelenti azt, hogy mindig *használnod is kell*. Íme néhány helyzet, amelyben az ügynökök igazán jól teljesítenek:
+
+![Mikor használjunk AI-ügynököket?](../../../translated_images/hu/when-to-use-ai-agents.54becb3bed74a479.webp)
+
+- **Nyílt végű problémák** — Amikor a probléma megoldásának lépései nem programozhatók be előre. Ilyenkor az LLM-nek kell dinamikusan meghatároznia az utat.
+- **Többlépéses folyamatok** — Olyan feladatok, amelyek több fordulón keresztül igénylik eszközök használatát, nem csupán egyetlen keresést vagy generálást.
+- **Folyamatos fejlődés** — Amikor azt szeretnéd, hogy a rendszer a felhasználói visszajelzések vagy a környezeti jelzések alapján egyre okosabb legyen.
+
+A kurzus későbbi, **Megbízható AI-ügynökök építése** című leckéjében részletesebben kitérünk arra, hogy mikor (és mikor *nem*) érdemes AI-ügynököket használni.
+
+---
+
+## Az ügynökalapú megoldások alapjai
+
+### Ügynökfejlesztés
+
+Ügynök építésekor elsőként meg kell határoznod, *mire képes* — az eszközeit, műveleteit és viselkedését.
+
+Ebben a kurzusban fő platformként a **Microsoft Foundry Agent Service** szolgáltatást használjuk. Támogatja a következőket:
+
+- Olyan szolgáltatók modelljei, mint az OpenAI, a Mistral és a Meta (Llama)
+- Olyan szolgáltatóktól származó licencelt adatok, mint a Tripadvisor
+- Szabványosított OpenAPI 3.0 eszközdefiníciók
+
+### Ügynökalapú minták
+
+Az LLM-ekkel utasításokon keresztül kommunikálunk. Ügynökök esetében nem mindig készíthetsz el kézzel minden egyes utasítást — az ügynöknek több lépésben kell cselekednie. Ebben segítenek az **ügynökalapú minták**. Ezek újrafelhasználható stratégiák az LLM-ek hatékonyabb, megbízhatóbb, nagyobb léptékű utasításadására és vezénylésére.
+
+Ez a kurzus a leggyakoribb és leghasznosabb ügynökalapú minták köré épül.
+
+### Ügynökalapú keretrendszerek
+
+Az ügynökalapú keretrendszerek előre elkészített sablonokat, eszközöket és infrastruktúrát biztosítanak az ügynökök építéséhez. Segítségükkel egyszerűbb:
+
+- Bekötni az eszközöket és képességeket
+- Megfigyelni, mit csinál az ügynök (és hibakeresést végezni, ha valami rosszul sül el)
+- Több ügynök együttműködését megvalósítani
+
+Ebben a kurzusban a **Microsoft Agent Framework (MAF)** keretrendszerre összpontosítunk, amellyel éles használatra kész ügynököket építhetünk.
+
+---
+
+## Kódminták
+
+A Python-jegyzetfüzet futtatása előtt végezd el a [kurzus beállítását és a bejelentkezési ellenőrzéseket](../00-course-setup/README.md#verify-your-setup). Elegendő egy személyes Microsoft-fiók, amely hozzáfér a Foundry-projekthez.
+
+- 🐍 Python: [Agent Framework](./code_samples/01-python-agent-framework.ipynb)
+- 🔷 .NET: [Agent Framework](./code_samples/01-dotnet-agent-framework.md)
+
+---
+
+## Kérdésed van?
+
+Csatlakozz a [Microsoft Foundry Discordhoz](https://discord.com/invite/ATgtXmAS5D), ismerkedj meg más tanulókkal, vegyél részt fogadóórákon, és kérd a közösség segítségét az AI-ügynökökkel kapcsolatos kérdéseid megválaszolásában.
 
 
-- **Nyitott végű problémák** – amikor az LLM határozza meg a feladat elvégzéséhez szükséges lépéseket, mert azokat nem mindig lehet keményen kódolni egy munkafolyamatba.
-- **Többlépcsős folyamatok** – feladatok, amelyek komplexitásuk miatt megkövetelik, hogy az AI ügynök több lépésben használjon eszközöket vagy információkat egyetlen lekérdezés helyett.  
-- **Folyamatos javulás idővel** – olyan feladatok, ahol az ügynök idővel javulhat, ha visszacsatolást kap a környezetétől vagy felhasználóktól a jobb hasznosság érdekében.
+---
 
-További megfontolásokat az AI ügynökök használatával kapcsolatban a Megbízható AI ügynökök építése leckében talál.
+## Az ügynök gyors tesztelése (nem kötelező)
 
-## Ügynöki megoldások alapjai
+Miután megtanultad az ügynökök üzembe helyezését a [16. leckében](../16-deploying-scalable-agents/README.md), ehhez a leckéhez is hozzáadhatsz egy gyors, üzembe helyezés utáni állapotellenőrzést a `TravelAgent` segítségével, az előre elkészített [`tests/lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) katalógusból. A futtatás módjáról lásd: [`tests/README.md`](../tests/README.md).
 
-### Ügynök fejlesztés
-
-Az AI ügynök rendszer tervezésének első lépése az eszközök, műveletek és viselkedések meghatározása. Ebben a tanfolyamban az **Azure AI Agent Service** használatára összpontosítunk az ügynökök meghatározásához. Ez a szolgáltatás olyan funkciókat kínál, mint:
-
-- Nyílt modellek kiválasztása, például OpenAI, Mistral és Llama
-- Engedélyezett adatok használata, például a Tripadvisor szolgáltatóitól
-- Szabványosított OpenAPI 3.0 eszközök használata
-
-### Ügynöki minták
-
-A kommunikáció az LLM-ekkel promptokon keresztül történik. Az AI ügynökök félig autonóm jellegéből adódóan nem mindig lehetséges vagy szükséges az LLM újrakérését manuálisan elvégezni a környezet változásai után. Az **ügynöki mintákat** használjuk, amelyek lehetővé teszik, hogy az LLM-et több lépésben, skálázható módon promptoljuk.
-
-Ez a tanfolyam a jelenleg népszerű ügynöki minták egy részére oszlik.
-
-### Ügynöki keretrendszerek
-
-Az ügynöki keretrendszerek lehetővé teszik a fejlesztők számára, hogy kódon keresztül implementáljanak ügynöki mintákat. Ezek a keretrendszerek sablonokat, pluginokat és eszközöket kínálnak a jobb AI ügynök együttműködéshez. Ezek az előnyök jobb megfigyelhetőséget és hibakeresést tesznek lehetővé az AI ügynök rendszerek esetén.
-
-Ebben a tanfolyamban a Microsoft Agent Frameworköt (MAF) fogjuk felfedezni az éles környezetbe szánt AI ügynökök építésére.
-
-## Példakódok
-
-- Python: [Agent Framework](./code_samples/01-python-agent-framework.ipynb)
-- .NET: [Agent Framework](./code_samples/01-dotnet-agent-framework.md)
-
-## További kérdései vannak az AI ügynökökről?
-
-Csatlakozzon a [Microsoft Foundry Discordhoz](https://aka.ms/ai-agents/discord), hogy találkozhasson más tanulókkal, részt vehessen konzultációkon, és választ kapjon AI ügynökökkel kapcsolatos kérdéseire.
+---
 
 ## Előző lecke
 
-[Kurzus beállítása](../00-course-setup/README.md)
+[A kurzus beállítása](../00-course-setup/README.md)
 
 ## Következő lecke
 
-[Az ügynöki keretrendszerek felfedezése](../02-explore-agentic-frameworks/README.md)
+[Ügynökalapú keretrendszerek felfedezése](../02-explore-agentic-frameworks/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Jogi nyilatkozat**:
-Ez a dokumentum az AI fordító szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum a saját nyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális, emberi fordítást javaslunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,135 +1,124 @@
-# 🔍 RAG Empresarial com Azure AI Foundry (.NET)
+# 🔍 RAG empresarial com Microsoft Foundry (.NET)
 
-## 📋 Objetivos de Aprendizagem
+## 📋 Objetivos de aprendizagem
 
-Este notebook demonstra como construir sistemas de Recuperação e Geração Aumentada (RAG) de nível empresarial usando o Microsoft Agent Framework em .NET com Azure AI Foundry. Você aprenderá a criar agentes prontos para produção que podem buscar documentos e fornecer respostas precisas e contextualizadas com segurança e escalabilidade empresarial.
+Use o Microsoft Agent Framework e um agente versionado do Microsoft Foundry para responder a uma pergunta sobre seguro de viagem usando o `document.md` fornecido.
 
-**Recursos de RAG Empresarial que Você Vai Construir:**
-- 📚 **Inteligência de Documentos**: Processamento avançado de documentos com serviços Azure AI
-- 🔍 **Busca Semântica**: Busca vetorial de alto desempenho com recursos empresariais
-- 🛡️ **Integração de Segurança**: Controle de acesso baseado em funções e padrões de proteção de dados
-- 🏢 **Arquitetura Escalável**: Sistemas RAG prontos para produção com monitoramento
+- Carregue o documento e aguarde até que ele termine de ser indexado em um armazenamento vetorial.
+- Forneça ao agente uma ferramenta File Search com escopo restrito a esse armazenamento.
+- Solicite uma resposta com citações. Experimente uma pergunta não relacionada para verificar se o agente segue a instrução de recusar.
+- Remova o arquivo carregado, o armazenamento e a versão do agente após o exercício.
 
-## 🎯 Arquitetura de RAG Empresarial
+## 🎯 Arquitetura de RAG empresarial
 
-### Componentes Principais Empresariais
-- **Azure AI Foundry**: Plataforma de IA empresarial gerenciada com segurança e conformidade
-- **Agentes Persistentes**: Agentes com estado persistente, histórico de conversas e gerenciamento de contexto
-- **Gerenciamento de Armazenamento Vetorial**: Indexação e recuperação de documentos de nível empresarial
-- **Integração de Identidade**: Autenticação Azure AD e controle de acesso baseado em funções
+### Componentes empresariais essenciais
+- **Microsoft Foundry**: Plataforma de IA empresarial gerenciada com segurança e conformidade
+- **Agentes versionados**: Uma definição declarativa de agente do Foundry associa o File Search ao armazenamento vetorial desta execução
+- **Gerenciamento de armazenamento vetorial**: Indexação e recuperação de documentos de nível empresarial
+- **Integração de identidade**: Autenticação do Microsoft Entra ID e controle de acesso baseado em função
 
-### Benefícios Empresariais do .NET
-- **Segurança de Tipos**: Validação em tempo de compilação para operações RAG e estruturas de dados
-- **Desempenho Assíncrono**: Processamento de documentos e operações de busca não bloqueantes
-- **Gerenciamento de Memória**: Utilização eficiente de recursos para grandes coleções de documentos
-- **Padrões de Integração**: Integração nativa com serviços Azure usando injeção de dependência
+### Benefícios empresariais do .NET
+- **Segurança de tipos**: Validação em tempo de compilação para operações de RAG e estruturas de dados
+- **Desempenho assíncrono**: Processamento e operações de pesquisa de documentos sem bloqueio
+- **Gerenciamento de memória**: Utilização eficiente de recursos para grandes coleções de documentos
+- **Padrões de integração**: Integração nativa de serviços do Azure com injeção de dependência
 
-## 🏗️ Arquitetura Técnica
+## 🏗️ Arquitetura técnica
 
-### Pipeline de RAG Empresarial
+### Pipeline de RAG empresarial
 ```
-Document Upload → Security Validation → Vector Processing → Index Creation
-                      ↓                    ↓                  ↓
-User Query → Authentication → Semantic Search → Context Ranking → AI Response
+Upload document → Index in vector store → Bind store to agent version
+User question → Project Responses API → File Search → Grounded answer
 ```
 
-### Componentes Principais do .NET
-- **Azure.AI.Agents.Persistent**: Gerenciamento de agentes empresariais com persistência de estado
-- **Azure.Identity**: Autenticação integrada para acesso seguro aos serviços Azure
-- **Microsoft.Agents.AI.AzureAI**: Implementação do framework de agentes otimizado para Azure
-- **System.Linq.Async**: Operações LINQ assíncronas de alto desempenho
+### Componentes essenciais do .NET
+- **Azure.AI.Projects**: Crie um agente versionado e obtenha clientes de arquivos, armazenamento vetorial e Responses com escopo do projeto.
+- **Azure.Identity**: Use `AzureCliCredential` após `az login`.
+- **Microsoft Agent Framework**: Adapte o cliente Responses vinculado à versão a um `AIAgent` e faça a pergunta em um `AgentSession`.
 
-## 🔧 Recursos e Benefícios Empresariais
+## 🔧 Recursos e benefícios empresariais
 
-### Segurança e Conformidade
-- **Integração com Azure AD**: Gerenciamento de identidade empresarial e autenticação
-- **Acesso Baseado em Funções**: Permissões detalhadas para acesso e operações em documentos
-- **Proteção de Dados**: Criptografia em repouso e em trânsito para documentos sensíveis
-- **Registro de Auditoria**: Rastreamento abrangente de atividades para requisitos de conformidade
+As seções sobre segurança, escala e implantação descrevem considerações para ampliar este exemplo, não controles implementados pela demonstração.
 
-### Desempenho e Escalabilidade
-- **Pooling de Conexões**: Gerenciamento eficiente de conexões com serviços Azure
-- **Processamento Assíncrono**: Operações não bloqueantes para cenários de alta demanda
-- **Estratégias de Cache**: Cache inteligente para documentos acessados frequentemente
-- **Balanceamento de Carga**: Processamento distribuído para implantações em larga escala
+### Segurança e conformidade
+- **Integração com o Microsoft Entra ID**: Gerenciamento e autenticação de identidade empresarial
+- **Acesso baseado em função**: Permissões detalhadas para acesso e operações em documentos
+- **Proteção de dados**: Criptografia em repouso e em trânsito para documentos confidenciais
+- **Registro de auditoria**: Rastreamento abrangente de atividades para atender aos requisitos de conformidade
 
-### Gerenciamento e Monitoramento
-- **Verificações de Saúde**: Monitoramento integrado para componentes do sistema RAG
-- **Métricas de Desempenho**: Análises detalhadas sobre qualidade de busca e tempos de resposta
-- **Tratamento de Erros**: Gerenciamento abrangente de exceções com políticas de repetição
-- **Gerenciamento de Configuração**: Configurações específicas de ambiente com validação
+### Desempenho e escalabilidade
+- **Pool de conexões**: Gerenciamento eficiente das conexões com serviços do Azure
+- **Processamento assíncrono**: Operações sem bloqueio para cenários de alta taxa de transferência
+- **Estratégias de cache**: Cache inteligente para documentos acessados com frequência
+- **Balanceamento de carga**: Processamento distribuído para implantações em larga escala
 
-## ⚙️ Pré-requisitos e Configuração
+### Gerenciamento e monitoramento
+- **Verificações de integridade**: Monitoramento integrado dos componentes do sistema de RAG
+- **Métricas de desempenho**: Análises detalhadas da qualidade da pesquisa e dos tempos de resposta
+- **Tratamento de erros**: Gerenciamento abrangente de exceções com políticas de repetição
+- **Gerenciamento de configuração**: Configurações específicas por ambiente com validação
 
-**Ambiente de Desenvolvimento:**
-- SDK .NET 9.0 ou superior
-- Visual Studio 2022 ou VS Code com extensão C#
-- Assinatura Azure com acesso ao AI Foundry
+## ⚙️ Pré-requisitos e configuração
 
-**Pacotes NuGet Necessários:**
+Execute a partir de `05-agentic-rag/code_samples` para que `document.md` seja resolvido. Use um kernel C# (.NET Interactive) para o notebook. Os pacotes do SDK fixados marcam alguns tipos de Responses e de ferramentas como experimentais; os exemplos habilitam explicitamente esses diagnósticos.
+
+**Ambiente de desenvolvimento:**
+- .NET 10 SDK ou superior
+- Visual Studio com suporte ao .NET 10 ou VS Code com a extensão C#
+- Assinatura do Azure com acesso ao Microsoft Foundry
+
+**Pacotes NuGet necessários:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="9.9.0" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.5" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Configuração de Autenticação Azure:**
-```bash
-# Install Azure CLI and authenticate
-az login
-az account set --subscription "your-subscription-id"
+**Ambiente e permissões:** Entre com `az login`. Sua identidade precisa da função **Foundry User** no projeto para criar a versão do agente e usar o File Search. Siga [Configuração do curso](../../00-course-setup/README.md) para verificar o acesso ao projeto. Defina estas variáveis de shell ou coloque-as em um `.env` não rastreado:
+
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-**Configuração de Ambiente:**
-* Configuração do Azure AI Foundry (gerenciada automaticamente via Azure CLI)
-* Certifique-se de estar autenticado na assinatura Azure correta
+A implantação deve oferecer suporte a Responses e File Search. O aplicativo carrega apenas o `document.md` fornecido, aguarda a indexação e, em seguida, consulta a versão que criou. Ele tenta excluir essa versão, o armazenamento vetorial e o arquivo carregado em `finally`. Se uma execução for interrompida, verifique se há itens restantes no projeto.
 
-## 📊 Padrões de RAG Empresarial
+## 📊 Padrões de RAG empresarial
 
-### Padrões de Gerenciamento de Documentos
-- **Upload em Massa**: Processamento eficiente de grandes coleções de documentos
-- **Atualizações Incrementais**: Adição e modificação de documentos em tempo real
-- **Controle de Versão**: Versionamento de documentos e rastreamento de alterações
-- **Gerenciamento de Metadados**: Atributos ricos de documentos e taxonomia
+### Padrões de gerenciamento de documentos
+- **Carregamento em lote**: Processamento eficiente de grandes coleções de documentos
+- **Atualizações incrementais**: Adição e modificação de documentos em tempo real
+- **Controle de versão**: Versionamento de documentos e rastreamento de alterações
+- **Gerenciamento de metadados**: Atributos e taxonomia avançados de documentos
 
-### Padrões de Busca e Recuperação
-- **Busca Híbrida**: Combinação de busca semântica e por palavras-chave para resultados ideais
-- **Busca Facetada**: Filtragem e categorização multidimensional
-- **Ajuste de Relevância**: Algoritmos de pontuação personalizados para necessidades específicas do domínio
-- **Classificação de Resultados**: Classificação avançada com integração de lógica de negócios
+### Padrões de pesquisa e recuperação
+- **Pesquisa híbrida**: Combinação de pesquisa semântica e por palavra-chave para obter resultados ideais
+- **Pesquisa facetada**: Filtragem e categorização multidimensionais
+- **Ajuste de relevância**: Algoritmos de pontuação personalizados para necessidades específicas do domínio
+- **Classificação de resultados**: Classificação avançada com integração de lógica de negócios
 
-### Padrões de Segurança
-- **Segurança em Nível de Documento**: Controle de acesso detalhado por documento
-- **Classificação de Dados**: Rotulagem automática de sensibilidade e proteção
-- **Trilhas de Auditoria**: Registro abrangente de todas as operações RAG
-- **Proteção de Privacidade**: Detecção e redação de PII (Informações Pessoais Identificáveis)
+### Padrões de segurança
+- **Segurança em nível de documento**: Controle de acesso detalhado por documento
+- **Classificação de dados**: Rotulagem e proteção automáticas de informações confidenciais
+- **Trilhas de auditoria**: Registro abrangente de todas as operações de RAG
+- **Proteção de privacidade**: Recursos de detecção e mascaramento de PII
 
-## 🔒 Recursos de Segurança Empresarial
+## 🔒 Recursos de segurança empresarial
 
-### Autenticação e Autorização
-```csharp
-// Azure AD integrated authentication
-var credential = new AzureCliCredential();
-var agentsClient = new PersistentAgentsClient(endpoint, credential);
+### Autenticação e autorização
+`AIProjectClient` usa sua identidade da CLI do Azure. As atribuições de função do projeto, e não as instruções no prompt, controlam quem pode criar agentes ou ler arquivos carregados.
 
-// Role-based access validation
-if (!await ValidateUserPermissions(user, documentId))
-{
-    throw new UnauthorizedAccessException("Insufficient permissions");
-}
-```
+### Proteção de dados
+- **Criptografia**: Criptografia de ponta a ponta para documentos e índices de pesquisa
+- **Controles de acesso**: Integração com o Microsoft Entra ID para permissões de usuários e grupos
+- **Residência de dados**: Controles de localização geográfica de dados para conformidade
+- **Backup e recuperação**: Recursos automatizados de backup e recuperação de desastres
 
-### Proteção de Dados
-- **Criptografia**: Criptografia ponta a ponta para documentos e índices de busca
-- **Controles de Acesso**: Integração com Azure AD para permissões de usuários e grupos
-- **Residência de Dados**: Controle de localização geográfica de dados para conformidade
-- **Backup e Recuperação**: Recursos automatizados de backup e recuperação de desastres
+## 📈 Otimização de desempenho
 
-## 📈 Otimização de Desempenho
-
-### Padrões de Processamento Assíncrono
+### Padrões de processamento assíncrono
 ```csharp
 // Efficient async document processing
 await foreach (var document in documentStream.AsAsyncEnumerable())
@@ -138,57 +127,57 @@ await foreach (var document in documentStream.AsAsyncEnumerable())
 }
 ```
 
-### Gerenciamento de Memória
-- **Processamento em Streaming**: Manipulação de grandes documentos sem problemas de memória
-- **Pooling de Recursos**: Reutilização eficiente de recursos caros
-- **Coleta de Lixo**: Padrões otimizados de alocação de memória
-- **Gerenciamento de Conexões**: Ciclo de vida adequado de conexões com serviços Azure
+### Gerenciamento de memória
+- **Processamento em fluxo**: Manipulação de documentos grandes sem problemas de memória
+- **Pool de recursos**: Reutilização eficiente de recursos dispendiosos
+- **Coleta de lixo**: Padrões otimizados de alocação de memória
+- **Gerenciamento de conexões**: Ciclo de vida adequado das conexões com serviços do Azure
 
-### Estratégias de Cache
-- **Cache de Consultas**: Cache de buscas executadas frequentemente
-- **Cache de Documentos**: Cache em memória para documentos mais acessados
-- **Cache de Índices**: Cache otimizado de índices vetoriais
-- **Cache de Resultados**: Cache inteligente de respostas geradas
+### Estratégias de cache
+- **Cache de consultas**: Armazene em cache pesquisas executadas com frequência
+- **Cache de documentos**: Cache na memória para documentos muito acessados
+- **Cache de índices**: Cache otimizado de índices vetoriais
+- **Cache de resultados**: Cache inteligente de respostas geradas
 
-## 📊 Casos de Uso Empresariais
+## 📊 Casos de uso empresariais
 
-### Gerenciamento de Conhecimento
-- **Wiki Corporativo**: Busca inteligente em bases de conhecimento da empresa
-- **Políticas e Procedimentos**: Orientação automatizada de conformidade e procedimentos
-- **Materiais de Treinamento**: Assistência inteligente para aprendizado e desenvolvimento
-- **Bases de Dados de Pesquisa**: Sistemas de análise de artigos acadêmicos e de pesquisa
+### Gerenciamento do conhecimento
+- **Wiki corporativa**: Pesquisa inteligente em bases de conhecimento da empresa
+- **Políticas e procedimentos**: Orientação automatizada sobre conformidade e procedimentos
+- **Materiais de treinamento**: Assistência inteligente para aprendizagem e desenvolvimento
+- **Bases de pesquisa**: Sistemas de análise de artigos acadêmicos e de pesquisa
 
-### Suporte ao Cliente
-- **Base de Conhecimento de Suporte**: Respostas automatizadas para atendimento ao cliente
-- **Documentação de Produtos**: Recuperação inteligente de informações sobre produtos
-- **Guias de Solução de Problemas**: Assistência contextual para resolução de problemas
-- **Sistemas de FAQ**: Geração dinâmica de FAQs a partir de coleções de documentos
+### Suporte ao cliente
+- **Base de conhecimento de suporte**: Respostas automatizadas para atendimento ao cliente
+- **Documentação de produtos**: Recuperação inteligente de informações sobre produtos
+- **Guias de solução de problemas**: Assistência contextual para resolução de problemas
+- **Sistemas de perguntas frequentes**: Geração dinâmica de perguntas frequentes a partir de coleções de documentos
 
-### Conformidade Regulamentar
-- **Análise de Documentos Legais**: Inteligência em contratos e documentos legais
-- **Monitoramento de Conformidade**: Verificação automatizada de conformidade regulatória
-- **Avaliação de Riscos**: Análise e relatórios de riscos baseados em documentos
-- **Suporte a Auditorias**: Descoberta inteligente de documentos para auditorias
+### Conformidade regulatória
+- **Análise de documentos jurídicos**: Inteligência aplicada a contratos e documentos jurídicos
+- **Monitoramento de conformidade**: Verificação automatizada de conformidade regulatória
+- **Avaliação de riscos**: Análise e relatórios de riscos com base em documentos
+- **Suporte a auditorias**: Descoberta inteligente de documentos para auditorias
 
-## 🚀 Implantação em Produção
+## 🚀 Implantação em produção
 
-### Monitoramento e Observabilidade
+### Monitoramento e observabilidade
 - **Application Insights**: Telemetria detalhada e monitoramento de desempenho
-- **Métricas Personalizadas**: Rastreamento e alertas de KPIs específicos de negócios
-- **Rastreamento Distribuído**: Rastreamento de solicitações de ponta a ponta entre serviços
-- **Painéis de Saúde**: Visualização em tempo real da saúde e desempenho do sistema
+- **Métricas personalizadas**: Rastreamento e alertas de KPIs específicos do negócio
+- **Rastreamento distribuído**: Rastreamento de ponta a ponta de solicitações entre serviços
+- **Painéis de integridade**: Visualização em tempo real da integridade e do desempenho do sistema
 
-### Escalabilidade e Confiabilidade
-- **Autoescalonamento**: Escalonamento automático com base em carga e métricas de desempenho
-- **Alta Disponibilidade**: Implantação em várias regiões com capacidades de failover
-- **Teste de Carga**: Validação de desempenho sob condições de carga empresarial
-- **Recuperação de Desastres**: Procedimentos automatizados de backup e recuperação
+### Escalabilidade e confiabilidade
+- **Dimensionamento automático**: Dimensionamento automático com base na carga e nas métricas de desempenho
+- **Alta disponibilidade**: Implantação em várias regiões com recursos de failover
+- **Testes de carga**: Validação de desempenho sob condições de carga empresarial
+- **Recuperação de desastres**: Procedimentos automatizados de backup e recuperação
 
-Pronto para construir sistemas RAG de nível empresarial que podem lidar com documentos sensíveis em escala? Vamos arquitetar sistemas inteligentes de conhecimento para empresas! 🏢📖✨
+Pronto para criar sistemas de RAG de nível empresarial capazes de lidar com documentos confidenciais em grande escala? Vamos projetar sistemas inteligentes de conhecimento para empresas! 🏢📖✨
 
-## Implementação de Código
+## Implementação do código
 
-O código completo funcional para esta lição está disponível em `05-dotnet-agent-framework.cs`. 
+[Edição para notebook](./05-dotnet-agent-framework.ipynb) · [Aplicativo baseado em arquivos](../../../../05-agentic-rag/code_samples/05-dotnet-agent-framework.cs)
 
 Para executar o exemplo:
 
@@ -208,14 +197,16 @@ dotnet run 05-dotnet-agent-framework.cs
 
 O código demonstra:
 
-1. **Instalação de Pacotes**: Instalação de pacotes NuGet necessários para Azure AI Agents
-2. **Configuração de Ambiente**: Carregamento de endpoint e configurações de modelo do Azure AI Foundry
-3. **Upload de Documentos**: Upload de um documento para processamento RAG
-4. **Criação de Armazenamento Vetorial**: Criação de armazenamento vetorial para busca semântica
-5. **Configuração de Agente**: Configuração de um agente de IA com capacidades de busca em arquivos
-6. **Execução de Consultas**: Execução de consultas contra o documento carregado
+1. **Instalação de pacotes**: Instalação dos pacotes NuGet necessários para o Azure AI Agents
+2. **Configuração do ambiente**: Carregamento das configurações de endpoint e modelo do Microsoft Foundry
+3. **Carregamento de documentos**: Carregamento de um documento para processamento de RAG
+4. **Criação de armazenamento vetorial**: Criação de um armazenamento vetorial para pesquisa semântica
+5. **Configuração do agente**: Configuração de um agente de IA com recursos de pesquisa de arquivos
+6. **Execução de consultas**: Execução de consultas no documento carregado
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte oficial. Para informações críticas, recomenda-se a tradução profissional feita por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

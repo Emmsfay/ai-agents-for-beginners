@@ -1,33 +1,37 @@
-# 🎯 Pianificazione e Design Patterns con i Modelli GitHub (.NET)
+# 🎯 Modelli di pianificazione e progettazione con Microsoft Foundry (Responses API) (.NET)
 
-## 📋 Obiettivi di Apprendimento
+## 📋 Obiettivi di apprendimento
 
-Questo notebook dimostra modelli di pianificazione e design di livello aziendale per la creazione di agenti intelligenti utilizzando il Microsoft Agent Framework in .NET con i Modelli GitHub. Imparerai a creare agenti capaci di scomporre problemi complessi, pianificare soluzioni multi-step e eseguire flussi di lavoro sofisticati con le funzionalità aziendali di .NET.
+Questo notebook illustra modelli di pianificazione e progettazione di livello aziendale per creare agenti intelligenti usando Microsoft Agent Framework in .NET con Microsoft Foundry (Responses API). Imparerai a creare agenti in grado di scomporre problemi complessi, pianificare soluzioni in più fasi ed eseguire flussi di lavoro sofisticati con le funzionalità aziendali di .NET.
 
-## ⚙️ Prerequisiti e Configurazione
+## ⚙️ Prerequisiti e configurazione
 
-**Ambiente di Sviluppo:**
-- SDK .NET 9.0 o superiore
-- Visual Studio 2022 o VS Code con estensione C#
-- Accesso all'API dei Modelli GitHub
+Gli agenti di questo esempio vengono eseguiti in-process. Chiamano la Responses API del progetto per l'inferenza del modello; non sono versioni di agenti registrate in Foundry. I pacchetti SDK bloccati contrassegnano alcuni tipi di Responses e di strumenti come sperimentali; gli esempi abilitano esplicitamente la generazione di tali diagnostiche.
 
-**Dipendenze Necessarie:**
+**Ambiente di sviluppo:**
+- SDK .NET 10 o versione successiva
+- Visual Studio con supporto per .NET 10 oppure VS Code con l'estensione C#
+- Una sottoscrizione Azure con un progetto Microsoft Foundry e una distribuzione di modelli compatibile con Responses
+- Azure CLI — accedi con `az login`
+
+**Dipendenze necessarie:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="9.9.0" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="9.9.0-preview.1.25458.4" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Configurazione dell'Ambiente (file .env):**
+**Configurazione dell'ambiente (file .env):**
 ```env
-GITHUB_TOKEN=your_github_personal_access_token
-GITHUB_ENDPOINT=https://models.inference.ai.azure.com
-GITHUB_MODEL_ID=gpt-4o-mini
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-## Esecuzione del Codice
+## Esecuzione del codice
 
-Questa lezione include un'implementazione di un'applicazione .NET Single File. Per eseguirla:
+Questa lezione include un'implementazione .NET Single File App. Per eseguirla:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -37,27 +41,27 @@ chmod +x 07-dotnet-agent-framework.cs
 ./07-dotnet-agent-framework.cs
 ```
 
-Oppure utilizza il comando dotnet run:
+Oppure usa il comando dotnet run:
 
 ```bash
 dotnet run 07-dotnet-agent-framework.cs
 ```
 
-## Implementazione del Codice
+## Implementazione del codice
 
-L'implementazione completa è disponibile in `07-dotnet-agent-framework.cs`, che dimostra:
+L'implementazione completa è disponibile in `07-dotnet-agent-framework.cs` e illustra:
 
 - Caricamento della configurazione dell'ambiente con DotNetEnv
-- Configurazione del client OpenAI per i Modelli GitHub
+- Configurazione del client Microsoft Foundry e creazione di un agente IA usando `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
 - Definizione di modelli di dati strutturati (Plan e TravelPlan) con serializzazione JSON
-- Creazione di un agente AI con output strutturato utilizzando lo schema JSON
-- Esecuzione di richieste di pianificazione con risposte tipizzate
+- Creazione di un agente IA con output strutturato usando uno schema JSON
+- Esecuzione di richieste di pianificazione con risposte type-safe
 
-## Concetti Chiave
+## Concetti chiave
 
-### Pianificazione Strutturata con Modelli Tipizzati
+### Pianificazione strutturata con modelli type-safe
 
-L'agente utilizza classi C# per definire la struttura degli output di pianificazione:
+L'agente usa classi C# per definire la struttura degli output di pianificazione:
 
 ```csharp
 public class Plan
@@ -79,39 +83,46 @@ public class TravelPlan
 }
 ```
 
-### Schema JSON per Output Strutturati
+### Schema JSON per output strutturati
 
-L'agente è configurato per restituire risposte che corrispondono allo schema TravelPlan:
+L'agente è configurato per restituire risposte conformi allo schema TravelPlan:
 
 ```csharp
-ChatClientAgentOptions agentOptions = new(name: AGENT_NAME, instructions: AGENT_INSTRUCTIONS)
+ChatClientAgentOptions agentOptions = new()
 {
+    Name = AGENT_NAME,
     ChatOptions = new()
     {
+        Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
-            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
+            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan), inferenceOptions: new()
+            {
+                TransformOptions = new() { DisallowAdditionalProperties = true, RequireAllProperties = true }
+            }),
             schemaName: "TravelPlan",
             schemaDescription: "Travel Plan with main_task and subtasks")
     }
 };
 ```
 
-### Istruzioni per l'Agente di Pianificazione
+### Istruzioni dell'agente di pianificazione
 
-L'agente agisce come coordinatore, delegando compiti a sub-agenti specializzati:
+Il pianificatore riceve le istruzioni di instradamento tramite `ChatOptions.Instructions` e le usa per assegnare le attività secondarie agli agenti elencati di seguito.
 
-- FlightBooking: Per prenotare voli e fornire informazioni sui voli
-- HotelBooking: Per prenotare hotel e fornire informazioni sugli hotel
-- CarRental: Per prenotare auto e fornire informazioni sul noleggio auto
-- ActivitiesBooking: Per prenotare attività e fornire informazioni sulle attività
-- DestinationInfo: Per fornire informazioni sulle destinazioni
-- DefaultAgent: Per gestire richieste generali
+- FlightBooking: per prenotare voli e fornire informazioni sui voli
+- HotelBooking: per prenotare hotel e fornire informazioni sugli hotel
+- CarRental: per prenotare auto e fornire informazioni sul noleggio auto
+- ActivitiesBooking: per prenotare attività e fornire informazioni sulle attività
+- DestinationInfo: per fornire informazioni sulle destinazioni
+- DefaultAgent: per gestire richieste generiche
 
-## Output Atteso
+## Output previsto
 
-Quando esegui l'agente con una richiesta di pianificazione di viaggio, analizzerà la richiesta e genererà un piano strutturato con assegnazioni di compiti appropriate agli agenti specializzati, formattato come JSON conforme allo schema TravelPlan.
+Quando esegui l'agente con una richiesta di pianificazione di viaggio, analizzerà la richiesta e genererà un piano strutturato con assegnazioni appropriate delle attività ad agenti specializzati, formattato come JSON conforme allo schema TravelPlan.
 
 ---
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale umana. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

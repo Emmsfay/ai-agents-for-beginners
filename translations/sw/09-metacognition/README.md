@@ -1,95 +1,97 @@
-[![Multi-Agent Design](../../../translated_images/sw/lesson-9-thumbnail.38059e8af1a5b71d.webp)](https://youtu.be/His9R6gw6Ec?si=3_RMb8VprNvdLRhX)
+[![Muundo wa Mawakala Wengi](../../../translated_images/sw/lesson-9-thumbnail.38059e8af1a5b71d.webp)](https://youtu.be/His9R6gw6Ec?si=3_RMb8VprNvdLRhX)
 
-> _(Bofya picha hapo juu kutazama video ya somo hili)_
-# Metakognisheni katika Wakala wa AI
+> _(Bofya picha iliyo hapo juu ili kutazama video ya somo hili)_
+# Metakognisheni katika Mawakala wa AI
 
 ## Utangulizi
 
-Karibu kwenye somo kuhusu metakognisheni katika wakala wa AI! Sura hii imebuniwa kwa wanaoanza ambao wanavutiwa na jinsi wakala wa AI wanavyoweza kufikiria kuhusu michakato yao ya kufikiri. Mwisho wa somo hili, utaelewa dhana muhimu na kuwa na mifano ya vitendo ya kutumia metakognisheni katika muundo wa wakala wa AI.
+[Daftari la Python](./code_samples/09-python-agent-framework.ipynb) hutumika katika mradi wa Foundry kwa kutumia kuingia kwako kwa CLI. Fuata [usanidi wa kozi](../00-course-setup/README.md#verify-your-setup); ufunguo wa API ulioonyeshwa katika mfano tofauti hapa chini hauhitajiki kwa daftari hili.
+
+Karibu kwenye somo kuhusu metakognisheni katika mawakala wa AI! Sura hii imeundwa kwa ajili ya wanaoanza wanaotaka kujua jinsi mawakala wa AI wanavyoweza kufikiri kuhusu michakato yao wenyewe ya kufikiri. Mwishoni mwa somo hili, utaelewa dhana muhimu na utakuwa na mifano ya vitendo ya kutumia metakognisheni katika muundo wa mawakala wa AI.
 
 ## Malengo ya Kujifunza
 
 Baada ya kukamilisha somo hili, utaweza:
 
-1. Kuelewa athari za mizunguko ya hoja katika ufafanuzi wa wakala.
-2. Kutumia mbinu za upangaji na tathmini kusaidia wakala wanaojiendesha wenyewe.
-3. Kuunda wakala wako mwenyewe anayeweza kuendesha msimbo ili kutekeleza kazi.
+1. Kuelewa athari za mizunguko ya hoja katika ufafanuzi wa mawakala.
+2. Kutumia mbinu za kupanga na kutathmini ili kusaidia mawakala wanaojirekebisha.
+3. Kuunda mawakala wako wenye uwezo wa kurekebisha msimbo ili kutekeleza kazi.
 
 ## Utangulizi wa Metakognisheni
 
-Metakognisheni inahusu michakato ya juu ya kifikra inayohusisha kufikiria kuhusu fikra za mtu binafsi. Kwa wakala wa AI, hii inamaanisha kuwa na uwezo wa kutathmini na kurekebisha matendo yao kulingana na uelewa wa nafsi na uzoefu wa zamani. Metakognisheni, au "kufikiria kuhusu kufikiria," ni dhana muhimu katika maendeleo ya mifumo ya wakala wa AI. Inahusisha mifumo ya AI kuwa na ufahamu wa michakato yao ya ndani na kuwa na uwezo wa kufuatilia, kudhibiti, na kubadilisha tabia zao ipasavyo. Kama tunavyofanya tunapojua hali ya mtu au tunapoangalia tatizo. Uelewa huu wa nafsi unaweza kusaidia mifumo ya AI kufanya maamuzi bora, kugundua makosa, na kuboresha utendaji wao kwa muda- tena ikihusiana na jaribio la Turing na mjadala kuhusu kama AI itachukua nafasi.
+Metakognisheni inarejelea michakato ya juu zaidi ya utambuzi inayohusisha kufikiri kuhusu fikra za mtu mwenyewe. Kwa mawakala wa AI, hii inamaanisha kuwa na uwezo wa kutathmini na kurekebisha matendo yao kulingana na kujitambua na uzoefu wa awali. Metakognisheni, au "kufikiri kuhusu fikra," ni dhana muhimu katika uundaji wa mifumo ya AI inayotenda kama wakala. Inahusisha mifumo ya AI kutambua michakato yake ya ndani na kuweza kufuatilia, kudhibiti na kurekebisha tabia yake ipasavyo. Ni sawa na tunavyofanya tunapochunguza hali ya watu waliotuzunguka au tunapotazama tatizo. Kujitambua huku kunaweza kusaidia mifumo ya AI kufanya maamuzi bora, kutambua makosa na kuboresha utendaji wake baada ya muda—na hivyo kuunganika tena na jaribio la Turing na mjadala kuhusu iwapo AI itatawala.
 
-Katika muktadha wa mifumo ya wakala wa AI, metakognisheni inaweza kusaidia kushughulikia changamoto kadhaa, kama vile:
-- Uwainishaji: Kuhakikisha mifumo ya AI inaweza kueleza hoja na maamuzi yao.
-- Hoja: Kuongeza uwezo wa mifumo ya AI kusintetisha taarifa na kufanya maamuzi sahihi.
-- Mabadiliko: Kuwezesha mifumo ya AI kuendana na mazingira mapya na mabadiliko ya hali.
-- Utambuzi: Kuboresha usahihi wa mifumo ya AI katika kutambua na kufasiri data kutoka mazingira yao.
+Katika muktadha wa mifumo ya AI inayotenda kama wakala, metakognisheni inaweza kusaidia kukabiliana na changamoto kadhaa, kama vile:
+- Uwazi: Kuhakikisha kwamba mifumo ya AI inaweza kueleza hoja na maamuzi yake.
+- Utoaji hoja: Kuimarisha uwezo wa mifumo ya AI kuunganisha taarifa na kufanya maamuzi yenye msingi imara.
+- Urekebishaji: Kuruhusu mifumo ya AI kuzoea mazingira mapya na hali zinazobadilika.
+- Utambuzi: Kuboresha usahihi wa mifumo ya AI katika kutambua na kufasiri data kutoka katika mazingira yake.
 
 ### Metakognisheni ni Nini?
 
-Metakognisheni, au "kufikiria kuhusu kufikiria," ni mchakato wa juu wa kifikra unaojumuisha uelewa wa nafsi na udhibiti wa michakato ya kifikra ya mtu binafsi. Katika ulimwengu wa AI, metakognisheni inawawezesha wakala kutathmini na kubadilisha mikakati na matendo yao, na kusababisha uboreshaji wa utatuzi wa matatizo na uwezo wa kufanya maamuzi. Kwa kuelewa metakognisheni, unaweza kubuni wakala wa AI ambao si tu akili zaidi bali pia wenye uwezo wa kuendana na ufanisi zaidi. Katika metakognisheni ya kweli, utaona AI ikitoa hoja wazi kuhusu hoja yake mwenyewe.
+Metakognisheni, au "kufikiri kuhusu fikra," ni mchakato wa juu zaidi wa utambuzi unaohusisha kujitambua na kujidhibiti kwa michakato ya utambuzi ya mtu mwenyewe. Katika ulimwengu wa AI, metakognisheni huwezesha mawakala kutathmini na kurekebisha mikakati na matendo yao, na hivyo kuboresha uwezo wao wa kutatua matatizo na kufanya maamuzi. Kwa kuelewa metakognisheni, unaweza kubuni mawakala wa AI ambao si werevu zaidi tu, bali pia wanaoweza kuzoea na kufanya kazi kwa ufanisi zaidi. Katika metakognisheni halisi, ungeona AI ikitoa hoja waziwazi kuhusu namna inavyotoa hoja yenyewe.
 
-Mfano: “Nilipendelea ndege za bei nafuu kwa sababu… Inawezekana napoteza ndege za moja kwa moja, hivyo acheni nirejee tena.”.
-Kufuata jinsi au kwa nini ilichagua njia fulani.
-- Kutambua kwamba ilifanya makosa kwa kuwa imetegemea sana mapendeleo ya mtumiaji kutoka kipindi kilichopita, hivyo inabadilisha mkakati wake wa kufanya maamuzi siyo tu pendekezo la mwisho.
-- Kuchunguza mifumo kama, “Kila ninapomuona mtumiaji akikataa 'macho tupu', sihitaji tu kuondoa vivutio fulani bali pia kufikiria kuwa njia yangu ya kuchagua ‘vituo bora’ ni mbaya ikiwa kila mara niongeza kwa umaarufu.”
+Mfano: “Nilipa kipaumbele safari za ndege za bei nafuu kwa sababu… Huenda ninakosa safari za ndege za moja kwa moja, kwa hiyo wacha nichunguze tena.”.
+Kuweka kumbukumbu ya jinsi au kwa nini ilichagua njia fulani.
+- Kubaini kwamba ilifanya makosa kwa sababu ilitegemea mno mapendeleo ya mtumiaji kutoka mara iliyopita, hivyo inabadilisha mkakati wake wa kufanya maamuzi badala ya kubadilisha tu pendekezo la mwisho.
+- Kutambua mifumo kama vile, “Kila ninapomwona mtumiaji akitaja ‘watu wengi kupita kiasi,’ sipaswi tu kuondoa vivutio fulani, bali pia kutafakari kwamba mbinu yangu ya kuchagua ‘vivutio bora’ ina dosari ikiwa kila mara ninavipanga kulingana na umaarufu.”
 
-### Umuhimu wa Metakognisheni kwa Wakala wa AI
+### Umuhimu wa Metakognisheni katika Mawakala wa AI
 
-Metakognisheni ina jukumu muhimu katika muundo wa wakala wa AI kwa sababu kadhaa:
+Metakognisheni ina jukumu muhimu katika muundo wa mawakala wa AI kwa sababu kadhaa:
 
-![Importance of Metacognition](../../../translated_images/sw/importance-of-metacognition.b381afe9aae352f7.webp)
+![Umuhimu wa Metakognisheni](../../../translated_images/sw/importance-of-metacognition.b381afe9aae352f7.webp)
 
-- Kujitathmini: Wakala wanaweza kutathmini utendaji wao na kubaini maeneo ya kuboresha.
-- Uwezo wa Kuendana: Wakala wanaweza kubadilisha mikakati yao kulingana na uzoefu wa zamani na mazingira yanayobadilika.
-- Rekebisho za Makosa: Wakala wanaweza kugundua na kurekebisha makosa kwa kujitegemea, na kusababisha matokeo sahihi zaidi.
-- Usimamizi wa Rasilimali: Wakala wanaweza kuboresha matumizi ya rasilimali, kama vile muda na nguvu za kompyuta, kwa kupanga na kutathmini matendo yao.
+- Kujitathmini: Mawakala wanaweza kutathmini utendaji wao wenyewe na kubaini maeneo yanayohitaji kuboreshwa.
+- Uwezo wa kuzoea: Mawakala wanaweza kurekebisha mikakati yao kulingana na uzoefu wa awali na mabadiliko ya mazingira.
+- Usahihishaji wa Makosa: Mawakala wanaweza kutambua na kusahihisha makosa wenyewe, na hivyo kupata matokeo sahihi zaidi.
+- Usimamizi wa Rasilimali: Mawakala wanaweza kuboresha matumizi ya rasilimali, kama vile muda na uwezo wa kihesabu, kwa kupanga na kutathmini matendo yao.
 
-## Sehemu za Wakala wa AI
+## Vipengele vya Wakala wa AI
 
-Kabla ya kuingia kwenye michakato ya metakognisheni, ni muhimu kuelewa sehemu za msingi za wakala wa AI. Wakala wa AI kawaida huwa na:
+Kabla ya kuchunguza michakato ya metakognisheni, ni muhimu kuelewa vipengele vya msingi vya wakala wa AI. Kwa kawaida, wakala wa AI hujumuisha:
 
-- Persona: Tabia na sifa za wakala, ambazo huamua jinsi anavyoshirikiana na watumiaji.
-- Vifaa: Uwezo na kazi ambazo wakala anaweza kutekeleza.
-- Ujuzi: Maarifa na utaalamu ambao wakala anamiliki.
+- Haiba: Sifa za kibinafsi na tabia za wakala, ambazo hufafanua jinsi anavyowasiliana na watumiaji.
+- Zana: Uwezo na kazi ambazo wakala anaweza kutekeleza.
+- Ujuzi: Maarifa na utaalamu alionao wakala.
 
-Sehemu hizi hufanya kazi pamoja kuunda "kikundi cha utaalamu" ambacho kinaweza kutekeleza kazi maalum.
+Vipengele hivi hufanya kazi pamoja ili kuunda "kitengo cha utaalamu" kinachoweza kutekeleza kazi mahususi.
 
 **Mfano**:
-Fikiria wakala wa usafiri, huduma za wakala ambao si tu kupanga likizo yako bali pia kubadilisha njia yake kulingana na data za moja kwa moja na uzoefu wa safari za wateja wa zamani.
+Fikiria kuhusu wakala wa usafiri, huduma za mawakala ambazo hazipangi likizo yako tu bali pia hurekebisha njia yake kulingana na data ya wakati halisi na uzoefu wa awali wa safari za wateja.
 
 ### Mfano: Metakognisheni katika Huduma ya Wakala wa Usafiri
 
-Fikiria unabuni huduma ya wakala wa usafiri inayotumia AI. Wakala huyu, "Wakala wa Usafiri," husaidia watumiaji kupanga likizo zao. Ili kuingiza metakognisheni, Wakala wa Usafiri unahitaji kutathmini na kurekebisha matendo yake kulingana na uelewa wa nafsi na uzoefu wa zamani. Hapa ni jinsi metakognisheni inaweza kucheza sehemu:
+Fikiria kwamba unabuni huduma ya wakala wa usafiri inayoendeshwa na AI. Wakala huyu, "Travel Agent," huwasaidia watumiaji kupanga likizo zao. Ili kujumuisha metakognisheni, Travel Agents anahitaji kutathmini na kurekebisha matendo yake kulingana na kujitambua na uzoefu wa awali. Hivi ndivyo metakognisheni inavyoweza kuchangia:
 
 #### Kazi ya Sasa
 
-Kazi ya sasa ni kusaidia mtumiaji kupanga safari kwenda Paris.
+Kazi ya sasa ni kumsaidia mtumiaji kupanga safari ya kwenda Paris.
 
-#### Hatua za Kumaliza Kazi
+#### Hatua za Kukamilisha Kazi
 
-1. **Kusanya Mapendeleo ya Mtumiaji**: Muulize mtumiaji kuhusu tarehe za usafiri, bajeti, mambo anayopenda (kama vile makumbusho, vyakula, ununuzi), na mahitaji maalum yoyote.
-2. **Pata Taarifa**: Tafuta chaguzi za ndege, malazi, vivutio, na mikahawa inayolingana na mapendeleo ya mtumiaji.
-3. **Tengeneza Mapendekezo**: Toa ratiba iliyobinafsishwa na maelezo ya ndege, uhifadhi wa hoteli, na shughuli zilizopendekezwa.
-4. **Badilisha Kwa Kulingana na Maoni**: Muulize mtumiaji maoni kuhusu mapendekezo na fanya marekebisho muhimu.
+1. **Kukusanya Mapendeleo ya Mtumiaji**: Muulize mtumiaji kuhusu tarehe zake za kusafiri, bajeti, mambo anayopenda (kwa mfano, makumbusho, vyakula, ununuzi), na mahitaji yoyote mahususi.
+2. **Kupata Taarifa**: Tafuta chaguo za safari za ndege, malazi, vivutio na mikahawa zinazolingana na mapendeleo ya mtumiaji.
+3. **Kutoa Mapendekezo**: Toa ratiba ya safari iliyobinafsishwa yenye maelezo ya safari za ndege, nafasi zilizowekwa hotelini na shughuli zinazopendekezwa.
+4. **Kurekebisha Kulingana na Maoni**: Muulize mtumiaji maoni yake kuhusu mapendekezo hayo na ufanye marekebisho yanayohitajika.
 
 #### Rasilimali Zinazohitajika
 
-- Upatikanaji wa hifadhidata za ndege na hoteli.
+- Ufikiaji wa hifadhidata za kuhifadhi nafasi za safari za ndege na hoteli.
 - Taarifa kuhusu vivutio na mikahawa ya Paris.
-- Data za maoni ya watumiaji kutoka kwa mawasiliano ya awali.
+- Data ya maoni ya watumiaji kutoka katika mawasiliano ya awali.
 
 #### Uzoefu na Kujitathmini
 
-Wakala wa Usafiri hutumia metakognisheni kutathmini utendaji wake na kujifunza kutoka kwa uzoefu wa zamani. Kwa mfano:
+Travel Agent hutumia metakognisheni kutathmini utendaji wake na kujifunza kutokana na uzoefu wa awali. Kwa mfano:
 
-1. **Kuchambua Maoni ya Mtumiaji**: Wakala wa Usafiri hukagua maoni ya mtumiaji ili kubaini mapendekezo ambayo yalipokelewa vizuri na yale yasiyopokelewa. Hubadilisha mapendekezo ya baadaye ipasavyo.
-2. **Uwezo wa Kuendana**: Ikiwa mtumiaji ametaja awali kutotaka maeneo yenye watu wengi, Wakala wa Usafiri atazuia kupendekeza maeneo maarufu wakati wa saa za kilele siku za usafiri zijazo.
-3. **Rekebisho la Makosa**: Ikiwa Wakala wa Usafiri alifanya kosa katika uhifadhi wa zamani, kama kupendekeza hoteli iliyokuwa imejaa, hujifunza kukagua upatikanaji kwa makini zaidi kabla ya kutoa mapendekezo.
+1. **Kuchanganua Maoni ya Mtumiaji**: Travel Agent hukagua maoni ya watumiaji ili kubaini mapendekezo yaliyopokelewa vizuri na yale ambayo hayakupokelewa vizuri. Hurekebisha mapendekezo yake ya baadaye ipasavyo.
+2. **Uwezo wa KuzoEA**: Ikiwa mtumiaji amewahi kusema hapendi maeneo yenye watu wengi, Travel Agent ataepuka kupendekeza maeneo maarufu ya watalii wakati wa saa zenye msongamano mkubwa siku zijazo.
+3. **Usahihishaji wa Makosa**: Ikiwa Travel Agent alifanya kosa katika nafasi iliyowekwa hapo awali, kama vile kupendekeza hoteli iliyokuwa imejaa, hujifunza kukagua upatikanaji kwa makini zaidi kabla ya kutoa mapendekezo.
 
-#### Mfano wa Mjenzi wa Programu
+#### Mfano wa Vitendo kwa Wasanidi
 
-Hapa kuna mfano rahisi wa msimbo wa Travel Agent unapoingiza metakognisheni:
+Huu hapa ni mfano rahisi wa jinsi msimbo wa Travel Agents unavyoweza kuonekana unapojumuisha metakognisheni:
 
 ```python
 class Travel_Agent:
@@ -101,7 +103,7 @@ class Travel_Agent:
         self.user_preferences = preferences
 
     def retrieve_information(self):
-        # Tafuta ndege, hoteli, na vivutio kulingana na mapendeleo
+        # Search for flights, hotels, and attractions based on preferences
         flights = search_flights(self.user_preferences)
         hotels = search_hotels(self.user_preferences)
         attractions = search_attractions(self.user_preferences)
@@ -114,10 +116,10 @@ class Travel_Agent:
 
     def adjust_based_on_feedback(self, feedback):
         self.experience_data.append(feedback)
-        # Changanua maoni na rekebisha mapendekezo ya baadaye
+        # Analyze feedback and adjust future recommendations
         self.user_preferences = adjust_preferences(self.user_preferences, feedback)
 
-# Mfano wa matumizi
+# Example usage
 travel_agent = Travel_Agent()
 preferences = {
     "destination": "Paris",
@@ -134,70 +136,70 @@ travel_agent.adjust_based_on_feedback(feedback)
 
 #### Kwa Nini Metakognisheni ni Muhimu
 
-- **Kujitathmini**: Wakala wanaweza kuchambua utendaji wao na kubaini maeneo ya kuboresha.
-- **Uwezo wa Kuendana**: Wakala wanaweza kubadilisha mikakati kulingana na maoni na mabadiliko ya hali.
-- **Rekebisho la Makosa**: Wakala wanaweza kugundua na kufuta makosa kwa kujitegemea.
-- **Usimamizi wa Rasilimali**: Wakala wanaweza kuboresha matumizi ya rasilimali, kama vile muda na nguvu za kompyuta.
+- **Kujitathmini**: Mawakala wanaweza kuchanganua utendaji wao na kubaini maeneo yanayohitaji kuboreshwa.
+- **Uwezo wa kuzoea**: Mawakala wanaweza kurekebisha mikakati kulingana na maoni na mabadiliko ya hali.
+- **Usahihishaji wa Makosa**: Mawakala wanaweza kutambua na kusahihisha makosa wenyewe.
+- **Usimamizi wa Rasilimali**: Mawakala wanaweza kuboresha matumizi ya rasilimali, kama vile muda na uwezo wa kihesabu.
 
-Kwa kuingiza metakognisheni, Wakala wa Usafiri anaweza kutoa mapendekezo ya usafiri ambayo ni binafsi zaidi na sahihi, na kuboresha uzoefu wa mtumiaji kwa ujumla.
+Kwa kujumuisha metakognisheni, Travel Agent anaweza kutoa mapendekezo ya safari yaliyobinafsishwa na sahihi zaidi, na kuboresha uzoefu wa jumla wa mtumiaji.
 
 ---
 
-## 2. Upangaji katika Wakala
+## 2. Upangaji katika Mawakala
 
-Upangaji ni sehemu muhimu ya tabia ya wakala wa AI. Inahusisha kufafanua hatua zinazohitajika kufikia lengo, kuzingatia hali ya sasa, rasilimali, na vizingiti vinavyoweza kutokea.
+Upangaji ni sehemu muhimu ya tabia ya wakala wa AI. Unahusisha kueleza hatua zinazohitajika ili kufikia lengo, kwa kuzingatia hali ya sasa, rasilimali na vikwazo vinavyowezekana.
 
 ### Vipengele vya Upangaji
 
-- **Kazi ya Sasa**: Tafsiri kazi kwa uwazi.
-- **Hatua za Kumaliza Kazi**: Gawanya kazi kuwa hatua ndogo ndogo zinazoweza kudhibitiwa.
-- **Rasilimali Zinazohitajika**: Tambua rasilimali zinazohitajika.
-- **Uzoefu**: Tumia uzoefu wa zamani kusaidia kupanga.
+- **Kazi ya Sasa**: Fafanua kazi kwa uwazi.
+- **Hatua za Kukamilisha Kazi**: Gawa kazi katika hatua zinazoweza kudhibitiwa.
+- **Rasilimali Zinazohitajika**: Bainisha rasilimali zinazohitajika.
+- **Uzoefu**: Tumia uzoefu wa awali kusaidia kupanga.
 
 **Mfano**:
-Hapa ni hatua ambazo Wakala wa Usafiri anahitaji kuchukua kusaidia mtumiaji kupanga safari yake kwa ufanisi:
+Hizi hapa ni hatua ambazo Travel Agent anahitaji kuchukua ili kumsaidia mtumiaji kupanga safari yake kwa ufanisi:
 
-### Hatua za Wakala wa Usafiri
+### Hatua za Travel Agent
 
-1. **Kusanya Mapendeleo ya Mtumiaji**
-   - Muulize mtumiaji maelezo kuhusu tarehe za usafiri, bajeti, mambo anayopenda, na mahitaji maalum.
-   - Mifano: "Utapanga kusafiri lini?" "Bajeti yako ni kiasi gani?" "Ni shughuli gani unazopenda wakati wa likizo?"
+1. **Kukusanya Mapendeleo ya Mtumiaji**
+   - Muulize mtumiaji maelezo kuhusu tarehe zake za kusafiri, bajeti, mambo anayopenda na mahitaji yoyote mahususi.
+   - Mifano: "Unapanga kusafiri lini?" "Bajeti yako ni kati ya kiasi gani?" "Unafurahia shughuli gani wakati wa likizo?"
 
-2. **Pata Taarifa**
-   - Tafuta chaguzi za usafiri zinazolingana na mapendeleo ya mtumiaji.
-   - **Ndege**: Tafuta ndege zilizopo ndani ya bajeti ya mtumiaji na tarehe za kusafiri alizotaka.
-   - **Malazi**: Tafuta hoteli au nyumba za kukodisha zinazolingana na mapendeleo ya mtumiaji kuhusu eneo, bei, na huduma.
-   - **Vitutio na Mikahawa**: Tambua vivutio maarufu, shughuli, na maeneo ya chakula yanayolingana na mambo anayopenda mtumiaji.
+2. **Kupata Taarifa**
+   - Tafuta chaguo za safari zinazofaa kulingana na mapendeleo ya mtumiaji.
+   - **Safari za Ndege**: Tafuta safari za ndege zinazopatikana ndani ya bajeti ya mtumiaji na katika tarehe anazopendelea za kusafiri.
+   - **Malazi**: Tafuta hoteli au nyumba za kupangisha zinazolingana na mapendeleo ya mtumiaji kuhusu eneo, bei na huduma.
+   - **Vivutio na Mikahawa**: Bainisha vivutio, shughuli na chaguo za migahawa maarufu zinazolingana na mambo anayopenda mtumiaji.
 
-3. **Tengeneza Mapendekezo**
-   - Kusanya taarifa zilizopatikana katika ratiba iliyobinafsishwa.
-   - Toa maelezo kama chaguzi za ndege, uhifadhi wa hoteli, na shughuli zilizopendekezwa, ukihakikisha mapendekezo yanalingana na mapendeleo ya mtumiaji.
+3. **Kutoa Mapendekezo**
+   - Kusanya taarifa zilizopatikana na kuziandaa kuwa ratiba ya safari iliyobinafsishwa.
+   - Toa maelezo kama vile chaguo za safari za ndege, nafasi zilizowekwa hotelini na shughuli zinazopendekezwa, ukihakikisha kwamba mapendekezo yanafaa mapendeleo ya mtumiaji.
 
-4. **Wasilisha Ratiba kwa Mtumiaji**
-   - Shiriki ratiba iliyopendekezwa na mtumiaji ajili ya mapitio.
-   - Mfano: "Hii ni ratiba niliyopendekeza kwa safari yako kwenda Paris. Inajumuisha maelezo ya ndege, uhifadhi wa hoteli, na orodha ya shughuli na mikahawa iliyopendekezwa. Niambie maoni yako!"
+4. **Kuwasilisha Ratiba ya Safari kwa Mtumiaji**
+   - Mshirikishe mtumiaji ratiba ya safari iliyopendekezwa ili aikague.
+   - Mfano: "Hii hapa ni ratiba ya safari inayopendekezwa kwa safari yako ya kwenda Paris. Inajumuisha maelezo ya safari za ndege, nafasi zilizowekwa hotelini na orodha ya shughuli na mikahawa inayopendekezwa. Nijulishe unavyofikiri!"
 
-5. **Kusanya Maoni**
-   - Muulize mtumiaji maoni kuhusu ratiba iliyopendekezwa.
-   - Mifano: "Je, unapenda chaguzi za ndege?" "Je, hoteli inakidhi mahitaji yako?" "Kuna shughuli zozote ungependa kuongeza au kuondoa?"
+5. **Kukusanya Maoni**
+   - Muulize mtumiaji maoni yake kuhusu ratiba ya safari iliyopendekezwa.
+   - Mifano: "Unapenda chaguo za safari za ndege?" "Hoteli inakidhi mahitaji yako?" "Kuna shughuli zozote ambazo ungependa kuongeza au kuondoa?"
 
-6. **Badilisha Kulingana na Maoni**
-   - Rekebisha ratiba kulingana na maoni ya mtumiaji.
-   - Fanya marekebisho muhimu kwa upangaji ndege, malazi na mapendekezo ya shughuli ili kuendana zaidi na mapendeleo ya mtumiaji.
+6. **Kurekebisha Kulingana na Maoni**
+   - Rekebisha ratiba ya safari kulingana na maoni ya mtumiaji.
+   - Fanya mabadiliko yanayohitajika kwenye mapendekezo ya safari za ndege, malazi na shughuli ili yafanane zaidi na mapendeleo ya mtumiaji.
 
 7. **Uthibitisho wa Mwisho**
-   - Wasilisha ratiba iliyosasishwa kwa mtumiaji kwa uthibitisho wa mwisho.
-   - Mfano: "Nimefanya marekebisho kulingana na maoni yako. Hii ni ratiba iliyosahihishwa. Je, kila kitu kinaonekana sawa kwako?"
+   - Mwasilishe mtumiaji ratiba ya safari iliyosasishwa ili athibitishe mara ya mwisho.
+   - Mfano: "Nimefanya marekebisho kulingana na maoni yako. Hii hapa ratiba ya safari iliyosasishwa. Je, kila kitu kinaonekana kuwa sawa kwako?"
 
-8. **Fanya Uhifadhi na Thibitisha**
-   - Mara mtumiaji atakubali ratiba, endelea na uhifadhi wa ndege, malazi, na shughuli zozote zilizopangwa awali.
-   - Tuma maelezo ya uthibitisho kwa mtumiaji.
+8. **Kuweka Nafasi na Kuthibitisha Uhifadhi**
+   - Mtumiaji akiidhinisha ratiba ya safari, endelea kuweka nafasi za safari za ndege na malazi, pamoja na shughuli zozote zilizopangwa mapema.
+   - Mtumie mtumiaji maelezo ya uthibitisho.
 
-9. **Toa Msaada Endelevu**
-   - Kuwa tayari kusaidia mtumiaji na mabadiliko au maombi ya ziada kabla na wakati wa safari yao.
-   - Mfano: "Kama utahitaji msaada zaidi wakati wa safari yako, jisikie huru kuwasiliana nami wakati wowote!"
+9. **Kutoa Usaidizi Endelevu**
+   - Endelea kupatikana ili kumsaidia mtumiaji kuhusu mabadiliko yoyote au maombi ya ziada kabla na wakati wa safari yake.
+   - Mfano: "Ikiwa utahitaji msaada wowote zaidi wakati wa safari yako, jisikie huru kuwasiliana nami wakati wowote!"
 
-### Mfano wa Mwingiliano
+### Mfano wa Mazungumzo
 
 ```python
 class Travel_Agent:
@@ -223,7 +225,7 @@ class Travel_Agent:
         self.experience_data.append(feedback)
         self.user_preferences = adjust_preferences(self.user_preferences, feedback)
 
-# Mfano wa matumizi ndani ya ombi la booing
+# Example usage within a booing request
 travel_agent = Travel_Agent()
 preferences = {
     "destination": "Paris",
@@ -238,48 +240,48 @@ feedback = {"liked": ["Louvre Museum"], "disliked": ["Eiffel Tower (too crowded)
 travel_agent.adjust_based_on_feedback(feedback)
 ```
 
-## 3. Mfumo wa RAG wa Marekebisho
+## 3. Mfumo wa RAG ya Kurekebisha
 
-Kwanza anza kwa kuelewa tofauti kati ya Kifaa cha RAG na Upakuaji wa Muktadha wa kabla
+Kwanza, tuanze kwa kuelewa tofauti kati ya Zana ya RAG na Upakiaji wa Muktadha wa Awali
 
-![RAG vs Context Loading](../../../translated_images/sw/rag-vs-context.9eae588520c00921.webp)
+![RAG dhidi ya Upakiaji wa Muktadha](../../../translated_images/sw/rag-vs-context.9eae588520c00921.webp)
 
-### Uzalishaji Ukioungwa Mkono na Upataji (RAG)
+### Uzalishaji Ulioimarishwa kwa Urejeshaji (RAG)
 
-RAG huunganisha mfumo wa upataji na mfano wa kizazi. Wakati swali linaulizwa, mfumo wa upataji huchukua hati muhimu au data kutoka chanzo cha nje, na taarifa hii inayotolewa hutumika kuongeza pembejeo kwa mfano wa kizazi. Hii inasaidia mfano kutoa majibu sahihi zaidi na yanayofaa muktadha.
+RAG huunganisha mfumo wa urejeshaji na modeli zalishi. Hoja inapowasilishwa, mfumo wa urejeshaji hupata nyaraka au data husika kutoka kwenye chanzo cha nje, na taarifa hizi zilizopatikana hutumiwa kuongeza maudhui ya ingizo la modeli zalishi. Hii husaidia modeli kutoa majibu sahihi zaidi na yanayohusiana vyema na muktadha.
 
-Katika mfumo wa RAG, wakala hutafuta taarifa muhimu kutoka kwenye hifadhidata ya maarifa na kuitumia kuzalisha majibu au matendo yanayofaa.
+Katika mfumo wa RAG, wakala hupata taarifa husika kutoka kwenye msingi wa maarifa na kuzitumia kutoa majibu au matendo yanayofaa.
 
-### Mbinu ya RAG ya Marekebisho
+### Mbinu ya RAG ya Kurekebisha
 
-Mbinu ya RAG ya Marekebisho inalenga kutumia mbinu za RAG kurekebisha makosa na kuboresha usahihi wa wakala wa AI. Hii inajumuisha:
+Mbinu ya RAG ya Kurekebisha hulenga kutumia mbinu za RAG kusahihisha makosa na kuboresha usahihi wa mawakala wa AI. Hii inahusisha:
 
-1. **Mbinu ya Kuendeleza**: Kutumia maelekezo maalum kuongoza wakala katika kupata taarifa muhimu.
-2. **Kifaa**: Kutekeleza algoriti na mifumo inayowezesha wakala kutathmini umuhimu wa taarifa iliyo pata na kutoa majibu sahihi.
-3. **Tathmini**: Kuendelea kutathmini utendaji wa wakala na kufanya marekebisho ili kuboresha usahihi na ufanisi wake.
+1. **Mbinu ya Utoaji Maelekezo**: Kutumia maelekezo mahususi kumwongoza wakala kupata taarifa husika.
+2. **Zana**: Kutekeleza algoriti na mifumo inayomwezesha wakala kutathmini umuhimu wa taarifa zilizopatikana na kutoa majibu sahihi.
+3. **Tathmini**: Kutathmini utendaji wa wakala kila mara na kufanya marekebisho ili kuboresha usahihi na ufanisi wake.
 
-#### Mfano: RAG ya Marekebisho katika Wakala wa Utafutaji
+#### Mfano: RAG ya Kurekebisha katika Wakala wa Utafutaji
 
-Fikiria wakala wa utafutaji anayepata taarifa kutoka intaneti kujibu maswali ya mtumiaji. Mbinu ya RAG ya Marekebisho inaweza kujumuisha:
+Fikiria wakala wa utafutaji anayepata taarifa kutoka kwenye wavuti ili kujibu maswali ya watumiaji. Mbinu ya RAG ya Kurekebisha inaweza kuhusisha:
 
-1. **Mbinu ya Kuendeleza**: Kuunda maswali ya utafutaji kulingana na maelezo ya mtumiaji.
-2. **Kifaa**: Kutumia lugha ya asili na algoriti za mashine kujifunza kupanga na kuchuja matokeo ya utafutaji.
-3. **Tathmini**: Kuchambua maoni ya watumiaji kubaini na kurekebisha makosa katika taarifa zilizopatikana.
+1. **Mbinu ya Utoaji Maelekezo**: Kuunda hoja za utafutaji kulingana na ingizo la mtumiaji.
+2. **Zana**: Kutumia uchakataji wa lugha asilia na algoriti za ujifunzaji wa mashine kupanga na kuchuja matokeo ya utafutaji.
+3. **Tathmini**: Kuchanganua maoni ya watumiaji ili kutambua na kusahihisha taarifa zisizo sahihi zilizopatikana.
 
-### RAG ya Marekebisho katika Wakala wa Usafiri
+### RAG ya Kurekebisha katika Travel Agent
 
-RAG ya Marekebisho (Uzalishaji Ukioungwa Mkono na Upataji) huongeza uwezo wa AI kupata na kutoa taarifa wakati ikirekebisha usahihi wake. Turejee jinsi Wakala wa Usafiri anavyoweza kutumia Mbinu ya RAG ya Marekebisho kutoa mapendekezo ya usafiri sahihi zaidi na yenye uhusiano.
+RAG ya Kurekebisha (Uzalishaji Ulioimarishwa kwa Urejeshaji) huongeza uwezo wa AI kupata na kuzalisha taarifa huku ikisahihisha makosa yoyote. Hebu tuone jinsi Travel Agent anavyoweza kutumia mbinu ya RAG ya Kurekebisha ili kutoa mapendekezo ya safari yaliyo sahihi na yanayofaa zaidi.
 
-Hii inajumuisha:
+Hii inahusisha:
 
-- **Mbinu ya Kuendeleza:** Kutumia maelekezo maalum kuongoza wakala katika kupata taarifa muhimu.
-- **Kifaa:** Kutekeleza algoriti na mifumo inayomruhusu wakala kutathmini umuhimu wa taarifa iliyo pata na kutoa majibu sahihi.
-- **Tathmini:** Kuendelea kutathmini utendaji wa wakala na kufanya marekebisho ili kuboresha usahihi na ufanisi wake.
+- **Mbinu ya Utoaji Maelekezo:** Kutumia maelekezo mahususi kumwongoza wakala kupata taarifa husika.
+- **Zana:** Kutekeleza algoriti na mifumo inayomwezesha wakala kutathmini umuhimu wa taarifa zilizopatikana na kutoa majibu sahihi.
+- **Tathmini:** Kutathmini utendaji wa wakala kila mara na kufanya marekebisho ili kuboresha usahihi na ufanisi wake.
 
-#### Hatua za Kutekeleza RAG ya Marekebisho katika Wakala wa Usafiri
+#### Hatua za Kutekeleza RAG ya Kurekebisha katika Travel Agent
 
-1. **Mwingiliano wa Awali na Mtumiaji**
-   - Wakala wa Usafiri hukusanya mapendeleo ya awali kutoka kwa mtumiaji, kama vile mahali pa kwenda, tarehe za usafiri, bajeti, na mambo anayopenda.
+1. **Mawasiliano ya Awali na Mtumiaji**
+   - Travel Agent hukusanya mapendeleo ya awali kutoka kwa mtumiaji, kama vile anakoenda, tarehe za kusafiri, bajeti na mambo anayopenda.
    - Mfano:
 
      ```python
@@ -291,8 +293,8 @@ Hii inajumuisha:
      }
      ```
 
-2. **Upataji wa Taarifa**
-   - Wakala wa Usafiri anapokea taarifa kuhusu ndege, malazi, vivutio, na mikahawa kulingana na mapendeleo ya mtumiaji.
+2. **Urejeshaji wa Taarifa**
+   - Travel Agent hupata taarifa kuhusu safari za ndege, malazi, vivutio na mikahawa kulingana na mapendeleo ya mtumiaji.
    - Mfano:
 
      ```python
@@ -301,8 +303,8 @@ Hii inajumuisha:
      attractions = search_attractions(preferences)
      ```
 
-3. **Kuzalisha Mapendekezo ya Awali**
-   - Wakala wa Usafiri hutumia taarifa zilizopatikana kutengeneza ratiba iliyobinafsishwa.
+3. **Kutoa Mapendekezo ya Awali**
+   - Travel Agent hutumia taarifa zilizopatikana kutengeneza ratiba ya safari iliyobinafsishwa.
    - Mfano:
 
      ```python
@@ -310,8 +312,8 @@ Hii inajumuisha:
      print("Suggested Itinerary:", itinerary)
      ```
 
-4. **Kusanya Maoni ya Mtumiaji**
-   - Wakala wa Usafiri huomba maoni kuhusu mapendekezo ya awali.
+4. **Kukusanya Maoni ya Mtumiaji**
+   - Travel Agent humuuliza mtumiaji maoni yake kuhusu mapendekezo ya awali.
    - Mfano:
 
      ```python
@@ -321,8 +323,8 @@ Hii inajumuisha:
      }
      ```
 
-5. **Mchakato wa RAG wa Marekebisho**
-   - **Mbinu ya Kuendeleza**: Wakala wa Usafiri huunda maswali mapya ya utafutaji kulingana na maoni ya mtumiaji.
+5. **Mchakato wa RAG ya Kurekebisha**
+   - **Mbinu ya Utoaji Maelekezo**: Travel Agent huunda hoja mpya za utafutaji kulingana na maoni ya mtumiaji.
      - Mfano:
 
        ```python
@@ -330,7 +332,7 @@ Hii inajumuisha:
            preferences["avoid"] = feedback["disliked"]
        ```
 
-   - **Kifaa**: Wakala wa Usafiri hutumia algoriti kupanga na kuchuja matokeo mapya ya utafutaji, akisisitiza umuhimu kulingana na maoni ya mtumiaji.
+   - **Zana**: Travel Agent hutumia algoriti kupanga na kuchuja matokeo mapya ya utafutaji, na kuyapa uzito kulingana na umuhimu wake kwa kuzingatia maoni ya mtumiaji.
      - Mfano:
 
        ```python
@@ -339,7 +341,7 @@ Hii inajumuisha:
        print("Updated Itinerary:", new_itinerary)
        ```
 
-   - **Tathmini**: Wakala wa Usafiri huendelea kutathmini umuhimu na usahihi wa mapendekezo yake kwa kuchambua maoni ya mtumiaji na kufanya marekebisho yanayohitajika.
+   - **Tathmini**: Travel Agent hutathmini kila mara umuhimu na usahihi wa mapendekezo yake kwa kuchanganua maoni ya mtumiaji na kufanya marekebisho yanayohitajika.
      - Mfano:
 
        ```python
@@ -355,7 +357,7 @@ Hii inajumuisha:
 
 #### Mfano wa Vitendo
 
-Hapa kuna mfano rahisi wa msimbo wa Python unaoingiza mbinu ya RAG ya Marekebisho katika Wakala wa Usafiri:
+Huu hapa ni mfano rahisi wa msimbo wa Python unaojumuisha mbinu ya RAG ya Kurekebisha katika Travel Agent:
 
 ```python
 class Travel_Agent:
@@ -383,7 +385,7 @@ class Travel_Agent:
         new_itinerary = self.generate_recommendations()
         return new_itinerary
 
-# Mfano wa matumizi
+# Example usage
 travel_agent = Travel_Agent()
 preferences = {
     "destination": "Paris",
@@ -399,15 +401,16 @@ new_itinerary = travel_agent.adjust_based_on_feedback(feedback)
 print("Updated Itinerary:", new_itinerary)
 ```
 
-### Upakuaji wa Muktadha wa Kabla
-Kupakia Muktadha Kabla Haja kunahusisha kupakia muktadha unaofaa au taarifa za msingi kwenye modeli kabla ya kuchakata swali. Hii ina maana modeli ina ufikiaji wa taarifa hii tangu mwanzo, ambayo inaweza kusaidia kutoa majibu yenye taarifa zaidi bila hitaji la kupata data za ziada wakati wa mchakato.
+### Kupakia Muktadha Mapema
 
-Hapa kuna mfano rahisi wa jinsi kupakia muktadha kabla ya haja kunavyoweza kuonekana kwa programu ya wakala wa usafiri katika Python:
+Kupakia muktadha mapema kunahusisha kupakia muktadha au maelezo ya usuli yanayohusika kwenye modeli kabla ya kuchakata swali. Hii inamaanisha kuwa modeli inaweza kuyafikia maelezo haya tangu mwanzo, jambo linaloweza kuisaidia kutoa majibu yenye taarifa zaidi bila kuhitaji kupata data ya ziada wakati wa mchakato.
+
+Huu hapa ni mfano rahisi wa jinsi upakiaji wa muktadha mapema unavyoweza kuonekana katika programu ya wakala wa usafiri iliyoandikwa kwa Python:
 
 ```python
 class TravelAgent:
     def __init__(self):
-        # Chukua maeneo maarufu na taarifa zao kabla
+        # Pre-load popular destinations and their information
         self.context = {
             "Paris": {"country": "France", "currency": "Euro", "language": "French", "attractions": ["Eiffel Tower", "Louvre Museum"]},
             "Tokyo": {"country": "Japan", "currency": "Yen", "language": "Japanese", "attractions": ["Tokyo Tower", "Shibuya Crossing"]},
@@ -416,42 +419,42 @@ class TravelAgent:
         }
 
     def get_destination_info(self, destination):
-        # Pata taarifa za mahali kutoka kwenye muktadha uliosababishwa awali
+        # Fetch destination information from pre-loaded context
         info = self.context.get(destination)
         if info:
             return f"{destination}:\nCountry: {info['country']}\nCurrency: {info['currency']}\nLanguage: {info['language']}\nAttractions: {', '.join(info['attractions'])}"
         else:
             return f"Sorry, we don't have information on {destination}."
 
-# Mfano wa matumizi
+# Example usage
 travel_agent = TravelAgent()
 print(travel_agent.get_destination_info("Paris"))
 print(travel_agent.get_destination_info("Tokyo"))
 ```
 
-#### Ufafanuzi
+#### Maelezo
 
-1. **Uanzishaji (`__init__` method`)**: Darasa la `TravelAgent` linapakia kina kamusi yenye taarifa kuhusu maeneo maarufu kama Paris, Tokyo, New York, na Sydney. Kamusi hii ina maelezo kama nchi, sarafu, lugha, na vivutio vikuu kwa kila eneo.
+1. **Uanzishaji (mbinu ya `__init__`)**: Darasa la `TravelAgent` hupakia mapema kamusi yenye taarifa kuhusu maeneo maarufu kama vile Paris, Tokyo, New York na Sydney. Kamusi hii inajumuisha maelezo kama vile nchi, sarafu, lugha na vivutio vikuu vya kila eneo.
 
-2. **Kupata Taarifa (`get_destination_info` method)**: Wakati mtumiaji anapouliza kuhusu eneo maalum, njia ya `get_destination_info` huchukua taarifa zinazohitajika kutoka kwenye kamusi iliyopakiwa kabla.
+2. **Kupata Taarifa (mbinu ya `get_destination_info`)**: Mtumiaji anapouliza kuhusu eneo mahususi, mbinu ya `get_destination_info` hupata taarifa husika kutoka kwenye kamusi ya muktadha iliyopakiwa mapema.
 
-Kwa kupakia muktadha mapema, programu ya wakala wa usafiri inaweza kujibu haraka maswali ya mtumiaji bila hitaji la kupata taarifa hizi kutoka chanzo kingine kwa wakati halisi. Hii hufanya programu kuwa bora zaidi na yenye majibu ya haraka.
+Kwa kupakia muktadha mapema, programu ya wakala wa usafiri inaweza kujibu maswali ya watumiaji kwa haraka bila kulazimika kupata taarifa hizi kutoka kwenye chanzo cha nje kwa wakati halisi. Hii huifanya programu iwe na ufanisi zaidi na ijibu haraka.
 
-### Kuanzisha Mpango kwa Lengo Kabla ya Kurudia Mzunguko
+### Kuanza Mpango kwa Lengo Kabla ya Kurudia Mchakato
 
-Kuanzisha mpango kwa lengo kunahusisha kuanza na malengo wazi au matokeo yanayotarajiwa akilini. Kwa kufafanua lengo hili mapema, modeli inaweza kulitumia kama kanuni huduma wakati wote wa mchakato wa kurudia mzunguko. Hii husaidia kuhakikisha kila mzunguko unakaribia kufikia matokeo yanayotakiwa, na kufanya mchakato kuwa mzuri na ulio na lengo wazi.
+Kuanza mpango kwa lengo kunamaanisha kuanza ukiwa na madhumuni au matokeo lengwa yaliyo wazi akilini. Kwa kufafanua lengo hili mapema, modeli inaweza kulitumia kama mwongozo katika mchakato mzima wa kurudia. Hii husaidia kuhakikisha kwamba kila marudio yanasogeza mchakato karibu zaidi na kufikia matokeo yanayotakiwa, na kufanya mchakato uwe na ufanisi zaidi na ulengwe vizuri.
 
-Hapa kuna mfano wa jinsi unavyoweza kuanzisha mpango wa safari kwa lengo kabla ya kurudia kwa wakala wa usafiri katika Python:
+Huu hapa ni mfano wa jinsi unavyoweza kuanza mpango wa safari ukiwa na lengo kabla ya kurudia mchakato kwa wakala wa usafiri katika Python:
 
-### Hali Halisi
+### Hali
 
-Mwakala wa usafiri anataka kupanga likizo iliyobinafsishwa kwa mteja. Lengo ni kuunda ratiba ya safari inayoongeza furaha ya mteja kulingana na mapendeleo yao na bajeti.
+Wakala wa usafiri anataka kupanga likizo maalum kwa ajili ya mteja. Lengo ni kuunda ratiba ya safari inayoongeza kuridhika kwa mteja kulingana na mapendeleo na bajeti yake.
 
 ### Hatua
 
-1. Tambua mapendeleo na bajeti ya mteja.
+1. Bainisha mapendeleo na bajeti ya mteja.
 2. Anzisha mpango wa awali kulingana na mapendeleo haya.
-3. Rudia mpango kuboresha, ukiwa unalenga furaha ya mteja.
+3. Rudia mchakato ili kuboresha mpango na kuongeza kuridhika kwa mteja.
 
 #### Msimbo wa Python
 
@@ -488,7 +491,7 @@ class TravelAgent:
     def calculate_cost(self, plan, new_destination):
         return sum(destination['cost'] for destination in plan) + new_destination['cost']
 
-# Mfano wa matumizi
+# Example usage
 destinations = [
     {"name": "Paris", "cost": 1000, "activity": "sightseeing"},
     {"name": "Tokyo", "cost": 1200, "activity": "shopping"},
@@ -507,54 +510,54 @@ refined_plan = travel_agent.iterate_plan(initial_plan, preferences, budget)
 print("Refined Plan:", refined_plan)
 ```
 
-#### Ufafanuzi wa Msimbo
+#### Maelezo ya Msimbo
 
-1. **Uanzishaji (`__init__` method`)**: Darasa la `TravelAgent` linaanzishwa na orodha ya maeneo yanayoweza kutembelewa, kila kikiwa na sifa kama jina, gharama, na aina ya shughuli.
+1. **Uanzishaji (mbinu ya `__init__`)**: Darasa la `TravelAgent` huanzishwa kwa orodha ya maeneo yanayoweza kufikiwa, kila moja likiwa na sifa kama vile jina, gharama na aina ya shughuli.
 
-2. **Kuanzisha Mpango (`bootstrap_plan` method)**: Njia hii huunda mpango wa awali wa safari kulingana na mapendeleo na bajeti ya mteja. Huirudia kwenye orodha ya maeneo na kuiweka kwenye mpango ikiwa inalingana na mapendeleo na inahakikisha haizidi bajeti.
+2. **Kuanzisha Mpango (mbinu ya `bootstrap_plan`)**: Mbinu hii huunda mpango wa awali wa safari kulingana na mapendeleo na bajeti ya mteja. Hupitia orodha ya maeneo na kuyaongeza kwenye mpango ikiwa yanalingana na mapendeleo ya mteja na yanaingia ndani ya bajeti.
 
-3. **Kulinganisha Mapendeleo (`match_preferences` method)**: Njia hii huangalia kama eneo linalolingana na mapendeleo ya mteja.
+3. **Kulinganisha Mapendeleo (mbinu ya `match_preferences`)**: Mbinu hii hukagua ikiwa eneo linalingana na mapendeleo ya mteja.
 
-4. **Kurudia Mpango (`iterate_plan` method)**: Njia hii huboresha mpango wa awali kwa kujaribu kubadilisha kila eneo kwenye mpango na linganifu bora zaidi, zikizingatiwa mapendeleo ya mteja na vizingiti vya bajeti.
+4. **Kurudia Mpango (mbinu ya `iterate_plan`)**: Mbinu hii huboresha mpango wa awali kwa kujaribu kubadilisha kila eneo lililo kwenye mpango na eneo linalofaa zaidi, kwa kuzingatia mapendeleo ya mteja na vikwazo vya bajeti.
 
-5. **Kuhesabu Gharama (`calculate_cost` method)**: Njia hii huhesabu jumla ya gharama za mpango wa sasa, ikijumuisha eneo jipya linalowezekana.
+5. **Kukokotoa Gharama (mbinu ya `calculate_cost`)**: Mbinu hii hukokotoa gharama ya jumla ya mpango wa sasa, ikijumuisha eneo jipya linaloweza kuongezwa.
 
 #### Mfano wa Matumizi
 
-- **Mpango wa Awali**: Mwakala wa usafiri huunda mpango wa awali kulingana na mapendeleo ya mteja ya kutembelea vivutio vya utalii na bajeti ya $2000.
-- **Mpango Ulioboreshwa**: Mwakala wa usafiri hurudia mpango, anauboresha kwa kuzingatia mapendeleo ya mteja na bajeti.
+- **Mpango wa Awali**: Wakala wa usafiri huunda mpango wa awali kulingana na mapendeleo ya mteja ya kutembelea vivutio na bajeti ya $2000.
+- **Mpango Ulioboreshwa**: Wakala wa usafiri hurudia mchakato wa kupanga, akiboresha mpango kulingana na mapendeleo na bajeti ya mteja.
 
-Kwa kuanzisha mpango kwa lengo wazi (mfano, kuongeza furaha ya mteja) na kurudia kuboresha mpango, wakala wa usafiri anaweza kuunda ratiba ya safari iliyobinafsishwa na iliyoboreshwa kwa mteja. Njia hii huhakikisha kwamba mpango wa safari unaendana na mapendeleo na bajeti ya mteja tangu mwanzo na kuboreshwa kila wakati wa mzunguko.
+Kwa kuanzisha mpango ukiwa na lengo lililo wazi (kwa mfano, kuongeza kuridhika kwa mteja) na kurudia mchakato ili kuuboresha, wakala wa usafiri anaweza kuunda ratiba ya safari maalum na iliyoboreshwa kwa ajili ya mteja. Mbinu hii huhakikisha kwamba mpango wa safari unaendana na mapendeleo na bajeti ya mteja tangu mwanzo, na unaboreka kwa kila marudio.
 
-### Kutumia Faida za LLM kwa Upangaji Upya na Kufungasha Alama
+### Kutumia LLM kwa Kupanga Upya Nafasi na Kutoa Alama
 
-Mifano Mikubwa ya Lugha (LLMs) inaweza kutumika kwa kupanga upya na kufungasha alama kwa kutathmini umuhimu na ubora wa nyaraka zilizopatikana au majibu yaliyotengenezwa. Hapa kuna jinsi inavyofanya kazi:
+Miundo Mikubwa ya Lugha (LLM) inaweza kutumika kupanga upya nafasi na kutoa alama kwa kutathmini umuhimu na ubora wa hati zilizopatikana au majibu yaliyotolewa. Hivi ndivyo inavyofanya kazi:
 
-**Kukusanya:** Hatua ya awali ya ukusanyaji huleta seti ya nyaraka au majibu yanayowezekana kulingana na swali.
+**Urejeshaji:** Hatua ya awali ya urejeshaji hupata seti ya hati au majibu yanayoweza kufaa kulingana na swali.
 
-**Upangaji Upya:** LLM inatathmini wagombea hawa na kuwapangia upya kulingana na umuhimu na ubora wao. Hatua hii huhakikisha taarifa zinazofaa na bora zipo mbele kabisa.
+**Kupanga upya nafasi:** LLM hutathmini machaguo haya na kuyapanga upya kulingana na umuhimu na ubora wake. Hatua hii huhakikisha kwamba taarifa muhimu zaidi na zenye ubora wa juu zinaonyeshwa kwanza.
 
-**Kufungasha Alama:** LLM hutumia alama kwa kila mgombea, zikionyesha umuhimu na ubora wao. Hii husaidia kuchagua jibu bora au hati bora kwa mtumiaji.
+**Kutoa alama:** LLM huweka alama kwa kila chaguo, zinazoonyesha umuhimu na ubora wake. Hii husaidia kuchagua jibu au hati bora zaidi kwa mtumiaji.
 
-Kwa kutumia LLM kwa kupanga upya na kufungasha alama, mfumo unaweza kutoa taarifa sahihi na zinazofaa kiuktadha zaidi, kuboresha uzoefu wa mtumiaji kwa ujumla.
+Kwa kutumia LLM kupanga upya nafasi na kutoa alama, mfumo unaweza kutoa taarifa sahihi zaidi na zinazohusiana zaidi na muktadha, na kuboresha hali ya matumizi kwa jumla ya mtumiaji.
 
-Hapa kuna mfano wa jinsi wakala wa usafiri anavyoweza kutumia Mfano Mkubwa wa Lugha (LLM) kwa kupanga upya na kufungasha alama maeneo ya kusafiria kulingana na mapendeleo ya mtumiaji katika Python:
+Huu hapa ni mfano wa jinsi wakala wa usafiri anavyoweza kutumia Muundo Mkubwa wa Lugha (LLM) kupanga upya nafasi na kutoa alama kwa maeneo ya kusafiri kulingana na mapendeleo ya mtumiaji katika Python:
 
-#### Hali Halisi - Usafiri Kulingana na Mapendeleo
+#### Hali - Kusafiri Kulingana na Mapendeleo
 
-Mwakala wa usafiri anataka kupendekeza maeneo bora ya kusafiria kwa mteja kulingana na mapendeleo yao. LLM itasaidia kupanga upya na kufungasha alama maeneo kuhakikisha chaguzi zinazofaa zaidi zinaonyeshwa.
+Wakala wa usafiri anataka kupendekeza maeneo bora ya kusafiri kwa mteja kulingana na mapendeleo yake. LLM itasaidia kupanga upya nafasi na kutoa alama kwa maeneo ili kuhakikisha kwamba machaguo yanayofaa zaidi yanaonyeshwa.
 
 #### Hatua:
 
 1. Kusanya mapendeleo ya mtumiaji.
-2. Pata orodha ya maeneo yanayowezekana ya kusafiria.
-3. Tumia LLM kupanga upya na kufungasha alama maeneo kulingana na mapendeleo ya mtumiaji.
+2. Pata orodha ya maeneo yanayoweza kufaa kwa safari.
+3. Tumia LLM kupanga upya nafasi na kutoa alama kwa maeneo kulingana na mapendeleo ya mtumiaji.
 
-Hivi ndivyo unavyoweza kusasisha mfano wa awali ili kutumia Azure OpenAI Services:
+Hivi ndivyo unavyoweza kusasisha mfano uliotangulia ili kutumia Huduma za Azure OpenAI:
 
 #### Mahitaji
 
-1. Lazima uwe na usajili wa Azure.
+1. Unahitaji kuwa na usajili wa Azure.
 2. Unda rasilimali ya Azure OpenAI na upate ufunguo wako wa API.
 
 #### Mfano wa Msimbo wa Python
@@ -568,10 +571,10 @@ class TravelAgent:
         self.destinations = destinations
 
     def get_recommendations(self, preferences, api_key, endpoint):
-        # Tengeneza ombi kwa ajili ya Azure OpenAI
+        # Generate a prompt for the Azure OpenAI
         prompt = self.generate_prompt(preferences)
         
-        # Eleza vichwa na maudhui ya ombi
+        # Define headers and payload for the request
         headers = {
             'Content-Type': 'application/json',
             'Authorization': f'Bearer {api_key}'
@@ -582,11 +585,11 @@ class TravelAgent:
             "temperature": 0.7
         }
         
-        # Piga API ya Azure OpenAI kupata marudio yaliyopangwa upya na yenye alama
+        # Call the Azure OpenAI API to get the re-ranked and scored destinations
         response = requests.post(endpoint, headers=headers, json=payload)
         response_data = response.json()
         
-        # Chuja na rudisha mapendekezo
+        # Extract and return the recommendations
         recommendations = response_data['choices'][0]['text'].strip().split('\n')
         return recommendations
 
@@ -599,7 +602,7 @@ class TravelAgent:
             prompt += f"- {destination['name']}: {destination['description']}\n"
         return prompt
 
-# Mfano wa matumizi
+# Example usage
 destinations = [
     {"name": "Paris", "description": "City of lights, known for its art, fashion, and culture."},
     {"name": "Tokyo", "description": "Vibrant city, famous for its modernity and traditional temples."},
@@ -618,75 +621,75 @@ for rec in recommendations:
     print(rec)
 ```
 
-#### Ufafanuzi wa Msimbo - Msimamizi wa Mapendeleo
+#### Maelezo ya Msimbo - Kichagua Mapendeleo
 
-1. **Uanzishaji**: Darasa la `TravelAgent` linaanzishwa na orodha ya maeneo yanayowezekana ya kusafiria, kila kikiwa na sifa kama jina na maelezo.
+1. **Uanzishaji**: Darasa la `TravelAgent` huanzishwa kwa orodha ya maeneo yanayoweza kufaa kwa safari, kila moja likiwa na sifa kama vile jina na maelezo.
 
-2. **Kupata Mapendekezo (`get_recommendations` method)**: Njia hii hutengeneza kauli kwa huduma ya Azure OpenAI kulingana na mapendeleo ya mtumiaji na hufanya maombi ya HTTP POST kwenye API ya Azure OpenAI kupata maeneo yaliyopangiliwa upya na kufungashwa alama.
+2. **Kupata Mapendekezo (mbinu ya `get_recommendations`)**: Mbinu hii hutengeneza kidokezo kwa ajili ya huduma ya Azure OpenAI kulingana na mapendeleo ya mtumiaji na kutuma ombi la HTTP POST kwa API ya Azure OpenAI ili kupata maeneo yaliyopangwa upya na kupewa alama.
 
-3. **Kutengeneza Kauli (`generate_prompt` method)**: Njia hii huunda kauli kwa Azure OpenAI, ikijumuisha mapendeleo ya mtumiaji na orodha ya maeneo. Kauli hii inaelekeza modeli kupanga upya na kufungasha alama maeneo kulingana na mapendeleo yaliyotolewa.
+3. **Kutengeneza Kidokezo (mbinu ya `generate_prompt`)**: Mbinu hii huunda kidokezo kwa ajili ya Azure OpenAI, kikijumuisha mapendeleo ya mtumiaji na orodha ya maeneo. Kidokezo hiki huielekeza modeli kupanga upya nafasi na kutoa alama kwa maeneo kulingana na mapendeleo yaliyotolewa.
 
-4. **Upigaji API**: Maktaba ya `requests` inatumika kufanya maombi ya HTTP POST kwa endpoint ya API ya Azure OpenAI. Jibu linaorodhesha maeneo yaliyopangiliwa upya na kufungashwa alama.
+4. **Wito wa API**: Maktaba ya `requests` hutumika kutuma ombi la HTTP POST kwenye mwisho wa API ya Azure OpenAI. Jibu huwa na maeneo yaliyopangwa upya na kupewa alama.
 
-5. **Mfano wa Matumizi**: Mwakala wa usafiri anakusanya mapendeleo ya mtumiaji (mfano, msisitizo wa kutembelea vivutio vya kisanii na tamaduni mbalimbali) na kutumia huduma ya Azure OpenAI kupata mapendekezo yaliyopangiliwa upya na kufungashwa alama ya maeneo ya kusafiria.
+5. **Mfano wa Matumizi**: Wakala wa usafiri hukusanya mapendeleo ya mtumiaji (kwa mfano, kuvutiwa na kutembelea vivutio na tamaduni mbalimbali) na kutumia huduma ya Azure OpenAI kupata mapendekezo ya maeneo ya kusafiri yaliyopangwa upya na kupewa alama.
 
-Hakikisha kubadili `your_azure_openai_api_key` na ufunguo wako halisi wa Azure OpenAI API na `https://your-endpoint.com/...` na URL halisi ya endpoint ya usambazaji wako wa Azure OpenAI.
+Hakikisha unabadilisha `your_azure_openai_api_key` na ufunguo wako halisi wa API ya Azure OpenAI, na `https://your-endpoint.com/...` na URL halisi ya mwisho ya uwekaji wako wa Azure OpenAI.
 
-Kwa kutumia LLM kwa kupanga upya na kufungasha alama, wakala wa usafiri anaweza kutoa mapendekezo ya kusafiri yanayobinafsishwa na yanayofaa zaidi kwa wateja, kuboresha uzoefu wao kwa jumla.
+Kwa kutumia LLM kupanga upya nafasi na kutoa alama, wakala wa usafiri anaweza kuwapa wateja mapendekezo ya safari yanayowafaa zaidi na yanayohusiana zaidi na mahitaji yao, na hivyo kuboresha hali yao ya jumla ya matumizi.
 
-### RAG: Mbinu ya Kuandika Maswali vs Chombo
+### RAG: Mbinu ya Kutoa Vidokezo dhidi ya Zana
 
-Uzalishaji wa Kupanuliwa kwa Kupata Taarifa (RAG) unaweza kuwa mbinu ya kuandika maswali na pia chombo katika maendeleo ya mawakala wa AI. Kuuelewa tofauti kati ya hizi mbili kunaweza kusaidia kutumia RAG kwa ufanisi zaidi katika miradi yako.
+Uzalishaji Ulioboreshwa kwa Urejeshaji (RAG) unaweza kuwa mbinu ya kutoa vidokezo na pia zana katika uundaji wa mawakala wa AI. Kuelewa tofauti kati ya vitu hivi viwili kunaweza kukusaidia kutumia RAG kwa ufanisi zaidi katika miradi yako.
 
-#### RAG kama Mbinu ya Kuandika Maswali
-
-**Ni nini?**
-
-- Kama mbinu ya kuandika maswali, RAG inahusisha kutengeneza maswali maalum au maagizo ya kuongoza upatikanaji wa taarifa zinazofaa kutoka kwenye korpasi kubwa au hifadhidata. Taarifa hii ina tumika kisha kuunda majibu au vitendo.
-
-**Jinsi inavyofanya kazi:**
-
-1. **Tengeneza Maagizo**: Tengeneza maagizo au maswali yaliyopangwa vyema kulingana na kazi au ingizo la mtumiaji.
-2. **Pata Taarifa**: Tumia maagizo kutafuta data inayofaa kutoka kwenye hifadhidata au seti ya taarifa iliyopo.
-3. **Tengeneza Jibu**: Changanya taarifa zilizopatikana na mifano ya AI yenye uwezo wa uundaji majibu kutoa jibu kamili na linaloshikamana.
-
-**Mfano kwa Wakala wa Usafiri**:
-
-- Ingizo la Mtumiaji: "Nataka kutembelea makumbusho huko Paris."
-- Kauli: "Tafuta makumbusho makuu huko Paris."
-- Taarifa Iliyo Patikana: Maelezo kuhusu Louvre Museum, Musée d'Orsay, n.k.
-- Jibu Lililotengenezwa: "Hapa kuna baadhi ya makumbusho makuu huko Paris: Louvre Museum, Musée d'Orsay, na Centre Pompidou."
-
-#### RAG kama Chombo
+#### RAG kama Mbinu ya Kutoa Vidokezo
 
 **Ni nini?**
 
-- Kama chombo, RAG ni mfumo uliounganishwa unaoendesha mchakato wa upatikanaji na uzalishaji kwa moja kwa moja, kurahisisha kwa waendelezaji kutekeleza kazi ngumu za AI bila kuandika maagizo kila mara kwa kila swali.
+- Kama mbinu ya kutoa vidokezo, RAG huhusisha kutunga maswali au vidokezo mahususi ili kuelekeza urejeshaji wa taarifa husika kutoka kwenye mkusanyiko mkubwa wa data au hifadhidata. Kisha taarifa hii hutumiwa kuzalisha majibu au vitendo.
 
-**Jinsi inavyofanya kazi:**
+**Inavyofanya kazi:**
 
-1. **Uunganaji**: Weka RAG ndani ya usanifu wa wakala wa AI, ikiruhusu kusimamia moja kwa moja kazi za kupata na kuundwa kwa majibu.
-2. **Uendeshaji Kiotomatiki**: Chombo husimamia mchakato mzima, kuanzia kupokea ingizo la mtumiaji hadi kutoa jibu la mwisho, bila hitaji la maagizo maalum.
-3. **Ufanisi**: Huboresha utendaji wa wakala kwa kuweka mtiririko wa kazi za kupata na kuunda majibu kuwa rahisi na haraka.
+1. **Tunga Vidokezo**: Unda vidokezo au maswali yaliyopangwa vizuri kulingana na kazi inayofanywa au maingizo ya mtumiaji.
+2. **Pata Taarifa**: Tumia vidokezo kutafuta data husika kutoka kwenye hazina ya maarifa au seti ya data iliyopo.
+3. **Tengeneza Jibu**: Unganisha taarifa zilizopatikana na miundo ya AI zalishi ili kutoa jibu kamili na lenye mshikamano.
 
-**Mfano kwa Wakala wa Usafiri**:
+**Mfano katika Wakala wa Usafiri**:
 
-- Ingizo la Mtumiaji: "Nataka kutembelea makumbusho huko Paris."
-- Chombo cha RAG: Kinapata taarifa kuhusu makumbusho na kuunda jibu kiotomatiki.
-- Jibu Lililotengenezwa: "Hapa kuna baadhi ya makumbusho makuu huko Paris: Louvre Museum, Musée d'Orsay, na Centre Pompidou."
+- Maingizo ya Mtumiaji: "Nataka kutembelea majumba ya makumbusho jijini Paris."
+- Kidokezo: "Tafuta majumba bora ya makumbusho jijini Paris."
+- Taarifa Zilizopatikana: Maelezo kuhusu Jumba la Makumbusho la Louvre, Musée d'Orsay, n.k.
+- Jibu Lililotolewa: "Haya hapa ni baadhi ya majumba bora ya makumbusho jijini Paris: Jumba la Makumbusho la Louvre, Musée d'Orsay, na Centre Pompidou."
 
-### Mlinganisho
+#### RAG kama Zana
 
-| Kipengele                | Mbinu ya Kuandika Maswali                               | Chombo                                               |
-|-------------------------|---------------------------------------------------------|-----------------------------------------------------|
-| **Maandalizi au Kiotomatiki** | Maandamano ya mikono ya maagizo kwa kila swali.        | Mchakato wa kiotomatiki wa upatikanaji na uzalishaji.|
-| **Udhibiti**            | Hutoa udhibiti zaidi juu ya mchakato wa upatikanaji.    | Huwekzesha na kuendesha mchakato wa upatikanaji na uzalishaji.|
-| **Uwezo wa Kubadilika** | Inaruhusu maagizo yaliyobinafsishwa kulingana na mahitaji. | Inafaa zaidi kwa utekelezaji mkubwa.                  |
-| **Ugumu**               | Inahitaji kutengeneza na kurekebisha maagizo.           | Rahisi kuingiza ndani ya usanifu wa wakala wa AI.    |
+**Ni nini?**
 
-### Mifano ya Kivitendo
+- Kama zana, RAG ni mfumo jumuishi unaoendesha kiotomatiki mchakato wa urejeshaji na uzalishaji, na kurahisisha kwa wasanidi programu kutekeleza utendaji changamano wa AI bila kutunga vidokezo kwa mikono kwa kila swali.
 
-**Mfano wa Mbinu ya Kuandika Maswali:**
+**Inavyofanya kazi:**
+
+1. **Ujumuishaji**: Pachika RAG ndani ya usanifu wa wakala wa AI ili aweze kushughulikia kiotomatiki kazi za urejeshaji na uzalishaji.
+2. **Uendeshaji wa Kiotomatiki**: Zana husimamia mchakato mzima, kuanzia kupokea maingizo ya mtumiaji hadi kutoa jibu la mwisho, bila kuhitaji vidokezo maalum kwa kila hatua.
+3. **Ufanisi**: Huboresha utendaji wa wakala kwa kurahisisha mchakato wa urejeshaji na uzalishaji, na kuwezesha majibu ya haraka na sahihi zaidi.
+
+**Mfano katika Wakala wa Usafiri**:
+
+- Maingizo ya Mtumiaji: "Nataka kutembelea majumba ya makumbusho jijini Paris."
+- Zana ya RAG: Hupata kiotomatiki taarifa kuhusu majumba ya makumbusho na kutoa jibu.
+- Jibu Lililotolewa: "Haya hapa ni baadhi ya majumba bora ya makumbusho jijini Paris: Jumba la Makumbusho la Louvre, Musée d'Orsay, na Centre Pompidou."
+
+### Ulinganisho
+
+| Kipengele              | Mbinu ya Kutoa Vidokezo                                  | Zana                                                 |
+|------------------------|-------------------------------------------------------------|-------------------------------------------------------|
+| **Ya Mwongozo dhidi ya Kiotomatiki**| Kutunga vidokezo kwa mikono kwa kila swali.               | Mchakato wa kiotomatiki wa urejeshaji na uzalishaji.       |
+| **Udhibiti**            | Hutoa udhibiti zaidi juu ya mchakato wa urejeshaji.             | Hurahisisha na kuendesha kiotomatiki urejeshaji na uzalishaji.|
+| **Unyumbufu**        | Huruhusu vidokezo maalum kulingana na mahitaji mahususi.      | Hufaa zaidi kwa utekelezaji wa kiwango kikubwa.       |
+| **Utata**         | Huhitaji kutunga na kurekebisha vidokezo.                  | Ni rahisi zaidi kuijumuisha katika usanifu wa wakala wa AI. |
+
+### Mifano ya Vitendo
+
+**Mfano wa Mbinu ya Kutoa Vidokezo:**
 
 ```python
 def search_museums_in_paris():
@@ -698,7 +701,7 @@ museums = search_museums_in_paris()
 print("Top Museums in Paris:", museums)
 ```
 
-**Mfano wa Chombo:**
+**Mfano wa Zana:**
 
 ```python
 class Travel_Agent:
@@ -717,30 +720,30 @@ print("Top Museums in Paris:", museums)
 
 ### Kutathmini Umuhimu
 
-Kutathmini umuhimu ni kipengele muhimu katika utendaji wa wakala wa AI. Inahakikisha taarifa zilizopatikana na majibu yaliyotengenezwa na wakala ni sahihi, za kweli, na zenye manufaa kwa mtumiaji. Tuchunguze jinsi ya kutathmini umuhimu katika mawakala wa AI, ikiwa ni pamoja na mifano ya vitendo na mbinu.
+Kutathmini umuhimu ni kipengele muhimu cha utendaji wa wakala wa AI. Huhakikisha kwamba taarifa zinazopatikana na kuzalishwa na wakala zinafaa, ni sahihi na zina manufaa kwa mtumiaji. Hebu tuchunguze jinsi ya kutathmini umuhimu katika mawakala wa AI, pamoja na mifano na mbinu za vitendo.
 
-#### Misingi Muhimu Katika Kutathmini Umuhimu
+#### Dhana Muhimu katika Kutathmini Umuhimu
 
-1. **Uelewa wa Muktadha**:
-   - Wakala lazima aelewe muktadha wa swali la mtumiaji ili kupata na kutoa taarifa zinazofaa.
-   - Mfano: Ikiwa mtumiaji anauliza "mikahawa bora huko Paris," wakala atazingatia mapendeleo ya mtumiaji, kama aina ya chakula na bajeti.
+1. **Ufahamu wa Muktadha**:
+   - Wakala lazima aelewe muktadha wa swali la mtumiaji ili kupata na kutoa taarifa husika.
+   - Mfano: Mtumiaji akiuliza "migahawa bora jijini Paris," wakala anapaswa kuzingatia mapendeleo ya mtumiaji, kama vile aina ya vyakula na bajeti.
 
 2. **Usahihi**:
-   - Taarifa zinazotolewa na wakala zinapaswa kuwa sahihi kiutendaji na za sasa.
-   - Mfano: Kupendekeza mikahawa ambayo bado iko wazi na ina tathmini nzuri badala ya zile zilizofungwa au za zamani.
+   - Taarifa zinazotolewa na wakala zinapaswa kuwa sahihi kwa ukweli na za kisasa.
+   - Mfano: Kupendekeza migahawa iliyo wazi kwa sasa na yenye maoni mazuri badala ya machaguo yaliyopitwa na wakati au yaliyofungwa.
 
-3. **Madhumuni ya Mtumiaji**:
-   - Wakala anapaswa kubaini madhumuni ya mtumiaji nyuma ya swali ili kutoa taarifa zinazofaa zaidi.
-   - Mfano: Ikiwa mtumiaji anauliza "hoteli kwa bajeti ndogo," wakala atazipa kipaumbele chaguzi za bei nafuu.
+3. **Nia ya Mtumiaji**:
+   - Wakala anapaswa kubaini nia ya mtumiaji nyuma ya swali ili kutoa taarifa zinazofaa zaidi.
+   - Mfano: Mtumiaji akiuliza kuhusu "hoteli za bei nafuu," wakala anapaswa kutanguliza machaguo yanayomudu.
 
 4. **Mzunguko wa Maoni**:
-   - Kukusanya na kuchambua maoni ya mtumiaji mara kwa mara husaidia wakala kuboresha mchakato wa kutathmini umuhimu.
-   - Mfano: Kujumuisha tathmini na maoni ya watumiaji kuhusu mapendekezo ya awali ili kuboresha majibu ya baadaye.
+   - Kukusanya na kuchanganua maoni ya watumiaji kila mara humsaidia wakala kuboresha mchakato wake wa kutathmini umuhimu.
+   - Mfano: Kujumuisha ukadiriaji na maoni ya watumiaji kuhusu mapendekezo ya awali ili kuboresha majibu yajayo.
 
-#### Mbinu za Kivitendo za Kutathmini Umuhimu
+#### Mbinu za Vitendo za Kutathmini Umuhimu
 
-1. **Kupangilia Kwa Alama ya Umuhimu**:
-   - Panga alama za umuhimu kwa kila kipengee kilichopatikana kulingana na jinsi kinavyolingana na swali na mapendeleo ya mtumiaji.
+1. **Kutoa Alama za Umuhimu**:
+   - Weka alama ya umuhimu kwa kila kipengee kilichopatikana kulingana na jinsi kinavyolingana vizuri na swali na mapendeleo ya mtumiaji.
    - Mfano:
 
      ```python
@@ -755,29 +758,29 @@ Kutathmini umuhimu ni kipengele muhimu katika utendaji wa wakala wa AI. Inahakik
          return score
      ```
 
-2. **Kuchuja na Kupangilia Kwenye Orodha**:
-   - Chuja vitu visivyohusiana na pangilia vitu vilivyoondolewa kulingana na alama za umuhimu.
+2. **Kuchuja na Kupanga kwa Nafasi**:
+   - Chuja vipengee visivyohusika na upange vilivyosalia kulingana na alama zake za umuhimu.
    - Mfano:
 
      ```python
      def filter_and_rank(items, query):
          ranked_items = sorted(items, key=lambda item: relevance_score(item, query), reverse=True)
-         return ranked_items[:10]  # Rudisha vitu 10 vinavyofaa zaidi
+         return ranked_items[:10]  # Return top 10 relevant items
      ```
 
-3. **Usindikaji wa Lugha Asilia (NLP)**:
-   - Tumia mbinu za NLP kuelewa swali la mtumiaji na kupata taarifa zinazofaa.
+3. **Uchakataji wa Lugha Asilia (NLP)**:
+   - Tumia mbinu za NLP kuelewa swali la mtumiaji na kupata taarifa husika.
    - Mfano:
 
      ```python
      def process_query(query):
-         # Tumia NLP kutoa taarifa muhimu kutoka kwa swali la mtumiaji
+         # Use NLP to extract key information from the user's query
          processed_query = nlp(query)
          return processed_query
      ```
 
-4. **Ujumlishaji wa Maoni ya Mtumiaji**:
-   - Kusanya maoni ya mtumiaji juu ya mapendekezo yaliyotolewa na uyatumie kurekebisha tathmini za umuhimu kwa siku zijazo.
+4. **Ujumuishaji wa Maoni ya Watumiaji**:
+   - Kusanya maoni ya watumiaji kuhusu mapendekezo yaliyotolewa na uyatumie kurekebisha tathmini za umuhimu za siku zijazo.
    - Mfano:
 
      ```python
@@ -790,9 +793,9 @@ Kutathmini umuhimu ni kipengele muhimu katika utendaji wa wakala wa AI. Inahakik
          return items
      ```
 
-#### Mfano: Kutathmini Umuhimu kwa Wakala wa Usafiri
+#### Mfano: Kutathmini Umuhimu katika Wakala wa Usafiri
 
-Hapa kuna mfano wa vitendo wa jinsi Wakala wa Usafiri anavyotathmini umuhimu wa mapendekezo ya kusafiri:
+Huu hapa ni mfano wa vitendo wa jinsi Wakala wa Usafiri anavyoweza kutathmini umuhimu wa mapendekezo ya safari:
 
 ```python
 class Travel_Agent:
@@ -817,7 +820,7 @@ class Travel_Agent:
 
     def filter_and_rank(self, items, query):
         ranked_items = sorted(items, key=lambda item: self.relevance_score(item, query), reverse=True)
-        return ranked_items[:10]  # Rudisha vitu 10 vinavyohusiana zaidi
+        return ranked_items[:10]  # Return top 10 relevant items
 
     def relevance_score(self, item, query):
         score = 0
@@ -837,7 +840,7 @@ class Travel_Agent:
                 item['relevance'] -= 1
         return items
 
-# Mfano wa matumizi
+# Example usage
 travel_agent = Travel_Agent()
 preferences = {
     "destination": "Paris",
@@ -853,30 +856,30 @@ updated_items = travel_agent.adjust_based_on_feedback(feedback, itinerary['hotel
 print("Updated Itinerary with Feedback:", updated_items)
 ```
 
-### Kutafuta kwa Madhumuni
+### Kutafuta kwa Kuzingatia Nia
 
-Kutafuta kwa madhumuni kunahusisha kuelewa na kufasiri kusudi la msingi au lengo nyuma ya swali la mtumiaji ili kupata na kutoa taarifa inayofaa na yenye manufaa zaidi. Njia hii inapita zaidi ya kulinganisha maneno na inalenga kuelewa mahitaji halisi ya mtumiaji na muktadha.
+Kutafuta kwa kuzingatia nia kunahusisha kuelewa na kufasiri kusudi au lengo la msingi nyuma ya swali la mtumiaji ili kupata na kutoa taarifa zinazofaa na zenye manufaa zaidi. Mbinu hii huenda zaidi ya kulinganisha tu maneno muhimu na hulenga kuelewa mahitaji halisi na muktadha wa mtumiaji.
 
-#### Misingi Muhimu Katika Kutafuta kwa Madhumuni
+#### Dhana Muhimu katika Kutafuta kwa Kuzingatia Nia
 
-1. **Kuelewa Madhumuni ya Mtumiaji**:
-   - Madhumuni ya mtumiaji yanaweza kugawanywa katika aina kuu tatu: ya taarifa, ya kuvinjari, na ya miamala.
-     - **Madhumuni ya Taarifa**: Mtumiaji anatafuta taarifa kuhusu mada (mfano, "Ni makumbusho bora gani huko Paris?").
-     - **Madhumuni ya Kuvinjari**: Mtumiaji anataka kuvinjari tovuti au ukurasa maalum (mfano, "Tovuti rasmi ya Louvre Museum").
-     - **Madhumuni ya Miamala**: Mtumiaji ana nia ya kufanya muamala, kama kuweka tiketi au kununua (mfano, "Weka tiketi ya ndege kwenda Paris").
+1. **Kuelewa Nia ya Mtumiaji**:
+   - Nia ya mtumiaji inaweza kugawanywa katika aina kuu tatu: kutafuta taarifa, kutafuta mahali fulani, na kufanya muamala.
+     - **Nia ya Kutafuta Taarifa**: Mtumiaji anatafuta taarifa kuhusu mada fulani (kwa mfano, "Ni majumba gani bora ya makumbusho jijini Paris?").
+     - **Nia ya Kutafuta Mahali Fulani**: Mtumiaji anataka kwenda kwenye tovuti au ukurasa mahususi (kwa mfano, "Tovuti rasmi ya Jumba la Makumbusho la Louvre").
+     - **Nia ya Kufanya Muamala**: Mtumiaji anakusudia kufanya muamala, kama vile kuweka nafasi ya safari ya ndege au kufanya ununuzi (kwa mfano, "Weka nafasi ya safari ya ndege kwenda Paris").
 
-2. **Uelewa wa Muktadha**:
-   - Kuchambua muktadha wa swali la mtumiaji husaidia kubaini madhumuni yao kwa usahihi. Hii ni pamoja na kuzingatia mwingiliano uliopita, mapendeleo ya mtumiaji, na maelezo maalum ya swali la sasa.
+2. **Ufahamu wa Muktadha**:
+   - Kuchanganua muktadha wa swali la mtumiaji husaidia kutambua nia yake kwa usahihi. Hii inajumuisha kuzingatia mazungumzo yaliyotangulia, mapendeleo ya mtumiaji na maelezo mahususi ya swali la sasa.
 
-3. **Usindikaji wa Lugha Asilia (NLP)**:
-   - Mbinu za NLP hutumika kuelewa na kufasiri maswali ya lugha asilia yanayotolewa na watumiaji. Hii ni pamoja na mambo kama utambuzi wa vyombo, uchambuzi wa hisia, na uchambuzi wa maswali.
+3. **Uchakataji wa Lugha Asilia (NLP)**:
+   - Mbinu za NLP hutumika kuelewa na kufasiri maswali ya lugha asilia yanayotolewa na watumiaji. Hii inajumuisha kazi kama vile utambuzi wa huluki, uchanganuzi wa hisia na uchanganuzi wa maswali.
 
-4. **Ubinufishaji**:
-   - Kubinafsisha matokeo ya utafutaji kulingana na historia ya mtumiaji, mapendeleo, na maoni huongeza umuhimu wa taarifa zilizopatikana.
+4. **Ubinafsishaji**:
+   - Kubinafsisha matokeo ya utafutaji kulingana na historia, mapendeleo na maoni ya mtumiaji huboresha umuhimu wa taarifa zilizopatikana.
 
-#### Mfano wa Kivitendo: Kutafuta kwa Madhumuni kwa Wakala wa Usafiri
+#### Mfano wa Vitendo: Kutafuta kwa Kuzingatia Nia katika Wakala wa Usafiri
 
-Tuchukue Wakala wa Usafiri kama mfano kuona jinsi kutafuta kwa madhumuni kunavyoweza kutekelezwa.
+Hebu tuchukue Wakala wa Usafiri kama mfano ili kuona jinsi kutafuta kwa kuzingatia nia kunavyoweza kutekelezwa.
 
 1. **Kukusanya Mapendeleo ya Mtumiaji**
 
@@ -889,7 +892,7 @@ Tuchukue Wakala wa Usafiri kama mfano kuona jinsi kutafuta kwa madhumuni kunavyo
            self.user_preferences = preferences
    ```
 
-2. **Kuelewa Madhumuni ya Mtumiaji**
+2. **Kuelewa Kusudi la Mtumiaji**
 
    ```python
    def identify_intent(query):
@@ -901,10 +904,11 @@ Tuchukue Wakala wa Usafiri kama mfano kuona jinsi kutafuta kwa madhumuni kunavyo
            return "informational"
    ```
 
-3. **Uelewa wa Muktadha**
+3. **Ufahamu wa Muktadha**
+
    ```python
    def analyze_context(query, user_history):
-       # Changanisha uchunguzi wa sasa na historia ya mtumiaji kuelewa muktadha
+       # Combine current query with user history to understand context
        context = {
            "current_query": query,
            "user_history": user_history
@@ -912,7 +916,7 @@ Tuchukue Wakala wa Usafiri kama mfano kuona jinsi kutafuta kwa madhumuni kunavyo
        return context
    ```
 
-4. **Tafuta na Binafsisha Matokeo**
+4. **Kutafuta na Kubinafsisha Matokeo**
 
    ```python
    def search_with_intent(query, preferences, user_history):
@@ -928,27 +932,27 @@ Tuchukue Wakala wa Usafiri kama mfano kuona jinsi kutafuta kwa madhumuni kunavyo
        return personalized_results
 
    def search_information(query, preferences):
-       # Mfano wa mantiki ya utafutaji kwa nia ya taarifa
+       # Example search logic for informational intent
        results = search_web(f"best {preferences['interests']} in {preferences['destination']}")
        return results
 
    def search_navigation(query):
-       # Mfano wa mantiki ya utafutaji kwa nia ya urambazaji
+       # Example search logic for navigational intent
        results = search_web(query)
        return results
 
    def search_transaction(query, preferences):
-       # Mfano wa mantiki ya utafutaji kwa nia ya muamala
+       # Example search logic for transactional intent
        results = search_web(f"book {query} to {preferences['destination']}")
        return results
 
    def personalize_results(results, user_history):
-       # Mfano wa mantiki ya ubinafsishaji
+       # Example personalization logic
        personalized = [result for result in results if result not in user_history]
-       return personalized[:10]  # Rudisha matokeo 10 bora yaliyo binafsi
+       return personalized[:10]  # Return top 10 personalized results
    ```
 
-5. **Mfano wa Matumizi**
+5. **Matumizi ya Mfano**
 
    ```python
    travel_agent = Travel_Agent()
@@ -965,44 +969,44 @@ Tuchukue Wakala wa Usafiri kama mfano kuona jinsi kutafuta kwa madhumuni kunavyo
 
 ---
 
-## 4. Kutengeneza Msimbo kama Chombo
+## 4. Kuzalisha Msimbo kama Zana
 
-Wakili wa kutengeneza msimbo hutumia mifano ya AI kuandika na kutekeleza msimbo, kutatua matatizo magumu na kuendesha kazi kwa moja kwa moja.
+Mawakala wanaozalisha msimbo hutumia miundo ya AI kuandika na kutekeleza msimbo, kutatua matatizo changamano na kufanya kazi kiotomatiki.
 
-### Wakala wa Kutengeneza Msimbo
+### Mawakala Wanaozalisha Msimbo
 
-Wakala wa kutengeneza msimbo hutumia mifano ya AI ya kizazi kuandika na kutekeleza msimbo. Wakala hawa wanaweza kutatua matatizo magumu, kuendesha kazi kwa moja kwa moja, na kutoa ufahamu muhimu kwa kutengeneza na kuendesha msimbo katika lugha mbalimbali za programu.
+Mawakala wanaozalisha msimbo hutumia miundo ya AI zalishi kuandika na kutekeleza msimbo. Mawakala hawa wanaweza kutatua matatizo changamano, kufanya kazi kiotomatiki na kutoa maarifa muhimu kwa kuzalisha na kuendesha msimbo katika lugha mbalimbali za upangaji.
 
-#### Matumizi ya Kivitendo
+#### Matumizi ya Vitendo
 
-1. **Uundaji wa Msimbo Kwa Moja kwa Moja**: Tengeneza vipande vya msimbo kwa kazi maalum, kama vile uchambuzi wa data, kunyunyizia wavuti, au ujifunzaji wa mashine.
-2. **SQL kama RAG**: Tumia maswali ya SQL kuchukua na kubadilisha data kutoka kwa hifadhidata.
-3. **Kutatua Matatizo**: Tengeneza na kuendesha msimbo kutatua matatizo maalum, kama vile kuboresha algorithms au kuchambua data.
+1. **Uzalishaji wa Msimbo Kiotomatiki**: Zalisha vipande vya msimbo kwa ajili ya kazi maalum, kama vile uchanganuzi wa data, uchotaji wa data kutoka kwenye wavuti au ujifunzaji wa mashine.
+2. **SQL kama RAG**: Tumia hoja za SQL kupata na kubadilisha data kutoka kwenye hifadhidata.
+3. **Utatuzi wa Matatizo**: Unda na utekeleze msimbo ili kutatua matatizo mahususi, kama vile kuboresha algoriti au kuchanganua data.
 
-#### Mfano: Wakili wa Kutengeneza Msimbo kwa Uchambuzi wa Data
+#### Mfano: Wakala wa Kuzalisha Msimbo kwa Uchanganuzi wa Data
 
-Fikiria unatengeneza wakala wa kutengeneza msimbo. Hapa ni jinsi inaweza kufanya kazi:
+Fikiria kwamba unabuni wakala wa kuzalisha msimbo. Hivi ndivyo anavyoweza kufanya kazi:
 
-1. **Kazi**: Chambua seti ya data ili kubaini mwenendo na mifumo.
+1. **Kazi**: Changanua seti ya data ili kutambua mielekeo na ruwaza.
 2. **Hatua**:
-   - Pakia seti ya data ndani ya zana ya uchambuzi wa data.
-   - Tengeneza maswali ya SQL kuchuja na kujumlisha data.
-   - Endesha maswali na toa matokeo.
-   - Tumia matokeo kufanya uchoraji na kutoa ufahamu.
-3. **Rasilimali Zinazohitajika**: Kupata seti ya data, zana za uchambuzi wa data, na uwezo wa SQL.
-4. **Uzoefu**: Tumia matokeo ya uchambuzi wa zamani kuboresha usahihi na uhalali wa uchambuzi wa baadaye.
+   - Pakia seti ya data kwenye zana ya uchanganuzi wa data.
+   - Zalisha hoja za SQL ili kuchuja na kujumlisha data.
+   - Tekeleza hoja na upate matokeo.
+   - Tumia matokeo kuzalisha taswira za data na maarifa.
+3. **Rasilimali Zinazohitajika**: Ufikiaji wa seti ya data, zana za uchanganuzi wa data na uwezo wa kutumia SQL.
+4. **Uzoefu**: Tumia matokeo ya uchanganuzi wa awali kuboresha usahihi na umuhimu wa uchanganuzi wa siku zijazo.
 
-### Mfano: Wakili wa Kutengeneza Msimbo kwa Wakala wa Usafiri
+### Mfano: Wakala wa Kuzalisha Msimbo kwa Wakala wa Usafiri
 
-Katika mfano huu, tutatengeneza wakala wa kutengeneza msimbo, Wakala wa Usafiri, kusaidia watumiaji kupanga safari zao kwa kutengeneza na kuendesha msimbo. Wakili huyu anaweza kushughulikia kazi kama vile kupata chaguzi za safari, kuchuja matokeo, na kuandaa ratiba kwa kutumia AI ya kizazi.
+Katika mfano huu, tutabuni wakala wa kuzalisha msimbo, Travel Agent, ili kuwasaidia watumiaji kupanga safari zao kwa kuzalisha na kutekeleza msimbo. Wakala huyu anaweza kushughulikia kazi kama vile kutafuta machaguo ya usafiri, kuchuja matokeo na kuandaa ratiba ya safari kwa kutumia AI zalishi.
 
-#### Muhtasari wa Wakili wa Kutengeneza Msimbo
+#### Muhtasari wa Wakala wa Kuzalisha Msimbo
 
-1. **Kukusanya Mapendeleo ya Mtumiaji**: Anakusanya maelezo ya mtumiaji kama vile mahali pa kwenda, tarehe za safari, bajeti, na mambo yanayovutia.
-2. **Kutengeneza Msimbo wa Kupata Data**: Anazalisha vipande vya msimbo vya kupata habari juu ya ndege, hoteli, na vivutio.
-3. **Kutekeleza Msimbo Uliotengenezwa**: Anaendesha msimbo uliotengenezwa kupata habari halisi kwa wakati.
-4. **Kutengeneza Ratiba**: Anakusanya data iliyopatikana na kuunda mpango wa safari unaolingana na mtumiaji.
-5. **Kurekebisha Kulingana na Maoni**: Anapokea maoni kutoka kwa mtumiaji na kutengeneza upya msimbo inapohitajika kurekebisha matokeo.
+1. **Kukusanya Mapendeleo ya Mtumiaji**: Hukusanya maelezo kutoka kwa mtumiaji kama vile anakoenda, tarehe za safari, bajeti na mambo anayopenda.
+2. **Kuzalisha Msimbo wa Kupata Data**: Huzalisha vipande vya msimbo ili kupata data kuhusu safari za ndege, hoteli na vivutio.
+3. **Kutekeleza Msimbo Uliozalishwa**: Huendesha msimbo uliozalishwa ili kupata taarifa za wakati halisi.
+4. **Kuzalisha Ratiba ya Safari**: Hukusanya data iliyopatikana na kuiweka katika mpango wa safari uliobinafsishwa.
+5. **Kurekebisha Kulingana na Maoni**: Hupokea maoni ya mtumiaji na kuzalisha upya msimbo ikihitajika ili kuboresha matokeo.
 
 #### Utekelezaji Hatua kwa Hatua
 
@@ -1017,11 +1021,11 @@ Katika mfano huu, tutatengeneza wakala wa kutengeneza msimbo, Wakala wa Usafiri,
            self.user_preferences = preferences
    ```
 
-2. **Kutengeneza Msimbo wa Kupata Data**
+2. **Kuzalisha Msimbo wa Kupata Data**
 
    ```python
    def generate_code_to_fetch_data(preferences):
-       # Mfano: Tengeneza msimbo wa kutafuta ndege kulingana na mapendeleo ya mtumiaji
+       # Example: Generate code to search for flights based on user preferences
        code = f"""
        def search_flights():
            import requests
@@ -1031,7 +1035,7 @@ Katika mfano huu, tutatengeneza wakala wa kutengeneza msimbo, Wakala wa Usafiri,
        return code
 
    def generate_code_to_fetch_hotels(preferences):
-       # Mfano: Tengeneza msimbo wa kutafuta hoteli
+       # Example: Generate code to search for hotels
        code = f"""
        def search_hotels():
            import requests
@@ -1041,11 +1045,11 @@ Katika mfano huu, tutatengeneza wakala wa kutengeneza msimbo, Wakala wa Usafiri,
        return code
    ```
 
-3. **Kutekeleza Msimbo Uliotengenezwa**
+3. **Kutekeleza Msimbo Uliozalishwa**
 
    ```python
    def execute_code(code):
-       # Tekeleza nambari iliyotengenezwa kwa kutumia exec
+       # Execute the generated code using exec
        exec(code)
        result = locals()
        return result
@@ -1069,7 +1073,7 @@ Katika mfano huu, tutatengeneza wakala wa kutengeneza msimbo, Wakala wa Usafiri,
    print("Hotel Options:", hotels)
    ```
 
-4. **Kutengeneza Ratiba**
+4. **Kuzalisha Ratiba ya Safari**
 
    ```python
    def generate_itinerary(flights, hotels, attractions):
@@ -1089,7 +1093,7 @@ Katika mfano huu, tutatengeneza wakala wa kutengeneza msimbo, Wakala wa Usafiri,
 
    ```python
    def adjust_based_on_feedback(feedback, preferences):
-       # Rekebisha mapendeleo kulingana na maoni ya mtumiaji
+       # Adjust preferences based on user feedback
        if "liked" in feedback:
            preferences["favorites"] = feedback["liked"]
        if "disliked" in feedback:
@@ -1099,7 +1103,7 @@ Katika mfano huu, tutatengeneza wakala wa kutengeneza msimbo, Wakala wa Usafiri,
    feedback = {"liked": ["Louvre Museum"], "disliked": ["Eiffel Tower (too crowded)"]}
    updated_preferences = adjust_based_on_feedback(feedback, preferences)
    
-   # Tengeneza upya na tekeleza msimbo kwa mapendeleo yaliyosasishwa
+   # Regenerate and execute code with updated preferences
    updated_flight_code = generate_code_to_fetch_data(updated_preferences)
    updated_hotel_code = generate_code_to_fetch_hotels(updated_preferences)
    
@@ -1110,33 +1114,33 @@ Katika mfano huu, tutatengeneza wakala wa kutengeneza msimbo, Wakala wa Usafiri,
    print("Updated Itinerary:", updated_itinerary)
    ```
 
-### Kutumia Uelewa wa Mazingira na Ufafanuzi
+### Kutumia ufahamu wa mazingira na uwezo wa kufikiri
 
-Kulingana na muundo wa jedwali kunaweza kuboresha mchakato wa kuunda maswali kwa kutumia uelewa wa mazingira na ufafanuzi.
+Kutumia schema ya jedwali kunaweza kwa hakika kuboresha mchakato wa kuzalisha hoja kwa kutumia ufahamu wa mazingira na uwezo wa kufikiri.
 
-Hapa kuna mfano wa jinsi hiki kinavyoweza kufanywa:
+Huu hapa mfano wa jinsi jambo hili linavyoweza kufanywa:
 
-1. **Kuelewa Muundo**: Mfumo utafahamu muundo wa jedwali na kutumia taarifa hii kuimarisha uzalishaji wa maswali.
-2. **Kurekebisha Kulingana na Maoni**: Mfumo utarekebisha mapendeleo ya mtumiaji kulingana na maoni na kufikiria ni sehemu gani za muundo zinahitaji kusasishwa.
-3. **Kutengeneza na Kuendesha Maswali**: Mfumo utazalisha na kuendesha maswali kupata taarifa mpya za ndege na hoteli kulingana na mabadiliko ya mapendeleo.
+1. **Kuelewa Schema**: Mfumo utaelewa schema ya jedwali na kutumia maelezo haya kuweka msingi wa uzalishaji wa hoja.
+2. **Kurekebisha Kulingana na Maoni**: Mfumo utarekebisha mapendeleo ya mtumiaji kulingana na maoni na kufikiria ni sehemu zipi katika schema zinazohitaji kusasishwa.
+3. **Kuzalisha na Kutekeleza Hoja**: Mfumo utazalisha na kutekeleza hoja ili kupata data iliyosasishwa ya safari za ndege na hoteli kulingana na mapendeleo mapya.
 
-Hapa kuna mfano wa msimbo wa Python uliosasishwa unaojumuisha dhana hizi:
+Huu hapa mfano wa msimbo wa Python uliosasishwa unaojumuisha dhana hizi:
 
 ```python
 def adjust_based_on_feedback(feedback, preferences, schema):
-    # Rekebisha mapendeleo kulingana na maoni ya mtumiaji
+    # Adjust preferences based on user feedback
     if "liked" in feedback:
         preferences["favorites"] = feedback["liked"]
     if "disliked" in feedback:
         preferences["avoid"] = feedback["disliked"]
-    # Hoja kulingana na schema kurekebisha mapendeleo mengine yanayohusiana
+    # Reasoning based on schema to adjust other related preferences
     for field in schema:
         if field in preferences:
             preferences[field] = adjust_based_on_environment(feedback, field, schema)
     return preferences
 
 def adjust_based_on_environment(feedback, field, schema):
-    # Mantiki maalum kurekebisha mapendeleo kulingana na schema na maoni
+    # Custom logic to adjust preferences based on schema and feedback
     if field in feedback["liked"]:
         return schema[field]["positive_adjustment"]
     elif field in feedback["disliked"]:
@@ -1144,33 +1148,33 @@ def adjust_based_on_environment(feedback, field, schema):
     return schema[field]["default"]
 
 def generate_code_to_fetch_data(preferences):
-    # Tengeneza msimbo wa kupata data za ndege kulingana na mapendeleo yaliyosasishwa
+    # Generate code to fetch flight data based on updated preferences
     return f"fetch_flights(preferences={preferences})"
 
 def generate_code_to_fetch_hotels(preferences):
-    # Tengeneza msimbo wa kupata data za hoteli kulingana na mapendeleo yaliyosasishwa
+    # Generate code to fetch hotel data based on updated preferences
     return f"fetch_hotels(preferences={preferences})"
 
 def execute_code(code):
-    # iga utendaji wa msimbo na rudisha data bandia
+    # Simulate execution of code and return mock data
     return {"data": f"Executed: {code}"}
 
 def generate_itinerary(flights, hotels, attractions):
-    # Tengeneza ratiba kulingana na ndege, hoteli, na vivutio
+    # Generate itinerary based on flights, hotels, and attractions
     return {"flights": flights, "hotels": hotels, "attractions": attractions}
 
-# Mfano wa schema
+# Example schema
 schema = {
     "favorites": {"positive_adjustment": "increase", "negative_adjustment": "decrease", "default": "neutral"},
     "avoid": {"positive_adjustment": "decrease", "negative_adjustment": "increase", "default": "neutral"}
 }
 
-# Matumizi ya mfano
+# Example usage
 preferences = {"favorites": "sightseeing", "avoid": "crowded places"}
 feedback = {"liked": ["Louvre Museum"], "disliked": ["Eiffel Tower (too crowded)"]}
 updated_preferences = adjust_based_on_feedback(feedback, preferences, schema)
 
-# Tengeneza upya na utekeleze msimbo na mapendeleo yaliyosasishwa
+# Regenerate and execute code with updated preferences
 updated_flight_code = generate_code_to_fetch_data(updated_preferences)
 updated_hotel_code = generate_code_to_fetch_hotels(updated_preferences)
 
@@ -1181,53 +1185,53 @@ updated_itinerary = generate_itinerary(updated_flights, updated_hotels, feedback
 print("Updated Itinerary:", updated_itinerary)
 ```
 
-#### Maelezo - Uhifadhi Kulingana na Maoni
+#### Maelezo - Kuhifadhi Nafasi Kulingana na Maoni
 
-1. **Uelewa wa Muundo**: Kamusi `schema` inaeleza jinsi mapendeleo yanavyopaswa kurekebishwa kulingana na maoni. Inajumuisha sehemu kama `favorites` na `avoid`, huku ikieleza marekebisho yanayohitajika.
-2. **Kurekebisha Mapendeleo (mbinu `adjust_based_on_feedback`)**: Mbinu hii inarekebisha mapendeleo kulingana na maoni ya mtumiaji na muundo.
-3. **Marekebisho Kulingana na Mazingira (mbinu `adjust_based_on_environment`)**: Mbinu hii inabinafsisha marekebisho kulingana na muundo na maoni.
-4. **Kutengeneza na Kuendesha Maswali**: Mfumo unazalisha msimbo wa kupata taarifa mpya za ndege na hoteli kulingana na mapendeleo yaliyorekebishwa na kuiga utekelezaji wa maswali haya.
-5. **Kutengeneza Ratiba**: Mfumo huunda ratiba iliyosasishwa kulingana na taarifa mpya za ndege, hoteli, na vivutio.
+1. **Ufahamu wa Schema**: Kamusi ya `schema` inafafanua jinsi mapendeleo yanavyopaswa kurekebishwa kulingana na maoni. Inajumuisha sehemu kama vile `favorites` na `avoid`, pamoja na marekebisho yanayolingana.
+2. **Kurekebisha Mapendeleo (mbinu ya `adjust_based_on_feedback`)**: Mbinu hii hurekebisha mapendeleo kulingana na maoni ya mtumiaji na schema.
+3. **Marekebisho Kulingana na Mazingira (mbinu ya `adjust_based_on_environment`)**: Mbinu hii hubinafsisha marekebisho kulingana na schema na maoni.
+4. **Kuzalisha na Kutekeleza Hoja**: Mfumo huzalisha msimbo wa kupata data iliyosasishwa ya safari za ndege na hoteli kulingana na mapendeleo yaliyorekebishwa na huiga utekelezaji wa hoja hizi.
+5. **Kuzalisha Ratiba ya Safari**: Mfumo huunda ratiba ya safari iliyosasishwa kulingana na data mpya ya safari za ndege, hoteli na vivutio.
 
-Kwa kufanya mfumo uwe mwenye uelewa wa mazingira na kuwatathmini kulingana na muundo, unaweza kutoa maswali sahihi na yenye maana zaidi, na hivyo kupata mapendekezo bora ya safari na uzoefu wa mtumiaji wa kibinafsi.
+Kwa kufanya mfumo utambue mazingira na ufikiri kwa kuzingatia schema, unaweza kuzalisha hoja sahihi na muhimu zaidi, na hivyo kutoa mapendekezo bora ya safari na uzoefu wa mtumiaji uliobinafsishwa zaidi.
 
-### Kutumia SQL kama Mbinu ya Uzalishaji wa Data Zilizochaguliwa (RAG)
+### Kutumia SQL kama Mbinu ya Uzalishaji Ulioboreshwa kwa Urejeshaji (RAG)
 
-SQL (Lugha ya Maswali ya Muundo) ni chombo chenye nguvu cha kuingiliana na hifadhidata. Inapotumika kama sehemu ya mbinu ya Uzalishaji wa Data Zilizochaguliwa (RAG), SQL inaweza kuchukua data inayofaa kutoka kwa hifadhidata ili kutoa majibu au hatua katika maajenti wa AI. Tuchambue jinsi SQL inavyotumika kama mbinu ya RAG katika muktadha wa Wakala wa Usafiri.
+SQL (Lugha ya Hoja Zilizopangwa) ni zana madhubuti ya kuingiliana na hifadhidata. Inapotumiwa kama sehemu ya mkabala wa Uzalishaji Ulioboreshwa kwa Urejeshaji (RAG), SQL inaweza kupata data husika kutoka kwenye hifadhidata ili kutoa taarifa na kuzalisha majibu au hatua za mawakala wa AI. Hebu tuchunguze jinsi SQL inavyoweza kutumiwa kama mbinu ya RAG katika muktadha wa Travel Agent.
 
 #### Dhana Muhimu
 
-1. **Mwingiliano na Hifadhidata**:
-   - SQL hutumiwa kuuliza hifadhidata, kuchukua taarifa zinazohitajika, na kubadilisha data.
-   - Mfano: Kupata taarifa za ndege, hoteli, na vivutio kutoka kwa hifadhidata ya usafiri.
+1. **Muingiliano na Hifadhidata**:
+   - SQL hutumiwa kuuliza hifadhidata, kupata taarifa husika na kubadilisha data.
+   - Mfano: Kupata maelezo ya safari za ndege, taarifa za hoteli na vivutio kutoka kwenye hifadhidata ya usafiri.
 
-2. **Uunganisho na RAG**:
-   - Maswali ya SQL huzalishwa kulingana na maelezo na mapendeleo ya mtumiaji.
-   - Data iliyochukuliwa hutumika kutoa mapendekezo binafsi au hatua.
+2. **Ujumuishaji na RAG**:
+   - Hoja za SQL huzalishwa kulingana na maelezo na mapendeleo ya mtumiaji.
+   - Kisha data iliyopatikana hutumiwa kuzalisha mapendekezo au hatua zilizobinafsishwa.
 
-3. **Uzalishaji wa Maswali ya Kienyeji**:
-   - Wakala wa AI huzalisha maswali ya SQL yanayobadilika kulingana na muktadha na mahitaji ya mtumiaji.
-   - Mfano: Kurekebisha maswali ya SQL kuchuja matokeo kulingana na bajeti, tarehe, na mambo yanayovutia.
+3. **Uzalishaji wa Hoja Inayobadilika**:
+   - Wakala wa AI huzalisha hoja za SQL zinazobadilika kulingana na muktadha na mahitaji ya mtumiaji.
+   - Mfano: Kubinafsisha hoja za SQL ili kuchuja matokeo kulingana na bajeti, tarehe na mambo yanayopendwa.
 
 #### Matumizi
 
-- **Uzalishaji wa Msimbo Kwa Moja kwa Moja**: Tengeneza vipande vya msimbo kwa kazi maalum.
-- **SQL kama RAG**: Tumia maswali ya SQL kubadilisha data.
-- **Kutatua Matatizo**: Tengeneza na kuendesha msimbo kutatua matatizo.
+- **Uzalishaji wa Msimbo Kiotomatiki**: Zalisha vipande vya msimbo kwa ajili ya kazi mahususi.
+- **SQL kama RAG**: Tumia hoja za SQL kubadilisha data.
+- **Utatuzi wa Matatizo**: Unda na utekeleze msimbo ili kutatua matatizo.
 
 **Mfano**:
-Mwakili wa uchambuzi wa data:
+Wakala wa uchanganuzi wa data:
 
-1. **Kazi**: Chunguza seti ya data kugundua mwenendo.
+1. **Kazi**: Changanua seti ya data ili kupata mielekeo.
 2. **Hatua**:
    - Pakia seti ya data.
-   - Tengeneza maswali ya SQL kuchuja data.
-   - Endesha maswali na toa matokeo.
-   - Tengeneza michoro na ufahamu.
-3. **Rasilimali**: Upatikanaji wa seti ya data, uwezo wa SQL.
-4. **Uzoefu**: Tumia matokeo ya zamani kuboresha uchambuzi wa baadaye.
+   - Zalisha hoja za SQL ili kuchuja data.
+   - Tekeleza hoja na upate matokeo.
+   - Zalisha taswira za data na maarifa.
+3. **Rasilimali**: Ufikiaji wa seti ya data, uwezo wa kutumia SQL.
+4. **Uzoefu**: Tumia matokeo ya awali kuboresha uchanganuzi wa siku zijazo.
 
-#### Mfano wa Kivitendo: Kutumia SQL katika Wakala wa Usafiri
+#### Mfano wa Vitendo: Kutumia SQL katika Travel Agent
 
 1. **Kukusanya Mapendeleo ya Mtumiaji**
 
@@ -1240,7 +1244,7 @@ Mwakili wa uchambuzi wa data:
            self.user_preferences = preferences
    ```
 
-2. **Kutengeneza Maswali ya SQL**
+2. **Kuzalisha Hoja za SQL**
 
    ```python
    def generate_sql_query(table, preferences):
@@ -1252,7 +1256,7 @@ Mwakili wa uchambuzi wa data:
        return query
    ```
 
-3. **Kuendesha Maswali ya SQL**
+3. **Kutekeleza Hoja za SQL**
 
    ```python
    import sqlite3
@@ -1266,7 +1270,7 @@ Mwakili wa uchambuzi wa data:
        return results
    ```
 
-4. **Kutengeneza Mapendekezo**
+4. **Kuzalisha Mapendekezo**
 
    ```python
    def generate_recommendations(preferences):
@@ -1297,48 +1301,48 @@ Mwakili wa uchambuzi wa data:
    print("Suggested Itinerary:", itinerary)
    ```
 
-#### Mfano wa Maswali ya SQL
+#### Mifano ya Hoja za SQL
 
-1. **Swali la Ndege**
+1. **Hoja ya Safari za Ndege**
 
    ```sql
    SELECT * FROM flights WHERE destination='Paris' AND dates='2025-04-01 to 2025-04-10' AND budget='moderate';
    ```
 
-2. **Swali la Hoteli**
+2. **Hoja ya Hoteli**
 
    ```sql
    SELECT * FROM hotels WHERE destination='Paris' AND budget='moderate';
    ```
 
-3. **Swali la Vivutio**
+3. **Hoja ya Vivutio**
 
    ```sql
    SELECT * FROM attractions WHERE destination='Paris' AND interests='museums, cuisine';
    ```
 
-Kwa kutumia SQL kama sehemu ya mbinu ya Uzalishaji wa Data Zilizochaguliwa (RAG), mawakala wa AI kama Wakala wa Usafiri wanaweza kuchukua na kutumia data inayofaa kwa wakati halisi ili kutoa mapendekezo sahihi na ya kibinafsi.
+Kwa kutumia SQL kama sehemu ya mbinu ya Uzalishaji Ulioboreshwa kwa Urejeshaji (RAG), mawakala wa AI kama Travel Agent wanaweza kupata na kutumia data husika kwa njia inayobadilika ili kutoa mapendekezo sahihi na yaliyobinafsishwa.
 
-### Mfano wa Metakognition
+### Mfano wa Metakognisheni
 
-Ili kuonyesha utekelezaji wa metakognition, hebu tujenge wakili rahisi anayefikiria juu ya mchakato wake wa kufanya maamuzi anapounga mkono tatizo. Kwa mfano huu, tutaunda mfumo ambapo wakili anajaribu kuboresha uchaguzi wa hoteli, kisha kutathmini sababu zake na kurekebisha mbinu yake pale anapofanya makosa au uchaguzi usiofaa.
+Ili kuonyesha utekelezaji wa metakognisheni, hebu tuunde wakala rahisi ambaye *hutafakari kuhusu mchakato wake wa kufanya maamuzi* anapotatua tatizo. Kwa mfano huu, tutajenga mfumo ambamo wakala hujaribu kuboresha uchaguzi wa hoteli, kisha hutathmini hoja zake mwenyewe na kurekebisha mkakati wake anapokosea au kufanya maamuzi yasiyo bora.
 
-Tutaiga hili kwa kutumia mfano rahisi ambapo wakili huchagua hoteli kulingana na mchanganyiko wa bei na ubora, lakini atafikiria juu ya maamuzi yake na kurekebisha ipasavyo.
+Tutaiga hili kwa kutumia mfano wa msingi ambamo wakala huchagua hoteli kulingana na mchanganyiko wa bei na ubora, lakini "hutafakari" kuhusu maamuzi yake na kurekebisha uchaguzi wake ipasavyo.
 
-#### Jinsi hii inavyoonyesha metakognition:
+#### Jinsi mfano huu unavyoonyesha metakognisheni:
 
-1. **Uamuzi wa Awali**: Wakili atachagua hoteli ya bei nafuu zaidi, bila kuelewa athari za ubora.
-2. **Kufikiria na Kutathmini**: Baada ya uchaguzi wa awali, wakili atakagua kama hoteli ilikuwa "mbaya" kupitia maoni ya mtumiaji. Ikiwa atagundua ubora wa hoteli ulikuwa chini sana, atafikiria juu ya mchakato wake.
-3. **Kurekebisha Mkakati**: Wakili atarekebisha mkakati wake kulingana na tafakari hiyo na kubadilisha kutoka "bei nafuu zaidi" hadi "ubora wa juu zaidi", hivyo kuboresha mchakato wa maamuzi kwa mara zijazo.
+1. **Uamuzi wa Awali**: Wakala atachagua hoteli ya bei nafuu zaidi bila kuelewa athari ya ubora.
+2. **Tafakuri na Tathmini**: Baada ya uchaguzi wa awali, wakala ataangalia kama hoteli hiyo ni chaguo "baya" kwa kutumia maoni ya mtumiaji. Akigundua kuwa ubora wa hoteli ulikuwa wa chini mno, atatafakari kuhusu hoja zake.
+3. **Kurekebisha Mkakati**: Wakala hurekebisha mkakati wake kulingana na tafakuri yake, na kubadilisha chaguo kutoka "ya bei nafuu zaidi" hadi "ubora_wa_juu_zaidi", hivyo kuboresha mchakato wake wa kufanya maamuzi katika marudio yajayo.
 
-Hapa kuna mfano:
+Huu hapa mfano:
 
 ```python
 class HotelRecommendationAgent:
     def __init__(self):
-        self.previous_choices = []  # Hifadhi hoteli zilizochaguliwa hapo awali
-        self.corrected_choices = []  # Hifadhi chaguzi zilizorekebishwa
-        self.recommendation_strategies = ['cheapest', 'highest_quality']  # Mikakati inayopatikana
+        self.previous_choices = []  # Stores the hotels chosen previously
+        self.corrected_choices = []  # Stores the corrected choices
+        self.recommendation_strategies = ['cheapest', 'highest_quality']  # Available strategies
 
     def recommend_hotel(self, hotels, strategy):
         """
@@ -1363,11 +1367,11 @@ class HotelRecommendationAgent:
             return "No choices made yet."
 
         last_choice_strategy, last_choice = self.previous_choices[-1]
-        # Tuseme tuna maoni ya mtumiaji yanayotueleza kama uchaguzi wa mwisho ulikuwa mzuri au si mzuri
+        # Let's assume we have some user feedback that tells us whether the last choice was good or not
         user_feedback = self.get_user_feedback(last_choice)
 
         if user_feedback == "bad":
-            # Rekebisha mkakati ikiwa uchaguzi uliopita haukuridhisha
+            # Adjust strategy if the previous choice was unsatisfactory
             new_strategy = 'highest_quality' if last_choice_strategy == 'cheapest' else 'cheapest'
             self.corrected_choices.append((new_strategy, last_choice))
             return f"Reflecting on choice. Adjusting strategy to {new_strategy}."
@@ -1384,56 +1388,56 @@ class HotelRecommendationAgent:
             return "bad"
         return "good"
 
-# Simuliza orodha ya hoteli (bei na ubora)
+# Simulate a list of hotels (price and quality)
 hotels = [
     {'name': 'Budget Inn', 'price': 80, 'quality': 6},
     {'name': 'Comfort Suites', 'price': 120, 'quality': 8},
     {'name': 'Luxury Stay', 'price': 200, 'quality': 9}
 ]
 
-# Unda wakala
+# Create an agent
 agent = HotelRecommendationAgent()
 
-# Hatua 1: Wakala anapendekeza hoteli kwa kutumia mkakati wa "bei nafuu zaidi"
+# Step 1: The agent recommends a hotel using the "cheapest" strategy
 recommended_hotel = agent.recommend_hotel(hotels, 'cheapest')
 print(f"Recommended hotel (cheapest): {recommended_hotel['name']}")
 
-# Hatua 2: Wakala anafikiria juu ya uchaguzi na kurekebisha mkakati ikiwa ni lazima
+# Step 2: The agent reflects on the choice and adjusts strategy if necessary
 reflection_result = agent.reflect_on_choice()
 print(reflection_result)
 
-# Hatua 3: Wakala anapendekeza tena, mara hii kwa kutumia mkakati uliorekebishwa
+# Step 3: The agent recommends again, this time using the adjusted strategy
 adjusted_recommendation = agent.recommend_hotel(hotels, 'highest_quality')
 print(f"Adjusted hotel recommendation (highest_quality): {adjusted_recommendation['name']}")
 ```
 
-#### Uwezo wa Metakognition kwa Wakala
+#### Uwezo wa Mawakala wa Metakognisheni
 
-Kiini hapa ni uwezo wa wakili wa:
-- Kutathmini uchaguzi wake wa awali na mchakato wa uamuzi.
-- Kurekebisha mkakati wake kulingana na tafakari hiyo ya ndani ya mchakato, yaani metakognition inayotekelezwa.
+Jambo kuu hapa ni uwezo wa wakala wa:
+- Kutathmini chaguo zake za awali na mchakato wake wa kufanya maamuzi.
+- Kurekebisha mkakati wake kulingana na tafakuri hiyo, yaani, metakognisheni inayotekelezwa.
 
-Hii ni aina rahisi ya metakognition ambapo mfumo unaweza kurekebisha mchakato wake wa kufikiri kulingana na maoni ya ndani.
+Huu ni mfumo rahisi wa metakognisheni ambapo mfumo unaweza kurekebisha mchakato wake wa kufikiri kulingana na maoni ya ndani.
 
 ### Hitimisho
 
-Metakognition ni chombo chenye nguvu kinachoweza kuboresha kwa kiasi kikubwa uwezo wa maajenti wa AI. Kwa kujumuisha michakato ya metakognitive, unaweza kubuni maajenti wenye akili zaidi, yanayoweza kubadilika, na yenye ufanisi. Tumia rasilimali za ziada kuchunguza zaidi ulimwengu wa kuvutia wa metakognition katika maajenti wa AI.
+Metakognisheni ni zana yenye nguvu inayoweza kuboresha kwa kiasi kikubwa uwezo wa mawakala wa AI. Kwa kujumuisha michakato ya metakognisheni, unaweza kubuni mawakala wenye akili zaidi, wanaoweza kubadilika na wenye ufanisi zaidi. Tumia rasilimali za ziada kuchunguza zaidi ulimwengu wa kuvutia wa metakognisheni katika mawakala wa AI.
 
-### Je, Una Maswali Zaidi Kuhusu Muundo wa Metakognition?
+### Una Maswali Zaidi kuhusu Muundo wa Metakognisheni?
 
-Jiunge na [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) kukutana na wanafunzi wengine, kuhudhuria saa za ofisi na kupata majibu kwa maswali yako kuhusu Maajenti wa AI.
+Jiunge na [Discord ya Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) ili kukutana na wanafunzi wengine, kuhudhuria vipindi vya ushauri na kupata majibu ya maswali yako kuhusu Mawakala wa AI.
 
-## Somo lililopita
+## Somo Lililotangulia
 
-[Muundo wa Maajenti Wengi](../08-multi-agent/README.md)
+[Muundo wa Mawakala Wengi](../08-multi-agent/README.md)
 
-## Somo lijalo
+## Somo Linalofuata
 
-[Maajenti wa AI Katika Uzalishaji](../10-ai-agents-production/README.md)
+[Mawakala wa AI katika Uzalishaji](../10-ai-agents-production/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Kiaruhusi**:
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za moja kwa moja zinaweza kuwa na makosa au upotoshaji. Nyaraka ya asili katika lugha yake ya asili inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu na ya binadamu inapendekezwa. Hatuna dhima kwa maelewano mabaya au tafsiri potofu zitokanazo na matumizi ya tafsiri hii.
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

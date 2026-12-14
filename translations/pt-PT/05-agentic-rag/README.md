@@ -1,152 +1,159 @@
-[![Agentic RAG](../../../translated_images/pt-PT/lesson-5-thumbnail.20ba9d0c0ae64fae.webp)](https://youtu.be/WcjAARvdL7I?si=BCgwjwFb2yCkEhR9)
+[![RAG Agêntico](../../../translated_images/pt-PT/lesson-5-thumbnail.20ba9d0c0ae64fae.webp)](https://youtu.be/WcjAARvdL7I?si=BCgwjwFb2yCkEhR9)
 
-> _(Clique na imagem acima para ver o vídeo desta aula)_
+> _(Clique na imagem acima para ver o vídeo desta lição)_
 
-# Agentic RAG
+# RAG Agêntico
 
-Esta lição fornece uma visão abrangente do Agentic Retrieval-Augmented Generation (Agentic RAG), um paradigma emergente de IA em que modelos de linguagem de grande dimensão (LLMs) planeiam autonomamente os seus próximos passos enquanto extraem informação de fontes externas. Ao contrário dos padrões estáticos de recuperar e depois ler, o Agentic RAG envolve chamadas iterativas ao LLM, intercaladas com chamadas a ferramentas ou funções e resultados estruturados. O sistema avalia os resultados, refina as consultas, invoca ferramentas adicionais se necessário e continua este ciclo até alcançar uma solução satisfatória.
+Esta lição apresenta uma visão geral abrangente da Geração Aumentada por Recuperação Agêntica (RAG Agêntico), um paradigma emergente de IA em que os grandes modelos de linguagem (LLMs) planeiam autonomamente os passos seguintes enquanto obtêm informações de fontes externas. Ao contrário dos padrões estáticos de recuperação e leitura, o RAG Agêntico envolve chamadas iterativas ao LLM, intercaladas com chamadas a ferramentas ou funções e resultados estruturados. O sistema avalia os resultados, aperfeiçoa as consultas, invoca ferramentas adicionais, se necessário, e continua este ciclo até alcançar uma solução satisfatória.
 
-## Introduction
+## Introdução
 
-Esta lição irá abordar
+Para o [bloco de notas Python](./code_samples/05-python-agent-framework.ipynb), conclua a [configuração do bloco de notas do Foundry](../00-course-setup/README.md#verify-your-setup). A base de conhecimento está na memória: não é necessário um serviço, índice ou chave do Azure AI Search.
 
-- **Understand Agentic RAG:**  Aprender sobre o paradigma emergente em IA onde modelos de linguagem de grande dimensão (LLMs) planeiam autonomamente os seus próximos passos enquanto extraem informação de fontes de dados externas.
-- **Grasp Iterative Maker-Checker Style:** Compreender o ciclo de chamadas iterativas ao LLM, intercaladas com chamadas a ferramentas ou funções e saídas estruturadas, concebido para melhorar a corretidão e lidar com consultas malformadas.
-- **Explore Practical Applications:** Identificar cenários onde o Agentic RAG se destaca, como ambientes com prioridade à corretidão, interações complexas com bases de dados e fluxos de trabalho prolongados.
+Esta lição aborda
 
-## Learning Goals
+- **Compreender o RAG Agêntico:**  Conheça o paradigma emergente de IA em que os grandes modelos de linguagem (LLMs) planeiam autonomamente os passos seguintes enquanto obtêm informações de fontes de dados externas.
+- **Compreender o estilo iterativo de criador-verificador:** Compreenda o ciclo de chamadas iterativas ao LLM, intercaladas com chamadas a ferramentas ou funções e resultados estruturados, concebido para melhorar a correção e lidar com consultas malformadas.
+- **Explorar aplicações práticas:** Identifique cenários em que o RAG Agêntico se destaca, como ambientes em que a correção é prioritária, interações complexas com bases de dados e fluxos de trabalho prolongados.
 
-Depois de completar esta lição, saberá/compreenderá:
+## Objetivos de aprendizagem
 
-- **Understanding Agentic RAG:** Aprender sobre o paradigma emergente em IA onde modelos de linguagem de grande dimensão (LLMs) planeiam autonomamente os seus próximos passos enquanto extraem informação de fontes de dados externas.
-- **Iterative Maker-Checker Style:** Compreender o conceito de um ciclo de chamadas iterativas ao LLM, intercaladas com chamadas a ferramentas ou funções e saídas estruturadas, concebido para melhorar a corretidão e lidar com consultas malformadas.
-- **Owning the Reasoning Process:** Compreender a capacidade do sistema de assumir o seu processo de raciocínio, tomando decisões sobre como abordar problemas sem depender de caminhos pré-definidos.
-- **Workflow:** Entender como um modelo agentic decide de forma independente recuperar relatórios de tendências de mercado, identificar dados de concorrentes, correlacionar métricas internas de vendas, sintetizar conclusões e avaliar a estratégia.
-- **Iterative Loops, Tool Integration, and Memory:** Aprender sobre a dependência do sistema num padrão de interação em ciclo, mantendo estado e memória ao longo dos passos para evitar loops repetitivos e tomar decisões mais informadas.
-- **Handling Failure Modes and Self-Correction:** Explorar os mecanismos robustos de autocorreção do sistema, incluindo iterações e novas consultas, uso de ferramentas de diagnóstico e recurso a supervisão humana.
-- **Boundaries of Agency:** Compreender as limitações do Agentic RAG, focando-se na autonomia específica de domínio, dependência de infraestrutura e respeito por guardrails.
-- **Practical Use Cases and Value:** Identificar cenários onde o Agentic RAG se destaca, como ambientes com prioridade à corretidão, interações complexas com bases de dados e fluxos de trabalho prolongados.
-- **Governance, Transparency, and Trust:** Aprender sobre a importância da governação e transparência, incluindo raciocínio explicável, controlo de viés e supervisão humana.
+Depois de concluir esta lição, saberá como/compreenderá:
 
-## What is Agentic RAG?
+- **Compreender o RAG Agêntico:** Conheça o paradigma emergente de IA em que os grandes modelos de linguagem (LLMs) planeiam autonomamente os passos seguintes enquanto obtêm informações de fontes de dados externas.
+- **Estilo iterativo de criador-verificador:** Compreenda o conceito de um ciclo de chamadas iterativas ao LLM, intercaladas com chamadas a ferramentas ou funções e resultados estruturados, concebido para melhorar a correção e lidar com consultas malformadas.
+- **Assumir o processo de raciocínio:** Compreenda a capacidade do sistema para assumir o seu processo de raciocínio, tomando decisões sobre como abordar os problemas sem depender de caminhos predefinidos.
+- **Fluxo de trabalho:** Compreenda como um modelo agêntico decide, de forma independente, obter relatórios sobre tendências do mercado, identificar dados de concorrentes, correlacionar métricas internas de vendas, sintetizar resultados e avaliar a estratégia.
+- **Ciclos iterativos, integração de ferramentas e memória:** Conheça a dependência do sistema de um padrão de interação cíclico, mantendo o estado e a memória ao longo dos passos para evitar ciclos repetitivos e tomar decisões informadas.
+- **Lidar com modos de falha e autocorreção:** Explore os mecanismos robustos de autocorreção do sistema, incluindo a iteração e a repetição de consultas, a utilização de ferramentas de diagnóstico e o recurso à supervisão humana.
+- **Limites da agência:** Compreenda as limitações do RAG Agêntico, com foco na autonomia específica do domínio, na dependência da infraestrutura e no respeito pelas salvaguardas.
+- **Casos de utilização práticos e valor:** Identifique cenários em que o RAG Agêntico se destaca, como ambientes em que a correção é prioritária, interações complexas com bases de dados e fluxos de trabalho prolongados.
+- **Governação, transparência e confiança:** Conheça a importância da governação e da transparência, incluindo o raciocínio explicável, o controlo de enviesamentos e a supervisão humana.
 
-Agentic Retrieval-Augmented Generation (Agentic RAG) é um paradigma emergente de IA em que modelos de linguagem de grande dimensão (LLMs) planeiam autonomamente os seus próximos passos enquanto extraem informação de fontes externas. Ao contrário dos padrões estáticos de recuperar e depois ler, o Agentic RAG envolve chamadas iterativas ao LLM, intercaladas com chamadas a ferramentas ou funções e saídas estruturadas. O sistema avalia os resultados, refina as consultas, invoca ferramentas adicionais se necessário e continua este ciclo até alcançar uma solução satisfatória. Este estilo iterativo de “maker-checker” melhora a corretidão, lida com consultas malformadas e garante resultados de alta qualidade.
+## O que é o RAG Agêntico?
 
-O sistema assume ativamente o seu processo de raciocínio, reescrevendo consultas falhadas, escolhendo diferentes métodos de recuperação e integrando múltiplas ferramentas — como pesquisa vetorial no Azure AI Search, bases de dados SQL ou APIs personalizadas — antes de finalizar a resposta. A qualidade distintiva de um sistema agentic é a sua capacidade de assumir o seu processo de raciocínio. Implementações tradicionais de RAG dependem de caminhos pré-definidos, mas um sistema agentic determina autonomamente a sequência de passos com base na qualidade da informação que encontra.
+A Geração Aumentada por Recuperação Agêntica (RAG Agêntico) é um paradigma emergente de IA em que os grandes modelos de linguagem (LLMs) planeiam autonomamente os passos seguintes enquanto obtêm informações de fontes externas. Ao contrário dos padrões estáticos de recuperação e leitura, o RAG Agêntico envolve chamadas iterativas ao LLM, intercaladas com chamadas a ferramentas ou funções e resultados estruturados. O sistema avalia os resultados, aperfeiçoa as consultas, invoca ferramentas adicionais, se necessário, e continua este ciclo até alcançar uma solução satisfatória. Este estilo iterativo de «criador-verificador» melhora a correção, lida com consultas malformadas e garante resultados de elevada qualidade.
 
-## Defining Agentic Retrieval-Augmented Generation (Agentic RAG)
+O sistema assume ativamente o seu processo de raciocínio, reescrevendo consultas sem sucesso, escolhendo diferentes métodos de recuperação e integrando várias ferramentas — como a pesquisa vetorial no Azure AI Search, bases de dados SQL ou APIs personalizadas — antes de finalizar a resposta. A característica que distingue um sistema agêntico é a sua capacidade de assumir o próprio processo de raciocínio. As implementações tradicionais de RAG dependem de caminhos predefinidos, mas um sistema agêntico determina autonomamente a sequência de passos com base na qualidade das informações encontradas.
 
-Agentic Retrieval-Augmented Generation (Agentic RAG) é um paradigma emergente no desenvolvimento de IA onde os LLMs não só extraem informação de fontes de dados externas, como também planeiam autonomamente os seus próximos passos. Ao contrário de padrões estáticos de recuperar e depois ler ou sequências de prompts cuidadosamente escritas, o Agentic RAG envolve um ciclo de chamadas iterativas ao LLM, intercaladas com chamadas a ferramentas ou funções e saídas estruturadas. A cada passo, o sistema avalia os resultados obtidos, decide se deve refinar as suas consultas, invoca ferramentas adicionais se necessário e continua este ciclo até atingir uma solução satisfatória.
+## Definir a Geração Aumentada por Recuperação Agêntica (RAG Agêntico)
 
-Este estilo iterativo de operação “maker-checker” é concebido para melhorar a corretidão, lidar com consultas malformadas a bases de dados estruturadas (por exemplo, NL2SQL) e garantir resultados equilibrados e de alta qualidade. Em vez de depender exclusivamente de cadeias de prompts cuidadosamente engenheiradas, o sistema assume ativamente o seu processo de raciocínio. Pode reescrever consultas que falham, escolher diferentes métodos de recuperação e integrar múltiplas ferramentas — como pesquisa vetorial no Azure AI Search, bases de dados SQL ou APIs personalizadas — antes de finalizar a sua resposta. Isto elimina a necessidade de frameworks de orquestração excessivamente complexos. Em vez disso, um ciclo relativamente simples de “chamada LLM → uso de ferramenta → chamada LLM → …” pode produzir saídas sofisticadas e bem fundamentadas.
+A Geração Aumentada por Recuperação Agêntica (RAG Agêntico) é um paradigma emergente no desenvolvimento de IA em que os LLMs não se limitam a obter informações de fontes de dados externas, mas também planeiam autonomamente os passos seguintes. Ao contrário dos padrões estáticos de recuperação e leitura ou de sequências de instruções cuidadosamente definidas, o RAG Agêntico envolve um ciclo de chamadas iterativas ao LLM, intercaladas com chamadas a ferramentas ou funções e resultados estruturados. Em cada interação, o sistema avalia os resultados obtidos, decide se deve aperfeiçoar as consultas, invoca ferramentas adicionais, se necessário, e continua este ciclo até alcançar uma solução satisfatória.
 
-![Agentic RAG Core Loop](../../../translated_images/pt-PT/agentic-rag-core-loop.c8f4b85c26920f71.webp)
+Este estilo iterativo de «criador-verificador» foi concebido para melhorar a correção, lidar com consultas malformadas a bases de dados estruturadas (por exemplo, NL2SQL) e garantir resultados equilibrados e de elevada qualidade. Em vez de depender exclusivamente de cadeias de instruções cuidadosamente concebidas, o sistema assume ativamente o seu processo de raciocínio. Pode reescrever consultas que falham, escolher diferentes métodos de recuperação e integrar várias ferramentas — como a pesquisa vetorial no Azure AI Search, bases de dados SQL ou APIs personalizadas — antes de finalizar a resposta. Isto elimina a necessidade de estruturas de orquestração excessivamente complexas. Em vez disso, um ciclo relativamente simples de «chamada ao LLM → utilização de ferramenta → chamada ao LLM → …» pode produzir resultados sofisticados e bem fundamentados.
 
-## Owning the Reasoning Process
+![Ciclo principal do RAG Agêntico](../../../translated_images/pt-PT/agentic-rag-core-loop.c8f4b85c26920f71.webp)
 
-A qualidade distintiva que torna um sistema “agentic” é a sua capacidade de assumir o seu processo de raciocínio. Implementações tradicionais de RAG muitas vezes dependem de humanos a pré-definirem um caminho para o modelo: uma cadeia de pensamento que descreve o que recuperar e quando.
-Mas quando um sistema é verdadeiramente agentic, decide internamente como abordar o problema. Não está apenas a executar um script; está a determinar autonomamente a sequência de passos com base na qualidade da informação que encontra.
-Por exemplo, se lhe for pedido para criar uma estratégia de lançamento de produto, não depende apenas de um prompt que descreva todo o fluxo de trabalho de investigação e tomada de decisão. Em vez disso, o modelo agentic decide de forma independente:
+## Assumir o processo de raciocínio
 
-1. Recuperar relatórios atuais de tendências de mercado usando Bing Web Grounding
-2. Identificar dados relevantes de concorrentes usando Azure AI Search.
-3.	Correlacionar métricas históricas internas de vendas usando Azure SQL Database.
-4.	Sintetizar as conclusões numa estratégia coerente orquestrada via Azure OpenAI Service.
-5.	Avaliar a estratégia quanto a lacunas ou inconsistências, acionando outra ronda de recuperação se necessário.
-Todos estes passos — refinar consultas, escolher fontes, iterar até ficar “satisfeito” com a resposta — são decididos pelo modelo, não pré-escritos por um humano.
+A característica que distingue um sistema e o torna «agêntico» é a sua capacidade para assumir o próprio processo de raciocínio. As implementações tradicionais de RAG dependem frequentemente de os humanos definirem previamente um caminho para o modelo: uma cadeia de raciocínio que indica o que deve recuperar e quando.
+Mas, quando um sistema é verdadeiramente agêntico, decide internamente como abordar o problema. Não se limita a executar um guião; determina autonomamente a sequência de passos com base na qualidade das informações encontradas.
+Por exemplo, se lhe for pedido que crie uma estratégia de lançamento de um produto, não depende exclusivamente de uma instrução que especifique todo o fluxo de trabalho de investigação e tomada de decisões. Em vez disso, o modelo agêntico decide, de forma independente:
 
-## Iterative Loops, Tool Integration, and Memory
+1. Obter relatórios atuais sobre tendências do mercado através do Bing Web Grounding
+2. Identificar dados relevantes sobre concorrentes através do Azure AI Search.
+3.	Correlacionar métricas históricas internas de vendas através do Azure SQL Database.
+4. Sintetizar os resultados numa estratégia coesa, orquestrada através do Azure OpenAI Service.
+5.	Avaliar a estratégia para detetar lacunas ou inconsistências e, se necessário, iniciar outra ronda de recuperação.
+Todos estes passos — aperfeiçoar consultas, escolher fontes e iterar até ficar «satisfeito» com a resposta — são decididos pelo modelo, não definidos previamente por um ser humano.
 
-![Tool Integration Architecture](../../../translated_images/pt-PT/tool-integration.0f569710b5c17c10.webp)
+## Ciclos iterativos, integração de ferramentas e memória
 
-Um sistema agentic baseia-se num padrão de interação em ciclo:
+![Arquitetura de integração de ferramentas](../../../translated_images/pt-PT/tool-integration.0f569710b5c17c10.webp)
 
-- **Initial Call:** O objetivo do utilizador (também conhecido por prompt do utilizador) é apresentado ao LLM.
-- **Tool Invocation:** Se o modelo identificar informação em falta ou instruções ambíguas, seleciona uma ferramenta ou método de recuperação — como uma consulta a uma base de dados vetorial (por exemplo, pesquisa híbrida Azure AI Search sobre dados privados) ou uma chamada SQL estruturada — para obter mais contexto.
-- **Assessment & Refinement:** Após analisar os dados retornados, o modelo decide se a informação é suficiente. Se não for, refina a consulta, experimenta outra ferramenta ou ajusta a sua abordagem.
-- **Repeat Until Satisfied:** Este ciclo continua até o modelo determinar que tem clareza e evidência suficientes para entregar uma resposta final, bem fundamentada.
-- **Memory & State:** Como o sistema mantém estado e memória ao longo dos passos, pode recordar tentativas anteriores e os seus resultados, evitando loops repetitivos e tomando decisões mais informadas à medida que avança.
+Um sistema agêntico depende de um padrão de interação cíclico:
 
-Com o tempo, isto cria uma sensação de compreensão evolutiva, permitindo ao modelo navegar em tarefas complexas e multi-etapa sem exigir que um humano intervenha constantemente ou reformule o prompt.
+- **Chamada inicial:** O objetivo do utilizador (ou seja, a instrução do utilizador) é apresentado ao LLM.
+- **Invocação de ferramentas:** Se o modelo identificar informações em falta ou instruções ambíguas, seleciona uma ferramenta ou método de recuperação — como uma consulta a uma base de dados vetorial (por exemplo, uma pesquisa híbrida do Azure AI Search sobre dados privados) ou uma chamada SQL estruturada — para recolher mais contexto.
+- **Avaliação e aperfeiçoamento:** Depois de analisar os dados devolvidos, o modelo decide se as informações são suficientes. Caso contrário, aperfeiçoa a consulta, experimenta outra ferramenta ou ajusta a abordagem.
+- **Repetir até estar satisfeito:** Este ciclo continua até o modelo determinar que dispõe de clareza e evidências suficientes para fornecer uma resposta final bem fundamentada.
+- **Memória e estado:** Como o sistema mantém o estado e a memória ao longo dos passos, pode recordar tentativas anteriores e respetivos resultados, evitando ciclos repetitivos e tomando decisões mais informadas à medida que avança.
 
-## Handling Failure Modes and Self-Correction
+Com o tempo, isto cria uma sensação de compreensão progressiva, permitindo ao modelo realizar tarefas complexas com várias etapas sem exigir que uma pessoa intervenha constantemente ou reformule a instrução.
 
-A autonomia do Agentic RAG envolve também mecanismos robustos de autocorreção. Quando o sistema encontra impasses — como recuperar documentos irrelevantes ou encontrar consultas malformadas — pode:
+## Lidar com modos de falha e autocorreção
 
-- **Iterate and Re-Query:** Em vez de devolver respostas de baixo valor, o modelo tenta novas estratégias de pesquisa, reescreve consultas a bases de dados ou analisa conjuntos de dados alternativos.
-- **Use Diagnostic Tools:** O sistema pode invocar funções adicionais concebidas para o ajudar a depurar os seus passos de raciocínio ou confirmar a corretidão dos dados recuperados. Ferramentas como Azure AI Tracing serão importantes para permitir observabilidade e monitorização robustas.
-- **Fallback on Human Oversight:** Para cenários de alto risco ou falhas repetidas, o modelo pode assinalar incerteza e solicitar orientação humana. Assim que o humano fornece feedback corretivo, o modelo pode incorporar essa lição nas interações subsequentes.
+A autonomia do RAG Agêntico também envolve mecanismos robustos de autocorreção. Quando o sistema chega a um impasse — por exemplo, ao recuperar documentos irrelevantes ou ao encontrar consultas malformadas — pode:
 
-Esta abordagem iterativa e dinâmica permite ao modelo melhorar continuamente, garantindo que não é apenas um sistema de tentativa única, mas sim um que aprende com os seus erros durante uma dada sessão.
+- **Iterar e repetir a consulta:** Em vez de devolver respostas de pouco valor, o modelo experimenta novas estratégias de pesquisa, reescreve consultas à base de dados ou analisa conjuntos de dados alternativos.
+- **Utilizar ferramentas de diagnóstico:** O sistema pode invocar funções adicionais concebidas para o ajudar a depurar os passos do raciocínio ou a confirmar a correção dos dados recuperados. Ferramentas como o Azure AI Tracing serão importantes para permitir uma observabilidade e monitorização robustas.
+- **Recorrer à supervisão humana:** Em cenários de alto risco ou de falhas repetidas, o modelo poderá assinalar a incerteza e pedir orientação humana. Depois de receber feedback corretivo da pessoa, o modelo poderá incorporar essa aprendizagem no futuro.
 
-![Self Correction Mechanism](../../../translated_images/pt-PT/self-correction.da87f3783b7f174b.webp)
+Esta abordagem iterativa e dinâmica permite ao modelo melhorar continuamente, garantindo que não se trata apenas de um sistema que responde numa única tentativa, mas de um sistema que aprende com os erros cometidos durante uma sessão.
 
-## Boundaries of Agency
+![Mecanismo de autocorreção](../../../translated_images/pt-PT/self-correction.da87f3783b7f174b.webp)
 
-Apesar da sua autonomia dentro de uma tarefa, o Agentic RAG não é análogo à Inteligência Artificial Geral. As suas capacidades “agentic” estão limitadas às ferramentas, fontes de dados e políticas fornecidas por desenvolvedores humanos. Não pode inventar as suas próprias ferramentas nem ultrapassar os limites de domínio definidos. Em vez disso, destaca-se na orquestração dinâmica dos recursos disponíveis.
-As diferenças chave em relação a formas de IA mais avançadas incluem:
+## Limites da agência
 
-1. **Domain-Specific Autonomy:** Sistemas Agentic RAG focam-se em atingir objetivos definidos pelo utilizador dentro de um domínio conhecido, empregando estratégias como reescrita de consultas ou seleção de ferramentas para melhorar os resultados.
-2. **Infrastructure-Dependent:** As capacidades do sistema dependem das ferramentas e dados integrados pelos desenvolvedores. Não pode ultrapassar esses limites sem intervenção humana.
-3. **Respect for Guardrails:** Diretrizes éticas, regras de conformidade e políticas empresariais continuam a ser muito importantes. A liberdade do agente é sempre limitada por medidas de segurança e mecanismos de supervisão (esperançosamente?)
+Apesar da sua autonomia no âmbito de uma tarefa, o RAG Agêntico não é comparável à Inteligência Artificial Geral. As suas capacidades «agênticas» estão limitadas às ferramentas, fontes de dados e políticas disponibilizadas pelos programadores humanos. Não pode inventar as próprias ferramentas nem ultrapassar os limites do domínio definidos. Em vez disso, destaca-se por orquestrar dinamicamente os recursos disponíveis.
+As principais diferenças em relação a formas de IA mais avançadas incluem:
 
-## Practical Use Cases and Value
+1. **Autonomia específica do domínio:** Os sistemas de RAG Agêntico concentram-se em alcançar objetivos definidos pelo utilizador num domínio conhecido, recorrendo a estratégias como a reescrita de consultas ou a seleção de ferramentas para melhorar os resultados.
+2. **Dependência da infraestrutura:** As capacidades do sistema dependem das ferramentas e dos dados integrados pelos programadores. Não pode ultrapassar estes limites sem intervenção humana.
+3. **Respeito pelas salvaguardas:** As diretrizes éticas, as regras de conformidade e as políticas empresariais continuam a ser muito importantes. A liberdade do agente está sempre limitada por medidas de segurança e mecanismos de supervisão (esperemos?)
 
-Agentic RAG destaca-se em cenários que exigem refinamento iterativo e precisão:
+## Casos de utilização práticos e valor
 
-1. **Correctness-First Environments:** Em verificações de conformidade, análises regulamentares ou pesquisa jurídica, o modelo agentic pode verificar factos repetidamente, consultar múltiplas fontes e reescrever consultas até produzir uma resposta minuciosamente validada.
-2. **Complex Database Interactions:** Ao lidar com dados estruturados onde as consultas podem falhar frequentemente ou necessitar de ajuste, o sistema pode refinar autonomamente as suas consultas usando Azure SQL ou Microsoft Fabric OneLake, assegurando que a recuperação final alinha com a intenção do utilizador.
-3. **Extended Workflows:** Sessões de longa duração podem evoluir à medida que nova informação surge. O Agentic RAG pode incorporar continuamente novos dados, alterando estratégias conforme aprende mais sobre o espaço do problema.
+O RAG Agêntico destaca-se em cenários que exigem aperfeiçoamento iterativo e precisão:
 
-## Governance, Transparency, and Trust
+1. **Ambientes em que a correção é prioritária:** Em verificações de conformidade, análises regulamentares ou investigação jurídica, o modelo agêntico pode verificar repetidamente os factos, consultar várias fontes e reescrever consultas até produzir uma resposta exaustivamente validada.
+2. **Interações complexas com bases de dados:** Ao lidar com dados estruturados cujas consultas podem falhar frequentemente ou necessitar de ajustes, o sistema pode aperfeiçoá-las autonomamente através do Azure SQL ou do Microsoft Fabric OneLake, garantindo que a recuperação final corresponde à intenção do utilizador.
+3. **Fluxos de trabalho prolongados:** As sessões mais longas podem evoluir à medida que surgem novas informações. O RAG Agêntico pode incorporar continuamente novos dados e alterar as estratégias à medida que aprende mais sobre o problema.
+
+## Governação, transparência e confiança
 
 À medida que estes sistemas se tornam mais autónomos no seu raciocínio, a governação e a transparência são cruciais:
 
-- **Explainable Reasoning:** O modelo pode fornecer um rasto de auditoria das consultas que realizou, das fontes que consultou e dos passos de raciocínio que tomou para chegar à sua conclusão. Ferramentas como Azure AI Content Safety e Azure AI Tracing / GenAIOps podem ajudar a manter a transparência e mitigar riscos.
-- **Bias Control and Balanced Retrieval:** Os desenvolvedores podem afinar estratégias de recuperação para garantir que se consideram fontes de dados equilibradas e representativas, e auditar regularmente as saídas para detetar viés ou padrões enviesados usando modelos personalizados para organizações avançadas de ciência de dados que utilizam Azure Machine Learning.
-- **Human Oversight and Compliance:** Para tarefas sensíveis, a revisão humana continua a ser essencial. O Agentic RAG não substitui o julgamento humano em decisões críticas — complementa-o ao fornecer opções mais cuidadosamente verificadas.
+- **Raciocínio explicável:** O modelo pode fornecer um registo de auditoria das consultas efetuadas, das fontes consultadas e dos passos de raciocínio seguidos para chegar à conclusão. Ferramentas como o Azure AI Content Safety e o Azure AI Tracing / GenAIOps podem ajudar a manter a transparência e a mitigar riscos.
+- **Controlo de enviesamentos e recuperação equilibrada:** Os programadores podem ajustar as estratégias de recuperação para garantir que são consideradas fontes de dados equilibradas e representativas, e auditar regularmente os resultados para detetar enviesamentos ou padrões distorcidos, utilizando modelos personalizados destinados a organizações avançadas na área da ciência de dados que utilizam o Azure Machine Learning.
+- **Supervisão humana e conformidade:** Nas tarefas sensíveis, a revisão humana continua a ser essencial. O RAG Agêntico não substitui o discernimento humano em decisões de alto risco — complementa-o, disponibilizando opções mais exaustivamente validadas.
 
-Ter ferramentas que forneçam um registo claro de ações é essencial. Sem elas, depurar um processo multi-etapa pode ser muito difícil. Veja o exemplo seguinte da Literal AI (empresa por trás do Chainlit) para uma execução de agente:
+É essencial dispor de ferramentas que forneçam um registo claro das ações. Sem elas, pode ser muito difícil depurar um processo com várias etapas. Veja o exemplo seguinte de uma execução de agente da Literal AI (empresa responsável pelo Chainlit):
 
-![AgentRunExample](../../../translated_images/pt-PT/AgentRunExample.471a94bc40cbdc0c.webp)
+![Exemplo de execução de agente](../../../translated_images/pt-PT/AgentRunExample.471a94bc40cbdc0c.webp)
 
-## Conclusion
+## Conclusão
 
-O Agentic RAG representa uma evolução natural na forma como os sistemas de IA lidam com tarefas complexas e intensivas em dados. Ao adotar um padrão de interação em ciclo, selecionar ferramentas de forma autónoma e refinar consultas até alcançar um resultado de alta qualidade, o sistema ultrapassa o seguimento estático de prompts e transforma-se num decisor mais adaptativo e consciente do contexto. Embora ainda esteja limitado pela infraestrutura e pelas diretrizes éticas definidas por humanos, estas capacidades agentic permitem interações de IA mais ricas, dinâmicas e, em última análise, mais úteis tanto para empresas como para utilizadores finais.
+O RAG Agêntico representa uma evolução natural na forma como os sistemas de IA lidam com tarefas complexas e intensivas em dados. Ao adotar um padrão de interação cíclico, selecionar ferramentas autonomamente e aperfeiçoar consultas até alcançar um resultado de elevada qualidade, o sistema vai além do seguimento estático de instruções e torna-se um decisor mais adaptável e consciente do contexto. Embora continue limitado pelas infraestruturas definidas por humanos e pelas diretrizes éticas, estas capacidades agênticas permitem interações de IA mais ricas, dinâmicas e, em última análise, úteis, tanto para empresas como para utilizadores finais.
 
-### Got More Questions about Agentic RAG?
+### Tem mais perguntas sobre o RAG Agêntico?
 
-Junte-se ao [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) para se encontrar com outros aprendizes, participar em horas de atendimento e ver as suas dúvidas sobre AI Agents esclarecidas.
+Junte-se ao [Discord do Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) para conhecer outros formandos, participar em sessões de esclarecimento e obter respostas às suas perguntas sobre agentes de IA.
 
-## Additional Resources
-- <a href="https://learn.microsoft.com/training/modules/use-own-data-azure-openai" target="_blank">Implemente Retrieval Augmented Generation (RAG) com o Azure OpenAI Service: Aprenda a usar os seus próprios dados com o Azure OpenAI Service. Este módulo do Microsoft Learn fornece um guia abrangente sobre a implementação de RAG</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/concepts/evaluation-approach-gen-ai" target="_blank">Avaliação de aplicações de IA generativa com o Microsoft Foundry: Este artigo aborda a avaliação e comparação de modelos em conjuntos de dados publicamente disponíveis, incluindo aplicações de IA com agentes e arquiteturas RAG</a>
-- <a href="https://weaviate.io/blog/what-is-agentic-rag" target="_blank">O que é o Agentic RAG | Weaviate</a>
-- <a href="https://ragaboutit.com/agentic-rag-a-complete-guide-to-agent-based-retrieval-augmented-generation/" target="_blank">Agentic RAG: Um Guia Completo para Retrieval Augmented Generation baseada em agentes – Notícias de generation RAG</a>
-- <a href="https://huggingface.co/learn/cookbook/agent_rag" target="_blank">Agentic RAG: Potencie o seu RAG com reformulação de consultas e auto-consulta! Livro de Receitas de IA Open-Source da Hugging Face</a>
-- <a href="https://youtu.be/aQ4yQXeB1Ss?si=2HUqBzHoeB5tR04U" target="_blank">Adicionando Camadas Agentic ao RAG</a>
-- <a href="https://www.youtube.com/watch?v=zeAyuLc_f3Q&t=244s" target="_blank">O Futuro dos Assistentes de Conhecimento: Jerry Liu</a>
-- <a href="https://www.youtube.com/watch?v=AOSjiXP1jmQ" target="_blank">Como Construir Sistemas Agentic RAG</a>
-- <a href="https://ignite.microsoft.com/sessions/BRK102?source=sessions" target="_blank">Usar o Microsoft Foundry Agent Service para escalar os seus agentes de IA</a>
+## Recursos adicionais
 
-### Artigos Académicos
+- <a href="https://learn.microsoft.com/training/modules/use-own-data-azure-openai" target="_blank">Implementar a Geração Aumentada por Recuperação (RAG) com o Azure OpenAI Service: saiba como utilizar os seus próprios dados com o Azure OpenAI Service. Este módulo do Microsoft Learn fornece um guia abrangente sobre a implementação de RAG</a>
+- <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Avaliação e observabilidade no Microsoft Foundry</a>
+- <a href="https://weaviate.io/blog/what-is-agentic-rag" target="_blank">O que é o RAG Agêntico | Weaviate</a>
+- <a href="https://ragaboutit.com/agentic-rag-a-complete-guide-to-agent-based-retrieval-augmented-generation/" target="_blank">RAG Agêntico: um guia completo sobre geração aumentada por recuperação baseada em agentes – Notícias da geração RAG</a>
+- <a href="https://huggingface.co/learn/cookbook/agent_rag" target="_blank">RAG agêntico: potencie o seu RAG com reformulação de consultas e auto-consulta! Livro de receitas de IA de código aberto da Hugging Face</a>
+- <a href="https://youtu.be/aQ4yQXeB1Ss?si=2HUqBzHoeB5tR04U" target="_blank">Adicionar camadas agênticas ao RAG</a>
+- <a href="https://www.youtube.com/watch?v=zeAyuLc_f3Q&t=244s" target="_blank">O futuro dos assistentes de conhecimento: Jerry Liu</a>
+- <a href="https://www.youtube.com/watch?v=AOSjiXP1jmQ" target="_blank">Como criar sistemas de RAG agêntico</a>
+- <a href="https://ignite.microsoft.com/sessions/BRK102?source=sessions" target="_blank">Utilizar o Microsoft Foundry Agent Service para dimensionar os seus agentes de IA</a>
 
-- <a href="https://arxiv.org/abs/2303.17651" target="_blank">2303.17651 Self-Refine: Refinamento Iterativo com Auto-Feedback</a>
-- <a href="https://arxiv.org/abs/2303.11366" target="_blank">2303.11366 Reflexion: Agentes de Linguagem com Aprendizagem por Reforço Verbal</a>
-- <a href="https://arxiv.org/abs/2305.11738" target="_blank">2305.11738 CRITIC: Grandes Modelos de Linguagem Podem Autocorrigir-se com Crítica Interactiva por Ferramentas</a>
-- <a href="https://arxiv.org/abs/2501.09136" target="_blank">2501.09136 Agentic Retrieval-Augmented Generation: Uma Revisão sobre Agentic RAG</a>
+### Artigos académicos
 
-## Lição Anterior
+- <a href="https://arxiv.org/abs/2303.17651" target="_blank">2303.17651 Self-Refine: Aperfeiçoamento iterativo com feedback próprio</a>
+- <a href="https://arxiv.org/abs/2303.11366" target="_blank">2303.11366 Reflexion: Agentes linguísticos com aprendizagem por reforço verbal</a>
+- <a href="https://arxiv.org/abs/2305.11738" target="_blank">2305.11738 CRITIC: Os grandes modelos de linguagem podem autocorrigir-se com crítica interativa com ferramentas</a>
+- <a href="https://arxiv.org/abs/2501.09136" target="_blank">2501.09136 Geração aumentada por recuperação agêntica: uma análise do RAG agêntico</a>
 
-[Padrão de Utilização de Ferramentas](../04-tool-use/README.md)
+## Testar este agente (opcional)
 
-## Próxima Lição
+Depois de aprender a implementar agentes na [Lição 16](../16-deploying-scalable-agents/README.md), pode testar rapidamente o `TravelRAGAgent` desta lição — verificando se as respostas continuam fundamentadas na base de conhecimento — com [`tests/lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json). Consulte [`tests/README.md`](../tests/README.md) para saber como o executar.
 
-[Construção de Agentes de IA Confiáveis](../06-building-trustworthy-agents/README.md)
+## Lição anterior
+
+[Padrão de conceção de utilização de ferramentas](../04-tool-use/README.md)
+
+## Lição seguinte
+
+[Criar agentes de IA fiáveis](../06-building-trustworthy-agents/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Isenção de responsabilidade:
-Este documento foi traduzido utilizando o serviço de tradução por IA Co-op Translator (https://github.com/Azure/co-op-translator). Embora nos esforcemos por garantir a precisão, tenha em atenção que traduções automáticas podem conter erros ou imprecisões. O documento original, na sua língua nativa, deve ser considerado a fonte autorizada. Para informação crítica, recomenda-se uma tradução profissional feita por um tradutor humano. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

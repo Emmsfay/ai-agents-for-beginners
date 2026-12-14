@@ -1,140 +1,145 @@
 # AGENTS.md
 
-## Project Overview
+## Prezentarea generală a proiectului
 
-This repository contains "AI Agents for Beginners" - a comprehensive educational course teaching everything needed to build AI Agents. The course consists of 15+ lessons covering fundamentals, design patterns, frameworks, and production deployment of AI agents.
+Acest depozit conține „AI Agents for Beginners” — un curs educațional cuprinzător care predă tot ce este necesar pentru a crea agenți AI. Cursul cuprinde 18 lecții (numerotate 00-18) care acoperă fundamentele, modelele de proiectare, cadrele de lucru, implementarea în producție, agenții locali/pe dispozitiv și securitatea agenților AI.
 
-**Key Technologies:**
+**Tehnologii cheie:**
 - Python 3.12+
-- Jupyter Notebooks for interactive learning
-- AI Frameworks: Microsoft Agent Framework (MAF)
-- Azure AI Services: Microsoft Foundry, Azure AI Foundry Agent Service V2
+- Jupyter Notebooks pentru învățare interactivă
+- Cadre de lucru AI: Microsoft Agent Framework (MAF)
+- Platformă cloud: Microsoft Foundry și Microsoft Foundry Agent Service
 
-**Architecture:**
-- Lesson-based structure (00-15+ directories)
-- Each lesson contains: README documentation, code samples (Jupyter notebooks), and images
-- Multi-language support via automated translation system
-- One Python notebook per lesson using Microsoft Agent Framework
+**Arhitectură:**
+- Structură bazată pe lecții (directoarele 00-18)
+- Fiecare lecție conține: documentație README, exemple de cod (notebook-uri Jupyter)și imagini
+- Suport multilingv printr-un sistem automat de traducere
+- Notebook-uri Python în cadrul lecțiilor, care folosesc în principal Microsoft Agent Framework pentru exemplele cloud, cu excepții specifice furnizorilor și mediilor de execuție locale
 
-## Setup Commands
+## Comenzi de configurare
 
-### Prerequisites
-- Python 3.12 or higher
-- Azure subscription (for Azure AI Foundry)
-- Azure CLI installed and authenticated (`az login`)
+### Cerințe preliminare
+- Python 3.12 sau o versiune ulterioară
+- Abonament Azure (pentru Microsoft Foundry)
+- Azure CLI instalat și autentificat (`az login`)
 
-### Initial Setup
+### Configurare inițială
 
-1. **Clone or fork the repository:**
+1. **Clonați sau creați un fork al depozitului:**
    ```bash
    gh repo fork microsoft/ai-agents-for-beginners --clone
-   # SAU
+   # OR
    git clone https://github.com/microsoft/ai-agents-for-beginners.git
    cd ai-agents-for-beginners
    ```
 
-2. **Create and activate Python virtual environment:**
+2. **Creați și activați un mediu virtual Python:**
    ```bash
    python3 -m venv venv
-   source venv/bin/activate  # Pe Windows: venv\Scripts\activate
+   source venv/bin/activate  # On Windows: venv\Scripts\activate
    ```
 
-3. **Install dependencies:**
+3. **Instalați dependențele:**
    ```bash
    pip install -r requirements.txt
    ```
 
-4. **Set up environment variables:**
+4. **Configurați variabilele de mediu:**
    ```bash
    cp .env.example .env
-   # Editează .env cu cheile API și endpoint-urile tale
+   # Add the endpoints and deployment names needed by the sample you are running.
+   # Add API keys only for samples that explicitly use key-based authentication.
    ```
 
-### Required Environment Variables
+### Variabile de mediu necesare
 
-For **Azure AI Foundry** (Required):
-- `AZURE_AI_PROJECT_ENDPOINT` - Azure AI Foundry project endpoint
-- `AZURE_AI_MODEL_DEPLOYMENT_NAME` - Model deployment name (e.g., gpt-4o)
+Pentru **Microsoft Foundry** (Obligatoriu):
+- `AZURE_AI_PROJECT_ENDPOINT` - Endpointul proiectului Microsoft Foundry
+- `AZURE_AI_MODEL_DEPLOYMENT_NAME` - Numele implementării modelului (de ex., gpt-5-mini)
 
-For **Azure AI Search** (Lesson 05 - RAG):
-- `AZURE_SEARCH_SERVICE_ENDPOINT` - Azure AI Search endpoint
-- `AZURE_SEARCH_API_KEY` - Azure AI Search API key
+Pentru **integrarea opțională de căutare din Lecția 16**:
+- `AZURE_SEARCH_SERVICE_ENDPOINT` - Foundry IQ (Azure AI Search) endpointul serviciului
+- `AZURE_SEARCH_API_KEY` - Cheia de interogare pentru un index existent. Notebook-ul Python din Lecția 05 folosește date în memorie.
 
-Authentication: Run `az login` before running notebooks (uses `AzureCliCredential`).
+Autentificare: Rulați `az login` înainte de a executa notebook-urile (folosește `AzureCliCredential`).
 
-## Development Workflow
+## Fluxul de lucru pentru dezvoltare
 
-### Running Jupyter Notebooks
+### Rularea notebook-urilor Jupyter
 
-Each lesson contains multiple Jupyter notebooks for different frameworks:
+Fiecare lecție conține mai multe notebook-uri Jupyter pentru cadre de lucru diferite:
 
-1. **Start Jupyter:**
+1. **Porniți Jupyter:**
    ```bash
    jupyter notebook
    ```
 
-2. **Navigate to a lesson directory** (e.g., `01-intro-to-ai-agents/code_samples/`)
+2. **Navigați la directorul unei lecții** (de ex., `01-intro-to-ai-agents/code_samples/`)
 
-3. **Open and run notebooks:**
-   - `*-python-agent-framework.ipynb` - Using Microsoft Agent Framework (Python)
-   - `*-dotnet-agent-framework.ipynb` - Using Microsoft Agent Framework (.NET)
+3. **Deschideți și rulați notebook-urile:**
+   - `*-python-agent-framework.ipynb` - Folosind Microsoft Agent Framework (Python)
+   - `*-dotnet-agent-framework.ipynb` - Folosind Microsoft Agent Framework (.NET)
 
-### Working with Microsoft Agent Framework
+### Lucrul cu Microsoft Agent Framework
 
-**Microsoft Agent Framework + Azure AI Foundry:**
-- Requires Azure subscription
-- Uses `AzureAIProjectAgentProvider` for Agent Service V2 (agents visible in Foundry portal)
-- Production-ready with built-in observability
-- File pattern: `*-python-agent-framework.ipynb`
+**Microsoft Agent Framework + Microsoft Foundry:**
+- Necesită un abonament Azure
+- Folosește `FoundryChatClient` pentru API-ul Responses al proiectului; `as_agent()` creează un agent în proces, nu o resursă în portal.
+- Pregătit pentru producție, cu observabilitate integrată
+- Model de fișier: `*-python-agent-framework.ipynb`
 
-## Testing Instructions
+## Instrucțiuni de testare
 
-This is an educational repository with example code rather than production code with automated tests. To verify your setup and changes:
+Acesta este un depozit educațional cu exemple de cod, nu cod de producție însoțit de teste automate. Pentru a verifica configurarea și modificările:
 
-### Manual Testing
+### Testare manuală
 
-1. **Test Python environment:**
+1. **Testați mediul Python:**
    ```bash
-   python --version  # Ar trebui să fie 3.12+
+   python --version  # Should be 3.12+
    pip list | grep -E "(agent-framework|azure-ai|azure-identity)"
    ```
 
-2. **Test notebook execution:**
+2. **Testați executarea notebook-urilor:**
    ```bash
-   # Convertește notebook-ul în script și rulează (importuri pentru teste)
+   # Convert notebook to script and run (tests imports)
    jupyter nbconvert --to script <lesson-folder>/code_samples/<notebook>.ipynb --stdout | python
    ```
 
-3. **Verify environment variables:**
+3. **Verificați variabilele de mediu:**
    ```bash
-   python -c "import os; from dotenv import load_dotenv; load_dotenv(); print('✓ GITHUB_TOKEN' if os.getenv('GITHUB_TOKEN') else '✗ GITHUB_TOKEN missing')"
+   python -c "import os; from dotenv import load_dotenv; load_dotenv(); print('✓ AZURE_AI_PROJECT_ENDPOINT' if os.getenv('AZURE_AI_PROJECT_ENDPOINT') else '✗ AZURE_AI_PROJECT_ENDPOINT missing')"
    ```
 
-### Running Individual Notebooks
+### Rularea notebook-urilor individuale
 
-Open notebooks in Jupyter and execute cells sequentially. Each notebook is self-contained and includes:
-- Import statements
-- Configuration loading
-- Example agent implementations
-- Expected outputs in markdown cells
+Deschideți notebook-urile în Jupyter și executați celulele în ordine. Fiecare notebook este autonom și include:
+- Instrucțiuni de import
+- Încărcarea configurației
+- Exemple de implementări ale agenților
+- Rezultate așteptate în celulele Markdown
 
-## Code Style
+### Testarea sumară a agenților implementați
 
-### Python Conventions
+Pentru lecțiile în care un agent este implementat ca agent găzduit de Microsoft Foundry (01, 04, 05, 16), depozitul include cataloage de testare sumară în `tests/` care sunt rulate de fluxul de lucru `.github/workflows/smoke-test.yml` prin intermediul acțiunii [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) . Acestea reprezintă o verificare simplă după implementare (pentru a afla dacă agentul este accesibil și respectă așteptările de bază privind prompturile), completând conducta de evaluare din Lecțiile 10 și 16. Consultați [testele/README.md](./tests/README.md) pentru corespondența dintre catalog, lecție și agent. Lecția 17 se execută local cu Foundry Local și nu are un endpoint găzduit, așa că validarea se face rulând direct notebook-ul.
 
-- **Python Version**: 3.12+
-- **Code Style**: Follow standard Python PEP 8 conventions
-- **Notebooks**: Use clear markdown cells to explain concepts
-- **Imports**: Group by standard library, third-party, local imports
+## Stilul codului
 
-### Jupyter Notebook Conventions
+### Convenții Python
 
-- Include descriptive markdown cells before code cells
-- Add output examples in notebooks for reference
-- Use clear variable names that match lesson concepts
-- Keep notebook execution order linear (cell 1 → 2 → 3...)
+- **Versiune Python**: 3.12+
+- **Stilul codului**: Respectați convențiile standard Python PEP 8
+- **Notebook-uri**: Folosiți celule Markdown clare pentru a explica conceptele
+- **Importuri**: Grupați importurile din biblioteca standard, terțe și locale
 
-### File Organization
+### Convenții pentru notebook-uri Jupyter
+
+- Includeți celule Markdown descriptive înaintea celulelor de cod
+- Adăugați exemple de rezultate în notebook-uri, ca referință
+- Folosiți nume clare pentru variabile, corespunzătoare conceptelor lecției
+- Păstrați ordinea de executare a notebook-ului liniară (celula 1 → 2 → 3...)
+
+### Organizarea fișierelor
 
 ```
 <lesson-number>-<lesson-name>/
@@ -146,167 +151,171 @@ Open notebooks in Jupyter and execute cells sequentially. Each notebook is self-
     └── *.png
 ```
 
-## Build and Deployment
+## Compilare și implementare
 
-### Building Documentation
+### Crearea documentației
 
-This repository uses Markdown for documentation:
-- README.md files in each lesson folder
-- Main README.md at repository root
-- Automated translation system via GitHub Actions
+Acest depozit folosește Markdown pentru documentație:
+- Fișiere README.md în dosarul fiecărei lecții
+- Fișierul README.md principal din rădăcina depozitului
+- Sistem automat de traducere prin GitHub Actions
 
-### CI/CD Pipeline
+### CI/Conductă CD
 
-Located in `.github/workflows/`:
+Se găsește în `.github/workflows/`:
 
-1. **co-op-translator.yml** - Automatic translation to 50+ languages
-2. **welcome-issue.yml** - Welcomes new issue creators
-3. **welcome-pr.yml** - Welcomes new pull request contributors
+1. **co-op-translator.yml** - Traducere automată în peste 50 de limbi
+2. **welcome-issue.yml** - Îi întâmpină pe cei care deschid probleme noi
+3. **welcome-pr.yml** - Îi întâmpină pe colaboratorii care trimit cereri de integrare noi
 
-### Deployment
+### Implementare
 
-This is an educational repository - no deployment process. Users:
-1. Fork or clone the repository
-2. Run notebooks locally or in GitHub Codespaces
-3. Learn by modifying and experimenting with examples
+Acesta este un depozit educațional — nu există un proces de implementare. Utilizatorii pot:
+1. Să creeze un fork sau să cloneze depozitul
+2. Să ruleze notebook-urile local sau în GitHub Codespaces
+3. Să învețe modificând și experimentând cu exemplele
 
-## Pull Request Guidelines
+## Instrucțiuni pentru cererile de integrare
 
-### Before Submitting
+### Înainte de trimitere
 
-1. **Test your changes:**
-   - Run affected notebooks completely
-   - Verify all cells execute without errors
-   - Check that outputs are appropriate
+1. **Testați modificările:**
+   - Rulați complet notebook-urile afectate
+   - Verificați dacă toate celulele se execută fără erori
+   - Asigurați-vă că rezultatele sunt adecvate
 
-2. **Documentation updates:**
-   - Update README.md if adding new concepts
-   - Add comments in notebooks for complex code
-   - Ensure markdown cells explain the purpose
+2. **Actualizări ale documentației:**
+   - Actualizați README.md dacă adăugați concepte noi
+   - Adăugați comentarii în notebook-uri pentru codul complex
+   - Asigurați-vă că celulele Markdown explică scopul
 
-3. **File changes:**
-   - Avoid committing `.env` files (use `.env.example`)
-   - Don't commit `venv/` or `__pycache__/` directories
-   - Keep notebook outputs when they demonstrate concepts
-   - Remove temporary files and backup notebooks (`*-backup.ipynb`)
+3. **Modificări ale fișierelor:**
+   - Evitați să includeți în commit fișierele `.env` și folosiți (folosiți `.env.example`)
+   - Nu includeți în commit `venv/` sau `__pycache__/` directoarele
+   - Păstrați rezultatele notebook-urilor atunci când ilustrează concepte
+   - Eliminați fișierele temporare și copiile de rezervă ale notebook-urilor (`*-backup.ipynb`)
 
-### PR Title Format
+### Formatul titlului cererii de integrare
 
-Use descriptive titles:
+Folosiți titluri descriptive:
 - `[Lesson-XX] Add new example for <concept>`
 - `[Fix] Correct typo in lesson-XX README`
 - `[Update] Improve code sample in lesson-XX`
 - `[Docs] Update setup instructions`
 
-### Required Checks
+### Verificări obligatorii
 
-- Notebooks should execute without errors
-- README files should be clear and accurate
-- Follow existing code patterns in the repository
-- Maintain consistency with other lessons
+- Notebook-urile trebuie să se execute fără erori
+- Fișierele README trebuie să fie clare și corecte
+- Respectați modelele de cod existente în depozit
+- Păstrați consecvența cu celelalte lecții
 
-## Additional Notes
+## Note suplimentare
 
-### Common Gotchas
+### Probleme frecvente
 
-1. **Python version mismatch:**
-   - Ensure Python 3.12+ is used
-   - Some packages may not work with older versions
-   - Use `python3 -m venv` to specify Python version explicitly
+1. **Nepotrivirea versiunii Python:**
+   - Asigurați-vă că folosiți Python 3.12+
+   - Este posibil ca unele pachete să nu funcționeze cu versiuni mai vechi
+   - Folosiți `python3 -m venv` pentru a specifica explicit versiunea Python
 
-2. **Environment variables:**
-   - Always create `.env` from `.env.example`
-   - Don't commit `.env` file (it's in `.gitignore`)
-   - GitHub token needs appropriate permissions
+2. **Variabile de mediu:**
+   - Creați întotdeauna `.env` din `.env.example`
+   - Nu includeți în commit fișierul `.env` fișierul (se află în `.gitignore`)
+   - Conectați-vă cu `az login` pentru autentificare Entra ID fără chei
 
-3. **Package conflicts:**
-   - Use a fresh virtual environment
-   - Install from `requirements.txt` rather than individual packages
-   - Some notebooks may require additional packages mentioned in their markdown cells
+3. **Conflicte între pachete:**
+   - Folosiți un mediu virtual nou
+   - Instalați din `requirements.txt` în loc să instalați pachetele individual
+   - Unele notebook-uri pot necesita pachete suplimentare, menționate în celulele Markdown
 
-4. **Azure services:**
-   - Azure AI services require active subscription
-   - Some features are region-specific
-   - Free tier limitations apply to GitHub Models
+4. **Servicii Azure:**
+   - Serviciile Azure AI necesită un abonament activ
+   - Unele caracteristici sunt specifice anumitor regiuni
+   - Asigurați-vă că implementarea modelului Azure OpenAI acceptă API-ul Responses
 
-### Learning Path
+### Parcurs de învățare
 
-Recommended progression through lessons:
-1. **00-course-setup** - Start here for environment setup
-2. **01-intro-to-ai-agents** - Understand AI agent fundamentals
-3. **02-explore-agentic-frameworks** - Learn about different frameworks
-4. **03-agentic-design-patterns** - Core design patterns
-5. Continue through numbered lessons sequentially
+Ordinea recomandată pentru parcurgerea lecțiilor:
+1. **00-course-setup** - Începeți aici pentru configurarea mediului
+2. **01-intro-to-ai-agents** - Înțelegeți fundamentele agenților AI
+3. **02-explore-agentic-frameworks** - Aflați despre diferite cadre de lucru
+4. **03-agentic-design-patterns** - Modele de proiectare de bază
+5. Continuați în ordine prin lecțiile numerotate
 
-### Framework Selection
+### Alegerea cadrului de lucru
 
-Choose framework based on your goals:
-- **All lessons**: Microsoft Agent Framework (MAF) with `AzureAIProjectAgentProvider`
-- **Agents register server-side** in Azure AI Foundry Agent Service V2 and are visible in the Foundry portal
+Alegeți cadrul de lucru și mediul de execuție în funcție de obiectivele dvs.:
+- **Majoritatea exemplelor Python pentru cloud**: Microsoft Agent Framework (MAF) cu `FoundryChatClient`; `as_agent()` creează un agent în proces.
+- **Excepții**: Unele exemple apelează direct Azure OpenAI, iar Lecția 17 folosește Foundry Local. Consultați fișierul README al lecției pentru cerințele preliminare.
+- **Agenții de prompturi pe server** necesită un apel explicit pentru crearea versiunii agentului. Găzduirea codului unui cadru de lucru este un pas separat de implementare; consultați Lecțiile 02 și 16.
 
-### Getting Help
+### Ajutor
 
-- Join the [Microsoft Foundry Community Discord](https://aka.ms/ai-agents/discord)
-- Review lesson README files for specific guidance
-- Check the main [README.md](./README.md) for course overview
-- Refer to [Course Setup](./00-course-setup/README.md) for detailed setup instructions
+- Alăturați-vă [serverului Discord Microsoft Foundry Community](https://aka.ms/ai-agents/discord)
+- Consultați fișierele README ale lecțiilor pentru recomandări specifice
+- Consultați fișierul principal [README.md](./README.md) pentru o prezentare generală a cursului
+- Consultați [Configurarea cursului](./00-course-setup/README.md) pentru instrucțiuni detaliate de configurare
 
-### Contributing
+### Contribuții
 
-This is an open educational project. Contributions welcome:
-- Improve code examples
-- Fix typos or errors
-- Add clarifying comments
-- Suggest new lesson topics
-- Translate to additional languages
+Acesta este un proiect educațional cu sursă deschisă. Contribuțiile sunt binevenite:
+- Îmbunătățiți exemplele de cod
+- Corectați greșelile de scriere sau erorile
+- Adăugați comentarii explicative
+- Propuneți subiecte noi pentru lecții
+- Traduceți în alte limbi
 
-See [GitHub Issues](https://github.com/microsoft/ai-agents-for-beginners/issues) for current needs.
+Consultați [GitHub Issues](https://github.com/microsoft/ai-agents-for-beginners/issues) pentru a afla nevoile actuale.
 
-## Project-Specific Context
+## Context specific proiectului
 
-### Multi-Language Support
+### Suport multilingv
 
-This repository uses an automated translation system:
-- 50+ languages supported
-- Translations in `/translations/<lang-code>/` directories
-- GitHub Actions workflow handles translation updates
-- Source files are in English at repository root
+Acest depozit folosește un sistem automat de traducere:
+- Peste 50 de limbi acceptate
+- Traducerile se află în directoarele `/translations/<lang-code>/` directoare
+- Fluxul de lucru GitHub Actions gestionează actualizările traducerilor
+- Fișierele sursă în limba engleză se află în rădăcina depozitului
 
-### Lesson Structure
+### Structura lecțiilor
 
-Each lesson follows a consistent pattern:
-1. Video thumbnail with link
-2. Written lesson content (README.md)
-3. Code samples in multiple frameworks
-4. Learning objectives and prerequisites
-5. Extra learning resources linked
+Fiecare lecție urmează un model consecvent:
+1. Miniatură video cu link
+2. Conținutul scris al lecției (README.md)
+3. Exemple de cod în mai multe cadre de lucru
+4. Obiective de învățare și cerințe preliminare
+5. Resurse suplimentare de învățare, accesibile prin linkuri
 
-### Code Sample Naming
+### Denumirea exemplelor de cod
 
 Format: `<lesson-number>-python-agent-framework.ipynb`
-- `01-python-agent-framework.ipynb` - Lesson 1, MAF Python
-- `14-sequential.ipynb` - Lesson 14, MAF advanced patterns
+- `01-python-agent-framework.ipynb` - Lecția 1, MAF Python
+- `14-sequential.ipynb` - Lecția 14, modele avansate MAF
+- `16-python-agent-framework.ipynb` - Lecția 16, agent de asistență pentru clienți, pregătit pentru producție
+- `17-local-agent-foundry-local.ipynb` - Lecția 17, agent local cu Foundry Local + Qwen
 
-### Special Directories
+### Directoare speciale
 
-- `translated_images/` - Localized images for translations
-- `images/` - Original images for English content
-- `.devcontainer/` - VS Code development container configuration
-- `.github/` - GitHub Actions workflows and templates
+- `translated_images/` - Imagini localizate pentru traduceri
+- `images/` - Imagini originale pentru conținutul în limba engleză
+- `.devcontainer/` - Configurația containerului de dezvoltare VS Code
+- `.github/` - Fluxuri de lucru și șabloane GitHub Actions
 
-### Dependencies
+### Dependențe
 
-Key packages from `requirements.txt`:
-- `agent-framework` - Microsoft Agent Framework
-- `a2a-sdk` - Agent-to-Agent protocol support
-- `azure-ai-inference`, `azure-ai-projects` - Azure AI services
-- `azure-identity` - Azure authentication (AzureCliCredential)
-- `azure-search-documents` - Azure AI Search integration
-- `mcp[cli]` - Model Context Protocol support
+Pachete cheie din `requirements.txt`:
+- `agent-framework-core`, `agent-framework-foundry`, `agent-framework-openai`, `agent-framework-orchestrations` - Microsoft Agent Framework și integrările cursului
+- `azure-ai-projects` - Proiecte Microsoft Foundry și versiuni de agenți
+- `azure-identity` - Autentificare Azure (AzureCliCredential)
+- `azure-search-documents` - Integrare Azure AI Search
+- `mcp[cli]` - Compatibilitate cu Model Context Protocol
+
+Clienții A2A la distanță opționali folosesc `agent-framework-a2a` și `a2a-sdk`, fixate separat în `11-agentic-protocols/code_samples/requirements-a2a.txt`.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Declinare de responsabilitate**:
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original, în limba sa nativă, trebuie considerat sursa autoritativă. Pentru informații critice, se recomandă o traducere profesională realizată de un traducător uman. Nu ne asumăm răspunderea pentru eventualele neînțelegeri sau interpretări eronate care decurg din utilizarea acestei traduceri.
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

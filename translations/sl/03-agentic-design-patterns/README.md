@@ -1,118 +1,120 @@
-[![Kako oblikovati dobre AI agente](../../../translated_images/sl/lesson-3-thumbnail.1092dd7a8f1074a5.webp)](https://youtu.be/m9lM8qqoOEA?si=4KimounNKvArQQ0K)
+[![Kako oblikovati dobre agente UI](../../../translated_images/sl/lesson-3-thumbnail.1092dd7a8f1074a5.webp)](https://youtu.be/m9lM8qqoOEA?si=4KimounNKvArQQ0K)
 
 > _(Kliknite zgornjo sliko za ogled videoposnetka te lekcije)_
-# Načela agentne zasnove AI
+# Načela oblikovanja agentskih sistemov UI
 
 ## Uvod
 
-Obstaja veliko načinov za razmišljanje o gradnji agentnih AI sistemov. Glede na to, da je dvoumnost pri zasnovi Generativne AI pogosto funkcija in ne napaka, inženirjem včasih težko ugotoviti, kje sploh začeti. Ustvarili smo nabor uporabniško usmerjenih UX načel za oblikovanje, ki razvijalcem omogočajo gradnjo sistemov, osredotočenih na stranko, za reševanje njihovih poslovnih potreb. Ta načela oblikovanja niso predpisana arhitektura, temveč izhodišče za ekipe, ki opredeljujejo in razvijajo agentne izkušnje.
+Obstaja veliko načinov razmišljanja o gradnji agentskih sistemov UI. Ker je dvoumnost značilnost in ne napaka pri oblikovanju generativne UI, inženirji včasih težko ugotovijo, kje sploh začeti. Ustvarili smo nabor na človeka osredotočenih načel oblikovanja UX, ki razvijalcem omogočajo gradnjo agentskih sistemov, osredotočenih na stranke, za reševanje njihovih poslovnih potreb. Ta načela oblikovanja niso predpisana arhitektura, temveč izhodišče za ekipe, ki opredeljujejo in razvijajo agentske izkušnje.
 
 Na splošno bi morali agenti:
 
-- Razširiti in povečati človeške zmožnosti (generiranje idej, reševanje problemov, avtomatizacija itd.)
-- Zapolniti vrzeli v znanju (seznaniti me z domenami znanja, prevodi itd.)
+- Razširiti in povečati človeške zmožnosti (viharjenje možganov, reševanje težav, avtomatizacija itd.)
+- Zapolniti vrzeli v znanju (pomagati mi hitro osvojiti področja znanja, prevajanje itd.)
 - Omogočati in podpirati sodelovanje na načine, ki jih kot posamezniki raje uporabljamo pri delu z drugimi
-- Narediti nas boljše različice sebe (npr. življenjski trener/nadzornik nalog, pomoč pri učenju čustvenega uravnavanja in veščin čuječnosti, gradnja odpornosti itd.)
+- Iz nas narediti boljše različice nas samih (npr. življenjski trener/organizator nalog, ki nam pomaga razvijati veščine uravnavanja čustev in čuječnosti, krepiti odpornost itd.)
 
-## Ta lekcija bo zajemala
+## V tej lekciji bomo obravnavali
 
-- Kaj so načela agentne zasnove
-- Katere smernice upoštevati pri izvajanju teh načel
-- Nekaj primerov uporabe teh načel
+- Kaj so načela agentskega oblikovanja
+- Katere smernice upoštevati pri uveljavljanju teh načel oblikovanja
+- Nekaj primerov uporabe načel oblikovanja
 
 ## Cilji učenja
 
-Po končani tej lekciji boste lahko:
+Po zaključku te lekcije boste lahko:
 
-1. Pojasnite, kaj so načela agentne zasnove
-2. Pojasnite smernice za uporabo načel agentne zasnove
-3. Razumete, kako zgraditi agenta z uporabo načel agentne zasnove
+1. Pojasnili, kaj so načela agentskega oblikovanja
+2. Pojasnili smernice za uporabo načel agentskega oblikovanja
+3. Razumeli, kako z uporabo načel agentskega oblikovanja zgraditi agenta
 
-## Načela agentne zasnove
+## Načela agentskega oblikovanja
 
-![Načela agentne zasnove](../../../translated_images/sl/agentic-design-principles.1cfdf8b6d3cc73c2.webp)
+![Načela agentskega oblikovanja](../../../translated_images/sl/agentic-design-principles.1cfdf8b6d3cc73c2.webp)
 
-### Agent (Prostor)
+### Agent (prostor)
 
-To je okolje, v katerem agent deluje. Ta načela informirajo, kako oblikujemo agente za delovanje v fizičnih in digitalnih svetovih.
+To je okolje, v katerem agent deluje. Ta načela usmerjajo oblikovanje agentov za delovanje v fizičnem in digitalnem svetu.
 
-- **Povezovanje, ne zlivanje** – pomagajte povezovati ljudi z drugimi ljudmi, dogodki in uporabnim znanjem za omogočanje sodelovanja in povezanosti.
+- **Povezovanje, ne ločevanje** – pomagajte povezovati ljudi z drugimi ljudmi, dogodki in uporabnim znanjem ter tako omogočati sodelovanje in povezovanje.
 - Agenti pomagajo povezovati dogodke, znanje in ljudi.
-- Agenti približujejo ljudi. Niso zasnovani, da bi ljudi nadomestili ali omalovaževali.
-- **Enostavno dostopni, a občasno nevidni** – agent večinoma deluje v ozadju in nas spodbuja le, ko je to relevantno in primerno.
-  - Agent je enostavno odkritljiv in dostopen za pooblaščene uporabnike na katerikoli napravi ali platformi.
-  - Agent podpira multimodalne vhode in izhode (zvok, glas, besedilo itd.).
-  - Agent se lahko brezhibno preklaplja med ospredjem in ozadjem; med proaktivnim in reaktivnim načinom delovanja glede na zaznavanje uporabnikovih potreb.
-  - Agent lahko deluje v nevidni obliki, vendar sta njegova pot procesov v ozadju in sodelovanje z drugimi Agenti pregledna in nadzorovana s strani uporabnika.
+- Agenti zbližujejo ljudi. Niso zasnovani tako, da bi ljudi nadomestili ali omalovaževali.
+- **Preprosto dostopen, a občasno neviden** – agent večinoma deluje v ozadju in nas opomni le, kadar je to ustrezno in primerno.
+  - Pooblaščeni uporabniki lahko agenta preprosto najdejo in do njega dostopajo v kateri koli napravi ali na kateri koli platformi.
+  - Agent podpira večmodalne vhode in izhode (zvok, glas, besedilo itd.).
+  - Agent lahko nemoteno prehaja med ospredjem in ozadjem ter med proaktivnim in odzivnim delovanjem, odvisno od zaznanih potreb uporabnika.
+  - Agent lahko deluje nevidno, vendar sta njegova potek dela v ozadju in sodelovanje z drugimi agenti uporabniku pregledna in pod njegovim nadzorom.
 
-### Agent (Čas)
+### Agent (čas)
 
-To je, kako agent deluje skozi čas. Ta načela informirajo, kako oblikujemo agente, ki delujejo skozi preteklost, sedanjost in prihodnost.
+To opisuje, kako agent deluje skozi čas. Ta načela usmerjajo oblikovanje agentov, ki delujejo v preteklosti, sedanjosti in prihodnosti.
 
-- **Preteklost**: Razmislek o zgodovini, ki vključuje tako stanje kot kontekst.
-  - Agent zagotavlja bolj relevantne rezultate na podlagi analize bogatejших zgodovinskih podatkov, ne le posameznega dogodka, ljudi ali stanj.
-  - Agent ustvarja povezave iz preteklih dogodkov in aktivno reflektira spomin za odzivanje v trenutnih situacijah.
-- **Zdaj**: Spodbujanje bolj kot obveščanje.
-  - Agent uteleša celosten pristop k interakciji z ljudmi. Ko se dogodek zgodi, gre agent onkraj statičnega obvestila ali druge statične formalnosti. Agent lahko poenostavi tokove ali dinamično ustvari namige za usmerjanje uporabnikove pozornosti v pravem trenutku.
-  - Agent zagotavlja informacije na podlagi kontekstualnega okolja, družbenih in kulturnih sprememb ter prilagojeno uporabnikovi nameri.
-  - Interakcija z agentom je lahko postopna, z rastjo/razvijanjem v kompleksnosti, da dolgoročno opolnomoči uporabnike.
+- **Preteklost**: Upoštevanje zgodovine, ki vključuje tako stanje kot kontekst.
+  - Agent zagotavlja ustreznejše rezultate na podlagi analize bogatejših zgodovinskih podatkov, ki presegajo zgolj dogodek, ljudi ali stanja.
+  - Agent povezuje pretekle dogodke in aktivno uporablja spomin za odzivanje na trenutne razmere.
+- **Zdaj**: Več usmerjanja kot obveščanja.
+  - Agent uporablja celosten pristop k interakciji z ljudmi. Ko se zgodi dogodek, agent preseže statično obvestilo ali drugo togo obliko. Agent lahko poenostavi potek dela ali dinamično ustvari namige, s katerimi usmeri uporabnikovo pozornost ob pravem trenutku.
+  - Agent posreduje informacije glede na kontekstualno okolje ter družbene in kulturne spremembe, prilagojene namenu uporabnika.
+  - Interakcija z agentom je lahko postopna in se dolgoročno razvija oziroma postaja kompleksnejša, da opolnomoči uporabnike.
 - **Prihodnost**: Prilagajanje in razvoj.
-  - Agent se prilagaja različnim napravam, platformam in modalitetam.
-  - Agent se prilagaja uporabnikovemu vedenju, potrebam po dostopnosti in je prosto prilagodljiv.
-  - Agent je oblikovan in se razvija skozi neprekinjeno interakcijo z uporabniki.
+  - Agent se prilagaja različnim napravam, platformam in načinom interakcije.
+  - Agent se prilagaja vedenju uporabnika in potrebam glede dostopnosti ter je prosto prilagodljiv.
+  - Agenta oblikuje in razvija nenehna interakcija z uporabnikom.
 
-### Agent (Jedro)
+### Agent (jedro)
 
-To so ključni elementi v jedru zasnove agenta.
+To so ključni elementi zasnove jedra agenta.
 
-- **Sprejmi negotovost, a vzpostavi zaupanje**.
-  - Pričakovano je določeno stopnjo negotovosti agenta. Negotovost je ključni element oblikovanja agenta.
-  - Zaupanje in preglednost so temeljne plasti zasnove agenta.
-  - Ljudje nadzorujejo, kdaj je agent vklopljen/izklopljen, in stanje agenta je ves čas jasno vidno.
+- **Sprejmite negotovost, vendar vzpostavite zaupanje**.
+  - Pri agentu je pričakovana določena stopnja negotovosti. Negotovost je ključni element zasnove agenta.
+  - Zaupanje in preglednost sta temeljni plasti zasnove agenta.
+  - Ljudje nadzorujejo, kdaj je agent vklopljen oziroma izklopljen, njegovo stanje pa je vedno jasno vidno.
 
-## Smernice za uresničevanje teh načel
+## Smernice za uveljavljanje teh načel
 
-Ko uporabljate zgornja načela oblikovanja, uporabite naslednje smernice:
+Pri uporabi zgoraj navedenih načel oblikovanja upoštevajte naslednje smernice:
 
-1. **Transparentnost**: Obvestite uporabnika, da je vpletena AI, kako deluje (vključno s preteklimi dejanji) in kako podati povratne informacije ter spremeniti sistem.
-2. **Nadzor**: Omogočite uporabniku prilagajanje, določanje preferenc in personalizacijo ter nadzor nad sistemom in njegovimi atributi (vključno z možnostjo pozabe).
-3. **Doslednost**: Stremite k doslednim, večmodalnim izkušnjam na različnih napravah in končnih točkah. Uporabite znane elemente UI/UX, kjer je mogoče (npr. ikona mikrofona za glasovno interakcijo) in zmanjšajte kognitivno obremenitev stranke kolikor je mogoče (npr. stremite k jedrnatim odgovorom, vizualnim pripomočkom in vsebini »Izvedi več«).
+1. **Preglednost**: Uporabnika obvestite, da je vključena UI, kako deluje (vključno s preteklimi dejanji) ter kako lahko poda povratne informacije in spremeni sistem.
+2. **Nadzor**: Uporabniku omogočite prilagajanje, določanje nastavitev in personalizacijo ter nadzor nad sistemom in njegovimi lastnostmi (vključno z možnostjo pozabljanja).
+3. **Doslednost**: Prizadevajte si za dosledne večmodalne izkušnje v različnih napravah in na različnih končnih točkah. Kjer je mogoče, uporabite znane elemente uporabniškega vmesnika in izkušnje (UI/UX) (npr. ikono mikrofona za glasovno interakcijo) ter čim bolj zmanjšajte kognitivno obremenitev stranke (npr. poskrbite za jedrnate odgovore, vizualne pripomočke in vsebino »Več informacij«).
 
-## Kako zasnovati potovalnega agenta z uporabo teh načel in smernic
+## Kako oblikovati potovalnega agenta z uporabo teh načel in smernic
 
-Predstavljajte si, da oblikujete potovalnega agenta, tukaj je, kako lahko razmišljate o uporabi načel in smernic:
+Predstavljajte si, da oblikujete potovalnega agenta. Takole lahko razmišljate o uporabi načel in smernic oblikovanja:
 
-1. **Transparentnost** – Povejte uporabniku, da je potovalni agent AI-omogočen. Navedite nekaj osnovnih navodil, kako začeti (npr. sporočilo "Pozdravljeni", primeri pozivov). To jasno dokumentirajte na strani izdelka. Pokažite seznam pozivov, ki jih je uporabnik vprašal v preteklosti. Jasno razložite, kako dati povratne informacije (palec gor in dol, gumb Send Feedback itd.). Jasno navedite, če ima agent omejitve uporabe ali teme.
-2. **Nadzor** – Poskrbite, da je jasno, kako lahko uporabnik spremeni agenta po njegovi vzpostavitvi z elementi, kot je System Prompt. Omogočite uporabniku izbiro, kako obširen naj bo agent, njegov slog pisanja in morebitna opozorila o tem, o čem agent ne sme govoriti. Uporabniku dovolite ogled in izbris vseh povezanih datotek ali podatkov, pozivov in preteklih pogovorov.
-3. **Doslednost** – Poskrbite, da so ikone za Share Prompt, dodajanje datoteke ali fotografije in označevanje nekoga ali nečesa standardne in prepoznavne. Uporabite ikono spenjača za označitev nalaganja/deljenja datotek z agentom in ikono slike za označitev nalaganja grafike.
+1. **Preglednost** – Uporabnika obvestite, da je potovalni agent agent, ki uporablja UI. Posredujte nekaj osnovnih navodil za začetek (npr. sporočilo »Pozdravljeni«, vzorčne pozive). To jasno opišite na strani izdelka. Prikažite seznam pozivov, ki jih je uporabnik vnesel v preteklosti. Jasno pojasnite, kako lahko poda povratne informacije (palec gor in dol, gumb »Pošlji povratne informacije« itd.). Jasno navedite, ali ima agent omejitve glede uporabe ali tem.
+2. **Nadzor** – Poskrbite, da bo jasno, kako lahko uporabnik spremeni agenta po njegovi izdelavi, na primer s sistemskim pozivom. Uporabniku omogočite izbiro obširnosti odgovorov agenta, sloga pisanja in morebitnih omejitev tem, o katerih agent ne sme govoriti. Uporabniku omogočite ogled in brisanje vseh povezanih datotek ali podatkov, pozivov in preteklih pogovorov.
+3. **Doslednost** – Poskrbite, da bodo ikone za skupno rabo poziva, dodajanje datoteke ali fotografije ter označevanje osebe ali predmeta standardne in prepoznavne. Z ikono sponke označite nalaganje datotek ali skupno rabo z agentom, z ikono slike pa nalaganje grafičnih elementov.
 
-## Vzorčne kode
+## Vzorčna koda
+
+Uporabite isto prijavo CLI, projekt Foundry in uvedbo modela kot pri lekcijah 01 in 02. Če pride do napake poverilnic, pred zamenjavo računov preverite [vlogo najemnika, naročnine in projekta](../00-course-setup/README.md#verify-your-setup).
 
 - Python: [Agent Framework](./code_samples/03-python-agent-framework.ipynb)
 - .NET: [Agent Framework](./code_samples/03-dotnet-agent-framework.md)
 
 
-## Imate več vprašanj o vzorcih agentne zasnove AI?
+## Imate dodatna vprašanja o vzorcih oblikovanja agentske UI?
 
-Pridružite se [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) za srečanje z drugimi udeleženci, udeležbo na urah za vprašanja in pridobitev odgovorov na vaša vprašanja o AI agentih.
+Pridružite se strežniku [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), kjer se lahko srečate z drugimi udeleženci, udeležite ur za vprašanja in odgovore ter dobite odgovore na vprašanja o agentih UI.
 
 ## Dodatni viri
 
-- <a href="https://openai.com" target="_blank">Prakse za upravljanje agentnih AI sistemov | OpenAI</a>
+- <a href="https://openai.com" target="_blank">Prakse za upravljanje agentskih sistemov UI | OpenAI</a>
 - <a href="https://microsoft.com" target="_blank">Projekt HAX Toolkit - Microsoft Research</a>
-- <a href="https://responsibleaitoolbox.ai" target="_blank">Orodja za odgovorno AI</a>
+- <a href="https://responsibleaitoolbox.ai" target="_blank">Nabor orodij za odgovorno UI</a>
 
 ## Prejšnja lekcija
 
-[Raziskovanje agentnih okvirov](../02-explore-agentic-frameworks/README.md)
+[Raziskovanje agentskih ogrodij](../02-explore-agentic-frameworks/README.md)
 
 ## Naslednja lekcija
 
-[Vzorec uporabe orodij](../04-tool-use/README.md)
+[Vzorec zasnove uporabe orodij](../04-tool-use/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Izjava o omejitvi odgovornosti:
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, upoštevajte, da lahko samodejni prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvor‑nem jeziku naj se šteje za avtoritativni vir. Za kritične informacije priporočamo profesionalen človeški prevod. Ne odgovarjamo za morebitne nesporazume ali napačne razlage, ki izhajajo iz uporabe tega prevoda.
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

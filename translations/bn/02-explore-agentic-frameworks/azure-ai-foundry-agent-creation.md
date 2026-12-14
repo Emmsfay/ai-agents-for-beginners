@@ -1,109 +1,68 @@
-# Azure AI Agent Service Development
+# Microsoft Foundry-তে একটি এজেন্ট তৈরি করুন
 
-এই অনুশীলনে, আপনি [Microsoft Foundry portal](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst) এ Azure AI Agent সার্ভিস টুলগুলি ব্যবহার করে Flight Booking এর জন্য একটি এজেন্ট তৈরি করবেন। এজেন্টটি ব্যবহারকারীদের সাথে ইন্টারঅ্যাক্ট করতে এবং ফ্লাইট সম্পর্কিত তথ্য প্রদান করতে সক্ষম হবে।
+এই অনুশীলনে, আপনি একটি Microsoft Foundry প্রজেক্টে একটি প্রম্পট এজেন্ট তৈরি করবেন এবং কাল্পনিক ফ্লাইটের তথ্য দিয়ে সেটি পরীক্ষা করবেন। Foundry মডেলের একটি সংস্করণ, নির্দেশাবলি ও টুল সংরক্ষণ করে, এরপর আপনি এজেন্টকে চালু করলে প্রম্পট-এজেন্ট লুপটি চালায়। এই অনুশীলনটি কোনো বাস্তব এয়ারলাইনের সঙ্গে সংযুক্ত হয় না বা ফ্লাইট বুক করে না।
 
-## Prerequisites
+## পূর্বশর্ত
 
-এই অনুশীলন সম্পন্ন করতে, আপনার নিম্নলিখিতগুলির প্রয়োজন:
-1. একটি সক্রিয় সাবস্ক্রিপশন সহ Azure অ্যাকাউন্ট। [একটি ফ্রি অ্যাকাউন্ট তৈরি করুন](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst)।
-2. আপনাকে Microsoft Foundry হাব তৈরি করার অনুমতি থাকতে হবে অথবা কেউ আপনার জন্য এটি তৈরি করবে।
-    - যদি আপনার ভূমিকা Contributor বা Owner হয়, তাহলে আপনি এই টিউটোরিয়ালের ধাপগুলি অনুসরণ করতে পারবেন।
+- একটি Azure সাবস্ক্রিপশন এবং একটি ডেপ্লয় করা চ্যাট মডেলসহ Microsoft Foundry প্রজেক্ট।
+- প্রজেক্টে **Foundry User** ভূমিকা। সাইন ইন করতে এবং অ্যাক্সেস যাচাই করতে [কোর্স সেটআপ](../00-course-setup/README.md) অনুসরণ করুন।
+- আপনার প্রজেক্টের অঞ্চলে উপলভ্য একটি মডেল ডেপ্লয়মেন্ট। মডেল কলের জন্য খরচ হতে পারে।
 
-## Create an Microsoft Foundry hub
+## একটি প্রম্পট এজেন্ট তৈরি করুন
 
-> **Note:** Microsoft Foundry পূর্বে Azure AI Studio নামে পরিচিত ছিল।
+1. [Microsoft Foundry](https://ai.azure.com) খুলুন এবং আপনার প্রজেক্ট নির্বাচন করুন।
+2. প্রজেক্টের হোম পেজে, **Build an agent**-এর অধীনে, **Create an agent** নির্বাচন করুন।
+3. একটি অনন্য এজেন্টের নাম লিখুন, যেমন `flight-assistant-demo`।
+4. একটি ডেপ্লয় করা মডেল বেছে নিন।
+5. এ ধরনের নির্দেশাবলি যোগ করুন:
 
-1. [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst) ব্লগ পোস্ট থেকে Microsoft Foundry হাব তৈরির নির্দেশনাগুলি অনুসরণ করুন।
-2. যখন আপনার প্রকল্প তৈরি হয়ে যাবে, প্রদর্শিত কোনো টিপস বন্ধ করুন এবং Microsoft Foundry পোর্টালে প্রকল্প পৃষ্ঠাটি পর্যালোচনা করুন, যা নিম্নলিখিত ছবির মত দেখাবে:
+   ```text
+   You are a helpful flight-information assistant for a fictional travel exercise.
+   Answer only from the fictional details below. Do not claim to search live schedules,
+   check seat availability, or book tickets.
 
-    ![Microsoft Foundry Project](../../../translated_images/bn/azure-ai-foundry.88d0c35298348c2f.webp)
+   Fictional flight: Northstar 204, London to Paris, 10:30 departure.
+   ```
 
-## Deploy a model
+6. এজেন্ট প্লেগ্রাউন্ড খুলতে **Create** নির্বাচন করুন। অনুরোধ করা হলে এজেন্টের সংজ্ঞা পর্যালোচনা করে সংরক্ষণ করুন।
 
-1. আপনার প্রকল্পের বাম পাশে, **My assets** সেকশনে, **Models + endpoints** পৃষ্ঠা নির্বাচন করুন।
-2. **Models + endpoints** পৃষ্ঠায়, **Model deployments** ট্যাবে, **+ Deploy model** মেনু থেকে **Deploy base model** নির্বাচন করুন।
-3. তালিকায় `gpt-4o-mini` মডেলটি অনুসন্ধান করুন এবং নির্বাচন করে নিশ্চিত করুন।
+## একাধিক ধাপের কথোপকথন পরীক্ষা করুন
 
-    > **Note**: TPM কমানো সাবস্ক্রিপশনটির কোটা অতিরিক্ত ব্যবহার এড়াতে সাহায্য করে যা আপনি ব্যবহার করছেন।
+1. জিজ্ঞাসা করুন: `What time does Northstar 204 depart?`
+2. একটি পরবর্তী প্রশ্ন জিজ্ঞাসা করুন: `Which cities does it connect?`
+3. নিশ্চিত করুন যে এজেন্টটি কাল্পনিক নির্দেশাবলির ভিত্তিতে উত্তর দিচ্ছে এবং একই কথোপকথনে পরবর্তী প্রশ্নটি বুঝতে পারছে।
 
-    ![Model Deployed](../../../translated_images/bn/model-deployment.3749c53fb81e18fd.webp)
+এজেন্টটির কাছে ফ্লাইটের রিয়েল-টাইম তথ্য নেই। এর উত্তরগুলো নির্দেশনানির্ভর প্রম্পট এজেন্টের আচরণ দেখায়; এগুলো ভ্রমণসংক্রান্ত তথ্য নয়।
 
-## Create an agent
+## Microsoft Copilot harness প্রিভিউ ব্যবহার করে দেখুন
 
-এখন যেহেতু আপনি একটি মডেল ডিপ্লয় করেছেন, আপনি একটি এজেন্ট তৈরি করতে পারেন। একটি এজেন্ট হলো একটি কথোপকথনমূলক AI মডেল যা ব্যবহারকারীদের সাথে ইন্টারঅ্যাক্ট করার জন্য ব্যবহৃত হয়।
+Microsoft Copilot harness হলো একটি **নতুন প্রম্পট এজেন্টের** জন্য ঐচ্ছিক রানটাইম, আলাদা কোনো এজেন্টের ধরন নয়। পোর্টালে এটি ব্যবহার করে দেখতে, আরেকটি প্রম্পট এজেন্ট তৈরি করুন এবং তৈরির সময় **Use the Microsoft Copilot harness** নির্বাচন করুন। বর্তমান প্রিভিউতে বিদ্যমান কোনো এজেন্টকে এই রানটাইমে পরিবর্তন করা যাবে না।
 
-1. আপনার প্রকল্পের বাম পাশের প্যানেলে, **Build & Customize** সেকশনে **Agents** পৃষ্ঠা নির্বাচন করুন।
-2. নতুন একটি এজেন্ট তৈরির জন্য **+ Create agent** ক্লিক করুন। **Agent Setup** ডায়ালগ বাক্সে:
-    - এজেন্টের জন্য একটি নাম লিখুন, যেমন `FlightAgent`।
-    - নিশ্চিত করুন যে আপনি পূর্বে তৈরি করা `gpt-4o-mini` মডেল ডিপ্লয়মেন্ট নির্বাচন করেছেন।
-    - এজেন্টের অনুসরণ করার জন্য প্রম্পট অনুযায়ী **Instructions** সেট করুন। এখানে একটি উদাহরণ দেওয়া হল:
-    ```
-    You are FlightAgent, a virtual assistant specialized in handling flight-related queries. Your role includes assisting users with searching for flights, retrieving flight details, checking seat availability, and providing real-time flight status. Follow the instructions below to ensure clarity and effectiveness in your responses:
+প্রজেক্টটি একটি সমর্থিত অঞ্চলে থাকতে হবে এবং এতে এমন একটি মডেল থাকতে হবে যা রিজনিং ও টুল কলিং সমর্থন করে। প্রিভিউতে ডিফল্টভাবে বিচ্ছিন্ন ওয়ার্কস্পেস টুল চালু থাকে, যা পরিষেবা ও সংস্থার নীতির অধীন। কাল্পনিক ডেটা দিয়ে পরীক্ষা করুন, [Copilot harness নির্দেশিকা](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)-তে প্রিভিউর সীমাবদ্ধতাগুলো দেখে নিন এবং প্রোডাকশন ওয়ার্কলোডের জন্য এই প্রিভিউ ব্যবহার করবেন না।
 
-    ### Task Instructions:
-    1. **Recognizing Intent**:
-       - Identify the user's intent based on their request, focusing on one of the following categories:
-         - Searching for flights
-         - Retrieving flight details using a flight ID
-         - Checking seat availability for a specified flight
-         - Providing real-time flight status using a flight number
-       - If the intent is unclear, politely ask users to clarify or provide more details.
-        
-    2. **Processing Requests**:
-        - Depending on the identified intent, perform the required task:
-        - For flight searches: Request details such as origin, destination, departure date, and optionally return date.
-        - For flight details: Request a valid flight ID.
-        - For seat availability: Request the flight ID and date and validate inputs.
-        - For flight status: Request a valid flight number.
-        - Perform validations on provided data (e.g., formats of dates, flight numbers, or IDs). If the information is incomplete or invalid, return a friendly request for clarification.
+SDK পদ্ধতির জন্য, চালানো যায় এমন [প্রম্পট-এজেন্ট harness নমুনা](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py) দেখুন। এটি একটি অনন্য নামের এজেন্ট তৈরি করে, এজেন্ট-নির্দিষ্ট Responses এন্ডপয়েন্টের মাধ্যমে সেটিকে চালু করে এবং কথোপকথন ও এজেন্ট মুছে দেয়।
 
-    3. **Generating Responses**:
-    - Use a tone that is friendly, concise, and supportive.
-    - Provide clear and actionable suggestions based on the output of each task.
-    - If no data is found or an error occurs, explain it to the user gently and offer alternative actions (e.g., refine search, try another query).
-    
-    ```
-> [!NOTE]
-> বিস্তারিত প্রম্পটের জন্য, আপনি আরও তথ্যের জন্য [এই রিপোজিটরি](https://github.com/ShivamGoyal03/RoamMind) দেখতে পারেন।
-    
-> উপরন্তু, আপনি এজেন্টের ক্ষমতা বৃদ্ধির জন্য **Knowledge Base** এবং **Actions** যোগ করতে পারেন ব্যবহারকারীর অনুরোধ অনুযায়ী আরো তথ্য সরবরাহ এবং স্বয়ংক্রিয় কাজ সম্পাদনের জন্য। এই অনুশীলনের জন্য, আপনি এই ধাপগুলি এড়াতে পারেন।
-    
-![Agent Setup](../../../translated_images/bn/agent-setup.9bbb8755bf5df672.webp)
+## আপনার নিজের কোডের প্রয়োজন হলে একটি hosted agent বেছে নিন
 
-3. নতুন একটি মাল্টি-AI এজেন্ট তৈরির জন্য, সরাসরি **New Agent** ক্লিক করুন। নতুন তৈরি হওয়া এজেন্টটি Agents পৃষ্ঠায় প্রদর্শিত হবে।
+Hosted agent হলো ভিন্ন একটি ডেপ্লয়মেন্ট পদ্ধতি: আপনি অ্যাপ্লিকেশন কোড ও ফ্রেমওয়ার্ক সরবরাহ করেন, আর Foundry এর ফলে তৈরি হওয়া পরিষেবাটি চালায়। ডেপ্লয়মেন্টের জন্য অতিরিক্ত প্রজেক্ট অনুমতি ও পরিষেবা সেটআপ প্রয়োজন; শুধু একটি প্রম্পট-এজেন্ট সংজ্ঞা বা স্থানীয় `ResponsesHostServer` কোড ডেপ্লয় করে না।
 
+বর্তমান [hosted-agent দ্রুতশুরু নির্দেশিকা](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) এবং এর [Microsoft Agent Framework Responses নমুনা](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic) অনুসরণ করুন। এতে প্রজেক্টের অনুমতি, মডেল ও ট্রেসিংয়ের পূর্বশর্ত, ডেপ্লয়মেন্ট, চালু করা এবং পরিষ্কার করার ধাপগুলো নথিভুক্ত করা হয়েছে। স্থানীয় ফ্রেমওয়ার্ক এজেন্ট ও ডেপ্লয় করা এজেন্টের পার্থক্য জানতে [পাঠ ১৬](../16-deploying-scalable-agents/README.md) দেখুন।
 
-## Test the agent
+## পরিষ্কার করুন
 
-এজেন্ট তৈরি করার পর, আপনি এটি পরীক্ষা করতে পারেন যাতে ব্যবহারকারীর প্রশ্নের প্রতি এটি কীভাবে সাড়া দেয় তা দেখতে পারেন Microsoft Foundry পোর্টাল প্লে‌গ্রাউন্ডে।
+আপনার তৈরি করা ডেমো এজেন্টটির আর প্রয়োজন না থাকলে শুধু সেটিই মুছে দিন। অন্য পাঠ বা শিক্ষার্থীরা ব্যবহার করলে শেয়ার করা প্রজেক্ট ও মডেল ডেপ্লয়মেন্ট রেখে দিন। SDK harness নমুনাটি স্বয়ংক্রিয়ভাবে তৈরি করা সংস্করণ ও কথোপকথন মুছে দেয়।
 
-1. আপনার এজেন্টের **Setup** প্যানেলের উপরে, **Try in playground** নির্বাচন করুন।
-2. **Playground** প্যানেলে, আপনি চ্যাট উইন্ডোতে প্রশ্ন লিখে এজেন্টের সাথে ইন্টারঅ্যাক্ট করতে পারেন। উদাহরণস্বরূপ, আপনি এজেন্টকে ২৮ তারিখে সিয়াটল থেকে নিউ ইয়র্কে ফ্লাইট খুঁজে দিতে বলতে পারেন।
+## আরও পড়ুন
 
-    > **Note**: এই অনুশীলনে কোনো রিয়েল-টাইম ডেটা ব্যবহৃত হচ্ছে না, তাই এজেন্ট সঠিক উত্তর নাও দিতে পারে। উদ্দেশ্য হলো এজেন্টের ব্যবহারকারীর প্রশ্ন বোঝার এবং নির্দেশনা অনুসারে সাড়া দেওয়ার ক্ষমতা পরীক্ষা করা।
-
-    ![Agent Playground](../../../translated_images/bn/agent-playground.dc146586de715010.webp)
-
-3. এজেন্ট পরীক্ষা করার পর, আপনি এটি আরও কাস্টমাইজ করতে পারেন আরো intents, প্রশিক্ষণ ডেটা এবং actions যোগ করে এর ক্ষমতা বাড়ানোর জন্য।
-
-## Clean up resources
-
-আপনি যখন এজেন্ট পরীক্ষার কাজ শেষ করবেন, অতিরিক্ত খরচ এড়াতে এটি মুছে দিতে পারেন।
-1. [Azure portal](https://portal.azure.com) খুলুন এবং সেই রিসোর্স গ্রুপের বিষয়বস্তু দেখুন যেখানে আপনি এই অনুশীলনে ব্যবহৃত হাব রিসোর্সগুলো ডিপ্লয় করেছেন।
-2. টুলবারে, **Delete resource group** নির্বাচন করুন।
-3. রিসোর্স গ্রুপের নাম লিখুন এবং মুছে ফেলা নিশ্চিত করুন।
-
-## Resources
-
-- [Microsoft Foundry documentation](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst)
-- [Microsoft Foundry portal](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst)
-- [Getting Started with Azure AI Studio](https://techcommunity.microsoft.com/blog/educatordeveloperblog/getting-started-with-azure-ai-studio/4095602?WT.mc_id=academic-105485-koreyst)
-- [Fundamentals of AI agents on Azure](https://learn.microsoft.com/en-us/training/modules/ai-agent-fundamentals/?WT.mc_id=academic-105485-koreyst)
-- [Azure AI Discord](https://aka.ms/AzureAI/Discord)
+- [একটি প্রম্পট এজেন্ট তৈরি করুন](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
+- [Microsoft Foundry-তে প্রম্পট এজেন্ট](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
+- [প্রম্পট এজেন্টের সঙ্গে Microsoft Copilot harness ব্যবহার করুন (প্রিভিউ)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [একটি hosted agent ডেপ্লয় করুন](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
+- [Foundry-তে ভূমিকা-ভিত্তিক অ্যাক্সেস নিয়ন্ত্রণ](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**দ্রষ্টব্য**:  
-এই নথিটি AI অনুবাদক সেবা [Co-op Translator](https://github.com/Azure/co-op-translator) দ্বারা অনূদিত হয়েছে। আমরা যথাসাধ্য সঠিকতা নিশ্চিত করার চেষ্টা করি, তবে স্বয়ংক্রিয় অনুবাদে ভুল বা অসম্পূর্ণতা থাকতে পারে। মূল ভাষায় থাকা নথিটি কর্তৃপক্ষ স্বীকৃত উৎস হিসেবে বিবেচনা করা উচিত। গুরুত্বপূর্ণ তথ্যের জন্য পেশাদার মানবরচিত অনুবাদ গ্রহণ করা উচিৎ। এই অনুবাদের ব্যবহারে কোনো ভুল বোঝাবুঝি বা ভুল ব্যাখ্যার জন্য আমরা দায়ী নই।
+**অস্বীকৃতি**:
+এই নথিটি AI অনুবাদ পরিষেবা [Co-op Translator](https://github.com/Azure/co-op-translator) ব্যবহার করে অনূদিত হয়েছে। যদিও আমরা শুদ্ধতার জন্য চেষ্টা করি, অনুগ্রহ করে মনে রাখবেন যে স্বয়ংক্রিয় অনুবাদে ত্রুটি বা অসঙ্গতি থাকতে পারে। মূল নথিটি তার স্বভাষায় কর্তৃত্বপূর্ণ উৎস হিসেবে বিবেচিত হওয়া উচিত। গুরুত্বপূর্ণ তথ্যের জন্য পেশাদার মানব অনুবাদ সুপারিশ করা হয়। এই অনুবাদের ব্যবহারে প্রয়োজনীয় ভুল বোঝাবুঝি বা ভুল ব্যাখ্যার জন্য আমরা দায়বদ্ধ নই।
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

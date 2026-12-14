@@ -1,131 +1,120 @@
-# 🔍 Vállalati RAG az Azure AI Foundry-val (.NET)
+# 🔍 Vállalati RAG a Microsoft Foundry használatával (.NET)
 
 ## 📋 Tanulási célok
 
-Ez a jegyzetfüzet bemutatja, hogyan lehet vállalati szintű Retrieval-Augmented Generation (RAG) rendszereket építeni a Microsoft Agent Framework segítségével .NET-ben az Azure AI Foundry-val. Megtanulhatod, hogyan hozz létre gyártásra kész ügynököket, amelyek képesek dokumentumok keresésére és pontos, kontextusfüggő válaszok nyújtására vállalati biztonsággal és skálázhatósággal.
+A Microsoft Agent Framework és egy verziózott Microsoft Foundry-ügynök használatával válaszoljon a megadott `document.md`-ban szereplő utasításra vonatkozó utasbiztosítási kérdésre.
 
-**A vállalati RAG képességek, amelyeket kiépítesz:**
-- 📚 **Dokumentumintelligencia**: Fejlett dokumentumfeldolgozás az Azure AI szolgáltatásokkal
-- 🔍 **Szemantikus keresés**: Nagy teljesítményű vektorkeresés vállalati funkciókkal
-- 🛡️ **Biztonsági integráció**: Szerepkör-alapú hozzáférés és adatvédelmi minták
-- 🏢 **Skálázható architektúra**: Gyártásra kész RAG rendszerek monitorozással
+- Töltse fel a dokumentumot, és várja meg, amíg befejeződik az indexelése egy vektortárolóban.
+- Adjon az ügynöknek az adott tárolóra korlátozott File Search eszközt.
+- Kérjen hivatkozásokkal ellátott választ. Tegyen fel egy nem kapcsolódó kérdést is, hogy lássa, követi-e az ügynök az utasítást, hogy utasítsa vissza a választ.
+- A gyakorlat után távolítsa el a feltöltött fájlt, a tárolót és az ügynökverziót.
 
-## 🎯 Vállalati RAG architektúra
+## 🎯 Vállalati RAG-architektúra
 
-### Főbb vállalati komponensek
-- **Azure AI Foundry**: Kezelt vállalati AI platform biztonsággal és megfelelőséggel
-- **Állandó ügynökök**: Állapotmegőrző ügynökök beszélgetési előzményekkel és kontextuskezeléssel
-- **Vektortároló kezelés**: Vállalati szintű dokumentumindexelés és visszakeresés
-- **Identitásintegráció**: Azure AD hitelesítés és szerepkör-alapú hozzáférés-vezérlés
+### Alapvető vállalati összetevők
+- **Microsoft Foundry**: Felügyelt vállalati AI-platform biztonsági és megfelelőségi funkciókkal
+- **Verziózott ügynökök**: A deklaratív Foundry-ügynökdefiníció ehhez a futtatáshoz tartozó vektortárolóhoz köti a File Search funkciót
+- **Vektortárolók kezelése**: Vállalati szintű dokumentumindexelés és -visszakeresés
+- **Identitásintegráció**: Microsoft Entra ID-hitelesítés és szerepköralapú hozzáférés-vezérlés
 
-### .NET vállalati előnyök
-- **Típusbiztonság**: Fordítási időben történő validáció a RAG műveletekhez és adatstruktúrákhoz
-- **Aszinkron teljesítmény**: Nem blokkoló dokumentumfeldolgozás és keresési műveletek
-- **Memóriakezelés**: Hatékony erőforrás-felhasználás nagy dokumentumgyűjteményekhez
-- **Integrációs minták**: Natív Azure szolgáltatásintegráció függőséginjektálással
+### A .NET vállalati előnyei
+- **Típusbiztonság**: Fordítási idejű ellenőrzés a RAG-műveletekhez és adatstruktúrákhoz
+- **Aszinkron teljesítmény**: Nem blokkoló dokumentumfeldolgozási és keresési műveletek
+- **Memóriakezelés**: Hatékony erőforrás-kihasználás nagyméretű dokumentumgyűjtemények esetén
+- **Integrációs minták**: Natív Azure-szolgáltatásintegráció függőséginjektálással
 
 ## 🏗️ Technikai architektúra
 
-### Vállalati RAG folyamat
+### Vállalati RAG-folyamat
 ```
-Document Upload → Security Validation → Vector Processing → Index Creation
-                      ↓                    ↓                  ↓
-User Query → Authentication → Semantic Search → Context Ranking → AI Response
+Upload document → Index in vector store → Bind store to agent version
+User question → Project Responses API → File Search → Grounded answer
 ```
 
-### Fő .NET komponensek
-- **Azure.AI.Agents.Persistent**: Vállalati ügynökkezelés állapotmegőrzéssel
-- **Azure.Identity**: Integrált hitelesítés biztonságos Azure szolgáltatáseléréshez
-- **Microsoft.Agents.AI.AzureAI**: Azure-optimalizált ügynökkeretrendszer implementáció
-- **System.Linq.Async**: Nagy teljesítményű aszinkron LINQ műveletek
+### Alapvető .NET-összetevők
+- **Azure.AI.Projects**: Verziózott ügynök létrehozása és a projekthez kötött fájl-, vektortároló- és Responses-ügyfelek lekérése.
+- **Azure.Identity**: Használja a `AzureCliCredential` értéket a `az login` után.
+- **Microsoft Agent Framework**: A verzióhoz kötött Responses-ügyfél átalakítása `AIAgent` típusúvá, majd a kérdés feltevése egy `AgentSession` példányban.
 
 ## 🔧 Vállalati funkciók és előnyök
 
+A biztonságról, skálázásról és üzembe helyezésről szóló szakaszok a minta továbbfejlesztésével kapcsolatos szempontokat ismertetik, nem pedig a bemutatóban megvalósított vezérlőket.
+
 ### Biztonság és megfelelőség
-- **Azure AD integráció**: Vállalati identitáskezelés és hitelesítés
-- **Szerepkör-alapú hozzáférés**: Finomhangolt jogosultságok dokumentumhozzáféréshez és műveletekhez
-- **Adatvédelem**: Nyugalmi és átvitel közbeni titkosítás érzékeny dokumentumokhoz
-- **Audit naplózás**: Átfogó tevékenységkövetés megfelelőségi követelményekhez
+- **Microsoft Entra ID-integráció**: Vállalati identitáskezelés és -hitelesítés
+- **Szerepköralapú hozzáférés**: Részletes jogosultságok a dokumentumokhoz való hozzáféréshez és a műveletekhez
+- **Adatvédelem**: Az érzékeny dokumentumok titkosítása tárolás és továbbítás közben
+- **Naplózás**: Átfogó tevékenységkövetés a megfelelőségi követelmények teljesítéséhez
 
 ### Teljesítmény és skálázhatóság
-- **Kapcsolatpooling**: Hatékony Azure szolgáltatáskapcsolat-kezelés
-- **Aszinkron feldolgozás**: Nem blokkoló műveletek nagy áteresztőképességű forgatókönyvekhez
-- **Gyorsítótárazási stratégiák**: Intelligens gyorsítótárazás gyakran hozzáférhető dokumentumokhoz
-- **Terheléselosztás**: Elosztott feldolgozás nagy léptékű telepítésekhez
+- **Kapcsolatkezelés**: Az Azure-szolgáltatások kapcsolatainak hatékony kezelése
+- **Aszinkron feldolgozás**: Nem blokkoló műveletek nagy áteresztőképességű helyzetekben
+- **Gyorsítótárazási stratégiák**: Gyakran használt dokumentumok intelligens gyorsítótárazása
+- **Terheléselosztás**: Elosztott feldolgozás nagyméretű üzembe helyezéseknél
 
 ### Kezelés és monitorozás
-- **Egészségellenőrzések**: Beépített monitorozás a RAG rendszerkomponensekhez
-- **Teljesítménymutatók**: Részletes analitika a keresési minőségről és válaszidőkről
-- **Hibakezelés**: Átfogó kivételkezelés újrapróbálkozási szabályokkal
-- **Konfigurációkezelés**: Környezet-specifikus beállítások validációval
+- **Állapotellenőrzések**: Beépített monitorozás a RAG-rendszer összetevőihez
+- **Teljesítménymutatók**: Részletes elemzések a keresés minőségéről és a válaszidőkről
+- **Hibakezelés**: Átfogó kivételkezelés újrapróbálkozási szabályzatokkal
+- **Konfigurációkezelés**: Környezetenkénti beállítások ellenőrzéssel
 
 ## ⚙️ Előfeltételek és beállítás
 
-**Fejlesztési környezet:**
-- .NET 9.0 SDK vagy újabb
-- Visual Studio 2022 vagy VS Code C# kiterjesztéssel
-- Azure előfizetés AI Foundry hozzáféréssel
+Futtassa a `05-agentic-rag/code_samples` könyvtárból, hogy a `document.md` feloldható legyen. A jegyzetfüzethez C#- ( .NET Interactive-) kernelt használjon. A rögzített SDK-csomagok egyes Responses- és eszköztípusokat kísérletinek jelölnek; a példák kifejezetten engedélyezik ezeket a diagnosztikai üzeneteket.
 
-**Szükséges NuGet csomagok:**
+**Fejlesztői környezet:**
+- .NET 10 SDK vagy újabb
+- Visual Studio .NET 10-támogatással vagy VS Code C#-bővítménnyel
+- Azure-előfizetés Microsoft Foundry-hozzáféréssel
+
+**Szükséges NuGet-csomagok:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="9.9.0" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.5" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Azure hitelesítési beállítás:**
-```bash
-# Install Azure CLI and authenticate
-az login
-az account set --subscription "your-subscription-id"
+**Környezet és jogosultságok:** Jelentkezzen be a `az login` használatával. Az identitásának **Foundry User** szerepkörre van szüksége a projekten az ügynökverzió létrehozásához és a File Search használatához. A projekt-hozzáférés ellenőrzéséhez kövesse a [Kurzus beállítása](../../00-course-setup/README.md) útmutatót. Állítsa be ezeket a shell-változókat, vagy helyezze el őket egy nem verziókövetett `.env` fájlban:
+
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-**Környezetkonfiguráció:**
-* Azure AI Foundry konfiguráció (automatikusan kezelve az Azure CLI által)
-* Győződj meg róla, hogy a megfelelő Azure előfizetéshez vagy hitelesítve
+Az üzembe helyezésnek támogatnia kell a Responses és a File Search funkciót. Az alkalmazás csak a megadott `document.md` fájlt tölti fel, megvárja az indexelést, majd lekérdezi az általa létrehozott verziót. Megpróbálja törölni ezt a verziót, a vektortárolót és a feltöltött fájlt a `finally` során. Ha a futtatás megszakad, ellenőrizze, hogy maradtak-e elemek a projektben.
 
-## 📊 Vállalati RAG minták
+## 📊 Vállalati RAG-minták
 
 ### Dokumentumkezelési minták
 - **Tömeges feltöltés**: Nagy dokumentumgyűjtemények hatékony feldolgozása
-- **Inkrementális frissítések**: Valós idejű dokumentumhozzáadás és módosítás
-- **Verziókezelés**: Dokumentumverziózás és változáskövetés
-- **Metaadat-kezelés**: Gazdag dokumentumattribútumok és taxonómia
+- **Növekményes frissítések**: Dokumentumok valós idejű hozzáadása és módosítása
+- **Verziókezelés**: Dokumentumverziók kezelése és a változások nyomon követése
+- **Metaadat-kezelés**: Részletes dokumentumattribútumok és taxonómia
 
 ### Keresési és visszakeresési minták
-- **Hibrid keresés**: Szemantikus és kulcsszavas keresés kombinálása optimális eredményekért
-- **Facettált keresés**: Többdimenziós szűrés és kategorizálás
-- **Relevanciahangolás**: Egyedi pontozási algoritmusok domain-specifikus igényekhez
-- **Eredményrangsorolás**: Fejlett rangsorolás üzleti logika integrációval
+- **Hibrid keresés**: Szemantikus és kulcsszavas keresés kombinálása az optimális eredményekért
+- **Szempontok szerinti keresés**: Többdimenziós szűrés és kategorizálás
+- **Relevanciahangolás**: Egyedi pontozási algoritmusok a szakterület-specifikus igényekhez
+- **Eredmények rangsorolása**: Fejlett rangsorolás üzleti logika integrálásával
 
 ### Biztonsági minták
-- **Dokumentumszintű biztonság**: Finomhangolt hozzáférés-vezérlés dokumentumonként
-- **Adatosztályozás**: Automatikus érzékenységi címkézés és védelem
-- **Audit nyomvonalak**: Átfogó naplózás minden RAG műveletről
-- **Adatvédelem**: PII felismerés és kitakarási képességek
+- **Dokumentumszintű biztonság**: Részletes hozzáférés-vezérlés dokumentumonként
+- **Adatbesorolás**: Automatikus érzékenységi címkézés és védelem
+- **Naplózási nyomvonalak**: Minden RAG-művelet átfogó naplózása
+- **Adatvédelem**: Személyes adatok észlelése és kitakarása
 
 ## 🔒 Vállalati biztonsági funkciók
 
-### Hitelesítés és jogosultságkezelés
-```csharp
-// Azure AD integrated authentication
-var credential = new AzureCliCredential();
-var agentsClient = new PersistentAgentsClient(endpoint, credential);
-
-// Role-based access validation
-if (!await ValidateUserPermissions(user, documentId))
-{
-    throw new UnauthorizedAccessException("Insufficient permissions");
-}
-```
+### Hitelesítés és engedélyezés
+`AIProjectClient` az Azure CLI-identitását használja. A projekt szerepkör-hozzárendelései szabályozzák, hogy ki hozhat létre ügynököket vagy olvashatja a feltöltött fájlokat, nem pedig a promptban szereplő utasítások.
 
 ### Adatvédelem
-- **Titkosítás**: Végponttól végpontig terjedő titkosítás dokumentumokhoz és keresési indexekhez
-- **Hozzáférés-vezérlés**: Integráció az Azure AD-vel felhasználói és csoportjogosultságokhoz
-- **Adatrezidencia**: Földrajzi adatlokációs vezérlés megfelelőséghez
-- **Biztonsági mentés és helyreállítás**: Automatikus biztonsági mentés és katasztrófa utáni helyreállítási képességek
+- **Titkosítás**: Végpontok közötti titkosítás a dokumentumok és keresési indexek esetén
+- **Hozzáférés-vezérlés**: Integráció a Microsoft Entra ID-val a felhasználói és csoportos jogosultságok kezeléséhez
+- **Adattárolási hely**: Földrajzi alapú adattárolás-szabályozás a megfelelőség érdekében
+- **Biztonsági mentés és helyreállítás**: Automatikus biztonsági mentési és katasztrófa-helyreállítási lehetőségek
 
 ## 📈 Teljesítményoptimalizálás
 
@@ -139,56 +128,56 @@ await foreach (var document in documentStream.AsAsyncEnumerable())
 ```
 
 ### Memóriakezelés
-- **Streaming feldolgozás**: Nagy dokumentumok kezelése memória problémák nélkül
-- **Erőforráspooling**: Drága erőforrások hatékony újrafelhasználása
-- **Szemétgyűjtés**: Optimalizált memóriaallokációs minták
-- **Kapcsolatkezelés**: Megfelelő Azure szolgáltatáskapcsolat életciklus
+- **Folyamfeldolgozás**: Nagy dokumentumok kezelése memóriaproblémák nélkül
+- **Erőforrás-készletezés**: Költséges erőforrások hatékony újrafelhasználása
+- **Szemétgyűjtés**: Optimalizált memóriakiosztási minták
+- **Kapcsolatkezelés**: Az Azure-szolgáltatások kapcsolatainak megfelelő életciklus-kezelése
 
 ### Gyorsítótárazási stratégiák
-- **Lekérdezés gyorsítótárazása**: Gyakran végrehajtott keresések gyorsítótárazása
-- **Dokumentum gyorsítótárazása**: Memóriában történő gyorsítótárazás népszerű dokumentumokhoz
-- **Index gyorsítótárazása**: Optimalizált vektorindex gyorsítótárazás
-- **Eredmény gyorsítótárazása**: Intelligens gyorsítótárazás generált válaszokhoz
+- **Lekérdezések gyorsítótárazása**: Gyakran futtatott keresések gyorsítótárazása
+- **Dokumentumok gyorsítótárazása**: Gyakran használt dokumentumok memóriabeli gyorsítótárazása
+- **Indexek gyorsítótárazása**: Vektorindexek optimalizált gyorsítótárazása
+- **Eredmények gyorsítótárazása**: Létrehozott válaszok intelligens gyorsítótárazása
 
 ## 📊 Vállalati felhasználási esetek
 
 ### Tudásmenedzsment
-- **Vállalati Wiki**: Intelligens keresés vállalati tudásbázisokban
-- **Irányelvek és eljárások**: Automatikus megfelelőség és eljárásirányítás
-- **Képzési anyagok**: Intelligens tanulási és fejlesztési segítség
-- **Kutatási adatbázisok**: Akadémiai és kutatási cikkek elemző rendszerei
+- **Vállalati wiki**: Intelligens keresés a vállalati tudásbázisokban
+- **Szabályzatok és eljárások**: Automatizált megfelelőségi és eljárási útmutatás
+- **Oktatási anyagok**: Intelligens segítségnyújtás a tanuláshoz és fejlődéshez
+- **Kutatási adatbázisok**: Tudományos és kutatási publikációkat elemző rendszerek
 
-### Ügyfélszolgálat
-- **Támogatási tudásbázis**: Automatikus ügyfélszolgálati válaszok
-- **Termékdokumentáció**: Intelligens termékinformáció visszakeresés
-- **Hibaelhárítási útmutatók**: Kontextusfüggő problémamegoldási segítség
-- **GYIK rendszerek**: Dinamikus GYIK generálás dokumentumgyűjteményekből
+### Ügyféltámogatás
+- **Ügyféltámogatási tudásbázis**: Automatizált ügyfélszolgálati válaszok
+- **Termékdokumentáció**: Intelligens termékinformáció-visszakeresés
+- **Hibaelhárítási útmutatók**: Kontextusfüggő segítségnyújtás a problémamegoldáshoz
+- **GYIK-rendszerek**: Dinamikus GYIK létrehozása dokumentumgyűjteményekből
 
 ### Szabályozási megfelelőség
-- **Jogi dokumentumelemzés**: Szerződés- és jogi dokumentumintelligencia
-- **Megfelelőség monitorozása**: Automatikus szabályozási megfelelőség ellenőrzés
-- **Kockázatelemzés**: Dokumentum-alapú kockázatelemzés és jelentés
-- **Audit támogatás**: Intelligens dokumentumfelfedezés auditokhoz
+- **Jogi dokumentumok elemzése**: Szerződések és jogi dokumentumok intelligens feldolgozása
+- **Megfelelőség monitorozása**: Automatizált szabályozási megfelelőség-ellenőrzés
+- **Kockázatértékelés**: Dokumentumalapú kockázatelemzés és jelentéskészítés
+- **Auditálás támogatása**: Intelligens dokumentumfelderítés az auditokhoz
 
-## 🚀 Gyártási telepítés
+## 🚀 Éles környezetbe történő üzembe helyezés
 
 ### Monitorozás és megfigyelhetőség
-- **Application Insights**: Részletes telemetria és teljesítményfigyelés
-- **Egyedi mutatók**: Üzlet-specifikus KPI követés és riasztás
-- **Elosztott nyomkövetés**: Végponttól végpontig terjedő kéréskövetés szolgáltatások között
-- **Egészségügyi irányítópultok**: Valós idejű rendszer egészség és teljesítmény vizualizáció
+- **Application Insights**: Részletes telemetria és teljesítmény-monitorozás
+- **Egyéni metrikák**: Üzletspecifikus KPI-k követése és riasztások
+- **Elosztott nyomkövetés**: Kérések végpontok közötti nyomon követése a szolgáltatások között
+- **Állapot-irányítópultok**: A rendszer állapotának és teljesítményének valós idejű megjelenítése
 
 ### Skálázhatóság és megbízhatóság
-- **Automatikus skálázás**: Automatikus skálázás terhelés és teljesítménymutatók alapján
-- **Magas rendelkezésre állás**: Több régiós telepítés hibaátállási képességekkel
-- **Terhelés tesztelés**: Teljesítmény validálás vállalati terhelési körülmények között
-- **Katasztrófa utáni helyreállítás**: Automatikus biztonsági mentés és helyreállítási eljárások
+- **Automatikus skálázás**: Automatikus skálázás a terhelés és a teljesítménymutatók alapján
+- **Magas rendelkezésre állás**: Több régióra kiterjedő üzembe helyezés feladatátvételi lehetőséggel
+- **Terheléses tesztelés**: Teljesítmény-ellenőrzés vállalati terhelési feltételek mellett
+- **Katasztrófa utáni helyreállítás**: Automatizált biztonsági mentési és helyreállítási eljárások
 
-Készen állsz vállalati szintű RAG rendszerek építésére, amelyek képesek érzékeny dokumentumok kezelésére nagy léptékben? Építsünk intelligens tudásrendszereket a vállalat számára! 🏢📖✨
+Készen áll olyan vállalati szintű RAG-rendszerek építésére, amelyek nagy léptékben is képesek érzékeny dokumentumokat kezelni? Tervezzünk intelligens tudásrendszereket vállalatok számára! 🏢📖✨
 
-## Kódimplementáció
+## Kódmegvalósítás
 
-A teljes működő kódminta ehhez a leckéhez elérhető a `05-dotnet-agent-framework.cs` fájlban.
+[Jegyzetfüzetes kiadás](./05-dotnet-agent-framework.ipynb) · [Fájlalapú alkalmazás](../../../../05-agentic-rag/code_samples/05-dotnet-agent-framework.cs)
 
 A példa futtatásához:
 
@@ -200,22 +189,24 @@ chmod +x 05-dotnet-agent-framework.cs
 ./05-dotnet-agent-framework.cs
 ```
 
-Vagy futtasd közvetlenül a `dotnet run` parancsot:
+Vagy használja közvetlenül a `dotnet run` értéket:
 
 ```bash
 dotnet run 05-dotnet-agent-framework.cs
 ```
 
-A kód bemutatja:
+A kód a következőket mutatja be:
 
-1. **Csomagtelepítés**: Szükséges NuGet csomagok telepítése az Azure AI Agents számára
-2. **Környezetkonfiguráció**: Azure AI Foundry végpont és modellbeállítások betöltése
-3. **Dokumentumfeltöltés**: Dokumentum feltöltése RAG feldolgozáshoz
+1. **Csomagtelepítés**: Az Azure AI Agents számára szükséges NuGet-csomagok telepítése
+2. **Környezet konfigurálása**: A Microsoft Foundry-végpont és modellbeállítások betöltése
+3. **Dokumentumfeltöltés**: Dokumentum feltöltése RAG-feldolgozáshoz
 4. **Vektortároló létrehozása**: Vektortároló létrehozása szemantikus kereséshez
-5. **Ügynökkonfiguráció**: AI ügynök beállítása fájlkeresési képességekkel
-6. **Lekérdezés végrehajtása**: Lekérdezések futtatása a feltöltött dokumentum ellen
+5. **Ügynök konfigurálása**: Fájlkeresési képességekkel rendelkező AI-ügynök beállítása
+6. **Lekérdezések végrehajtása**: Lekérdezések futtatása a feltöltött dokumentumon
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az [Co-op Translator](https://github.com/Azure/co-op-translator) AI fordítási szolgáltatás segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Fontos információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

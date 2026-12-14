@@ -4,149 +4,156 @@
 
 # Agentic RAG
 
-Deze les biedt een uitgebreid overzicht van Agentic Retrieval-Augmented Generation (Agentic RAG), een opkomend AI-paradigma waarbij grote taalmodellen (LLM's) autonoom hun volgende stappen plannen terwijl ze informatie uit externe bronnen halen. In tegenstelling tot statische retrieval-then-read patronen omvat Agentic RAG iteratieve oproepen naar de LLM, afgewisseld met tool- of functie-aanroepen en gestructureerde outputs. Het systeem evalueert resultaten, verfijnt zoekopdrachten, roept indien nodig extra tools aan en zet deze cyclus voort totdat een bevredigende oplossing is bereikt.
+Deze les biedt een uitgebreid overzicht van Agentic Retrieval-Augmented Generation (Agentic RAG), een opkomend AI-paradigma waarbij grote taalmodellen (LLM's) zelfstandig hun volgende stappen plannen terwijl ze informatie uit externe bronnen ophalen. In tegenstelling tot statische patronen van eerst ophalen en dan lezen, omvat Agentic RAG iteratieve aanroepen van de LLM, afgewisseld met aanroepen van tools of functies en gestructureerde uitvoer. Het systeem evalueert resultaten, verfijnt zoekopdrachten, roept zo nodig aanvullende tools aan en herhaalt deze cyclus totdat een bevredigende oplossing is bereikt.
 
-## Introductie
+## Inleiding
+
+Voltooi voor het [Python-notebook](./code_samples/05-python-agent-framework.ipynb) de [installatie van het Foundry-notebook](../00-course-setup/README.md#verify-your-setup). De kennisbank bevindt zich in het geheugen: er is geen Azure AI Search-service, index of sleutel nodig.
 
 Deze les behandelt
 
-- **Begrijp Agentic RAG:** Leer over het opkomende paradigma in AI waarbij grote taalmodellen (LLM's) autonoom hun volgende stappen plannen terwijl ze informatie uit externe gegevensbronnen halen.
-- **Begrijp Iteratieve Maker-Checkerstijl:** Vat de lus van iteratieve oproepen naar de LLM, afgewisseld met tool- of functie-aanroepen en gestructureerde outputs, bedoeld om juistheid te verbeteren en met malformed queries om te gaan.
-- **Verken Praktische Toepassingen:** Identificeer scenario's waar Agentic RAG uitblinkt, zoals omgevingen die juistheid vooropstellen, complexe database-interacties en uitgebreide workflows.
+- **Agentic RAG begrijpen:** Leer over het opkomende paradigma in AI waarbij grote taalmodellen (LLM's) zelfstandig hun volgende stappen plannen terwijl ze informatie uit externe gegevensbronnen ophalen.
+- **De iteratieve maker-checker-aanpak begrijpen:** Begrijp de lus van iteratieve aanroepen van de LLM, afgewisseld met aanroepen van tools of functies en gestructureerde uitvoer, die is ontworpen om de juistheid te verbeteren en onjuist gevormde zoekopdrachten af te handelen.
+- **Praktische toepassingen verkennen:** Identificeer scenario's waarin Agentic RAG uitblinkt, zoals omgevingen waarin juistheid vooropstaat, complexe database-interacties en uitgebreide workflows.
 
 ## Leerdoelen
 
-Na het voltooien van deze les weet je hoe je/begrijp je:
+Na het voltooien van deze les weet je hoe je/kun je:
 
-- **Begrip van Agentic RAG:** Leer over het opkomende paradigma in AI waarbij grote taalmodellen (LLM's) autonoom hun volgende stappen plannen terwijl ze informatie uit externe gegevensbronnen halen.
-- **Iteratieve Maker-Checkerstijl:** Begrijp het concept van een lus van iteratieve oproepen naar de LLM, afgewisseld met tool- of functie-aanroepen en gestructureerde outputs, bedoeld om juistheid te verbeteren en met malformed queries om te gaan.
-- **Beheersing van het Redeneringsproces:** Begrijp het vermogen van het systeem om zijn redeneringsproces te bezitten, waarbij het beslissingen neemt over hoe het problemen aanpakt zonder te vertrouwen op vooraf gedefinieerde paden.
-- **Workflow:** Begrijp hoe een agent-model zelfstandig beslist om marktrendrapporten op te halen, gegevens van concurrenten te identificeren, interne verkoopstatistieken te correleren, bevindingen te synthetiseren en de strategie te evalueren.
-- **Iteratieve Lussen, Toolintegratie en Geheugen:** Leer over het vertrouwen van het systeem op een gelust interactiepatroon, waarbij staat en geheugen over stappen worden onderhouden om repetitieve lussen te vermijden en geïnformeerde beslissingen te nemen.
-- **Omgaan met Faalmodi en Zelfcorrectie:** Verken de robuuste zelfcorrectiemechanismen van het systeem, waaronder itereren en opnieuw opvragen, gebruik van diagnostische tools en terugvallen op menselijke supervisie.
-- **Beperkingen van Agentie:** Begrijp de beperkingen van Agentic RAG, met focus op domeinspecifieke autonomie, afhankelijkheid van infrastructuur en respect voor richtlijnen.
-- **Praktische Toepassingen en Waarde:** Identificeer scenario's waar Agentic RAG uitblinkt, zoals omgevingen die juistheid vooropstellen, complexe database-interacties en uitgebreide workflows.
-- **Bestuur, Transparantie en Vertrouwen:** Leer over het belang van bestuur en transparantie, inclusief uitlegbaar redeneren, biasbeheersing en menselijke supervisie.
+- **Agentic RAG begrijpen:** Leer over het opkomende paradigma in AI waarbij grote taalmodellen (LLM's) zelfstandig hun volgende stappen plannen terwijl ze informatie uit externe gegevensbronnen ophalen.
+- **Iteratieve maker-checker-aanpak:** Begrijp het concept van een lus met iteratieve aanroepen van de LLM, afgewisseld met aanroepen van tools of functies en gestructureerde uitvoer, die is ontworpen om de juistheid te verbeteren en onjuist gevormde zoekopdrachten af te handelen.
+- **Het redeneerproces beheren:** Begrijp hoe het systeem zijn eigen redeneerproces beheert en beslissingen neemt over hoe het problemen aanpakt, zonder te vertrouwen op vooraf gedefinieerde routes.
+- **Workflow:** Begrijp hoe een agentisch model zelfstandig besluit om rapporten over markttrends op te halen, gegevens over concurrenten te identificeren, interne verkoopcijfers te correleren, bevindingen samen te brengen en de strategie te evalueren.
+- **Iteratieve lussen, toolintegratie en geheugen:** Leer hoe het systeem steunt op een interactiepatroon met lussen en gedurende alle stappen de status en het geheugen bijhoudt om herhalende lussen te voorkomen en weloverwogen beslissingen te nemen.
+- **Faalmodi afhandelen en zelfcorrectie:** Verken de robuuste mechanismen voor zelfcorrectie van het systeem, waaronder herhalen en opnieuw zoeken, diagnostische tools gebruiken en terugvallen op menselijk toezicht.
+- **Grenzen van autonomie:** Begrijp de beperkingen van Agentic RAG, met aandacht voor domeinspecifieke autonomie, afhankelijkheid van infrastructuur en het naleven van vangrails.
+- **Praktische toepassingen en waarde:** Identificeer scenario's waarin Agentic RAG uitblinkt, zoals omgevingen waarin juistheid vooropstaat, complexe database-interacties en uitgebreide workflows.
+- **Governance, transparantie en vertrouwen:** Leer over het belang van governance en transparantie, waaronder verklaarbaar redeneren, beheersing van vooroordelen en menselijk toezicht.
 
 ## Wat is Agentic RAG?
 
-Agentic Retrieval-Augmented Generation (Agentic RAG) is een opkomend AI-paradigma waarbij grote taalmodellen (LLM's) autonoom hun volgende stappen plannen terwijl ze informatie uit externe bronnen halen. In tegenstelling tot statische retrieval-then-read patronen omvat Agentic RAG iteratieve oproepen naar de LLM, afgewisseld met tool- of functie-aanroepen en gestructureerde outputs. Het systeem evalueert resultaten, verfijnt zoekopdrachten, roept indien nodig extra tools aan en zet deze cyclus voort totdat een bevredigende oplossing is bereikt. Deze iteratieve “maker-checker”-stijl verbetert de juistheid, behandelt malformed queries en zorgt voor hoogwaardige resultaten.
+Agentic Retrieval-Augmented Generation (Agentic RAG) is een opkomend AI-paradigma waarbij grote taalmodellen (LLM's) zelfstandig hun volgende stappen plannen terwijl ze informatie uit externe bronnen ophalen. In tegenstelling tot statische patronen van eerst ophalen en dan lezen, omvat Agentic RAG iteratieve aanroepen van de LLM, afgewisseld met aanroepen van tools of functies en gestructureerde uitvoer. Het systeem evalueert resultaten, verfijnt zoekopdrachten, roept zo nodig aanvullende tools aan en herhaalt deze cyclus totdat een bevredigende oplossing is bereikt. Deze iteratieve 'maker-checker'-aanpak verbetert de juistheid, handelt onjuist gevormde zoekopdrachten af en zorgt voor resultaten van hoge kwaliteit.
 
-Het systeem beheert actief zijn redeneringsproces, herschrijft mislukte zoekopdrachten, kiest verschillende retrieval-methoden en integreert meerdere tools — zoals vectoraanzoeken in Azure AI Search, SQL-databases, of aangepaste API’s — voordat het antwoord wordt afgerond. De onderscheidende eigenschap van een agentic systeem is zijn vermogen om zijn redeneringsproces te bezitten. Traditionele RAG-implementaties vertrouwen op vooraf gedefinieerde paden, maar een agentic systeem bepaalt autonoom de volgorde van stappen op basis van de kwaliteit van de gevonden informatie.
+Het systeem beheert actief zijn eigen redeneerproces, herschrijft mislukte zoekopdrachten, kiest andere ophaalmethoden en integreert meerdere tools, zoals vectorzoekopdrachten in Azure AI Search, SQL-databases of aangepaste API's, voordat het zijn antwoord afrondt. Het onderscheidende kenmerk van een agentisch systeem is het vermogen om het eigen redeneerproces te beheren. Traditionele RAG-implementaties vertrouwen op vooraf gedefinieerde routes, maar een agentisch systeem bepaalt zelfstandig de volgorde van stappen op basis van de kwaliteit van de gevonden informatie.
 
-## Het definiëren van Agentic Retrieval-Augmented Generation (Agentic RAG)
+## Agentic Retrieval-Augmented Generation (Agentic RAG) definiëren
 
-Agentic Retrieval-Augmented Generation (Agentic RAG) is een opkomend paradigma in AI-ontwikkeling waarbij LLM's niet alleen informatie uit externe gegevensbronnen halen, maar ook autonoom hun volgende stappen plannen. In tegenstelling tot statische retrieval-then-read patronen of zorgvuldig gescripte promptsequenties, omvat Agentic RAG een lus van iteratieve oproepen naar de LLM, afgewisseld met tool- of functie-aanroepen en gestructureerde outputs. Bij elke stap evalueert het systeem de verkregen resultaten, beslist of het zijn zoekopdrachten moet verfijnen, roept extra tools aan indien nodig en zet dit proces voort totdat een bevredigende oplossing is bereikt.
+Agentic Retrieval-Augmented Generation (Agentic RAG) is een opkomend paradigma in AI-ontwikkeling waarbij LLM's niet alleen informatie uit externe gegevensbronnen ophalen, maar ook zelfstandig hun volgende stappen plannen. In tegenstelling tot statische patronen van eerst ophalen en dan lezen of zorgvuldig uitgeschreven promptreeksen, omvat Agentic RAG een lus met iteratieve aanroepen van de LLM, afgewisseld met aanroepen van tools of functies en gestructureerde uitvoer. Bij elke beurt evalueert het systeem de resultaten die het heeft verkregen, beslist het of de zoekopdrachten moeten worden verfijnd, roept het zo nodig aanvullende tools aan en herhaalt het deze cyclus totdat een bevredigende oplossing is bereikt.
 
-Deze iteratieve “maker-checker”-stijl is ontworpen om juistheid te verbeteren, malformed queries naar gestructureerde databases (bijv. NL2SQL) te verwerken en gebalanceerde, hoogwaardige resultaten te garanderen. In plaats van uitsluitend te vertrouwen op zorgvuldig ontworpen promptketens, beheert het systeem actief zijn redeneringsproces. Het kan zoekopdrachten herschrijven die mislukken, verschillende retrieval-methodes kiezen, en meerdere tools integreren — zoals vectoraanzoeken in Azure AI Search, SQL-databases of aangepaste API’s — voordat het antwoord wordt afgerond. Dit maakt het gebruik van overmatig complexe orkestratiekaders overbodig. In plaats daarvan kan een relatief eenvoudige lus van “LLM-oproep → toolgebruik → LLM-oproep → …” geavanceerde en goed onderbouwde outputs opleveren.
+Deze iteratieve 'maker-checker'-werkwijze is bedoeld om de juistheid te verbeteren, onjuist gevormde zoekopdrachten naar gestructureerde databases (bijv. NL2SQL) af te handelen en evenwichtige resultaten van hoge kwaliteit te garanderen. In plaats van uitsluitend te vertrouwen op zorgvuldig ontworpen promptketens, beheert het systeem actief zijn eigen redeneerproces. Het kan mislukte zoekopdrachten herschrijven, andere ophaalmethoden kiezen en meerdere tools integreren, zoals vectorzoekopdrachten in Azure AI Search, SQL-databases of aangepaste API's, voordat het zijn antwoord afrondt. Hierdoor zijn overmatig complexe orkestratiekaders niet nodig. In plaats daarvan kan een relatief eenvoudige lus van 'LLM-aanroep → toolgebruik → LLM-aanroep → …' geavanceerde, goed onderbouwde uitvoer opleveren.
 
-![Agentic RAG Core Loop](../../../translated_images/nl/agentic-rag-core-loop.c8f4b85c26920f71.webp)
+![Kernlus van Agentic RAG](../../../translated_images/nl/agentic-rag-core-loop.c8f4b85c26920f71.webp)
 
-## Het Redeneringsproces Bezitten
+## Het redeneerproces beheren
 
-De onderscheidende kwaliteit die een systeem “agentic” maakt, is het vermogen om zijn redeneringsproces te bezitten. Traditionele RAG-implementaties zijn vaak afhankelijk van mensen die een pad voor het model vooraf definiëren: een chain-of-thought die beschrijft wat opgehaald moet worden en wanneer.
-Maar wanneer een systeem echt agentic is, beslist het intern hoe het het probleem benadert. Het volgt niet slechts een script; het bepaalt autonoom de volgorde van stappen op basis van de kwaliteit van de gevonden informatie.
-Bijvoorbeeld, als het wordt gevraagd een productlanceringsstrategie op te stellen, vertrouwt het niet alleen op een prompt die de hele onderzoeks- en besluitvormingsworkflow uitspelt. In plaats daarvan beslist het agentic model zelfstandig om:
+Het onderscheidende kenmerk dat een systeem 'agentisch' maakt, is het vermogen om zijn eigen redeneerproces te beheren. Traditionele RAG-implementaties zijn vaak afhankelijk van mensen die vooraf een route voor het model vastleggen: een redeneerketen die beschrijft wat er moet worden opgehaald en wanneer.
+Maar wanneer een systeem echt agentisch is, beslist het intern hoe het het probleem aanpakt. Het voert niet zomaar een script uit; het bepaalt zelfstandig de volgorde van stappen op basis van de kwaliteit van de gevonden informatie.
+Als het bijvoorbeeld wordt gevraagd om een productlanceringsstrategie te maken, vertrouwt het niet alleen op een prompt waarin de volledige onderzoeks- en besluitvormingsworkflow staat beschreven. In plaats daarvan besluit het agentische model zelfstandig om:
 
-1. Recente markttrendrapporten op te halen met Bing Web Grounding
-2. Relevante concurrentgegevens te identificeren met Azure AI Search.
-3. Historische interne verkoopstatistieken te correleren met Azure SQL Database.
-4. De bevindingen samen te vatten in een samenhangende strategie gecoördineerd via Azure OpenAI Service.
-5. De strategie te evalueren op hiaten of inconsistenties, en indien nodig een nieuwe ronde van informatie-ophaling te starten.
-Al deze stappen — het verfijnen van zoekopdrachten, het kiezen van bronnen, itereren totdat het “tevreden” is met het antwoord — worden door het model besloten, niet vooraf door een mens gescripte.
+1. Actuele rapporten over markttrends op te halen met Bing Web Grounding
+2. Relevante gegevens over concurrenten te identificeren met Azure AI Search.
+3.	Interne historische verkoopcijfers te correleren met Azure SQL Database.
+4. De bevindingen samen te brengen in een samenhangende strategie, georkestreerd via Azure OpenAI Service.
+5.	De strategie op hiaten of inconsistenties te evalueren en zo nodig een nieuwe ophaalronde te starten.
+Al deze stappen—zoekopdrachten verfijnen, bronnen kiezen en doorgaan totdat het model tevreden is met het antwoord—worden door het model bepaald en niet vooraf door een mens uitgeschreven.
 
-## Iteratieve Lussen, Toolintegratie en Geheugen
+## Iteratieve lussen, toolintegratie en geheugen
 
-![Tool Integration Architecture](../../../translated_images/nl/tool-integration.0f569710b5c17c10.webp)
+![Architectuur voor toolintegratie](../../../translated_images/nl/tool-integration.0f569710b5c17c10.webp)
 
-Een agentic systeem vertrouwt op een gelust interactiepatroon:
+Een agentisch systeem steunt op een interactiepatroon met lussen:
 
-- **Initiële Oproep:** Het doel van de gebruiker (ook wel gebruikersprompt genoemd) wordt gepresenteerd aan de LLM.
-- **Toolaanroep:** Als het model ontbrekende informatie of onduidelijke instructies detecteert, selecteert het een tool of retrieval-methode — zoals een vectordatabasequery (bijv. Azure AI Search Hybrid search over privédata) of een gestructureerde SQL-aanroep — om meer context te verzamelen.
-- **Beoordeling & Verfijning:** Na het bestuderen van de geretourneerde data beslist het model of de informatie voldoende is. Zo niet, dan verfijnt het de zoekopdracht, probeert een andere tool of past zijn aanpak aan.
-- **Herhalen tot Tevreden:** Deze cyclus gaat door totdat het model bepaalt dat het genoeg helderheid en bewijs heeft om een definitief, weloverwogen antwoord te geven.
-- **Geheugen & Staat:** Omdat het systeem staat en geheugen over de stappen heen onderhoudt, kan het eerdere pogingen en uitkomsten herinneren, waardoor het repetitieve lussen vermijdt en betere beslissingen neemt tijdens het proces.
+- **Eerste aanroep:** Het doel van de gebruiker (ook wel de gebruikersprompt) wordt aan de LLM voorgelegd.
+- **Toolaanroep:** Als het model ontbrekende informatie of dubbelzinnige instructies vaststelt, kiest het een tool of ophaalmethode—zoals een query op een vectordatabase (bijv. Azure AI Search Hybrid Search op privégegevens) of een gestructureerde SQL-aanroep—om meer context te verzamelen.
+- **Beoordeling en verfijning:** Nadat de geretourneerde gegevens zijn beoordeeld, beslist het model of de informatie volstaat. Zo niet, dan verfijnt het de query, probeert het een andere tool of past het zijn aanpak aan.
+- **Herhalen totdat het model tevreden is:** Deze cyclus gaat door totdat het model vaststelt dat het voldoende duidelijkheid en bewijs heeft om een definitief, goed onderbouwd antwoord te geven.
+- **Geheugen en status:** Doordat het systeem de status en het geheugen gedurende alle stappen bijhoudt, kan het eerdere pogingen en hun uitkomsten in herinnering brengen. Zo voorkomt het herhalende lussen en neemt het tijdens het proces beter onderbouwde beslissingen.
 
-In de loop van de tijd creëert dit een gevoel van evoluerend begrip, waarmee het model complexe, meerstaps taken kan navigeren zonder dat een mens constant hoeft in te grijpen of de prompt hoeft te herschikken.
+Na verloop van tijd ontstaat zo een gevoel van voortschrijdend begrip, waardoor het model complexe taken met meerdere stappen kan uitvoeren zonder dat een mens voortdurend hoeft in te grijpen of de prompt hoeft aan te passen.
 
-## Omgaan met Faalmodi en Zelfcorrectie
+## Faalmodi afhandelen en zelfcorrectie
 
-De autonomie van Agentic RAG omvat ook robuuste zelfcorrectiemechanismen. Wanneer het systeem vastloopt — bijvoorbeeld door het ophalen van irrelevante documenten of het tegenkomen van malformed queries — kan het:
+De autonomie van Agentic RAG omvat ook robuuste mechanismen voor zelfcorrectie. Wanneer het systeem vastloopt—bijvoorbeeld doordat het irrelevante documenten ophaalt of onjuist gevormde zoekopdrachten tegenkomt—kan het:
 
-- **Itereren en Opnieuw Opvragen:** In plaats van laagwaardige reacties te geven, probeert het model nieuwe zoekstrategieën, herschrijft databasequery’s of bekijkt alternatieve datasets.
-- **Diagnostische Tools Gebruiken:** Het systeem kan extra functies aanroepen die helpen bij het debuggen van zijn redeneringsstappen of het bevestigen van de juistheid van opgehaalde data. Tools zoals Azure AI Tracing zijn belangrijk voor robuuste observeerbaarheid en monitoring.
-- **Terugvallen op Menselijke Toezicht:** Voor scenario’s met hoge impact of herhaald falen kan het model onzekerheid signaleren en om menselijke begeleiding vragen. Zodra de mens correctieve feedback geeft, kan het model deze les meenemen voor de toekomst.
+- **Herhalen en opnieuw zoeken:** In plaats van antwoorden met weinig waarde te geven, probeert het model nieuwe zoekstrategieën, herschrijft het databasequery's of bekijkt het alternatieve gegevenssets.
+- **Diagnostische tools gebruiken:** Het systeem kan aanvullende functies aanroepen die zijn ontworpen om het te helpen bij het opsporen van fouten in zijn redeneerstappen of bij het bevestigen van de juistheid van opgehaalde gegevens. Tools zoals Azure AI Tracing zijn belangrijk voor robuuste waarneembaarheid en monitoring.
+- **Terugvallen op menselijk toezicht:** In scenario's met grote gevolgen of herhaalde fouten kan het model onzekerheid signaleren en om menselijke begeleiding vragen. Zodra de mens corrigerende feedback geeft, kan het model die les voortaan toepassen.
 
-Deze iteratieve en dynamische aanpak maakt het mogelijk dat het model continu verbetert, zodat het niet slechts een eenmalig systeem is, maar een dat leert van zijn fouten binnen een sessie.
+Dankzij deze iteratieve en dynamische aanpak kan het model zich voortdurend verbeteren. Zo is het niet slechts een systeem dat één keer een antwoord geeft, maar een systeem dat leert van zijn misstappen tijdens een sessie.
 
-![Self Correction Mechanism](../../../translated_images/nl/self-correction.da87f3783b7f174b.webp)
+![Zelfcorrectiemechanisme](../../../translated_images/nl/self-correction.da87f3783b7f174b.webp)
 
-## Grenzen van Agentie
+## Grenzen van autonomie
 
-Ondanks zijn autonomie binnen een taak is Agentic RAG niet vergelijkbaar met Artificial General Intelligence. Zijn “agentic” capaciteiten zijn beperkt tot de tools, datapunten en beleidslijnen die door menselijke ontwikkelaars worden geleverd. Het kan zijn eigen tools niet uitvinden of buiten de domeingrenzen treden die zijn gesteld. In plaats daarvan blinkt het uit in het dynamisch orkestreren van de beschikbare middelen.
-Belangrijke verschillen met meer geavanceerde AI-vormen zijn:
+Ondanks zijn autonomie binnen een taak is Agentic RAG niet te vergelijken met kunstmatige algemene intelligentie. De 'agentische' mogelijkheden zijn beperkt tot de tools, gegevensbronnen en beleidsregels die menselijke ontwikkelaars aanbieden. Het systeem kan geen eigen tools bedenken en kan de vastgestelde domeingrenzen niet overschrijden. Het blinkt juist uit in het dynamisch orkestreren van de beschikbare middelen.
+Belangrijke verschillen met geavanceerdere vormen van AI zijn:
 
-1. **Domeinspecifieke Autonomie:** Agentic RAG-systemen richten zich op het behalen van door gebruikers gedefinieerde doelen binnen een bekend domein, waarbij strategieën als herschrijven van zoekopdrachten of toolselectie worden gebruikt om resultaten te verbeteren.
-2. **Infrastructuur-afhankelijk:** De capaciteiten van het systeem zijn afhankelijk van de tools en data die door ontwikkelaars zijn geïntegreerd. Het kan deze grenzen niet overschrijden zonder menselijke tussenkomst.
-3. **Respect voor Richtlijnen:** Ethische richtlijnen, compliance-regels en bedrijfsbeleid blijven zeer belangrijk. De vrijheid van de agent is altijd beperkt door veiligheidsmaatregelen en toezichtmechanismen (hopelijk?).
+1. **Domeinspecifieke autonomie:** Agentic RAG-systemen richten zich op het behalen van door de gebruiker gedefinieerde doelen binnen een bekend domein. Ze gebruiken strategieën zoals het herschrijven van zoekopdrachten of het selecteren van tools om resultaten te verbeteren.
+2. **Afhankelijk van infrastructuur:** De mogelijkheden van het systeem zijn afhankelijk van de tools en gegevens die ontwikkelaars integreren. Zonder menselijke tussenkomst kan het deze grenzen niet overschrijden.
+3. **Vangrails respecteren:** Ethische richtlijnen, nalevingsregels en bedrijfsbeleid blijven zeer belangrijk. De vrijheid van de agent wordt altijd begrensd door veiligheidsmaatregelen en toezichtmechanismen (hopelijk?)
 
-## Praktische Toepassingen en Waarde
+## Praktische toepassingen en waarde
 
 Agentic RAG blinkt uit in scenario's die iteratieve verfijning en precisie vereisen:
 
-1. **Omgevingen Waar Juistheid Vooropstaat:** Bij compliance-controles, regelgevingsanalyses of juridisch onderzoek kan het agentic model feiten herhaaldelijk verifiëren, meerdere bronnen raadplegen en zoekopdrachten herschrijven totdat het een grondig gecontroleerd antwoord geeft.
-2. **Complexe Database-Interactie:** Bij gestructureerde data waar zoekopdrachten vaak falen of aanpassing behoeven, kan het systeem autonoom zijn zoekopdrachten verfijnen met Azure SQL of Microsoft Fabric OneLake, en zo zorgen dat het eindresultaat aansluit bij de intentie van de gebruiker.
-3. **Uitgebreide Workflows:** Langere sessies kunnen evolueren naarmate nieuwe informatie beschikbaar komt. Agentic RAG kan continu nieuwe data opnemen en strategieën aanpassen naarmate het meer leert over het probleemgebied.
+1. **Omgevingen waarin juistheid vooropstaat:** Bij nalevingscontroles, regelgevingsanalyses of juridisch onderzoek kan het agentische model feiten herhaaldelijk verifiëren, meerdere bronnen raadplegen en zoekopdrachten herschrijven totdat het een grondig gecontroleerd antwoord oplevert.
+2. **Complexe database-interacties:** Bij het werken met gestructureerde gegevens, waarbij query's vaak mislukken of moeten worden aangepast, kan het systeem de query's zelfstandig verfijnen met Azure SQL of Microsoft Fabric OneLake. Zo zorgt het ervoor dat de uiteindelijke gegevensophaling overeenkomt met de bedoeling van de gebruiker.
+3. **Uitgebreide workflows:** Langdurige sessies kunnen zich ontwikkelen wanneer nieuwe informatie beschikbaar komt. Agentic RAG kan voortdurend nieuwe gegevens verwerken en strategieën aanpassen naarmate het meer leert over het probleemgebied.
 
-## Bestuur, Transparantie en Vertrouwen
+## Governance, transparantie en vertrouwen
 
-Naarmate deze systemen autonomer worden in hun redenering, zijn bestuur en transparantie cruciaal:
+Naarmate deze systemen zelfstandiger worden in hun redeneerproces, zijn governance en transparantie cruciaal:
 
-- **Uitlegbaar Redeneren:** Het model kan een audit trail bieden van de zoekopdrachten die het uitvoerde, de geraadpleegde bronnen en de redeneringsstappen die het nam om tot zijn conclusie te komen. Tools zoals Azure AI Content Safety en Azure AI Tracing / GenAIOps kunnen helpen de transparantie te waarborgen en risico’s te beperken.
-- **Biasbeheersing en Gebalanceerde Retrieval:** Ontwikkelaars kunnen retrievalstrategieën afstemmen om te zorgen dat evenwichtige, representatieve databronnen worden meegenomen en outputs regelmatig auditen om bias of scheve patronen te detecteren, bijvoorbeeld met aangepaste modellen voor geavanceerde datawetenschappelijke organisaties met Azure Machine Learning.
-- **Menselijke Toezicht en Compliance:** Voor gevoelige taken blijft menselijke review essentieel. Agentic RAG vervangt menselijk oordeel in belangrijke beslissingen niet — het versterkt dit door beter gecontroleerde opties te leveren.
+- **Verklaarbaar redeneren:** Het model kan een controlespoor bieden van de zoekopdrachten die het heeft uitgevoerd, de bronnen die het heeft geraadpleegd en de redeneerstappen die het heeft gezet om tot zijn conclusie te komen. Tools zoals Azure AI Content Safety en Azure AI Tracing / GenAIOps kunnen helpen de transparantie te behouden en risico's te beperken.
+- **Beheersing van vooroordelen en evenwichtige gegevensophaling:** Ontwikkelaars kunnen ophaalstrategieën afstemmen zodat evenwichtige, representatieve gegevensbronnen worden meegenomen. Ze kunnen uitvoer ook regelmatig controleren op vooroordelen of vertekende patronen met behulp van aangepaste modellen voor geavanceerde datawetenschapsorganisaties die Azure Machine Learning gebruiken.
+- **Menselijk toezicht en naleving:** Bij gevoelige taken blijft menselijke beoordeling essentieel. Agentic RAG vervangt het menselijke oordeel niet bij beslissingen met grote gevolgen, maar versterkt het door grondiger gecontroleerde opties aan te bieden.
 
-Het hebben van tools die een duidelijke registratie van acties bieden is essentieel. Zonder deze is het debuggen van een meerstapsproces erg lastig. Zie het volgende voorbeeld van Literal AI (bedrijf achter Chainlit) voor een Agent-run:
+Tools die een duidelijk overzicht van acties bieden, zijn essentieel. Zonder deze tools kan het heel moeilijk zijn om fouten in een proces met meerdere stappen op te sporen. Bekijk het volgende voorbeeld van Literal AI (het bedrijf achter Chainlit) van een agentuitvoering:
 
-![AgentRunExample](../../../translated_images/nl/AgentRunExample.471a94bc40cbdc0c.webp)
+![Voorbeeld van een agentuitvoering](../../../translated_images/nl/AgentRunExample.471a94bc40cbdc0c.webp)
 
 ## Conclusie
 
-Agentic RAG vertegenwoordigt een natuurlijke evolutie in hoe AI-systemen omgaan met complexe, data-intensieve taken. Door een gelust interactiepatroon te adopteren, autonoom tools te selecteren en zoekopdrachten te verfijnen tot een hoogwaardig resultaat is bereikt, gaat het systeem verder dan statisch promptvolgen naar een adaptievere, contextbewuste besluitvormer. Hoewel het nog steeds beperkt is door door mensen gedefinieerde infrastructuren en ethische richtlijnen, maken deze agentic capaciteiten rijkere, dynamischere en uiteindelijk nuttigere AI-interacties mogelijk voor zowel bedrijven als eindgebruikers.
+Agentic RAG is een natuurlijke evolutie in de manier waarop AI-systemen complexe, data-intensieve taken uitvoeren. Door een interactiepatroon met lussen te hanteren, zelfstandig tools te selecteren en zoekopdrachten te verfijnen totdat een resultaat van hoge kwaliteit is bereikt, gaat het systeem verder dan het statisch volgen van prompts en wordt het een adaptievere, contextbewuste besluitvormer. Hoewel deze agentische mogelijkheden nog steeds begrensd zijn door door mensen gedefinieerde infrastructuur en ethische richtlijnen, maken ze rijkere, dynamischere en uiteindelijk nuttigere AI-interacties mogelijk voor zowel bedrijven als eindgebruikers.
 
-### Nog meer vragen over Agentic RAG?
+### Meer vragen over Agentic RAG?
 
-Word lid van de [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) om andere studenten te ontmoeten, kantoortuinen bij te wonen en je AI Agents-vragen beantwoord te krijgen.
+Word lid van de [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) om andere cursisten te ontmoeten, deel te nemen aan spreekuren en antwoord te krijgen op je vragen over AI-agents.
 
 ## Aanvullende bronnen
-- <a href="https://learn.microsoft.com/training/modules/use-own-data-azure-openai" target="_blank">Implementeer Retrieval Augmented Generation (RAG) met Azure OpenAI Service: Leer hoe u uw eigen gegevens kunt gebruiken met de Azure OpenAI Service. Deze Microsoft Learn-module biedt een uitgebreide gids voor het implementeren van RAG</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/concepts/evaluation-approach-gen-ai" target="_blank">Evaluatie van generatieve AI-toepassingen met Microsoft Foundry: Dit artikel behandelt de evaluatie en vergelijking van modellen op openbaar beschikbare datasets, inclusief Agentic AI-toepassingen en RAG-architecturen</a>
+
+- <a href="https://learn.microsoft.com/training/modules/use-own-data-azure-openai" target="_blank">Retrieval Augmented Generation (RAG) implementeren met Azure OpenAI Service: Leer hoe je je eigen gegevens kunt gebruiken met Azure OpenAI Service. Deze Microsoft Learn-module biedt een uitgebreide handleiding voor de implementatie van RAG</a>
+- <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Evaluatie en waarneembaarheid in Microsoft Foundry</a>
 - <a href="https://weaviate.io/blog/what-is-agentic-rag" target="_blank">Wat is Agentic RAG | Weaviate</a>
-- <a href="https://ragaboutit.com/agentic-rag-a-complete-guide-to-agent-based-retrieval-augmented-generation/" target="_blank">Agentic RAG: Een complete gids voor agent-gebaseerde Retrieval Augmented Generation – Nieuws van generatie RAG</a>
-- <a href="https://huggingface.co/learn/cookbook/agent_rag" target="_blank">Agentic RAG: versnel je RAG met query-herstelformulering en zelf-query! Hugging Face Open-Source AI Cookbook</a>
-- <a href="https://youtu.be/aQ4yQXeB1Ss?si=2HUqBzHoeB5tR04U" target="_blank">Agentic lagen toevoegen aan RAG</a>
+- <a href="https://ragaboutit.com/agentic-rag-a-complete-guide-to-agent-based-retrieval-augmented-generation/" target="_blank">Agentic RAG: een complete handleiding voor retrieval augmented generation op basis van agents – Nieuws uit de wereld van generation RAG</a>
+- <a href="https://huggingface.co/learn/cookbook/agent_rag" target="_blank">Agentic RAG: geef je RAG een boost met queryherformulering en self-query! Hugging Face Open-Source AI Cookbook</a>
+- <a href="https://youtu.be/aQ4yQXeB1Ss?si=2HUqBzHoeB5tR04U" target="_blank">Agentische lagen toevoegen aan RAG</a>
 - <a href="https://www.youtube.com/watch?v=zeAyuLc_f3Q&t=244s" target="_blank">De toekomst van kennisassistenten: Jerry Liu</a>
-- <a href="https://www.youtube.com/watch?v=AOSjiXP1jmQ" target="_blank">Hoe bouw je agentic RAG-systemen</a>
-- <a href="https://ignite.microsoft.com/sessions/BRK102?source=sessions" target="_blank">Microsoft Foundry Agent Service gebruiken om je AI-agenten op te schalen</a>
+- <a href="https://www.youtube.com/watch?v=AOSjiXP1jmQ" target="_blank">Agentische RAG-systemen bouwen</a>
+- <a href="https://ignite.microsoft.com/sessions/BRK102?source=sessions" target="_blank">Microsoft Foundry Agent Service gebruiken om je AI-agents op te schalen</a>
 
-### Wetenschappelijke Artikelen
+### Wetenschappelijke artikelen
 
-- <a href="https://arxiv.org/abs/2303.17651" target="_blank">2303.17651 Self-Refine: Iteratieve verfijning met zelffeedback</a>
-- <a href="https://arxiv.org/abs/2303.11366" target="_blank">2303.11366 Reflexion: Taalagenten met verbaal versterkend leren</a>
-- <a href="https://arxiv.org/abs/2305.11738" target="_blank">2305.11738 CRITIC: Grote taalmodellen kunnen zichzelf corrigeren met tool-interactieve kritieken</a>
-- <a href="https://arxiv.org/abs/2501.09136" target="_blank">2501.09136 Agentic Retrieval-Augmented Generation: Een overzicht van Agentic RAG</a>
+- <a href="https://arxiv.org/abs/2303.17651" target="_blank">2303.17651 Self-Refine: iteratieve verfijning met zelffeedback</a>
+- <a href="https://arxiv.org/abs/2303.11366" target="_blank">2303.11366 Reflexion: taalagents met verbaal versterkend leren</a>
+- <a href="https://arxiv.org/abs/2305.11738" target="_blank">2305.11738 CRITIC: grote taalmodellen kunnen zichzelf corrigeren met tool-interactieve kritiek</a>
+- <a href="https://arxiv.org/abs/2501.09136" target="_blank">2501.09136 Agentic Retrieval-Augmented Generation: een overzicht van agentische RAG</a>
 
-## Vorige Les
+## Deze agent testen met een rooktest (optioneel)
 
-[Tool Use Design Pattern](../04-tool-use/README.md)
+Nadat je in [Les 16](../16-deploying-scalable-agents/README.md) hebt geleerd hoe je agents implementeert, kun je een rooktest uitvoeren voor `TravelRAGAgent` van deze les — om te controleren of de antwoorden verankerd blijven in de kennisbank — met [`tests/lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json). Zie [`tests/README.md`](../tests/README.md) voor instructies om dit uit te voeren.
 
-## Volgende Les
+## Vorige les
 
-[Betrouwbare AI-agenten bouwen](../06-building-trustworthy-agents/README.md)
+[Ontwerppatroon voor toolgebruik](../04-tool-use/README.md)
+
+## Volgende les
+
+[Betrouwbare AI-agents bouwen](../06-building-trustworthy-agents/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Disclaimer**:
-Dit document is vertaald met behulp van de AI-vertalingsdienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, verzoeken wij u ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onjuistheden kunnen bevatten. Het originele document in de oorspronkelijke taal dient als de gezaghebbende bron te worden beschouwd. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerd uitgelegde informatie die voortkomen uit het gebruik van deze vertaling.
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

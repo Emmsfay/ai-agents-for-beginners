@@ -1,125 +1,157 @@
-[![Introductie tot AI-agenten](../../../translated_images/nl/lesson-1-thumbnail.d21b2c34b32d35bb.webp)](https://youtu.be/3zgm60bXmQk?si=QA4CW2-cmul5kk3D)
+[![Introductie tot AI-agents](../../../translated_images/nl/lesson-1-thumbnail.d21b2c34b32d35bb.webp)](https://youtu.be/3zgm60bXmQk?si=QA4CW2-cmul5kk3D)
 
-> _(Klik op de afbeelding hierboven om de video van deze les te bekijken)_
+> _(Klik op de afbeelding hierboven om de video bij deze les te bekijken)_
 
+# Inleiding tot AI-agents en toepassingen van agents
 
-# Introductie tot AI-agenten en toepassingsgevallen voor agenten
+Welkom bij de cursus **AI-agents voor beginners**! Deze cursus biedt je de basiskennis — en werkende code — om vanaf nul te beginnen met het bouwen van AI-agents.
 
-Welkom bij de cursus "AI Agents for Beginners"! Deze cursus biedt fundamentele kennis en praktische voorbeelden voor het bouwen van AI-agenten.
+Kom hallo zeggen in de <a href="https://discord.gg/kzRShWzttr" target="_blank">Azure AI Discord-community</a> — die zit vol met cursisten en AI-bouwers die graag vragen beantwoorden.
 
-Sluit je aan bij de <a href="https://discord.gg/kzRShWzttr" target="_blank">Azure AI Discord-community</a> om andere leerlingen en AI-agentbouwers te ontmoeten en eventuele vragen over deze cursus te stellen.
+Voordat we beginnen met bouwen, zorgen we eerst dat we echt begrijpen wat een AI-agent *is* en wanneer het zinvol is er een te gebruiken.
 
-Om deze cursus te beginnen, starten we met een beter begrip van wat AI-agenten zijn en hoe we ze kunnen gebruiken in de toepassingen en workflows die we bouwen.
+---
 
-## Introductie
+## Inleiding
 
 Deze les behandelt:
 
-- Wat zijn AI-agenten en wat zijn de verschillende types agenten?
-- Voor welke toepassingsgevallen zijn AI-agenten het meest geschikt en hoe kunnen ze ons helpen?
-- Wat zijn enkele van de basisbouwstenen bij het ontwerpen van agentachtige oplossingen?
+- Wat AI-agents zijn en welke verschillende typen er bestaan
+- Voor welke soorten taken AI-agents het meest geschikt zijn
+- De belangrijkste bouwstenen die je gebruikt bij het ontwerpen van een agentische oplossing
 
 ## Leerdoelen
-Na het voltooien van deze les zou je in staat moeten zijn om:
 
-- AI-agentconcepten te begrijpen en hoe ze verschillen van andere AI-oplossingen.
-- AI-agenten zo efficiënt mogelijk toe te passen.
-- Agentachtige oplossingen productief te ontwerpen voor zowel gebruikers als klanten.
+Aan het einde van deze les kun je:
 
-## Het definiëren van AI-agenten en types AI-agenten
+- Uitleggen wat een AI-agent is en hoe die verschilt van een gewone AI-oplossing
+- Weten wanneer je een AI-agent kunt inzetten (en wanneer niet)
+- Een basisontwerp voor een agentische oplossing schetsen voor een probleem uit de praktijk
 
-### Wat zijn AI-agenten?
+---
 
-AI-agenten zijn **systemen** die **Grote taalmodellen (LLMs)** in staat stellen om **acties uit te voeren** door hun mogelijkheden uit te breiden door LLMs **toegang te geven tot hulpmiddelen** en **kennis**.
+## AI-agents definiëren en typen AI-agents
 
-Laten we deze definitie in kleinere onderdelen opsplitsen:
+### Wat zijn AI-agents?
 
-- **Systeem** - Het is belangrijk om agenten niet te zien als slechts één component, maar als een systeem van vele componenten. Op het basale niveau zijn de componenten van een AI-agent:
-  - **Omgeving** - De gedefinieerde ruimte waarbinnen de AI-agent opereert. Bijvoorbeeld, als we een reisboekings-AI-agent zouden hebben, kan de omgeving het reisboekingensysteem zijn dat de AI-agent gebruikt om taken te voltooien.
-  - **Sensoren** - Omgevingen hebben informatie en geven feedback. AI-agenten gebruiken sensoren om deze informatie over de huidige toestand van de omgeving te verzamelen en te interpreteren. In het voorbeeld van de reisboekingsagent kan het reisboekingensysteem informatie geven zoals hotelbeschikbaarheid of vluchtprijzen.
-  - **Actuatoren** - Zodra de AI-agent de huidige toestand van de omgeving heeft ontvangen, bepaalt de agent voor de huidige taak welke actie moet worden uitgevoerd om de omgeving te veranderen. Voor de reisboekingsagent kan dit bijvoorbeeld het boeken van een beschikbare kamer voor de gebruiker zijn.
+Zo kun je het eenvoudig bekijken:
 
-![Wat zijn AI-agenten?](../../../translated_images/nl/what-are-ai-agents.1ec8c4d548af601a.webp)
+> **AI-agents zijn systemen waarmee Large Language Models (LLM's) daadwerkelijk *dingen kunnen doen* — door ze hulpmiddelen en kennis te geven waarmee ze de wereld kunnen beïnvloeden, in plaats van alleen op prompts te reageren.**
 
-**Grote taalmodellen** - Het concept van agenten bestond al vóór de creatie van LLMs. Het voordeel van het bouwen van AI-agenten met LLMs is hun vermogen om menselijke taal en gegevens te interpreteren. Dit vermogen stelt LLMs in staat om omgevingsinformatie te interpreteren en een plan te definiëren om de omgeving te veranderen.
+Laten we dat eens nader bekijken:
 
-**Acties uitvoeren** - Buiten AI-agentensystemen zijn LLMs beperkt tot situaties waarin de actie het genereren van inhoud of informatie is op basis van de prompt van een gebruiker. Binnen AI-agentensystemen kunnen LLMs taken voltooien door het verzoek van de gebruiker te interpreteren en hulpmiddelen te gebruiken die beschikbaar zijn in hun omgeving.
+- **Systeem** — Een AI-agent is niet slechts één ding. Het is een verzameling onderdelen die samenwerken. In de kern heeft elke agent drie onderdelen:
+  - **Omgeving** — De ruimte waarin de agent werkt. Voor een reisboekingsagent is dit het boekingsplatform zelf.
+  - **Sensoren** — Hoe de agent de huidige toestand van zijn omgeving uitleest. Onze reisagent kan bijvoorbeeld de beschikbaarheid van hotels of vluchtprijzen controleren.
+  - **Actuatoren** — Hoe de agent actie onderneemt. De reisagent kan een kamer boeken, een bevestiging versturen of een reservering annuleren.
 
-**Toegang tot hulpmiddelen** - Tot welke hulpmiddelen het LLM toegang heeft, wordt bepaald door 1) de omgeving waarin het opereert en 2) de ontwikkelaar van de AI-agent. Voor ons reisagentvoorbeeld worden de hulpmiddelen van de agent beperkt door de bewerkingen die beschikbaar zijn in het boekingssysteem, en/of kan de ontwikkelaar de toegang van de agent tot hulpmiddelen beperken tot bijvoorbeeld alleen vluchten.
+![Wat zijn AI-agents?](../../../translated_images/nl/what-are-ai-agents.1ec8c4d548af601a.webp)
 
-**Geheugen + Kennis** - Geheugen kan kortetermijn zijn in de context van het gesprek tussen de gebruiker en de agent. Op de lange termijn, buiten de informatie die door de omgeving wordt verstrekt, kunnen AI-agenten ook kennis ophalen uit andere systemen, services, hulpmiddelen en zelfs andere agenten. In het reisagentvoorbeeld kan deze kennis informatie zijn over de reisvoorkeuren van de gebruiker die zich in een klantenbestand bevindt.
+- **Large Language Models** — Agents bestonden al voordat LLM's er waren, maar LLM's maken moderne agents zo krachtig. Ze kunnen natuurlijke taal begrijpen, redeneren over de context en een vaag verzoek van een gebruiker omzetten in een concreet actieplan.
 
-### De verschillende types agenten
+- **Acties uitvoeren** — Zonder een agentsysteem genereert een LLM alleen tekst. Binnen een agentsysteem kan de LLM daadwerkelijk stappen *uitvoeren* — een database doorzoeken, een API aanroepen, een bericht versturen.
 
-Nu we een algemene definitie van AI-agenten hebben, laten we enkele specifieke agenttypes bekijken en hoe ze zouden worden toegepast op een reisboekings-AI-agent.
+- **Toegang tot hulpmiddelen** — Welke hulpmiddelen de agent kan gebruiken, hangt af van (1) de omgeving waarin die actief is en (2) wat de ontwikkelaar ervoor beschikbaar heeft gemaakt. Een reisagent kan misschien vluchten zoeken, maar geen klantgegevens bewerken — het hangt allemaal af van wat je aansluit.
 
-| **Agent Type**                | **Description**                                                                                                                       | **Example**                                                                                                                                                                                                                   |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Eenvoudige reflexagenten**      | Voeren onmiddellijke acties uit op basis van vooraf gedefinieerde regels.                                                                                  | Reisagent interpreteert de context van de e-mail en stuurt reisklachten door naar de klantenservice.                                                                                                                          |
-| **Modelgebaseerde reflexagenten** | Voeren acties uit op basis van een model van de wereld en veranderingen in dat model.                                                              | Reisagent geeft prioriteit aan routes met significante prijswijzigingen op basis van toegang tot historische prijsgegevens.                                                                                                             |
-| **Doelgerichte agenten**         | Maken plannen om specifieke doelen te bereiken door het doel te interpreteren en acties te bepalen om het te bereiken.                                  | Reisagent boekt een reis door de benodigde reisarrangementen te bepalen (auto, openbaar vervoer, vluchten) van de huidige locatie naar de bestemming.                                                                                |
-| **Nut-gebaseerde agenten**      | Houden rekening met voorkeuren en wegen afwegingen numeriek om te bepalen hoe doelen te bereiken.                                               | Reisagent maximaliseert nut door gebruiksgemak versus kosten af te wegen bij het boeken van reizen.                                                                                                                                          |
-| **Leeragenten**           | Verbeteren in de loop van de tijd door te reageren op feedback en acties dienovereenkomstig aan te passen.                                                        | Reisagent verbetert door klantfeedback van enquêtes na de reis te gebruiken om aanpassingen te maken voor toekomstige boekingen.                                                                                                               |
-| **Hiërarchische agenten**       | Bestaan uit meerdere agenten in een gelaagd systeem, waarbij agenten op hoger niveau taken opdelen in subtaken die lagere agenten voltooien. | Reisagent annuleert een reis door de taak op te delen in subtaken (bijvoorbeeld het annuleren van specifieke boekingen) en lagere agenten deze subtaken te laten voltooien en terugrapporteren aan de agent op hoger niveau.                                     |
-| **Multi-agentensystemen (MAS)** | Agenten voltooien taken onafhankelijk, hetzij coöperatief hetzij competitief.                                                           | Coöperatief: Meerdere agenten boeken specifieke reisdiensten zoals hotels, vluchten en entertainment. Competitief: Meerdere agenten beheren en concurreren over een gedeelde hotelboekingskalender om klanten in het hotel te boeken. |
+- **Geheugen + kennis** — Agents kunnen een kortetermijngeheugen hebben (het huidige gesprek) en een langetermijngeheugen (een klantendatabase, eerdere interacties). De reisagent kan bijvoorbeeld "onthouden" dat je de voorkeur geeft aan een stoel bij het raam.
 
-## Wanneer AI-agenten gebruiken
+---
 
-In het eerdere gedeelte hebben we het reisagent-gebruiksscenario gebruikt om uit te leggen hoe de verschillende types agenten kunnen worden gebruikt in verschillende scenario's van reisboekingen. We zullen deze toepassing blijven gebruiken in de hele cursus.
+### De verschillende typen AI-agents
 
-Laten we kijken naar de soorten toepassingsgevallen waarvoor AI-agenten het meest geschikt zijn:
+Niet alle agents zijn hetzelfde gebouwd. Hier volgt een overzicht van de belangrijkste typen, met een reisboekingsagent als doorlopend voorbeeld:
 
-![Wanneer AI-agenten gebruiken?](../../../translated_images/nl/when-to-use-ai-agents.54becb3bed74a479.webp)
+| **Agenttype** | **Wat de agent doet** | **Voorbeeld van een reisagent** |
+|---|---|---|
+| **Eenvoudige reflexagents** | Volgen hardgecodeerde regels — geen geheugen, geen planning. | Ziet een klachtenmail → stuurt deze door naar de klantenservice. Dat is alles. |
+| **Modelgebaseerde reflexagents** | Houden een intern model van de wereld bij en werken dit bij als er dingen veranderen. | Houdt historische vluchtprijzen bij en markeert routes die plotseling duur zijn. |
+| **Doelgerichte agents** | Hebben een doel voor ogen en bepalen stap voor stap hoe ze dat kunnen bereiken. | Boekt een volledige reis (vluchten, auto, hotel) vanaf je huidige locatie naar je bestemming. |
+| **Op nut gebaseerde agents** | Vinden niet zomaar *een* oplossing — ze vinden de *beste* oplossing door afwegingen te maken. | Weegt kosten af tegen gemak om de reis te vinden die het beste aansluit bij je voorkeuren. |
+| **Lerende agents** | Worden na verloop van tijd beter door van feedback te leren. | Past toekomstige boekingsaanbevelingen aan op basis van resultaten van enquêtes na de reis. |
+| **Hiërarchische agents** | Een agent op hoog niveau verdeelt werk in subtaken en delegeert die aan agents op een lager niveau. | Een verzoek om een "reis te annuleren" wordt opgesplitst in: vlucht annuleren, hotel annuleren, huurauto annuleren — elk afgehandeld door een subagent. |
+| **Multi-agentsystemen (MAS)** | Meerdere onafhankelijke agents die samenwerken (of met elkaar concurreren). | Samenwerkend: afzonderlijke agents regelen hotels, vluchten en entertainment. Concurrerend: meerdere agents concurreren om hotelkamers tegen de beste prijs te vullen. |
 
+Microsoft-platforms delen agents ook in op basis van wie de orkestratie uitvoert — de logica die bepaalt welke stap hierna wordt uitgevoerd. Deze platformkeuzes staan los van de hierboven beschreven gedragstypen: je reisassistent kan de orkestratie van Microsoft gebruiken of je eigen code. Vergelijk de opties in [Microsoft-agenttypen in één oogopslag in les 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
 
-- **Open-eindproblemen** - het LLM toestaan om de benodigde stappen te bepalen om een taak te voltooien omdat dit niet altijd in een workflow kan worden vastgelegd.
-- **Meerstapsprocessen** - taken die een niveau van complexiteit vereisen waarbij de AI-agent hulpmiddelen of informatie over meerdere beurten moet gebruiken in plaats van eenmalige ophalen.  
-- **Verbetering in de loop van de tijd** - taken waarbij de agent in de loop van de tijd kan verbeteren door feedback te ontvangen van zijn omgeving of gebruikers om een betere bruikbaarheid te bieden.
+---
 
-We behandelen meer overwegingen bij het gebruik van AI-agenten in de les Vertrouwbare AI-agenten bouwen.
+## Wanneer gebruik je AI-agents?
 
-## Basisprincipes van agentachtige oplossingen
+Het feit dat je een AI-agent *kunt* gebruiken, betekent niet dat je dat altijd *moet* doen. Dit zijn de situaties waarin agents echt uitblinken:
+
+![Wanneer gebruik je AI-agents?](../../../translated_images/nl/when-to-use-ai-agents.54becb3bed74a479.webp)
+
+- **Open problemen** — Wanneer de stappen om een probleem op te lossen niet vooraf geprogrammeerd kunnen worden. Je hebt de LLM nodig om dynamisch de juiste aanpak te bepalen.
+- **Processen met meerdere stappen** — Taken waarvoor je in verschillende beurten hulpmiddelen moet gebruiken, en niet alleen iets eenmalig moet opzoeken of genereren.
+- **Verbetering in de loop van de tijd** — Wanneer je wilt dat het systeem slimmer wordt op basis van gebruikersfeedback of signalen uit de omgeving.
+
+We gaan later in de cursus dieper in op wanneer je AI-agents wel (en *niet*) moet gebruiken, in de les **Betrouwbare AI-agents bouwen**.
+
+---
+
+## Basisprincipes van agentische oplossingen
 
 ### Agentontwikkeling
 
-De eerste stap bij het ontwerpen van een AI-agentensysteem is het definiëren van de hulpmiddelen, acties en gedragingen. In deze cursus richten we ons op het gebruik van de **Azure AI Agent Service** om onze agenten te definiëren. Het biedt functies zoals:
+Het eerste wat je doet wanneer je een agent bouwt, is bepalen *wat die kan doen* — de hulpmiddelen, acties en gedragingen.
 
-- Selectie van Open modellen zoals OpenAI, Mistral en Llama
-- Gebruik van gelicentieerde gegevens via providers zoals Tripadvisor
-- Gebruik van gestandaardiseerde OpenAPI 3.0-hulpmiddelen
+In deze cursus gebruiken we de **Microsoft Foundry Agent Service** als ons belangrijkste platform. Het ondersteunt:
 
-### Agentachtige patronen
+- Modellen van aanbieders zoals OpenAI, Mistral en Meta (Llama)
+- Gelicentieerde gegevens van aanbieders zoals Tripadvisor
+- Gestandaardiseerde OpenAPI 3.0-hulpmiddeldefinities
 
-Communicatie met LLMs verloopt via prompts. Gezien de semi-autonome aard van AI-agenten is het niet altijd mogelijk of nodig om het LLM handmatig opnieuw te prompten na een verandering in de omgeving. We gebruiken **agentachtige patronen** die ons in staat stellen het LLM over meerdere stappen op een meer schaalbare manier te prompten.
+### Agentische patronen
 
-Deze cursus is verdeeld in enkele van de momenteel populaire agentachtige patronen.
+Je communiceert met LLM's via prompts. Bij agents kun je niet altijd elke prompt handmatig opstellen — de agent moet in meerdere stappen actie kunnen ondernemen. Daar komen **agentische patronen** van pas. Het zijn herbruikbare strategieën voor het aansturen van prompts en het orkestreren van LLM's op een beter schaalbare en betrouwbaardere manier.
 
-### Agentachtige frameworks
+Deze cursus is opgebouwd rond de meest voorkomende en nuttige agentische patronen.
 
-Agentachtige frameworks stellen ontwikkelaars in staat agentachtige patronen via code te implementeren. Deze frameworks bieden sjablonen, plugins en hulpmiddelen voor betere samenwerking tussen agenten. Deze voordelen bieden mogelijkheden voor betere observeerbaarheid en probleemoplossing van AI-agentensystemen.
+### Agentische frameworks
 
-In deze cursus zullen we het Microsoft Agent Framework (MAF) verkennen voor het bouwen van productieklare AI-agenten.
+Agentische frameworks bieden ontwikkelaars kant-en-klare sjablonen, hulpmiddelen en infrastructuur om agents te bouwen. Ze maken het eenvoudiger om:
 
-## Voorbeeldcodes
+- Hulpmiddelen en mogelijkheden aan te sluiten
+- Te zien wat de agent doet (en fouten op te sporen als er iets misgaat)
+- Samen te werken met meerdere agents
 
-- Python: [Agent Framework](./code_samples/01-python-agent-framework.ipynb)
-- .NET: [Agent Framework](./code_samples/01-dotnet-agent-framework.md)
+In deze cursus richten we ons op het **Microsoft Agent Framework (MAF)** om agents te bouwen die klaar zijn voor productie.
 
-## Nog meer vragen over AI-agenten?
+---
 
-Sluit je aan bij de [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) om andere leerlingen te ontmoeten, deel te nemen aan spreekuren en je vragen over AI-agenten beantwoord te krijgen.
+## Codevoorbeelden
+
+Voordat je het Python-notebook uitvoert, voltooi je de [cursusinstellingen en aanmeldingscontroles](../00-course-setup/README.md#verify-your-setup). Een persoonlijk Microsoft-account met toegang tot het Foundry-project is voldoende.
+
+- 🐍 Python: [Agent Framework](./code_samples/01-python-agent-framework.ipynb)
+- 🔷 .NET: [Agent Framework](./code_samples/01-dotnet-agent-framework.md)
+
+---
+
+## Vragen?
+
+Word lid van de [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) om contact te leggen met andere cursisten, deel te nemen aan inloopspreekuren en je vragen over AI-agents door de community te laten beantwoorden.
+
+
+---
+
+## Deze agent testen (optioneel)
+
+Zodra je in [les 16](../16-deploying-scalable-agents/README.md) hebt geleerd hoe je agents implementeert, kun je na de implementatie snel een gezondheidscontrole uitvoeren voor `TravelAgent` van deze les, met de kant-en-klare catalogus [`tests/lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json). Zie [`tests/README.md`](../tests/README.md) voor uitleg over hoe je dit uitvoert.
+
+---
 
 ## Vorige les
 
-[Course Setup](../00-course-setup/README.md)
+[Cursus instellen](../00-course-setup/README.md)
 
 ## Volgende les
 
-[Exploring Agentic Frameworks](../02-explore-agentic-frameworks/README.md)
+[Agentische frameworks verkennen](../02-explore-agentic-frameworks/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Disclaimer:
-Dit document is vertaald met behulp van de AI-vertalingsdienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we naar nauwkeurigheid streven, houd er rekening mee dat automatische vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het oorspronkelijke document in de oorspronkelijke taal moet als de gezaghebbende bron worden beschouwd. Voor cruciale informatie wordt een professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,38 +1,38 @@
-# 🌍 AI Cestovný Agent s Microsoft Agent Framework (.NET)
+# 🌍 Cestovný agent s AI a Microsoft Agent Framework (.NET)
 
-## 📋 Prehľad Scenára
+## 📋 Prehľad scenára
 
-Tento príklad ukazuje, ako vytvoriť inteligentného agenta na plánovanie ciest pomocou Microsoft Agent Framework pre .NET. Agent dokáže automaticky generovať personalizované itineráre na jednodňové výlety do náhodných destinácií po celom svete.
+Tento príklad ukazuje, ako vytvoriť inteligentného agenta na plánovanie ciest pomocou Microsoft Agent Framework pre .NET. Agent dokáže automaticky generovať personalizované itineráre jednodňových výletov do náhodne vybraných destinácií po celom svete.
 
-### Hlavné Schopnosti:
+### Kľúčové funkcie:
 
-- 🎲 **Náhodný Výber Destinácie**: Používa vlastný nástroj na výber dovolenkových miest
-- 🗺️ **Inteligentné Plánovanie Ciest**: Vytvára podrobné itineráre deň po dni
-- 🔄 **Streamovanie v Reálnom Čase**: Podporuje okamžité aj streamované odpovede
-- 🛠️ **Integrácia Vlastných Nástrojov**: Ukazuje, ako rozšíriť schopnosti agenta
+- 🎲 **Výber náhodnej destinácie**: Pomocou vlastného nástroja vyberá miesta na dovolenku
+- 🗺️ **Inteligentné plánovanie výletu**: Vytvára podrobné itineráre na každý deň
+- 🔄 **Streamovanie v reálnom čase**: Podporuje okamžité aj streamované odpovede
+- 🛠️ **Integrácia vlastných nástrojov**: Ukazuje, ako rozšíriť možnosti agenta
 
-## 🔧 Technická Architektúra
+## 🔧 Technická architektúra
 
-### Základné Technológie
+### Základné technológie
 
-- **Microsoft Agent Framework**: Najnovšia implementácia pre vývoj AI agentov v .NET
-- **Integrácia GitHub Models**: Používa inferenčnú službu AI modelov od GitHubu
-- **Kompatibilita s OpenAI API**: Využíva knižnice klientov OpenAI s vlastnými endpointmi
-- **Bezpečná Konfigurácia**: Správa API kľúčov na základe prostredia
+- **Microsoft Agent Framework**: Najnovšia implementácia pre .NET určená na vývoj agentov AI
+- **Microsoft Foundry (Responses API)**: Na odvodzovanie modelu používa Microsoft Foundry Responses API
+- **Azure Identity**: Zabezpečené prihlásenie cez `AzureCliCredential` (`az login`)
+- **Zabezpečená konfigurácia**: Správa koncových bodov na základe premenných prostredia
 
-### Kľúčové Komponenty
+### Kľúčové komponenty
 
-1. **AIAgent**: Hlavný orchestrátor agenta, ktorý spracováva tok konverzácie
-2. **Vlastné Nástroje**: Funkcia `GetRandomDestination()` dostupná pre agenta
-3. **Chat Klient**: Rozhranie pre konverzáciu podporované GitHub Models
-4. **Podpora Streamovania**: Schopnosť generovať odpovede v reálnom čase
+1. **AIAgent**: Hlavný koordinátor agenta, ktorý riadi priebeh konverzácie
+2. **Vlastné nástroje**: Agent má k dispozícii funkciu `GetRandomDestination()`
+3. **Klient Responses**: Rozhranie konverzácie založené na Microsoft Foundry Responses
+4. **Podpora streamovania**: Možnosti generovania odpovedí v reálnom čase
 
-### Vzor Integrácie
+### Vzor integrácie
 
 ```mermaid
 graph LR
     A[User Request] --> B[AI Agent]
-    B --> C[GitHub Models API]
+    B --> C[Microsoft Foundry (Responses API)]
     B --> D[GetRandomDestination Tool]
     C --> E[Travel Itinerary]
     D --> E
@@ -40,30 +40,35 @@ graph LR
 
 ## 🚀 Začíname
 
-### Predpoklady
+Agenti v tejto ukážke sa spúšťajú v rámci procesu. Na odvodzovanie modelu volajú Responses API projektu; nejde o registrované verzie agentov vo Foundry. Pripnuté balíky SDK označujú niektoré typy Responses a nástrojov ako experimentálne; príklady tieto diagnostické hlásenia výslovne povoľujú.
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) alebo novší
-- [Prístupový token pre GitHub Models API](https://docs.github.com/github-models/github-models-at-scale/using-your-own-api-keys-in-github-models)
+### Požiadavky
 
-### Požadované Premenné Prostredia
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) alebo novšia verzia
+- [Predplatné Azure](https://azure.microsoft.com/free/) s projektom Microsoft Foundry a nasadeným modelom podporujúcim Responses
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — prihláste sa pomocou `az login`
+
+### Požadované premenné prostredia
 
 ```bash
 # zsh/bash
-export GH_TOKEN=<your_github_token>
-export GH_ENDPOINT=https://models.github.ai/inference
-export GH_MODEL_ID=openai/gpt-5-mini
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ```powershell
 # PowerShell
-$env:GH_TOKEN = "<your_github_token>"
-$env:GH_ENDPOINT = "https://models.github.ai/inference"
-$env:GH_MODEL_ID = "openai/gpt-5-mini"
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
-### Ukážkový Kód
+### Ukážkový kód
 
-Na spustenie ukážkového kódu,
+Ak chcete spustiť príklad kódu,
 
 ```bash
 # zsh/bash
@@ -77,112 +82,25 @@ Alebo pomocou dotnet CLI:
 dotnet run ./01-dotnet-agent-framework.cs
 ```
 
-Pozrite si [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) pre kompletný kód.
+Kompletný kód nájdete v súbore [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs).
 
-```csharp
-#!/usr/bin/dotnet run
+## 🎓 Kľúčové poznatky
 
-#:package Microsoft.Extensions.AI@9.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
+1. **Architektúra agentov**: Microsoft Agent Framework ponúka prehľadný a typovo bezpečný prístup k tvorbe agentov AI v .NET
+2. **Integrácia nástrojov**: Funkcie označené atribútmi `[Description]` sú agentovi k dispozícii ako nástroje
+3. **Správa konfigurácie**: Premenné prostredia a bezpečná správa poverení zodpovedajú osvedčeným postupom .NET
+4. **Microsoft Foundry Responses API**: Agent používa Microsoft Foundry Responses API prostredníctvom súpravy SDK Azure.AI.Projects
 
-using System.ClientModel;
-using System.ComponentModel;
+## 🔗 Ďalšie zdroje
 
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using OpenAI;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Extract configuration from environment variables
-// Retrieve the GitHub Models API endpoint, defaults to https://models.github.ai/inference if not specified
-// Retrieve the model ID, defaults to openai/gpt-5-mini if not specified
-// Retrieve the GitHub token for authentication, throws exception if not specified
-var github_endpoint = Environment.GetEnvironmentVariable("GH_ENDPOINT") ?? "https://models.github.ai/inference";
-var github_model_id = Environment.GetEnvironmentVariable("GH_MODEL_ID") ?? "openai/gpt-5-mini";
-var github_token = Environment.GetEnvironmentVariable("GH_TOKEN") ?? throw new InvalidOperationException("GH_TOKEN is not set.");
-
-// Configure OpenAI Client Options
-// Create configuration options to point to GitHub Models endpoint
-// This redirects OpenAI client calls to GitHub's model inference service
-var openAIOptions = new OpenAIClientOptions()
-{
-    Endpoint = new Uri(github_endpoint)
-};
-
-// Initialize OpenAI Client with GitHub Models Configuration
-// Create OpenAI client using GitHub token for authentication
-// Configure it to use GitHub Models endpoint instead of OpenAI directly
-var openAIClient = new OpenAIClient(new ApiKeyCredential(github_token), openAIOptions);
-
-// Create AI Agent with Travel Planning Capabilities
-// Initialize OpenAI client, get chat client for specified model, and create AI agent
-// Configure agent with travel planning instructions and random destination tool
-// The agent can now plan trips using the GetRandomDestination function
-AIAgent agent = openAIClient
-    .GetChatClient(github_model_id)
-    .CreateAIAgent(
-        instructions: "You are a helpful AI Agent that can help plan vacations for customers at random destinations",
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Execute Agent: Plan a Day Trip
-// Run the agent with streaming enabled for real-time response display
-// Shows the agent's thinking and response as it generates the content
-// Provides better user experience with immediate feedback
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip"))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
-
-## 🎓 Kľúčové Zistenia
-
-1. **Architektúra Agenta**: Microsoft Agent Framework poskytuje čistý, typovo bezpečný prístup k vývoju AI agentov v .NET
-2. **Integrácia Nástrojov**: Funkcie označené atribútmi `[Description]` sa stávajú dostupnými nástrojmi pre agenta
-3. **Správa Konfigurácie**: Premenné prostredia a bezpečné spracovanie poverení nasledujú najlepšie praktiky .NET
-4. **Kompatibilita s OpenAI**: Integrácia GitHub Models funguje bezproblémovo cez OpenAI-kompatibilné API
-
-## 🔗 Ďalšie Zdroje
-
-- [Dokumentácia Microsoft Agent Framework](https://learn.microsoft.com/agent-framework)
-- [GitHub Models Marketplace](https://github.com/marketplace?type=models)
+- [Dokumentácia k Microsoft Agent Framework](https://learn.microsoft.com/agent-framework)
+- [Súpravy SDK Microsoft Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [.NET Single File Apps](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [Jednosúborové aplikácie .NET](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Zrieknutie sa zodpovednosti**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nenesieme zodpovednosť za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

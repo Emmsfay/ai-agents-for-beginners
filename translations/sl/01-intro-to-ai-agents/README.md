@@ -1,113 +1,145 @@
-[![Uvod v AI agente](../../../translated_images/sl/lesson-1-thumbnail.d21b2c34b32d35bb.webp)](https://youtu.be/3zgm60bXmQk?si=QA4CW2-cmul5kk3D)
+[![Uvod v agente UI](../../../translated_images/sl/lesson-1-thumbnail.d21b2c34b32d35bb.webp)](https://youtu.be/3zgm60bXmQk?si=QA4CW2-cmul5kk3D)
 
-> _(Kliknite na zgornjo sliko za ogled videoposnetka te lekcije)_
+> _(Kliknite zgornjo sliko in si oglejte videoposnetek te lekcije)_
 
+# Uvod v agente UI in primere njihove uporabe
 
-# Uvod v AI agente in primere uporabe agentov
+Dobrodošli v tečaju **Agenti UI za začetnike**! Ta tečaj vam ponuja temeljno znanje — in delujočo kodo — za začetek gradnje agentov UI od začetka.
 
-Dobrodošli v tečaju "AI agenti za začetnike"! Ta tečaj nudi temeljno znanje in praktične primere za izdelavo AI agentov.
+Pridite nas pozdravit v <a href="https://discord.gg/kzRShWzttr" target="_blank">skupnosti Azure AI Discord</a> — polna je udeležencev tečaja in ustvarjalcev UI, ki z veseljem odgovarjajo na vprašanja.
 
-Pridružite se <a href="https://discord.gg/kzRShWzttr" target="_blank">skupnosti Azure AI na Discordu</a>, da spoznate druge učeče se in razvijalce AI agentov ter postavite vprašanja o tem tečaju.
+Preden se lotimo gradnje, se prepričajmo, da zares razumemo, kaj *je* agent UI in kdaj ga je smiselno uporabiti.
 
-Za začetek tega tečaja si najprej pridobimo boljše razumevanje, kaj so AI agenti in kako jih lahko uporabimo v aplikacijah in potekih dela, ki jih izdelujemo.
+---
 
 ## Uvod
 
-Ta lekcija zajema:
+Ta lekcija obravnava:
 
-- Kaj so AI agenti in katere so različne vrste agentov?
-- Za katere primere uporabe so AI agenti najbolj primerni in kako nam lahko pomagajo?
-- Kateri so nekateri osnovni gradniki pri oblikovanju agentnih rešitev?
+- Kaj so agenti UI in katere različne vrste obstajajo
+- Za katere vrste opravil so agenti UI najprimernejši
+- Osnovne gradnike, ki jih boste uporabljali pri načrtovanju agentne rešitve
 
 ## Cilji učenja
-Po zaključku te lekcije boste morali biti sposobni:
 
-- Razumeti koncepte AI agentov in kako se razlikujejo od drugih AI rešitev.
-- Uporabiti AI agente kar se da učinkovito.
-- Produktivno zasnovati agentne rešitve tako za uporabnike kot za stranke.
+Ob koncu te lekcije boste znali:
 
-## Opredelitev AI agentov in vrste AI agentov
+- Pojasniti, kaj je agent UI in kako se razlikuje od običajne rešitve UI
+- Vedeti, kdaj uporabiti agenta UI (in kdaj ne)
+- Pripraviti osnutek osnovne zasnove agentne rešitve za problem iz resničnega sveta
 
-### Kaj so AI agenti?
+---
 
-AI agenti so **sistemi**, ki omogočajo **Large Language Models(LLMs)**, da **izvedejo dejanja** tako, da razširijo svoje zmogljivosti z dajanjem LLM-jem **dostopa do orodij** in **znanja**.
+## Opredelitev agentov UI in vrste agentov UI
 
-Razdelimo to definicijo na manjše dele:
+### Kaj so agenti UI?
 
-- **Sistem** - Pomembno je razmišljati o agentih ne le kot o posamezni komponenti, temveč kot o sistemu mnogih komponent. Na osnovni ravni so komponente AI agenta:
-  - **Okolje** - Določeni prostor, v katerem agent deluje. Na primer, če bi imeli potovalnega agenta za rezervacije, bi lahko okolje predstavljal sistem za rezervacijo potovanj, ki ga agent uporablja za dokončanje nalog.
-  - **Senzorji** - Okolja imajo informacije in zagotavljajo povratne informacije. AI agenti uporabljajo senzorje za zbiranje in interpretacijo teh informacij o trenutnem stanju okolja. V primeru potovalnega agenta lahko sistem za rezervacije zagotavlja informacije, kot so razpoložljivost hotelov ali cene letov.
-  - **Aktuatorji** - Ko AI agent prejme trenutno stanje okolja, za tekočo nalogo določi, katero dejanje izvesti, da spremeni okolje. Pri potovalnem agentu bi to lahko bilo rezerviranje razpoložljive sobe za uporabnika.
+Takole si lahko to preprosto predstavljate:
 
-![Kaj so AI agenti?](../../../translated_images/sl/what-are-ai-agents.1ec8c4d548af601a.webp)
+> **Agenti UI so sistemi, ki velikim jezikovnim modelom (LLM) omogočajo, da dejansko *nekaj počnejo* — tako da jim dajo orodja in znanje za delovanje v svetu, namesto da zgolj odgovarjajo na pozive.**
 
-**Large Language Models** - Koncept agentov je obstajal že pred nastankom LLM-jev. Prednost gradnje AI agentov z LLM-ji je njihova sposobnost interpretacije človeškega jezika in podatkov. Ta sposobnost omogoča LLM-jem, da interpretirajo informacije iz okolja in določijo načrt za spreminjanje okolja.
+Razčlenimo to nekoliko podrobneje:
 
-**Izvajanje dejanj** - Izven sistemov AI agentov so LLM-ji omejeni na situacije, kjer je dejanje generiranje vsebine ali informacij na podlagi poziva uporabnika. Znotraj sistemov AI agentov lahko LLM-ji opravijo naloge tako, da interpretirajo zahtevo uporabnika in uporabijo orodja, ki so na voljo v njihovem okolju.
+- **Sistem** — Agent UI ni le ena stvar. Je skupek delov, ki delujejo skupaj. V svojem jedru ima vsak agent tri sestavne dele:
+  - **Okolje** — Prostor, v katerem agent deluje. Pri agentu za rezervacijo potovanj je to sama platforma za rezervacije.
+  - **Senzorji** — Način, kako agent bere trenutno stanje svojega okolja. Naš potovalni agent lahko preveri razpoložljivost hotelov ali cene letov.
+  - **Aktuatorji** — Način, kako agent izvede dejanje. Potovalni agent lahko rezervira sobo, pošlje potrditev ali prekliče rezervacijo.
 
-**Dostop do orodij** - Katera orodja ima LLM na voljo, je določeno 1) z okoljem, v katerem deluje, in 2) z razvijalcem AI agenta. V primeru našega potovalnega agenta so orodja agenta omejena z operacijami, ki so na voljo v rezervacijskem sistemu, in/ali jih lahko razvijalec omeji le na letalske storitve.
+![Kaj so agenti UI?](../../../translated_images/sl/what-are-ai-agents.1ec8c4d548af601a.webp)
 
-**Spomin in znanje** - Spomin je lahko kratkotrajen v kontekstu pogovora med uporabnikom in agentom. Na dolgi rok, zunaj informacij, ki jih zagotavlja okolje, lahko AI agenti pridobivajo znanje iz drugih sistemov, storitev, orodij in celo drugih agentov. V primeru potovalnega agenta bi to znanje lahko predstavljale informacije o uporabnikovih potovalnih preferencah, shranjene v bazi strank.
+- **Veliki jezikovni modeli** — Agenti so obstajali že pred LLM, vendar so prav LLM tisti, zaradi katerih so sodobni agenti tako zmogljivi. Razumejo naravni jezik, sklepajo o kontekstu in nejasno uporabniško zahtevo spremenijo v konkreten akcijski načrt.
 
-### Različne vrste agentov
+- **Izvajanje dejanj** — Brez agentnega sistema LLM zgolj ustvarja besedilo. Znotraj agentnega sistema lahko LLM dejansko *izvaja* korake — išče po zbirki podatkov, kliče API ali pošilja sporočilo.
 
-Zdaj, ko imamo splošno definicijo AI agentov, si poglejmo nekaj specifičnih vrst agentov in kako bi jih uporabili v primeru potovalnega agenta.
+- **Dostop do orodij** — Katera orodja lahko agent uporablja, je odvisno od (1) okolja, v katerem deluje, in (2) tega, katera orodja mu je razvijalec dodelil. Potovalni agent lahko išče lete, ne more pa urejati zapisov strank — vse je odvisno od tega, kaj mu omogočite.
 
-| **Vrsta agenta**            | **Opis**                                                                                                                             | **Primer**                                                                                                                                                                                                                   |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Preprosti refleksni agenti**      | Izvedejo takojšnje ukrepe na podlagi vnaprej določenih pravil.                                                                                  | Potovalni agent interpretira kontekst e-pošte in posreduje pritožbe glede potovanj službi za pomoč strankam.                                                                                                                          |
-| **Refleksni agenti na osnovi modela** | Izvedejo dejanja na podlagi modela sveta in sprememb tega modela.                                                              | Potovalni agent daje prednost premestitvam poti z znatnimi spremembami cen na podlagi dostopa do zgodovinskih podatkov o cenah.                                                                                                             |
-| **Agenti, ki temeljijo na ciljih**         | Ustvarijo načrte za dosego specifičnih ciljev z interpretacijo cilja in določanjem dejanj za njegovo dosego.                                  | Potovalni agent rezervira potovanje z določanjem potrebnih potovalnih ureditev (avto, javni prevoz, leti) od trenutne lokacije do cilja.                                                                                |
-| **Agenti, ki temeljijo na koristnosti**      | Upoštevajo preference in tehtajo kompromise numerično, da določijo, kako doseči cilje.                                               | Potovalni agent maksimira korist s tehtanjem udobja proti stroškom pri rezervaciji potovanja.                                                                                                                                          |
-| **Učeči se agenti**           | Izboljšujejo se skozi čas z odzivanjem na povratne informacije in prilagajanjem dejanj.                                                        | Potovalni agent se izboljša z uporabo povratnih informacij strank iz anket po potovanju, da prilagodi prihodnje rezervacije.                                                                                                               |
-| **Hierarhični agenti**       | Vključujejo več agentov v večnivojskem sistemu, pri čemer višjenivojski agent razbije naloge na podnaloge, ki jih dokončajo nižjenivojski agenti. | Potovalni agent prekliče potovanje tako, da nalogo razdeli na podnaloge (na primer preklic posameznih rezervacij) in dovoli nižjenivojskim agentom, da jih dokončajo ter poročajo višjenivojskemu agentu.                                     |
-| **Sistemi več agentov (MAS)** | Agenti dokončajo naloge neodvisno, bodisi sodelovalno ali tekmovalno.                                                           | Kooperativno: Več agentov rezervira specifične potovalne storitve, kot so hoteli, leti in zabava. Tekmovalno: Več agentov upravlja in tekmuje za skupni koledar hotelskih rezervacij, da stranke namesti v hotel. |
+- **Pomnilnik + znanje** — Agenti imajo lahko kratkoročni pomnilnik (trenutni pogovor) in dolgoročni pomnilnik (zbirka podatkov o strankah, pretekle interakcije). Potovalni agent si lahko »zapomni«, da imate raje sedeže ob oknu.
 
-## Kdaj uporabiti AI agente
+---
 
-V prejšnjem razdelku smo uporabili primer potovalnega agenta, da pojasnimo, kako se različne vrste agentov uporabljajo v različnih scenarijih rezervacij potovanj. Ta aplikacija bo spremljala skozi celoten tečaj.
+### Različne vrste agentov UI
 
-Poglejmo vrste primerov uporabe, za katere so AI agenti najbolj primerni:
+Vsi agenti niso zgrajeni enako. Tukaj je pregled glavnih vrst, pri čemer bomo za primer ves čas uporabljali agenta za rezervacijo potovanj:
 
-![Kdaj uporabiti AI agente?](../../../translated_images/sl/when-to-use-ai-agents.54becb3bed74a479.webp)
+| **Vrsta agenta** | **Kaj počne** | **Primer potovalnega agenta** |
+|---|---|---|
+| **Preprosti refleksni agenti** | Sledijo trdo kodiranim pravilom — brez pomnilnika in načrtovanja. | Zaznajo e-poštno sporočilo s pritožbo → posredujejo ga službi za pomoč strankam. To je vse. |
+| **Refleksni agenti, ki temeljijo na modelu** | Ohranjajo notranji model sveta in ga posodabljajo, ko se stvari spreminjajo. | Spremljajo pretekle cene letov in označijo proge, na katerih so cene nenadoma visoke. |
+| **Ciljno usmerjeni agenti** | Imajo cilj in ugotavljajo, kako ga doseči korak za korakom. | Rezervirajo celotno potovanje (lete, avto, hotel) od vaše trenutne lokacije do cilja. |
+| **Agenti, ki temeljijo na uporabnosti** | Ne najdejo zgolj *neke* rešitve — z upoštevanjem kompromisov najdejo *najboljšo*. | Uravnotežijo stroške in priročnost ter poiščejo potovanje z najvišjo oceno glede na vaše preference. |
+| **Učeči se agenti** | Sčasoma se izboljšujejo z učenjem iz povratnih informacij. | Prilagajajo prihodnja priporočila za rezervacije na podlagi rezultatov anket po potovanju. |
+| **Hierarhični agenti** | Agent na visoki ravni razdeli delo na podopravila in jih dodeli agentom na nižji ravni. | Zahteva za »preklic potovanja« se razdeli na preklic leta, hotela in najema avtomobila — vsako opravilo obravnava podagent. |
+| **Večagentski sistemi (MAS)** | Več neodvisnih agentov deluje skupaj (ali tekmuje). | Sodelovalno: ločeni agenti obravnavajo hotele, lete in zabavo. Tekmovalno: več agentov tekmuje, da bi po najboljši ceni zapolnili hotelske sobe. |
 
+Platforme Microsoft razvrščajo agente tudi glede na to, kdo izvaja orkestracijo — logiko, ki določa, kateri korak sledi. Te izbire platform so ločene od zgoraj opisanih vrst glede na vedenje: vaš potovalni pomočnik bi lahko uporabljal Microsoftovo orkestracijo ali vašo lastno kodo. Primerjajte možnosti v [Kratek pregled Microsoftovih vrst agentov v lekciji 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
 
-- **Odprte naloge** - omogočanje LLM-ju, da določi potrebne korake za dokončanje naloge, saj jih ni vedno mogoče vnaprej kodirati v potek dela.
-- **Večstopenjski procesi** - naloge, ki zahtevajo določeno raven kompleksnosti, pri katerih mora AI agent uporabljati orodja ali informacije skozi več korakov namesto enkratnega pridobivanja.  
-- **Izboljševanje skozi čas** - naloge, kjer se agent lahko izboljša skozi čas z zbiranjem povratnih informacij iz okolja ali od uporabnikov, da zagotovi večjo koristnost.
+---
 
-Več premislekov o uporabi AI agentov obravnavamo v lekciji Building Trustworthy AI Agents.
+## Kdaj uporabljati agente UI
+
+To, da *lahko* uporabite agenta UI, še ne pomeni, da bi ga morali vedno *uporabiti*. Tukaj so situacije, v katerih se agenti zares izkažejo:
+
+![Kdaj uporabljati agente UI?](../../../translated_images/sl/when-to-use-ai-agents.54becb3bed74a479.webp)
+
+- **Odprti problemi** — Ko korakov za rešitev problema ni mogoče vnaprej sprogramirati. LLM mora dinamično določiti pot do rešitve.
+- **Večstopenjski procesi** — Opravila, pri katerih je treba v več zaporednih korakih uporabljati orodja, ne zgolj enkratno poiskati ali ustvariti nekaj.
+- **Postopno izboljševanje** — Ko želite, da sistem postaja pametnejši na podlagi uporabniških povratnih informacij ali signalov iz okolja.
+
+V lekciji **Gradnja zaupanja vrednih agentov UI** pozneje v tečaju bomo podrobneje obravnavali, kdaj (in kdaj *ne*) uporabljati agente UI.
+
+---
 
 ## Osnove agentnih rešitev
 
 ### Razvoj agentov
 
-Prvi korak pri oblikovanju sistema AI agenta je opredeliti orodja, dejanja in vedenja. V tem tečaju se osredotočamo na uporabo **Azure AI Agent Service** za opredelitev naših agentov. Ponuja funkcije, kot so:
+Pri gradnji agenta najprej določite, *kaj lahko počne* — njegova orodja, dejanja in vedenje.
 
-- Izbira odprtih modelov, kot so OpenAI, Mistral in Llama
-- Uporaba licenciranih podatkov prek ponudnikov, kot je Tripadvisor
-- Uporaba standardiziranih orodij OpenAPI 3.0
+V tem tečaju kot glavno platformo uporabljamo **Microsoft Foundry Agent Service**. Podpira:
+
+- Modele ponudnikov, kot so OpenAI, Mistral in Meta (Llama)
+- Licencirane podatke ponudnikov, kot je Tripadvisor
+- Standardizirane definicije orodij OpenAPI 3.0
 
 ### Agentni vzorci
 
-Komunikacija z LLM-ji poteka prek pozivov (prompts). Glede na deloma avtonomno naravo AI agentov ni vedno mogoče ali potrebno ročno ponovno sprožiti LLM po spremembi v okolju. Uporabljamo **agentne vzorce**, ki nam omogočajo, da LLM nagovorimo skozi več korakov na bolj skalabilen način.
+Z LLM komunicirate prek pozivov. Pri agentih ne morete vedno ročno sestaviti vsakega poziva — agent mora ukrepati v več korakih. Tu nastopijo **agentni vzorci**. To so strategije za ponovno uporabo pri pozivanju in orkestraciji LLM, ki omogočajo bolj razširljiv in zanesljiv pristop.
 
-Ta tečaj je razdeljen na nekatere trenutno priljubljene agentne vzorce.
+Tečaj je zasnovan na najpogostejših in najuporabnejših agentnih vzorcih.
 
 ### Agentna ogrodja
 
-Agentna ogrodja razvijalcem omogočajo implementacijo agentnih vzorcev prek kode. Ta ogrodja ponujajo predloge, vtičnike in orodja za boljše sodelovanje agentov. Te koristi zagotavljajo možnosti za boljšo opazljivost in odpravljanje težav v sistemih AI agentov.
+Agentna ogrodja razvijalcem ponujajo že pripravljene predloge, orodja in infrastrukturo za gradnjo agentov. Z njimi lažje:
 
-V tem tečaju bomo raziskali Microsoft Agent Framework (MAF) za gradnjo proizvodno pripravljenih AI agentov.
+- Povežete orodja in zmogljivosti
+- Opazujete, kaj agent počne (in razhroščujete, ko gre kaj narobe)
+- Sodelujete z več agenti
 
-## Primeri kode
+V tem tečaju se osredotočamo na **Microsoft Agent Framework (MAF)** za gradnjo agentov, pripravljenih za produkcijsko okolje.
 
-- Python: [Agent Framework](./code_samples/01-python-agent-framework.ipynb)
-- .NET: [Agent Framework](./code_samples/01-dotnet-agent-framework.md)
+---
 
-## Imate še več vprašanj o AI agentih?
+## Vzorci kode
 
-Pridružite se [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord), da se srečate z drugimi učečimi se, obiščete uradne ure in dobite odgovore na vprašanja o AI agentih.
+Pred zagonom beležnice Python dokončajte [nastavitev tečaja in preverjanja prijave](../00-course-setup/README.md#verify-your-setup). Zadostuje osebni Microsoftov račun z dostopom do projekta Foundry.
+
+- 🐍 Python: [Agent Framework](./code_samples/01-python-agent-framework.ipynb)
+- 🔷 .NET: [Agent Framework](./code_samples/01-dotnet-agent-framework.md)
+
+---
+
+## Imate vprašanja?
+
+Pridružite se [strežniku Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), da se povežete z drugimi udeleženci tečaja, udeležite ur za vprašanja in odgovore ter dobite odgovore skupnosti na vprašanja o agentih UI.
+
+
+---
+
+## Preizkus delovanja tega agenta (izbirno)
+
+Ko se v [lekciji 16](../16-deploying-scalable-agents/README.md) naučite uvajati agente, lahko za `TravelAgent` v tej lekciji dodate hiter zdravstveni pregled po uvajanju s pripravljenim katalogom [`tests/lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json). Navodila za uporabo najdete v [`tests/README.md`](../tests/README.md).
+
+---
 
 ## Prejšnja lekcija
 
@@ -115,11 +147,11 @@ Pridružite se [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord), da
 
 ## Naslednja lekcija
 
-[Raziščite agentna ogrodja](../02-explore-agentic-frameworks/README.md)
+[Raziskovanje agentnih ogrodij](../02-explore-agentic-frameworks/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Izjava o omejitvi odgovornosti**:
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, upoštevajte, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v izvirnem jeziku velja za avtoritativni vir. Za ključne informacije priporočamo strokovni človeški prevod. Ne odgovarjamo za morebitne nesporazume ali napačne razlage, ki izhajajo iz uporabe tega prevoda.
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

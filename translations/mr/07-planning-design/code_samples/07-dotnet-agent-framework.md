@@ -1,33 +1,37 @@
-# 🎯 GitHub मॉडेल्स (.NET) सह नियोजन आणि डिझाइन पॅटर्न
+# 🎯 Microsoft Foundry (Responses API) (.NET) सह नियोजन आणि डिझाइन पॅटर्न
 
 ## 📋 शिकण्याची उद्दिष्टे
 
-हे नोटबुक Microsoft Agent Framework वापरून GitHub मॉडेल्ससह बुद्धिमान एजंट तयार करण्यासाठी एंटरप्राइझ-ग्रेड नियोजन आणि डिझाइन पॅटर्न प्रदर्शित करते. तुम्ही जटिल समस्या विघटित करणारे, बहु-चरणीय उपाय योजना करणारे आणि .NET च्या एंटरप्राइझ वैशिष्ट्यांसह प्रगत कार्यप्रवाह अंमलात आणणारे एजंट तयार करणे शिकाल.
+हे नोटबुक .NET मधील Microsoft Agent Framework वापरून Microsoft Foundry (Responses API) सह बुद्धिमान एजंट तयार करण्यासाठी एंटरप्राइझ-स्तरीय नियोजन आणि डिझाइन पॅटर्न दर्शवते. जटिल समस्यांचे विघटन करू शकणारे, अनेक टप्प्यांचे उपाय आखू शकणारे आणि .NET च्या एंटरप्राइझ वैशिष्ट्यांसह अत्याधुनिक वर्कफ्लो कार्यान्वित करू शकणारे एजंट तयार करायला तुम्ही शिकाल.
 
-## ⚙️ पूर्वअट आणि सेटअप
+## ⚙️ पूर्वतयारी आणि सेटअप
 
-**विकासाचे वातावरण:**
-- .NET 9.0 SDK किंवा त्याहून अधिक
-- Visual Studio 2022 किंवा VS Code C# विस्तारासह
-- GitHub Models API प्रवेश
+या नमुन्यातील एजंट प्रक्रिया-अंतर्गत चालतात. मॉडेल इन्फरन्ससाठी ते प्रोजेक्ट Responses API ला कॉल करतात; ते Foundry मधील नोंदणीकृत एजंट आवृत्त्या नाहीत. पिन केलेल्या SDK पॅकेजेसमध्ये Responses आणि tool प्रकारांपैकी काही प्रायोगिक असल्याचे नमूद केले आहे; उदाहरणे त्या निदानांसाठी स्पष्टपणे opt in करतात.
 
-**आवश्यक अवलंबित्व:**
+**विकास पर्यावरण:**
+- .NET 10 SDK किंवा उच्च आवृत्ती
+- .NET 10 सपोर्टसह Visual Studio किंवा C# एक्स्टेंशनसह VS Code
+- Microsoft Foundry प्रोजेक्ट आणि Responses-सक्षम मॉडेल डिप्लॉयमेंट असलेले Azure सदस्यत्व
+- Azure CLI — `az login` वापरून साइन इन करा
+
+**आवश्यक अवलंबित्वे:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="9.9.0" />
-<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="9.9.0-preview.1.25458.4" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
 **पर्यावरण कॉन्फिगरेशन (.env फाइल):**
 ```env
-GITHUB_TOKEN=your_github_personal_access_token
-GITHUB_ENDPOINT=https://models.inference.ai.azure.com
-GITHUB_MODEL_ID=gpt-4o-mini
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
 ## कोड चालवणे
 
-या धड्यात .NET सिंगल फाइल अॅप अंमलबजावणी समाविष्ट आहे. ते चालवण्यासाठी:
+या धड्यात .NET Single File App अंमलबजावणी समाविष्ट आहे. ती चालवण्यासाठी:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -45,19 +49,19 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## कोड अंमलबजावणी
 
-पूर्ण अंमलबजावणी `07-dotnet-agent-framework.cs` मध्ये उपलब्ध आहे, जी खालील गोष्टी प्रदर्शित करते:
+संपूर्ण अंमलबजावणी `07-dotnet-agent-framework.cs` येथे उपलब्ध आहे, ज्यामध्ये हे दाखवले आहे:
 
 - DotNetEnv वापरून पर्यावरण कॉन्फिगरेशन लोड करणे
-- GitHub मॉडेल्ससाठी OpenAI क्लायंट कॉन्फिगर करणे
-- JSON सिरियलायझेशनसह संरचित डेटा मॉडेल्स (Plan आणि TravelPlan) परिभाषित करणे
-- JSON स्कीमाचा वापर करून संरचित आउटपुटसह AI एजंट तयार करणे
-- टाइप-सुरक्षित प्रतिसादांसह नियोजन विनंत्या अंमलात आणणे
+- Microsoft Foundry क्लायंट कॉन्फिगर करणे आणि `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()` वापरून AI एजंट तयार करणे
+- JSON serialization सह संरचित डेटा मॉडेल्स (Plan आणि TravelPlan) परिभाषित करणे
+- JSON schema वापरून संरचित आउटपुटसह AI एजंट तयार करणे
+- प्रकार-सुरक्षित प्रतिसादांसह नियोजन विनंत्या कार्यान्वित करणे
 
 ## मुख्य संकल्पना
 
-### टाइप-सुरक्षित मॉडेल्ससह संरचित नियोजन
+### प्रकार-सुरक्षित मॉडेल्ससह संरचित नियोजन
 
-एजंट नियोजन आउटपुटची रचना परिभाषित करण्यासाठी C# वर्गांचा वापर करतो:
+नियोजन आउटपुटची रचना परिभाषित करण्यासाठी एजंट C# क्लासेस वापरतो:
 
 ```csharp
 public class Plan
@@ -79,39 +83,46 @@ public class TravelPlan
 }
 ```
 
-### संरचित आउटपुटसाठी JSON स्कीमा
+### संरचित आउटपुटसाठी JSON Schema
 
-एजंट TravelPlan स्कीमाशी जुळणारे प्रतिसाद परत करण्यासाठी कॉन्फिगर केलेला आहे:
+TravelPlan schema शी जुळणारे प्रतिसाद देण्यासाठी एजंट कॉन्फिगर केलेला आहे:
 
 ```csharp
-ChatClientAgentOptions agentOptions = new(name: AGENT_NAME, instructions: AGENT_INSTRUCTIONS)
+ChatClientAgentOptions agentOptions = new()
 {
+    Name = AGENT_NAME,
     ChatOptions = new()
     {
+        Instructions = AGENT_INSTRUCTIONS,
         ResponseFormat = ChatResponseFormatJson.ForJsonSchema(
-            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan)),
+            schema: AIJsonUtilities.CreateJsonSchema(typeof(TravelPlan), inferenceOptions: new()
+            {
+                TransformOptions = new() { DisallowAdditionalProperties = true, RequireAllProperties = true }
+            }),
             schemaName: "TravelPlan",
             schemaDescription: "Travel Plan with main_task and subtasks")
     }
 };
 ```
 
-### नियोजन एजंट सूचना
+### नियोजन एजंटच्या सूचना
 
-एजंट समन्वयक म्हणून कार्य करतो, विशेष उप-एजंट्सना कार्ये सोपवतो:
+प्लॅनरला त्याच्या रूटिंग सूचना `ChatOptions.Instructions` द्वारे मिळतात आणि त्या वापरून तो खाली सूचीबद्ध एजंटना उपकार्ये नेमून देतो.
 
-- FlightBooking: फ्लाइट बुकिंग आणि फ्लाइट माहिती प्रदान करण्यासाठी
-- HotelBooking: हॉटेल बुकिंग आणि हॉटेल माहिती प्रदान करण्यासाठी
-- CarRental: कार भाड्याने घेणे आणि कार भाड्याने घेण्याची माहिती प्रदान करण्यासाठी
-- ActivitiesBooking: उपक्रम बुकिंग आणि उपक्रम माहिती प्रदान करण्यासाठी
-- DestinationInfo: गंतव्यस्थानांबद्दल माहिती प्रदान करण्यासाठी
-- DefaultAgent: सामान्य विनंत्यांसाठी हाताळण्यासाठी
+- FlightBooking: फ्लाइट बुक करण्यासाठी आणि फ्लाइटची माहिती देण्यासाठी
+- HotelBooking: हॉटेल बुक करण्यासाठी आणि हॉटेलची माहिती देण्यासाठी
+- CarRental: कार बुक करण्यासाठी आणि कार भाड्याने घेण्याची माहिती देण्यासाठी
+- ActivitiesBooking: उपक्रम बुक करण्यासाठी आणि उपक्रमांची माहिती देण्यासाठी
+- DestinationInfo: गंतव्यस्थानांची माहिती देण्यासाठी
+- DefaultAgent: सामान्य विनंत्या हाताळण्यासाठी
 
 ## अपेक्षित आउटपुट
 
-जेव्हा तुम्ही प्रवास नियोजन विनंतीसह एजंट चालवता, तेव्हा तो विनंतीचे विश्लेषण करेल आणि TravelPlan स्कीमाशी जुळणाऱ्या JSON स्वरूपात संरचित योजना तयार करेल, ज्यामध्ये विशेष एजंट्सना योग्य कार्ये सोपवली जातील.
+प्रवास नियोजनाच्या विनंतीसह एजंट चालवल्यावर, तो विनंतीचे विश्लेषण करेल आणि विशेष एजंटना योग्य कार्ये नेमून देणारी संरचित योजना तयार करेल; ही योजना TravelPlan schema शी सुसंगत JSON स्वरूपात असेल.
 
 ---
 
-**अस्वीकरण**:  
-हा दस्तऐवज AI भाषांतर सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) वापरून भाषांतरित करण्यात आला आहे. आम्ही अचूकतेसाठी प्रयत्नशील असलो तरी, कृपया लक्षात ठेवा की स्वयंचलित भाषांतरे त्रुटी किंवा अचूकतेच्या अभावाने युक्त असू शकतात. मूळ भाषेतील दस्तऐवज हा अधिकृत स्रोत मानला जावा. महत्त्वाच्या माहितीसाठी व्यावसायिक मानवी भाषांतराची शिफारस केली जाते. या भाषांतराचा वापर करून उद्भवलेल्या कोणत्याही गैरसमज किंवा चुकीच्या अर्थासाठी आम्ही जबाबदार राहणार नाही.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**अस्वीकरण**:
+हा दस्तऐवज AI भाषांतर सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) चा वापर करून अनुवादित केला आहे. जरी आम्ही अचूकतेसाठी प्रयत्न करतो, तरी कृपया लक्षात घ्या की स्वयंचलित भाषांतरांमध्ये त्रुटी किंवा अचूकतेची कमतरता असू शकते. मूळ दस्तऐवज त्याच्या मूळ भाषेत अधिकृत स्रोत मानला पाहिजे. महत्त्वाची माहिती असल्यास, व्यावसायिक मानवी भाषांतराची शिफारस केली जाते. या भाषांतराच्या वापरामुळे उद्भवणाऱ्या कोणत्याही गैरसमज किंवा चुकीच्या अर्थलावणीसाठी आम्ही जबाबदार नाही.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,133 +1,147 @@
-[![Agentic RAG](../../../translated_images/ms/lesson-5-thumbnail.20ba9d0c0ae64fae.webp)](https://youtu.be/WcjAARvdL7I?si=BCgwjwFb2yCkEhR9)
+[![RAG Agentik](../../../translated_images/ms/lesson-5-thumbnail.20ba9d0c0ae64fae.webp)](https://youtu.be/WcjAARvdL7I?si=BCgwjwFb2yCkEhR9)
 
 > _(Klik imej di atas untuk menonton video pelajaran ini)_
 
-# Agentic RAG
+# RAG Agentik
 
-Pelajaran ini menyediakan gambaran menyeluruh tentang Agentic Retrieval-Augmented Generation (Agentic RAG), satu paradigma AI yang sedang muncul di mana model bahasa besar (LLMs) merancang langkah seterusnya secara autonomi sambil mendapatkan maklumat daripada sumber luaran. Berbeza dengan corak ambil-kemudian-baca yang statik, Agentic RAG melibatkan panggilan iteratif kepada LLM, diselang-seli dengan panggilan alat atau fungsi dan output berstruktur. Sistem menilai hasil, memperhalusi pertanyaan, memanggil alat tambahan jika perlu, dan meneruskan kitaran ini sehingga penyelesaian yang memuaskan dicapai.
+Pelajaran ini memberikan gambaran menyeluruh tentang Penjanaan Dipertingkatkan Pengambilan Agentik (RAG Agentik), suatu paradigma AI baharu yang membolehkan model bahasa besar (LLM) merancang langkah seterusnya secara autonomi sambil mendapatkan maklumat daripada sumber luaran. Tidak seperti corak statik mendapatkan maklumat kemudian membacanya, RAG Agentik melibatkan panggilan berulang kepada LLM, berselang-seli dengan panggilan alat atau fungsi dan output berstruktur. Sistem ini menilai hasil, memperhalus pertanyaan, menggunakan alat tambahan jika perlu dan meneruskan kitaran ini sehingga penyelesaian yang memuaskan dicapai.
 
-## Introduction
+## Pengenalan
+
+Untuk [notebook Python](./code_samples/05-python-agent-framework.ipynb), lengkapkan [persediaan notebook Foundry](../00-course-setup/README.md#verify-your-setup). Pangkalan pengetahuannya berada dalam memori: perkhidmatan, indeks atau kunci Azure AI Search tidak diperlukan.
 
 Pelajaran ini akan merangkumi
 
-- **Understand Agentic RAG:**  Pelajari tentang paradigma AI yang muncul di mana model bahasa besar (LLMs) merancang langkah seterusnya secara autonomi sambil menarik maklumat dari sumber data luaran.
-- **Grasp Iterative Maker-Checker Style:** Fahami gelung panggilan iteratif kepada LLM, diselang-seli dengan panggilan alat atau fungsi dan output berstruktur, yang direka untuk meningkatkan ketepatan dan mengendalikan pertanyaan yang cacat.
-- **Explore Practical Applications:** Kenal pasti senario di mana Agentic RAG menonjol, seperti persekitaran yang mengutamakan ketepatan, interaksi pangkalan data yang kompleks, dan aliran kerja yang berpanjangan.
+- **Memahami RAG Agentik:** Ketahui tentang paradigma AI baharu yang membolehkan model bahasa besar (LLM) merancang langkah seterusnya secara autonomi sambil mendapatkan maklumat daripada sumber data luaran.
+- **Memahami Gaya Pembuat-Pemeriksa Berulang:** Fahami gelung panggilan berulang kepada LLM, berselang-seli dengan panggilan alat atau fungsi dan output berstruktur, yang direka untuk meningkatkan ketepatan dan menangani pertanyaan yang cacat.
+- **Meneroka Aplikasi Praktikal:** Kenal pasti senario yang sesuai untuk RAG Agentik, seperti persekitaran yang mengutamakan ketepatan, interaksi pangkalan data yang kompleks dan aliran kerja yang berpanjangan.
 
-## Learning Goals
+## Matlamat Pembelajaran
 
-Selepas menamatkan pelajaran ini, anda akan tahu bagaimana/lebih memahami:
+Selepas melengkapkan pelajaran ini, anda akan mengetahui cara untuk/memahami:
 
-- **Understanding Agentic RAG:** Pelajari tentang paradigma AI yang muncul di mana model bahasa besar (LLMs) merancang langkah seterusnya secara autonomi sambil menarik maklumat dari sumber data luaran.
-- **Iterative Maker-Checker Style:** Fahami konsep gelung panggilan iteratif kepada LLM, diselang-seli dengan panggilan alat atau fungsi dan output berstruktur, yang direka untuk meningkatkan ketepatan dan mengendalikan pertanyaan yang cacat.
-- **Owning the Reasoning Process:** Fahami kemampuan sistem untuk menguasai proses penaakulan, membuat keputusan tentang bagaimana mendekati masalah tanpa bergantung pada laluan yang telah ditetapkan sebelumnya.
-- **Workflow:** Fahami bagaimana model agentik membuat keputusan secara berdikari untuk mendapatkan laporan tren pasaran, mengenal pasti data pesaing, menghubungkan metrik jualan dalaman, mensintesis penemuan, dan menilai strategi.
-- **Iterative Loops, Tool Integration, and Memory:** Pelajari tentang pergantungan sistem pada corak interaksi yang berulang, mengekalkan keadaan dan memori merentasi langkah untuk mengelakkan gelung berulang dan membuat keputusan yang lebih bermaklumat.
-- **Handling Failure Modes and Self-Correction:** Terokai mekanisme pembetulan diri yang kukuh dalam sistem, termasuk iterasi dan pengambilan semula pertanyaan, menggunakan alat diagnostik, dan bergantung kepada pengawasan manusia apabila perlu.
-- **Boundaries of Agency:** Fahami batasan Agentic RAG, dengan tumpuan kepada autonomi khusus domain, pergantungan infrastruktur, dan pematuhan kepada had keselamatan.
-- **Practical Use Cases and Value:** Kenal pasti senario di mana Agentic RAG menonjol, seperti persekitaran yang mengutamakan ketepatan, interaksi pangkalan data yang kompleks, dan aliran kerja yang berpanjangan.
-- **Governance, Transparency, and Trust:** Pelajari tentang kepentingan tadbir urus dan ketelusan, termasuk penaakulan yang boleh diterangkan, kawalan bias, dan pengawasan manusia.
+- **Memahami RAG Agentik:** Ketahui tentang paradigma AI baharu yang membolehkan model bahasa besar (LLM) merancang langkah seterusnya secara autonomi sambil mendapatkan maklumat daripada sumber data luaran.
+- **Gaya Pembuat-Pemeriksa Berulang:** Fahami konsep gelung panggilan berulang kepada LLM, berselang-seli dengan panggilan alat atau fungsi dan output berstruktur, yang direka untuk meningkatkan ketepatan dan menangani pertanyaan yang cacat.
+- **Menguasai Proses Penaakulan:** Fahami keupayaan sistem untuk menguasai proses penaakulannya sendiri, dengan membuat keputusan tentang cara menangani masalah tanpa bergantung pada laluan yang telah ditetapkan.
+- **Aliran Kerja:** Fahami cara model agentik membuat keputusan secara bebas untuk mendapatkan laporan trend pasaran, mengenal pasti data pesaing, mengaitkan metrik jualan dalaman, mensintesis dapatan dan menilai strategi.
+- **Gelung Berulang, Penyepaduan Alat dan Memori:** Ketahui tentang pergantungan sistem pada corak interaksi berulang, dengan mengekalkan keadaan dan memori merentas langkah untuk mengelakkan gelung berulang dan membuat keputusan yang termaklum.
+- **Mengendalikan Mod Kegagalan dan Pembetulan Kendiri:** Terokai mekanisme pembetulan kendiri sistem yang teguh, termasuk mengulang dan membuat pertanyaan semula, menggunakan alat diagnostik dan mendapatkan bantuan manusia.
+- **Batasan Keagenan:** Fahami batasan RAG Agentik, dengan tumpuan pada autonomi khusus domain, kebergantungan pada infrastruktur dan pematuhan kepada garis panduan.
+- **Kes Penggunaan Praktikal dan Nilai:** Kenal pasti senario yang sesuai untuk RAG Agentik, seperti persekitaran yang mengutamakan ketepatan, interaksi pangkalan data yang kompleks dan aliran kerja yang berpanjangan.
+- **Tadbir Urus, Ketelusan dan Kepercayaan:** Ketahui tentang kepentingan tadbir urus dan ketelusan, termasuk penaakulan yang boleh dijelaskan, kawalan berat sebelah dan pengawasan manusia.
 
-## What is Agentic RAG?
+## Apakah itu RAG Agentik?
 
-Agentic Retrieval-Augmented Generation (Agentic RAG) adalah paradigma AI yang sedang muncul di mana model bahasa besar (LLMs) tidak hanya menarik maklumat dari sumber data luaran tetapi juga merancang langkah seterusnya secara autonomi. Berbeza daripada corak ambil-kemudian-baca yang statik atau urutan permintaan (prompt) yang ditulis rapi, Agentic RAG melibatkan gelung panggilan iteratif kepada LLM, diselang-seli dengan panggilan alat atau fungsi dan output berstruktur. Pada setiap giliran, sistem menilai hasil yang diperoleh, memutuskan sama ada untuk memperhalusi pertanyaannya, memanggil alat tambahan jika perlu, dan meneruskan kitaran ini sehingga mencapai penyelesaian yang memuaskan.
+Penjanaan Dipertingkatkan Pengambilan Agentik (RAG Agentik) ialah paradigma AI baharu yang membolehkan model bahasa besar (LLM) merancang langkah seterusnya secara autonomi sambil mendapatkan maklumat daripada sumber luaran. Tidak seperti corak statik mendapatkan maklumat kemudian membacanya, RAG Agentik melibatkan panggilan berulang kepada LLM, berselang-seli dengan panggilan alat atau fungsi dan output berstruktur. Sistem ini menilai hasil, memperhalus pertanyaan, menggunakan alat tambahan jika perlu dan meneruskan kitaran ini sehingga penyelesaian yang memuaskan dicapai. Gaya “pembuat-pemeriksa” berulang ini meningkatkan ketepatan, menangani pertanyaan yang cacat dan memastikan hasil berkualiti tinggi.
 
-Gaya operasi iteratif “maker-checker” ini direka untuk meningkatkan ketepatan, mengendalikan pertanyaan yang cacat kepada pangkalan data berstruktur (contohnya NL2SQL), dan memastikan hasil yang seimbang dan berkualiti tinggi. Daripada bergantung semata-mata pada rantaian prompt yang direka secara teliti, sistem ini secara aktif menguasai proses penaakulan dirinya. Ia boleh menulis semula pertanyaan yang gagal, memilih kaedah pengambilan yang berbeza, dan menggabungkan pelbagai alat—seperti carian vektor dalam Azure AI Search, pangkalan data SQL, atau API tersuai—sebelum memuktamadkan jawapannya. Ini mengurangkan keperluan untuk rangka kerja orkestrasi yang terlalu kompleks. Sebaliknya, gelung yang agak mudah “panggilan LLM → guna alat → panggilan LLM → …” boleh menghasilkan output yang canggih dan berasas kukuh.
+Sistem ini secara aktif menguasai proses penaakulannya sendiri, menulis semula pertanyaan yang gagal, memilih kaedah mendapatkan maklumat yang berbeza dan menyepadukan berbilang alat—seperti carian vektor dalam Azure AI Search, pangkalan data SQL atau API tersuai—sebelum memuktamadkan jawapannya. Ciri yang membezakan sistem agentik ialah keupayaannya untuk menguasai proses penaakulannya sendiri. Pelaksanaan RAG tradisional bergantung pada laluan yang telah ditetapkan, tetapi sistem agentik menentukan urutan langkah secara autonomi berdasarkan kualiti maklumat yang ditemuinya.
 
-![Agentic RAG Core Loop](../../../translated_images/ms/agentic-rag-core-loop.c8f4b85c26920f71.webp)
+## Mentakrifkan Penjanaan Dipertingkatkan Pengambilan Agentik (RAG Agentik)
 
-## Owning the Reasoning Process
+Penjanaan Dipertingkatkan Pengambilan Agentik (RAG Agentik) ialah paradigma baharu dalam pembangunan AI yang membolehkan LLM bukan sahaja mendapatkan maklumat daripada sumber data luaran, tetapi juga merancang langkah seterusnya secara autonomi. Tidak seperti corak statik mendapatkan maklumat kemudian membacanya atau urutan gesaan yang ditulis dengan teliti, RAG Agentik melibatkan gelung panggilan berulang kepada LLM, berselang-seli dengan panggilan alat atau fungsi dan output berstruktur. Pada setiap giliran, sistem menilai hasil yang diperoleh, memutuskan sama ada pertanyaannya perlu diperhalus, menggunakan alat tambahan jika perlu dan meneruskan kitaran ini sehingga mencapai penyelesaian yang memuaskan.
 
-Kualiti pembedaan yang menjadikan sistem itu “agentic” ialah kemampuannya untuk menguasai proses penaakulannya. Pelaksanaan RAG tradisional sering bergantung pada manusia untuk menentukan laluan model terlebih dahulu: rantaian pemikiran yang menggariskan apa yang perlu diambil dan bila. Tetapi apabila sistem benar-benar agentik, ia memutuskan secara dalaman bagaimana untuk mendekati masalah. Ia bukan sekadar melaksanakan skrip; ia menentukan secara autonomi urutan langkah berdasarkan kualiti maklumat yang ditemuinya.
-Sebagai contoh, jika diminta untuk mencipta strategi pelancaran produk, ia tidak bergantung semata-mata pada prompt yang menerangkan keseluruhan aliran penyelidikan dan pembuatan keputusan. Sebaliknya, model agentik membuat keputusan secara berdikari untuk:
+Gaya operasi “pembuat-pemeriksa” berulang ini direka untuk meningkatkan ketepatan, menangani pertanyaan yang cacat kepada pangkalan data berstruktur (cth. NL2SQL) dan memastikan hasil yang seimbang serta berkualiti tinggi. Daripada bergantung semata-mata pada rantaian gesaan yang direka dengan teliti, sistem ini secara aktif menguasai proses penaakulannya sendiri. Sistem boleh menulis semula pertanyaan yang gagal, memilih kaedah mendapatkan maklumat yang berbeza dan menyepadukan berbilang alat—seperti carian vektor dalam Azure AI Search, pangkalan data SQL atau API tersuai—sebelum memuktamadkan jawapannya. Ini menghapuskan keperluan untuk rangka kerja pengorkestrasian yang terlalu kompleks. Sebaliknya, gelung yang agak ringkas, “panggilan LLM → penggunaan alat → panggilan LLM → …”, boleh menghasilkan output yang canggih dan berlandaskan maklumat.
 
-1. Retrieve current market trend reports using Bing Web Grounding
-2. Identify relevant competitor data using Azure AI Search.
-3.	Correlate historical internal sales metrics using Azure SQL Database.
-4.	Synthesize the findings into a cohesive strategy orchestrated via Azure OpenAI Service.
-5.	Evaluate the strategy for gaps or inconsistencies, prompting another round of retrieval if necessary.
-All of these steps—refining queries, choosing sources, iterating until “happy” with the answer—are decided by the model, not pre-scripted by a human.
+![Gelung Teras RAG Agentik](../../../translated_images/ms/agentic-rag-core-loop.c8f4b85c26920f71.webp)
 
-## Iterative Loops, Tool Integration, and Memory
+## Menguasai Proses Penaakulan
 
-![Tool Integration Architecture](../../../translated_images/ms/tool-integration.0f569710b5c17c10.webp)
+Ciri pembeza yang menjadikan sistem “agentik” ialah keupayaannya untuk menguasai proses penaakulannya sendiri. Pelaksanaan RAG tradisional sering bergantung pada manusia untuk menentukan laluan bagi model: rantaian pemikiran yang menggariskan perkara yang perlu diperoleh dan bila perlu mendapatkannya.
+Namun, apabila sistem benar-benar agentik, sistem itu membuat keputusan sendiri tentang cara menangani masalah. Sistem itu bukan sekadar melaksanakan skrip; sistem itu menentukan urutan langkah secara autonomi berdasarkan kualiti maklumat yang ditemuinya.
+Sebagai contoh, jika diminta menghasilkan strategi pelancaran produk, sistem itu tidak bergantung semata-mata pada gesaan yang memperincikan keseluruhan aliran kerja penyelidikan dan pembuatan keputusan. Sebaliknya, model agentik membuat keputusan sendiri untuk:
 
-Sistem agentik bergantung pada corak interaksi berlingkar:
+1. Mendapatkan laporan trend pasaran terkini menggunakan Bing Web Grounding
+2. Mengenal pasti data pesaing yang berkaitan menggunakan Azure AI Search.
+3.	Mengaitkan metrik jualan dalaman yang bersejarah menggunakan Azure SQL Database.
+4. Mensintesis dapatan menjadi strategi yang padu, diorkestrasikan melalui Azure OpenAI Service.
+5.	Menilai strategi untuk mengenal pasti jurang atau ketidakselarasan, lalu mencetuskan satu lagi pusingan mendapatkan maklumat jika perlu.
+Semua langkah ini—memperhalus pertanyaan, memilih sumber dan mengulang sehingga “berpuas hati” dengan jawapan—ditentukan oleh model, bukannya diprasipkan oleh manusia.
 
-- **Initial Call:** Matlamat pengguna (iaitu prompt pengguna) dibentangkan kepada LLM.
-- **Tool Invocation:** Jika model mengenal pasti maklumat yang hilang atau arahan yang samar, ia memilih alat atau kaedah pengambilan—seperti pertanyaan pangkalan data vektor (contohnya carian hibrid Azure AI Search ke atas data peribadi) atau panggilan SQL berstruktur—untuk mengumpul lebih banyak konteks.
-- **Assessment & Refinement:** Selepas menyemak data yang dikembalikan, model memutuskan sama ada maklumat itu mencukupi. Jika tidak, ia memperhalusi pertanyaan, mencuba alat berbeza, atau melaraskan pendekatannya.
-- **Repeat Until Satisfied:** Kitaran ini diteruskan sehingga model menentukan bahawa ia mempunyai kejelasan dan bukti yang mencukupi untuk memberikan jawapan muktamad yang beralasan baik.
-- **Memory & State:** Kerana sistem mengekalkan keadaan dan memori merentasi langkah, ia boleh mengingati percubaan sebelumnya dan hasilnya, mengelakkan gelung berulang dan membuat keputusan yang lebih bermaklumat ketika meneruskan.
+## Gelung Berulang, Penyepaduan Alat dan Memori
 
-Seiring masa, ini mewujudkan rasa kefahaman yang berkembang, membolehkan model menavigasi tugas bertingkat yang kompleks tanpa memerlukan campur tangan manusia yang kerap atau pembentukan semula prompt.
+![Seni Bina Penyepaduan Alat](../../../translated_images/ms/tool-integration.0f569710b5c17c10.webp)
 
-## Handling Failure Modes and Self-Correction
+Sistem agentik bergantung pada corak interaksi berulang:
 
-Autonomi Agentic RAG juga melibatkan mekanisme pembetulan diri yang kukuh. Apabila sistem menemui jalan buntu—seperti mengambil dokumen yang tidak relevan atau menghadapi pertanyaan yang cacat—ia boleh:
+- **Panggilan Awal:** Matlamat pengguna (iaitu gesaan pengguna) diberikan kepada LLM.
+- **Penggunaan Alat:** Jika model mengenal pasti maklumat yang tiada atau arahan yang samar-samar, model memilih alat atau kaedah mendapatkan maklumat—seperti pertanyaan pangkalan data vektor (cth. carian Hibrid Azure AI Search terhadap data peribadi) atau panggilan SQL berstruktur—untuk mengumpulkan lebih banyak konteks.
+- **Penilaian & Pemurnian:** Selepas menyemak data yang dikembalikan, model memutuskan sama ada maklumat itu mencukupi. Jika tidak, model memperhalus pertanyaan, mencuba alat lain atau melaraskan pendekatannya.
+- **Ulang Sehingga Berpuas Hati:** Kitaran ini berterusan sehingga model menentukan bahawa maklumat dan bukti yang mencukupi telah diperoleh untuk memberikan jawapan akhir yang bernas.
+- **Memori & Keadaan:** Oleh sebab sistem mengekalkan keadaan dan memori merentas langkah, sistem boleh mengingati percubaan terdahulu serta hasilnya, mengelakkan gelung berulang dan membuat keputusan yang lebih termaklum sepanjang proses.
 
-- **Iterate and Re-Query:** Daripada memberikan respons bernilai rendah, model mencuba strategi carian baru, menulis semula pertanyaan pangkalan data, atau melihat set data alternatif.
-- **Use Diagnostic Tools:** Sistem mungkin memanggil fungsi tambahan yang direka untuk membantunya menyahpepijat langkah penaakulan atau mengesahkan ketepatan data yang diambil. Alat seperti Azure AI Tracing akan penting untuk membolehkan pemerhatian dan pemantauan yang kukuh.
-- **Fallback on Human Oversight:** Untuk senario berisiko tinggi atau yang berulang kali gagal, model mungkin menandakan ketidakpastian dan meminta panduan manusia. Setelah manusia memberikan maklum balas pembetulan, model boleh menggabungkan pengajaran itu ke hadapan.
+Lama-kelamaan, hal ini mewujudkan pemahaman yang berkembang, membolehkan model menavigasi tugasan kompleks yang melibatkan berbilang langkah tanpa memerlukan manusia campur tangan atau mengubah suai gesaan secara berterusan.
 
-Pendekatan iteratif dan dinamik ini membolehkan model sentiasa memperbaiki diri, memastikan ia bukan sekadar sistem sekali sahaja tetapi satu yang belajar daripada kesilapan sepanjang sesi tertentu.
+## Mengendalikan Mod Kegagalan dan Pembetulan Kendiri
 
-![Self Correction Mechanism](../../../translated_images/ms/self-correction.da87f3783b7f174b.webp)
+Autonomi RAG Agentik turut merangkumi mekanisme pembetulan kendiri yang teguh. Apabila sistem menemui jalan buntu—seperti mendapatkan dokumen yang tidak berkaitan atau menemui pertanyaan yang cacat—sistem boleh:
 
-## Boundaries of Agency
+- **Mengulang dan Membuat Pertanyaan Semula:** Daripada memberikan respons yang kurang bernilai, model mencuba strategi carian baharu, menulis semula pertanyaan pangkalan data atau melihat set data alternatif.
+- **Menggunakan Alat Diagnostik:** Sistem mungkin menggunakan fungsi tambahan yang direka untuk membantu menyahpepijat langkah penaakulannya atau mengesahkan ketepatan data yang diperoleh. Alat seperti Azure AI Tracing akan menjadi penting untuk membolehkan kebolehcerapan dan pemantauan yang teguh.
+- **Mendapatkan Pengawasan Manusia:** Untuk senario berisiko tinggi atau kegagalan berulang, model mungkin menandakan ketidakpastian dan meminta panduan manusia. Setelah manusia memberikan maklum balas pembetulan, model boleh menerapkan pengajaran itu pada masa hadapan.
 
-Walaupun ia mempunyai autonomi dalam sesuatu tugas, Agentic RAG bukanlah setara dengan Kecerdasan Am Buatan. Keupayaan “agenik”nya terhad kepada alat, sumber data, dan dasar yang disediakan oleh pembangun manusia. Ia tidak boleh mencipta alat sendiri atau melangkaui sempadan domain yang telah ditetapkan. Sebaliknya, ia cemerlang dalam mengatur sumber yang ada secara dinamik.
-Perbezaan utama daripada bentuk AI yang lebih maju termasuk:
+Pendekatan berulang dan dinamik ini membolehkan model terus bertambah baik, memastikan sistem bukan sekadar sistem sekali guna, tetapi sistem yang belajar daripada kesilapannya sepanjang sesi.
 
-1. **Domain-Specific Autonomy:** Sistem Agentic RAG tertumpu pada mencapai matlamat yang ditakrifkan pengguna dalam domain yang dikenali, menggunakan strategi seperti penulisan semula pertanyaan atau pemilihan alat untuk memperbaiki hasil.
-2. **Infrastructure-Dependent:** Keupayaan sistem bergantung kepada alat dan data yang diintegrasikan oleh pembangun. Ia tidak boleh melampaui sempadan ini tanpa campur tangan manusia.
-3. **Respect for Guardrails:** Garis panduan etika, peraturan pematuhan, dan polisi perniagaan kekal sangat penting. Kebebasan agen sentiasa dihadkan oleh langkah keselamatan dan mekanisme pengawasan (diharapkan?)
+![Mekanisme Pembetulan Kendiri](../../../translated_images/ms/self-correction.da87f3783b7f174b.webp)
 
-## Practical Use Cases and Value
+## Batasan Keagenan
 
-Agentic RAG menonjol dalam senario yang memerlukan pemurnian iteratif dan ketelitian:
+Walaupun bersifat autonomi dalam sesuatu tugasan, RAG Agentik tidak setara dengan Kecerdasan Am Buatan. Keupayaan “agentik”nya terhad kepada alat, sumber data dan dasar yang disediakan oleh pembangun manusia. Sistem ini tidak boleh mencipta alat sendiri atau melangkaui sempadan domain yang telah ditetapkan. Sebaliknya, sistem ini cemerlang dalam mengorkestrasikan sumber yang tersedia secara dinamik.
+Perbezaan utama berbanding bentuk AI yang lebih maju termasuk:
 
-1. **Correctness-First Environments:** Dalam pemeriksaan pematuhan, analisis peraturan, atau penyelidikan undang-undang, model agentik boleh berulang kali mengesahkan fakta, merujuk pelbagai sumber, dan menulis semula pertanyaan sehingga ia menghasilkan jawapan yang disemak rapi.
-2. **Complex Database Interactions:** Apabila berurusan dengan data berstruktur di mana pertanyaan sering kali gagal atau perlu disesuaikan, sistem boleh secara autonomi memperhalusi pertanyaannya menggunakan Azure SQL atau Microsoft Fabric OneLake, memastikan pengambilan akhir sejajar dengan niat pengguna.
-3. **Extended Workflows:** Sesi yang berjalan lebih lama mungkin berkembang apabila maklumat baru muncul. Agentic RAG boleh terus memasukkan data baru, mengubah strategi apabila ia mempelajari lebih banyak tentang ruang masalah.
+1. **Autonomi Khusus Domain:** Sistem RAG Agentik tertumpu pada pencapaian matlamat yang ditentukan pengguna dalam domain yang diketahui, dengan menggunakan strategi seperti penulisan semula pertanyaan atau pemilihan alat untuk meningkatkan hasil.
+2. **Bergantung pada Infrastruktur:** Keupayaan sistem bergantung pada alat dan data yang disepadukan oleh pembangun. Sistem tidak boleh melangkaui batasan ini tanpa campur tangan manusia.
+3. **Pematuhan kepada Garis Panduan:** Garis panduan etika, peraturan pematuhan dan dasar perniagaan kekal sangat penting. Kebebasan agen sentiasa dikekang oleh langkah keselamatan dan mekanisme pengawasan (harap-harap?)
 
-## Governance, Transparency, and Trust
+## Kes Penggunaan Praktikal dan Nilai
 
-Apabila sistem ini menjadi lebih autonomi dalam penaakulan mereka, tadbir urus dan ketelusan menjadi penting:
+RAG Agentik cemerlang dalam senario yang memerlukan pemurnian berulang dan ketepatan:
 
-- **Explainable Reasoning:** Model boleh memberikan jejak audit tentang pertanyaan yang dibuat, sumber yang dirujuk, dan langkah penaakulan yang diambil untuk mencapai kesimpulan. Alat seperti Azure AI Content Safety dan Azure AI Tracing / GenAIOps boleh membantu mengekalkan ketelusan dan mengurangkan risiko.
-- **Bias Control and Balanced Retrieval:** Pembangun boleh melaras strategi pengambilan untuk memastikan sumber data yang seimbang dan mewakili dipertimbangkan, dan secara berkala mengaudit output untuk mengesan bias atau corak yang condong menggunakan model tersuai untuk organisasi sains data maju yang menggunakan Azure Machine Learning.
-- **Human Oversight and Compliance:** Untuk tugas sensitif, semakan manusia kekal penting. Agentic RAG tidak menggantikan pertimbangan manusia dalam keputusan berisiko tinggi—ia mengagumkannya dengan menyediakan pilihan yang disemak rapi.
+1. **Persekitaran yang Mengutamakan Ketepatan:** Dalam semakan pematuhan, analisis kawal selia atau penyelidikan undang-undang, model agentik boleh mengesahkan fakta berulang kali, merujuk berbilang sumber dan menulis semula pertanyaan sehingga menghasilkan jawapan yang disemak dengan teliti.
+2. **Interaksi Pangkalan Data yang Kompleks:** Apabila berurusan dengan data berstruktur yang pertanyaannya kerap gagal atau perlu dilaraskan, sistem boleh memperhalus pertanyaannya secara autonomi menggunakan Azure SQL atau Microsoft Fabric OneLake, bagi memastikan hasil perolehan akhir selaras dengan hasrat pengguna.
+3. **Aliran Kerja yang Berpanjangan:** Sesi yang berjalan lebih lama mungkin berubah apabila maklumat baharu muncul. RAG Agentik boleh terus menggabungkan data baharu dan mengubah strategi apabila sistem mempelajari lebih banyak perkara tentang ruang masalah.
 
-Mempunyai alat yang menyediakan rekod tindakan yang jelas adalah penting. Tanpanya, menyahpepijat proses berbilang langkah boleh menjadi sangat sukar. Lihat contoh berikut dari Literal AI (syarikat di belakang Chainlit) untuk satu Agent run:
+## Tadbir Urus, Ketelusan dan Kepercayaan
 
-![AgentRunExample](../../../translated_images/ms/AgentRunExample.471a94bc40cbdc0c.webp)
+Apabila sistem ini menjadi lebih autonomi dalam penaakulannya, tadbir urus dan ketelusan amat penting:
 
-## Conclusion
+- **Penaakulan yang Boleh Dijelaskan:** Model boleh menyediakan jejak audit tentang pertanyaan yang dibuat, sumber yang dirujuk dan langkah penaakulan yang diambil untuk mencapai kesimpulan. Alat seperti Azure AI Content Safety dan Azure AI Tracing / GenAIOps boleh membantu mengekalkan ketelusan dan mengurangkan risiko.
+- **Kawalan Berat Sebelah dan Perolehan Seimbang:** Pembangun boleh melaraskan strategi mendapatkan maklumat bagi memastikan sumber data yang seimbang dan mewakili dipertimbangkan, serta mengaudit output secara berkala untuk mengesan berat sebelah atau corak yang menyimpang menggunakan model tersuai bagi organisasi sains data lanjutan yang menggunakan Azure Machine Learning.
+- **Pengawasan Manusia dan Pematuhan:** Untuk tugasan sensitif, semakan manusia kekal penting. RAG Agentik tidak menggantikan pertimbangan manusia dalam keputusan berisiko tinggi—sebaliknya, RAG Agentik mempertingkatkannya dengan menyediakan pilihan yang disemak dengan lebih teliti.
 
-Agentic RAG mewakili evolusi semula jadi dalam cara sistem AI mengendalikan tugas yang kompleks dan intensif data. Dengan mengguna pakai corak interaksi berlingkar, memilih alat secara autonomi, dan memperhalusi pertanyaan sehingga mencapai hasil berkualiti tinggi, sistem ini bergerak melampaui pengikut arahan statik kepada pembuat keputusan yang lebih adaptif dan sedar konteks. Walaupun masih diikat oleh infrastruktur dan garis panduan etika yang ditetapkan manusia, keupayaan agentik ini membolehkan interaksi AI yang lebih kaya, lebih dinamik, dan akhirnya lebih berguna untuk perusahaan dan pengguna akhir.
+Alat yang memberikan rekod tindakan yang jelas amat penting. Tanpanya, penyahpepijatan proses berbilang langkah boleh menjadi sangat sukar. Lihat contoh berikut daripada Literal AI (syarikat di sebalik Chainlit) bagi satu proses Agent:
 
-### Got More Questions about Agentic RAG?
+![Contoh Proses Agen](../../../translated_images/ms/AgentRunExample.471a94bc40cbdc0c.webp)
 
-Sertai the [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) untuk berjumpa dengan pelajar lain, menghadiri jam pejabat dan dapatkan soalan AI Agents anda dijawab.
+## Kesimpulan
 
-## Additional Resources
-- <a href="https://learn.microsoft.com/training/modules/use-own-data-azure-openai" target="_blank">Laksanakan Retrieval Augmented Generation (RAG) dengan Azure OpenAI Service: Pelajari cara menggunakan data anda sendiri dengan Azure OpenAI Service. Modul Microsoft Learn ini menyediakan panduan menyeluruh tentang pelaksanaan RAG</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/concepts/evaluation-approach-gen-ai" target="_blank">Penilaian aplikasi AI generatif dengan Microsoft Foundry: Artikel ini merangkumi penilaian dan perbandingan model pada set data yang tersedia secara awam, termasuk aplikasi Agentic AI dan seni bina RAG</a>
-- <a href="https://weaviate.io/blog/what-is-agentic-rag" target="_blank">Apakah Agentic RAG | Weaviate</a>
-- <a href="https://ragaboutit.com/agentic-rag-a-complete-guide-to-agent-based-retrieval-augmented-generation/" target="_blank">Agentic RAG: Panduan Lengkap untuk Retrieval Augmented Generation Berasaskan Ejen – Berita dari generation RAG</a>
-- <a href="https://huggingface.co/learn/cookbook/agent_rag" target="_blank">Agentic RAG: Tingkatkan RAG anda dengan pembentukan semula pertanyaan dan pertanyaan sendiri! Hugging Face Open-Source AI Cookbook</a>
-- <a href="https://youtu.be/aQ4yQXeB1Ss?si=2HUqBzHoeB5tR04U" target="_blank">Menambah Lapisan Agentic kepada RAG</a>
+RAG Agentik merupakan evolusi semula jadi dalam cara sistem AI mengendalikan tugasan kompleks yang melibatkan banyak data. Dengan menggunakan corak interaksi berulang, memilih alat secara autonomi dan memperhalus pertanyaan sehingga mencapai hasil berkualiti tinggi, sistem ini melangkaui pematuhan gesaan statik menjadi pembuat keputusan yang lebih adaptif dan peka terhadap konteks. Walaupun masih dibatasi oleh infrastruktur yang ditentukan manusia dan garis panduan etika, keupayaan agentik ini membolehkan interaksi AI yang lebih kaya, dinamik dan akhirnya lebih berguna untuk perusahaan serta pengguna akhir.
+
+### Ada Lagi Soalan tentang RAG Agentik?
+
+Sertai [Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) untuk berkenalan dengan pelajar lain, menghadiri waktu konsultasi dan mendapatkan jawapan kepada soalan anda tentang Ejen AI.
+
+## Sumber Tambahan
+
+- <a href="https://learn.microsoft.com/training/modules/use-own-data-azure-openai" target="_blank">Laksanakan Penjanaan Dipertingkatkan Pengambilan (RAG) dengan Azure OpenAI Service: Ketahui cara menggunakan data anda sendiri dengan Azure OpenAI Service. Modul Microsoft Learn ini menyediakan panduan menyeluruh tentang pelaksanaan RAG</a>
+- <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Penilaian dan kebolehcerapan dalam Microsoft Foundry</a>
+- <a href="https://weaviate.io/blog/what-is-agentic-rag" target="_blank">Apakah itu RAG Agentik | Weaviate</a>
+- <a href="https://ragaboutit.com/agentic-rag-a-complete-guide-to-agent-based-retrieval-augmented-generation/" target="_blank">RAG Agentik: Panduan Lengkap kepada Penjanaan Dipertingkatkan Pengambilan Berasaskan Agen – Berita daripada generation RAG</a>
+- <a href="https://huggingface.co/learn/cookbook/agent_rag" target="_blank">RAG Agentik: tingkatkan prestasi RAG anda dengan perumusan semula pertanyaan dan pertanyaan kendiri! Buku Masakan AI Sumber Terbuka Hugging Face</a>
+- <a href="https://youtu.be/aQ4yQXeB1Ss?si=2HUqBzHoeB5tR04U" target="_blank">Menambahkan Lapisan Agentik pada RAG</a>
 - <a href="https://www.youtube.com/watch?v=zeAyuLc_f3Q&t=244s" target="_blank">Masa Depan Pembantu Pengetahuan: Jerry Liu</a>
-- <a href="https://www.youtube.com/watch?v=AOSjiXP1jmQ" target="_blank">Cara Membina Sistem Agentic RAG</a>
-- <a href="https://ignite.microsoft.com/sessions/BRK102?source=sessions" target="_blank">Menggunakan Microsoft Foundry Agent Service untuk menskala ejen AI anda</a>
+- <a href="https://www.youtube.com/watch?v=AOSjiXP1jmQ" target="_blank">Cara Membina Sistem RAG Agentik</a>
+- <a href="https://ignite.microsoft.com/sessions/BRK102?source=sessions" target="_blank">Menggunakan Perkhidmatan Ejen Microsoft Foundry untuk menskalakan ejen AI anda</a>
 
 ### Kertas Akademik
 
-- <a href="https://arxiv.org/abs/2303.17651" target="_blank">2303.17651 Self-Refine: Pemurnian Iteratif dengan Maklum Balas Diri</a>
-- <a href="https://arxiv.org/abs/2303.11366" target="_blank">2303.11366 Reflexion: Ejen Bahasa dengan Pembelajaran Penguatan Verbal</a>
-- <a href="https://arxiv.org/abs/2305.11738" target="_blank">2305.11738 CRITIC: Model Bahasa Besar Boleh Memperbetulkan Diri dengan Kritikan Interaktif Bersama Alat</a>
-- <a href="https://arxiv.org/abs/2501.09136" target="_blank">2501.09136 Agentic Retrieval-Augmented Generation: Tinjauan mengenai Agentic RAG</a>
+- <a href="https://arxiv.org/abs/2303.17651" target="_blank">2303.17651 Self-Refine: Penambahbaikan Berulang dengan Maklum Balas Kendiri</a>
+- <a href="https://arxiv.org/abs/2303.11366" target="_blank">2303.11366 Reflexion: Ejen Bahasa dengan Pembelajaran Pengukuhan Verbal</a>
+- <a href="https://arxiv.org/abs/2305.11738" target="_blank">2305.11738 CRITIC: Model Bahasa Besar Boleh Membetulkan Kendiri dengan Kritikan Interaktif Alat</a>
+- <a href="https://arxiv.org/abs/2501.09136" target="_blank">2501.09136 Penjanaan Dipertingkatkan Pengambilan Agentik: Tinjauan tentang RAG Agentik</a>
+
+## Menguji Ejen Ini Secara Ringkas (Pilihan)
+
+Selepas anda mempelajari cara menggunakan ejen dalam [Pelajaran 16](../16-deploying-scalable-agents/README.md), anda boleh menguji `TravelRAGAgent` pelajaran ini secara ringkas — dengan menyemak bahawa jawapannya kekal berpandukan pangkalan pengetahuan — menggunakan [`tests/lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json). Lihat [`tests/README.md`](../tests/README.md) untuk mengetahui cara menjalankannya.
 
 ## Pelajaran Sebelumnya
 
@@ -140,6 +154,6 @@ Sertai the [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) untuk b
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Penafian:
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI Co-op Translator (https://github.com/Azure/co-op-translator). Walaupun kami berusaha sedaya upaya untuk ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi ralat atau ketidakakuratan. Dokumen asal dalam bahasa asalnya hendaklah dianggap sebagai sumber rujukan yang muktamad. Untuk maklumat yang kritikal, disarankan mendapatkan terjemahan profesional oleh penterjemah manusia. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsiran yang timbul daripada penggunaan terjemahan ini.
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

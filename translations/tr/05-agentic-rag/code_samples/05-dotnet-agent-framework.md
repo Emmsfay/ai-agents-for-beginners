@@ -1,135 +1,124 @@
-# 🔍 Azure AI Foundry ile Kurumsal RAG (.NET)
+# 🔍 Microsoft Foundry ile Kurumsal RAG (.NET)
 
 ## 📋 Öğrenme Hedefleri
 
-Bu not defteri, Microsoft Agent Framework'ü .NET ile kullanarak kurumsal düzeyde Geri Alımlı Üretim (RAG) sistemleri oluşturmayı gösterir. Belgeler arasında arama yapabilen ve kurumsal güvenlik ve ölçeklenebilirlik ile doğru, bağlama duyarlı yanıtlar sağlayabilen üretime hazır ajanlar oluşturmayı öğreneceksiniz.
+Microsoft Agent Framework’ü ve sürümlendirilmiş bir Microsoft Foundry aracısını kullanarak, sağlanan `document.md`.
 
-**Oluşturacağınız Kurumsal RAG Özellikleri:**
-- 📚 **Belge Zekası**: Azure AI hizmetleri ile gelişmiş belge işleme
-- 🔍 **Semantik Arama**: Kurumsal özelliklere sahip yüksek performanslı vektör arama
-- 🛡️ **Güvenlik Entegrasyonu**: Rol tabanlı erişim ve veri koruma desenleri
-- 🏢 **Ölçeklenebilir Mimari**: İzleme ile üretime hazır RAG sistemleri
+- Belgeyi yükleyin ve vektör deposunda dizinlenmesi tamamlanana kadar bekleyin.
+- Aracıya, kapsamı bu depoyla sınırlı bir File Search aracı verin.
+- Kaynak gösteren bir yanıt isteyin. Aracının talimatı uyarınca yanıt vermeyi reddedip reddetmediğini görmek için konuyla ilgisiz bir soru sorun.
+- Alıştırmadan sonra yüklenen dosyayı, depoyu ve aracı sürümünü kaldırın.
 
 ## 🎯 Kurumsal RAG Mimarisi
 
 ### Temel Kurumsal Bileşenler
-- **Azure AI Foundry**: Güvenlik ve uyumluluk ile yönetilen kurumsal AI platformu
-- **Kalıcı Ajanlar**: Konuşma geçmişi ve bağlam yönetimi ile durum bilgisi olan ajanlar
-- **Vektör Deposu Yönetimi**: Kurumsal düzeyde belge indeksleme ve alma
-- **Kimlik Entegrasyonu**: Azure AD kimlik doğrulama ve rol tabanlı erişim kontrolü
+- **Microsoft Foundry**: Güvenlik ve uyumluluk özelliklerine sahip yönetilen kurumsal yapay zekâ platformu
+- **Sürümlendirilmiş aracılar**: Bildirimsel Foundry aracı tanımı, File Search’ü bu çalıştırmanın vektör deposuna bağlar
+- **Vektör Deposu Yönetimi**: Kurumsal düzeyde belge dizinleme ve erişim
+- **Kimlik Entegrasyonu**: Microsoft Entra ID kimlik doğrulaması ve rol tabanlı erişim denetimi
 
-### .NET Kurumsal Avantajları
-- **Tip Güvenliği**: RAG işlemleri ve veri yapıları için derleme zamanı doğrulama
-- **Asenkron Performans**: Bloklama yapmayan belge işleme ve arama işlemleri
-- **Bellek Yönetimi**: Büyük belge koleksiyonları için verimli kaynak kullanımı
-- **Entegrasyon Desenleri**: Bağımlılık enjeksiyonu ile yerel Azure hizmet entegrasyonu
+### .NET ile Kurumsal Avantajlar
+- **Tür Güvenliği**: RAG işlemleri ve veri yapıları için derleme zamanında doğrulama
+- **Asenkron Performans**: Engellemeyen belge işleme ve arama işlemleri
+- **Bellek Yönetimi**: Büyük belge koleksiyonlarında verimli kaynak kullanımı
+- **Entegrasyon Kalıpları**: Bağımlılık ekleme ile yerel Azure hizmeti entegrasyonu
 
 ## 🏗️ Teknik Mimari
 
-### Kurumsal RAG Boru Hattı
+### Kurumsal RAG İş Akışı
 ```
-Document Upload → Security Validation → Vector Processing → Index Creation
-                      ↓                    ↓                  ↓
-User Query → Authentication → Semantic Search → Context Ranking → AI Response
+Upload document → Index in vector store → Bind store to agent version
+User question → Project Responses API → File Search → Grounded answer
 ```
 
 ### Temel .NET Bileşenleri
-- **Azure.AI.Agents.Persistent**: Durum kalıcılığı ile kurumsal ajan yönetimi
-- **Azure.Identity**: Güvenli Azure hizmet erişimi için entegre kimlik doğrulama
-- **Microsoft.Agents.AI.AzureAI**: Azure'a optimize edilmiş ajan çerçeve uygulaması
-- **System.Linq.Async**: Yüksek performanslı asenkron LINQ işlemleri
+- **Azure.AI.Projects**: Sürümlendirilmiş bir aracı oluşturun ve projeye kapsamlandırılmış dosya, vektör deposu ve Responses istemcilerini alın.
+- **Azure.Identity**: kullanın `AzureCliCredential` sonrasında `az login`.
+- **Microsoft Agent Framework**: Sürüme bağlı Responses istemcisini bir `AIAgent` uyarlayın ve soruyu bir `AgentSession`.
 
 ## 🔧 Kurumsal Özellikler ve Avantajlar
 
+Güvenlik, ölçeklendirme ve dağıtım bölümleri, bu örneğin uyguladığı denetimleri değil, örneği genişletirken göz önünde bulundurulması gerekenleri açıklar.
+
 ### Güvenlik ve Uyumluluk
-- **Azure AD Entegrasyonu**: Kurumsal kimlik yönetimi ve kimlik doğrulama
-- **Rol Tabanlı Erişim**: Belge erişimi ve işlemleri için ince ayarlı izinler
-- **Veri Koruma**: Hassas belgeler için dinlenme ve aktarım sırasında şifreleme
+- **Microsoft Entra ID Entegrasyonu**: Kurumsal kimlik yönetimi ve kimlik doğrulaması
+- **Rol Tabanlı Erişim**: Belge erişimi ve işlemler için ayrıntılı izinler
+- **Veri Koruma**: Hassas belgeler için bekleme sırasında ve aktarım sırasında şifreleme
 - **Denetim Günlüğü**: Uyumluluk gereksinimleri için kapsamlı etkinlik takibi
 
 ### Performans ve Ölçeklenebilirlik
-- **Bağlantı Havuzu**: Verimli Azure hizmet bağlantı yönetimi
-- **Asenkron İşleme**: Yüksek verim senaryoları için bloklama yapmayan işlemler
-- **Önbellek Stratejileri**: Sık erişilen belgeler için akıllı önbellekleme
-- **Yük Dengeleme**: Büyük ölçekli dağıtımlar için dağıtılmış işleme
+- **Bağlantı Havuzu**: Azure hizmeti bağlantılarının verimli yönetimi
+- **Asenkron İşleme**: Yüksek aktarım hızlı senaryolar için engellemeyen işlemler
+- **Önbelleğe Alma Stratejileri**: Sık erişilen belgeler için akıllı önbelleğe alma
+- **Yük Dengeleme**: Büyük ölçekli dağıtımlar için dağıtık işleme
 
 ### Yönetim ve İzleme
-- **Sağlık Kontrolleri**: RAG sistem bileşenleri için yerleşik izleme
-- **Performans Metrikleri**: Arama kalitesi ve yanıt süreleri hakkında ayrıntılı analiz
-- **Hata Yönetimi**: Yeniden deneme politikaları ile kapsamlı istisna yönetimi
-- **Yapılandırma Yönetimi**: Doğrulama ile ortam spesifik ayarlar
+- **Sağlık Denetimleri**: RAG sistemi bileşenleri için yerleşik izleme
+- **Performans Ölçümleri**: Arama kalitesi ve yanıt süreleri hakkında ayrıntılı analizler
+- **Hata İşleme**: Yeniden deneme ilkeleriyle kapsamlı özel durum yönetimi
+- **Yapılandırma Yönetimi**: Doğrulamalı, ortama özgü ayarlar
 
 ## ⚙️ Ön Koşullar ve Kurulum
 
+Şu dizinden çalıştırın: `05-agentic-rag/code_samples` şunun çözümlenmesi için: `document.md` . C# (.NET Interactive) not defteri için bir kernel kullanın. Sabitlenmiş SDK paketlerindeki bazı Responses ve araç türleri deneyseldir; örnekler bu tanılama uyarılarını açıkça etkinleştirir.
+
 **Geliştirme Ortamı:**
-- .NET 9.0 SDK veya üstü
-- Visual Studio 2022 veya C# uzantılı VS Code
-- Azure AI Foundry erişimi olan Azure aboneliği
+- .NET 10 SDK veya üzeri
+- .NET 10 destekli Visual Studio veya C ile VS Code# uzantısı
+- Microsoft Foundry erişimi olan Azure aboneliği
 
 **Gerekli NuGet Paketleri:**
 ```xml
-<PackageReference Include="Microsoft.Extensions.AI" Version="9.9.0" />
-<PackageReference Include="Azure.AI.Agents.Persistent" Version="1.2.0-beta.5" />
-<PackageReference Include="Azure.Identity" Version="1.15.0" />
-<PackageReference Include="System.Linq.Async" Version="6.0.3" />
-<PackageReference Include="DotNetEnv" Version="3.1.1" />
+<PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+<PackageReference Include="Azure.Identity" Version="1.21.0" />
+<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+<PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+<PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Azure Kimlik Doğrulama Ayarı:**
-```bash
-# Install Azure CLI and authenticate
-az login
-az account set --subscription "your-subscription-id"
+**Ortam ve izinler:** Şununla oturum açın: `az login`. Kimliğinizin, aracının sürümünü oluşturmak ve File Search’ü kullanmak için projede şu **Foundry User** rolüne sahip olması gerekir. Proje erişimini doğrulamak için şu adımları izleyin: [Kurs Kurulumu](../../00-course-setup/README.md) . Bu kabuk değişkenlerini ayarlayın veya bunları izlenmeyen bir `.env`:
+
+```env
+AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-**Ortam Yapılandırması:**
-* Azure AI Foundry yapılandırması (Azure CLI aracılığıyla otomatik olarak işlenir)
-* Doğru Azure aboneliğine kimlik doğrulaması yapıldığından emin olun
+Dağıtım, Responses ve File Search’ü desteklemelidir. Uygulama yalnızca sağlanan `document.md`dosyasını yükler, dizinlemenin tamamlanmasını bekler ve ardından oluşturduğu sürümü sorgular. Bu sürümü, vektör deposunu ve yüklenen dosyayı silmeyi `finally`içinde dener. Çalıştırma yarıda kesilirse projede kalan öğeleri kontrol edin.
 
-## 📊 Kurumsal RAG Desenleri
+## 📊 Kurumsal RAG Kalıpları
 
-### Belge Yönetimi Desenleri
-- **Toplu Yükleme**: Büyük belge koleksiyonlarının verimli işlenmesi
-- **Artımlı Güncellemeler**: Gerçek zamanlı belge ekleme ve değiştirme
-- **Sürüm Kontrolü**: Belge sürümlendirme ve değişiklik takibi
+### Belge Yönetimi Kalıpları
+- **Toplu Yükleme**: Büyük belge koleksiyonlarının verimli biçimde işlenmesi
+- **Artımlı Güncellemeler**: Belgelerin gerçek zamanlı eklenmesi ve değiştirilmesi
+- **Sürüm Denetimi**: Belge sürümlendirme ve değişiklik takibi
 - **Meta Veri Yönetimi**: Zengin belge öznitelikleri ve taksonomi
 
-### Arama ve Alma Desenleri
-- **Hibrit Arama**: Optimal sonuçlar için semantik ve anahtar kelime aramasını birleştirme
-- **Fasetsel Arama**: Çok boyutlu filtreleme ve kategorilendirme
-- **Alaka Ayarı**: Alan spesifik ihtiyaçlar için özel puanlama algoritmaları
-- **Sonuç Sıralama**: İş mantığı entegrasyonu ile gelişmiş sıralama
+### Arama ve Erişim Kalıpları
+- **Karma Arama**: En iyi sonuçlar için anlamsal arama ile anahtar sözcük aramasını birleştirme
+- **Yönlü Arama**: Çok boyutlu filtreleme ve kategorilere ayırma
+- **İlgililik Ayarı**: Alana özgü ihtiyaçlar için özel puanlama algoritmaları
+- **Sonuç Sıralama**: İş mantığı entegrasyonuyla gelişmiş sıralama
 
-### Güvenlik Desenleri
-- **Belge Düzeyinde Güvenlik**: Her belge için ince ayarlı erişim kontrolü
-- **Veri Sınıflandırması**: Otomatik hassasiyet etiketleme ve koruma
-- **Denetim İzleri**: Tüm RAG işlemlerinin kapsamlı günlüğü
-- **Gizlilik Koruması**: Kişisel Bilgi Tespiti ve sansürleme yetenekleri
+### Güvenlik Kalıpları
+- **Belge Düzeyinde Güvenlik**: Her belge için ayrıntılı erişim denetimi
+- **Veri Sınıflandırma**: Otomatik hassasiyet etiketleme ve koruma
+- **Denetim İzleri**: Tüm RAG işlemlerinin kapsamlı kaydı
+- **Gizlilik Koruması**: Kişisel verileri (PII) algılama ve gizleme özellikleri
 
 ## 🔒 Kurumsal Güvenlik Özellikleri
 
 ### Kimlik Doğrulama ve Yetkilendirme
-```csharp
-// Azure AD integrated authentication
-var credential = new AzureCliCredential();
-var agentsClient = new PersistentAgentsClient(endpoint, credential);
-
-// Role-based access validation
-if (!await ValidateUserPermissions(user, documentId))
-{
-    throw new UnauthorizedAccessException("Insufficient permissions");
-}
-```
+`AIProjectClient` Azure CLI kimliğinizi kullanır. Aracı oluşturabilecek veya yüklenen dosyaları okuyabilecek kişileri, istemdeki talimatlar değil, proje rolü atamaları belirler.
 
 ### Veri Koruma
-- **Şifreleme**: Belgeler ve arama indeksleri için uçtan uca şifreleme
-- **Erişim Kontrolleri**: Kullanıcı ve grup izinleri için Azure AD entegrasyonu
-- **Veri Yerleşimi**: Uyumluluk için coğrafi veri konumu kontrolleri
-- **Yedekleme ve Kurtarma**: Otomatik yedekleme ve felaket kurtarma yetenekleri
+- **Şifreleme**: Belgeler ve arama dizinleri için uçtan uca şifreleme
+- **Erişim Denetimleri**: Kullanıcı ve grup izinleri için Microsoft Entra ID ile entegrasyon
+- **Veri Yerleşimi**: Uyumluluk için coğrafi veri konumu denetimleri
+- **Yedekleme ve Kurtarma**: Otomatik yedekleme ve olağanüstü durum kurtarma özellikleri
 
 ## 📈 Performans Optimizasyonu
 
-### Asenkron İşleme Desenleri
+### Asenkron İşleme Kalıpları
 ```csharp
 // Efficient async document processing
 await foreach (var document in documentStream.AsAsyncEnumerable())
@@ -139,56 +128,56 @@ await foreach (var document in documentStream.AsAsyncEnumerable())
 ```
 
 ### Bellek Yönetimi
-- **Akış İşleme**: Büyük belgeleri bellek sorunları olmadan işleme
-- **Kaynak Havuzu**: Pahalı kaynakların verimli yeniden kullanımı
-- **Çöp Toplama**: Optimize edilmiş bellek tahsis desenleri
-- **Bağlantı Yönetimi**: Doğru Azure hizmet bağlantı yaşam döngüsü
+- **Akış İşleme**: Büyük belgeleri bellek sorunu yaşamadan işleyin
+- **Kaynak Havuzlama**: Maliyetli kaynakları verimli biçimde yeniden kullanın
+- **Çöp Toplama**: Optimize edilmiş bellek ayırma kalıpları
+- **Bağlantı Yönetimi**: Azure hizmeti bağlantılarının yaşam döngüsünü doğru yönetin
 
-### Önbellek Stratejileri
-- **Sorgu Önbelleği**: Sıkça yapılan aramaları önbelleğe alma
-- **Belge Önbelleği**: Sık kullanılan belgeler için bellek içi önbellekleme
-- **İndeks Önbelleği**: Optimize edilmiş vektör indeks önbellekleme
-- **Sonuç Önbelleği**: Üretilen yanıtların akıllı önbelleklemesi
+### Önbelleğe Alma Stratejileri
+- **Sorgu Önbelleğe Alma**: Sık çalıştırılan aramaları önbelleğe alın
+- **Belge Önbelleğe Alma**: Sık kullanılan belgeler için bellek içi önbelleğe alma
+- **Dizin Önbelleğe Alma**: Optimize edilmiş vektör dizini önbelleğe alma
+- **Sonuç Önbelleğe Alma**: Oluşturulan yanıtları akıllı biçimde önbelleğe alma
 
-## 📊 Kurumsal Kullanım Senaryoları
+## 📊 Kurumsal Kullanım Alanları
 
 ### Bilgi Yönetimi
 - **Kurumsal Wiki**: Şirket bilgi tabanlarında akıllı arama
-- **Politika ve Prosedürler**: Otomatik uyumluluk ve prosedür rehberliği
-- **Eğitim Materyalleri**: Akıllı öğrenme ve geliştirme yardımı
-- **Araştırma Veritabanları**: Akademik ve araştırma makalesi analiz sistemleri
+- **İlkeler ve Prosedürler**: Otomatik uyumluluk ve prosedür rehberliği
+- **Eğitim Materyalleri**: Akıllı öğrenme ve gelişim desteği
+- **Araştırma Veritabanları**: Akademik ve araştırma makalelerini analiz eden sistemler
 
 ### Müşteri Desteği
 - **Destek Bilgi Tabanı**: Otomatik müşteri hizmetleri yanıtları
-- **Ürün Belgeleri**: Akıllı ürün bilgisi alma
-- **Sorun Giderme Kılavuzları**: Bağlama duyarlı problem çözme yardımı
+- **Ürün Belgeleri**: Ürün bilgilerine akıllı erişim
+- **Sorun Giderme Kılavuzları**: Bağlama duyarlı sorun çözme desteği
 - **SSS Sistemleri**: Belge koleksiyonlarından dinamik SSS oluşturma
 
-### Düzenleyici Uyumluluk
-- **Hukuki Belge Analizi**: Sözleşme ve hukuki belge zekası
-- **Uyumluluk İzleme**: Otomatik düzenleyici uyumluluk kontrolü
-- **Risk Değerlendirme**: Belge tabanlı risk analizi ve raporlama
+### Mevzuata Uygunluk
+- **Hukuki Belge Analizi**: Sözleşme ve hukuki belge zekâsı
+- **Uyumluluk İzleme**: Otomatik mevzuata uygunluk denetimi
+- **Risk Değerlendirmesi**: Belgelere dayalı risk analizi ve raporlama
 - **Denetim Desteği**: Denetimler için akıllı belge keşfi
 
-## 🚀 Üretim Dağıtımı
+## 🚀 Üretim Ortamına Dağıtım
 
-### İzleme ve Görünürlük
+### İzleme ve Gözlemlenebilirlik
 - **Application Insights**: Ayrıntılı telemetri ve performans izleme
-- **Özel Metrikler**: İşe özel KPI takibi ve uyarılar
-- **Dağıtılmış İzleme**: Hizmetler arasında uçtan uca istek takibi
-- **Sağlık Panoları**: Gerçek zamanlı sistem sağlığı ve performans görselleştirme
+- **Özel Ölçümler**: İşletmeye özgü KPI takibi ve uyarılar
+- **Dağıtık İzleme**: Hizmetler genelinde uçtan uca istek takibi
+- **Sağlık Panoları**: Sistem sağlığının ve performansının gerçek zamanlı görselleştirilmesi
 
 ### Ölçeklenebilirlik ve Güvenilirlik
-- **Otomatik Ölçeklendirme**: Yük ve performans metriklerine dayalı otomatik ölçeklendirme
-- **Yüksek Erişilebilirlik**: Çok bölgeli dağıtım ve hata toleransı
-- **Yük Testi**: Kurumsal yük koşulları altında performans doğrulama
-- **Felaket Kurtarma**: Otomatik yedekleme ve kurtarma prosedürleri
+- **Otomatik Ölçeklendirme**: Yük ve performans ölçümlerine göre otomatik ölçeklendirme
+- **Yüksek Kullanılabilirlik**: Yük devretme özelliklerine sahip çok bölgeli dağıtım
+- **Yük Testi**: Kurumsal yük koşullarında performans doğrulaması
+- **Olağanüstü Durum Kurtarma**: Otomatik yedekleme ve kurtarma prosedürleri
 
-Hassas belgeleri ölçekli olarak işleyebilecek kurumsal düzeyde RAG sistemleri oluşturmaya hazır mısınız? Haydi, kurumsal için akıllı bilgi sistemleri tasarlayalım! 🏢📖✨
+Hassas belgeleri büyük ölçekte işleyebilen kurumsal düzeyde RAG sistemleri oluşturmaya hazır mısınız? Kurumlar için akıllı bilgi sistemlerini birlikte tasarlayalım! 🏢📖✨
 
 ## Kod Uygulaması
 
-Bu ders için tam çalışan kod örneği `05-dotnet-agent-framework.cs` dosyasında mevcuttur.
+[Not defteri sürümü](./05-dotnet-agent-framework.ipynb) · [Dosya tabanlı uygulama](../../../../05-agentic-rag/code_samples/05-dotnet-agent-framework.cs)
 
 Örneği çalıştırmak için:
 
@@ -209,13 +198,15 @@ dotnet run 05-dotnet-agent-framework.cs
 Kod şunları gösterir:
 
 1. **Paket Kurulumu**: Azure AI Agents için gerekli NuGet paketlerini yükleme
-2. **Ortam Yapılandırması**: Azure AI Foundry uç noktası ve model ayarlarını yükleme
+2. **Ortam Yapılandırması**: Microsoft Foundry uç noktası ve model ayarlarını yükleme
 3. **Belge Yükleme**: RAG işleme için bir belge yükleme
-4. **Vektör Deposu Oluşturma**: Semantik arama için bir vektör deposu oluşturma
-5. **Ajan Yapılandırması**: Dosya arama yetenekleri ile bir AI ajanı kurma
-6. **Sorgu Yürütme**: Yüklenen belgeye karşı sorgular çalıştırma
+4. **Vektör Deposu Oluşturma**: Anlamsal arama için vektör deposu oluşturma
+5. **Aracı Yapılandırması**: Dosya arama özelliklerine sahip bir yapay zekâ aracısı ayarlama
+6. **Sorgu Yürütme**: Yüklenen belge üzerinde sorgular çalıştırma
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

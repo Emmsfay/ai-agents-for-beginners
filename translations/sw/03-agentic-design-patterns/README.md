@@ -1,118 +1,120 @@
-[![Jinsi ya Kubuni Wakala Bora wa AI](../../../translated_images/sw/lesson-3-thumbnail.1092dd7a8f1074a5.webp)](https://youtu.be/m9lM8qqoOEA?si=4KimounNKvArQQ0K)
+[![Jinsi ya Kubuni Mawakala Bora wa AI](../../../translated_images/sw/lesson-3-thumbnail.1092dd7a8f1074a5.webp)](https://youtu.be/m9lM8qqoOEA?si=4KimounNKvArQQ0K)
 
-> _(Bonyeza picha hapo juu kutazama video ya somo hili)_
-# Kanuni za Ubunifu za Wakala wa AI
+> _(Bofya picha iliyo hapo juu ili kutazama video ya somo hili)_
+# Kanuni za Ubunifu wa Mawakala wa AI
 
 ## Utangulizi
 
-Kuna njia nyingi za kufikiria kuhusu ujenzi wa Mifumo ya Wakala ya AI. Kutoeleweka mara nyingi ni sifa na sio hitilafu katika muundo wa Generative AI, hivyo mara nyingi ni vigumu kwa wahandisi kujua wapi hata waanze. Tumeunda seti ya Kanuni za Ubunifu zinazomlenga binadamu (UX) ili kuwezesha watengenezaji kujenga mifumo ya wakala inayomlenga mteja kutatua mahitaji yao ya kibiashara. Kanuni hizi za ubunifu sio usanifu wa kupangilia tu bali ni hatua ya mwanzo kwa timu zinazoelezea na kujenga uzoefu wa wakala.
+Kuna njia nyingi za kufikiria kuhusu kujenga Mifumo ya Mawakala wa AI. Kwa kuwa utata ni sifa, na si hitilafu, katika usanifu wa AI Zalishi, wakati mwingine huwa vigumu kwa wahandisi kujua pa kuanzia. Tumeunda seti ya Kanuni za Usanifu wa UX zinazomweka mwanadamu katikati ili kuwawezesha wasanidi programu kujenga mifumo ya mawakala inayomlenga mteja na kutatua mahitaji ya biashara zao. Kanuni hizi za usanifu si usanifu wa mfumo unaoelekeza namna ya kufanya mambo, bali ni mwanzo kwa timu zinazofafanua na kujenga uzoefu wa mawakala.
 
-Kwa ujumla, wakala wanapaswa:
+Kwa ujumla, mawakala wanapaswa:
 
-- Kupanua na kupanua uwezo wa binadamu (kutengeneza mawazo, kutatua matatizo, automatisering, n.k.)
-- Kujaza mapengo ya maarifa (nipe muhtasari wa nyanja za maarifa, tafsiri, n.k.)
-- Kuwezesha na kuunga mkono ushirikiano kwa njia tunazopendelea kufanya kazi na wengine
-- Kutufanya tuwe toleo bora zetu (kwa mfano, kocha wa maisha/meneja wa kazi, kutusaidia kujifunza udhibiti wa hisia na ustahimilivu, kujenga ustahimilivu, n.k.)
+- Kupanua na kuongeza uwezo wa binadamu (kutoa mawazo, kutatua matatizo, kujiendesha kiotomatiki, n.k.)
+- Kujaza mapengo ya maarifa (kunisaidia kupata uelewa wa haraka kuhusu maeneo ya maarifa, tafsiri, n.k.)
+- Kuwezesha na kusaidia ushirikiano kwa njia ambazo sisi binafsi tunapendelea kushirikiana na wengine
+- Kutusaidia kuwa matoleo bora zaidi ya sisi wenyewe (kwa mfano, kocha wa maisha/msimamizi wa majukumu, kutusaidia kujifunza udhibiti wa hisia na stadi za umakini, kujenga uwezo wa kustahimili changamoto, n.k.)
 
-## Somo Hili Litajumuisha
+## Somo Hili Litashughulikia
 
-- Kanuni za Ubunifu za Wakala ni zipi
-- Ni miongozo gani ya kufuata wakati wa kutekeleza kanuni hizi za ubunifu
-- Ni mifano gani ya kutumia kanuni za ubunifu
+- Kanuni za Ubunifu wa Mawakala ni zipi
+- Ni miongozo gani ya kufuata wakati wa kutekeleza kanuni hizi za usanifu
+- Ni mifano gani ya kutumia kanuni hizi za usanifu
 
 ## Malengo ya Kujifunza
 
-Baada ya kumaliza somo hili, utaweza:
+Baada ya kukamilisha somo hili, utaweza:
 
-1. Elezea ni nini Kanuni za Ubunifu za Wakala zinavyojumuisha
-2. Elezea miongozo ya kutumia Kanuni za Ubunifu za Wakala
-3. Elewa jinsi ya kujenga wakala kwa kutumia Kanuni za Ubunifu za Wakala
+1. Kueleza Kanuni za Ubunifu wa Mawakala ni zipi
+2. Kueleza miongozo ya kutumia Kanuni za Ubunifu wa Mawakala
+3. Kuelewa jinsi ya kujenga wakala kwa kutumia Kanuni za Ubunifu wa Mawakala
 
-## Kanuni za Ubunifu za Wakala
+## Kanuni za Ubunifu wa Mawakala
 
-![Agentic Design Principles](../../../translated_images/sw/agentic-design-principles.1cfdf8b6d3cc73c2.webp)
+![Kanuni za Ubunifu wa Mawakala](../../../translated_images/sw/agentic-design-principles.1cfdf8b6d3cc73c2.webp)
 
-### Wakala (Eneo)
+### Wakala (Nafasi)
 
-Hili ndilo mazingira ambayo wakala hufanya kazi. Kanuni hizi zinaelekeza jinsi tunavyobuni wakala kwa kushiriki katika ulimwengu wa kimwili na wa dijiti.
+Hii ndiyo mazingira ambamo wakala hufanya kazi. Kanuni hizi hutuelekeza jinsi ya kubuni mawakala wanaoshiriki katika ulimwengu halisi na wa kidijitali.
 
-- **Kunaunganisha, sio kukandamiza** – kusaidia kuunganisha watu na watu wengine, matukio, na maarifa yanayoweza kuchukuliwa hatua ili kuwezesha ushirikiano na muunganiko.
-- Wakala husaidia kuunganisha matukio, maarifa, na watu.
-- Wakala huleta watu karibu zaidi. Yamelengwa si kubadilisha au kudharau watu.
-- **Inapatikana kwa urahisi lakini wakati mwingine isiyoonekana** – wakala kwa ujumla hufanya kazi nyuma ya pazia na hutupunguza tu tunapofaa na inapofaa.
-  - Wakala inapatikana kwa urahisi na inaweza kugunduliwa na watumiaji wenye idhini kwenye kifaa au jukwaa lolote.
-  - Wakala inasaidia pembejeo na pato za multimodal (sauti, sauti ya mdomo, maandishi, n.k.).
-  - Wakala inaweza kubadilika kwa urahisi kati ya mbele na nyuma; kati ya inayoanzisha na inayojibu, kulingana na uchunguzi wake wa mahitaji ya mtumiaji.
-  - Wakala inaweza kufanya kazi kwa muundo usioonekana, lakini mchakato wake wa nyuma na ushirikiano na Wakala wengine ni wazi na unaweza kudhibitiwa na mtumiaji.
+- **Kuunganisha, si kutenganisha** – saidia kuwaunganisha watu na watu wengine, matukio, na maarifa yanayoweza kutumika ili kuwezesha ushirikiano na miunganisho.
+- Mawakala husaidia kuunganisha matukio, maarifa na watu.
+- Mawakala huwaleta watu karibu zaidi. Hawajaundwa kuchukua nafasi ya watu au kuwadharau.
+- **Kupatikana kwa urahisi lakini wakati mwingine kutoonekana** – wakala hufanya kazi zaidi kwa siri na hutusukuma tu inapohusika na kufaa.
+  - Wakala ni rahisi kugundua na kupatikana kwa watumiaji walioidhinishwa kwenye kifaa au jukwaa lolote.
+  - Wakala hutumia ingizo na matokeo ya aina nyingi (sauti, usemi, maandishi, n.k.).
+  - Wakala anaweza kubadilika bila mshono kati ya hali ya mbele na ya chinichini; kati ya kuanzisha hatua na kuitikia, kutegemea jinsi anavyohisi mahitaji ya mtumiaji.
+  - Wakala anaweza kufanya kazi bila kuonekana, lakini njia ya michakato yake ya chinichini na ushirikiano wake na Mawakala wengine huwa wazi na inaweza kudhibitiwa na mtumiaji.
 
 ### Wakala (Wakati)
 
-Hili ndilo jinsi wakala anavyofanya kazi kwa muda. Kanuni hizi zinaelekeza jinsi tunavyobuni wakala wanaoshirikiana katika zama za zamani, sasa, na za baadaye.
+Hivi ndivyo wakala anavyofanya kazi kadiri muda unavyopita. Kanuni hizi hutuelekeza jinsi ya kubuni mawakala wanaoingiliana na yaliyopita, ya sasa na yajayo.
 
-- **Zamani**: Kutafakari historia ambayo inajumuisha hali na muktadha.
-  - Wakala hutoa matokeo yaliyohusiana zaidi kwa msingi wa uchambuzi wa data ya kihistoria tajiri zaidi zaidi ya tukio pekee, watu, au hali.
-  - Wakala huunda uhusiano kutoka kwa matukio ya zamani na kwa ufanisi hutafakari kumbukumbu ili kushirikiana na hali za sasa.
-- **Sasa**: Kuhamasisha zaidi kuliko kutangazia.
-  - Wakala unaelezea njia pana ya kuingiliana na watu. Wakati tukio linapotokea, Wakala hupanuka zaidi ya taarifa ya kudumu au aina nyingine ya rasmi ya kudumu. Wakala inaweza kurahisisha mtiririko au kuzalisha kwa nguvu ishara za kuongoza umakini wa mtumiaji kwa wakati sahihi.
-  - Wakala hutoa taarifa kulingana na muktadha wa mazingira, mabadiliko ya kijamii na kitamaduni na zilizobinafsishwa kwa nia ya mtumiaji.
-  - Mwingiliano na Wakala unaweza kuwa wa hatua kwa hatua, unaokua/kuongezeka katika ugumu ili kuwawezesha watumiaji kwa muda mrefu.
-- **Baadaye**: Kubadilika na kuendelea.
-  - Wakala hubadilika kwa vifaa mbalimbali, majukwaa, na modaliti.
-  - Wakala hubadilika kwa tabia za mtumiaji, mahitaji ya upatikanaji, na unaweza kubinafsishwa kwa uhuru.
-  - Wakala huundwa na hubadilika kupitia mwingiliano endelevu wa mtumiaji.
+- **Yaliyopita**: Kutafakari historia inayojumuisha hali na muktadha.
+  - Wakala hutoa matokeo yanayofaa zaidi kwa kutegemea uchanganuzi wa data tajiri zaidi ya kihistoria, si tukio, watu au hali pekee.
+  - Wakala huunda miunganisho kutokana na matukio yaliyopita na hutafakari kikamilifu kumbukumbu ili kushughulikia hali za sasa.
+- **Sasa**: Kutoa vidokezo badala ya kutoa taarifa tu.
+  - Wakala hutumia mbinu pana ya kuingiliana na watu. Tukio linapotokea, Wakala hufanya zaidi ya kutoa taarifa tuli au taratibu nyingine zisizobadilika. Wakala anaweza kurahisisha mtiririko wa kazi au kuunda vidokezo kwa nguvu ili kuelekeza umakini wa mtumiaji wakati unaofaa.
+  - Wakala hutoa taarifa kulingana na mazingira ya muktadha, mabadiliko ya kijamii na kitamaduni, na huzirekebisha kulingana na nia ya mtumiaji.
+  - Mwingiliano na wakala unaweza kuendelea hatua kwa hatua, huku ukibadilika/ukikua katika uchangamano ili kuwawezesha watumiaji kwa muda mrefu.
+- **Yajayo**: Kubadilika na kuendelea kukua.
+  - Wakala hubadilika kulingana na vifaa, majukwaa na njia mbalimbali.
+  - Wakala hubadilika kulingana na tabia ya mtumiaji na mahitaji ya ufikivu, na anaweza kubinafsishwa kwa uhuru.
+  - Wakala huundwa na kuendelea kukua kupitia mwingiliano endelevu na mtumiaji.
 
-### Wakala (Msingi)
+### Wakala (Kiini)
 
-Hizi ndizo vitu muhimu katika kiini cha muundo wa wakala.
+Hivi ndivyo vipengele muhimu katika kiini cha usanifu wa wakala.
 
-- **Kubali kutokuwa na uhakika lakini ujenge uaminifu**.
-  - Kiwango fulani cha kutokuwa na uhakika kwa Wakala kinatarajiwa. Kutokuwa na uhakika ni kipengele muhimu cha muundo wa wakala.
-  - Uaminifu na uwazi ni tabaka za msingi za muundo wa Wakala.
-  - Watu wanadhibiti lini Wakala iko juu/imezimwa na hali ya Wakala inaonekana wazi kila wakati.
+- **Kubali kutokuwa na uhakika lakini jenga uaminifu**.
+  - Kiwango fulani cha kutokuwa na uhakika kwa Wakala kinatarajiwa. Kutokuwa na uhakika ni kipengele muhimu cha usanifu wa wakala.
+  - Uaminifu na uwazi ni misingi ya usanifu wa Wakala.
+  - Binadamu hudhibiti wakati Wakala anawashwa/kuzima na hali ya Wakala huonekana wazi kila wakati.
 
 ## Miongozo ya Kutekeleza Kanuni Hizi
 
-Unapotumia kanuni za ubunifu zilizotajwa hapo juu, tumia miongozo ifuatayo:
+Unapotumia kanuni za usanifu zilizotajwa awali, fuata miongozo ifuatayo:
 
-1. **Uwazi**: Mjulisha mtumiaji kwamba AI inahusishwa, jinsi inavyofanya kazi (pamoja na hatua za zamani), na jinsi ya kutoa maoni na kubadilisha mfumo.
-2. **Udhibiti**: Muwezeshe mtumiaji kubinafsisha, kubainisha mapendeleo na kubinafsisha, na kuwa na udhibiti juu ya mfumo na tabia zake (ikiwa ni pamoja na uwezo wa kusahau).
-3. **Ulinganifu**: Lenga uzoefu wa kudumu, wa multimodal across devices and endpoints. Tumia vipengele vya UI/UX vinavyofahamika pale inapowezekana (kwa mfano, ikoni ya kipaza sauti kwa mwingiliano wa sauti) na punguza mzigo wa kifikra wa mteja kadri uwezavyo (kwa mfano, lenga majibu mafupi, vifaa vya kuona, na yaliyomo ya 'Jifunze Zaidi').
+1. **Uwazi**: Mjulishe mtumiaji kuwa AI inahusika, jinsi inavyofanya kazi (pamoja na hatua za awali), na jinsi ya kutoa maoni na kurekebisha mfumo.
+2. **Udhibiti**: Mwezeshe mtumiaji kubinafsisha, kubainisha mapendeleo na kufanya mfumo umfae, na kudhibiti mfumo na sifa zake (pamoja na uwezo wa kusahau).
+3. **Uthabiti**: Lenga kutoa uzoefu thabiti wa njia nyingi katika vifaa na sehemu mbalimbali. Tumia vipengele vya UI/UX vinavyofahamika inapowezekana (kwa mfano, ikoni ya maikrofoni kwa mwingiliano wa sauti) na punguza kadiri iwezekanavyo mzigo wa kiakili kwa mteja (kwa mfano, lenga majibu mafupi, vielelezo na maudhui ya ‘Pata Maelezo Zaidi’).
 
-## Jinsi ya Kubuni Wakala wa Usafiri ukitumia Kanuni na Miongozo Hizi
+## Jinsi ya Kubuni Wakala wa Usafiri kwa Kutumia Kanuni na Miongozo Hii
 
-Fikiria unabuni Wakala wa Usafiri, hapa ni jinsi unavyoweza kufikiria kutumia Kanuni za Ubunifu na Miongozo:
+Fikiria kuwa unabuni Wakala wa Usafiri. Hivi ndivyo unavyoweza kufikiria kutumia Kanuni na Miongozo ya Usanifu:
 
-1. **Uwazi** – Mjulisha mtumiaji kwamba Wakala wa Usafiri ni Wakala mwenye uwezo wa AI. Toa maagizo ya msingi juu ya jinsi ya kuanza (kwa mfano, ujumbe wa "Hello", mifano ya maswali). Andika wazi hili kwenye ukurasa wa bidhaa. Onyesha orodha ya maswali mtumiaji ameuliza hapo awali. Fafanua wazi jinsi ya kutoa maoni (thumbs up na down, kitufe cha Tuma Maoni, n.k.). Elezea wazi ikiwa Wakala ana vikwazo vya matumizi au mada.
-2. **Udhibiti** – Hakikisha ni wazi jinsi mtumiaji anavyoweza kubadilisha Wakala baada ya kuundwa kwa vitu kama Amri ya Mfumo. Muwezeshe mtumiaji kuchagua kiwango cha ufasaha wa mazungumzo ya Wakala, mtindo wake wa uandishi, na tahadhari zozote kuhusu mambo Wakala asiyezungumze. Mruhusu mtumiaji kuangalia na kufuta faili au data yoyote inayohusiana, maswali, na mazungumzo ya zamani.
-3. **Ulinganifu** – Hakikisha ikon za Kushiriki Ombi, kuongeza faili au picha na kumtaja mtu au kitu zinaonekana za kawaida na zinatambulika. Tumia ikoni ya clip ya karatasi kuonyesha upakiaji/kushiriki faili na Wakala, na ikoni ya picha kuonyesha upakiaji wa grafiki.
+1. **Uwazi** – Mjulishe mtumiaji kwamba Wakala wa Usafiri ni Wakala unaotumia AI. Toa maelekezo ya msingi kuhusu jinsi ya kuanza (kwa mfano, ujumbe wa “Hujambo”, vidokezo vya mfano). Andika hili kwa uwazi kwenye ukurasa wa bidhaa. Onyesha orodha ya vidokezo ambavyo mtumiaji aliuliza awali. Eleza kwa uwazi jinsi ya kutoa maoni (kuonyesha dole gumba juu au chini, kitufe cha Tuma Maoni, n.k.). Eleza kwa uwazi ikiwa Wakala ana vizuizi vya matumizi au mada.
+2. **Udhibiti** – Hakikisha ni wazi jinsi mtumiaji anavyoweza kurekebisha Wakala baada ya kuundwa kwa kutumia vitu kama vile Maelekezo ya Mfumo. Mwezeshe mtumiaji kuchagua urefu wa maelezo ya Wakala, mtindo wake wa uandishi, na masharti yoyote kuhusu mada ambazo Wakala hapaswi kuzungumzia. Mruhusu mtumiaji kutazama na kufuta faili au data, vidokezo na mazungumzo ya awali yanayohusiana.
+3. **Uthabiti** – Hakikisha ikoni za Shiriki Kidokezo, ongeza faili au picha na mtie mtu au kitu lebo ni sanifu na zinatambulika. Tumia ikoni ya kipande cha karatasi kuonyesha kupakia/kushiriki faili na Wakala, na ikoni ya picha kuonyesha kupakia michoro.
 
 ## Sampuli za Msimbo
 
-- Python: [Agent Framework](./code_samples/03-python-agent-framework.ipynb)
-- .NET: [Agent Framework](./code_samples/03-dotnet-agent-framework.md)
+Tumia kuingia kwa CLI, mradi wa Foundry na uwekaji wa modeli sawa na katika Masomo 01 na 02. Hitilafu ya kitambulisho ikitokea, angalia [jukumu la mpangaji, usajili na mradi](../00-course-setup/README.md#verify-your-setup) kabla ya kubadilisha akaunti.
+
+- Python: [Mfumo wa Mawakala](./code_samples/03-python-agent-framework.ipynb)
+- .NET: [Mfumo wa Mawakala](./code_samples/03-dotnet-agent-framework.md)
 
 
-## Una Maswali Zaidi kuhusu Mifumo ya Ubunifu wa Wakala wa AI?
+## Una Maswali Zaidi kuhusu Miundo ya Usanifu wa Mawakala wa AI?
 
-Jiunge na [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) kutafuta wajumbe wengine wa kujifunza, kuhudhuria masaa ya ofisi na kupata majibu ya maswali yako kuhusu Wakala wa AI.
+Jiunge na [Discord ya Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) ili kukutana na wanafunzi wengine, kuhudhuria vipindi vya maswali na majibu, na kupata majibu ya maswali yako kuhusu Mawakala wa AI.
 
-## Rasilimali Zaidi
+## Nyenzo za Ziada
 
-- <a href="https://openai.com" target="_blank">Mazoezi ya Kusimamia Mifumo ya Wakala ya AI | OpenAI</a>
-- <a href="https://microsoft.com" target="_blank">Mradi wa HAX Toolkit - Microsoft Research</a>
-- <a href="https://responsibleaitoolbox.ai" target="_blank">Responsibl AI Toolbox</a>
+- <a href="https://openai.com" target="_blank">Mbinu za Kusimamia Mifumo ya AI ya Mawakala | OpenAI</a>
+- <a href="https://microsoft.com" target="_blank">Mradi wa Zana za HAX - Microsoft Research</a>
+- <a href="https://responsibleaitoolbox.ai" target="_blank">Kisanduku cha Zana za AI Inayowajibika</a>
 
-## Somo lililotangulia
+## Somo Lililotangulia
 
-[Exploring Agentic Frameworks](../02-explore-agentic-frameworks/README.md)
+[Kuchunguza Miundo ya Mawakala](../02-explore-agentic-frameworks/README.md)
 
-## Somo lijalo
+## Somo Linalofuata
 
-[Tool Use Design Pattern](../04-tool-use/README.md)
+[Muundo wa Matumizi ya Zana](../04-tool-use/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Tamko la kutokuwa na dhamana:
-Nyaraka hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Nyaraka ya awali kwa lugha yake ya asili inapaswa kuzingatiwa kama chanzo chenye mamlaka. Kwa taarifa za muhimu, inashauriwa kutafuta tafsiri ya kitaalamu inayofanywa na mtafsiri wa binadamu. Hatuwajibiki kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

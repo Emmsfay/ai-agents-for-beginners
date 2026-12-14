@@ -1,94 +1,123 @@
-# Microsoft Agent Framework の探求
+# Microsoft Agent Frameworkを探る
 
 ![Agent Framework](../../../translated_images/ja/lesson-14-thumbnail.90df0065b9d234ee.webp)
 
 ### はじめに
 
-このレッスンでは以下をカバーします：
+このレッスンでは、以下の内容を扱います。
 
-- Microsoft Agent Framework の理解：主な機能と価値  
-- Microsoft Agent Framework の主要概念の探求
-- 高度な MAF パターン：ワークフロー、ミドルウェア、およびメモリ
+- Microsoft Agent Frameworkの理解：主な機能と価値  
+- Microsoft Agent Frameworkの主要な概念
+- MAFの高度なパターン：ワークフロー、ミドルウェア、メモリ
 
 ## 学習目標
 
-このレッスンを完了すると、以下のことができるようになります：
+このレッスンを修了すると、次のことができるようになります。
 
-- Microsoft Agent Framework を使用して本番環境向けの AI エージェントを構築する
-- Microsoft Agent Framework のコア機能をエージェント利用ケースに適用する
-- ワークフロー、ミドルウェア、オブザーバビリティを含む高度なパターンを使用する
+- Microsoft Agent Frameworkを使用して本番環境に対応したAIエージェントを構築する
+- Microsoft Agent Frameworkの主要機能をエージェントを活用するユースケースに適用する
+- ワークフロー、ミドルウェア、オブザーバビリティなどの高度なパターンを使用する
 
 ## コードサンプル 
 
-[Microsoft Agent Framework (MAF)](https://aka.ms/ai-agents-beginners/agent-framewrok) のコードサンプルは、このリポジトリの `xx-python-agent-framework` および `xx-dotnet-agent-framework` ファイルにあります。
+対象： [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) のコードサンプルは、このリポジトリ内の `xx-python-agent-framework` および `xx-dotnet-agent-framework` ファイルにあります。
 
-## Microsoft Agent Framework の理解
+## Microsoft Agent Frameworkを理解する
 
-![Framework Intro](../../../translated_images/ja/framework-intro.077af16617cf130c.webp)
+![フレームワークの概要](../../../translated_images/ja/framework-intro.077af16617cf130c.webp)
 
-[Microsoft Agent Framework (MAF)](https://aka.ms/ai-agents-beginners/agent-framewrok) は AI エージェント構築のための Microsoft の統合フレームワークです。実運用や研究環境で見られるさまざまなエージェント利用ケースに対応する柔軟性を提供します。例として：
+[Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) は、AIエージェントを構築するためのMicrosoftの統合フレームワークです。本番環境と研究環境の両方で見られる、以下のような多様なエージェントのユースケースに柔軟に対応できます。
 
-- **逐次エージェントオーケストレーション**：ステップバイステップのワークフローが必要なシナリオ
-- **同時並行オーケストレーション**：エージェントが同時にタスクを完了する必要があるシナリオ
-- **グループチャットオーケストレーション**：複数のエージェントが１つのタスクに協力するシナリオ
-- **ハンドオフオーケストレーション**：サブタスクが完了するとエージェント間でタスクを引き継ぐシナリオ
-- **マグネティックオーケストレーション**：マネージャーエージェントがタスクリストを作成・変更し、サブエージェントを調整してタスクを完了するシナリオ
+- <strong>順次エージェントオーケストレーション</strong> 段階的なワークフローが必要なシナリオで使用します。
+- <strong>並行オーケストレーション</strong> エージェントが同時にタスクを完了する必要があるシナリオで使用します。
+- <strong>グループチャットオーケストレーション</strong> エージェントが1つのタスクで協力できるシナリオで使用します。
+- <strong>ハンドオフオーケストレーション</strong> サブタスクが完了するたびにエージェント間でタスクを引き継ぐシナリオで使用します。
+- <strong>マグネティックオーケストレーション</strong> マネージャーエージェントがタスクリストを作成・変更し、タスクを完了するためにサブエージェントを調整するシナリオで使用します。
 
-本番環境で AI エージェントを提供するため、MAF には以下の機能も組み込まれています：
+MAFには、AIエージェントを本番環境で提供するための次の機能も含まれています。
 
-- **オブザーバビリティ**：OpenTelemetry を使用し、AI エージェントのあらゆる行動（ツール呼び出し、オーケストレーションステップ、推論フロー、パフォーマンス監視）を Microsoft Foundry ダッシュボードで監視可能
-- **セキュリティ**：Microsoft Foundry 上でエージェントをネイティブホストし、役割ベースアクセス、プライベートデータ処理、組み込みコンテンツセーフティなどのセキュリティ制御を含む
-- **耐久性**：エージェントスレッドとワークフローは一時停止、再開、エラーからの回復が可能で、長時間実行されるプロセスに対応
-- **コントロール**：人間が介在するフローもサポートし、タスクが人間の承認を必要とする場合に対応可能
+- <strong>オブザーバビリティ</strong> OpenTelemetryを使用して、ツールの呼び出し、オーケストレーションのステップ、推論フローなど、AIエージェントのあらゆるアクションを把握し、Microsoft Foundryのダッシュボードでパフォーマンスを監視できます。
+- <strong>セキュリティ</strong> ロールベースのアクセス、プライベートデータの取り扱い、組み込みのコンテンツ安全対策などのセキュリティ制御を備えたMicrosoft Foundry上で、エージェントをネイティブにホストできます。
+- <strong>耐久性</strong> エージェントのスレッドとワークフローは一時停止、再開、エラーからの回復が可能なため、長時間実行されるプロセスに対応できます。
+- <strong>制御</strong> タスクに人間の承認が必要であることを示す、人間参加型のワークフローをサポートしています。
 
-Microsoft Agent Framework はまた、相互運用性にも重点を置いています：
+Microsoft Agent Frameworkは、次のような相互運用性にも重点を置いています。
 
-- **クラウド非依存** - エージェントはコンテナ、オンプレミス、複数クラウドで実行可能
-- **プロバイダー非依存** - Azure OpenAI や OpenAI など任意の SDK でエージェントを作成可能
-- **オープンスタンダード統合** - Agent-to-Agent (A2A)、Model Context Protocol (MCP) などのプロトコルで他のエージェントやツールを発見・利用可能
-- **プラグインとコネクタ** - Microsoft Fabric、SharePoint、Pinecone、Qdrant などのデータ・メモリサービスに接続可能
+- <strong>クラウド非依存</strong> エージェントはコンテナー、オンプレミス、複数の異なるクラウドで実行できます。
+- <strong>プロバイダー非依存</strong> Azure OpenAIやOpenAIなど、任意のSDKを使用してエージェントを作成できます。
+- <strong>オープン標準の統合</strong> エージェントはAgent-to-Agent(A2A) やModel Context Protocol (MCP) などのプロトコルを使用して、他のエージェントやツールを検出し、利用できます。
+- <strong>プラグインとコネクター</strong> Microsoft Fabric、SharePoint、Pinecone、Qdrantなどのデータサービスやメモリサービスに接続できます。
 
-これらの機能が Microsoft Agent Framework の主要概念にどのように適用されているかを見てみましょう。
+これらの機能がMicrosoft Agent Frameworkの主要な概念にどのように適用されるかを見てみましょう。
 
-## Microsoft Agent Framework の主要概念
+Microsoft Agent Frameworkのコードは、ローカルで実行したり、ホスト型エージェントとしてMicrosoft Foundryにデプロイしたり、Foundryのプロンプトエージェントに接続したりできます。プロンプトエージェントを使用する場合はFoundryがそのエージェントのオーケストレーションを実行し、ホスト型エージェントをデプロイする場合はコードがオーケストレーションを担い、Foundryがホスティングを管理します。 [レッスン02のMicrosoftエージェントの種類の概要](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) を確認し、フレームワークの選択とランタイムおよびホスティングの選択を分けて考えましょう。
+
+## Microsoft Agent Frameworkの主要な概念
 
 ### エージェント
 
 ![Agent Framework](../../../translated_images/ja/agent-components.410a06daf87b4fef.webp)
 
-**エージェントの作成**
+<strong>エージェントの作成</strong>
 
-エージェント作成は、推論サービス（LLM プロバイダー）、エージェントが従う指示セット、および割り当てられた `name` を定義することで行います：
-
-```python
-agent = AzureOpenAIChatClient(credential=AzureCliCredential()).create_agent( instructions="You are good at recommending trips to customers based on their preferences.", name="TripRecommender" )
-```
-
-上記は `Azure OpenAI` を使用していますが、エージェントは `Microsoft Foundry Agent Service` など多様なサービスを使って作成可能です：
+エージェントは、推論サービス (LLMプロバイダー)、
+AIエージェントが従う一連の指示、および割り当てる次の項目を定義して作成します： `name`.
+これらの例を実行する前に、コースの依存関係をインストールし、Microsoft Foundryプロジェクトを構成してください。
+手順は [コースのセットアップガイド](../00-course-setup/README.md) を参照してから、
+これらの例を実行してください。
 
 ```python
-AzureAIAgentClient(async_credential=credential).create_agent( name="HelperAgent", instructions="You are a helpful assistant." ) as agent
+import os
+
+from agent_framework.foundry import FoundryChatClient
+from azure.identity import AzureCliCredential
+from dotenv import load_dotenv
+
+load_dotenv()
+
+client = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
+    credential=AzureCliCredential(),
+)
+agent = client.as_agent(
+    name="TripRecommender",
+    instructions="Recommend destinations based on the traveler's preferences.",
+)
 ```
 
-OpenAI の `Responses`、`ChatCompletion` API
+スタンドアロンのAzure OpenAIエンドポイントについては、 [レッスン2のAzure OpenAIサンプルを参照してください](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb).
+OpenAIも使用する場合は、次の値を設定してください： `OPENAI_API_KEY` 環境内で設定します。 `OpenAIChatClient`
+はResponses APIを使用し、 `OpenAIChatCompletionClient` はChat Completions APIを使用します。
 
 ```python
-agent = OpenAIResponsesClient().create_agent( name="WeatherBot", instructions="You are a helpful weather assistant.", )
+from agent_framework.openai import OpenAIChatClient, OpenAIChatCompletionClient
+
+responses_agent = OpenAIChatClient(model="gpt-5-mini").as_agent(
+    name="WeatherBot", instructions="You are a helpful weather assistant."
+)
+chat_agent = OpenAIChatCompletionClient(model="gpt-5-mini").as_agent(
+    name="HelpfulAssistant", instructions="You are a helpful assistant."
+)
 ```
+
+OpenAI互換のChat Completionsエンドポイントでは、ベースURLとモデルを指定します。
+この [MiniMax](https://platform.minimaxi.com/) の例には、次の項目も必要です： `MINIMAX_API_KEY`.
 
 ```python
-agent = OpenAIChatClient().create_agent( name="HelpfulAssistant", instructions="You are a helpful assistant.", )
+minimax_agent = OpenAIChatCompletionClient(
+    base_url="https://api.minimax.io/v1",
+    api_key=os.environ["MINIMAX_API_KEY"],
+    model="MiniMax-M3",
+).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-または A2A プロトコルを使ったリモートエージェント：
+A2Aプロトコルを使用するリモートエージェントについては、 [レッスン11のA2Aサンプルを参照してください](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb).
 
-```python
-agent = A2AAgent( name=agent_card.name, description=agent_card.description, agent_card=agent_card, url="https://your-a2a-agent-host" )
-```
+<strong>エージェントの実行</strong>
 
-**エージェントの実行**
-
-エージェントは `.run` または `.run_stream` メソッドを用いて、非ストリーミングまたはストリーミングレスポンスで実行されます。
+完全な応答を取得するには、 `agent.run()` を使用します。更新を到着次第受け取るには、
+次の項目を反復処理します： `agent.run(..., stream=True)`.
 
 ```python
 result = await agent.run("What are good places to visit in Amsterdam?")
@@ -96,81 +125,79 @@ print(result.text)
 ```
 
 ```python
-async for update in agent.run_stream("What are the good places to visit in Amsterdam?"):
+async for update in agent.run("What are good places to visit in Amsterdam?", stream=True):
     if update.text:
         print(update.text, end="", flush=True)
-
 ```
 
-各エージェント実行では、`max_tokens`（エージェントが利用する最大トークン数）、呼び出せる `tools`、さらにはエージェントに使用される `model` 自体などのパラメーターをカスタマイズできます。
+各エージェント実行には、エージェントが使用する `max_tokens` 、エージェントが呼び出せる `tools` 、さらにはエージェントに使用する `model` 自体などのパラメーターをカスタマイズするオプションを指定できます。
 
-これはユーザーのタスク完了に特定のモデルやツールが必要な場合に有効です。
+これは、ユーザーのタスクを完了するために特定のモデルやツールが必要な場合に役立ちます。
 
-**ツール**
+<strong>ツール</strong>
 
-ツールはエージェント定義時に設定可能です：
+ツールはエージェントの定義時に定義できます。
 
 ```python
-def get_attractions( location: Annotated[str, Field(description="The location to get the top tourist attractions for")], ) -> str: """Get the top tourist attractions for a given location.""" return f"The top attractions for {location} are." 
+from typing import Annotated
+
+from agent_framework import tool
+from pydantic import Field
 
 
-# ChatAgentを直接作成する場合
+@tool
+def get_attractions(
+    location: Annotated[str, Field(description="The city to look up")],
+) -> str:
+    """Look up attractions in a small example directory."""
+    attractions = {"seattle": "Pike Place Market and the Space Needle"}
+    return attractions.get(location.strip().lower(), f"No attractions listed for {location}.")
 
-agent = ChatAgent( chat_client=OpenAIChatClient(), instructions="You are a helpful assistant", tools=[get_attractions]
 
+agent_with_tools = client.as_agent(
+    instructions="Use the directory to recommend attractions.",
+    tools=[get_attractions],
+)
 ```
 
-また、エージェント実行時にも設定可能です：
+また、エージェントの実行時にも定義できます。
 
 ```python
-
-result1 = await agent.run( "What's the best place to visit in Seattle?", tools=[get_attractions] # この実行のためだけに提供されたツール )
+result = await agent.run("What's the best place to visit in Seattle?", tools=[get_attractions])
+print(result.text)
 ```
 
-**エージェントスレッド**
+<strong>エージェントセッション</strong>
 
-エージェントスレッドはマルチターン会話を処理するために使用されます。スレッドは以下のいずれかで作成できます：
-
-- 時間をかけてスレッドを保存可能にする `get_new_thread()` の使用
-- 実行時に自動的にスレッドを作成し、その実行中のみ有効にする方法
-
-スレッド作成コード例：
+次の項目を使用し、 `agent.create_session()` 同じセッションを各実行に渡すことで、
+ターン間で会話の状態を維持できます。セッションを指定しない実行では、
+後続の実行とコンテキストが共有されません。
 
 ```python
-# 新しいスレッドを作成します。
-thread = agent.get_new_thread() # スレッドでエージェントを実行します。
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", thread=thread)
-
+session = agent.create_session()
+await agent.run("I am planning a trip to Amsterdam.", session=session)
+response = await agent.run("What should I see on the first day?", session=session)
+print(response.text)
 ```
 
-後から使用するためにスレッドをシリアライズして保存することも可能：
+その後、セッションをシリアル化して保存し、後で使用できます。
 
 ```python
-# 新しいスレッドを作成します。
-thread = agent.get_new_thread() 
+from agent_framework import AgentSession
 
-# スレッドでエージェントを実行します。
-
-response = await agent.run("Hello, how are you?", thread=thread) 
-
-# ストレージのためにスレッドをシリアライズします。
-
-serialized_thread = await thread.serialize() 
-
-# ストレージからの読み込み後にスレッド状態をデシリアライズします。
-
-resumed_thread = await agent.deserialize_thread(serialized_thread)
+saved_session = session.to_dict()
+resumed_session = AgentSession.from_dict(saved_session)
 ```
 
-**エージェントミドルウェア**
+<strong>エージェントミドルウェア</strong>
 
-エージェントはユーザーのタスクを完了するためにツールや LLM と連携します。特定のシナリオでは、そのやり取りの間で処理や追跡を実行したい場合があります。エージェントミドルウェアはこれを可能にします：
+エージェントはユーザーのタスクを完了するために、ツールやLLMとやり取りします。状況によっては、これらのやり取りの間に処理を実行したり追跡したりする必要があります。エージェントミドルウェアでは、次の方法でこれを実現できます。
 
-*Function Middleware*
+<em>関数ミドルウェア</em>
 
-このミドルウェアは、エージェントと呼び出す関数／ツール間でアクションを実行できます。たとえば関数呼び出しのログ記録に使用されます。
+このミドルウェアを使用すると、エージェントと、呼び出し先の関数/ツールとの間でアクションを実行できます。例えば、関数呼び出しをログに記録したい場合に使用します。
 
-以下のコードの `next` は、次のミドルウェアか実際の関数のいずれかを呼び出すことを定義します。
+以下のコードでは、 `next` が、次のミドルウェアと実際の関数のどちらを呼び出すかを決定します。
 
 ```python
 async def logging_function_middleware(
@@ -178,21 +205,21 @@ async def logging_function_middleware(
     next: Callable[[FunctionInvocationContext], Awaitable[None]],
 ) -> None:
     """Function middleware that logs function execution."""
-    # 前処理：関数実行前にログを記録
+    # Pre-processing: Log before function execution
     print(f"[Function] Calling {context.function.name}")
 
-    # 次のミドルウェアまたは関数実行に進む
+    # Continue to next middleware or function execution
     await next(context)
 
-    # 後処理：関数実行後にログを記録
+    # Post-processing: Log after function execution
     print(f"[Function] {context.function.name} completed")
 ```
 
-*Chat Middleware*
+<em>チャットミドルウェア</em>
 
-このミドルウェアは、エージェントと LLM との間のリクエストでアクションの実行やログ記録を可能にします。
+このミドルウェアを使用すると、エージェントとLLMへのリクエストとの間でアクションを実行したり、ログに記録したりできます。
 
-ここには AI サービスに送られる `messages` など重要な情報が含まれます。
+ここには、次のような重要な情報が含まれます： `messages` これらはAIサービスに送信されます。
 
 ```python
 async def logging_chat_middleware(
@@ -200,39 +227,38 @@ async def logging_chat_middleware(
     next: Callable[[ChatContext], Awaitable[None]],
 ) -> None:
     """Chat middleware that logs AI interactions."""
-    # 前処理: AI呼び出し前のログ
+    # Pre-processing: Log before AI call
     print(f"[Chat] Sending {len(context.messages)} messages to AI")
 
-    # 次のミドルウェアまたはAIサービスへ続行
+    # Continue to next middleware or AI service
     await next(context)
 
-    # 後処理: AI応答後のログ
+    # Post-processing: Log after AI response
     print("[Chat] AI response received")
 
 ```
 
-**エージェントメモリ**
+<strong>エージェントメモリ</strong>
 
-「Agentic Memory」レッスンで取り上げたように、メモリは異なるコンテキストでエージェントを動作させるための重要な要素です。MAF はいくつかの種類のメモリを提供しています：
+次のレッスンで説明したように、 `Agentic Memory` メモリはエージェントがさまざまなコンテキストで動作するための重要な要素です。MAFには、いくつかの異なる種類のメモリがあります。
 
-*インメモリストレージ*
+<em>インメモリストレージ</em>
 
-これはアプリの実行中にスレッド内に保存されるメモリです。
+アプリケーションの実行中にセッション内に保存されるメモリです。
 
 ```python
-# 新しいスレッドを作成します。
-thread = agent.get_new_thread() # スレッドでエージェントを実行します。
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", thread=thread)
+session = agent.create_session()
+response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", session=session)
 ```
 
-*永続的メッセージ*
+<em>永続メッセージ</em>
 
-これは異なるセッション間で会話履歴を保存するためのメモリで、`chat_message_store_factory` で定義されます：
+異なるセッション間で会話履歴を保存する際に使用するメモリです。次の項目を使用して定義します： `chat_message_store_factory` :
 
 ```python
 from agent_framework import ChatMessageStore
 
-# カスタムメッセージストアを作成する
+# Create a custom message store
 def create_message_store():
     return ChatMessageStore()
 
@@ -244,14 +270,14 @@ agent = ChatAgent(
 
 ```
 
-*ダイナミックメモリ*
+<em>動的メモリ</em>
 
-これはエージェント実行前にコンテキストに追加されるメモリで、mem0 のような外部サービスに保存可能です：
+エージェントの実行前にコンテキストに追加されるメモリです。このメモリはmem0などの外部サービスに保存できます。
 
 ```python
 from agent_framework.mem0 import Mem0Provider
 
-# 高度なメモリ機能のためにMem0を使用しています
+# Using Mem0 for advanced memory capabilities
 memory_provider = Mem0Provider(
     api_key="your-mem0-api-key",
     user_id="user_123",
@@ -266,9 +292,9 @@ agent = ChatAgent(
 
 ```
 
-**エージェントオブザーバビリティ**
+<strong>エージェントのオブザーバビリティ</strong>
 
-オブザーバビリティは信頼性の高い保守可能なエージェントシステム構築に重要です。MAF は OpenTelemetry と統合し、トレースやメーターを提供して優れた可観測性を実現しています。
+オブザーバビリティは、信頼性と保守性の高いエージェントシステムの構築に重要です。MAFはOpenTelemetryと統合され、オブザーバビリティを高めるためのトレースとメーターを提供します。
 
 ```python
 from agent_framework.observability import get_tracer, get_meter
@@ -276,7 +302,7 @@ from agent_framework.observability import get_tracer, get_meter
 tracer = get_tracer()
 meter = get_meter()
 with tracer.start_as_current_span("my_custom_span"):
-    # 何かをする
+    # do something
     pass
 counter = meter.create_counter("my_custom_counter")
 counter.add(1, {"key": "value"})
@@ -284,21 +310,21 @@ counter.add(1, {"key": "value"})
 
 ### ワークフロー
 
-MAF はタスク完了のための事前定義されたステップであるワークフローを提供し、これらのステップに AI エージェントをコンポーネントとして含めます。
+MAFは、タスクを完了するための定義済みステップで構成され、各ステップのコンポーネントとしてAIエージェントを含むワークフローを提供します。
 
-ワークフローは異なるコンポーネントからなり、制御フローの管理を向上します。ワークフローは **マルチエージェントオーケストレーション** と **チェックポイント** によるワークフロー状態の保存も可能にします。
+ワークフローは、より適切な制御フローを実現するさまざまなコンポーネントで構成されます。また、ワークフローでは <strong>マルチエージェントオーケストレーション</strong> と <strong>チェックポイント</strong> によるワークフロー状態の保存が可能です。
 
-ワークフローの主要コンポーネントは：
+ワークフローの主要なコンポーネントは次のとおりです。
 
-**エグゼキューター**
+<strong>エグゼキューター</strong>
 
-エグゼキューターは入力メッセージを受け取り、割り当てられたタスクを実行し、その後出力メッセージを生成します。これによりワークフローは大きなタスクを完了に向けて進みます。エグゼキューターは AI エージェントまたはカスタムロジックのいずれかです。
+エグゼキューターは入力メッセージを受け取り、割り当てられたタスクを実行して、出力メッセージを生成します。これにより、より大きなタスクの完了に向けてワークフローが進みます。エグゼキューターにはAIエージェントまたはカスタムロジックを使用できます。
 
-**エッジ**
+<strong>エッジ</strong>
 
-エッジはワークフロー内のメッセージのフローを定義します。次のようなタイプがあります：
+エッジは、ワークフロー内のメッセージの流れを定義するために使用します。次の種類があります。
 
-*ダイレクトエッジ* — エグゼキューター間の単純な一対一接続：
+<em>直接エッジ</em> エグゼキューター間の単純な1対1の接続です。
 
 ```python
 from agent_framework import WorkflowBuilder
@@ -309,45 +335,134 @@ builder.set_start_executor(source_executor)
 workflow = builder.build()
 ```
 
-*条件付きエッジ* — 特定条件を満たした時に有効化。例えばホテルの部屋が無い場合、他のオプションを提案できます。
+<em>条件付きエッジ</em> 特定の条件が満たされると有効になります。例えば、ホテルの部屋が空いていない場合に、エグゼキューターが別の選択肢を提案できます。
 
-*スイッチケースエッジ* — 定義された条件によってメッセージを異なるエグゼキューターにルーティング。例：旅行顧客に優先アクセス権がある場合、タスクが別のワークフローで処理される。
+<em>スイッチケースエッジ</em> 定義された条件に基づいて、メッセージを異なるエグゼキューターに振り分けます。例えば、旅行者に優先アクセス権がある場合、そのタスクを別のワークフローで処理できます。
 
-*ファンアウトエッジ* — １つのメッセージを複数のターゲットに送信。
+<em>ファンアウトエッジ</em> 1つのメッセージを複数の宛先に送信します。
 
-*ファンインエッジ* — 複数のエグゼキューターからのメッセージを収集し、１つのターゲットに送信。
+<em>ファンインエッジ</em> 異なるエグゼキューターからの複数のメッセージを収集し、1つの宛先に送信します。
 
-**イベント**
+<strong>イベント</strong>
 
-ワークフローのより良い可視化のために、MAF は実行に関するビルトインイベントを提供しています：
+MAFはワークフローのオブザーバビリティを高めるため、次のような実行時の組み込みイベントを提供します。
 
-- `WorkflowStartedEvent`  - ワークフロー実行開始
-- `WorkflowOutputEvent` - ワークフローが出力を生成
-- `WorkflowErrorEvent` - ワークフローがエラーに遭遇
-- `ExecutorInvokeEvent`  - エグゼキューターの処理開始
-- `ExecutorCompleteEvent`  -  エグゼキューターの処理完了
-- `RequestInfoEvent` - リクエスト発行
+- `WorkflowStartedEvent`  ワークフローの実行開始
+- `WorkflowOutputEvent` ワークフローによる出力の生成
+- `WorkflowErrorEvent` ワークフローでのエラー発生
+- `ExecutorInvokeEvent`  エグゼキューターによる処理の開始
+- `ExecutorCompleteEvent`  エグゼキューターによる処理の完了
+- `RequestInfoEvent` リクエストの発行
 
-## 高度な MAF パターン
+## MAFの高度なパターン
 
-前述のセクションは Microsoft Agent Framework の主要概念をカバーしています。より複雑なエージェントを構築する際は、次の高度なパターンを考慮してください：
+上記のセクションでは、Microsoft Agent Frameworkの主要な概念を説明しました。より複雑なエージェントを構築する際には、次の高度なパターンを検討してください。
 
-- **ミドルウェアの合成**：関数ミドルウェアおよびチャットミドルウェアを用いて複数のミドルウェアハンドラー（ログ、認証、レート制限）をチェーンし、エージェントの挙動を細かく制御
-- **ワークフローチェックポイント**：ワークフローイベントとシリアライズを活用し、長期実行エージェントプロセスの保存と再開が可能
-- **ダイナミックツール選択**：ツールの説明上での RAG と MAF のツール登録を組み合わせ、クエリごとに関連するツールのみを提示
-- **マルチエージェントハンドオフ**：ワークフローのエッジと条件付きルーティングを用いて、専門化されたエージェント間のハンドオフをオーケストレーション
+- <strong>ミドルウェアの組み合わせ</strong>: 複数のミドルウェアハンドラーを連結し (ログ記録、認証、レート制限) 、関数ミドルウェアとチャットミドルウェアを使用してエージェントの動作をきめ細かく制御します。
+- <strong>ワークフローのチェックポイント</strong>: ワークフローイベントとシリアル化を使用して、長時間実行されるエージェントプロセスを保存・再開します。
+- <strong>動的なツール選択</strong>: ツールの説明を対象としたRAGとMAFのツール登録を組み合わせ、クエリごとに関連するツールだけを提示します。
+- <strong>マルチエージェントハンドオフ</strong>: ワークフローエッジと条件付きルーティングを使用して、専門化されたエージェント間の引き継ぎをオーケストレーションします。
+
+## LangChain / LangGraphエージェントをMicrosoft Foundryでホストする
+
+Microsoft Agent Frameworkには <strong>フレームワーク間の相互運用性</strong> があり、MAFで作成されたエージェントに限定されません。すでに **LangChain** または **LangGraph**, で構築したエージェントがある場合は、それを **Microsoft Foundryのホスト型エージェント** として実行できます。これにより、エージェントのロジックをLangGraphに残したまま、Foundryがランタイム、セッション、スケーリング、ID、プロトコルエンドポイントを管理します。
+
+これは次のパッケージを使用して行います： `langchain_azure_ai.agents.hosting` このパッケージは、Foundryのホスト型エージェントが使用するものと同じプロトコルで、コンパイル済みのLangGraphグラフを公開します。
+
+**1. ホスティング用の追加依存関係をインストールする:**
+
+```bash
+pip install -U "langchain-azure-ai[hosting]>=1.2.4" azure-identity
+```
+
+次の `hosting` 追加依存関係によって、Foundryのプロトコルライブラリがインストールされます： `azure-ai-agentserver-responses` (OpenAI互換の `/responses` エンドポイント) および `azure-ai-agentserver-invocations` (汎用の `/invocations` エンドポイント).
+
+**2. ホスティングプロトコルを選択する:**
+
+| プロトコル | ホストクラス | エンドポイント | 使用する場面 |
+|----------|-----------|----------|----------|
+| **Responses** | `ResponsesHostServer` | `/responses` | OpenAI互換のチャット、ストリーミング、応答履歴、会話のスレッド管理が必要な場合。会話型エージェントの推奨デフォルトです。 |
+| **Invocations** | `InvocationsHostServer` | `/invocations` | カスタムのJSON形式、Webhook形式のエンドポイント、または非会話型の処理が必要な場合。 |
+
+次の理由により、 **Responses APIはFoundryでのエージェント型開発における主要なAPIであるため**, 、ほとんどのエージェントでは `ResponsesHostServer` から始めてください。
+
+**3. 環境変数を構成する** (`az login` を先に設定し、 `DefaultAzureCredential` が認証できるようにします):
+
+```bash
+export FOUNDRY_PROJECT_ENDPOINT="https://<resource>.services.ai.azure.com/api/projects/<project>"
+export FOUNDRY_MODEL_NAME="gpt-5-mini"
+```
+
+後でエージェントをFoundryのホスト型エージェントとして実行すると、プラットフォームが次の値を `FOUNDRY_PROJECT_ENDPOINT` 自動的に注入します。
+
+**4. ResponsesプロトコルでLangGraphエージェントを公開する:**
+
+```python
+import os
+
+from azure.ai.projects import AIProjectClient
+from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+from langchain.agents import create_agent
+from langchain_openai import ChatOpenAI
+from langchain_azure_ai.agents.hosting import ResponsesHostServer
+
+_AZURE_AI_SCOPE = "https://ai.azure.com/.default"
+
+
+def build_chat_model() -> ChatOpenAI:
+    project_endpoint = os.environ["FOUNDRY_PROJECT_ENDPOINT"].rstrip("/")
+    deployment = os.environ.get("FOUNDRY_MODEL_NAME", "gpt-5-mini")
+    credential = DefaultAzureCredential()
+    project = AIProjectClient(endpoint=project_endpoint, credential=credential)
+    openai_client = project.get_openai_client()
+    token_provider = get_bearer_token_provider(credential, _AZURE_AI_SCOPE)
+
+    # ChatOpenAI here targets the Foundry project's OpenAI-compatible (Responses) endpoint.
+    return ChatOpenAI(
+        model=deployment,
+        base_url=str(openai_client.base_url),
+        api_key=token_provider,
+    )
+
+
+def main() -> None:
+    graph = create_agent(build_chat_model(), tools=[])
+    port = int(os.environ.get("PORT", "8088"))
+    ResponsesHostServer(graph).run(port=port)
+
+
+if __name__ == "__main__":
+    main()
+```
+
+次のコマンドでローカル実行し、 `python main.py`、次の宛先にResponsesリクエストを送信します： `http://localhost:8088/responses`.
+
+**主な動作:**
+
+- <strong>会話</strong>: クライアントは次の項目、 `previous_response_id` または次の `conversation` IDを渡して会話を続行します。グラフがLangGraphのチェックポインターを使用してコンパイルされている場合、Foundryは会話の状態をチェックポイントに関連付けます (本番環境では永続的なチェックポインターを使用してください。 `MemorySaver` はローカルテストに適しています).
+- <strong>人間参加型</strong>: グラフがLangGraphの次の機能を使用している場合、 `interrupt()`, `ResponsesHostServer` は保留中の割り込みをResponsesの次の項目として公開し、 `function_call` / `mcp_approval_request` クライアントは対応する次の項目を使って再開します： `function_call_output` / `mcp_approval_response`.
+- **Foundryへのデプロイ**: このローカルの `ResponsesHostServer` 例は、それ自体がFoundryのデプロイテンプレートではありません。実際のデプロイでは、最新の [ホスト型エージェントのクイックスタート](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent)に従い、LangChain/LangGraphのパスを選択して、保守されている [Foundryホスト型エージェントのサンプル](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic)を使用してください。デプロイには **Foundry Project Manager** ロールと追加のプロジェクト前提条件が必要です。リソースをプロビジョニングする前にテンプレートを確認してください。
+
+この例の実行可能なローカル版は [code-samples/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py)。Invocations プロトコル、カスタムリクエストスキーマ、トラブルシューティングを含む LangGraph のホスティングの詳細な手順については、 [LangGraph エージェントを Foundry ホステッドエージェントとしてホストする](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
 
 ## コードサンプル 
 
-Microsoft Agent Framework のコードサンプルは、このリポジトリの `xx-python-agent-framework` および `xx-dotnet-agent-framework` ファイルにあります。
+Microsoft Agent Framework のコードサンプルは、このリポジトリ内の `xx-python-agent-framework` および `xx-dotnet-agent-framework` のファイルにあります。
 
-## Microsoft Agent Framework についてさらに質問がありますか？
+## Microsoft Agent Framework について、ほかに質問はありますか？
 
-[Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) に参加して、他の学習者と交流したり、オフィスアワーに参加して AI エージェントに関する質問を解決しましょう。
+参加して [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) 他の学習者と交流したり、オフィスアワーに参加したり、AIエージェントに関する質問への回答を得たりしましょう。
+## 前のレッスン
+
+[AIエージェントのメモリ](../13-agent-memory/README.md)
+
+## 次のレッスン
+
+[コンピューター操作エージェントの構築 (CUA)](../15-browser-use/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免責事項**：  
-本書類はAI翻訳サービス「Co-op Translator」（https://github.com/Azure/co-op-translator）を使用して翻訳されました。正確性の確保に努めておりますが、自動翻訳には誤りや不正確な表現が含まれる場合があります。原本の言語による文書を正本としてご参照ください。重要な情報については、専門の人間による翻訳を推奨いたします。本翻訳の使用により生じたいかなる誤解や誤訳についても、当方は一切の責任を負いかねます。
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

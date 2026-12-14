@@ -1,82 +1,86 @@
-# 🔍 Istraživanje Microsoft Agent Frameworka - Osnovni Agent (.NET)
+# 🔍 Istraživanje okvira Microsoft Agent Framework – osnovni agent (.NET)
 
 ## 📋 Ciljevi učenja
 
-Ovaj primjer istražuje temeljne koncepte Microsoft Agent Frameworka kroz implementaciju osnovnog agenta u .NET-u. Naučit ćete osnovne obrasce agentnog rada i razumjeti kako inteligentni agenti funkcioniraju "ispod haube" koristeći C# i .NET ekosustav.
+Ovaj primjer istražuje temeljne koncepte okvira Microsoft Agent Framework kroz implementaciju osnovnog agenta u .NET-u. Naučit ćete osnovne obrasce agentskog rada i razumjeti kako inteligentni agenti rade u pozadini koristeći C# i ekosustav .NET.
 
 ### Što ćete otkriti
 
-- 🏗️ **Arhitektura agenta**: Razumijevanje osnovne strukture AI agenata u .NET-u  
+- 🏗️ **Arhitektura agenta**: Razumijevanje osnovne strukture AI agenata u .NET-u
 - 🛠️ **Integracija alata**: Kako agenti koriste vanjske funkcije za proširenje mogućnosti  
-- 💬 **Tijek razgovora**: Upravljanje višestrukim razgovorima i kontekstom uz upravljanje nitima  
-- 🔧 **Obrasci konfiguracije**: Najbolje prakse za postavljanje i upravljanje agentima u .NET-u  
+- 💬 **Tijek razgovora**: Upravljanje razgovorima u više izmjena i kontekstom pomoću upravljanja sesijama
+- 🔧 **Obrasci konfiguracije**: Najbolje prakse za postavljanje i upravljanje agentima u .NET-u
 
-## 🎯 Ključni koncepti
+## 🎯 Obrađeni ključni koncepti
 
-### Načela Agent Frameworka
+### Načela agentskih okvira
 
-- **Autonomija**: Kako agenti donose neovisne odluke koristeći .NET AI apstrakcije  
-- **Reaktivnost**: Reagiranje na promjene u okruženju i korisničke unose  
-- **Proaktivnost**: Poduzimanje inicijative na temelju ciljeva i konteksta  
-- **Društvena sposobnost**: Interakcija putem prirodnog jezika s nitima razgovora  
+- **Autonomija**: Kako agenti donose samostalne odluke pomoću apstrakcija za AI u .NET-u
+- **Reaktivnost**: Reagiranje na promjene u okruženju i korisničke unose
+- **Proaktivnost**: Preuzimanje inicijative na temelju ciljeva i konteksta
+- **Društvena sposobnost**: Interakcija prirodnim jezikom putem agentskih sesija
 
 ### Tehničke komponente
 
-- **AIAgent**: Orkestracija agenta i upravljanje razgovorima (.NET)  
-- **Funkcije alata**: Proširenje mogućnosti agenta pomoću C# metoda i atributa  
-- **Integracija s OpenAI**: Korištenje jezičnih modela putem standardiziranih .NET API-ja  
-- **Sigurna konfiguracija**: Upravljanje API ključevima na temelju okruženja  
+- **AIAgent**: Osnovna orkestracija agenta i upravljanje razgovorima (.NET)
+- **Funkcije alata**: Proširivanje mogućnosti agenta pomoću metoda i atributa C#
+- **Integracija s Microsoft Foundryjem**: Korištenje jezičnih modela putem API-ja Microsoft Foundry Responses
+- **Sigurna konfiguracija**: Upravljanje krajnjim točkama na temelju okruženja
 
-## 🔧 Tehnički paket
+## 🔧 Tehnološki skup
 
 ### Osnovne tehnologije
 
-- Microsoft Agent Framework (.NET)  
-- Integracija s GitHub Models API  
-- OpenAI-kompatibilni klijentski obrasci  
-- Konfiguracija na temelju okruženja s DotNetEnv  
+- Microsoft Agent Framework (.NET)
+- Integracija s Microsoft Foundryjem (Responses API)
+- Obrasci klijenta Azure.AI.Projects
+- Konfiguracija na temelju okruženja iz okruženja procesa
 
-### Sposobnosti agenta
+### Mogućnosti agenta
 
-- Razumijevanje i generiranje prirodnog jezika  
-- Pozivanje funkcija i korištenje alata s C# atributima  
-- Odgovori svjesni konteksta s nitima razgovora  
-- Proširiva arhitektura s obrascima ubrizgavanja ovisnosti  
+- Razumijevanje i generiranje prirodnog jezika
+- Pozivanje funkcija i korištenje alata pomoću atributa C#
+- Odgovori svjesni konteksta uz sesije razgovora
+- Proširiva arhitektura s obrascima ubrizgavanja ovisnosti
 
 ## 📚 Usporedba okvira
 
-Ovaj primjer prikazuje pristup Microsoft Agent Frameworka u usporedbi s drugim agentnim okvirima:
+Ovaj primjer prikazuje pristup okvira Microsoft Agent Framework u usporedbi s drugim agentskim okvirima:
 
-| Značajka | Microsoft Agent Framework | Drugi okviri |
-|----------|---------------------------|--------------|
-| **Integracija** | Izvorni Microsoft ekosustav | Različita kompatibilnost |
-| **Jednostavnost** | Čist, intuitivan API | Često složeno postavljanje |
-| **Proširivost** | Jednostavna integracija alata | Ovisno o okviru |
-| **Spremnost za poduzeća** | Dizajniran za produkciju | Varira ovisno o okviru |
+| Značajka | Microsoft Agent Framework | Ostali okviri |
+|---------|-------------------------|------------------|
+| **Integracija** | Izvorni ekosustav Microsofta | Različita kompatibilnost |
+| **Jednostavnost** | Čist i intuitivan API | Često složeno postavljanje |
+| **Proširivost** | Jednostavna integracija alata | Ovisi o okviru |
+| **Spremnost za poduzeća** | Izgrađen za produkciju | Razlikuje se ovisno o okviru |
 
 ## 🚀 Početak rada
 
+Agenti u ovom primjeru izvode se unutar procesa. Pozivaju Responses API projekta radi izvođenja zaključivanja modela; nisu registrirane verzije agenata u Foundryju. Prikvačeni SDK paketi označavaju neke vrste Responses i alata kao eksperimentalne; primjeri izričito dopuštaju ta dijagnostička upozorenja.
+
 ### Preduvjeti
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) ili noviji  
-- [Pristupni token za GitHub Models API](https://docs.github.com/github-models/github-models-at-scale/using-your-own-api-keys-in-github-models)  
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) ili noviji
+- [Pretplata na Azure](https://azure.microsoft.com/free/) s projektom Microsoft Foundry i implementacijom modela koja podržava Responses
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — prijavite se pomoću `az login`
 
-### Potrebne varijable okruženja
+### Obavezne varijable okruženja
 
 ```bash
 # zsh/bash
-export GH_TOKEN=<your_github_token>
-export GH_ENDPOINT=https://models.github.ai/inference
-export GH_MODEL_ID=openai/gpt-5-mini
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
-  
+
 ```powershell
 # PowerShell
-$env:GH_TOKEN = "<your_github_token>"
-$env:GH_ENDPOINT = "https://models.github.ai/inference"
-$env:GH_MODEL_ID = "openai/gpt-5-mini"
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
-  
 
 ### Primjer koda
 
@@ -87,163 +91,33 @@ Za pokretanje primjera koda,
 chmod +x ./02-dotnet-agent-framework.cs
 ./02-dotnet-agent-framework.cs
 ```
-  
-Ili pomoću dotnet CLI:
+
+Ili pomoću sučelja dotnet CLI:
 
 ```bash
 dotnet run ./02-dotnet-agent-framework.cs
 ```
-  
-Pogledajte [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs) za kompletan kod.
 
-```csharp
-#!/usr/bin/dotnet run
+Cjelovit kod potražite u datoteci [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs).
 
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
+## 🎓 Ključne napomene
 
-using System.ClientModel;
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using OpenAI;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Extract configuration from environment variables
-// Retrieve the GitHub Models API endpoint, defaults to https://models.github.ai/inference if not specified
-// Retrieve the model ID, defaults to openai/gpt-5-mini if not specified
-// Retrieve the GitHub token for authentication, throws exception if not specified
-var github_endpoint = Environment.GetEnvironmentVariable("GH_ENDPOINT") ?? "https://models.github.ai/inference";
-var github_model_id = Environment.GetEnvironmentVariable("GH_MODEL_ID") ?? "openai/gpt-5-mini";
-var github_token = Environment.GetEnvironmentVariable("GH_TOKEN") ?? throw new InvalidOperationException("GH_TOKEN is not set.");
-
-// Configure OpenAI Client Options
-// Create configuration options to point to GitHub Models endpoint
-// This redirects OpenAI client calls to GitHub's model inference service
-var openAIOptions = new OpenAIClientOptions()
-{
-    Endpoint = new Uri(github_endpoint)
-};
-
-// Initialize OpenAI Client with GitHub Models Configuration
-// Create OpenAI client using GitHub token for authentication
-// Configure it to use GitHub Models endpoint instead of OpenAI directly
-var openAIClient = new OpenAIClient(new ApiKeyCredential(github_token), openAIOptions);
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Initialize complete agent pipeline: OpenAI client → Chat client → AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = openAIClient
-    .GetChatClient(github_model_id)
-    .CreateAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Thread for Context Management
-// Initialize a new conversation thread to maintain context across multiple interactions
-// Threads enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-AgentThread thread = agent.GetNewThread();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the thread parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation threads and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
-  
-
-## 🎓 Ključne lekcije
-
-1. **Arhitektura agenta**: Microsoft Agent Framework pruža čist, tip-siguran pristup izgradnji AI agenata u .NET-u  
-2. **Integracija alata**: Funkcije označene atributima `[Description]` postaju dostupni alati za agenta  
-3. **Kontekst razgovora**: Upravljanje nitima omogućuje višestruke razgovore s potpunom sviješću o kontekstu  
-4. **Upravljanje konfiguracijom**: Varijable okruženja i sigurno rukovanje vjerodajnicama slijede najbolje prakse u .NET-u  
-5. **Kompatibilnost s OpenAI**: Integracija s GitHub Models radi besprijekorno putem OpenAI-kompatibilnih API-ja  
+1. **Arhitektura agenta**: Microsoft Agent Framework pruža čist, tipski siguran pristup izradi AI agenata u .NET-u
+2. **Integracija alata**: Funkcije ukrašene atributima `[Description]` postaju dostupni alati za agenta
+3. **Kontekst razgovora**: Upravljanje sesijama omogućuje razgovore u više izmjena uz potpunu svjesnost konteksta
+4. **Upravljanje konfiguracijom**: Varijable okruženja i sigurno rukovanje vjerodajnicama slijede najbolje prakse za .NET
+5. **Microsoft Foundry Responses API**: Agent koristi Microsoft Foundry Responses API putem SDK-a Azure.AI.Projects
 
 ## 🔗 Dodatni resursi
 
-- [Microsoft Agent Framework Dokumentacija](https://learn.microsoft.com/agent-framework)  
-- [GitHub Models Marketplace](https://github.com/marketplace?type=models)  
-- [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)  
-- [.NET Single File Apps](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)  
+- [Dokumentacija za Microsoft Agent Framework](https://learn.microsoft.com/agent-framework)
+- [SDK-ovi za Microsoft Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
+- [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
+- [.NET aplikacije s jednom datotekom](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja proizlaze iz korištenja ovog prijevoda.
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

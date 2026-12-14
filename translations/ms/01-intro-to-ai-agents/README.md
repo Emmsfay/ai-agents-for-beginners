@@ -1,125 +1,157 @@
-[![Intro to AI Agents](../../../translated_images/ms/lesson-1-thumbnail.d21b2c34b32d35bb.webp)](https://youtu.be/3zgm60bXmQk?si=QA4CW2-cmul5kk3D)
+[![Pengenalan kepada Ejen AI](../../../translated_images/ms/lesson-1-thumbnail.d21b2c34b32d35bb.webp)](https://youtu.be/3zgm60bXmQk?si=QA4CW2-cmul5kk3D)
 
-> _(Klik gambar di atas untuk menonton video pelajaran ini)_
-
+> _(Klik imej di atas untuk menonton video bagi pelajaran ini)_
 
 # Pengenalan kepada Ejen AI dan Kes Penggunaan Ejen
 
-Selamat datang ke kursus "Ejen AI untuk Pemula"! Kursus ini menyediakan pengetahuan asas dan contoh aplikasi untuk membina Ejen AI.
+Selamat datang ke kursus **Ejen AI untuk Pemula**! Kursus ini memberikan anda pengetahuan asas — serta kod berfungsi sebenar — untuk mula membina Ejen AI dari awal.
 
-Sertailah <a href="https://discord.gg/kzRShWzttr" target="_blank">Komuniti Discord Azure AI</a> untuk bertemu dengan pelajar lain dan Pembina Ejen AI serta tanya apa-apa soalan yang anda ada mengenai kursus ini.
+Mari sapa kami dalam <a href="https://discord.gg/kzRShWzttr" target="_blank">Komuniti Discord Azure AI</a> — komuniti ini penuh dengan pelajar dan pembangun AI yang sedia menjawab soalan.
 
-Untuk memulakan kursus ini, kita bermula dengan mendapatkan pemahaman yang lebih baik tentang apa itu Ejen AI dan bagaimana kita boleh menggunakannya dalam aplikasi dan aliran kerja yang kita bina.
+Sebelum kita mula membina, mari pastikan kita benar-benar memahami maksud Ejen AI *dan* bila ia sesuai digunakan.
+
+---
 
 ## Pengenalan
 
 Pelajaran ini merangkumi:
 
-- Apakah Ejen AI dan apakah jenis ejen yang berbeza?
-- Apakah kes penggunaan terbaik untuk Ejen AI dan bagaimana mereka boleh membantu kita?
-- Apakah beberapa blok binaan asas apabila mereka bentuk Penyelesaian Agenik?
+- Maksud Ejen AI dan pelbagai jenis yang wujud
+- Jenis tugas yang paling sesuai untuk Ejen AI
+- Blok binaan teras yang akan anda gunakan semasa mereka bentuk penyelesaian agentik
 
 ## Matlamat Pembelajaran
-Selepas menamatkan pelajaran ini, anda sepatutnya boleh:
 
-- Memahami konsep Ejen AI dan bagaimana ia berbeza daripada penyelesaian AI lain.
-- Menggunakan Ejen AI dengan paling cekap.
-- Mereka bentuk penyelesaian Agenik secara produktif untuk pengguna dan pelanggan.
+Pada akhir pelajaran ini, anda seharusnya dapat:
 
-## Mendefinisikan Ejen AI dan Jenis Ejen AI
+- Menerangkan maksud Ejen AI dan perbezaannya daripada penyelesaian AI biasa
+- Mengetahui bila hendak menggunakan Ejen AI (dan bila tidak)
+- Melakar reka bentuk penyelesaian agentik asas untuk masalah dunia sebenar
+
+---
+
+## Mentakrifkan Ejen AI dan Jenis Ejen AI
 
 ### Apakah Ejen AI?
 
-Ejen AI adalah **sistem** yang membolehkan **Model Bahasa Besar (LLM)** untuk **melakukan tindakan** dengan memperluaskan kebolehan mereka dengan memberi LLM **akses kepada alat** dan **pengetahuan**.
+Berikut ialah cara mudah untuk memahaminya:
 
-Mari kita pecahkan definisi ini kepada bahagian yang lebih kecil:
+> **Ejen AI ialah sistem yang membolehkan Model Bahasa Besar (LLM) benar-benar *melakukan sesuatu* — dengan memberikannya alat dan pengetahuan untuk bertindak terhadap dunia, bukan sekadar membalas gesaan.**
 
-- **Sistem** - Penting untuk berfikir tentang ejen bukan hanya sebagai satu komponen tetapi sebagai sistem yang terdiri daripada banyak komponen. Pada tahap asas, komponen Ejen AI adalah:
-  - **Persekitaran** - Ruang yang telah ditakrif di mana Ejen AI beroperasi. Sebagai contoh, jika kita mempunyai ejen tempahan perjalanan, persekitarannya boleh jadi sistem tempahan perjalanan yang digunakan oleh ejen AI untuk menyelesaikan tugasan.
-  - **Sensor** - Persekitaran mempunyai maklumat dan memberikan maklum balas. Ejen AI menggunakan sensor untuk mengumpul dan mentafsir maklumat ini tentang keadaan semasa persekitaran. Dalam contoh Ejen Tempahan Perjalanan, sistem tempahan perjalanan boleh memberikan maklumat seperti ketersediaan hotel atau harga penerbangan.
-  - **Aktuator** - Setelah Ejen AI menerima keadaan semasa persekitaran, untuk tugasan semasa agen menentukan tindakan yang perlu dilakukan untuk mengubah persekitaran. Untuk ejen tempahan perjalanan, ia mungkin untuk menempah bilik yang tersedia untuk pengguna.
+Mari kita huraikan sedikit:
 
-![What Are AI Agents?](../../../translated_images/ms/what-are-ai-agents.1ec8c4d548af601a.webp)
+- **Sistem** — Ejen AI bukan sekadar satu perkara. Ia ialah himpunan bahagian yang berfungsi bersama. Pada asasnya, setiap ejen mempunyai tiga komponen:
+  - **Persekitaran** — Ruang tempat ejen berfungsi. Bagi ejen tempahan perjalanan, ini ialah platform tempahan itu sendiri.
+  - **Penderia** — Cara ejen membaca keadaan semasa persekitarannya. Ejen perjalanan kita mungkin menyemak ketersediaan hotel atau harga penerbangan.
+  - **Penggerak** — Cara ejen mengambil tindakan. Ejen perjalanan mungkin menempah bilik, menghantar pengesahan atau membatalkan tempahan.
 
-**Model Bahasa Besar** - Konsep ejen sudah wujud sebelum penubuhan LLM. Kelebihan membina Ejen AI dengan LLM adalah kebolehan mereka untuk mentafsir bahasa manusia dan data. Kebolehan ini membolehkan LLM mentafsir maklumat persekitaran dan menentukan pelan untuk mengubah persekitaran.
+![Apakah Ejen AI?](../../../translated_images/ms/what-are-ai-agents.1ec8c4d548af601a.webp)
 
-**Melakukan Tindakan** - Di luar sistem Ejen AI, LLM terhad kepada situasi di mana tindakan adalah menjana kandungan atau maklumat berdasarkan arahan pengguna. Dalam sistem Ejen AI, LLM boleh melaksanakan tugasan dengan mentafsir permintaan pengguna dan menggunakan alat yang tersedia dalam persekitarannya.
+- **Model Bahasa Besar** — Ejen telah wujud sebelum LLM, tetapi LLMlah yang menjadikan ejen moden begitu berkuasa. LLM boleh memahami bahasa semula jadi, menaakul tentang konteks dan menukar permintaan pengguna yang samar kepada pelan tindakan yang jelas.
 
-**Akses Kepada Alat** - Alat yang LLM boleh akses ditentukan oleh 1) persekitaran tempat ia beroperasi dan 2) pembangun Ejen AI. Untuk contoh ejen perjalanan kami, alat ejen adalah terhad oleh operasi yang tersedia dalam sistem tempahan, dan/atau pembangun boleh mengehadkan akses alat ejen kepada penerbangan.
+- **Melaksanakan Tindakan** — Tanpa sistem ejen, LLM hanya menjana teks. Dalam sistem ejen, LLM benar-benar boleh *melaksanakan* langkah — mencari dalam pangkalan data, memanggil API, menghantar mesej.
 
-**Memori+Pengetahuan** - Memori boleh bersifat jangka pendek dalam konteks perbualan antara pengguna dan ejen. Jangka panjang, di luar maklumat yang disediakan oleh persekitaran, Ejen AI juga boleh mendapatkan pengetahuan dari sistem lain, perkhidmatan, alat, dan juga ejen lain. Dalam contoh ejen perjalanan, pengetahuan ini boleh jadi maklumat tentang keutamaan perjalanan pengguna yang terletak dalam pangkalan data pelanggan.
+- **Akses kepada Alat** — Alat yang boleh digunakan oleh ejen bergantung pada (1) persekitaran tempat ejen dijalankan dan (2) alat yang dipilih oleh pembangun untuk diberikan kepadanya. Ejen perjalanan mungkin boleh mencari penerbangan tetapi tidak mengedit rekod pelanggan — semuanya bergantung pada perkara yang anda sambungkan.
 
-### Jenis-jenis ejen berbeza
+- **Memori + Pengetahuan** — Ejen boleh mempunyai memori jangka pendek (perbualan semasa) dan memori jangka panjang (pangkalan data pelanggan, interaksi terdahulu). Ejen perjalanan mungkin "mengingati" bahawa anda lebih suka tempat duduk tepi tingkap.
 
-Sekarang yang kita ada definisi umum tentang Ejen AI, mari lihat beberapa jenis ejen spesifik dan bagaimana mereka akan digunakan pada ejen tempahan perjalanan.
+---
 
-| **Jenis Ejen**                | **Penerangan**                                                                                                                       | **Contoh**                                                                                                                                                                                                                   |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Ejen Refleks Mudah**        | Melakukan tindakan segera berdasarkan peraturan yang telah ditetapkan.                                                              | Ejen perjalanan mentafsir konteks e-mel dan memajukan aduan perjalanan kepada perkhidmatan pelanggan.                                                                                                                        |
-| **Ejen Refleks Berasaskan Model** | Melakukan tindakan berdasarkan model dunia dan perubahan pada model tersebut.                                                         | Ejen perjalanan memberi keutamaan pada laluan dengan perubahan harga besar berdasarkan akses kepada data harga sejarah.                                                                                                    |
-| **Ejen Berasaskan Matlamat**  | Membuat pelan untuk mencapai matlamat tertentu dengan mentafsir matlamat dan menentukan tindakan untuk mencapainya.                  | Ejen perjalanan menempah perjalanan dengan menentukan keperluan susunan perjalanan (kereta, pengangkutan awam, penerbangan) dari lokasi semasa ke destinasi.                                                                    |
-| **Ejen Berasaskan Utiliti**   | Mengambil kira keutamaan dan menilai pertukaran secara numerikal untuk menentukan cara mencapai matlamat.                            | Ejen perjalanan memaksimumkan utiliti dengan menilai kemudahan berbanding kos semasa menempah perjalanan.                                                                                                                     |
-| **Ejen Pembelajar**           | Memperbaiki dari semasa ke semasa dengan memberi maklum balas dan melaraskan tindakan mengikutnya.                                    | Ejen perjalanan memperbaiki dengan menggunakan maklum balas pelanggan dari tinjauan selepas perjalanan untuk membuat pelarasan tempahan masa depan.                                                                          |
-| **Ejen Hierarki**             | Mempunyai pelbagai ejen dalam sistem bertingkat, dengan ejen peringkat tinggi memecahkan tugasan kepada tugasan kecil untuk ejen peringkat rendah melengkapkan. | Ejen perjalanan membatalkan perjalanan dengan membahagikan tugasan kepada tugasan kecil (contohnya, membatalkan tempahan khusus) dan membiarkan ejen peringkat rendah melengkapkan tugasan tersebut, melaporkan kembali kepada ejen peringkat tinggi. |
-| **Sistem Multi-Ejen (MAS)**   | Ejen melengkapkan tugasan secara berdikari, sama ada secara koperatif atau kompetitif.                                               | Koperatif: Pelbagai ejen menempah perkhidmatan perjalanan tertentu seperti hotel, penerbangan, dan hiburan. Kompetitif: Pelbagai ejen mengurus dan bersaing ke atas kalendar tempahan hotel bersama untuk menempah pelanggan ke hotel tersebut.  |
+### Jenis-jenis Ejen AI
 
-## Bila Menggunakan Ejen AI
+Tidak semua ejen dibina dengan cara yang sama. Berikut ialah pecahan jenis utama, menggunakan ejen tempahan perjalanan sebagai contoh:
 
-Dalam bahagian awal, kami menggunakan kes penggunaan Ejen Perjalanan untuk menerangkan bagaimana jenis ejen berbeza boleh digunakan dalam senario tempahan perjalanan yang berbeza. Kami akan terus menggunakan aplikasi ini sepanjang kursus.
+| **Jenis Ejen** | **Fungsinya** | **Contoh Ejen Perjalanan** |
+|---|---|---|
+| **Ejen Refleks Mudah** | Mengikut peraturan berkod keras — tiada memori, tiada perancangan. | Menerima e-mel aduan → memajukannya kepada khidmat pelanggan. Itu sahaja. |
+| **Ejen Refleks Berasaskan Model** | Mengekalkan model dalaman dunia dan mengemaskinikannya apabila keadaan berubah. | Menjejaki harga penerbangan terdahulu dan menandakan laluan yang tiba-tiba menjadi mahal. |
+| **Ejen Berasaskan Matlamat** | Mempunyai matlamat dan menentukan cara mencapainya langkah demi langkah. | Menempah seluruh perjalanan (penerbangan, kereta, hotel) dari lokasi semasa anda untuk membawa anda ke destinasi. |
+| **Ejen Berasaskan Utiliti** | Bukan sekadar mencari *satu* penyelesaian — tetapi mencari penyelesaian *terbaik* dengan mempertimbangkan kompromi. | Mengimbangi kos dengan kemudahan untuk mencari perjalanan yang paling menepati keutamaan anda. |
+| **Ejen Pembelajaran** | Bertambah baik dari semasa ke semasa dengan belajar daripada maklum balas. | Melaraskan cadangan tempahan akan datang berdasarkan hasil tinjauan selepas perjalanan. |
+| **Ejen Hierarki** | Ejen peringkat tinggi memecahkan kerja kepada subtugas dan mewakilkannya kepada ejen peringkat lebih rendah. | Permintaan "batalkan perjalanan" dipecahkan kepada: batalkan penerbangan, batalkan hotel, batalkan kereta sewa — setiap satunya dikendalikan oleh subejen. |
+| **Sistem Berbilang Ejen (MAS)** | Beberapa ejen bebas bekerjasama (atau bersaing). | Kerjasama: ejen berasingan mengendalikan hotel, penerbangan dan hiburan. Persaingan: beberapa ejen bersaing untuk mengisi bilik hotel pada harga terbaik. |
 
-Mari kita lihat jenis kes penggunaan yang paling sesuai digunakan oleh Ejen AI:
+Platform Microsoft juga mengelaskan ejen berdasarkan pihak yang menjalankan orkestrasi — logik yang menentukan langkah seterusnya. Pilihan platform ini berbeza daripada jenis berdasarkan tingkah laku di atas: pembantu perjalanan anda boleh menggunakan orkestrasi Microsoft atau kod anda sendiri. Bandingkan pilihan dalam [Jenis ejen Microsoft secara ringkas dalam Pelajaran 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
 
-![When to use AI Agents?](../../../translated_images/ms/when-to-use-ai-agents.54becb3bed74a479.webp)
+---
 
+## Bila Perlu Menggunakan Ejen AI
 
-- **Masalah Terbuka** - membenarkan LLM menentukan langkah-langkah yang diperlukan untuk menyelesaikan tugasan kerana ia tidak selalu boleh dikodkan secara keras dalam aliran kerja.
-- **Proses Berbilang Langkah** - tugasan yang memerlukan tahap kerumitan di mana Ejen AI perlu menggunakan alat atau maklumat dalam beberapa pusingan dan bukannya ambilan satu kali.  
-- **Penambahbaikan dari Masa ke Masa** - tugasan di mana ejen boleh memperbaiki dari masa ke masa dengan menerima maklum balas dari persekitarannya atau pengguna untuk menyediakan utiliti yang lebih baik.
+Hanya kerana anda *boleh* menggunakan Ejen AI, tidak bermakna anda sentiasa *patut* menggunakannya. Berikut ialah keadaan yang membolehkan ejen benar-benar menyerlah:
 
-Kami membincangkan lebih banyak pertimbangan menggunakan Ejen AI dalam pelajaran Membina Ejen AI yang Boleh Dipercayai.
+![Bila hendak menggunakan Ejen AI?](../../../translated_images/ms/when-to-use-ai-agents.54becb3bed74a479.webp)
 
-## Asas Penyelesaian Agenik
+- **Masalah Terbuka** — Apabila langkah untuk menyelesaikan masalah tidak boleh diprogramkan terlebih dahulu. Anda memerlukan LLM untuk menentukan laluan secara dinamik.
+- **Proses Berbilang Langkah** — Tugas yang memerlukan penggunaan alat merentasi beberapa giliran, bukan sekadar satu carian atau penjanaan.
+- **Penambahbaikan dari Semasa ke Semasa** — Apabila anda mahu sistem menjadi lebih pintar berdasarkan maklum balas pengguna atau isyarat persekitaran.
+
+Kita akan mengkaji dengan lebih mendalam bila (dan bila *tidak*) hendak menggunakan Ejen AI dalam pelajaran **Membina Ejen AI yang Boleh Dipercayai** kemudian dalam kursus ini.
+
+---
+
+## Asas Penyelesaian Agentik
 
 ### Pembangunan Ejen
 
-Langkah pertama dalam mereka bentuk sistem Ejen AI adalah menentukan alat, tindakan, dan tingkah laku. Dalam kursus ini, kami menumpukan pada penggunaan **Perkhidmatan Ejen Azure AI** untuk mentakrif Ejen kami. Ia menawarkan ciri seperti:
+Perkara pertama yang anda lakukan semasa membina ejen ialah menentukan *perkara yang boleh dilakukannya* — alat, tindakan dan tingkah lakunya.
 
-- Pemilihan Model Terbuka seperti OpenAI, Mistral, dan Llama
-- Penggunaan Data Berlesen melalui penyedia seperti Tripadvisor
-- Penggunaan alat OpenAPI 3.0 yang distandardkan
+Dalam kursus ini, kami menggunakan **Microsoft Foundry Agent Service** sebagai platform utama. Perkhidmatan ini menyokong:
 
-### Corak Agenik
+- Model daripada penyedia seperti OpenAI, Mistral dan Meta (Llama)
+- Data berlesen daripada penyedia seperti Tripadvisor
+- Takrifan alat OpenAPI 3.0 yang piawai
 
-Komunikasi dengan LLM adalah melalui arahan. Memandangkan sifat separa autonomi Ejen AI, ia tidak selalu mungkin atau diperlukan untuk memberi arahan semula kepada LLM selepas perubahan dalam persekitaran. Kami menggunakan **Corak Agenik** yang membolehkan kami memberi arahan kepada LLM dalam beberapa langkah dengan cara yang lebih skala.
+### Corak Agentik
 
-Kursus ini dibahagikan kepada beberapa corak Agenik popular terkini.
+Anda berkomunikasi dengan LLM melalui gesaan. Dengan ejen, anda tidak boleh sentiasa mereka bentuk setiap gesaan secara manual — ejen perlu mengambil tindakan merentasi banyak langkah. Di sinilah **Corak Agentik** digunakan. Corak ini ialah strategi yang boleh digunakan semula untuk menggesa dan mengorkestrasi LLM dengan cara yang lebih berskala dan boleh dipercayai.
 
-### Rangka Kerja Agenik
+Kursus ini disusun berdasarkan corak agentik yang paling lazim dan berguna.
 
-Rangka Kerja Agenik membolehkan pembangun melaksanakan corak agenik melalui kod. Rangka kerja ini menawarkan templat, pemalam, dan alat untuk kolaborasi Ejen AI yang lebih baik. Manfaat ini menyediakan kebolehan untuk pemerhatian dan penyelesaian masalah sistem Ejen AI dengan lebih baik.
+### Rangka Kerja Agentik
 
-Dalam kursus ini, kami akan meneroka Rangka Kerja Ejen Microsoft (MAF) untuk membina ejen AI yang sedia untuk produksi.
+Rangka Kerja Agentik menyediakan templat, alat dan infrastruktur sedia guna kepada pembangun untuk membina ejen. Rangka kerja ini memudahkan anda:
 
-## Kod Contoh
+- Menyambungkan alat dan keupayaan
+- Memerhatikan tindakan ejen (dan menyahpepijat apabila berlaku masalah)
+- Bekerjasama merentasi berbilang ejen
 
-- Python: [Rangka Kerja Ejen](./code_samples/01-python-agent-framework.ipynb)
-- .NET: [Rangka Kerja Ejen](./code_samples/01-dotnet-agent-framework.md)
+Dalam kursus ini, kami menumpukan pada **Microsoft Agent Framework (MAF)** untuk membina ejen sedia produksi.
 
-## Ada Lagi Soalan tentang Ejen AI?
+---
 
-Sertai [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) untuk bertemu dengan pelajar lain, hadir waktu pejabat dan dapatkan jawapan untuk soalan Ejen AI anda.
+## Contoh Kod
 
-## Pelajaran Sebelum Ini
+Sebelum menjalankan buku nota Python, lengkapkan [persediaan kursus dan semakan log masuk](../00-course-setup/README.md#verify-your-setup). Akaun Microsoft peribadi yang mempunyai akses kepada projek Foundry sudah mencukupi.
 
-[Persiapan Kursus](../00-course-setup/README.md)
+- 🐍 Python: [Agent Framework](./code_samples/01-python-agent-framework.ipynb)
+- 🔷 .NET: [Agent Framework](./code_samples/01-dotnet-agent-framework.md)
+
+---
+
+## Ada Soalan?
+
+Sertai [Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) untuk berhubung dengan pelajar lain, menghadiri waktu konsultasi dan mendapatkan jawapan kepada soalan anda tentang Ejen AI daripada komuniti.
+
+
+---
+
+## Ujian Asap Ejen Ini (Pilihan)
+
+Setelah anda belajar menggunakan ejen dalam [Pelajaran 16](../16-deploying-scalable-agents/README.md), anda boleh menambah pemeriksaan kesihatan pantas selepas penggunaan untuk `TravelAgent` pelajaran ini dengan katalog sedia guna [`tests/lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json). Lihat [`tests/README.md`](../tests/README.md) untuk mengetahui cara menjalankannya.
+
+---
+
+## Pelajaran Sebelumnya
+
+[Persediaan Kursus](../00-course-setup/README.md)
 
 ## Pelajaran Seterusnya
 
-[Meneroka Rangka Kerja Agenik](../02-explore-agentic-frameworks/README.md)
+[Meneroka Rangka Kerja Agentik](../02-explore-agentic-frameworks/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Penafian**:
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan profesional oleh manusia adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

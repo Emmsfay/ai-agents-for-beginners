@@ -2,45 +2,44 @@
 
 ## Muhtasari wa Mradi
 
-Hifadhi hii ina "Maajenti wa AI kwa Waanzilishi" - kozi ya kuelewa kwa kina inayofundisha kila kitu kinachohitajika kujenga Maajenti wa AI. Kozi ina masomo 15+ yanayojumuisha misingi, mifumo ya kubuni, fremu za kazi, na uzalishaji wa maajenti wa AI.
+Hifadhi hii ina "AI Agents for Beginners" - kozi kamili ya elimu inayofundisha kila kinachohitajika kujenga mawakala wa AI. Kozi ina masomo 18 (yaliyohesabiwa 00-18) yanayoshughulikia misingi, mifumo ya usanifu, fremu za kazi, uwekaji katika mazingira ya uzalishaji, mawakala wa ndani/wanaoendeshwa kwenye kifaa, na usalama wa mawakala wa AI.
 
-**Teknolojia Muhimu:**
+**Teknolojia Kuu:**
 - Python 3.12+
-- Daftari za Jupyter kwa kujifunza kwa ushirikiano
-- Fremu za AI: Microsoft Agent Framework (MAF)
-- Huduma za Azure AI: Microsoft Foundry, Azure AI Foundry Agent Service V2
+- Jupyter Notebooks kwa kujifunza kwa mwingiliano
+- Fremu za kazi za AI: Microsoft Agent Framework (MAF)
+- Jukwaa la wingu: Microsoft Foundry na Microsoft Foundry Agent Service
 
-**Majaribio ya Usanifu:**
-- Muundo wa msingi wa masomo (folda 00-15+)
-- Kila somo lina: kumbukumbu za README, sampuli za nambari (daftari za Jupyter), na picha
-- Msaada wa lugha nyingi kupitia mfumo wa utafsiri otomatiki
-- Daftari moja la Python kwa kila somo likitumia Microsoft Agent Framework
+**Muundo:**
+- Muundo unaozingatia masomo (saraka 00-18)
+- Kila somo lina: nyaraka za README, mifano ya msimbo (Jupyter notebooks), na picha
+- Usaidizi wa lugha nyingi kupitia mfumo wa tafsiri otomatiki
+- Python notebooks katika masomo yote, zinazotumia hasa Microsoft Agent Framework kwa mifano ya wingu, isipokuwa kwa mifano mahususi ya watoa huduma na mazingira ya utekelezaji ya ndani
 
-## Amri za Kuandaa Mazingira
+## Amri za Usanidi
 
-### Masharti ya Kabla
+### Mahitaji ya Awali
+- Python 3.12 au toleo jipya zaidi
+- Usajili wa Azure (kwa Microsoft Foundry)
+- Azure CLI iliyosakinishwa na kuthibitishwa (`az login`)
 
-- Python 3.12 au zaidi
-- Usajili wa Azure (kwa Azure AI Foundry)
-- Azure CLI imewekwa na kuthibitishwa (`az login`)
+### Usanidi wa Awali
 
-### Kuanzisha Mwanzo
-
-1. **Kokotoa au toa nakala ya hifadhi:**
+1. **Tengeneza nakala au fork ya hifadhi:**
    ```bash
    gh repo fork microsoft/ai-agents-for-beginners --clone
-   # AU
+   # OR
    git clone https://github.com/microsoft/ai-agents-for-beginners.git
    cd ai-agents-for-beginners
    ```
 
-2. **Tengeneza na uanzishe mazingira ya Python ya mtando:**
+2. **Unda na uwashe mazingira pepe ya Python:**
    ```bash
    python3 -m venv venv
-   source venv/bin/activate  # Kwenye Windows: venv\Scripts\activate
+   source venv/bin/activate  # On Windows: venv\Scripts\activate
    ```
 
-3. **Sakinisha utegemezi:**
+3. **Sakinisha vitegemezi:**
    ```bash
    pip install -r requirements.txt
    ```
@@ -48,92 +47,97 @@ Hifadhi hii ina "Maajenti wa AI kwa Waanzilishi" - kozi ya kuelewa kwa kina inay
 4. **Sanidi vigezo vya mazingira:**
    ```bash
    cp .env.example .env
-   # Hariri .env kwa funguo zako za API na vyanzo vya data
+   # Add the endpoints and deployment names needed by the sample you are running.
+   # Add API keys only for samples that explicitly use key-based authentication.
    ```
 
-### Vigezo Vinavyohitajika vya Mazingira
+### Vigezo vya Mazingira Vinavyohitajika
 
-Kwa **Azure AI Foundry** (Inahitajika):
-- `AZURE_AI_PROJECT_ENDPOINT` - anuani ya mradi wa Azure AI Foundry
-- `AZURE_AI_MODEL_DEPLOYMENT_NAME` - jina la usambazaji wa mfano (mfano, gpt-4o)
+Kwa **Microsoft Foundry** (Inahitajika):
+- `AZURE_AI_PROJECT_ENDPOINT` - Endpoint ya mradi wa Microsoft Foundry
+- `AZURE_AI_MODEL_DEPLOYMENT_NAME` - Jina la modeli iliyowekwa (mfano, gpt-5-mini)
 
-Kwa **Azure AI Search** (Somo 05 - RAG):
-- `AZURE_SEARCH_SERVICE_ENDPOINT` - anuani ya huduma ya Azure AI Search
-- `AZURE_SEARCH_API_KEY` - ufunguo wa API wa Azure AI Search
+Kwa **muunganisho wa hiari wa utafutaji katika Somo la 16**:
+- `AZURE_SEARCH_SERVICE_ENDPOINT` - Foundry IQ (Azure AI Search) endpoint ya huduma
+- `AZURE_SEARCH_API_KEY` - Ufunguo wa kufanya hoja kwenye faharasa iliyopo. Python notebook ya Somo la 05 hutumia data iliyo kwenye kumbukumbu.
 
-Uthibitishaji: Endesha `az login` kabla ya kuendesha daftari (inatumia `AzureCliCredential`).
+Uthibitishaji: Tekeleza `az login` kabla ya kuendesha notebooks (hutumia `AzureCliCredential`).
 
-## Mtiririko wa Maendeleo
+## Mtiririko wa Kazi wa Uendelezaji
 
-### Kuendesha Daftari za Jupyter
+### Kuendesha Jupyter Notebooks
 
-Kila somo lina daftari nyingi za Jupyter kwa fremu tofauti:
+Kila somo lina Jupyter notebooks kadhaa kwa fremu tofauti za kazi:
 
 1. **Anzisha Jupyter:**
    ```bash
    jupyter notebook
    ```
 
-2. **Elekea kwenye folda ya somo** (mfano, `01-intro-to-ai-agents/code_samples/`)
+2. **Nenda kwenye saraka ya somo** (mfano, `01-intro-to-ai-agents/code_samples/`)
 
-3. **Fungua na endesha daftari:**
-   - `*-python-agent-framework.ipynb` - Kutumia Microsoft Agent Framework (Python)
-   - `*-dotnet-agent-framework.ipynb` - Kutumia Microsoft Agent Framework (.NET)
+3. **Fungua na uendeshe notebooks:**
+   - `*-python-agent-framework.ipynb` - Kwa kutumia Microsoft Agent Framework (Python)
+   - `*-dotnet-agent-framework.ipynb` - Kwa kutumia Microsoft Agent Framework (.NET)
 
 ### Kufanya Kazi na Microsoft Agent Framework
 
-**Microsoft Agent Framework + Azure AI Foundry:**
+**Microsoft Agent Framework + Microsoft Foundry:**
 - Inahitaji usajili wa Azure
-- Inatumia `AzureAIProjectAgentProvider` kwa Agent Service V2 (maajenti yanaonekana kwenye lango la Foundry)
-- Tayari kwa uzalishaji na ufuatiliaji wa ndani
-- Mfano wa faili: `*-python-agent-framework.ipynb`
+- Hutumia `FoundryChatClient` kwa Responses API ya mradi; `as_agent()` huunda wakala ndani ya mchakato, si rasilimali ya portal.
+- Tayari kwa uzalishaji ikiwa na uwezo wa ufuatiliaji uliojengewa ndani
+- Muundo wa majina ya faili: `*-python-agent-framework.ipynb`
 
-## Maelekezo ya Kujaribu
+## Maelekezo ya Majaribio
 
-Hii ni hifadhi ya kielimu na nambari za mfano badala ya nambari ya uzalishaji yenye vipimo vya moja kwa moja. Ili kuthibitisha usanidi wako na mabadiliko:
+Hii ni hifadhi ya elimu yenye mifano ya msimbo badala ya msimbo wa uzalishaji wenye majaribio otomatiki. Ili kuthibitisha usanidi na mabadiliko yako:
 
-### Kujaribu Kwa Mkono
+### Majaribio ya Mwongozo
 
 1. **Jaribu mazingira ya Python:**
    ```bash
-   python --version  # Inapaswa kuwa 3.12+
+   python --version  # Should be 3.12+
    pip list | grep -E "(agent-framework|azure-ai|azure-identity)"
    ```
 
-2. **Jaribu utekelezaji wa daftari:**
+2. **Jaribu utekelezaji wa notebook:**
    ```bash
-   # Geuza daftari kuwa skripti na uendeshe (inapima uingizaji)
+   # Convert notebook to script and run (tests imports)
    jupyter nbconvert --to script <lesson-folder>/code_samples/<notebook>.ipynb --stdout | python
    ```
 
 3. **Thibitisha vigezo vya mazingira:**
    ```bash
-   python -c "import os; from dotenv import load_dotenv; load_dotenv(); print('✓ GITHUB_TOKEN' if os.getenv('GITHUB_TOKEN') else '✗ GITHUB_TOKEN missing')"
+   python -c "import os; from dotenv import load_dotenv; load_dotenv(); print('✓ AZURE_AI_PROJECT_ENDPOINT' if os.getenv('AZURE_AI_PROJECT_ENDPOINT') else '✗ AZURE_AI_PROJECT_ENDPOINT missing')"
    ```
 
-### Kuendesha Daftari Binafsi
+### Kuendesha Notebook Moja Moja
 
-Fungua daftari katika Jupyter na endesha seli moja baada ya nyingine. Kila daftari lina vitu vyote ndani na linajumuisha:
-- Matamko ya kuingiza
-- Kupakia usanidi
-- Mifano ya utekelezaji wa maajenti
-- Matokeo yanayotarajiwa katika seli za markdown
+Fungua notebooks katika Jupyter na utekeleze seli kwa mfuatano. Kila notebook inajitosheleza na inajumuisha:
+- Kauli za kuingiza moduli
+- Upakiaji wa usanidi
+- Mifano ya utekelezaji wa mawakala
+- Matokeo yanayotarajiwa katika seli za Markdown
 
-## Mtindo wa Nambari
+### Majaribio ya Awali ya Mawakala Waliowekwa
+
+Kwa masomo ambayo wakala amewekwa kama wakala anayopangishwa na Microsoft Foundry (01, 04, 05, 16), hifadhi inajumuisha katalogi za majaribio ya awali chini ya `tests/` zinazoendeshwa na mtiririko wa kazi wa `.github/workflows/smoke-test.yml` kupitia kitendo cha [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) . Haya ni majaribio mepesi ya uthibitishaji baada ya uwekaji (je, wakala anapatikana na anafuata matarajio ya msingi ya maagizo?), yanayokamilisha mchakato wa tathmini katika Masomo ya 10 na 16. Tazama [tests/README.md](./tests/README.md) kwa uhusiano kati ya katalogi, somo na wakala. Somo la 17 huendeshwa ndani kwa kutumia Foundry Local na halina endpoint inayopangishwa, kwa hivyo huthibitishwa kwa kuendesha notebook yake moja kwa moja.
+
+## Mtindo wa Msimbo
 
 ### Kanuni za Python
 
 - **Toleo la Python**: 3.12+
-- **Mtindo wa Nambari**: Fuata kanuni za kawaida za Python PEP 8
-- **Daftari**: Tumia seli za markdown zilizo wazi kuelezea dhana
-- **Imports**: Pangilia kwa maktaba ya kawaida, wa tatu, na paikizi
+- **Mtindo wa Msimbo**: Fuata kanuni za kawaida za Python PEP 8
+- **Notebooks**: Tumia seli za Markdown zilizo wazi kueleza dhana
+- **Uingizaji wa moduli**: Panga kwa makundi ya maktaba ya kawaida, moduli za wahusika wengine na moduli za ndani
 
-### Kanuni za Daftari za Jupyter
+### Kanuni za Jupyter Notebook
 
-- Jumuisha seli za markdown zenye maelezo kabla ya seli za nambari
-- Ongeza mifano ya matokeo ndani ya daftari kwa rejea
-- Tumia majina ya vigezo yaliyo wazi yanayolingana na dhana za somo
-- Weka mpangilio wa utekelezaji wa daftari kuwa wa mstari (seli 1 → 2 → 3...)
+- Jumuisha seli za Markdown zenye maelezo kabla ya seli za msimbo
+- Ongeza mifano ya matokeo katika notebooks kwa marejeleo
+- Tumia majina ya vigezo yaliyo wazi na yanayolingana na dhana za somo
+- Dumisha mpangilio wa utekelezaji wa notebook kwa mfuatano (seli 1 → 2 → 3...)
 
 ### Mpangilio wa Faili
 
@@ -147,167 +151,171 @@ Fungua daftari katika Jupyter na endesha seli moja baada ya nyingine. Kila dafta
     └── *.png
 ```
 
-## Kujenga na Kusambaza
+## Kujenga na Kuweka
 
 ### Kujenga Nyaraka
 
-Hifadhi hii inatumia Markdown kwa nyaraka:
+Hifadhi hii hutumia Markdown kwa nyaraka:
 - Faili za README.md katika kila folda ya somo
 - README.md kuu kwenye mzizi wa hifadhi
-- Mfumo wa utafsiri otomatiki kupitia GitHub Actions
+- Mfumo wa tafsiri otomatiki kupitia GitHub Actions
 
-### Mchakato wa CI/CD
+### CI/Mchakato wa CD
 
-Upo katika `.github/workflows/`:
+Inapatikana katika `.github/workflows/`:
 
-1. **co-op-translator.yml** - Utafsiri otomatiki kwa lugha 50+
-2. **welcome-issue.yml** - Karibisha waandishi wa masuala mapya
-3. **welcome-pr.yml** - Karibisha wachangiaji wa maombi mapya ya pull
+1. **co-op-translator.yml** - Tafsiri otomatiki kwa lugha zaidi ya 50
+2. **welcome-issue.yml** - Huwakaribisha wanaofungua issue mpya
+3. **welcome-pr.yml** - Huwakaribisha wachangiaji wapya wa pull request
 
-### Usambazaji
+### Uwekaji
 
-Hii ni hifadhi ya kielimu - hakuna mchakato wa usambazaji. Watumiaji:
-1. Fanya fork au kokotoa hifadhi
-2. Endesha daftari kwa eneo au katika GitHub Codespaces
-3. Jifunze kwa kubadilisha na kujaribu mifano
+Hii ni hifadhi ya elimu - hakuna mchakato wa uwekaji. Watumiaji:
+1. Tengeneza fork au nakala ya hifadhi
+2. Endesha notebooks kwenye kifaa chako au katika GitHub Codespaces
+3. Jifunze kwa kurekebisha na kujaribu mifano
 
-## Mwongozo wa Maombi ya Pull
+## Miongozo ya Pull Request
 
 ### Kabla ya Kuwasilisha
 
 1. **Jaribu mabadiliko yako:**
-   - Endesha daftari zilizoathirika kwa ukamilifu
-   - Thibitisha kwamba seli zote zinafanya kazi bila makosa
-   - Angalia matokeo yanafaa
+   - Endesha notebooks zilizoathiriwa kikamilifu
+   - Thibitisha kuwa seli zote zinatekelezwa bila makosa
+   - Hakikisha matokeo yanafaa
 
-2. **Mabadiliko ya nyaraka:**
+2. **Masasisho ya nyaraka:**
    - Sasisha README.md ikiwa unaongeza dhana mpya
-   - Ongeza maoni katika daftari kwa nambari ngumu
-   - Hakikisha seli za markdown zinaelezea lengo
+   - Ongeza maoni katika notebooks kwa msimbo changamano
+   - Hakikisha seli za Markdown zinaeleza madhumuni
 
-3. **Mabadiliko ya Faili:**
-   - Epuka kuingiza faili `.env` (tumia `.env.example`)
-   - Usingize folda `venv/` au `__pycache__/`
-   - Hifadhi matokeo ya daftari wakati yanaonyesha dhana
-   - Ondoa faili za muda na nakala za daftari (`*-backup.ipynb`)
+3. **Mabadiliko ya faili:**
+   - Epuka kufanya commit ya faili za `.env` hizi (tumia `.env.example`)
+   - Usifanye commit ya saraka za `venv/` au `__pycache__/` hizi
+   - Hifadhi matokeo ya notebook yanapoonyesha dhana
+   - Ondoa faili za muda na nakala za hifadhi za notebooks (`*-backup.ipynb`)
 
 ### Muundo wa Kichwa cha PR
 
-Tumia vichwa vinavyoelezea:
-- `[Lesson-XX] Ongeza mfano mpya kwa <dhana>`
-- `[Fix] Rekebisha typo katika README ya somo-XX`
-- `[Update] Boresha mfano wa nambari katika somo-XX`
-- `[Docs] Sasisha maelekezo ya usanidi`
+Tumia vichwa vinavyoeleza yaliyomo:
+- `[Lesson-XX] Add new example for <concept>`
+- `[Fix] Correct typo in lesson-XX README`
+- `[Update] Improve code sample in lesson-XX`
+- `[Docs] Update setup instructions`
 
 ### Ukaguzi Unaohitajika
 
-- Daftari zinapaswa kuendeshwa bila makosa
-- Faili za README ziwe wazi na sahihi
-- Fuata mifumo ya nambari iliyopo katika hifadhi
-- Kuhakikisha mfanano na masomo mengine
+- Notebooks zinapaswa kutekelezwa bila makosa
+- Faili za README zinapaswa kuwa wazi na sahihi
+- Fuata mifumo ya msimbo iliyopo kwenye hifadhi
+- Dumisha ulinganifu na masomo mengine
 
-## Vidokezo Zaidi
+## Maelezo ya Ziada
 
-### Mambo ya Kuepuka
+### Changamoto za Kawaida
 
 1. **Toleo la Python lisilolingana:**
-   - Hakikisha unatumia Python 3.12+
-   - Baadhi ya pakiti haziwezi kufanya kazi na matoleo ya zamani
-   - Tumia `python3 -m venv` kuainisha toleo la Python wazi
+   - Hakikisha Python 3.12+ inatumika
+   - Baadhi ya pakiti huenda zisifanye kazi na matoleo ya zamani
+   - Tumia `python3 -m venv` kubainisha toleo la Python waziwazi
 
 2. **Vigezo vya mazingira:**
-   - Daima tengeneza `.env` kutoka `.env.example`
-   - Usingize faili `.env` (ipo kwenye `.gitignore`)
-   - Tokeni ya GitHub inahitaji ruhusa zinazofaa
+   - Daima unda `.env` kutoka kwa `.env.example`
+   - Usifanye commit ya faili ya `.env` hii (iko katika `.gitignore`)
+   - Ingia kwa kutumia `az login` kwa uthibitishaji wa Entra ID bila ufunguo
 
-3. **Migogoro ya pakiti:**
-   - Tumia mazingira ya mtando safi
-   - Sakinisha kutoka `requirements.txt` kuliko pakiti binafsi
-   - Baadhi ya daftari zinaweza kuhitaji pakiti za ziada zilizotajwa kwenye seli za markdown
+3. **Migongano ya pakiti:**
+   - Tumia mazingira pepe mapya
+   - Sakinisha kutoka `requirements.txt` badala ya kusakinisha pakiti moja moja
+   - Baadhi ya notebooks zinaweza kuhitaji pakiti za ziada zilizotajwa katika seli zao za Markdown
 
 4. **Huduma za Azure:**
-   - Huduma za Azure AI zinahitaji usajili hai
-   - Baadhi ya sifa ni za maeneo maalum
-   - Mipaka ya ngazi ya bure iko kwa GitHub Models
+   - Huduma za Azure AI zinahitaji usajili unaotumika
+   - Baadhi ya vipengele vinapatikana katika maeneo maalumu pekee
+   - Hakikisha modeli yako ya Azure OpenAI iliyowekwa inatumia Responses API
 
 ### Njia ya Kujifunza
 
-Mwelekeo unaopendekezwa wa masomo:
-1. **00-course-setup** - Anza hapa kwa usanidi wa mazingira
-2. **01-intro-to-ai-agents** - Fahamu misingi ya maajenti wa AI
-3. **02-explore-agentic-frameworks** - Jifunze kuhusu fremu tofauti
-4. **03-agentic-design-patterns** - Mifumo kuu ya kubuni
-5. Endelea na masomo yaliyo na namba kwa mpangilio
+Mfuatano unaopendekezwa wa masomo:
+1. **00-course-setup** - Anza hapa kusanidi mazingira
+2. **01-intro-to-ai-agents** - Elewa misingi ya mawakala wa AI
+3. **02-explore-agentic-frameworks** - Jifunze kuhusu fremu tofauti za kazi
+4. **03-agentic-design-patterns** - Mifumo ya msingi ya usanifu
+5. Endelea kupitia masomo yaliyohesabiwa kwa mfuatano
 
-### Uchaguzi wa Fremu
+### Uchaguzi wa Fremu ya Kazi
 
-Chagua fremu kulingana na malengo yako:
-- **Masomo yote**: Microsoft Agent Framework (MAF) na `AzureAIProjectAgentProvider`
-- **Maajenti hujisajili upande wa server** katika Azure AI Foundry Agent Service V2 na yanaonekana kwenye lango la Foundry
+Chagua fremu ya kazi na mazingira ya utekelezaji kulingana na malengo yako:
+- **Mifano mingi ya Python ya wingu**: Microsoft Agent Framework (MAF) pamoja na `FoundryChatClient`; `as_agent()` huunda wakala ndani ya mchakato.
+- **Isipokuwa**: Baadhi ya mifano huita Azure OpenAI moja kwa moja, na Somo la 17 hutumia Foundry Local. Angalia README ya somo kwa mahitaji yake ya awali.
+- **Mawakala wa maagizo upande wa seva** wanahitaji mwito wa wazi wa kuunda toleo la wakala. Kupangisha msimbo wa fremu ya kazi ni hatua tofauti ya uwekaji; tazama Masomo ya 02 na 16.
 
 ### Kupata Msaada
 
-- Jiunge na [Jumuiya ya Microsoft Foundry Discord](https://aka.ms/ai-agents/discord)
-- Pitia faili za README za masomo kwa mwongozo maalum
-- Angalia [README.md Kuu](./README.md) kwa muhtasari wa kozi
-- Rejelea [Usanidi wa Kozi](./00-course-setup/README.md) kwa maelekezo ya kina
+- Jiunge na [Microsoft Foundry Community Discord](https://aka.ms/ai-agents/discord)
+- Kagua faili za README za masomo kwa mwongozo maalumu
+- Angalia [README.md](./README.md) kuu kwa muhtasari wa kozi
+- Rejelea [Course Setup](./00-course-setup/README.md) kwa maelekezo ya kina ya usanidi
 
 ### Kuchangia
 
-Hii ni mradi wa wazi wa kielimu. Michango inakaribishwa:
-- Boresha mifano ya nambari
-- Rekebisha typos au makosa
-- Ongeza maoni ya kufafanua
+Huu ni mradi wa elimu ulio wazi. Michango inakaribishwa:
+- Boresha mifano ya msimbo
+- Sahihisha makosa ya uchapaji au makosa mengine
+- Ongeza maoni yanayofafanua
 - Pendekeza mada mpya za masomo
-- Tafsiri kwa lugha zaidi
+- Tafsiri kwa lugha za ziada
 
-Angalia [Masuala ya GitHub](https://github.com/microsoft/ai-agents-for-beginners/issues) kwa mahitaji ya sasa.
+Tazama [GitHub Issues](https://github.com/microsoft/ai-agents-for-beginners/issues) kwa mahitaji ya sasa.
 
-## Muktadha Maalum wa Mradi
+## Muktadha Mahususi wa Mradi
 
-### Msaada wa Lugha Nyingi
+### Usaidizi wa Lugha Nyingi
 
-Hifadhi hii inatumia mfumo wa utafsiri otomatiki:
-- Lugha 50+ zinahudumiwa
-- Tafsiri ziko katika `/translations/<lang-code>/` folda
-- Mtiririko wa GitHub Actions husimamia masasisho ya utafsiri
+Hifadhi hii hutumia mfumo wa tafsiri otomatiki:
+- Lugha zaidi ya 50 zinatumika
+- Tafsiri ziko katika `/translations/<lang-code>/` saraka
+- Mtiririko wa kazi wa GitHub Actions hushughulikia masasisho ya tafsiri
 - Faili za chanzo ziko kwa Kiingereza kwenye mzizi wa hifadhi
 
 ### Muundo wa Somo
 
-Kila somo hufuata muundo thabiti:
-1. Kipuzi cha video chenye kiungo
-2. Maandishi ya somo (README.md)
-3. Sampuli za nambari katika fremu mbalimbali
-4. Malengo ya kujifunza na masharti
-5. Vyanzo vya ziada vyenye viungo
+Kila somo hufuata muundo unaofanana:
+1. Picha ndogo ya video yenye kiungo
+2. Maudhui ya somo yaliyoandikwa (README.md)
+3. Mifano ya msimbo katika fremu kadhaa za kazi
+4. Malengo ya kujifunza na mahitaji ya awali
+5. Viungo vya nyenzo za ziada za kujifunzia
 
-### Jina la Mfano wa Nambari
+### Majina ya Mifano ya Msimbo
 
-Muundo: `<nambari-ya-somo>-python-agent-framework.ipynb`
-- `01-python-agent-framework.ipynb` - Somo 1, MAF Python
-- `14-sequential.ipynb` - Somo 14, mifumo ya juu ya MAF
+Muundo: `<lesson-number>-python-agent-framework.ipynb`
+- `01-python-agent-framework.ipynb` - Somo la 1, MAF Python
+- `14-sequential.ipynb` - Somo la 14, mifumo ya hali ya juu ya MAF
+- `16-python-agent-framework.ipynb` - Somo la 16, wakala wa msaada kwa wateja wa uzalishaji
+- `17-local-agent-foundry-local.ipynb` - Somo la 17, wakala wa ndani mwenye Foundry Local + Qwen
 
-### Folda Maalum
+### Saraka Maalumu
 
-- `translated_images/` - Picha zilizo ya mtafsiri kwa lugha tofauti
-- `images/` - Picha za asili za maudhui ya Kiingereza
-- `.devcontainer/` - Usanidi wa kontena wa maendeleo wa VS Code
-- `.github/` - Mtiririko wa GitHub Actions na mitindo
+- `translated_images/` - Picha zilizobadilishwa kwa lugha za tafsiri
+- `images/` - Picha asilia za maudhui ya Kiingereza
+- `.devcontainer/` - Usanidi wa kontena la uendelezaji la VS Code
+- `.github/` - Mitiririko ya kazi na violezo vya GitHub Actions
 
-### Utegemezi
+### Vitegemezi
 
 Pakiti kuu kutoka `requirements.txt`:
-- `agent-framework` - Microsoft Agent Framework
-- `a2a-sdk` - Msaada wa Itifaki ya Agent kwa Agent
-- `azure-ai-inference`, `azure-ai-projects` - Huduma za Azure AI
+- `agent-framework-core`, `agent-framework-foundry`, `agent-framework-openai`, `agent-framework-orchestrations` - Microsoft Agent Framework na miunganisho ya kozi
+- `azure-ai-projects` - Miradi ya Microsoft Foundry na matoleo ya mawakala
 - `azure-identity` - Uthibitishaji wa Azure (AzureCliCredential)
-- `azure-search-documents` - Egyunganishi wa Azure AI Search
-- `mcp[cli]` - Msaada wa Itifaki ya Muktadha wa Mfano
+- `azure-search-documents` - Muunganisho wa Azure AI Search
+- `mcp[cli]` - Usaidizi wa Model Context Protocol
+
+Wateja wa hiari wa A2A wa mbali hutumia `agent-framework-a2a` na `a2a-sdk`, zenye matoleo yaliyobainishwa kando katika `11-agentic-protocols/code_samples/requirements-a2a.txt`.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Onyo**:
-Nyaraka hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za moja kwa moja zinaweza kuwa na makosa au upotoshaji. Nyaraka asili katika lugha yake ya asili inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu kutoka kwa mtafsiri wa binadamu inashauriwa. Sisi hatuwajibiki kwawazi au tafsiri potofu zinazotokana na matumizi ya tafsiri hii.
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

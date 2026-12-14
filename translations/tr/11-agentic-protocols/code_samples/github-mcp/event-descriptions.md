@@ -1,181 +1,183 @@
-## Event Name: Kod-öncelikli uygulamanızı Azure AI Agent Service ile oluşturun (EMEA/US teklifi)
+## Etkinlik Adı: Microsoft Foundry Agent Service ile kod öncelikli uygulamanızı oluşturun (EMEA/ABD teklifi)
 
-## Description
+## Açıklama
 
-Azure AI Agent Service, sağlam yapay zekâ odaklı çözümler geliştirmenizi kolaylaştıran hizmet ve SDK'nın kusursuz bir birleşimidir. Bu oturumda, soruları yanıtlayabilen, veri analizi yapabilen ve harici veri kaynaklarını entegre edebilen kendi kod-öncelikli AI ajanınızı Azure ile nasıl oluşturacağınızı öğreneceksiniz. Ayrıca birden fazla ajanın birlikte çalıştığı daha karmaşık mimarileri de keşfedeceksiniz.
+Microsoft Foundry Agent Service, sağlam yapay zekâ destekli çözümlerin geliştirilmesini kolaylaştıran, hizmet ve SDK'nın sorunsuz bir birleşimidir. Bu oturumda, soruları yanıtlayabilen, veri analizi yapabilen ve harici veri kaynaklarıyla tümleşebilen kendi kod öncelikli yapay zekâ aracınızı Azure ile nasıl oluşturacağınızı öğreneceksiniz. Ayrıca birlikte çalışan birden fazla aracı içeren daha karmaşık mimarileri de keşfedeceksiniz.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25325/>
 
 ---
 
-## Event Name: Semantic Kernel kullanarak Çok Ajanlı Yapay Zekâ ile İş Süreçlerini Dönüştürme
+## Etkinlik Adı: Semantic Kernel kullanarak çok aracılı yapay zekâyla iş süreçlerini dönüştürme
 
-## Description
+## Açıklama
 
-Grup sohbeti, yansıtma, seçici ve sürü gibi desenler dahil olmak üzere canlı gösterimler ve uygulamalı öğrenme yoluyla çok ajanlı AI sistemlerinin gücünü keşfedin. Kritik iş süreçlerini otomatikleştirmek ve ölçeklendirmek için Semantic Kernel Process Framework'ü kullanarak müşteri desteğinden proje yönetimine kadar çeşitli süreçleri Python ile ele alın.
+Grup sohbeti, yansıtma, seçici ve sürü gibi örüntülerle yapılan canlı gösterimler ve uygulamalı öğrenme aracılığıyla çok aracılı yapay zekâ sistemlerinin gücünü keşfedin. Python kullanarak müşteri desteğinden proje yönetimine kadar kritik iş süreçlerini otomatikleştirmek ve ölçeklendirmek için Semantic Kernel Process Framework'ten yararlanın.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25313/>
 
 ---
 
-## Event Name: AutoGen v0.4 ile Agentik Uygulamalar Oluşturma
+## Etkinlik Adı: AutoGen v0.4 ile aracı tabanlı uygulamalar oluşturma
 
-## Description
+## Açıklama
 
-AutoGen v0.4 kullanarak ajanlar ve çok ajanlı takımlar oluşturmaya başlama. Yeni AutoGen v0.4 mimarisinin bir genel bakışını ele alacağız ve web tabanlı kullanıcı arayüzü ile çok ajanlı bir takımın nasıl kurulacağını adım adım göstereceğiz.
+AutoGen v0.4 kullanarak aracıları ve çok aracılı ekipleri oluşturmaya başlayın. Yeni AutoGen v0.4 mimarisine genel bir bakış sunacak ve web tabanlı kullanıcı arabirimine sahip çok aracılı bir ekibin nasıl oluşturulacağını adım adım göstereceğiz.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25327/>
 
 ---
 
-## Event Name: GitHub Modelleri ile AI Ajanları Prototipleme
+## Etkinlik Adı: GitHub Models ile yapay zekâ aracı prototipleri oluşturma
 
-## Description
+## Açıklama
 
-GitHub Models sayesinde ilk AI Ajanınızı oluşturmak için tek ihtiyacınız bir GitHub hesabı! GitHub Models, OpenAI gpt-4o, DeepSeek-R1, Llama-3.1 ve daha fazlası gibi güçlü modelleri içerir ve playground’da veya kodunuzda denemeye hazırdır.
-Bu oturumda, Python'dan GitHub Models'a nasıl bağlanılacağını gösterecek ve ardından PydanticAI, AutoGen ve Semantic Kernel gibi popüler Python paketlerini kullanarak ajanlar oluşturacağız.
-Canlı olarak GitHub Codespaces içinde katılabilir veya oturumdan sonra örnekleri istediğiniz zaman deneyebilirsiniz.
+GitHub Models sayesinde ilk yapay zekâ aracınızı oluşturmak için tek ihtiyacınız bir GitHub hesabı! GitHub Models, OpenAI gpt-4.1, DeepSeek-R1, Llama-3.1 ve daha birçok güçlü modeli içerir; bu modelleri oyun alanında veya kodunuzda denemeye hazırdır.
+Bu oturumda, Python'dan GitHub Models'a nasıl bağlanacağımızı gösterecek, ardından PydanticAI, AutoGen ve Semantic Kernel gibi popüler Python paketlerini kullanarak aracılar oluşturacağız.
+GitHub Codespaces'te canlı olarak bize eşlik edebilir veya oturumdan sonra istediğiniz zaman örnekleri kendiniz deneyebilirsiniz.
+
+> **Arşivlenmiş kayıt notu:** GitHub Models Temmuz 2026'da kullanımdan kaldırıldı. Bu etkinlik, geçmişteki bir tümleştirmeyi ele alıyor; güncel projeler için **Microsoft Foundry** modellerini kullanın.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25481/>
 
 ---
 
-## Event Name: Azure AI model kataloğundan bir model ordusuyla ajanlar oluşturma
+## Etkinlik Adı: Azure AI model kataloğundaki model ordusuyla aracılar oluşturma
 
-## Description
+## Açıklama
 
-Azure AI model kataloğu, farklı beceri ve yeteneklere sahip geniş bir model çeşitliliği sunar. Başlangıç için kutudan çıkan bir modeli kullanırken, geliştiriciler daha sofistike iş akışları kullandıkça, tercih ettikleri çerçevede işi yapan uzmanlaşmış modellerden faydalanabilirler. Bu sunumda model kataloğu teklifini ve üstünde bir model ordusu bulunan ajanları nasıl oluşturabileceğinizi — aynı zamanda maliyeti çok yükseltmeden — ele alacağız.
+Azure AI model kataloğu, farklı beceri ve yeteneklere sahip çok çeşitli modeller sunar. Başlangıçta kullanıma hazır bir modelden yararlanırken, geliştiriciler daha gelişmiş iş akışlarını kullandıkça tercih ettikleri çerçevede işleri halletmek için uzmanlaşmış modellerden yararlanabilirler. Bu sunumda katalogdaki modelleri ve bütçenizi zorlamadan bir model ordusundan yararlanan aracılar oluşturmayı ele alacağız.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25328/>
 
 ---
 
-## Event Name: LangGraph ve Azure Cosmos DB ile Çok Ajanlı API
+## Etkinlik Adı: LangGraph ve Azure Cosmos DB ile çok aracılı API
 
-## Description
+## Açıklama
 
-Çok ajanlı AI uygulamalarının yükselişi, zeki sistemleri oluşturma biçimimizi dönüştürüyor — peki bunları gerçek dünya ölçeklenebilirliği ve performansı için nasıl mimarilendirirsiniz? Bu oturumda, ajan orkestrasyonu için LangGraph, API katmanı için FastAPI ve durum yönetimi, vektör depolama ve işlemsel veri için omurga olarak Azure Cosmos DB kullanılarak oluşturulmuş üretim düzeyinde bir çok ajanlı uygulamaya derinlemesine bakacağız.
+Çok aracılı yapay zekâ uygulamalarının yükselişi, akıllı sistemler oluşturma şeklimizi dönüştürüyor; peki bunları gerçek dünyada ölçeklenebilirlik ve performans sağlayacak şekilde nasıl tasarlarsınız? Bu oturumda, aracı düzenlemesi için LangGraph, API katmanı için FastAPI ve durum yönetimi, vektör depolama ile işlemsel veriler için temel bileşen olarak Azure Cosmos DB kullanan üretim düzeyinde çok aracılı bir uygulamayı derinlemesine inceleyeceğiz.
 
-Detaylı bir kod yürütmesi aracılığıyla, RAG (retrieval-augmented generation), bellek kalıcılığı ve dinamik durum geçişlerini sorunsuz şekilde bütünleştiren ajan odaklı bir iş akışının nasıl tasarlanıp uygulanacağını göreceksiniz. Aşağıdakileri ele alacağız:
+Ayrıntılı bir kod incelemesiyle, alma destekli üretimi (RAG), kalıcı belleği ve dinamik durum geçişlerini sorunsuzca tümleştiren aracı odaklı bir iş akışının nasıl tasarlanıp uygulanacağını göreceksiniz. Şunları ele alacağız:
 
-Agent işbirliği için yapılandırılmış akıl yürütme ile LangGraph
-Gerçek zamanlı sohbet geçmişi saklama için Azure Cosmos DB - ChatGPT'deki sohbet geçmişini destekleyen ve tarih boyunca en hızlı büyüyen AI ajan uygulaması olan aynı veritabanı
-Cosmos DB'nin yerel embedding desteği ile bilgi geri getirme için vektör arama
-Etkileşimleri duyarlı ve ölçeklenebilir tutmak için FastAPI’nin async yetenekleri
-Bu oturumun sonunda, modern AI ve bulut altyapısının gücünü kullanan kendi ölçeklenebilir, bulut yerel çok ajanlı uygulamalarınızı oluşturup dağıtmanız için net bir yol haritanız olacak. İster bir AI mühendisi, ister bulut mimarı, ister Python geliştiricisi olun, bu konuşma size bir sonraki nesil AI destekli uygulamaları oluşturmak için pratik içgörüler ve saha testli desenler sağlayacak.
+Yapılandırılmış akıl yürütme için LangGraph ile aracı iş birliği
+ChatGPT'deki sohbet geçmişini depolayan aynı veritabanı olan Azure Cosmos DB kullanarak gerçek zamanlı sohbet geçmişi depolama; tarihte en hızlı büyüyen yapay zekâ aracı uygulaması
+Cosmos DB'nin yerel ekleme desteğiyle bilgi alma için vektör araması
+Etkileşimleri hızlı yanıt verir ve ölçeklenebilir tutmak için FastAPI'nin eşzamansız özellikleri
+Bu oturumun sonunda, modern yapay zekânın ve bulut altyapısının gücünden yararlanan, ölçeklenebilir ve bulut tabanlı çok aracılı uygulamalarınızı oluşturup dağıtmak için net bir yol haritanız olacak. İster yapay zekâ mühendisi, bulut mimarı ister Python geliştiricisi olun, bu konuşma size yeni nesil yapay zekâ destekli uygulamalar oluşturmanız için pratik bilgiler ve sahada sınanmış örüntüler sunacak.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25314/>
 
 ---
 
-## Event Name: JS ile İlk AI Ajanınız: Azure AI Agent Service ile
+## Etkinlik Adı: Microsoft Foundry Agent Service ile JS'de ilk yapay zekâ aracınız
 
-## Description
+## Açıklama
 
-Azure AI Agent Service için JavaScript SDK'sını kullanarak ilk AI ajanınızı nasıl oluşturacağınızı öğrenin; bu tamamen yönetilen platform geliştirmeyi kolaylaştırır. Nasıl kuracağınızı, Azure AI Search gibi araçları nasıl bağlayacağınızı ve basit bir soru-cevap ajanını nasıl dağıtacağınızı göreceksiniz. Canlı demo ile otomatik araç çağırma ve yönetilen durumun süreci nasıl kolaylaştırdığını keşfedeceksiniz. Yeni başlayanlar için mükemmel olan bu oturum, AI ajan yolculuğunuza güvenle başlamanız için pratik adımlar ve ipuçları sunar.
+Geliştirmeyi kolaylaştıran, tam olarak yönetilen bir platform olan Microsoft Foundry Agent Service için JavaScript SDK'sını kullanarak ilk yapay zekâ aracınızı nasıl oluşturacağınızı öğrenin. Platformu nasıl kuracağınızı, Azure AI Search gibi araçlara nasıl bağlanacağınızı ve basit bir soru-cevap aracısını nasıl dağıtacağınızı göreceksiniz. Canlı demoyla otomatik araç çağrısının ve yönetilen durumun süreci nasıl kolaylaştırdığını keşfedeceksiniz. Yeni başlayanlar için ideal olan bu oturum, yapay zekâ aracı yolculuğunuza güvenle başlamanız için pratik adımlar ve ipuçları sunuyor.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25381/>
 
 ---
 
-## Event Name: Prompting Yeni Scripting: GenAIScript ile Tanışın
+## Etkinlik Adı: İstem yazma yeni betik yazmadır: GenAIScript ile tanışın
 
-## Description
+## Açıklama
 
-jQuery bir zamanlar tarayıcı karmaşıklıklarını soyutlayarak web geliştirmeyi kolaylaştırdı ve geliştiricilerin mücadele etmek yerine inşa etmeye odaklanmalarını sağladı. Bugün, AI geliştirme benzer bir zorlukla karşı karşıya. Yeni desenler sürekli ortaya çıkıyor ve özellikle ajanik araçlar daha güçlü ve karmaşık hale geldikçe bunları takip etmek bunaltıcı olabilir. Peki ya en son AI yeteneklerini, basit ve tanıdık JavaScript soyutlamaları kullanarak görevleri otomatikleştirmek için kullanabilseydiniz? Karşınızda GenAIScript — istemleri yeniden kullanılabilir kod parçacıkları gibi ele alarak AI'yı iş akışınıza zahmetsizce entegre etmenin bir yolu. Bu konuşmada, GenAIScript'in AI otomasyon ajanlarını JavaScript yazıyormuşsunuz gibi sezgisel hale getirmesini ve derin AI bilgisine ihtiyaç duymadan tekrarlayan işleri nasıl kolaylaştırdığını keşfedeceğiz.
+jQuery, karmaşıklıkları soyutlayarak web geliştirmeyi bir zamanlar kolaylaştırmış; geliştiricilerin tarayıcı farklılıklarıyla uğraşmak yerine uygulama oluşturmaya odaklanmasını sağlamıştı. Günümüzde yapay zekâ geliştirme de benzer bir zorlukla karşı karşıya. Yeni örüntüler sürekli ortaya çıkıyor ve özellikle aracı tabanlı olanlar başta olmak üzere yapay zekâ araçları daha güçlü ve karmaşık hâle geldikçe gelişmeleri takip etmek bunaltıcı olabiliyor. Basit ve tanıdık JavaScript soyutlamalarını kullanarak son teknoloji yapay zekâ özelliklerinden yararlanıp görevleri otomatikleştirebilseydiniz nasıl olurdu? Karşınızda GenAIScript: istemleri yeniden kullanılabilir kod parçacıkları gibi ele alarak yapay zekâyı iş akışınıza zahmetsizce tümleştirmenin bir yolu. Bu konuşmada, GenAIScript'in yapay zekâ otomasyon aracı yazmayı JavaScript yazmak kadar sezgisel hâle nasıl getirdiğini ve derin yapay zekâ uzmanlığı gerektirmeden tekrarlayan işleri nasıl kolaylaştırdığını keşfedeceğiz.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25441/>
 
 ---
 
-## Event Name: LlamaIndex.TS ile Bilgiyle Zenginleştirilmiş Ajanlar
+## Etkinlik Adı: LlamaIndex.TS ile bilgiyle zenginleştirilmiş aracılar
 
-## Description
+## Açıklama
 
-LlamaIndex, Retrieval-Augmented Generation (RAG) oluşturmayı kolaylaştırmasıyla bilinir, ancak çerçevelerimiz aynı zamanda ajanlar ve çok ajanlı sistemler oluşturmayı da kolaylaştırır! Bu oturumda, ajanik sistemler oluşturmak için temel yapı taşımız olan Workflows'ı tanıtacağız ve RAG ve diğer araçları kullanan bir ajan oluşturacağız.
+LlamaIndex, Alma-Artırılmış Üretim (RAG) oluşturmayı kolaylaştırmasıyla bilinir; ancak çerçevelerimiz aracıları ve çok aracılı sistemleri oluşturmayı da kolaylaştırır! Bu oturumda, aracı tabanlı sistemler oluşturmak için temel yapı taşımız olan Workflows'u tanıtacak ve RAG ile diğer araçları kullanan bir aracı oluşturacağız.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25440/>
 
 ---
 
-## Event Name: Microsoft Foundry ve GitHub Copilot kullanarak Java için AI Ajanları
+## Etkinlik Adı: Microsoft Foundry ve GitHub Copilot kullanarak Java için yapay zekâ aracıları
 
-## Description
+## Açıklama
 
-Bu oturumda, Microsoft Foundry kullanarak Java uygulamalarınıza gelişmiş AI Ajan yeteneklerini nasıl gömeceğinizi göstereceğiz; proje hedefleri belirleme, modellerle denemeler yapma ve ölçeklenebilir, üretime hazır çözümleri güvenli bir şekilde dağıtma dahil. Yol boyunca, GitHub Copilot'un (IntelliJ, VS Code ve Eclipse'te) kodlama ve prompt oluşturmayı nasıl hızlandırabileceğini öğrenecek, model seçimi, ince ayar ve ajanik iş akışlarında en iyi uygulamalarla sorumlu ve verimli geliştirmeyi sağlayacaksınız. AI Ajanlarına yeniyseniz veya ileri düzey ajan oluşturma teknikleri arıyorsanız, bu oturum tanıdığınız araçlarla bir üst düzey deneyim sunmanız için sizi donatacak.
+Bu oturumda, proje hedeflerini belirleme, modellerle denemeler yapma ve üretime hazır çözümleri güvenli biçimde geniş ölçekte dağıtma da dâhil olmak üzere, Microsoft Foundry'yi kullanarak gelişmiş yapay zekâ aracı özelliklerini Java uygulamalarınıza nasıl ekleyeceğinizi göstereceğiz. Yol boyunca, GitHub Copilot'ın (IntelliJ, VS Code ve Eclipse'te) kod yazma ve istem oluşturma süreçlerini nasıl kolaylaştırabileceğini öğrenecek; model seçimi, ince ayar ve aracı tabanlı iş akışlarına yönelik en iyi uygulamaların sorumlu ve verimli geliştirmeyi nasıl sağladığını göreceksiniz. Yapay zekâ aracıları konusunda yeni olun ya da gelişmiş aracı oluşturma teknikleri arıyor olun, bu oturum zaten bildiğiniz araçlarla bir üst düzey deneyimler sunmanızı sağlayacak.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25336/>
 
 ---
 
-## Event Name: LangChain4j ve Dinamik Oturumlarla Java AI Ajanları Oluşturma
+## Etkinlik Adı: LangChain4j ve Dynamic Sessions kullanarak Java yapay zekâ aracıları oluşturma
 
-## Description
+## Açıklama
 
-LangChain4j'yi Azure Container Apps (ACA) dinamik oturumları ile birleştirip Azure AI hizmetlerine bağlayarak Java uygulamalarınızda AI Ajanlarının potansiyelini açığa çıkarın. Bu oturum, uzak bir ortamla (dosya yönetimi dahil) etkileşime girebilen bir ajan oluşturmanın pratik bir örneğini gösterir. Özel araçları nasıl tanımlayacağınızı, bunları ajan iş akışlarına nasıl entegre edeceğinizi ve Azure'un ölçeklenebilir altyapısından yararlanarak akıllı, dinamik çözümler nasıl dağıtılacağını öğrenin.
+LangChain4j'ü, Azure AI hizmetlerine bağlı Azure Container Apps (ACA) dinamik oturumlarıyla birleştirerek Java uygulamalarınızdaki yapay zekâ aracı potansiyelini ortaya çıkarın. Bu oturumda, dosya yönetimi de dâhil olmak üzere uzak bir ortamla etkileşime girebilen bir aracının oluşturulmasına dair pratik bir örnek sunuluyor. Özel araçları tanımlamayı, bunları aracı iş akışlarına tümleştirmeyi ve akıllı, dinamik çözümler dağıtmak için Azure'ın ölçeklenebilir altyapısından yararlanmayı öğrenin.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25337/>
 
 ---
 
-## Event Name: Sorumsuz AI Ajanları
+## Etkinlik Adı: Sorumsuz yapay zekâ aracıları
 
-## Description
+## Açıklama
 
-AI ajanlarının potansiyel risklerini keşfederken, konuşma tabanlı AI platformlarına güvenilir AI uygulamalarını entegre etme zorluğuyla başa çıkıyoruz! Bu oturum, inanılmaz model hataları, adversarial jailbreakler ve güveni ve uyumluluğu zedeleyen diğer riskleri sergileyen sorumsuz AI ajanı örneklerine derinlemesine dalıyor.
+Yapay zekâ aracılarıyla ilişkili olası riskleri keşfederken ve güvenilir yapay zekâ uygulamalarını sohbet tabanlı yapay zekâ platformlarına yerleştirme zorluğunu ele alırken bize katılın! Bu oturumda, sorumsuz yapay zekâ aracılarına dair çarpıcı model hataları, düşmanca jailbreak saldırıları ve güveni ve uyumluluğu zedeleyen diğer riskler gibi örnekler derinlemesine inceleniyor.
 
-Microsoft’un içerik filtreleri, red teaming stratejileri ve değerlendirmeler dahil olmak üzere güvenilir AI için ileri düzey araçlarını keşfedeceğiz—sorumlu ve sorumsuz davranan AI ajanlarının canlı demolarını içeren gösterimler sizin inanamayacağınız türden olacak.
+İçerik filtreleri, kırmızı takım stratejileri ve değerlendirmeler de dâhil olmak üzere Microsoft'un güvenilir yapay zekâya yönelik en yeni araçlarını keşfedeceğiz; yapay zekâ aracıların inanamayacağınız şekillerde hem sorumlu hem de sorumsuz davrandığı canlı demolar da buna dâhil.
 
-🔥 Elde edeceğiniz kazanımlar:
-✅ Potansiyel olarak suistimal edilebilecek AI risklerini nasıl tespit edip hafifleteceğiniz
-✅ Riskli davranışları tespit etmek ve hafifletmek için Azure AI Content Safety'i nasıl dağıtacağınız
-✅ AI ajanlarını güvenilir kılmanın sırları
+🔥 Bu oturumdan edinecekleriniz:
+✅ Yapay zekâ risklerini istismar edilmeden önce nasıl tespit edip azaltacağınız
+✅ Riskli davranışları tespit edip azaltmak için Azure AI Content Safety'yi nasıl dağıtacağınız
+✅ Yapay zekâ aracılarını güvenilir kılmanın püf noktaları
 
-Tarih boyunca doğru tarafta kalacak AI'lar oluşturmak için gerekli stratejilerle dolu, heyecanlı ve yüksek riskli AI dramalarıyla dolu bir oturuma hazır olun. Sadece AI oluşturmayın—önemli olan AI'ı oluşturun!
+Heyecan, yüksek riskli yapay zekâ dramı ve yapay zekânızın tarihin doğru tarafında kalmasını sağlayacak mutlaka bilinmesi gereken stratejilerle dolu bir oturuma hazır olun. Sadece yapay zekâ oluşturmayın; önem taşıyan yapay zekâ oluşturun!
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25388/>
 
 ---
 
-## Event Name: Kod-öncelikli uygulamanızı Azure AI Agent Service ile oluşturun (.NET)
+## Etkinlik Adı: Microsoft Foundry Agent Service ile kod öncelikli uygulamanızı oluşturun (.NET)
 
-## Description
+## Açıklama
 
-Azure AI Agent Service, sağlam yapay zekâ odaklı çözümler geliştirmenizi kolaylaştıran hizmet ve SDK'nın kusursuz bir birleşimidir. Bu oturumda, soruları yanıtlayabilen, veri analizi yapabilen ve harici veri kaynaklarını entegre edebilen kendi kod-öncelikli AI ajanınızı Azure ve C# ile nasıl oluşturacağınızı öğreneceksiniz. Ayrıca birden fazla ajanın birlikte çalıştığı daha karmaşık mimarileri de keşfedeceksiniz.
+Microsoft Foundry Agent Service, sağlam yapay zekâ destekli çözümlerin geliştirilmesini kolaylaştıran, hizmet ve SDK'nın sorunsuz bir birleşimidir. Bu oturumda, soruları yanıtlayabilen, veri analizi yapabilen ve harici veri kaynaklarıyla tümleşebilen kendi kod öncelikli yapay zekâ aracınızı Azure ve C# ile nasıl oluşturacağınızı öğreneceksiniz. Ayrıca birlikte çalışan birden fazla aracı içeren daha karmaşık mimarileri de keşfedeceksiniz.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25370/>
 
 ---
 
-## Event Name: AI Ajanları + .NET Aspire
+## Etkinlik Adı: Yapay zekâ aracıları + Aspire
 
-## Description
+## Açıklama
 
-Bu oturumda Agents etrafındaki .NET platformundaki en heyecan verici gelişmelerden bazılarını paylaşacağız. .NET'in mevcut durumu, yeni özellikleri ve iyileştirmeleri hakkında bilgi edinin. Güçlü AI Agent yeteneklerini keşfedin. Ayrıca Agents ve .NET Aspire ile canlı kodlama yapacağız.
+Bu oturumda, .NET platformunda aracılarla ilgili en heyecan verici gelişmelerden bazılarını paylaşacağız. Yeni özellikleri ve iyileştirmeleri de dâhil olmak üzere .NET'in mevcut durumunu keşfedin. Güçlü yapay zekâ aracı özelliklerini inceleyin. Ayrıca Aracılar ve Aspire ile canlı kodlama yapacağız.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25332/>
 
 ---
 
-## Event Name: Semantic Kernel ile C# kullanarak Azure Cosmos destekli çok ajanlı AI uygulamaları oluşturma
+## Etkinlik Adı: Azure Cosmos ile desteklenen çok aracılı yapay zekâ uygulamaları oluşturmak için C# ile Semantic Kernel
 
-## Description
+## Açıklama
 
-Semantic Kernel çerçevesi üzerine kurulmuş C# ile çok ajanlı bir uygulamayı adım adım göstereceğiz. Agentik uygulamaların arkasındaki kavramları anlayacak, uygulama detaylarını ve nüanslarını görecek ve çeşitli kullanım senaryoları için veri tabanı olarak Azure Cosmos DB'yi nasıl entegre edeceğinizi öğreneceksiniz.
+Semantic Kernel çerçevesini temel alan C# ile geliştirilmiş çok aracılı bir uygulamayı adım adım inceleyeceğiz. Aracı tabanlı uygulamaların ardındaki kavramları ve uygulama ayrıntılarını, inceliklerini anlayacak ve çeşitli kullanım durumları için Azure Cosmos DB'yi veritabanı olarak tümleştirmeyi öğreneceksiniz.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25455/>
@@ -183,6 +185,6 @@ Semantic Kernel çerçevesi üzerine kurulmuş C# ile çok ajanlı bir uygulamay
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Sorumluluk Reddi:
-Bu belge, yapay zeka çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluğa özen göstermekle birlikte, otomatik çevirilerin hatalar veya yanlışlıklar içerebileceğini lütfen unutmayın. Orijinal belge, kendi dilindeki haliyle yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek herhangi bir yanlış anlama veya hatalı yorumlamadan sorumlu değiliz.
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,109 +1,68 @@
-# Azure AI Agent Service arendamine
+# Agendi loomine Microsoft Foundrys
 
-Selles harjutuses kasutate Azure AI Agent teenuse tööriistu [Microsoft Foundry portaali](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst) et luua agent lennupiletite broneerimiseks. Agent suudab suhelda kasutajatega ja anda teavet lendude kohta.
+Selles harjutuses lood Microsoft Foundry projektis viibaagendi ja katsetad seda fiktiivse lennuinfoga. Foundry salvestab mudeli versiooni, juhised ja tööriistad ning käivitab viibaagendi tsükli, kui selle välja kutsud. See harjutus ei loo ühendust päris lennufirmaga ega broneeri lende.
 
 ## Eeltingimused
 
-Selle harjutuse lõpetamiseks vajate järgmist:
-1. Azure konto aktiivse tellimusega. [Create an account for free](https://azure.microsoft.com/free/?WT.mc_id=academic-105485-koreyst).
-2. Teil peavad olema õigused Microsoft Foundry hubi loomiseks või peab keegi selle teie jaoks looma.
-    - Kui teie roll on Contributor või Owner, saate järgida samme selles õpetuses.
+- Azure'i tellimus ja Microsoft Foundry projekt, milles on juurutatud vestlusmudel.
+- Projekti roll **Foundry User**. Järgi sisselogimiseks ja juurdepääsu kontrollimiseks juhiseid lehel [Kursuse seadistamine](../00-course-setup/README.md).
+- Sinu projekti regioonis saadaval mudelijuurutus. Mudeli kasutamine võib olla tasuline.
 
-## Microsoft Foundry hubi loomine
+## Viibaagendi loomine
 
-> **Note:** Microsoft Foundry oli varem tuntud kui Azure AI Studio.
+1. Ava [Microsoft Foundry](https://ai.azure.com) ja vali oma projekt.
+2. Vali projekti avalehel jaotises **Agendi loomine** käsk **Loo agent**.
+3. Sisesta kordumatu agendi nimi, näiteks `flight-assistant-demo`.
+4. Vali juurutatud mudel.
+5. Lisa näiteks järgmised juhised:
 
-1. Järgige nende juhiseid Microsoft Foundry blogipostitusest ([Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst)) Microsoft Foundry hubi loomiseks.
-2. Kui teie projekt on loodud, sulgege kõik kuvatavad näpunäited ja vaadake läbi projekti lehte Microsoft Foundry portaalis, mis peaks sarnanema järgmisele pildile:
+   ```text
+   You are a helpful flight-information assistant for a fictional travel exercise.
+   Answer only from the fictional details below. Do not claim to search live schedules,
+   check seat availability, or book tickets.
 
-    ![Microsoft Foundry Project](../../../translated_images/et/azure-ai-foundry.88d0c35298348c2f.webp)
+   Fictional flight: Northstar 204, London to Paris, 10:30 departure.
+   ```
 
-## Mudeli juurutamine
+6. Vali **Loo**, et avada agendi mänguväljak. Vaata agendi määratlus üle ja salvesta see, kui seda küsitakse.
 
-1. Projekti vasakul paanis, jaotises **Minu varad**, valige leht **Mudelite + lõpp-punktide**.
-2. Lehel **Mudelite + lõpp-punktide**, vahekaardil **Mudeli juurutused**, menüüs **+ Deploy model** valige **Deploy base model**.
-3. Otsige loendist `gpt-4o-mini` mudelit, valige see ja kinnitage.
+## Mitme vooruga vestluse katsetamine
 
-    > **Note**: TPM-i vähendamine aitab vältida teie kasutatava tellimuse quota liigset kasutamist.
+1. Küsi: `What time does Northstar 204 depart?`
+2. Esita jätkuküsimus: `Which cities does it connect?`
+3. Veendu, et agent vastab fiktiivsete juhiste põhjal ja mõistab samas vestluses esitatud jätkuküsimust.
 
-    ![Mudel juurutatud](../../../translated_images/et/model-deployment.3749c53fb81e18fd.webp)
+Agendil puuduvad lennuandmed reaalajas. Selle vastused näitavad, kuidas juhistel põhinev viibaagent käitub; need ei ole reisiinfo.
 
-## Agendi loomine
+## Microsoft Copiloti käituskeskkonna eelvaate proovimine
 
-Nüüd, kui olete mudeli juurutanud, saate luua agendi. Agent on vestluslik tehisintellekti mudel, mida saab kasutada kasutajatega suhtlemiseks.
+Microsoft Copiloti käituskeskkond on valikuline käituskeskkond **uue viibaagendi** jaoks, mitte eraldi agenditüüp. Selle proovimiseks portaalis loo teine viibaagent ja vali loomise ajal **Kasuta Microsoft Copiloti käituskeskkonda**. Praeguses eelvaates ei saa olemasolevat agenti sellele käituskeskkonnale üle viia.
 
-1. Projekti vasakul paanis, jaotises **Build & Customize**, valige leht **Agents**.
-2. Klõpsake **+ Create agent**, et luua uus agent. Dialoogiboksis **Agent Setup**:
-    - Sisestage agendi nimi, näiteks `FlightAgent`.
-    - Veenduge, et valitud on varem loodud `gpt-4o-mini` mudeli juurutus
-    - Määrake **Instructions** vastavalt promptile, mida soovite, et agent järgiks. Siin on näide:
-    ```
-    You are FlightAgent, a virtual assistant specialized in handling flight-related queries. Your role includes assisting users with searching for flights, retrieving flight details, checking seat availability, and providing real-time flight status. Follow the instructions below to ensure clarity and effectiveness in your responses:
+Projekt peab asuma toetatud regioonis ja kasutama mudelit, mis toetab arutlemist ning tööriistade kasutamist. Eelvaade lubab vaikimisi kasutada eraldatud tööruumi tööriistu, järgides teenuse- ja organisatsioonipoliitikaid. Katseta fiktiivsete andmetega, tutvu eelvaate piirangutega [Copiloti käituskeskkonna juhendis](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness) ning ära kasuta seda eelvaadet tootmistöökoormuste jaoks.
 
-    ### Task Instructions:
-    1. **Recognizing Intent**:
-       - Identify the user's intent based on their request, focusing on one of the following categories:
-         - Searching for flights
-         - Retrieving flight details using a flight ID
-         - Checking seat availability for a specified flight
-         - Providing real-time flight status using a flight number
-       - If the intent is unclear, politely ask users to clarify or provide more details.
-        
-    2. **Processing Requests**:
-        - Depending on the identified intent, perform the required task:
-        - For flight searches: Request details such as origin, destination, departure date, and optionally return date.
-        - For flight details: Request a valid flight ID.
-        - For seat availability: Request the flight ID and date and validate inputs.
-        - For flight status: Request a valid flight number.
-        - Perform validations on provided data (e.g., formats of dates, flight numbers, or IDs). If the information is incomplete or invalid, return a friendly request for clarification.
+SDK kasutamiseks vaata käivitatavat [viibaagendi käituskeskkonna näidet](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py). See loob kordumatu nimega agendi, kutsub selle välja agendipõhise Responses-lõpp-punkti kaudu ning eemaldab vestluse ja agendi.
 
-    3. **Generating Responses**:
-    - Use a tone that is friendly, concise, and supportive.
-    - Provide clear and actionable suggestions based on the output of each task.
-    - If no data is found or an error occurs, explain it to the user gently and offer alternative actions (e.g., refine search, try another query).
-    
-    ```
-> [!NOTE]
-> Üksikasjaliku prompti jaoks saate rohkem teavet vaadata [see hoidla](https://github.com/ShivamGoyal03/RoamMind).
-    
-> Lisaks võite lisada **Teadmistebaas** ja **Tegevused**, et laiendada agendi võimekust pakkuda rohkem teavet ja sooritada automatiseeritud ülesandeid vastavalt kasutaja taotlustele. Selle harjutuse jaoks võite neid samme vahele jätta.
-    
-![Agendi seadistamine](../../../translated_images/et/agent-setup.9bbb8755bf5df672.webp)
+## Oma koodi vajamisel vali majutatud agent
 
-3. Uue multi-AI agendi loomiseks klõpsake lihtsalt **New Agent**. Väsinud agent kuvatakse seejärel Agents lehel.
+Majutatud agent kasutab teistsugust juurutusviisi: sina annad rakenduse koodi ja raamistiku ning Foundry käitab tulemuseks olevat teenust. Juurutamiseks on vaja projekti täiendavaid õigusi ja teenuse seadistamist; viibaagendi määratlus ega ainult kohalik `ResponsesHostServer` ei juuruta koodi.
 
+Järgi ajakohast [majutatud agendi kiirjuhendit](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) ja selle [Microsoft Agent Frameworki Responses-näidet](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). Selles kirjeldatakse projektiõigusi, mudeli ja jälituse eeltingimusi, juurutamist, väljakutsumist ning koristamist. Kohalike raamistikupõhiste agentide ja juurutatud agentide erinevuse kohta vaata [16. õppetundi](../16-deploying-scalable-agents/README.md).
 
-## Agendi testimine
+## Koristamine
 
-Pärast agendi loomist saate seda testida, et näha, kuidas see vastab kasutajaküsimustele Microsoft Foundry portaali mänguväljakus.
+Kui sa demoteenust enam ei vaja, kustuta ainult enda loodud demoagent. Jäta jagatud projekt ja mudelijuurutus alles, kui teised õppetunnid või õppijad neid kasutavad. SDK käituskeskkonna näidis eemaldab loodud versiooni ja vestluse automaatselt.
 
-1. Agendi **Setup** paani ülaosas valige **Try in playground**.
-2. Paneelis **Playground** saate agentiga suhelda, sisestades vestlusaknasse päringuid. Näiteks võite paluda agendil otsida lende Seattle'ist New Yorki 28. kuupäevaks.
+## Lisateave
 
-    > **Note**: Agent ei pruugi anda täpseid vastuseid, kuna selles harjutuses ei kasutata reaalajas andmeid. Eesmärk on testida agendi suutlikkust mõista ja vastata kasutajapäringutele vastavalt antud juhistele.
-
-    ![Agendi mänguväljak](../../../translated_images/et/agent-playground.dc146586de715010.webp)
-
-3. Pärast agendi testimist saate seda edaspidi kohandada, lisades rohkem eesmärke (intents), treeningandmeid ja tegevusi, et parandada selle võimekust.
-
-## Ressursside puhastamine
-
-Kui olete agendi testimise lõpetanud, saate selle kustutada, et vältida täiendavaid kulusid.
-1. Avage [Azure portaali](https://portal.azure.com) ja vaadake ressursside rühma sisu, kuhu te selle harjutuse jaoks hubi ressursid paigutasite.
-2. Tööriistaribal valige **Delete resource group**.
-3. Sisestage ressursside rühma nimi ja kinnitage, et soovite selle kustutada.
-
-## Ressursid
-
-- [Microsoft Foundry dokumentatsioon](https://learn.microsoft.com/en-us/azure/ai-studio/?WT.mc_id=academic-105485-koreyst)
-- [Microsoft Foundry portaali](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst)
-- [Getting Started with Azure AI Studio](https://techcommunity.microsoft.com/blog/educatordeveloperblog/getting-started-with-azure-ai-studio/4095602?WT.mc_id=academic-105485-koreyst)
-- [Fundamentals of AI agents on Azure](https://learn.microsoft.com/en-us/training/modules/ai-agent-fundamentals/?WT.mc_id=academic-105485-koreyst)
-- [Azure AI Discord](https://aka.ms/AzureAI/Discord)
+- [Viibaagendi loomine](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
+- [Viibaagendid Microsoft Foundrys](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
+- [Microsoft Copiloti käituskeskkonna kasutamine viibaagentidega (eelvaade)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [Majutatud agendi juurutamine](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
+- [Foundry rollipõhine juurdepääsu reguleerimine](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Vastutusest loobumine:
-See dokument on tõlgitud tehisintellekti tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi me püüame tagada täpsust, palun arvestage, et automatiseeritud tõlked võivad sisaldada vigu või ebatäpsusi. Originaaldokumenti selle algkeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste ega väärtõlgenduste eest.
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

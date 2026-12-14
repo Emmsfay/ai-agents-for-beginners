@@ -1,125 +1,157 @@
-[![Pengenalan Agen AI](../../../translated_images/id/lesson-1-thumbnail.d21b2c34b32d35bb.webp)](https://youtu.be/3zgm60bXmQk?si=QA4CW2-cmul5kk3D)
+[![Pengantar Agen AI](../../../translated_images/id/lesson-1-thumbnail.d21b2c34b32d35bb.webp)](https://youtu.be/3zgm60bXmQk?si=QA4CW2-cmul5kk3D)
 
 > _(Klik gambar di atas untuk menonton video pelajaran ini)_
 
-
 # Pengenalan Agen AI dan Kasus Penggunaan Agen
 
-Selamat datang di kursus "AI Agents for Beginners"! Kursus ini menyediakan pengetahuan dasar dan contoh terapan untuk membangun Agen AI.
+Selamat datang di kursus **Agen AI untuk Pemula**! Kursus ini memberikan pengetahuan dasar — dan kode yang benar-benar berfungsi — agar Anda dapat mulai membangun Agen AI dari awal.
 
-Bergabunglah dengan <a href="https://discord.gg/kzRShWzttr" target="_blank">Komunitas Discord Azure AI</a> untuk bertemu pelajar lain dan Pembuat Agen AI serta mengajukan pertanyaan apa pun tentang kursus ini.
+Ayo sapa kami di <a href="https://discord.gg/kzRShWzttr" target="_blank">Komunitas Discord Azure AI</a> — komunitas ini dipenuhi para pelajar dan pengembang AI yang siap menjawab pertanyaan.
 
-Untuk memulai kursus ini, kita mulai dengan memahami lebih baik apa itu Agen AI dan bagaimana kita dapat menggunakannya dalam aplikasi dan alur kerja yang kita bangun.
+Sebelum mulai membangun, mari pastikan kita benar-benar memahami apa *itu* Agen AI dan kapan sebaiknya menggunakannya.
 
-## Pengenalan
+---
+
+## Pendahuluan
 
 Pelajaran ini mencakup:
 
-- Apa itu Agen AI dan apa saja tipe agen yang berbeda?
-- Kasus penggunaan apa yang paling cocok untuk Agen AI dan bagaimana mereka dapat membantu kita?
-- Apa saja blok bangunan dasar saat merancang Solusi Agentik?
+- Apa itu Agen AI dan berbagai jenis yang ada
+- Jenis tugas yang paling cocok ditangani Agen AI
+- Komponen inti yang akan Anda gunakan saat merancang solusi agentik
 
 ## Tujuan Pembelajaran
-Setelah menyelesaikan pelajaran ini, Anda seharusnya dapat:
 
-- Memahami konsep Agen AI dan bagaimana mereka berbeda dari solusi AI lainnya.
-- Menerapkan Agen AI secara paling efisien.
-- Mendesain solusi agentik secara produktif untuk pengguna dan pelanggan.
+Di akhir pelajaran ini, Anda seharusnya mampu:
 
-## Mendefinisikan Agen AI dan Tipe Agen AI
+- Menjelaskan apa itu Agen AI dan perbedaannya dari solusi AI biasa
+- Mengetahui kapan harus menggunakan Agen AI (dan kapan tidak)
+- Membuat rancangan dasar solusi agentik untuk masalah di dunia nyata
+
+---
+
+## Definisi Agen AI dan Jenis-Jenis Agen AI
 
 ### Apa itu Agen AI?
 
-Agen AI adalah **sistem** yang memungkinkan **Model Bahasa Besar(LLMs)** untuk **melakukan tindakan** dengan memperluas kemampuan mereka dengan memberi LLM akses ke **alat** dan **pengetahuan**.
+Berikut cara sederhana untuk memahaminya:
 
-Mari kita pecah definisi ini menjadi bagian-bagian yang lebih kecil:
+> **Agen AI adalah sistem yang memungkinkan Model Bahasa Besar (LLM) benar-benar *melakukan sesuatu* — dengan memberinya alat dan pengetahuan untuk bertindak di dunia, bukan sekadar menanggapi prompt.**
 
-- **Sistem** - Penting untuk memikirkan agen bukan hanya sebagai satu komponen tetapi sebagai sistem dari banyak komponen. Pada tingkat dasar, komponen Agen AI adalah:
-  - **Lingkungan** - Ruang terdefinisi tempat Agen AI beroperasi. Misalnya, jika kita memiliki Agen pemesanan perjalanan, lingkungan bisa berupa sistem pemesanan perjalanan yang digunakan Agen AI untuk menyelesaikan tugas.
-  - **Sensor** - Lingkungan memiliki informasi dan memberikan umpan balik. Agen AI menggunakan sensor untuk mengumpulkan dan menafsirkan informasi ini tentang keadaan lingkungan saat ini. Dalam contoh Agen Pemesanan Perjalanan, sistem pemesanan dapat memberikan informasi seperti ketersediaan hotel atau harga penerbangan.
-  - **Aktuator** - Setelah Agen AI menerima keadaan lingkungan saat ini, untuk tugas saat ini agen menentukan tindakan apa yang dilakukan untuk mengubah lingkungan. Untuk agen pemesanan perjalanan, mungkin tindakan tersebut adalah memesan kamar yang tersedia untuk pengguna.
+Mari kita uraikan sedikit:
+
+- **Sistem** — Agen AI bukan hanya satu hal. Agen AI adalah sekumpulan komponen yang bekerja bersama. Pada dasarnya, setiap agen memiliki tiga bagian:
+  - **Lingkungan** — Ruang tempat agen bekerja. Untuk agen pemesanan perjalanan, lingkungan ini adalah platform pemesanannya.
+  - **Sensor** — Cara agen membaca keadaan lingkungan saat ini. Agen perjalanan kita mungkin memeriksa ketersediaan hotel atau harga penerbangan.
+  - **Aktuator** — Cara agen melakukan tindakan. Agen perjalanan mungkin memesan kamar, mengirim konfirmasi, atau membatalkan reservasi.
 
 ![Apa Itu Agen AI?](../../../translated_images/id/what-are-ai-agents.1ec8c4d548af601a.webp)
 
-**Model Bahasa Besar** - Konsep agen ada sebelum penciptaan LLM. Keuntungan membangun Agen AI dengan LLM adalah kemampuan mereka untuk menafsirkan bahasa manusia dan data. Kemampuan ini memungkinkan LLM menafsirkan informasi lingkungan dan menentukan rencana untuk mengubah lingkungan.
+- **Model Bahasa Besar** — Agen sudah ada sebelum LLM, tetapi LLM-lah yang membuat agen modern begitu canggih. LLM dapat memahami bahasa alami, bernalar berdasarkan konteks, dan mengubah permintaan pengguna yang samar menjadi rencana tindakan yang konkret.
 
-**Melakukan Tindakan** - Di luar sistem Agen AI, LLM terbatas pada situasi di mana tindakan adalah menghasilkan konten atau informasi berdasarkan prompt pengguna. Di dalam sistem Agen AI, LLM dapat menyelesaikan tugas dengan menafsirkan permintaan pengguna dan menggunakan alat yang tersedia di lingkungan mereka.
+- **Melakukan Tindakan** — Tanpa sistem agen, LLM hanya menghasilkan teks. Di dalam sistem agen, LLM benar-benar dapat *menjalankan* langkah-langkah — mencari di basis data, memanggil API, mengirim pesan.
 
-**Akses ke Alat** - Alat apa yang dapat diakses oleh LLM ditentukan oleh 1) lingkungan tempatnya beroperasi dan 2) pengembang Agen AI. Untuk contoh agen perjalanan kita, alat agen dibatasi oleh operasi yang tersedia di sistem pemesanan, dan/atau pengembang dapat membatasi akses alat agen ke penerbangan.
+- **Akses ke Alat** — Alat yang dapat digunakan agen bergantung pada (1) lingkungan tempat agen berjalan dan (2) alat yang dipilih pengembang untuk diberikan. Agen perjalanan mungkin dapat mencari penerbangan, tetapi tidak mengedit catatan pelanggan — semuanya bergantung pada apa yang Anda hubungkan.
 
-**Memori+Pengetahuan** - Memori bisa bersifat jangka pendek dalam konteks percakapan antara pengguna dan agen. Dalam jangka panjang, di luar informasi yang disediakan oleh lingkungan, Agen AI juga dapat mengambil pengetahuan dari sistem, layanan, alat, dan bahkan agen lain. Dalam contoh agen perjalanan, pengetahuan ini bisa berupa informasi preferensi perjalanan pengguna yang tersimpan di basis data pelanggan.
+- **Memori + Pengetahuan** — Agen dapat memiliki memori jangka pendek (percakapan saat ini) dan memori jangka panjang (basis data pelanggan, interaksi sebelumnya). Agen perjalanan mungkin "mengingat" bahwa Anda lebih suka kursi dekat jendela.
 
-### Jenis-jenis agen
+---
 
-Sekarang kita memiliki definisi umum Agen AI, mari kita lihat beberapa tipe agen spesifik dan bagaimana mereka diterapkan pada agen pemesanan perjalanan.
+### Berbagai Jenis Agen AI
 
-| **Agent Type**                | **Description**                                                                                                                       | **Example**                                                                                                                                                                                                                   |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Simple Reflex Agents**      | Perform immediate actions based on predefined rules.                                                                                  | Travel agent interprets the context of the email and forwards travel complaints to customer service.                                                                                                                          |
-| **Model-Based Reflex Agents** | Perform actions based on a model of the world and changes to that model.                                                              | Travel agent prioritizes routes with significant price changes based on access to historical pricing data.                                                                                                             |
-| **Goal-Based Agents**         | Create plans to achieve specific goals by interpreting the goal and determining actions to reach it.                                  | Travel agent books a journey by determining necessary travel arrangements (car, public transit, flights) from the current location to the destination.                                                                                |
-| **Utility-Based Agents**      | Consider preferences and weigh tradeoffs numerically to determine how to achieve goals.                                               | Travel agent maximizes utility by weighing convenience vs. cost when booking travel.                                                                                                                                          |
-| **Learning Agents**           | Improve over time by responding to feedback and adjusting actions accordingly.                                                        | Travel agent improves by using customer feedback from post-trip surveys to make adjustments to future bookings.                                                                                                               |
-| **Hierarchical Agents**       | Feature multiple agents in a tiered system, with higher-level agents breaking tasks into subtasks for lower-level agents to complete. | Travel agent cancels a trip by dividing the task into subtasks (for example, canceling specific bookings) and having lower-level agents complete them, reporting back to the higher-level agent.                                     |
-| **Multi-Agent Systems (MAS)** | Agents complete tasks independently, either cooperatively or competitively.                                                           | Cooperative: Multiple agents book specific travel services such as hotels, flights, and entertainment. Competitive: Multiple agents manage and compete over a shared hotel booking calendar to book customers into the hotel. |
+Tidak semua agen dibuat dengan cara yang sama. Berikut uraian jenis-jenis utamanya, dengan menggunakan agen pemesanan perjalanan sebagai contoh:
+
+| **Jenis Agen** | **Fungsinya** | **Contoh Agen Perjalanan** |
+|---|---|---|
+| **Agen Refleks Sederhana** | Mengikuti aturan yang dikodekan secara eksplisit — tanpa memori dan tanpa perencanaan. | Melihat email keluhan → meneruskannya ke layanan pelanggan. Selesai. |
+| **Agen Refleks Berbasis Model** | Menyimpan model internal tentang dunia dan memperbaruinya saat keadaan berubah. | Melacak riwayat harga penerbangan dan menandai rute yang tiba-tiba menjadi mahal. |
+| **Agen Berbasis Tujuan** | Memiliki tujuan dan mencari cara untuk mencapainya langkah demi langkah. | Memesan seluruh perjalanan (penerbangan, mobil, hotel) dari lokasi Anda saat ini ke tujuan Anda. |
+| **Agen Berbasis Utilitas** | Tidak hanya menemukan *sebuah* solusi — tetapi menemukan solusi *terbaik* dengan mempertimbangkan berbagai kompromi. | Menyeimbangkan biaya dan kenyamanan untuk menemukan perjalanan dengan skor tertinggi berdasarkan preferensi Anda. |
+| **Agen Pembelajaran** | Semakin baik seiring waktu dengan belajar dari umpan balik. | Menyesuaikan rekomendasi pemesanan di masa mendatang berdasarkan hasil survei setelah perjalanan. |
+| **Agen Hierarkis** | Agen tingkat tinggi membagi pekerjaan menjadi subtugas dan mendelegasikannya kepada agen tingkat lebih rendah. | Permintaan "batalkan perjalanan" dipecah menjadi: batalkan penerbangan, batalkan hotel, batalkan sewa mobil — masing-masing ditangani oleh subagen. |
+| **Sistem Multi-Agen (MAS)** | Beberapa agen independen bekerja sama (atau bersaing). | Kooperatif: agen terpisah menangani hotel, penerbangan, dan hiburan. Kompetitif: beberapa agen bersaing untuk mengisi kamar hotel dengan harga terbaik. |
+
+Platform Microsoft juga mengklasifikasikan agen berdasarkan siapa yang menjalankan orkestrasi — logika yang menentukan langkah berikutnya. Pilihan platform ini berbeda dari jenis-jenis berbasis perilaku di atas: asisten perjalanan Anda dapat menggunakan orkestrasi Microsoft atau kode Anda sendiri. Bandingkan opsinya di [sekilas tentang jenis agen Microsoft di Pelajaran 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
+
+---
 
 ## Kapan Menggunakan Agen AI
 
-Di bagian sebelumnya, kami menggunakan kasus penggunaan Agen Perjalanan untuk menjelaskan bagaimana tipe agen yang berbeda dapat digunakan dalam skenario pemesanan perjalanan yang berbeda. Kami akan terus menggunakan aplikasi ini sepanjang kursus.
+Hanya karena Anda *bisa* menggunakan Agen AI, bukan berarti Anda selalu *harus* menggunakannya. Berikut situasi ketika agen benar-benar unggul:
 
-Mari lihat jenis kasus penggunaan yang paling cocok untuk Agen AI:
+![Kapan menggunakan Agen AI?](../../../translated_images/id/when-to-use-ai-agents.54becb3bed74a479.webp)
 
-![Kapan Menggunakan Agen AI?](../../../translated_images/id/when-to-use-ai-agents.54becb3bed74a479.webp)
+- **Masalah Terbuka** — Ketika langkah-langkah untuk menyelesaikan masalah tidak dapat diprogram sebelumnya. Anda memerlukan LLM untuk menentukan jalurnya secara dinamis.
+- **Proses Multi-Langkah** — Tugas yang mengharuskan penggunaan alat dalam beberapa giliran, bukan sekadar satu pencarian atau pembuatan.
+- **Peningkatan Seiring Waktu** — Ketika Anda ingin sistem menjadi lebih cerdas berdasarkan umpan balik pengguna atau sinyal dari lingkungan.
 
+Kita akan membahas lebih dalam kapan (dan kapan *tidak*) menggunakan Agen AI dalam pelajaran **Membangun Agen AI yang Tepercaya** nanti di kursus ini.
 
-- **Masalah Terbuka (Open-Ended Problems)** - membiarkan LLM menentukan langkah yang dibutuhkan untuk menyelesaikan tugas karena ini tidak selalu dapat dikodekan secara kaku ke dalam alur kerja.
-- **Proses Multi-Langkah** - tugas yang memerlukan tingkat kompleksitas di mana Agen AI perlu menggunakan alat atau informasi selama beberapa langkah alih-alih pengambilan sekali jalan.
-- **Peningkatan Seiring Waktu** - tugas di mana agen dapat meningkat seiring waktu dengan menerima umpan balik dari lingkungan atau pengguna untuk memberikan utilitas yang lebih baik.
+---
 
-Kami membahas lebih banyak pertimbangan penggunaan Agen AI pada pelajaran Membangun Agen AI yang Dapat Dipercaya.
-
-## Dasar-dasar Solusi Agentik
+## Dasar-Dasar Solusi Agentik
 
 ### Pengembangan Agen
 
-Langkah pertama dalam merancang sistem Agen AI adalah mendefinisikan alat, tindakan, dan perilaku. Dalam kursus ini, kami fokus menggunakan **Azure AI Agent Service** untuk mendefinisikan Agen kami. Layanan ini menawarkan fitur seperti:
+Hal pertama yang Anda lakukan saat membangun agen adalah menentukan *apa yang dapat dilakukannya* — alat, tindakan, dan perilakunya.
 
-- Pemilihan Model Terbuka seperti OpenAI, Mistral, dan Llama
-- Penggunaan Data Berlisensi melalui penyedia seperti Tripadvisor
-- Penggunaan alat OpenAPI 3.0 yang distandarisasi
+Dalam kursus ini, kita menggunakan **Microsoft Foundry Agent Service** sebagai platform utama. Platform ini mendukung:
+
+- Model dari penyedia seperti OpenAI, Mistral, dan Meta (Llama)
+- Data berlisensi dari penyedia seperti Tripadvisor
+- Definisi alat OpenAPI 3.0 yang terstandardisasi
 
 ### Pola Agentik
 
-Komunikasi dengan LLM dilakukan melalui prompt. Mengingat sifat semi-otonom Agen AI, tidak selalu mungkin atau diperlukan untuk memprompt ulang LLM secara manual setelah terjadi perubahan pada lingkungan. Kami menggunakan **Pola Agentik** yang memungkinkan kami memprompt LLM selama beberapa langkah dengan cara yang lebih dapat diskalakan.
+Anda berkomunikasi dengan LLM melalui prompt. Dengan agen, Anda tidak selalu dapat menyusun setiap prompt secara manual — agen perlu bertindak melalui banyak langkah. Di sinilah **Pola Agentik** berperan. Pola-pola ini adalah strategi yang dapat digunakan kembali untuk memberikan prompt dan mengorkestrasi LLM dengan cara yang lebih terukur dan andal.
 
-Kursus ini dibagi menjadi beberapa pola Agentik populer saat ini.
+Kursus ini disusun berdasarkan pola agentik yang paling umum dan berguna.
 
-### Kerangka Agentik
+### Kerangka Kerja Agentik
 
-Kerangka Agentik memungkinkan pengembang mengimplementasikan pola agentik melalui kode. Kerangka ini menawarkan template, plugin, dan alat untuk kolaborasi Agen AI yang lebih baik. Manfaat ini memberikan kemampuan untuk observabilitas dan pemecahan masalah sistem Agen AI yang lebih baik.
+Kerangka Kerja Agentik memberi pengembang templat, alat, dan infrastruktur siap pakai untuk membangun agen. Kerangka kerja ini memudahkan Anda untuk:
 
-Dalam kursus ini, kita akan mengeksplorasi Microsoft Agent Framework (MAF) untuk membangun agen AI yang siap produksi.
+- Menghubungkan alat dan kemampuan
+- Mengamati tindakan agen (dan men-debug saat terjadi kesalahan)
+- Berkolaborasi menggunakan beberapa agen
+
+Dalam kursus ini, kita berfokus pada **Microsoft Agent Framework (MAF)** untuk membangun agen siap produksi.
+
+---
 
 ## Contoh Kode
 
-- Python: [Agent Framework](./code_samples/01-python-agent-framework.ipynb)
-- .NET: [Agent Framework](./code_samples/01-dotnet-agent-framework.md)
+Sebelum menjalankan notebook Python, selesaikan [penyiapan kursus dan pemeriksaan masuk](../00-course-setup/README.md#verify-your-setup). Akun Microsoft pribadi yang memiliki akses ke proyek Foundry sudah cukup.
 
-## Punya Pertanyaan Lain tentang Agen AI?
+- 🐍 Python: [Agent Framework](./code_samples/01-python-agent-framework.ipynb)
+- 🔷 .NET: [Agent Framework](./code_samples/01-dotnet-agent-framework.md)
 
-Bergabunglah dengan [Discord Microsoft Foundry](https://aka.ms/ai-agents/discord) untuk bertemu pelajar lain, menghadiri jam konsultasi, dan mendapatkan jawaban atas pertanyaan Anda tentang Agen AI.
+---
 
-## Previous Lesson
+## Ada Pertanyaan?
 
-[Pengaturan Kursus](../00-course-setup/README.md)
+Bergabunglah dengan [Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) untuk terhubung dengan pelajar lain, mengikuti jam konsultasi, dan mendapatkan jawaban atas pertanyaan Anda tentang Agen AI dari komunitas.
 
-## Next Lesson
 
-[Menjelajahi Kerangka Agentik](../02-explore-agentic-frameworks/README.md)
+---
+
+## Menguji Agen Ini Secara Cepat (Opsional)
+
+Setelah mempelajari cara menerapkan agen di [Pelajaran 16](../16-deploying-scalable-agents/README.md), Anda dapat menambahkan pemeriksaan kesehatan pascapenerapan yang cepat untuk `TravelAgent` pelajaran ini dengan katalog siap pakai [`tests/lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json). Lihat [`tests/README.md`](../tests/README.md) untuk mengetahui cara menjalankannya.
+
+---
+
+## Pelajaran Sebelumnya
+
+[Penyiapan Kursus](../00-course-setup/README.md)
+
+## Pelajaran Berikutnya
+
+[Menjelajahi Kerangka Kerja Agentik](../02-explore-agentic-frameworks/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Penafian:
-Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI Co-op Translator (https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk akurat, harap diperhatikan bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidaktepatan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan terjemahan profesional oleh penerjemah manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau salah tafsir yang timbul dari penggunaan terjemahan ini.
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

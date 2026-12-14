@@ -1,41 +1,41 @@
-# 🛠️ استفاده پیشرفته از ابزارها با مدل‌های GitHub (.NET)
+# 🛠️ استفاده پیشرفته از ابزارها با Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 اهداف یادگیری
 
-این دفترچه الکترونیکی الگوهای یکپارچه‌سازی ابزارهای سطح سازمانی را با استفاده از Microsoft Agent Framework در .NET و مدل‌های GitHub نشان می‌دهد. شما یاد می‌گیرید که عوامل پیشرفته‌ای با ابزارهای تخصصی متعدد بسازید و از تایپ قوی C# و ویژگی‌های سازمانی .NET بهره ببرید.
+این نوت‌بوک الگوهای یکپارچه‌سازی ابزار در سطح سازمانی را با استفاده از Microsoft Agent Framework در .NET و Microsoft Foundry (Responses API) نشان می‌دهد. یاد می‌گیرید چگونه با چندین ابزار تخصصی، عامل‌های پیشرفته بسازید و از سیستم نوع‌دهی قوی C# و قابلیت‌های سازمانی .NET بهره بگیرید.
 
-### قابلیت‌های پیشرفته ابزار که یاد خواهید گرفت
+### قابلیت‌های پیشرفته ابزار که بر آن‌ها مسلط خواهید شد
 
-- 🔧 **معماری چندابزاری**: ساخت عوامل با قابلیت‌های تخصصی متعدد
-- 🎯 **اجرای ابزار ایمن از نظر نوع**: استفاده از اعتبارسنجی زمان کامپایل C#
-- 📊 **الگوهای ابزار سازمانی**: طراحی ابزار آماده تولید و مدیریت خطا
-- 🔗 **ترکیب ابزارها**: ترکیب ابزارها برای جریان‌های کاری پیچیده کسب‌وکار
+- 🔧 **معماری چندابزاری**: ساخت عامل‌هایی با چندین قابلیت تخصصی
+- 🎯 **اجرای نوع‌ایمن ابزارها**: بهره‌گیری از اعتبارسنجی زمان کامپایل C#
+- 📊 **الگوهای سازمانی ابزارها**: طراحی ابزار آمادهٔ تولید و مدیریت خطا
+- 🔗 **ترکیب ابزارها**: ترکیب ابزارها برای جریان‌های کاری پیچیدهٔ کسب‌وکار
 
-## 🎯 مزایای معماری ابزار .NET
+## 🎯 مزایای معماری ابزار در .NET
 
-### ویژگی‌های ابزار سازمانی
+### ویژگی‌های ابزارهای سازمانی
 
-- **اعتبارسنجی زمان کامپایل**: تایپ قوی صحت پارامترهای ابزار را تضمین می‌کند
-- **تزریق وابستگی**: یکپارچه‌سازی IoC container برای مدیریت ابزار
-- **الگوهای Async/Await**: اجرای ابزار غیرمسدودکننده با مدیریت منابع مناسب
-- **ثبت ساختاریافته**: یکپارچه‌سازی ثبت داخلی برای نظارت بر اجرای ابزار
+- **اعتبارسنجی زمان کامپایل**: نوع‌دهی قوی، صحت پارامترهای ابزار را تضمین می‌کند
+- **تزریق وابستگی**: یکپارچه‌سازی با کانتینر IoC برای مدیریت ابزارها
+- **الگوهای Async/Await**: اجرای غیرمسدودکنندهٔ ابزارها با مدیریت صحیح منابع
+- **ثبت وقایع ساختاریافته**: یکپارچه‌سازی داخلی ثبت وقایع برای پایش اجرای ابزارها
 
-### الگوهای آماده تولید
+### الگوهای آمادهٔ تولید
 
-- **مدیریت استثناها**: مدیریت جامع خطا با استثناهای تایپ‌شده
-- **مدیریت منابع**: الگوهای دفع مناسب و مدیریت حافظه
-- **نظارت بر عملکرد**: معیارهای داخلی و شمارنده‌های عملکرد
-- **مدیریت پیکربندی**: پیکربندی ایمن از نظر نوع با اعتبارسنجی
+- **مدیریت استثناها**: مدیریت جامع خطاها با استثناهای نوع‌دار
+- **مدیریت منابع**: الگوهای صحیح آزادسازی منابع و مدیریت حافظه
+- **پایش عملکرد**: معیارها و شمارنده‌های عملکرد داخلی
+- **مدیریت پیکربندی**: پیکربندی نوع‌ایمن همراه با اعتبارسنجی
 
 ## 🔧 معماری فنی
 
-### اجزای اصلی ابزار .NET
+### مؤلفه‌های اصلی ابزار در .NET
 
-- **Microsoft.Extensions.AI**: لایه انتزاعی ابزار یکپارچه
-- **Microsoft.Agents.AI**: ارکستراسیون ابزار سطح سازمانی
-- **یکپارچه‌سازی مدل‌های GitHub**: کلاینت API با عملکرد بالا و مدیریت اتصال
+- **Microsoft.Extensions.AI**: لایهٔ انتزاعی یکپارچهٔ ابزارها
+- **Microsoft.Agents.AI**: هماهنگ‌سازی ابزارها در سطح سازمانی
+- **Microsoft Foundry (Responses API)**: کارخواه API با کارایی بالا و تجمیع اتصال‌ها
 
-### خط لوله اجرای ابزار
+### خط لولهٔ اجرای ابزار
 
 ```mermaid
 graph LR
@@ -54,53 +54,58 @@ graph LR
 
 ### 1. **ابزارهای پردازش داده**
 
-- **اعتبارسنجی ورودی**: تایپ قوی با حاشیه‌نویسی داده
-- **عملیات تبدیل**: تبدیل و قالب‌بندی داده ایمن از نظر نوع
-- **منطق کسب‌وکار**: ابزارهای محاسبه و تحلیل خاص دامنه
+- **اعتبارسنجی ورودی**: نوع‌دهی قوی با حاشیه‌نویسی‌های داده
+- **عملیات تبدیل**: تبدیل و قالب‌بندی نوع‌ایمن داده‌ها
+- **منطق کسب‌وکار**: ابزارهای محاسبه و تحلیل ویژهٔ دامنه
 - **قالب‌بندی خروجی**: تولید پاسخ ساختاریافته
 
-### 2. **ابزارهای یکپارچه‌سازی**
+### 2. **ابزارهای یکپارچه‌سازی** 
 
-- **اتصال‌دهنده‌های API**: یکپارچه‌سازی خدمات RESTful با HttpClient
-- **ابزارهای پایگاه داده**: یکپارچه‌سازی Entity Framework برای دسترسی به داده
-- **عملیات فایل**: عملیات ایمن سیستم فایل با اعتبارسنجی
-- **خدمات خارجی**: الگوهای یکپارچه‌سازی خدمات شخص ثالث
+- **اتصال‌دهنده‌های API**: یکپارچه‌سازی سرویس RESTful با HttpClient
+- **ابزارهای پایگاه داده**: یکپارچه‌سازی Entity Framework برای دسترسی به داده‌ها
+- **عملیات فایل**: عملیات امن سیستم فایل همراه با اعتبارسنجی
+- **سرویس‌های خارجی**: الگوهای یکپارچه‌سازی سرویس‌های شخص ثالث
 
-### 3. **ابزارهای کمکی**
+### 3. **ابزارهای کاربردی**
 
-- **پردازش متن**: ابزارهای دستکاری و قالب‌بندی رشته
-- **عملیات تاریخ/زمان**: محاسبات تاریخ/زمان با آگاهی از فرهنگ
+- **پردازش متن**: ابزارهای کاربردی دست‌کاری و قالب‌بندی رشته‌ها
+- **عملیات تاریخ/زمان**: محاسبات تاریخ/زمان با درنظرگرفتن فرهنگ
 - **ابزارهای ریاضی**: محاسبات دقیق و عملیات آماری
-- **ابزارهای اعتبارسنجی**: اعتبارسنجی قوانین کسب‌وکار و تأیید داده
+- **ابزارهای اعتبارسنجی**: اعتبارسنجی قواعد کسب‌وکار و بررسی داده‌ها
 
-آماده‌اید عوامل سطح سازمانی با قابلیت‌های ابزار قدرتمند و ایمن از نظر نوع در .NET بسازید؟ بیایید راه‌حل‌های حرفه‌ای طراحی کنیم! 🏢⚡
+آماده‌اید در .NET عامل‌هایی در سطح سازمانی با قابلیت‌های قدرتمند و نوع‌ایمن برای ابزارها بسازید؟ بیایید چند راهکار حرفه‌ای طراحی کنیم! 🏢⚡
 
 ## 🚀 شروع به کار
 
+عامل‌های این نمونه درون فرایند اجرا می‌شوند. آن‌ها برای استنتاج مدل، API پروژهٔ Responses را فراخوانی می‌کنند؛ این عامل‌ها نسخه‌های عاملی ثبت‌شده در Foundry نیستند. بسته‌های SDK تثبیت‌شده، برخی از انواع Responses و ابزارها را آزمایشی علامت‌گذاری می‌کنند؛ نمونه‌ها این هشدارهای تشخیصی را صریحاً می‌پذیرند.
+
 ### پیش‌نیازها
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) یا بالاتر
-- [توکن دسترسی API مدل‌های GitHub](https://docs.github.com/github-models/github-models-at-scale/using-your-own-api-keys-in-github-models)
+- [‏.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) یا بالاتر
+- یک [اشتراک Azure](https://azure.microsoft.com/free/) با پروژهٔ Microsoft Foundry و استقرار مدلی که از Responses پشتیبانی می‌کند
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — با `az login` وارد شوید
 
-### متغیرهای محیطی مورد نیاز
+### متغیرهای محیطی موردنیاز
 
 ```bash
 # zsh/bash
-export GH_TOKEN=<your_github_token>
-export GH_ENDPOINT=https://models.github.ai/inference
-export GH_MODEL_ID=openai/gpt-5-mini
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ```powershell
 # PowerShell
-$env:GH_TOKEN = "<your_github_token>"
-$env:GH_ENDPOINT = "https://models.github.ai/inference"
-$env:GH_MODEL_ID = "openai/gpt-5-mini"
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ### کد نمونه
 
-برای اجرای مثال کد،
+برای اجرای نمونهٔ کد،
 
 ```bash
 # zsh/bash
@@ -108,146 +113,17 @@ chmod +x ./04-dotnet-agent-framework.cs
 ./04-dotnet-agent-framework.cs
 ```
 
-یا با استفاده از CLI دات‌نت:
+یا با استفاده از dotnet CLI:
 
 ```bash
 dotnet run ./04-dotnet-agent-framework.cs
 ```
 
-فایل [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) را برای کد کامل مشاهده کنید.
-
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-
-using System.ClientModel;
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using OpenAI;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Extract configuration from environment variables
-// Retrieve the GitHub Models API endpoint, defaults to https://models.github.ai/inference if not specified
-// Retrieve the model ID, defaults to openai/gpt-5-mini if not specified
-// Retrieve the GitHub token for authentication, throws exception if not specified
-var github_endpoint = Environment.GetEnvironmentVariable("GH_ENDPOINT") ?? "https://models.github.ai/inference";
-var github_model_id = Environment.GetEnvironmentVariable("GH_MODEL_ID") ?? "openai/gpt-5-mini";
-var github_token = Environment.GetEnvironmentVariable("GH_TOKEN") ?? throw new InvalidOperationException("GH_TOKEN is not set.");
-
-// Configure OpenAI Client Options
-// Create configuration options to point to GitHub Models endpoint
-// This redirects OpenAI client calls to GitHub's model inference service
-var openAIOptions = new OpenAIClientOptions()
-{
-    Endpoint = new Uri(github_endpoint)
-};
-
-// Initialize OpenAI Client with GitHub Models Configuration
-// Create OpenAI client using GitHub token for authentication
-// Configure it to use GitHub Models endpoint instead of OpenAI directly
-var openAIClient = new OpenAIClient(new ApiKeyCredential(github_token), openAIOptions);
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Initialize complete agent pipeline: OpenAI client → Chat client → AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = openAIClient
-    .GetChatClient(github_model_id)
-    .CreateAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Thread for Context Management
-// Initialize a new conversation thread to maintain context across multiple interactions
-// Threads enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-AgentThread thread = agent.GetNewThread();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the thread parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation threads and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
+برای مشاهدهٔ کد کامل، به [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) مراجعه کنید.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**سلب مسئولیت**:  
-این سند با استفاده از سرویس ترجمه هوش مصنوعی [Co-op Translator](https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما برای دقت تلاش می‌کنیم، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است حاوی خطاها یا نادرستی‌هایی باشند. سند اصلی به زبان اصلی آن باید به عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حیاتی، ترجمه حرفه‌ای انسانی توصیه می‌شود. ما هیچ مسئولیتی در قبال سوءتفاهم‌ها یا تفسیرهای نادرست ناشی از استفاده از این ترجمه نداریم.
+**سلب مسئولیت**:
+این سند با استفاده از سرویس ترجمه هوش مصنوعی [Co-op Translator](https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما در تلاش برای دقت هستیم، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است شامل خطاها یا نادرستی‌هایی باشند. سند اصلی به زبان مادری خود باید به عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حیاتی، ترجمه حرفه‌ای انسانی توصیه می‌شود. ما در قبال هرگونه سوء تفاهم یا برداشت نادرست ناشی از استفاده از این ترجمه مسئولیتی نداریم.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,42 +1,42 @@
-# 🎨 GitHub ਮਾਡਲਾਂ ਨਾਲ Agentic ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ (.NET)
+# 🎨 Microsoft Foundry (Responses API) ਨਾਲ ਏਜੈਂਟਿਕ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ (.NET)
 
 ## 📋 ਸਿੱਖਣ ਦੇ ਉਦੇਸ਼
 
-ਇਹ ਉਦਾਹਰਨ Microsoft Agent Framework ਨੂੰ .NET ਵਿੱਚ GitHub ਮਾਡਲਾਂ ਦੇ ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਨਾਲ ਵਰਤ ਕੇ ਬੁੱਧੀਮਾਨ ਏਜੰਟ ਬਣਾਉਣ ਲਈ ਉੱਚ-ਪੱਧਰੀ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ ਦਿਖਾਉਂਦੀ ਹੈ। ਤੁਸੀਂ ਪੇਸ਼ੇਵਰ ਪੈਟਰਨ ਅਤੇ ਆਰਕੀਟੈਕਚਰਲ ਪਹੁੰਚਾਂ ਸਿੱਖੋਗੇ ਜੋ ਏਜੰਟਾਂ ਨੂੰ ਉਤਪਾਦਨ-ਤਿਆਰ, ਸੰਭਾਲਯੋਗ ਅਤੇ ਸਕੇਲ ਕਰਨ ਯੋਗ ਬਣਾਉਂਦੀਆਂ ਹਨ।
+ਇਹ ਉਦਾਹਰਨ Microsoft Foundry (Responses API) ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਨਾਲ .NET ਵਿੱਚ Microsoft Agent Framework ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਬੁੱਧੀਮਾਨ ਏਜੈਂਟ ਬਣਾਉਣ ਲਈ ਐਂਟਰਪ੍ਰਾਈਜ਼-ਪੱਧਰ ਦੇ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ ਦਿਖਾਉਂਦੀ ਹੈ। ਤੁਸੀਂ ਪੇਸ਼ੇਵਰ ਪੈਟਰਨਾਂ ਅਤੇ ਆਰਕੀਟੈਕਚਰਲ ਤਰੀਕਿਆਂ ਬਾਰੇ ਸਿੱਖੋਗੇ, ਜੋ ਏਜੈਂਟਾਂ ਨੂੰ ਪ੍ਰੋਡਕਸ਼ਨ ਲਈ ਤਿਆਰ, ਸੰਭਾਲਣਯੋਗ ਅਤੇ ਸਕੇਲੇਬਲ ਬਣਾਉਂਦੇ ਹਨ।
 
-### ਇੰਟਰਪ੍ਰਾਈਜ਼ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ
+### ਐਂਟਰਪ੍ਰਾਈਜ਼ ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ
 
-- 🏭 **ਫੈਕਟਰੀ ਪੈਟਰਨ**: ਡਿਪੈਂਡੈਂਸੀ ਇੰਜੈਕਸ਼ਨ ਨਾਲ ਮਿਆਰੀ ਏਜੰਟ ਬਣਾਉਣ
-- 🔧 **ਬਿਲਡਰ ਪੈਟਰਨ**: ਫਲੂਐਂਟ ਏਜੰਟ ਕਨਫਿਗਰੇਸ਼ਨ ਅਤੇ ਸੈਟਅੱਪ
-- 🧵 **ਥ੍ਰੈਡ-ਸੇਫ ਪੈਟਰਨ**: ਸਮਕਾਲੀ ਗੱਲਬਾਤ ਪ੍ਰਬੰਧਨ
-- 📋 **ਰਿਪੋਜ਼ਟਰੀ ਪੈਟਰਨ**: ਸੰਗਠਿਤ ਟੂਲ ਅਤੇ ਸਮਰੱਥਾ ਪ੍ਰਬੰਧਨ
+- 🏭 **ਫੈਕਟਰੀ ਪੈਟਰਨ**: ਡਿਪੈਂਡੈਂਸੀ ਇੰਜੈਕਸ਼ਨ ਨਾਲ ਏਜੈਂਟ ਬਣਾਉਣ ਦਾ ਮਿਆਰੀਕ੍ਰਿਤ ਤਰੀਕਾ
+- 🔧 **ਬਿਲਡਰ ਪੈਟਰਨ**: ਫਲੂਐਂਟ ਏਜੈਂਟ ਕਨਫਿਗਰੇਸ਼ਨ ਅਤੇ ਸੈੱਟਅੱਪ
+- 🧵 **ਥ੍ਰੈੱਡ-ਸੁਰੱਖਿਅਤ ਪੈਟਰਨ**: ਸਮਕਾਲੀ ਗੱਲਬਾਤ ਦਾ ਪ੍ਰਬੰਧਨ
+- 📋 **ਰਿਪੋਜ਼ਟਰੀ ਪੈਟਰਨ**: ਟੂਲਾਂ ਅਤੇ ਸਮਰੱਥਾਵਾਂ ਦਾ ਵਿਵਸਥਿਤ ਪ੍ਰਬੰਧਨ
 
-## 🎯 .NET-ਵਿਸ਼ੇਸ਼ ਆਰਕੀਟੈਕਚਰਲ ਫਾਇਦੇ
+## 🎯 .NET-ਵਿਸ਼ੇਸ਼ ਆਰਕੀਟੈਕਚਰਲ ਲਾਭ
 
-### ਇੰਟਰਪ੍ਰਾਈਜ਼ ਫੀਚਰ
+### ਐਂਟਰਪ੍ਰਾਈਜ਼ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ
 
-- **ਮਜ਼ਬੂਤ ਟਾਈਪਿੰਗ**: ਕੰਪਾਈਲ-ਟਾਈਮ ਵੈਰੀਫਿਕੇਸ਼ਨ ਅਤੇ IntelliSense ਸਹਾਇਤਾ
+- **ਮਜ਼ਬੂਤ ਟਾਈਪਿੰਗ**: ਕੰਪਾਈਲ-ਸਮੇਂ ਦੀ ਜਾਂਚ ਅਤੇ IntelliSense ਸਹਾਇਤਾ
 - **ਡਿਪੈਂਡੈਂਸੀ ਇੰਜੈਕਸ਼ਨ**: ਬਿਲਟ-ਇਨ DI ਕੰਟੇਨਰ ਇੰਟੀਗ੍ਰੇਸ਼ਨ
 - **ਕਨਫਿਗਰੇਸ਼ਨ ਪ੍ਰਬੰਧਨ**: IConfiguration ਅਤੇ Options ਪੈਟਰਨ
-- **Async/Await**: ਪਹਿਲੀ-ਕਲਾਸ ਅਸਿੰਕ੍ਰੋਨਸ ਪ੍ਰੋਗ੍ਰਾਮਿੰਗ ਸਹਾਇਤਾ
+- **Async/Await**: ਅਸਿੰਕ੍ਰੋਨਸ ਪ੍ਰੋਗਰਾਮਿੰਗ ਲਈ ਪਹਿਲੇ ਦਰਜੇ ਦੀ ਸਹਾਇਤਾ
 
-### ਉਤਪਾਦਨ-ਤਿਆਰ ਪੈਟਰਨ
+### ਪ੍ਰੋਡਕਸ਼ਨ ਲਈ ਤਿਆਰ ਪੈਟਰਨ
 
-- **ਲੌਗਿੰਗ ਇੰਟੀਗ੍ਰੇਸ਼ਨ**: ILogger ਅਤੇ ਸਟ੍ਰਕਚਰਡ ਲੌਗਿੰਗ ਸਹਾਇਤਾ
-- **ਹੈਲਥ ਚੈਕਸ**: ਬਿਲਟ-ਇਨ ਮਾਨੀਟਰਿੰਗ ਅਤੇ ਡਾਇਗਨੋਸਟਿਕਸ
-- **ਕਨਫਿਗਰੇਸ਼ਨ ਵੈਰੀਫਿਕੇਸ਼ਨ**: ਡਾਟਾ ਐਨੋਟੇਸ਼ਨ ਨਾਲ ਮਜ਼ਬੂਤ ਟਾਈਪਿੰਗ
-- **ਗਲਤੀ ਸੰਭਾਲ**: ਸਟ੍ਰਕਚਰਡ ਐਕਸਪਸ਼ਨ ਪ੍ਰਬੰਧਨ
+- **ਲੌਗਿੰਗ ਇੰਟੀਗ੍ਰੇਸ਼ਨ**: ILogger ਅਤੇ ਸੰਰਚਿਤ ਲੌਗਿੰਗ ਦੀ ਸਹਾਇਤਾ
+- **ਹੈਲਥ ਚੈੱਕ**: ਬਿਲਟ-ਇਨ ਨਿਗਰਾਨੀ ਅਤੇ ਡਾਇਗਨੌਸਟਿਕਸ
+- **ਕਨਫਿਗਰੇਸ਼ਨ ਵੈਲੀਡੇਸ਼ਨ**: ਡੇਟਾ ਐਨੋਟੇਸ਼ਨਾਂ ਨਾਲ ਮਜ਼ਬੂਤ ਟਾਈਪਿੰਗ
+- **ਗਲਤੀ ਸੰਭਾਲ**: ਸੰਰਚਿਤ ਅਪਵਾਦ ਪ੍ਰਬੰਧਨ
 
 ## 🔧 ਤਕਨੀਕੀ ਆਰਕੀਟੈਕਚਰ
 
-### ਕੋਰ .NET ਕੰਪੋਨੈਂਟਸ
+### ਮੁੱਖ .NET ਕੰਪੋਨੈਂਟ
 
-- **Microsoft.Extensions.AI**: ਏਕਰੂਪ AI ਸੇਵਾ ਐਬਸਟ੍ਰੈਕਸ਼ਨ
-- **Microsoft.Agents.AI**: ਇੰਟਰਪ੍ਰਾਈਜ਼ ਏਜੰਟ ਆਰਕੇਸਟ੍ਰੇਸ਼ਨ ਫਰੇਮਵਰਕ
-- **GitHub ਮਾਡਲਾਂ ਦਾ ਇੰਟੀਗ੍ਰੇਸ਼ਨ**: ਉੱਚ-ਪ੍ਰਦਰਸ਼ਨ API ਕਲਾਇੰਟ ਪੈਟਰਨ
+- **Microsoft.Extensions.AI**: ਇਕਸਾਰ AI ਸੇਵਾ ਐਬਸਟਰੈਕਸ਼ਨ
+- **Microsoft.Agents.AI**: ਐਂਟਰਪ੍ਰਾਈਜ਼ ਏਜੈਂਟ ਆਰਕੈਸਟ੍ਰੇਸ਼ਨ ਫਰੇਮਵਰਕ
+- **Microsoft Foundry (Responses API)**: ਉੱਚ-ਕਾਰਗੁਜ਼ਾਰੀ ਵਾਲੇ API ਕਲਾਇੰਟ ਪੈਟਰਨ
 - **ਕਨਫਿਗਰੇਸ਼ਨ ਸਿਸਟਮ**: appsettings.json ਅਤੇ ਵਾਤਾਵਰਣ ਇੰਟੀਗ੍ਰੇਸ਼ਨ
 
-### ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ ਇੰਪਲੀਮੈਂਟੇਸ਼ਨ
+### ਡਿਜ਼ਾਈਨ ਪੈਟਰਨ ਦੀ ਲਾਗੂਕਰਨ
 
 ```mermaid
 graph LR
@@ -46,100 +46,105 @@ graph LR
     D --> E[AI Agent]
 ```
 
-## 🏗️ ਦਿਖਾਏ ਗਏ ਇੰਟਰਪ੍ਰਾਈਜ਼ ਪੈਟਰਨ
+## 🏗️ ਦਿਖਾਏ ਗਏ ਐਂਟਰਪ੍ਰਾਈਜ਼ ਪੈਟਰਨ
 
-### 1. **ਕ੍ਰੀਏਸ਼ਨਲ ਪੈਟਰਨ**
+### 1. **ਸਿਰਜਣਾਤਮਕ ਪੈਟਰਨ**
 
-- **ਏਜੰਟ ਫੈਕਟਰੀ**: ਸਥਿਰ ਕਨਫਿਗਰੇਸ਼ਨ ਨਾਲ ਕੇਂਦਰੀ ਏਜੰਟ ਬਣਾਉਣ
-- **ਬਿਲਡਰ ਪੈਟਰਨ**: ਜਟਿਲ ਏਜੰਟ ਕਨਫਿਗਰੇਸ਼ਨ ਲਈ ਫਲੂਐਂਟ API
+- **ਏਜੈਂਟ ਫੈਕਟਰੀ**: ਇਕਸਾਰ ਕਨਫਿਗਰੇਸ਼ਨ ਨਾਲ ਏਜੈਂਟ ਬਣਾਉਣ ਦਾ ਕੇਂਦਰੀਕ੍ਰਿਤ ਤਰੀਕਾ
+- **ਬਿਲਡਰ ਪੈਟਰਨ**: ਗੁੰਝਲਦਾਰ ਏਜੈਂਟ ਕਨਫਿਗਰੇਸ਼ਨ ਲਈ ਫਲੂਐਂਟ API
 - **ਸਿੰਗਲਟਨ ਪੈਟਰਨ**: ਸਾਂਝੇ ਸਰੋਤ ਅਤੇ ਕਨਫਿਗਰੇਸ਼ਨ ਪ੍ਰਬੰਧਨ
-- **ਡਿਪੈਂਡੈਂਸੀ ਇੰਜੈਕਸ਼ਨ**: ਢਿੱਲੀ ਕਪਲਿੰਗ ਅਤੇ ਟੈਸਟ ਕਰਨ ਯੋਗਤਾ
+- **ਡਿਪੈਂਡੈਂਸੀ ਇੰਜੈਕਸ਼ਨ**: ਢਿੱਲਾ ਜੋੜ ਅਤੇ ਟੈਸਟ ਕਰਨ ਦੀ ਸਮਰੱਥਾ
 
-### 2. **ਬਿਹੇਵਿਅਰਲ ਪੈਟਰਨ**
+### 2. **ਵਿਹਾਰਕ ਪੈਟਰਨ**
 
-- **ਸਟ੍ਰੈਟਜੀ ਪੈਟਰਨ**: ਬਦਲਣਯੋਗ ਟੂਲ ਐਗਜ਼ਿਕਿਊਸ਼ਨ ਸਟ੍ਰੈਟਜੀ
-- **ਕਮਾਂਡ ਪੈਟਰਨ**: ਅਣਡੂ/ਰੀਡੂ ਸਮਰੱਥਾ ਨਾਲ ਏਜੰਟ ਓਪਰੇਸ਼ਨ ਨੂੰ ਐਨਕੈਪਸੂਲੇਟ ਕਰਨਾ
-- **ਆਬਜ਼ਰਵਰ ਪੈਟਰਨ**: ਇਵੈਂਟ-ਡ੍ਰਿਵਨ ਏਜੰਟ ਲਾਈਫਸਾਈਕਲ ਪ੍ਰਬੰਧਨ
-- **ਟੈਂਪਲੇਟ ਮੈਥਡ**: ਮਿਆਰੀ ਏਜੰਟ ਐਗਜ਼ਿਕਿਊਸ਼ਨ ਵਰਕਫਲੋਜ਼
+- **ਸਟ੍ਰੈਟਜੀ ਪੈਟਰਨ**: ਬਦਲ ਕੇ ਵਰਤੀਆਂ ਜਾ ਸਕਣ ਵਾਲੀਆਂ ਟੂਲ ਐਗਜ਼ਿਕਿਊਸ਼ਨ ਰਣਨੀਤੀਆਂ
+- **ਕਮਾਂਡ ਪੈਟਰਨ**: ਅਨਡੂ/ਰੀਡੂ ਸਹਾਇਤਾ ਵਾਲੀਆਂ ਸਮੇਟੀਆਂ ਹੋਈਆਂ ਏਜੈਂਟ ਕਾਰਵਾਈਆਂ
+- **ਆਬਜ਼ਰਵਰ ਪੈਟਰਨ**: ਇਵੈਂਟ-ਅਧਾਰਿਤ ਏਜੈਂਟ ਲਾਈਫਸਾਈਕਲ ਪ੍ਰਬੰਧਨ
+- **ਟੈਂਪਲੇਟ ਮੈਥਡ**: ਮਿਆਰੀਕ੍ਰਿਤ ਏਜੈਂਟ ਐਗਜ਼ਿਕਿਊਸ਼ਨ ਵਰਕਫਲੋ
 
-### 3. **ਸਟਰਕਚਰਲ ਪੈਟਰਨ**
+### 3. **ਸੰਰਚਨਾਤਮਕ ਪੈਟਰਨ**
 
-- **ਅਡਾਪਟਰ ਪੈਟਰਨ**: GitHub ਮਾਡਲਾਂ API ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਲੇਅਰ
-- **ਡਿਕੋਰੇਟਰ ਪੈਟਰਨ**: ਏਜੰਟ ਸਮਰੱਥਾ ਵਧਾਉਣਾ
-- **ਫਸਾਡ ਪੈਟਰਨ**: ਸਰਲ ਏਜੰਟ ਇੰਟਰੈਕਸ਼ਨ ਇੰਟਰਫੇਸ
-- **ਪ੍ਰਾਕਸੀ ਪੈਟਰਨ**: ਪ੍ਰਦਰਸ਼ਨ ਲਈ ਲੇਜ਼ੀ ਲੋਡਿੰਗ ਅਤੇ ਕੈਸ਼ਿੰਗ
+- **ਅਡੈਪਟਰ ਪੈਟਰਨ**: Microsoft Foundry (Responses API) ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਲੇਅਰ
+- **ਡੈਕੋਰੇਟਰ ਪੈਟਰਨ**: ਏਜੈਂਟ ਦੀਆਂ ਸਮਰੱਥਾਵਾਂ ਵਿੱਚ ਵਾਧਾ
+- **ਫੈਸਾਡ ਪੈਟਰਨ**: ਏਜੈਂਟ ਨਾਲ ਇੰਟਰੈਕਸ਼ਨ ਲਈ ਸਰਲ ਇੰਟਰਫੇਸ
+- **ਪ੍ਰੌਕਸੀ ਪੈਟਰਨ**: ਕਾਰਗੁਜ਼ਾਰੀ ਲਈ ਲੇਜ਼ੀ ਲੋਡਿੰਗ ਅਤੇ ਕੈਸ਼ਿੰਗ
 
 ## 📚 .NET ਡਿਜ਼ਾਈਨ ਸਿਧਾਂਤ
 
 ### SOLID ਸਿਧਾਂਤ
 
-- **ਸਿੰਗਲ ਰਿਸਪਾਂਸਬਿਲਿਟੀ**: ਹਰ ਕੰਪੋਨੈਂਟ ਦਾ ਇੱਕ ਸਪਸ਼ਟ ਉਦੇਸ਼
-- **ਓਪਨ/ਕਲੋਜ਼ਡ**: ਬਦਲਣਯੋਗ ਬਿਨਾਂ ਸੋਧ ਦੇ
-- **ਲਿਸਕੋਵ ਸਬਸਟੀਟਿਊਸ਼ਨ**: ਇੰਟਰਫੇਸ-ਅਧਾਰਿਤ ਟੂਲ ਇੰਪਲੀਮੈਂਟੇਸ਼ਨ
-- **ਇੰਟਰਫੇਸ ਸੈਗਰੇਗੇਸ਼ਨ**: ਕੇਂਦ੍ਰਿਤ, ਸੰਗਠਿਤ ਇੰਟਰਫੇਸ
-- **ਡਿਪੈਂਡੈਂਸੀ ਇਨਵਰਸ਼ਨ**: ਐਬਸਟ੍ਰੈਕਸ਼ਨ 'ਤੇ ਨਿਰਭਰ ਕਰੋ, ਨਾਂ ਕਿ ਕਨਕ੍ਰੀਟਸ 'ਤੇ
+- **ਇਕਹਿਰੀ ਜ਼ਿੰਮੇਵਾਰੀ**: ਹਰ ਕੰਪੋਨੈਂਟ ਦਾ ਇੱਕ ਸਪਸ਼ਟ ਉਦੇਸ਼ ਹੁੰਦਾ ਹੈ
+- **ਓਪਨ/ਕਲੋਜ਼ਡ**: ਸੋਧ ਕੀਤੇ ਬਿਨਾਂ ਵਿਸਤਾਰਯੋਗ
+- **ਲਿਸਕੋਵ ਸਬਸਟੀਟਿਊਸ਼ਨ**: ਇੰਟਰਫੇਸ-ਅਧਾਰਿਤ ਟੂਲ ਲਾਗੂਕਰਨ
+- **ਇੰਟਰਫੇਸ ਸੈਗ੍ਰਿਗੇਸ਼ਨ**: ਕੇਂਦ੍ਰਿਤ, ਇਕਸਾਰ ਇੰਟਰਫੇਸ
+- **ਡਿਪੈਂਡੈਂਸੀ ਇਨਵਰਸ਼ਨ**: ਐਬਸਟਰੈਕਸ਼ਨਾਂ ’ਤੇ ਨਿਰਭਰ ਕਰੋ, ਠੋਸ ਲਾਗੂਕਰਨਾਂ ’ਤੇ ਨਹੀਂ
 
 ### ਕਲੀਨ ਆਰਕੀਟੈਕਚਰ
 
-- **ਡੋਮੇਨ ਲੇਅਰ**: ਕੋਰ ਏਜੰਟ ਅਤੇ ਟੂਲ ਐਬਸਟ੍ਰੈਕਸ਼ਨ
-- **ਐਪਲੀਕੇਸ਼ਨ ਲੇਅਰ**: ਏਜੰਟ ਆਰਕੇਸਟ੍ਰੇਸ਼ਨ ਅਤੇ ਵਰਕਫਲੋਜ਼
-- **ਇੰਫਰਾਸਟਰਕਚਰ ਲੇਅਰ**: GitHub ਮਾਡਲਾਂ ਦਾ ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਅਤੇ ਬਾਹਰੀ ਸੇਵਾਵਾਂ
-- **ਪ੍ਰੇਜ਼ੈਂਟੇਸ਼ਨ ਲੇਅਰ**: ਯੂਜ਼ਰ ਇੰਟਰੈਕਸ਼ਨ ਅਤੇ ਰਿਸਪਾਂਸ ਫਾਰਮੈਟਿੰਗ
+- **ਡੋਮੇਨ ਲੇਅਰ**: ਮੁੱਖ ਏਜੈਂਟ ਅਤੇ ਟੂਲ ਐਬਸਟਰੈਕਸ਼ਨ
+- **ਐਪਲੀਕੇਸ਼ਨ ਲੇਅਰ**: ਏਜੈਂਟ ਆਰਕੈਸਟ੍ਰੇਸ਼ਨ ਅਤੇ ਵਰਕਫਲੋ
+- **ਇੰਫ੍ਰਾਸਟ੍ਰਕਚਰ ਲੇਅਰ**: Microsoft Foundry (Responses API) ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਅਤੇ ਬਾਹਰੀ ਸੇਵਾਵਾਂ
+- **ਪ੍ਰੈਜ਼ੈਂਟੇਸ਼ਨ ਲੇਅਰ**: ਵਰਤੋਂਕਾਰ ਨਾਲ ਇੰਟਰੈਕਸ਼ਨ ਅਤੇ ਜਵਾਬ ਦੀ ਫਾਰਮੈਟਿੰਗ
 
-## 🔒 ਇੰਟਰਪ੍ਰਾਈਜ਼ ਵਿਚਾਰ
+## 🔒 ਐਂਟਰਪ੍ਰਾਈਜ਼ ਸੰਬੰਧੀ ਵਿਚਾਰ
 
 ### ਸੁਰੱਖਿਆ
 
-- **ਕ੍ਰਿਡੈਂਸ਼ਲ ਪ੍ਰਬੰਧਨ**: IConfiguration ਨਾਲ ਸੁਰੱਖਿਅਤ API ਕੁੰਜੀ ਸੰਭਾਲ
-- **ਇਨਪੁਟ ਵੈਰੀਫਿਕੇਸ਼ਨ**: ਮਜ਼ਬੂਤ ਟਾਈਪਿੰਗ ਅਤੇ ਡਾਟਾ ਐਨੋਟੇਸ਼ਨ ਵੈਰੀਡੇਸ਼ਨ
-- **ਆਉਟਪੁੱਟ ਸੈਨੀਟਾਈਜ਼ੇਸ਼ਨ**: ਸੁਰੱਖਿਅਤ ਰਿਸਪਾਂਸ ਪ੍ਰੋਸੈਸਿੰਗ ਅਤੇ ਫਿਲਟਰਿੰਗ
-- **ਆਡਿਟ ਲੌਗਿੰਗ**: ਵਿਸਤ੍ਰਿਤ ਓਪਰੇਸ਼ਨ ਟ੍ਰੈਕਿੰਗ
+- **ਕ੍ਰੈਡੈਂਸ਼ਲ ਪ੍ਰਬੰਧਨ**: IConfiguration ਨਾਲ API ਕੁੰਜੀ ਦੀ ਸੁਰੱਖਿਅਤ ਸੰਭਾਲ
+- **ਇਨਪੁੱਟ ਵੈਲੀਡੇਸ਼ਨ**: ਮਜ਼ਬੂਤ ਟਾਈਪਿੰਗ ਅਤੇ ਡੇਟਾ ਐਨੋਟੇਸ਼ਨ ਵੈਲੀਡੇਸ਼ਨ
+- **ਆਉਟਪੁੱਟ ਸੈਨੀਟਾਈਜ਼ੇਸ਼ਨ**: ਜਵਾਬਾਂ ਦੀ ਸੁਰੱਖਿਅਤ ਪ੍ਰੋਸੈਸਿੰਗ ਅਤੇ ਫਿਲਟਰਿੰਗ
+- **ਆਡਿਟ ਲੌਗਿੰਗ**: ਕਾਰਵਾਈਆਂ ਦੀ ਵਿਆਪਕ ਟ੍ਰੈਕਿੰਗ
 
-### ਪ੍ਰਦਰਸ਼ਨ
+### ਕਾਰਗੁਜ਼ਾਰੀ
 
-- **ਅਸਿੰਕ ਪੈਟਰਨ**: ਗੈਰ-ਅਵਰੋਧਕ I/O ਓਪਰੇਸ਼ਨ
-- **ਕਨੈਕਸ਼ਨ ਪੂਲਿੰਗ**: ਕੁਸ਼ਲ HTTP ਕਲਾਇੰਟ ਪ੍ਰਬੰਧਨ
-- **ਕੈਸ਼ਿੰਗ**: ਪ੍ਰਦਰਸ਼ਨ ਵਿੱਚ ਸੁਧਾਰ ਲਈ ਰਿਸਪਾਂਸ ਕੈਸ਼ਿੰਗ
-- **ਸਰੋਤ ਪ੍ਰਬੰਧਨ**: ਸਹੀ ਨਿਪਟਾਰਾ ਅਤੇ ਸਾਫ਼-ਸੁਥਰਾ ਪੈਟਰਨ
+- **ਅਸਿੰਕ੍ਰੋਨਸ ਪੈਟਰਨ**: ਬਲੌਕ ਨਾ ਕਰਨ ਵਾਲੀਆਂ I/O ਕਾਰਵਾਈਆਂ
+- **ਕਨੈਕਸ਼ਨ ਪੂਲਿੰਗ**: HTTP ਕਲਾਇੰਟਾਂ ਦਾ ਕੁਸ਼ਲ ਪ੍ਰਬੰਧਨ
+- **ਕੈਸ਼ਿੰਗ**: ਬਿਹਤਰ ਕਾਰਗੁਜ਼ਾਰੀ ਲਈ ਜਵਾਬਾਂ ਦੀ ਕੈਸ਼ਿੰਗ
+- **ਸਰੋਤ ਪ੍ਰਬੰਧਨ**: ਸਰੋਤਾਂ ਨੂੰ ਸਹੀ ਢੰਗ ਨਾਲ ਨਿਪਟਾਉਣ ਅਤੇ ਸਾਫ਼ ਕਰਨ ਦੇ ਪੈਟਰਨ
 
-### ਸਕੇਲਬਿਲਿਟੀ
+### ਸਕੇਲੇਬਿਲਟੀ
 
-- **ਥ੍ਰੈਡ ਸੇਫਟੀ**: ਸਮਕਾਲੀ ਏਜੰਟ ਐਗਜ਼ਿਕਿਊਸ਼ਨ ਸਹਾਇਤਾ
-- **ਸਰੋਤ ਪੂਲਿੰਗ**: ਕੁਸ਼ਲ ਸਰੋਤ ਵਰਤੋਂ
-- **ਲੋਡ ਪ੍ਰਬੰਧਨ**: ਰੇਟ ਲਿਮਿਟਿੰਗ ਅਤੇ ਬੈਕਪ੍ਰੈਸ਼ਰ ਹੈਂਡਲਿੰਗ
-- **ਮਾਨੀਟਰਿੰਗ**: ਪ੍ਰਦਰਸ਼ਨ ਮੈਟ੍ਰਿਕਸ ਅਤੇ ਹੈਲਥ ਚੈਕਸ
+- **ਥ੍ਰੈੱਡ ਸੁਰੱਖਿਆ**: ਸਮਕਾਲੀ ਏਜੈਂਟ ਐਗਜ਼ਿਕਿਊਸ਼ਨ ਦੀ ਸਹਾਇਤਾ
+- **ਸਰੋਤ ਪੂਲਿੰਗ**: ਸਰੋਤਾਂ ਦੀ ਕੁਸ਼ਲ ਵਰਤੋਂ
+- **ਲੋਡ ਪ੍ਰਬੰਧਨ**: ਰੇਟ ਲਿਮਿਟਿੰਗ ਅਤੇ ਬੈਕਪ੍ਰੈਸ਼ਰ ਸੰਭਾਲ
+- **ਨਿਗਰਾਨੀ**: ਕਾਰਗੁਜ਼ਾਰੀ ਮੈਟ੍ਰਿਕਸ ਅਤੇ ਹੈਲਥ ਚੈੱਕ
 
-## 🚀 ਉਤਪਾਦਨ ਡਿਪਲੋਇਮੈਂਟ
+## 🚀 ਪ੍ਰੋਡਕਸ਼ਨ ਡਿਪਲੌਇਮੈਂਟ
 
-- **ਕਨਫਿਗਰੇਸ਼ਨ ਪ੍ਰਬੰਧਨ**: ਵਾਤਾਵਰਣ-ਵਿਸ਼ੇਸ਼ ਸੈਟਿੰਗਜ਼
-- **ਲੌਗਿੰਗ ਸਟ੍ਰੈਟਜੀ**: ਕੋਰਲੇਸ਼ਨ IDs ਨਾਲ ਸਟ੍ਰਕਚਰਡ ਲੌਗਿੰਗ
-- **ਗਲਤੀ ਸੰਭਾਲ**: ਗਲੋਬਲ ਐਕਸਪਸ਼ਨ ਹੈਂਡਲਿੰਗ ਨਾਲ ਸਹੀ ਰਿਕਵਰੀ
-- **ਮਾਨੀਟਰਿੰਗ**: ਐਪਲੀਕੇਸ਼ਨ ਇਨਸਾਈਟਸ ਅਤੇ ਪ੍ਰਦਰਸ਼ਨ ਕਾਊਂਟਰ
-- **ਟੈਸਟਿੰਗ**: ਯੂਨਿਟ ਟੈਸਟ, ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਟੈਸਟ, ਅਤੇ ਲੋਡ ਟੈਸਟ ਪੈਟਰਨ
+- **ਕਨਫਿਗਰੇਸ਼ਨ ਪ੍ਰਬੰਧਨ**: ਵਾਤਾਵਰਣ-ਵਿਸ਼ੇਸ਼ ਸੈਟਿੰਗਾਂ
+- **ਲੌਗਿੰਗ ਰਣਨੀਤੀ**: ਕੋਰਲੇਸ਼ਨ ID ਨਾਲ ਸੰਰਚਿਤ ਲੌਗਿੰਗ
+- **ਗਲਤੀ ਸੰਭਾਲ**: ਢੁਕਵੀਂ ਰਿਕਵਰੀ ਨਾਲ ਗਲੋਬਲ ਅਪਵਾਦ ਸੰਭਾਲ
+- **ਨਿਗਰਾਨੀ**: ਐਪਲੀਕੇਸ਼ਨ ਇਨਸਾਈਟਸ ਅਤੇ ਕਾਰਗੁਜ਼ਾਰੀ ਕਾਊਂਟਰ
+- **ਟੈਸਟਿੰਗ**: ਯੂਨਿਟ ਟੈਸਟ, ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਟੈਸਟ ਅਤੇ ਲੋਡ ਟੈਸਟਿੰਗ ਪੈਟਰਨ
 
-.NET ਨਾਲ ਇੰਟਰਪ੍ਰਾਈਜ਼-ਗ੍ਰੇਡ ਬੁੱਧੀਮਾਨ ਏਜੰਟ ਬਣਾਉਣ ਲਈ ਤਿਆਰ ਹੋ? ਆਓ ਕੁਝ ਮਜ਼ਬੂਤ ਆਰਕੀਟੈਕਚਰ ਬਣਾਈਏ! 🏢✨
+.NET ਨਾਲ ਐਂਟਰਪ੍ਰਾਈਜ਼-ਪੱਧਰ ਦੇ ਬੁੱਧੀਮਾਨ ਏਜੈਂਟ ਬਣਾਉਣ ਲਈ ਤਿਆਰ ਹੋ? ਆਓ ਕੁਝ ਮਜ਼ਬੂਤ ਆਰਕੀਟੈਕਟ ਕਰੀਏ! 🏢✨
 
-## 🚀 ਸ਼ੁਰੂਆਤ ਕਰਨਾ
+## 🚀 ਸ਼ੁਰੂਆਤ
 
-### ਪੂਰਵ ਸ਼ਰਤਾਂ
+ਇਸ ਨਮੂਨੇ ਦੇ ਏਜੈਂਟ ਪ੍ਰੋਸੈਸ ਦੇ ਅੰਦਰ ਚੱਲਦੇ ਹਨ। ਮਾਡਲ ਇਨਫਰੈਂਸ ਲਈ ਇਹ ਪ੍ਰੋਜੈਕਟ Responses API ਨੂੰ ਕਾਲ ਕਰਦੇ ਹਨ; ਇਹ Foundry ਵਿੱਚ ਰਜਿਸਟਰ ਕੀਤੇ ਏਜੈਂਟ ਸੰਸਕਰਣ ਨਹੀਂ ਹਨ। ਪਿੰਨ ਕੀਤੇ SDK ਪੈਕੇਜਾਂ ਵਿੱਚ Responses ਅਤੇ ਟੂਲ ਦੀਆਂ ਕੁਝ ਕਿਸਮਾਂ ਨੂੰ ਪ੍ਰਯੋਗਾਤਮਕ ਦਰਸਾਇਆ ਗਿਆ ਹੈ; ਉਦਾਹਰਨਾਂ ਇਨ੍ਹਾਂ ਡਾਇਗਨੌਸਟਿਕਸ ਲਈ ਸਪਸ਼ਟ ਤੌਰ ’ਤੇ opt in ਕਰਦੀਆਂ ਹਨ।
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) ਜਾਂ ਇਸ ਤੋਂ ਉੱਚਾ
-- [GitHub ਮਾਡਲਾਂ API ਐਕਸੈਸ ਟੋਕਨ](https://docs.github.com/github-models/github-models-at-scale/using-your-own-api-keys-in-github-models)
+### ਪੂਰਵ-ਲੋੜਾਂ
 
-### ਲੋੜੀਂਦੇ ਵਾਤਾਵਰਣ ਵੈਰੀਏਬਲ
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) ਜਾਂ ਇਸ ਤੋਂ ਉੱਚਾ ਸੰਸਕਰਣ
+- Microsoft Foundry ਪ੍ਰੋਜੈਕਟ ਅਤੇ Responses-ਸਮਰੱਥ ਮਾਡਲ ਡਿਪਲੌਇਮੈਂਟ ਵਾਲੀ [Azure ਸਬਸਕ੍ਰਿਪਸ਼ਨ](https://azure.microsoft.com/free/)
+- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — `az login` ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ
+
+### ਲੋੜੀਂਦੇ ਵਾਤਾਵਰਣ ਵੇਰੀਏਬਲ
 
 ```bash
 # zsh/bash
-export GH_TOKEN=<your_github_token>
-export GH_ENDPOINT=https://models.github.ai/inference
-export GH_MODEL_ID=openai/gpt-5-mini
+export AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+export AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ```powershell
 # PowerShell
-$env:GH_TOKEN = "<your_github_token>"
-$env:GH_ENDPOINT = "https://models.github.ai/inference"
-$env:GH_MODEL_ID = "openai/gpt-5-mini"
+$env:AZURE_AI_PROJECT_ENDPOINT = "https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
+# Then sign in so AzureCliCredential can get a token
+az login
 ```
 
 ### ਨਮੂਨਾ ਕੋਡ
@@ -152,146 +157,17 @@ chmod +x ./03-dotnet-agent-framework.cs
 ./03-dotnet-agent-framework.cs
 ```
 
-ਜਾਂ dotnet CLI ਦੀ ਵਰਤੋਂ ਕਰਦੇ ਹੋਏ:
+ਜਾਂ dotnet CLI ਦੀ ਵਰਤੋਂ ਕਰਕੇ:
 
 ```bash
 dotnet run ./03-dotnet-agent-framework.cs
 ```
 
-ਪੂਰੇ ਕੋਡ ਲਈ, ਵੇਖੋ [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs)।
-
-```csharp
-#!/usr/bin/dotnet run
-
-#:package Microsoft.Extensions.AI@10.*
-#:package Microsoft.Agents.AI.OpenAI@1.*-*
-
-using System.ClientModel;
-using System.ComponentModel;
-
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-using OpenAI;
-
-// Tool Function: Random Destination Generator
-// This static method will be available to the agent as a callable tool
-// The [Description] attribute helps the AI understand when to use this function
-// This demonstrates how to create custom tools for AI agents
-[Description("Provides a random vacation destination.")]
-static string GetRandomDestination()
-{
-    // List of popular vacation destinations around the world
-    // The agent will randomly select from these options
-    var destinations = new List<string>
-    {
-        "Paris, France",
-        "Tokyo, Japan",
-        "New York City, USA",
-        "Sydney, Australia",
-        "Rome, Italy",
-        "Barcelona, Spain",
-        "Cape Town, South Africa",
-        "Rio de Janeiro, Brazil",
-        "Bangkok, Thailand",
-        "Vancouver, Canada"
-    };
-
-    // Generate random index and return selected destination
-    // Uses System.Random for simple random selection
-    var random = new Random();
-    int index = random.Next(destinations.Count);
-    return destinations[index];
-}
-
-// Extract configuration from environment variables
-// Retrieve the GitHub Models API endpoint, defaults to https://models.github.ai/inference if not specified
-// Retrieve the model ID, defaults to openai/gpt-5-mini if not specified
-// Retrieve the GitHub token for authentication, throws exception if not specified
-var github_endpoint = Environment.GetEnvironmentVariable("GH_ENDPOINT") ?? "https://models.github.ai/inference";
-var github_model_id = Environment.GetEnvironmentVariable("GH_MODEL_ID") ?? "openai/gpt-5-mini";
-var github_token = Environment.GetEnvironmentVariable("GH_TOKEN") ?? throw new InvalidOperationException("GH_TOKEN is not set.");
-
-// Configure OpenAI Client Options
-// Create configuration options to point to GitHub Models endpoint
-// This redirects OpenAI client calls to GitHub's model inference service
-var openAIOptions = new OpenAIClientOptions()
-{
-    Endpoint = new Uri(github_endpoint)
-};
-
-// Initialize OpenAI Client with GitHub Models Configuration
-// Create OpenAI client using GitHub token for authentication
-// Configure it to use GitHub Models endpoint instead of OpenAI directly
-var openAIClient = new OpenAIClient(new ApiKeyCredential(github_token), openAIOptions);
-
-// Define Agent Identity and Comprehensive Instructions
-// Agent name for identification and logging purposes
-var AGENT_NAME = "TravelAgent";
-
-// Detailed instructions that define the agent's personality, capabilities, and behavior
-// This system prompt shapes how the agent responds and interacts with users
-var AGENT_INSTRUCTIONS = """
-You are a helpful AI Agent that can help plan vacations for customers.
-
-Important: When users specify a destination, always plan for that location. Only suggest random destinations when the user hasn't specified a preference.
-
-When the conversation begins, introduce yourself with this message:
-"Hello! I'm your TravelAgent assistant. I can help plan vacations and suggest interesting destinations for you. Here are some things you can ask me:
-1. Plan a day trip to a specific location
-2. Suggest a random vacation destination
-3. Find destinations with specific features (beaches, mountains, historical sites, etc.)
-4. Plan an alternative trip if you don't like my first suggestion
-
-What kind of trip would you like me to help you plan today?"
-
-Always prioritize user preferences. If they mention a specific destination like "Bali" or "Paris," focus your planning on that location rather than suggesting alternatives.
-""";
-
-// Create AI Agent with Advanced Travel Planning Capabilities
-// Initialize complete agent pipeline: OpenAI client → Chat client → AI agent
-// Configure agent with name, detailed instructions, and available tools
-// This demonstrates the .NET agent creation pattern with full configuration
-AIAgent agent = openAIClient
-    .GetChatClient(github_model_id)
-    .CreateAIAgent(
-        name: AGENT_NAME,
-        instructions: AGENT_INSTRUCTIONS,
-        tools: [AIFunctionFactory.Create(GetRandomDestination)]
-    );
-
-// Create New Conversation Thread for Context Management
-// Initialize a new conversation thread to maintain context across multiple interactions
-// Threads enable the agent to remember previous exchanges and maintain conversational state
-// This is essential for multi-turn conversations and contextual understanding
-AgentThread thread = agent.GetNewThread();
-
-// Execute Agent: First Travel Planning Request
-// Run the agent with an initial request that will likely trigger the random destination tool
-// The agent will analyze the request, use the GetRandomDestination tool, and create an itinerary
-// Using the thread parameter maintains conversation context for subsequent interactions
-await foreach (var update in agent.RunStreamingAsync("Plan me a day trip", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-
-Console.WriteLine();
-
-// Execute Agent: Follow-up Request with Context Awareness
-// Demonstrate contextual conversation by referencing the previous response
-// The agent remembers the previous destination suggestion and will provide an alternative
-// This showcases the power of conversation threads and contextual understanding in .NET agents
-await foreach (var update in agent.RunStreamingAsync("I don't like that destination. Plan me another vacation.", thread))
-{
-    await Task.Delay(10);
-    Console.Write(update);
-}
-```
+ਪੂਰੇ ਕੋਡ ਲਈ [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) ਵੇਖੋ।
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ਅਸਵੀਕਰਤੀ**:  
-ਇਹ ਦਸਤਾਵੇਜ਼ AI ਅਨੁਵਾਦ ਸੇਵਾ [Co-op Translator](https://github.com/Azure/co-op-translator) ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਅਨੁਵਾਦ ਕੀਤਾ ਗਿਆ ਹੈ। ਜਦੋਂ ਕਿ ਅਸੀਂ ਸਹੀ ਹੋਣ ਦਾ ਯਤਨ ਕਰਦੇ ਹਾਂ, ਕਿਰਪਾ ਕਰਕੇ ਧਿਆਨ ਦਿਓ ਕਿ ਸਵੈਚਾਲਿਤ ਅਨੁਵਾਦਾਂ ਵਿੱਚ ਗਲਤੀਆਂ ਜਾਂ ਅਸੁਚੱਜੇਪਣ ਹੋ ਸਕਦੇ ਹਨ। ਇਸ ਦੀ ਮੂਲ ਭਾਸ਼ਾ ਵਿੱਚ ਮੌਜੂਦ ਮੂਲ ਦਸਤਾਵੇਜ਼ ਨੂੰ ਅਧਿਕਾਰਕ ਸਰੋਤ ਮੰਨਿਆ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ। ਮਹੱਤਵਪੂਰਨ ਜਾਣਕਾਰੀ ਲਈ, ਪੇਸ਼ੇਵਰ ਮਨੁੱਖੀ ਅਨੁਵਾਦ ਦੀ ਸਿਫਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ। ਅਸੀਂ ਇਸ ਅਨੁਵਾਦ ਦੀ ਵਰਤੋਂ ਤੋਂ ਪੈਦਾ ਹੋਣ ਵਾਲੇ ਕਿਸੇ ਵੀ ਗਲਤਫਹਿਮੀ ਜਾਂ ਗਲਤ ਵਿਆਖਿਆ ਲਈ ਜ਼ਿੰਮੇਵਾਰ ਨਹੀਂ ਹਾਂ।
+**ਅਸਵੀਕਾਰੋਪਣ**:
+ਇਸ ਦਸਤਾਵੇਜ਼ ਦਾ ਅਨੁਵਾਦ ਏਆਈ ਅਨੁਵਾਦ ਸੇਵਾ [Co-op Translator](https://github.com/Azure/co-op-translator) ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਕੀਤਾ ਗਿਆ ਹੈ। ਜਦੋਂ ਕਿ ਅਸੀਂ ਸਹੀਤਾਵਾਂ ਲਈ ਯਤਨਸ਼ੀਲ ਹਾਂ, ਕਿਰਪਾ ਕਰਕੇ ਧਿਆਨ ਰੱਖੋ ਕਿ ਸਵੈਚਾਲਿਤ ਅਨੁਵਾਦਾਂ ਵਿੱਚ ਗਲਤੀਆਂ ਜਾਂ ਅਸਮੱਤਿਆਵਾਂ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਮੂਲ ਦਸਤਾਵੇਜ਼ ਆਪਣੀ ਮੂਲ ਭਾਸ਼ਾ ਵਿੱਚ ਅਧਿਕਾਰਕ ਸਰੋਤ ਮੰਨਿਆ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ। ਜਰੂਰੀ ਜਾਣਕਾਰੀ ਲਈ, ਪੇਸ਼ੇਵਰ ਮਨੁੱਖੀ ਅਨੁਵਾਦ ਦੀ ਸਿਫ਼ਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ। ਅਸੀਂ ਇਸ ਅਨੁਵਾਦ ਦੇ ਉਪਯੋਗ ਤੋਂ ਪੈਦਾ ਹੋਣ ਵਾਲੀਆਂ ਕਿਸੇ ਵੀ ਗਲਤਫਹਿਮੀਆਂ ਜਾਂ ਗਲਤ ਵਿਆਖਿਆਵਾਂ ਲਈ ਜਵਾਬਦੇਹ ਨਹੀਂ ਹਾਂ।
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

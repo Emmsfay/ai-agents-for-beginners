@@ -1,44 +1,44 @@
-[![Wakala wa AI wa Kuaminika](../../../translated_images/sw/lesson-6-thumbnail.a58ab36c099038d4.webp)](https://youtu.be/iZKkMEGBCUQ?si=Q-kEbcyHUMPoHp8L)
+[![Mawakala wa AI Wanaoaminika](../../../translated_images/sw/lesson-6-thumbnail.a58ab36c099038d4.webp)](https://youtu.be/iZKkMEGBCUQ?si=Q-kEbcyHUMPoHp8L)
 
-> _(Bonyeza picha hapo juu kuona video ya somo hili)_
+> _(Bofya picha iliyo hapo juu ili kutazama video ya somo hili)_
 
-# Kuunda Wakala wa AI wa Kuaminika
+# Kuunda Mawakala wa AI Wanaoaminika
 
 ## Utangulizi
 
-Somo hili litajumuisha:
+Somo hili litashughulikia:
 
-- Jinsi ya kuunda na kusambaza Wakala wa AI salama na wenye ufanisi
-- Mambo muhimu ya usalama wakati wa kuendeleza Wakala wa AI.
-- Jinsi ya kudumisha faragha ya data na mtumiaji wakati wa kuendeleza Wakala wa AI.
+- Jinsi ya kuunda na kusambaza Mawakala wa AI salama na bora
+- Mambo muhimu ya usalama ya kuzingatia unapotengeneza Mawakala wa AI.
+- Jinsi ya kudumisha faragha ya data na watumiaji unapotengeneza Mawakala wa AI.
 
 ## Malengo ya Kujifunza
 
 Baada ya kukamilisha somo hili, utajua jinsi ya:
 
-- Kutambua na kupunguza hatari wakati wa kuunda Wakala wa AI.
-- Kutekeleza hatua za usalama kuhakikisha kwamba data na upatikanaji vinadhibitiwa ipasavyo.
-- Kuunda Wakala wa AI wanaodumisha faragha ya data na kutoa uzoefu bora kwa mtumiaji.
+- Kutambua na kupunguza hatari unapounda Mawakala wa AI.
+- Kutekeleza hatua za usalama ili kuhakikisha data na ufikiaji vinasimamiwa ipasavyo.
+- Kuunda Mawakala wa AI wanaodumisha faragha ya data na kutoa matumizi bora kwa mtumiaji.
 
 ## Usalama
 
-Kwanza naangalie jinsi ya kuunda programu za wakala salama. Usalama unamaanisha kwamba wakala wa AI anafanya kazi kama ilivyopangwa. Kama wajenzi wa programu za wakala, tuna mbinu na zana za kuongeza usalama:
+Kwanza tuangalie jinsi ya kuunda programu salama za mawakala. Usalama unamaanisha kwamba wakala wa AI hufanya kazi jinsi alivyopewa jukumu. Kama waundaji wa programu za mawakala, tuna mbinu na zana za kuongeza usalama kadiri iwezekanavyo:
 
 ### Kuunda Mfumo wa Ujumbe wa Mfumo
 
-Ikiwa umewahi kuunda programu ya AI ukitumia Miundo Mikubwa ya Lugha (LLMs), unajua umuhimu wa kubuni mfumo thabiti wa ombi la mfumo au ujumbe wa mfumo. Maombi haya huwekeza sheria kuu, maelekezo, na miongozo ya jinsi LLM itakavyoshirikiana na mtumiaji na data.
+Ikiwa umewahi kuunda programu ya AI ukitumia Miundo Mikubwa ya Lugha (LLM), unajua umuhimu wa kubuni kidokezo thabiti cha mfumo au ujumbe wa mfumo. Vidokezo hivi huweka kanuni za msingi, maagizo na miongozo ya jinsi LLM itakavyoingiliana na mtumiaji na data.
 
-Kwa Wakala wa AI, ombi la mfumo ni muhimu zaidi kwani Wakala wa AI watahitaji maelekezo maalum sana kukamilisha kazi tulizozitengeneza zao.
+Kwa Mawakala wa AI, kidokezo cha mfumo ni muhimu zaidi kwa sababu Mawakala wa AI watahitaji maagizo mahususi sana ili kukamilisha kazi tulizowabunia.
 
-Ili kuunda maombi ya mfumo yanayoweza kupanuka, tunaweza kutumia mfumo wa ujumbe wa mfumo kuunda wakala mmoja au zaidi katika programu yetu:
+Ili kuunda vidokezo vya mfumo vinavyoweza kupanuliwa, tunaweza kutumia mfumo wa ujumbe wa mfumo kujenga wakala mmoja au zaidi katika programu yetu:
 
 ![Kuunda Mfumo wa Ujumbe wa Mfumo](../../../translated_images/sw/system-message-framework.3a97368c92d11d68.webp)
 
-#### Hatua ya 1: Unda Ujumbe wa Mfumo wa Meta
+#### Hatua ya 1: Unda Ujumbe wa Meta wa Mfumo 
 
-Ombi la meta litafanya kazi na LLM kuzalisha maombi ya mfumo kwa wakala tunaounda. Tunaunda kama kiolezo ili tuweze kuunda wakala wengi kwa ufanisi ikiwa itahitajika.
+Kidokezo cha meta kitatumiwa na LLM kutengeneza vidokezo vya mfumo kwa mawakala tunaowaunda. Tunakibuni kama kiolezo ili tuweze kuunda mawakala wengi kwa ufanisi ikihitajika.
 
-Hapa kuna mfano wa ujumbe wa mfumo wa meta tungeupa LLM:
+Huu hapa ni mfano wa ujumbe wa meta wa mfumo ambao tungeupa LLM:
 
 ```plaintext
 You are an expert at creating AI agent assistants. 
@@ -47,21 +47,21 @@ information that you will use to provide a system prompt for.
 To create the system prompt, be descriptive as possible and provide a structure that a system using an LLM can better understand the role and responsibilities of the AI assistant. 
 ```
 
-#### Hatua ya 2: Unda Ombi la Msingi
+#### Hatua ya 2: Unda kidokezo cha msingi
 
-Hatua inayofuata ni kuunda ombi la msingi kuelezea Wakala wa AI. Unapaswa kujumuisha jukumu la wakala, kazi ambazo wakala atakamilisha, na majukumu mengine yoyote ya wakala.
+Hatua inayofuata ni kuunda kidokezo cha msingi kinachoelezea Wakala wa AI. Unapaswa kujumuisha jukumu la wakala, kazi ambazo wakala atakamilisha, na majukumu mengine yoyote ya wakala.
 
-Hapa kuna mfano:
+Huu hapa ni mfano:
 
 ```plaintext
 You are a travel agent for Contoso Travel that is great at booking flights for customers. To help customers you can perform the following tasks: lookup available flights, book flights, ask for preferences in seating and times for flights, cancel any previously booked flights and alert customers on any delays or cancellations of flights.  
 ```
 
-#### Hatua ya 3: Toa Ujumbe wa Mfumo wa Msingi kwa LLM
+#### Hatua ya 3: Toa Ujumbe wa Msingi wa Mfumo kwa LLM
 
-Sasa tunaweza kuboresha ujumbe huu wa mfumo kwa kutoa ujumbe wa mfumo wa meta kama ujumbe wa mfumo pamoja na ujumbe wetu wa msingi wa mfumo.
+Sasa tunaweza kuboresha ujumbe huu wa mfumo kwa kutoa ujumbe wa meta wa mfumo kama ujumbe wa mfumo, pamoja na ujumbe wetu wa msingi wa mfumo.
 
-Hii itatengeneza ujumbe wa mfumo ulio bora zaidi kwa kuongoza wakala wetu wa AI:
+Hii itazalisha ujumbe wa mfumo uliobuniwa vyema zaidi ili kuwaongoza Mawakala wetu wa AI:
 
 ```markdown
 **Company Name:** Contoso Travel  
@@ -113,71 +113,73 @@ This AI assistant is designed to streamline the flight booking process for custo
 
 ```
 
-#### Hatua ya 4: Rudia na Boresha
+#### Hatua ya 4: Rudia na Uboreshe
 
-Thamani ya mfumo huu wa ujumbe wa mfumo ni uwezo wa kupanua kuunda ujumbe wa mfumo kutoka kwa wakala wengi kwa urahisi pamoja na kuboresha ujumbe wako wa mfumo kadri wakati unavyopita. Ni nadra kuwa na ujumbe wa mfumo unaofanya kazi mara ya kwanza kwa matumizi yako kamili. Kuwa na uwezo wa kufanya marekebisho madogo na maboresho kwa kubadilisha ujumbe wa msingi wa mfumo na kuupitia mfumo kutakuwezesha kulinganisha na kutathmini matokeo.
+Faida ya mfumo huu wa ujumbe wa mfumo ni kwamba unarahisisha kupanua uundaji wa ujumbe wa mfumo kwa mawakala wengi, na pia kuboresha ujumbe wako wa mfumo kadiri muda unavyopita. Ni nadra ujumbe wa mfumo wako kufanya kazi mara ya kwanza kwa matumizi yako yote. Uwezo wa kufanya marekebisho na maboresho madogo kwa kubadilisha ujumbe wa msingi wa mfumo na kuupitisha kwenye mfumo utakuruhusu kulinganisha na kutathmini matokeo.
 
 ## Kuelewa Vitisho
 
-Ili kuunda wakala wa AI wa kuaminika, ni muhimu kuelewa na kupunguza hatari na vitisho kwa wakala wako wa AI. Tuangalie baadhi tu ya vitisho tofauti kwa wakala wa AI na jinsi unaweza kupanga na kujiandaa vyema kwa ajili yao.
+Ili kuunda Mawakala wa AI wanaoaminika, ni muhimu kuelewa na kupunguza hatari na vitisho vinavyoweza kuathiri Wakala wako wa AI. Hebu tuangalie baadhi tu ya vitisho mbalimbali kwa Mawakala wa AI na jinsi unavyoweza kuvipangia na kujiandaa navyo vizuri zaidi.
 
 ![Kuelewa Vitisho](../../../translated_images/sw/understanding-threats.89edeada8a97fc0f.webp)
 
-### Kazi na Maelekezo
+### Kazi na Maagizo
 
-**Maelezo:** Wadukuzi wanajaribu kubadilisha maelekezo au malengo ya wakala wa AI kupitia ombi au kudanganya maingizo.
+**Maelezo:** Washambuliaji hujaribu kubadilisha maagizo au malengo ya wakala wa AI kupitia vidokezo au kwa kuchezea ingizo.
 
-**Kupunguza**: Fanya ukaguzi wa uthibitisho na vichujio vya maingizo kugundua maombi yenye hatari kabla hayajapokelewa na Wakala wa AI. Kwa kuwa mashambulizi haya kawaida yanahitaji mwingiliano wa mara kwa mara na Wakala, kupunguza idadi ya zamu katika mazungumzo ni njia nyingine ya kuzuia aina hizi za mashambulizi.
+**Kupunguza hatari**: Tekeleza ukaguzi wa uthibitishaji na vichujio vya ingizo ili kugundua vidokezo vinavyoweza kuwa hatari kabla havijachakatwa na Wakala wa AI. Kwa kuwa mashambulizi haya kwa kawaida huhitaji mwingiliano wa mara kwa mara na Wakala, kuweka kikomo cha idadi ya zamu katika mazungumzo ni njia nyingine ya kuzuia aina hizi za mashambulizi.
 
-### Upatikanaji wa Mifumo Muhimu
+### Ufikiaji wa Mifumo Muhimu
 
-**Maelezo**: Ikiwa wakala wa AI ana upatikanaji wa mifumo na huduma zinazohifadhi data nyeti, wadukuzi wanaweza kuhujumu mawasiliano kati ya wakala na huduma hizi. Hii inaweza kuwa mashambulizi ya moja kwa moja au jaribio la kupata habari kuhusu mifumo hii kupitia wakala.
+**Maelezo**: Ikiwa wakala wa AI ana ufikiaji wa mifumo na huduma zinazohifadhi data nyeti, washambuliaji wanaweza kuingilia mawasiliano kati ya wakala na huduma hizo. Mashambulizi haya yanaweza kuwa ya moja kwa moja au majaribio yasiyo ya moja kwa moja ya kupata taarifa kuhusu mifumo hiyo kupitia wakala.
 
-**Kupunguza**: Wakala wa AI wanapaswa kupata upatikanaji wa mifumo kwa msingi wa hitaji tu ili kuzuia aina hizi za mashambulizi. Mawasiliano kati ya wakala na mfumo nayo yanapaswa kuwa salama. Kutekeleza uthibitishaji na udhibiti wa upatikanaji ni njia nyingine ya kulinda taarifa hii.
+**Kupunguza hatari**: Mawakala wa AI wanapaswa kupata ufikiaji wa mifumo pale tu inapohitajika ili kuzuia aina hizi za mashambulizi. Mawasiliano kati ya wakala na mfumo yanapaswa pia kuwa salama. Utekelezaji wa uthibitishaji na udhibiti wa ufikiaji ni njia nyingine ya kulinda taarifa hizi.
 
-### Msongamano wa Rasilimali na Huduma
+### Kupakia Rasilimali na Huduma Kupita Kiasi
 
-**Maelezo:** Wakala wa AI wanaweza kupata zana na huduma mbalimbali kukamilisha kazi. Wadukuzi wanaweza kutumia uwezo huu kushambulia huduma hizi kwa kutuma ombi nyingi kwa kupitia Wakala wa AI, jambo linaloweza kusababisha mifumo kufeli au gharama kubwa.
+**Maelezo:** Mawakala wa AI wanaweza kufikia zana na huduma mbalimbali ili kukamilisha kazi. Washambuliaji wanaweza kutumia uwezo huu kushambulia huduma hizo kwa kutuma maombi mengi kupitia Wakala wa AI, jambo linaloweza kusababisha hitilafu za mfumo au gharama kubwa.
 
-**Kupunguza:** Tekeleza sera za kupunguza idadi ya ombi ambalo wakala wa AI anaweza kutuma kwa huduma. Kupunguza idadi ya zamu za mazungumzo na maombi kwa wakala wako wa AI ni njia nyingine ya kuzuia aina hizi za mashambulizi.
+**Kupunguza hatari:** Tekeleza sera za kuweka kikomo cha idadi ya maombi ambayo wakala wa AI anaweza kutuma kwa huduma. Kuweka kikomo cha idadi ya zamu za mazungumzo na maombi kwa wakala wako wa AI ni njia nyingine ya kuzuia aina hizi za mashambulizi.
 
-### Uchafuzi wa Msingi wa Maarifa
+### Kuharibu Msingi wa Maarifa
 
-**Maelezo:** Aina hii ya shambulio hairuki moja kwa moja wakala wa AI bali inalenga msingi wa maarifa na huduma nyingine ambazo wakala wa AI atatumia. Hii inaweza kuhusisha kuhujumu data au habari ambazo wakala wa AI atatumia kukamilisha kazi, na kusababisha majibu yenye upendeleo au yasiyokusudiwa kwa mtumiaji.
+**Maelezo:** Aina hii ya shambulio hailengi wakala wa AI moja kwa moja, bali inalenga msingi wa maarifa na huduma nyingine ambazo wakala wa AI atatumia. Hili linaweza kuhusisha kuharibu data au taarifa ambazo wakala wa AI atatumia kukamilisha kazi, na kusababisha majibu yenye upendeleo au yasiyokusudiwa kwa mtumiaji.
 
-**Kupunguza:** Fanya uhakiki mara kwa mara wa data ambayo wakala wa AI atatumia katika kazi zake. Hakikisha kwamba upatikanaji wa data hii ni salama na hubadilishwa tu na watu wanaoaminika ili kuepuka aina hii ya shambulio.
+**Kupunguza hatari:** Thibitisha mara kwa mara data ambayo wakala wa AI atatumia katika mtiririko wake wa kazi. Hakikisha kwamba ufikiaji wa data hii ni salama na kwamba inabadilishwa na watu wanaoaminika pekee ili kuepuka aina hii ya shambulio.
 
-### Makosa Yanayoendelea
+### Makosa Yanayoenea kwa Mfuatano
 
-**Maelezo:** Wakala wa AI hufikia zana na huduma mbalimbali kukamilisha kazi. Makosa yanayosababishwa na wadukuzi yanaweza kusababisha mifumo mingine inayounganishwa na wakala kufeli, na kufanya shambulio kuwa pana zaidi na vigumu kutatua.
+**Maelezo:** Mawakala wa AI hufikia zana na huduma mbalimbali ili kukamilisha kazi. Makosa yanayosababishwa na washambuliaji yanaweza kusababisha hitilafu katika mifumo mingine ambayo Wakala wa AI ameunganishwa nayo, na kufanya shambulio hilo kuenea zaidi na kuwa gumu zaidi kuchunguza na kurekebisha.
 
-**Kupunguza**: Njia moja ya kuepuka hii ni kuhakikisha wakala wa AI anafanya kazi katika mazingira yaliyopunguzwa, kama kufanya kazi katika kontena la Docker, ili kuzuia mashambulizi ya moja kwa moja kwenye mfumo. Kuunda njia za kurejea nyuma na mantiki ya kujaribu tena wakati mifumo fulani inapojibu kwa kosa ni njia nyingine ya kuzuia kushindwa kwa mifumo mikubwa.
+**Kupunguza hatari**: Njia moja ya kuepuka hili ni kumfanya Wakala wa AI afanye kazi katika mazingira yenye mipaka, kama vile kutekeleza kazi ndani ya kontena la Docker, ili kuzuia mashambulizi ya moja kwa moja kwenye mfumo. Kuunda mbinu za kurejea kwenye hali salama na mantiki ya kujaribu tena mifumo fulani inapojibu kwa hitilafu ni njia nyingine ya kuzuia hitilafu kubwa zaidi za mfumo.
 
-## Mtu Katikati ya Mzunguko
+## Binadamu katika Mchakato
 
-Njia nyingine yenye ufanisi ya kuunda mifumo ya Wakala wa AI wa kuaminika ni kutumia Mtu-katikati ya mzunguko. Hii huunda mtiririko ambapo watumiaji wanaweza kutoa maoni kwa Wakala wakati wa utekelezaji. Watumiaji kwa kiasi fulani hufanya kazi kama wakala katika mfumo wa wakala wengi na kwa kutoa idhini au kusitisha mchakato unaoendelea.
+Njia nyingine bora ya kuunda mifumo ya Mawakala wa AI inayoaminika ni kutumia binadamu katika mchakato. Hii huunda mtiririko ambapo watumiaji wanaweza kutoa maoni kwa Mawakala wakati wa utekelezaji. Kimsingi, watumiaji hutenda kama mawakala katika mfumo wa mawakala wengi kwa kutoa idhini au kusitisha mchakato unaoendelea.
 
-![Mtu katika Mzunguko](../../../translated_images/sw/human-in-the-loop.5f0068a678f62f4f.webp)
+![Binadamu katika Mchakato](../../../translated_images/sw/human-in-the-loop.5f0068a678f62f4f.webp)
 
-Hapa kuna sehemu ya msimbo ikitumia Mfumo wa Wakala wa Microsoft kuonyesha jinsi dhana hii inavyotekelezwa:
+Hapa kuna kipande cha msimbo kinachotumia Microsoft Agent Framework kuonyesha jinsi dhana hii inavyotekelezwa:
 
 ```python
 import os
-from agent_framework.azure import AzureAIProjectAgentProvider
+from agent_framework.foundry import FoundryChatClient
 from azure.identity import AzureCliCredential
 
-# Unda mtoa huduma pamoja na idhini ya mtu katika mchakato
-provider = AzureAIProjectAgentProvider(
+# Create the provider with human-in-the-loop approval
+provider = FoundryChatClient(
+    project_endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"],
+    model=os.environ["AZURE_AI_MODEL_DEPLOYMENT_NAME"],
     credential=AzureCliCredential(),
 )
 
-# Unda wakala pamoja na hatua ya idhini ya mtu
+# Create the agent with a human approval step
 response = provider.create_response(
     input="Write a 4-line poem about the ocean.",
     instructions="You are a helpful assistant. Ask for user approval before finalizing.",
 )
 
-# Mtumiaji anaweza kupitia na kuidhinisha jibu
+# The user can review and approve the response
 print(response.output_text)
 user_input = input("Do you approve? (APPROVE/REJECT): ")
 if user_input == "APPROVE":
@@ -188,30 +190,35 @@ else:
 
 ## Hitimisho
 
-Kuunda wakala wa AI wa kuaminika kunahitaji muundo makini, hatua thabiti za usalama, na kurudia mara kwa mara. Kwa kutekeleza mifumo ya muundo wa ombi la meta, kuelewa vitisho vinavyoweza kutokea, na kutumia mikakati ya kupunguza, watengenezaji wanaweza kuunda wakala wa AI ambao ni salama na wenye ufanisi. Zaidi ya hayo, kuingiza njia ya mtu-katikati ya mzunguko huhakikisha kwamba wakala wa AI wanabaki wanalengwa na mahitaji ya watumiaji huku wakipunguza hatari. Kadiri AI inavyoendelea, kudumisha msimamo wa kuhamasisha kuhusu usalama, faragha, na maadili kutakuwa muhimu katika kukuza imani na kuaminika katika mifumo inayotumia AI.
+Kuunda Mawakala wa AI wanaoaminika kunahitaji usanifu makini, hatua thabiti za usalama na maboresho endelevu. Kwa kutekeleza mifumo iliyopangwa ya vidokezo vya meta, kuelewa vitisho vinavyoweza kutokea na kutumia mikakati ya kupunguza hatari, wasanidi programu wanaweza kuunda Mawakala wa AI walio salama na bora. Zaidi ya hayo, kujumuisha mbinu ya kumshirikisha binadamu katika mchakato huhakikisha kwamba Mawakala wa AI wanaendelea kuzingatia mahitaji ya watumiaji huku wakipunguza hatari. AI inapoendelea kubadilika, kudumisha msimamo thabiti kuhusu usalama, faragha na masuala ya kimaadili kutakuwa muhimu katika kukuza uaminifu na kutegemewa kwa mifumo inayoendeshwa na AI.
 
-### Una Maswali Zaidi kuhusu Kuunda Wakala wa AI wa Kuaminika?
+## Sampuli za Msimbo
 
-Jiunge na [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) ili kutembelea wageni wengine, kuhudhuria saa za ofisi na kupata majibu kwa maswali yako ya Wakala wa AI.
+- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): Onyesho la hatua kwa hatua la mfumo wa vidokezo vya meta na ujumbe wa mfumo.
+- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): Vizuizi vya idhini kabla ya hatua, upangaji wa viwango vya hatari na kumbukumbu za ukaguzi kwa mawakala wanaoaminika.
 
-## Rasilimali Zaidi
+### Una Maswali Zaidi Kuhusu Kuunda Mawakala wa AI Wanaoaminika?
 
-- <a href="https://learn.microsoft.com/azure/ai-studio/responsible-use-of-ai-overview" target="_blank">Muhtasari wa AI inayowajibika</a>
-- <a href="https://learn.microsoft.com/azure/ai-studio/concepts/evaluation-approach-gen-ai" target="_blank">Tathmini ya mifano ya AI ya kizazi na programu za AI</a>
+Jiunge na [Discord ya Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) ili kukutana na wanafunzi wengine, kuhudhuria vipindi vya ushauri na kupata majibu ya maswali yako kuhusu Mawakala wa AI.
+
+## Nyenzo za Ziada
+
+- <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">AI Inayowajibika kwa Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Tathmini na ufuatiliaji katika Microsoft Foundry</a>
 - <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/system-message?context=%2Fazure%2Fai-studio%2Fcontext%2Fcontext&tabs=top-techniques" target="_blank">Ujumbe wa mfumo wa usalama</a>
 - <a href="https://blogs.microsoft.com/wp-content/uploads/prod/sites/5/2022/06/Microsoft-RAI-Impact-Assessment-Template.pdf?culture=en-us&country=us" target="_blank">Kiolezo cha Tathmini ya Hatari</a>
 
-## Somo lililopita
+## Somo Lililotangulia
 
-[Agentic RAG](../05-agentic-rag/README.md)
+[RAG ya Mawakala](../05-agentic-rag/README.md)
 
-## Somo lijalo
+## Somo Linalofuata
 
-[Muundo wa Mipango ya Muundo](../07-planning-design/README.md)
+[Muundo wa Upangaji](../07-planning-design/README.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Kiarifa cha Kuachilia**: 
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake ya kwanza inapaswa kuzingatiwa kama chanzo cha kuaminika. Kwa habari muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutoa fidia kwa maelewano au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
